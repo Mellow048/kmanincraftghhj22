@@ -245,6 +245,25 @@ PUDDLE_BIG = [bx([1.5, 0.06, 1.3], [0, 0, 0], "block/snow"),
               bx([0.45, 0.05, 0.45], [-0.35, 0, -0.3], "block/snow")]
 PUDDLE_WATER = [bx([0.85, 0.05, 0.85], [0, 0, 0], color="#8fd4ff"),
                 bx([0.45, 0.04, 0.45], [0.22, 0, 0.28], color="#bfe6ff")]
+PUDDLE_BLUE = [bx([1.04, 0.03, 1.04], [0, 0, 0], "block/snow"),
+               bx([0.9, 0.045, 0.9], [0, 0.015, 0], color="#5fb8ff"),
+               bx([0.5, 0.04, 0.5], [0.2, 0.025, 0.3], color="#9bd9ff")]
+PUDDLE_BIG_BLUE = [bx([1.72, 0.03, 1.5], [0, 0, 0], "block/snow"),
+                   bx([1.48, 0.045, 1.28], [0, 0.015, 0], color="#5fb8ff"),
+                   bx([0.8, 0.04, 0.7], [0.3, 0.025, 0.35], color="#9bd9ff"),
+                   bx([0.45, 0.04, 0.45], [-0.35, 0.025, -0.3], color="#bfe6ff")]
+
+
+def snowmelt_prop(at):
+    b = [
+        bx([1.2, 0.03, 1.0], [0, 0, 0], "block/snow"),
+        bx([1.04, 0.045, 0.86], [0, 0.015, 0.02], color="#5fb8ff"),
+        bx([0.62, 0.18, 0.52], [-0.12, 0.04, -0.02], "block/snow"),
+        bx([0.44, 0.15, 0.38], [0.14, 0.04, 0.12], "block/snow"),
+        bx([0.3, 0.12, 0.28], [-0.2, 0.22, -0.05], "block/snow"),
+        bx([0.5, 0.035, 0.4], [0.14, 0.02, 0.18], color="#9bd9ff"),
+    ]
+    return prop(b, [pk(0, at, 0)], tags=["snowmelt", "puddle", "golem"])
 
 
 def bucket_boxes(water=True):
@@ -356,7 +375,7 @@ def build_autokey(proj_dir: Path) -> None:
     sb.cfg = {**sb.cfg, "maxCuts": 40}
 
     # 01 HOOK - golem hauls water, drips and puddles in blazing sun.
-    yaw, s = -45.0, 0.88
+    yaw, s = 45.0, 0.88
     p0, p30, p61, p98 = [-3.3, 0, 3.7], [-2.05, 0, 4.95], [-0.85, 0, 6.15], [-0.8, 0, 6.22]
     sb.add_shot(
         "01", fit=False, cut=True, set_name=D, subject={"at": [-2.5, 1.0, 4.3]}, shot="wide",
@@ -391,37 +410,38 @@ def build_autokey(proj_dir: Path) -> None:
                                        ("@every", gp(p98, yaw, -0.38, 1.16, 0.1, s), None, [0, 0, -42]),
                                        ("@day", gp(p98, yaw, -0.38, 1.10, 0.12, s), None, [0, 0, -58]),
                                        ("end", gp(p98, yaw, -0.38, 1.08, 0.13, s), None, [0, 0, -64])]),
-                prop(bucket_boxes(), [pk(0, gp(p0, yaw, 0.72, 0.42, 0.15, s), yaw),
-                                      pk(30, gp(p30, yaw, 0.72, 0.42, 0.15, s), yaw),
-                                      pk("@but-1", gp(p61, yaw, 0.72, 0.42, 0.15, s), yaw),
-                                      pk("end", gp(p98, yaw, 0.72, 0.42, 0.15, s), yaw)], tags=["bucket"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-0.55, 0, 6.0], 0, hidden=True),
-                                        pk("@melts", [-0.55, 0, 6.0], 0, hidden=False)], tags=["puddle"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-0.42, 0, 5.92], 0, hidden=True),
-                                        pk("@every", [-0.42, 0, 5.92], 0, hidden=False)], tags=["puddle"]),
-                prop(PUDDLE_BIG, [pk(0, [-0.45, 0, 5.95], 0, hidden=True),
-                                  pk("@day", [-0.45, 0, 5.95], 0, hidden=False)], tags=["puddle", "golem"]),
+                prop(bucket_boxes(), [pk(0, gp(p0, yaw, 1.02, 0.66, -0.28, s), yaw),
+                                      pk(30, gp(p30, yaw, 1.02, 0.66, -0.28, s), yaw),
+                                      pk("@but-1", gp(p61, yaw, 1.02, 0.66, -0.28, s), yaw),
+                                      pk("end", gp(p98, yaw, 1.02, 0.66, -0.28, s), yaw)], tags=["bucket"]),
+                prop(PUDDLE_BLUE, [pk(0, [-0.55, 0, 6.35], 0, hidden=True),
+                                   pk("@melts", [-0.55, 0, 6.35], 0, hidden=False)], tags=["puddle"]),
+                prop(PUDDLE_BLUE, [pk(0, [-0.42, 0, 6.28], 0, hidden=True),
+                                   pk("@every", [-0.42, 0, 6.28], 0, hidden=False)], tags=["puddle"]),
+                prop(PUDDLE_BIG_BLUE, [pk(0, [-0.38, 0, 6.2], 0, hidden=True),
+                                       pk("@day", [-0.38, 0, 6.2], 0, hidden=False)], tags=["puddle", "golem"]),
             ],
             "bursts": [
-                burst("@melts", [-0.9, 1.0, 5.85], WATER, 12, 1.0, 0.08),
-                burst("@every", [-0.75, 0.9, 5.9], WATER, 10, 0.8, 0.07),
-                burst("@day", [-0.55, 0.85, 5.95], WATER, 14, 0.9, 0.08),
+                burst("@melts", [-0.9, 1.0, 6.0], WATER, 12, 1.0, 0.08),
+                burst("@every", [-0.75, 0.9, 6.05], WATER, 10, 0.8, 0.07),
+                burst("@day", [-0.55, 0.85, 6.1], WATER, 14, 0.9, 0.08),
             ],
             "cam": [
-                ck(0, [2.8, 2.0, 12.4], [-2.5, 0.9, 4.2], 48, "linear"),
-                ck("@but-1", [2.6, 1.9, 12.1], [-2.05, 0.95, 5.0], 47, "linear"),
-                ck("@but", [2.0, 1.35, 11.9], [-0.85, 0.95, 6.15], 46, "linear", cut=True),
-                ck("end", [1.8, 1.3, 11.6], [-0.85, 0.95, 6.18], 44, "linear"),
+                ck(0, [2.62, 1.9, 12.15], [-2.52, 0.92, 4.2], 47.5, "linear"),
+                ck("@but-1", [2.48, 1.85, 11.95], [-2.05, 0.95, 4.95], 46.5, "linear"),
+                ck("@but", [1.85, 1.55, 11.85], [-0.85, 0.82, 6.1], 45, "linear", cut=True),
+                ck("end", [1.85, 1.5, 11.75], [-0.85, 0.82, 6.12], 44, "linear"),
             ],
         },
         compose={"see": [see_pt([-2.8, 1.05, 4.3], "golem_f0", 0, 30),
                          see_pt([-1.8, 1.05, 5.25], "golem_mid", 31, 61),
                          see_pt([-0.85, 1.05, 6.15], "golem_close", 62, 999),
-                         see_pt([-0.45, 0.18, 5.95], "puddle", 72, 999)], "open": True},
+                         see_pt([-0.38, 0.16, 6.2], "puddle", 72, 999),
+                         see_pt([0.0, 0.72, 6.68], "bucket_end", 62, 999)], "open": True},
     )
 
     # 02 - carries water to the square, drip drip drip.
-    yaw, s = -72.0, 0.88
+    yaw, s = 72.0, 0.88
     g20, g230, g242, g250, g2e = [-4.6, 0, 3.9], [-2.2, 0, 4.67], [-1.32, 0, 4.95], [-0.55, 0, 5.2], [0.15, 0, 5.42]
     c20, c2e = [0.6, 1.72, 9.8], [5.0, 1.45, 9.2]
     l20, l2e = [-4.2, 0.9, 3.95], [0.35, 0.9, 5.42]
@@ -446,17 +466,17 @@ def build_autokey(proj_dir: Path) -> None:
                                        (30, gp(g230, yaw, -0.38, 1.24, 0, s), None, [0, 0, 14]),
                                        (50, gp(g250, yaw, -0.38, 1.24, 0, s), None, [0, 0, -16]),
                                        ("end", gp(g2e, yaw, -0.38, 1.24, 0, s), None, [0, 0, 8])]),
-                prop(bucket_boxes(), [pk(0, gp(g20, yaw, 0.62, 0.42, 0.15, s), yaw),
-                                      pk(30, gp(g230, yaw, 0.62, 0.42, 0.15, s), yaw),
-                                      pk(42, gp(g242, yaw, 0.62, 0.42, 0.15, s), yaw),
-                                      pk(50, gp(g250, yaw, 0.62, 0.42, 0.15, s), yaw),
-                                      pk("end", gp(g2e, yaw, 0.62, 0.42, 0.15, s), yaw)], tags=["bucket"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-2.2, 0, 4.67], 0, hidden=True),
-                                        pk(42, [-2.2, 0, 4.67], 0, hidden=False)], tags=["puddle"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-1.4, 0, 5.05], 0, hidden=True),
-                                        pk(50, [-1.4, 0, 5.05], 0, hidden=False)], tags=["puddle"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-0.6, 0, 5.25], 0, hidden=True),
-                                        pk(57, [-0.6, 0, 5.25], 0, hidden=False)], tags=["puddle"]),
+                prop(bucket_boxes(), [pk(0, gp(g20, yaw, 0.62, 0.66, 0.15, s), yaw),
+                                      pk(30, gp(g230, yaw, 0.62, 0.66, 0.15, s), yaw),
+                                      pk(42, gp(g242, yaw, 0.62, 0.66, 0.15, s), yaw),
+                                      pk(50, gp(g250, yaw, 0.62, 0.66, 0.15, s), yaw),
+                                      pk("end", gp(g2e, yaw, 0.62, 0.66, 0.15, s), yaw)], tags=["bucket"]),
+                prop(PUDDLE_BLUE, [pk(0, [-2.2, 0, 4.67], 0, hidden=True),
+                                   pk(42, [-2.2, 0, 4.67], 0, hidden=False)], tags=["puddle"]),
+                prop(PUDDLE_BLUE, [pk(0, [-1.4, 0, 5.05], 0, hidden=True),
+                                   pk(50, [-1.4, 0, 5.05], 0, hidden=False)], tags=["puddle"]),
+                prop(PUDDLE_BLUE, [pk(0, [-0.6, 0, 5.25], 0, hidden=True),
+                                   pk(57, [-0.6, 0, 5.25], 0, hidden=False)], tags=["puddle"]),
             ],
             "bursts": [
                 burst(42, [-1.95, 0.7, 4.8], WATER, 9, 0.8, 0.07),
@@ -758,9 +778,10 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 09 - the golem looked at his own snow, then at the empty well.
-    cam9, look9 = [3.6, 1.85, 9.4], [-3.2, 1.0, 2.0]
-    g9a, g9b = [-2.4, 0, 3.5], [-2.7, 0, 3.2]
-    yaw9, s9 = 10.0, 0.86
+    cam9, look9 = [1.8, 1.55, 9.3], [-3.25, 0.85, 2.9]
+    g9a, g9b = [-1.55, 0, 4.1], [-1.42, 0, 4.12]
+    pile9 = [-2.05, 0, 4.72]
+    yaw9, s9 = 18.0, 0.86
     sb.add_shot(
         "09", fit=False, cut=True, set_name=D, subject={"at": g9a}, shot="three_quarter",
         card="the golem hangs his pumpkin, looks down at his own dripping snow, then turns his head toward the empty well",
@@ -769,35 +790,35 @@ def build_autokey(proj_dir: Path) -> None:
             "blockProps": [
                 *rig_parts(g9a, yaw9, s9,
                            body_rows=[(0, g9a), ("@then", g9b), ("end", g9b)],
-                           head_rows=[(0, gp(g9a, yaw9, 0, 1.56, 0, s9), None, [4, 0, -4]),
-                                      ("@looked", gp(g9a, yaw9, 0, 1.56, 0, s9), None, [26, 0, 4]),
-                                      ("@snow", gp(g9a, yaw9, 0, 1.54, 0, s9), None, [32, 0, -6]),
-                                      ("@then", gp(g9b, yaw9, 0, 1.56, 0, s9), None, [12, 55, 0]),
-                                      ("@well", gp(g9b, yaw9, 0, 1.56, 0, s9), None, [18, 70, 0]),
-                                      ("end", gp(g9b, yaw9, 0, 1.56, 0, s9), None, [16, 66, 0])],
+                           head_rows=[(0, gp(g9a, yaw9, 0, 1.56, 0, s9), None, [8, 0, -4]),
+                                      ("@looked", gp(g9a, yaw9, 0, 1.56, 0, s9), None, [24, 6, 4]),
+                                      ("@snow", gp(g9a, yaw9, 0, 1.54, 0, s9), None, [34, 20, -6]),
+                                      ("@then", gp(g9b, yaw9, 0, 1.56, 0, s9), None, [18, 56, 0]),
+                                      ("@well", gp(g9b, yaw9, 0, 1.56, 0, s9), None, [14, 72, 0]),
+                                      ("end", gp(g9b, yaw9, 0, 1.56, 0, s9), None, [14, 68, 0])],
                            arm_r_rows=[(0, gp(g9a, yaw9, 0.38, 1.24, 0, s9), None, [0, 0, 18]),
-                                       ("@looked", gp(g9a, yaw9, 0.38, 1.24, 0, s9), None, [0, 0, 22]),
+                                       ("@looked", gp(g9a, yaw9, 0.38, 1.24, 0, s9), None, [0, 0, 24]),
                                        ("@snow", gp(g9a, yaw9, 0.38, 1.18, 0.06, s9), None, [0, 0, 16]),
-                                       ("@then", gp(g9b, yaw9, 0.38, 1.24, 0, s9), None, [0, 0, -20]),
+                                       ("@then", gp(g9b, yaw9, 0.38, 1.24, 0, s9), None, [0, 0, -24]),
                                        ("@well", gp(g9b, yaw9, 0.38, 1.26, 0, s9), None, [0, 0, -62]),
                                        ("end", gp(g9b, yaw9, 0.38, 1.26, 0, s9), None, [0, 0, -56])],
                            arm_l_rows=[(0, gp(g9a, yaw9, -0.38, 1.24, 0, s9), None, [0, 0, -18]),
-                                       ("@looked", gp(g9a, yaw9, -0.38, 1.24, 0, s9), None, [0, 0, -22]),
+                                       ("@looked", gp(g9a, yaw9, -0.38, 1.24, 0, s9), None, [0, 0, -24]),
                                        ("@snow", gp(g9a, yaw9, -0.38, 1.18, 0.06, s9), None, [0, 0, -16]),
-                                       ("@then", gp(g9b, yaw9, -0.38, 1.24, 0, s9), None, [0, 0, 20]),
+                                       ("@then", gp(g9b, yaw9, -0.38, 1.24, 0, s9), None, [0, 0, 24]),
                                        ("@well", gp(g9b, yaw9, -0.38, 1.26, 0, s9), None, [0, 0, 62]),
                                        ("end", gp(g9b, yaw9, -0.38, 1.26, 0, s9), None, [0, 0, 56])]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-2.45, 0, 3.55], 0, hidden=True),
-                                        pk("@snow", [-2.45, 0, 3.55], 0, hidden=False)], tags=["puddle"]),
+                snowmelt_prop(pile9),
             ],
             "bursts": [
-                burst("@snow", [-2.45, 0.15, 3.55], WATER, 9, 0.7, 0.06),
+                burst("@snow", [pile9[0], 0.28, pile9[2] + 0.08], WATER, 10, 0.7, 0.06),
             ],
-            "cam": [ck(0, cam9, look9, 56, "linear"),
-                    ck("end", [3.5, 1.83, 9.28], [-3.25, 1.0, 2.0], 55.5, "linear")],
+            "cam": [ck(0, cam9, look9, 54, "linear"),
+                    ck("end", [1.72, 1.54, 9.15], [-3.27, 0.85, 2.9], 53.5, "linear")],
         },
         compose={"see": [see_pt([g9a[0], 1.05, g9a[2]], "golem_0", 0, 46),
                          see_pt([g9b[0], 1.05, g9b[2]], "golem_1", 47, 999),
+                         see_pt([pile9[0], 0.24, pile9[2]], "snowmelt", 16, 999),
                          see_pt([-4.6, 0.65, 2.02], "well_face"),
                          see_pt([-4.6, 3.15, 3.02], "well_roof")], "open": True},
     )
@@ -1416,20 +1437,20 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 21 - Now he lives by the well in a house of ice.
-    cam21a, look21a = [-0.5, 2.3, 14.6], [-7.2, 1.3, 2.3]
-    cam21b, look21b = [-0.8, 2.36, 15.55], [-7.2, 1.32, 2.3]
-    hero21, dad21, g21 = [-8.15, 0, 4.35], [-9.9, 0, 4.95], [-9.5, 0, 3.45]
-    yaw21, s21 = -8.0, 0.68
+    cam21a, look21a = [-2.0, 1.75, 11.4], [-6.4, 0.95, 3.6]
+    cam21b, look21b = [-2.12, 1.77, 11.18], [-6.42, 0.96, 3.6]
+    hero21, dad21, g21 = [-5.05, 0, 6.4], [-4.15, 0, 6.2], [-6.35, 0, 6.45]
+    yaw21, s21 = 22.0, 0.82
     h21, a21r, a21l = gp(g21, yaw21, 0, 1.56, 0, s21), gp(g21, yaw21, 0.38, 1.24, 0, s21), gp(g21, yaw21, -0.38, 1.24, 0, s21)
-    bkt21 = [-9.05, 0, 3.4]
+    bkt21 = [-6.55, 0, 6.9]
     sb.add_shot(
         "21", fit=False, cut=True, set_name=DA, subject="hero", shot="wide",
         card="wide dawn view of the square - the golem now lives between the well and the ice house, bucket at his feet, kid and dad beaming",
         figs={
-            "hero": {"at": hero21, "facing": vf(hero21, cam21a, [-7.2, 1.3, 2.3]),
-                     "look": [-7.2, 1.3, 2.3]},
-            "dad": {"at": dad21, "facing": vf(dad21, cam21a, [-7.2, 1.3, 2.3]),
-                    "look": [-7.2, 1.3, 2.3]},
+            "hero": {"at": hero21, "facing": vf(hero21, cam21a, [g21[0], 1.0, g21[2]]),
+                     "look": [g21[0], 1.0, g21[2]]},
+            "dad": {"at": dad21, "facing": vf(dad21, cam21a, [g21[0], 1.0, g21[2]]),
+                    "look": [g21[0], 1.0, g21[2]]},
         },
         acts={
             "hero": [act("armsUp", "@lives", len=20), act("expr", "@lives", expr="happy"),
@@ -1458,14 +1479,14 @@ def build_autokey(proj_dir: Path) -> None:
                 prop(bucket_boxes(), [pk(0, bkt21, 0)], tags=["bucket"]),
             ],
             "bursts": [
-                burst("@lives", [-8.2, 1.5, 4.1], SPARKLE, 12, 0.8, 0.06),
-                burst("@well", [-5.0, 1.6, 2.4], WATER + GOLD, 14, 0.9, 0.07),
+                burst("@lives", [-5.7, 1.5, 6.1], SPARKLE, 12, 0.8, 0.06),
+                burst("@well", [-4.6, 1.5, 2.4], WATER + GOLD, 14, 0.9, 0.07),
             ],
-            "cam": [ck(0, cam21a, look21a, 64, "linear"),
-                    ck("end", cam21b, look21b, 62.5, "linear")],
+            "cam": [ck(0, cam21a, look21a, 60, "linear"),
+                    ck("end", cam21b, look21b, 59.4, "linear")],
         },
         compose={"see": [see_id("hero"), see_id("dad"),
-                         see_pt([g21[0], 0.85, g21[2]], "golem"),
+                         see_pt([g21[0], 0.9, g21[2]], "golem"),
                          see_pt([-4.5, 0.65, 2.02], "well_face"),
                          see_pt([-4.5, 3.15, 3.02], "well_roof"),
                          see_pt([-10.0, 1.45, 3.01], "ice_face")], "open": True},
@@ -1576,9 +1597,9 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 24 - In this town, even a snow golem gets to rest.
-    cam24a, look24a = [-4.6, 2.12, 13.5], [-8.45, 0.82, 5.5]
-    cam24b, look24b = [-4.15, 2.2, 14.3], [-8.4, 0.86, 5.5]
-    hero24, dad24, tk24 = [-8.2, 0, 6.55], [-10.2, 0, 6.55], [-8.1, 0, 7.7]
+    cam24a, look24a = [-7.6, 1.5, 11.8], [-9.5, 0.85, 5.9]
+    cam24b, look24b = [-7.58, 1.51, 11.72], [-9.5, 0.86, 5.9]
+    hero24, dad24 = [-8.95, 0, 6.6], [-10.35, 0, 6.6]
     sb.add_shot(
         "24", fit=False, cut=True, set_name=DA, subject="hero", shot="wide",
         card="dawn finale: the kid and dad watch over the sleeping snow golem in the quiet square, a warm glow and drifting Zzz, then a slow fade to black",
@@ -1587,16 +1608,12 @@ def build_autokey(proj_dir: Path) -> None:
                      "look": [-10.0, 0.5, 6.1]},
             "dad": {"at": dad24, "facing": vf(dad24, cam24a, [-10.0, 0.5, 6.1]),
                     "look": [-10.0, 0.5, 6.1]},
-            "town-kid": {"at": tk24, "facing": vf(tk24, cam24a, [-10.0, 0.5, 6.1]),
-                         "look": [-10.0, 0.5, 6.1]},
         },
         acts={
             "hero": [act("sit", 0, len=999, ein=12), act("expr", 6, expr="happy"),
                      act("nod", 10, len=16)],
             "dad": [act("armsCrossed", 0, len=999), act("expr", 0, expr="happy"),
                     act("nod", 18, len=16)],
-            "town-kid": [act("handsBehindBack", 0, len=999), act("expr", 4, expr="happy"),
-                         act("bounce", 26, len=30, n=2, every=13, hop=0.08)],
         },
         raw={
             "sky": DAWN_SKY,
@@ -1609,10 +1626,10 @@ def build_autokey(proj_dir: Path) -> None:
                 burst(30, [-10.0, 0.72, 6.0], WARM, 10, 0.6, 0.05),
             ],
             "fadeBlack": [[0, 0.0], ["end-18", 0.0], ["end", 1.0]],
-            "cam": [ck(0, cam24a, look24a, 60, "linear"),
-                    ck("end", cam24b, look24b, 63, "linear")],
+            "cam": [ck(0, cam24a, look24a, 50, "linear"),
+                    ck("end", cam24b, look24b, 49.6, "linear")],
         },
-        compose={"see": [see_id("hero"), see_id("dad"), see_id("town-kid"),
+        compose={"see": [see_id("hero"), see_id("dad"),
                          see_pt([-10.0, 0.45, 5.9], "sleeping_golem")], "open": True},
     )
 
