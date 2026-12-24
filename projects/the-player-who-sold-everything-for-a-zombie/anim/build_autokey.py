@@ -952,7 +952,8 @@ def build_autokey(proj_dir: Path) -> None:
             "sam": [
                 {"kind": "expr", "f": 0, "expr": "worried"},
                 {"kind": "hold", "f": 0, "len": 9999, "side": "r", "item": "splash_potion"},
-                {"kind": "lookHands", "f": 7, "len": 18},
+                {"kind": "patChest", "f": 7, "len": 18, "side": "r", "n": 1},
+                {"kind": "headDrop", "f": 7, "len": 18},
                 {"kind": "lookUp", "f": 31, "len": 16},
                 {"kind": "expr", "f": 39, "expr": "sad"},
             ],
@@ -1214,10 +1215,10 @@ def build_autokey(proj_dir: Path) -> None:
 
     # ================================================================ 23 Sam closed his fist around the weakness potion
     sam23_keys = [
-        {"f": 0, "at": [4.25, 0.0, 5.6], "facing": 155.2, "gait": "walk"},
-        {"f": 20, "at": [3.95, 0.0, 4.95], "facing": 155.2, "gait": "walk"},
-        {"f": 24, "at": [3.95, 0.0, 4.95], "facing": -22.0, "gait": "idle"},
-        {"f": 58, "at": [3.95, 0.0, 4.95], "facing": -22.0, "gait": "idle"},
+        {"f": 0, "at": [3.72, 0.0, 4.5], "facing": -22.0, "gait": "walk"},
+        {"f": 16, "at": [4.1, 0.0, 5.3], "facing": -22.0, "gait": "walk"},
+        {"f": 20, "at": [4.22, 0.0, 5.55], "facing": -22.0, "gait": "idle"},
+        {"f": 58, "at": [4.22, 0.0, 5.55], "facing": -22.0, "gait": "idle"},
     ]
     sb.add_shot(
         "23",
@@ -1235,7 +1236,7 @@ def build_autokey(proj_dir: Path) -> None:
             "sam": [
                 {"kind": "expr", "f": 0, "expr": "worried"},
                 {"kind": "hold", "f": 0, "len": 9999, "side": "r", "item": "splash_potion"},
-                {"kind": "lookHands", "f": 4, "len": 18},
+                {"kind": "patChest", "f": 2, "len": 14, "side": "r", "n": 1},
                 {"kind": "expr", "f": 18, "expr": "determined"},
                 {"kind": "nod", "f": 26, "n": 1},
                 {"kind": "lookUp", "f": 34, "len": 18},
@@ -1268,13 +1269,13 @@ def build_autokey(proj_dir: Path) -> None:
         {"f": 3, "at": [3.55, 0.0, 3.0], "facing": 0.0, "gait": "idle"},
         {"f": 5, "at": [3.55, 0.0, 3.55], "facing": 0.0, "gait": "run"},
         {"f": 9, "at": [3.52, 0.0, 4.35], "facing": 0.0, "gait": "run"},
-        {"f": 11, "at": [3.35, 0.0, 4.62], "facing": 60.0, "gait": "run"},
-        {"f": 13, "at": [2.9, 0.0, 4.75], "facing": 86.0, "gait": "run"},
-        {"f": 19, "at": [2.15, 0.0, 4.79], "facing": 90.0, "gait": "run"},
-        {"f": 23, "at": [1.72, 0.0, 4.79], "facing": 95.0, "gait": "run"},
-        {"f": 26, "at": [1.62, 0.0, 4.76], "facing": 180.0, "gait": "idle"},
-        {"f": 27, "at": [1.62, 0.0, 4.76], "facing": 180.0, "gait": "idle"},
-        {"f": 89, "at": [1.62, 0.0, 4.76], "facing": 180.0, "gait": "idle"},
+        {"f": 11, "at": [3.38, 0.0, 4.62], "facing": 60.0, "gait": "run"},
+        {"f": 14, "at": [3.24, 0.0, 4.74], "facing": 86.0, "gait": "run"},
+        {"f": 20, "at": [3.10, 0.0, 4.79], "facing": 90.0, "gait": "run"},
+        {"f": 24, "at": [3.02, 0.0, 4.79], "facing": 90.0, "gait": "run"},
+        {"f": 28, "at": [2.98, 0.0, 4.79], "facing": 90.0, "gait": "run"},
+        {"f": 36, "at": [2.98, 0.18, 4.79], "facing": 90.0, "gait": "idle"},
+        {"f": 89, "at": [2.98, 0.18, 4.79], "facing": 90.0, "gait": "idle"},
     ]
     POTION = ["#c084fc", "#a855f7", "#f0abfc", "#e9d5ff", "#ffffff"]
     sb.add_shot(
@@ -1292,7 +1293,8 @@ def build_autokey(proj_dir: Path) -> None:
         acts={
             "sam": [
                 {"kind": "expr", "f": 0, "expr": "determined"},
-                {"kind": "kneel", "f": 28, "len": 9999},
+                {"kind": "hold", "f": 0, "len": 43, "side": "r", "item": "splash_potion"},
+                {"kind": "trip", "f": 28, "len": 9999},
                 {"kind": "expr", "f": 43, "expr": "shock"},
                 {"kind": "expr", "f": 72, "expr": "sad"},
             ],
@@ -1304,25 +1306,26 @@ def build_autokey(proj_dir: Path) -> None:
             ],
             "golem": [
                 {"kind": "expr", "f": 0, "expr": "angry"},
-                {"kind": "point", "f": 6, "len": 30, "target": [1.62, 1.3, 4.6]},
+                {"kind": "point", "f": 6, "len": 30, "target": [2.0, 0.6, 4.78]},
                 {"kind": "expr", "f": 63, "expr": "shock"},
             ],
         },
         props=[held_prop("splash-potion", "splash_potion", "sam")],
         raw={
+            "tags": ["airborne:sam@28-77"],
             "held": {"sam": [{"f": 0, "item": "splash-potion"}, {"f": 43, "item": None}]},
             "items": [
-                {"item": "splash_potion", "f": 43, "from": [1.66, 1.28, 4.32], "land": [1.55, 1.12, 2.72],
-                 "toss": 20, "arc": 0.55, "spin": 4, "until": 63},
-                {"item": "golden_apple", "f": 43, "from": [1.64, 1.30, 4.32], "land": [1.4, 0.12, 2.7],
-                 "toss": 22, "arc": 1.25, "spin": 5},
+                {"item": "splash_potion", "f": 43, "from": [1.45, 0.12, 4.55], "land": [1.55, 1.12, 2.72],
+                 "toss": 20, "arc": 0.8, "spin": 4, "until": 63},
+                {"item": "golden_apple", "f": 43, "from": [1.45, 0.12, 4.55], "land": [1.4, 0.12, 2.7],
+                 "toss": 22, "arc": 1.35, "spin": 5},
             ],
             "shake": [{"f": 28, "len": 6, "amp": 0.05}],
             "bursts": [
                 burst(63, [1.55, 1.25, 2.72], POTION, n=16, speed=0.85),
                 burst(65, [1.4, 0.14, 2.7], GOLDS, n=8, speed=0.55),
             ],
-            "cam": [cam_key(0, [3.7, 1.85, 11.0], [2.87, 1.05, 3.0], 58)],
+            "cam": [cam_key(0, [3.15, 2.0, 12.6], [2.15, 1.0, 3.0], 62)],
         },
         compose={"open": False, "see": [
             see_fig("sam", 0, "end"),

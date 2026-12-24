@@ -107,3 +107,16 @@ Sam, a generous player on a survival server, sells every diamond he owns to buy 
   - Shots 27/28 (1645/1685/1720/1750): King and golem react, turn, and march out; no stray bursts.
   - Shot 29 (frames ~1900+ from Tester): board flips to gold OPEN, cured Mr. Wren beside Sam waving, single gold burst at f53, Subscribe CTA.
 - **Honest limits:** Qwen's independent vision critique did not run, so this is an agent self-audit against `standards/FINAL_QUALITY_ASSURANCE.md`; all changed shots were checked in Tester frames and the 29-shot gate/smoke gate passed.
+
+## Round 4 — Held-prop & trip review fixes (HTML only, NOT rendered)
+- **Shot 17 (Sam held it tight):** replaced `lookHands` with `patChest` (side r, f7 len18) + `headDrop` (f7 len18), keeping `hold splash_potion` for the full shot. The potion now stays visibly pressed at Sam's chest / in his hand while he looks down and then up at Mr. Wren; verified in standalone Tester at frames 899/907/919/934.
+- **Shot 19 (lantern):** verified in the rebuilt Tester HTML — Sam sits beside the cage holding the glowing lantern clearly in his right hand through the shot (frames 1035–1107; checked 1050/1085). No change needed.
+- **Shot 23 (fist around weakness potion):** Sam now walks toward camera facing -22° while holding the weakness potion in his right hand, pauses at chest-press (`patChest` f2 len14), then turns determined/nods/looks up. Removed `lookHands` which had detached the bottle visually. Verified frames 1329/1335/1349/1360.
+- **Shot 24 (real trip, not kneel):** replaced `kneel` with the engine `trip` act at f28 (`len=9999`), with Sam tripping mid-run toward the cage so he pitches forward flat face-down on the pavement (visible in frame; small y-lift key + `airborne:sam@28-77` gate tag keeps the body resting on the pavement instead of sinking). Camera widened/shifted left (`[3.15,2.0,12.6]` look `[2.15,1.0,3.0]`, fov 62) so the whole fallen body, cage, Mr. Wren, and golem remain in frame. `hold splash_potion` f0–42 keeps the potion visibly in his hand while running/falling; at f43 the potion and golden apple fly from his fallen hand to Mr. Wren; purple potion splash at f63 and apple burst at f65 kept. Verified frames 1410/1417/1424/1428/1440/1460.
+- **No render performed:** shipped MP4 in Downloads remains round 3; fixed standalone HTML copied to Desktop `subq-film-4` for owner review only. Waiting for approval before any selective render/splice.
+
+### Round 4 Verification
+- `python3 scripts/stage_composition.py the-player-who-sold-everything-for-a-zombie`: **0 FAIL, 43 WARN → PASS** (preflight 0 FAIL, 1 WARN narration [26]).
+- `python3 scripts/mccheck/sets.py the-player-who-sold-everything-for-a-zombie --brief`: 0 FAIL, 0 WARN.
+- `python3 scripts/test_direction.py`: 181 passed, 0 failed. `npm run typecheck`: passed.
+- Rebuilt standalone Tester HTML (`7355.8 KB`); 171 Tester warnings are all raw-preview benign (unknown extra actions `tag`/`lookHands`/`tap`/`knock`/`thumbsUp`, keys outside shot, missing `oak_slab`/`potted_poppy` textures) — no ERRORS.
