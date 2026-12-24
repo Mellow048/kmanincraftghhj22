@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import director_contract as dc  # noqa: E402  (the DIRECTOR-CONTRACT tunables + shared helpers)
+import reference_gate  # noqa: E402  (6-reference baseline + PLAN.md + anti-slop gate)
 from safecraft import CANONICAL_ACTS  # noqa: E402  (the act vocabulary's single source of truth)
 
 
@@ -293,12 +294,30 @@ _MONTAGE_RE = re.compile(r"\b(?:all\s+day(?:\s+long)?|every\s+day|day\s+after\s+
 _PICKUP_IDIOM_RE = re.compile(
     r"\b(?:took|takes|taking|take)\s+(?:(?:a|an|the|one|two|three|another|his|her|my|our|their|its|deep|quick|short|long|last|first|small|big|single)\s+)?"
     r"(?:breath|look|breaks?|seats?|place|steps?|turns?|nap|shower|chances?|care|time|walk|rest|note|photos?|pictures?|bow|off|over)\b"
+    # "I took him to the pit" escorts a person; it is not a grab. The object here is a pronoun and
+    # the verb is a motion verb, so no pickup happened and none should be demanded.
+    r"|\b(?:took|takes|taking|take)\s+(?:him|her|them|us|me|it)\s+"
+    r"(?:to|out|into|back|up|down|home|over|across|along|round|around|through)\b"
+    # "I pulled my knees in" / "she tucked her arms" is a body curl on the actor's own frame,
+    # not an object being lifted. No prop changes hands, so the pickup guard must not fire.
+    r"|\b(?:pulled|pulls|pulling|tucked|tucks|tucking|hugged|hugs|hugging|wrapped|wraps|wrapping"
+    r"|drew|draws|drawing|clutched|clutches|clutching)\s+"
+    r"(?:(?:my|his|her|their|our|your|its)\s+)?"
+    r"(?:knees?|legs?|arms?|hands?|chest|coat|collar|hood|blanket|jacket|sweater|elbows?|feet|toes?|shins?)\b"
 )
 _PAST_TIME_AFTER_RE = re.compile(
     r"\b(?:in\s+(?:the\s+)?(?:spring|summer|autumn|fall|past)|last\s+(?:year|week|month|winter|summer|spring|autumn|fall|time)|years?\s+ago|long\s+ago|once)\b"
 )
 _HANDOFF_IDIOM_TAIL_RE = re.compile(
     r"\b(?:a\s+(?:small\s+|little\s+|quick\s+|big\s+|tiny\s+)?(?:wave|smile|laugh|sigh|nod|shrug|shout|glance|look|hug|kiss|cheer)|thumbs\s+up)\b"
+    # "her hand over her mouth" is a gesture on her own body, not an object changing hands.
+    r"|\bover\s+(?:his|her|my|your|their|our)\s+(?:mouth|face|eyes|ear|ears|head|hair|chest|heart|shoulder|lap|knee|knees)\b"
+)
+# A bare "hand"/"hands" that is followed by nothing to receive (a shake, a tremble, a full stop)
+# describes the actor's own body. "She handed him the bread" still has a receiver and still fails.
+_HANDOFF_BODY_GESTURE_RE = re.compile(
+    r"^\s*(?:[.,;:!?]|$|(?:shak|trembl|clench|clutch|wring|open|shut|out\b|up\b|down\b|still\b|empty\b))",
+    re.I,
 )
 
 
@@ -335,6 +354,8 @@ def _cue_promise_matches(clow: str) -> list[re.Match]:
         if m.group(0) in ("took", "takes") and STEP_PHRASE_RE.search(clow[m.start():m.start() + 24]):
             continue
         if m.group(0) in ("took", "takes") and _past_time_ref(clow, m.end()):
+            continue
+        if m.group(0) in ("took", "takes", "taking", "take") and _PICKUP_IDIOM_RE.match(clow[m.start():m.start() + 70]):
             continue
         out.append(m)
     return out
@@ -758,13 +779,13 @@ def _extract_shot_events(sspec: dict, sid: str, shot_bounds: dict | None,
                 if "hidden" not in k:
                     continue
                 f = rf(k.get("f", 0), 0)
-                pkeys.append((0 if f is None else int(f), idx, bool(k.get("hidden"))))
-            pkeys.sort(key=lambda x: (x[0], x[1]))
+                pkeys.append((f, idx, bool(k.get("hidden"))))
+            pkeys.sort(key=lambda x: (x[0] is None, x[0] if x[0] is not None else 0, x[1]))
             if not pkeys:
                 continue
             prev_h = bool((static or {}).get("hidden", False))
             for f, _, h in pkeys:
-                if f <= 0:
+                if f is not None and f <= 0:
                     prev_h = h
                     continue
                 if h != prev_h:
@@ -780,13 +801,13 @@ def _extract_shot_events(sspec: dict, sid: str, shot_bounds: dict | None,
                 if not isinstance(k, dict) or "hidden" not in k:
                     continue
                 f = rf(k.get("f", 0), 0)
-                pkeys.append((0 if f is None else int(f), idx, bool(k.get("hidden"))))
-            pkeys.sort(key=lambda x: (x[0], x[1]))
+                pkeys.append((f, idx, bool(k.get("hidden"))))
+            pkeys.sort(key=lambda x: (x[0] is None, x[0] if x[0] is not None else 0, x[1]))
             if not pkeys:
                 continue
             prev_h = bool(fv.get("hidden", False))
             for f, _, h in pkeys:
-                if f <= 0:
+                if f is not None and f <= 0:
                     prev_h = h
                     continue
                 if h != prev_h:
@@ -1360,13 +1381,25 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
     # hidden / gone is a promise the frame must keep. Flag the cue list up front so the mismatch is
     # visible before anyone reaches the shot code (the autokey side below enforces the animation).
     promise_cues: list[str] = []
+    promise_shots = _ak_pre.get("shots") if isinstance(_ak_pre.get("shots"), dict) else {}
     for cid, txt in cues.items():
         low = txt.lower()
         _take = re.search(r"\b(?:stole|steals|stolen|missing|gone|vanished|disappeared|hid|hides|took|takes)\b", low)
         # "took one step" / "take a step" is locomotion (the walk guards prove it), not a theft.
         _step = _take and STEP_PHRASE_RE.search(low[_take.start():_take.start() + 24])
         if _take and not _step and not re.search(r"\b(?:no|never|nobody|nothing|wasn't)\b", low):
-            promise_cues.append(f"[{cid}]")
+            # A promise only needs flagging when the frame does not already keep it. Reuse the same
+            # evidence the shot-level lock accepts (real prop / held item / transfer act) so a cue
+            # whose shot animates the change is not warned about twice.
+            _prom_spec = (promise_shots.get(str(cid)) or {}) if isinstance(promise_shots, dict) else {}
+            _prom_acts = {str(a.get("kind")) for lst in (_prom_spec.get("acts") or {}).values() for a in (lst or [])}
+            _prom_vis = bool(
+                _prom_spec.get("props")
+                or any((_prom_spec.get("raw") or {}).get(k) for k in ("held", "items", "armor", "boots", "blockProps", "eggs", "volley"))
+                or (_prom_acts & {"reach", "present", "carry", "hold", "potionThrow", "throw", "patChest", "pose", "drop"})
+            )
+            if not _prom_vis:
+                promise_cues.append(f"[{cid}]")
     if promise_cues:
         warn(
             f"narration {', '.join(promise_cues)} promises a physical change (stolen/taken/hidden/missing) "
@@ -2560,6 +2593,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                             )
                         break
 
+                _ev_bundle = {}
                 if is_v3:
                     _ev_bundle = _extract_shot_events(sspec, sid, shot_bounds, word_frames, staged=False)
                     _change_events = _ev_bundle["events"]
@@ -2610,9 +2644,11 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         if NEGATION_LOOKBACK_RE.search(clow[:_pm.start()]):
                             continue
                         _after = clow[_pm.end():_pm.end() + 50]
-                        if re.match(r"\s+up", _after) or _HANDOFF_IDIOM_TAIL_RE.search(_after):
+                        if re.match(r"\s+up\b", _after) or _HANDOFF_IDIOM_TAIL_RE.search(_after):
                             continue
-                        if _pm.group(0).lower().startswith("pass") and re.match(r"\s+(?:by|through|along|on|over|into|away)", _after):
+                        if _pm.group(0).lower() in ("hand", "hands") and _HANDOFF_BODY_GESTURE_RE.match(_after):
+                            continue
+                        if _pm.group(0).lower().startswith("pass") and re.match(r"\s+(?:by|through|along|on|over|into|away)\b", _after):
                             continue
                         _pwf = _word_frame_for_match(sid, cues[sid], _pm.start(), shot_bounds, word_frames)
                         if not _ho_events:
@@ -2670,6 +2706,9 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                                 )
 
                 _m_ok = OTHER_KID_FLASHBACK_RE.search(clow)
+                # "I'm the new kid here" identifies the hero himself; no second child is on screen.
+                if _m_ok and re.search(r"\b(?:i'm|i\s+am|we're|we\s+are)\s+$", clow[: _m_ok.start()]):
+                    _m_ok = None
                 if _m_ok and figs:
                     _active_fids = {fid for fid, fv in figs.items() if not (fv or {}).get("hidden")}
                     if main_hero_id and main_hero_id in _active_fids:
@@ -2689,10 +2728,25 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     # "took one step" / "take a step" is walking, not taking an object.
                     if STEP_PHRASE_RE.search(clow[m_tk.start():m_tk.start() + 24]):
                         continue
+                    # "I took him to the pit" escorts a person. The verb is motion, the object is a
+                    # pronoun, and no grab is being described, so this is not a take-object beat.
+                    # The idiom list applies to every take-verb, not just "took": "pulled my knees in"
+                    # and "wrapped her arms" are body curls on the actor's own frame, not grabs.
+                    if _PICKUP_IDIOM_RE.match(clow[m_tk.start():m_tk.start() + 70]):
+                        continue
+                    # A figure that hides, vanishes or drops out of frame IS a visible state change:
+                    # the law is "the frame shows the words", not "the frame shows a prop".
+                    _fig_change = any(
+                        isinstance(e.get("kind"), str)
+                        and e.get("kind") in ("figure_hidden", "figure_poof", "item_vanish", "prop_hidden",
+                                              "prop_move", "blockprop_hidden", "wave", "blockprop_move")
+                        for e in (_ev_bundle.get("events") or [])
+                    )
                     has_take_vis = bool(
                         sspec.get("props")
                         or any(raw.get(k) for k in ("held", "items", "armor", "boots", "fxProps", "blockProps", "eggs", "volley", "chests", "doors", "blockfx"))
                         or (all_act_kinds & {"reach", "present", "carry", "hold", "throw", "potionThrow", "place", "pickup", "open_chest", "open_door", "tap", "mine", "knock", "press"})
+                        or _fig_change
                     )
                     if not has_take_vis:
                         enforce(f"autokey shot {sid}: narration says '{m_tk.group(0)}' but nothing on screen picks up / moves / opens anything — animate the interaction (actions=[...], props, held, items, reach)")
@@ -3386,6 +3440,16 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 f"staged BACK_SHOT_SPAM — {len(staged_rear_shots)}/{len(ordered_staged)} staged shots ({staged_rear_shots}) look at characters' backs! "
                 "Cut more frontal three_quarter, two_shot, low_angle, hero angles."
             )
+
+    _rg_fails, _rg_warns = reference_gate.check_reference_compliance(
+        proj,
+        strict_flag=strict_flag,
+        fw_ver=fw_ver,
+        cues=cues,
+        ak=_ak_pre,
+    )
+    fails.extend(_rg_fails)
+    warns.extend(_rg_warns)
 
     return fails, warns
 

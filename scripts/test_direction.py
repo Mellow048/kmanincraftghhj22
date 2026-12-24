@@ -2029,6 +2029,30 @@ def fixture_beatkit_and_gate_text_clip(tmp: Path) -> None:
     film = beatkit.load_story_py(proj / "story.py")
     errs, warns = beatkit.compile_film(film, proj, register=False, run_builders=True)
     _report("beatkit_template_compiles_cleanly", not errs and not warns, f"errs={errs} warns={warns}")
+    unfilled_fails, _ = pf.check_project(proj, strict_flag=True, pre_stage=True)
+    _report(
+        "beatkit_template_blocks_unfilled_plan_before_edit",
+        any("PLAN_UNFILLED_PLACEHOLDER" in f for f in unfilled_fails)
+        and any("REFERENCE_STUDY_THIN" in f for f in unfilled_fails),
+        f"unfilled_fails={unfilled_fails}",
+    )
+    (proj / "PLAN.md").write_text(
+        "# Episode Plan — In This Town, Our Iron Golem Only Guards One House\n\n"
+        "## 1. Story Snapshot\n"
+        "- **One-line premise:** A kid guards a crooked house beside a lonely iron golem.\n"
+        "- **Setup -> Payoff:**\n"
+        "  1. Bread shared early -> town shares bread back at sunrise.\n"
+        "  2. Golem watches the door alone -> kid returns to stand guard beside him.\n\n"
+        "## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/`: Borrowed 5-beat handoff and upright bright hero props.\n"
+        "- `topics/in-this-town/reference/monster-village-part-1/`: Borrowed bright daylight opening hook and distinct village/porch zones.\n\n"
+        "## 3. 6-Point Baseline Scorecard\n"
+        "Total: 6/6\n\n"
+        "## 4. 7-Step Key-Verb Action Plan\n"
+        "- handoff bread: standing with loaf -> friend looks over -> reach forward -> walk close -> pass on word -> friend smiles -> bread stays held.\n\n"
+        "## 5. Burst Allowlist\n- none\n",
+        encoding="utf-8",
+    )
     fails, pwarns = pf.check_project(proj, strict_flag=True, pre_stage=True)
     _report("beatkit_template_passes_preflight_strict", not fails and not pwarns, f"fails={fails} warns={pwarns}")
 
@@ -2832,6 +2856,14 @@ def fixture_round3_fixes(tmp: Path) -> None:
     )
     proj_r = tmp / "projects" / "prev-reface-e2e"
     p_errs, p_warns = beatkit.compile_film(prev_film, proj_r, register=False, run_builders=True)
+    (proj_r / "PLAN.md").write_text(
+        "# Plan\n## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/`: Applied upright prop handoffs and framing variety.\n"
+        "- `topics/in-this-town/reference/monster-village-part-1/`: Applied daylight hook and clear location changes.\n"
+        "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
+        "## 4. 7-Step Key-Verb Action Plan\n- handoff: hold prop -> look over -> reach -> contact -> switch -> react -> keep held.\n",
+        encoding="utf-8",
+    )
     orig_root = preflight.ROOT
     preflight.ROOT = tmp
     try:
@@ -3034,6 +3066,14 @@ def fixture_round4_review_fixes(tmp: Path) -> None:
     )
     proj_c = tmp / "projects" / "chest-jump-e2e"
     ce, _ = beatkit.compile_film(chest_film, proj_c, register=False, run_builders=True)
+    (proj_c / "PLAN.md").write_text(
+        "# Plan\n## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/`: Applied open-air chest action and persistent open lid state.\n"
+        "- `topics/in-this-town/reference/creeper-parents/`: Applied physical motion and clear two-zone pacing.\n"
+        "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
+        "## 4. 7-Step Key-Verb Action Plan\n- open chest: approach -> crouch -> reach lid -> flip open -> peek inside -> react -> lid stays open.\n",
+        encoding="utf-8",
+    )
     orig_root = preflight.ROOT
     preflight.ROOT = tmp
     try:
@@ -3573,6 +3613,14 @@ def fixture_framework_anti_mismatch_upgrades(tmp: Path) -> None:
     )
     proj_tp = tmp / "projects" / "town-porch-props-e2e"
     tp_errs, _ = beatkit.compile_film(tp_film, proj_tp, register=False, run_builders=True)
+    (proj_tp / "PLAN.md").write_text(
+        "# Plan\n## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/`: Applied upright props at table/door/bell stations.\n"
+        "- `topics/in-this-town/reference/gary-overslept/`: Applied crisp station-to-station prop readability.\n"
+        "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
+        "## 4. 7-Step Key-Verb Action Plan\n- wave friend: stand porch -> turn head -> raise arm -> swing wave -> friend smiles -> arm lowers.\n",
+        encoding="utf-8",
+    )
     tp_ak = json.loads((proj_tp / "anim" / "autokey.json").read_text(encoding="utf-8"))
     tp_spots = json.loads((proj_tp / "sets" / "spots.json").read_text(encoding="utf-8"))["porch"]
     tp_table = tp_spots["table_top"]
@@ -4032,6 +4080,101 @@ def fixture_round3_setup_payoff_and_pickup(tmp: Path) -> None:
     )
 
 
+def fixture_reference_gate_remaster(tmp: Path) -> None:
+    """Verify 6-reference baseline enforcement in reference_gate.py, nim_critic.py, AGENTS.md, and scaffolds."""
+    import reference_gate as rg
+    import nim_critic as nc
+
+    base_plan = (
+        "# Episode Plan — Test\n\n"
+        "## 1. Story Snapshot\n"
+        "- **One-line premise:** A skeleton returns a lost bell to a piglin guard.\n"
+        "- **Setup -> Payoff:**\n"
+        "  1. Cracked bell at cave mouth -> rung at sunrise tower.\n"
+        "  2. Guard ignores hero -> guard drops shield and waves.\n\n"
+        "## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/`: Applied 7-step verb decomposition and upright held prop readability.\n"
+        "- `topics/in-this-town/reference/creeper-parents/`: Applied real vanilla mob traits with bright daylight opening hook.\n\n"
+        "## 3. 6-Point Baseline Scorecard\n"
+        "Score: 6/6\n\n"
+        "## 4. 7-Step Key-Verb Action Plan\n"
+        "- ring bell: holding mallet -> hears alarm -> windup shoulder -> swing forward -> clang on word -> guards turn -> bell keeps swaying.\n\n"
+        "## 5. Burst Allowlist\n- shot 12: bell chime gold spark\n"
+    )
+    two_zone_shots = {
+        f"{i:02d}": {"set": "cave-night" if i <= 6 else "village-dawn", "raw": {}}
+        for i in range(1, 13)
+    }
+    good_proj = tmp / "rg-good"
+    (good_proj / "anim").mkdir(parents=True, exist_ok=True)
+    (good_proj / "PLAN.md").write_text(base_plan, encoding="utf-8")
+    (good_proj / "narration.md").write_text("[01] In this town, the skeleton carried a cracked bell to the gate.\n", encoding="utf-8")
+    (good_proj / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4}), encoding="utf-8")
+    (good_proj / "anim" / "autokey.json").write_text(
+        json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "skeleton"}}, "shots": two_zone_shots}),
+        encoding="utf-8",
+    )
+    gf, gw = rg.check_reference_compliance(good_proj, strict_flag=True)
+    _report("reference_gate_accepts_valid_fw4_project", not gf and not gw, f"fails={gf} warns={gw}")
+
+    bad_proj = tmp / "rg-bad"
+    (bad_proj / "anim").mkdir(parents=True, exist_ok=True)
+    (bad_proj / "PLAN.md").write_text(
+        "# Plan\n"
+        "- **One-line premise:** (concrete character + obstacle)\n"
+        "## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/nobody-can-touch-me/`: borrowed camera stuff\n"
+        "The snow golem is a staged box-prop (the engine has no snow-golem actor).\n",
+        encoding="utf-8",
+    )
+    (bad_proj / "narration.md").write_text(
+        "[01] The snow golem works all summer.\n"
+        "[02] I sewed him a wool suit with a measuring tape.\n"
+        "[03] The books were screaming. The cat had opinions.\n"
+        "[04] I found a creeper, arms out to a scarecrow.\n",
+        encoding="utf-8",
+    )
+    reskin_shots = {
+        f"{i:02d}": {"set": ["square-day", "square-night", "square-dawn"][i % 3], "raw": {"bursts": [{"f": 2, "at": [0, 1, 0], "colors": ["#fff"]}] * 3}}
+        for i in range(1, 13)
+    }
+    (bad_proj / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4}), encoding="utf-8")
+    (bad_proj / "anim" / "autokey.json").write_text(
+        json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player"}, "c": {"mob": "creeper"}}, "shots": reskin_shots}),
+        encoding="utf-8",
+    )
+    bf, _ = rg.check_reference_compliance(bad_proj, strict_flag=True)
+    codes = ("PLAN_UNFILLED_PLACEHOLDER", "REFERENCE_FOLDER_INVALID", "REFERENCE_STUDY_THIN",
+             "SCORECARD_MISSING", "ACTION_PLAN_MISSING", "SINGLE_BASE_ZONE", "BOX_PROP_FAKE_MOB",
+             "UNBUILT_HERO_MOB", "UNSTAGEABLE_PROP", "LEVEL_ZERO_PROSE", "ANATOMY_HALLUCINATION", "BURST_SPAM")
+    missing_codes = [c for c in codes if not any(c in line for line in bf)]
+    _report("reference_gate_catches_all_dec23_failure_modes", not missing_codes, f"missing={missing_codes} fails={bf}")
+
+    ref_text, ref_files = nc._reference_context()
+    _report(
+        "critic_loads_all_six_reference_docs_incl_handbook_and_gary",
+        any("REFERENCE_BASELINE_CARD.md" in f for f in ref_files)
+        and any("MAKING_A_VIDEO_THAT_IS_NOT_BORING.md" in f for f in ref_files)
+        and any("gary-overslept/ANALYSIS.md" in f for f in ref_files)
+        and "7-Step Action Decomposition" in ref_text,
+        f"files={ref_files} chars={len(ref_text)}",
+    )
+
+    agents_txt = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    ref_readme = (ROOT / "topics/in-this-town/reference/README.md").read_text(encoding="utf-8")
+    real_folders = rg.available_reference_folders()
+    _report(
+        "docs_link_real_reference_folders_no_ghost_links",
+        "topics/in-this-town/reference/" in agents_txt
+        and "MAKING_A_VIDEO_THAT_IS_NOT_BORING.md" in agents_txt
+        and "REFERENCE_BASELINE_CARD.md" in agents_txt
+        and "nobody-can-touch-me" not in ref_readme
+        and all(f in ref_readme for f in real_folders)
+        and len(real_folders) >= 6,
+        f"real_folders={sorted(real_folders)}",
+    )
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -4069,7 +4212,8 @@ def main() -> int:
                    fixture_round3_fixes,
                    fixture_round4_review_fixes,
                    fixture_framework_anti_mismatch_upgrades,
-                   fixture_round3_setup_payoff_and_pickup):
+                   fixture_round3_setup_payoff_and_pickup,
+                   fixture_reference_gate_remaster):
             try:
                 fn(tmp)
             except Exception:

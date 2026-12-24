@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import TOPIC_CONFIGS  # noqa: E402
+import reference_gate  # noqa: E402
 
 TEMPLATE_SCRIPTS = {
     "in-this-town": [
@@ -335,7 +336,7 @@ def main() -> int:
     proj_cfg = {
         "slug": slug,
         "topic": args.topic,
-        "frameworkVersion": 3,
+        "frameworkVersion": 4,
         **({"width": int(cfg["width"]), "height": int(cfg["height"])} if "width" in cfg else {}),
         "stage": f"public/mc-preview/{slug}",
         "voice": "audio/vo.wav",
@@ -361,11 +362,12 @@ def main() -> int:
     subprocess.run([sys.executable, str(proj / "anim" / "build_autokey.py")], cwd=ROOT, check=True)
     register_in_root(cid, slug, width=int(cfg.get("width", 1080)), height=int(cfg.get("height", 1920)))
 
-    print(f"\nCreated projects/{slug}/ (topic={args.topic}, comp={cid})")
+    print(f"\nCreated projects/{slug}/ (topic={args.topic}, comp={cid}, frameworkVersion=4)")
+    print(reference_gate.format_reference_banner(slug))
     print("Next steps (laptop stays idle — NO local TTS/mix/smoke/render!):")
     if args.topic == "story-time":
         print(f"  0. Fetch verified photos/<=7s fair-use clips & subject skin via scripts/fetch_media.py into projects/{slug}/media/ (read topics/story-time/RESEARCH-AND-MEDIA.md!)")
-    print(f"  1. Fill projects/{slug}/PLAN.md FIRST (prevents 200k-context amnesia & keeps worker prompts tiny!)")
+    print(f"  1. Fill projects/{slug}/PLAN.md §§1-5 FIRST (Reference Study Ledger >=2 folders, Scorecard >=5/6, 7-step verb plan)")
     print(f"  2. Edit projects/{slug}/narration.md, sound.json, sets/build_sets.py & anim/build_autokey.py")
     print(f"  3. Check workers (optional, 0 RPM): python3 scripts/nim_worker.py --status")
     print(f"  4. Run static checks (re-run once after your final edit!):")

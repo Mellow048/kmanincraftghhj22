@@ -7,13 +7,18 @@
 - **Laptop stays idle (owner rule):** NEVER run local MP4 renders, Chromium `smoke_render.mjs`, TTS synthesis, or audio mixes on the laptop. Run only pure-Python checks (`preflight.py`, `test_direction.py`, `stage_composition.py`), `npm run typecheck`, `git`, and GitHub Actions (`render-chunked-tts.yml`).
 - **Default TTS is `edge-tts`** (`en-US-GuyNeural`, `--rate=+10%`, owner-preferred `2026-12-20`). `clone`/`kokoro` are opt-in explicit `--engine` backends only.
 - **Narration is the floor, NOT the storyboard.** Expand every key verb into anticipation → physical action → contact → follow-through → persistent state. NEVER substitute a standing pose, generic walk, teleport, or fake label for an actual physical action.
-- **Autonomous quality gate (self-critique first to save NIM RPM):** Never pause to ask *"is this good?"*. Judge every frame honestly against `standards/FINAL_QUALITY_ASSURANCE.md` and `references/`. **Qwen (`nim_critic.py`) shares the same `NVIDIA_API_KEY` pool as `nim_worker.py` (28 RPM/key hard cap under ~30–40 RPM)**, so during draft iteration use `audit_only=true` (skips Qwen automatically unless `run_qwen=true`; `skip_qwen=true` also works) and do **agent self-critique** first (`0` NIM RPM). Save Qwen for **one optional pre-final check** before final ship; if Qwen returns **`CRITIC_OFFLINE` (exit 4, HTTP 502/503/504)**, record the exact error and complete the **Offline Critic Self-Audit** in `review.md` instead of stalling.
+- **Autonomous quality gate (self-critique first to save NIM RPM):** Never pause to ask *"is this good?"*. Judge every frame honestly against `standards/FINAL_QUALITY_ASSURANCE.md`, [`docs/REFERENCE_BASELINE_CARD.md`](docs/REFERENCE_BASELINE_CARD.md), and [`topics/in-this-town/reference/`](topics/in-this-town/reference/README.md). **Qwen (`nim_critic.py`) shares the same `NVIDIA_API_KEY` pool as `nim_worker.py` (28 RPM/key hard cap under ~30–40 RPM)**, so during draft iteration use `audit_only=true` (skips Qwen automatically unless `run_qwen=true`; `skip_qwen=true` also works) and do **agent self-critique** first (`0` NIM RPM). Save Qwen for **one optional pre-final check** before final ship; if Qwen returns **`CRITIC_OFFLINE` (exit 4, HTTP 502/503/504)**, record the exact error and complete the **Offline Critic Self-Audit** in `review.md` instead of stalling.
 - **Protect secrets & keep-outs:** Never leak API keys (`.env` / GitHub secrets). Never commit untracked owner keep-out files (`GOAL.txt`, stray `thumbnails/*.png`). Never delete `projects/`, `topics/*/reference/`, `unfinished/`, or remote branches.
 
-## 2. Clean Reading Map (Read Only What Your Role Needs!)
+## 2. Mandatory Reading Map (Step 0 — Do NOT Skip!)
+0. **BEFORE writing ANY script or blocking ANY shot (enforced by `scripts/reference_gate.py` in `preflight.py` / `ship_check.py` / `ci_gate.py`):**
+   - [docs/REFERENCE_BASELINE_CARD.md](docs/REFERENCE_BASELINE_CARD.md) *(45-second cheat-card distilling ALL 6 reference hits — treat as minimum floor!)*
+   - [topics/in-this-town/reference/](topics/in-this-town/reference/README.md) *(MUST cite >= 2 real folders + borrowed craft lessons in `PLAN.md` -> `## 2. Reference Study Ledger`!)*
+   - [MAKING_A_VIDEO_THAT_IS_NOT_BORING.md](topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/MAKING_A_VIDEO_THAT_IS_NOT_BORING.md) *(Film #4 handbook: 7-step verb plan, Level 3–4 acting, phone test, 5-beat handoffs, burst allowlist, 21 bug logs)*
+   - [docs/AUTONOMOUS-BASELINE-GUIDE.md](docs/AUTONOMOUS-BASELINE-GUIDE.md) *(6-reference scorecard + no-babysitting loop)*
 1. **Before writing or editing ANY script:**
    - [standards/STORY_AND_SCRIPT_WRITING.md](standards/STORY_AND_SCRIPT_WRITING.md)
-   - [references/](references/) (pick ONE category: `InThisTown/`, `ServerLore/`, or `Explainer/`)
+   - [references/](references/) *(category rules: `InThisTown/`, `ServerLore/`, `Explainer/`)*
    - [memory/STORY_HISTORY.md](memory/STORY_HISTORY.md), [memory/USED_PREMISES.md](memory/USED_PREMISES.md), [memory/USED_ENDINGS.md](memory/USED_ENDINGS.md) *(prevent recycling plots across episodes!)*
 2. **Before blocking, animating, or setting cameras:**
    - [standards/NARRATION_VISUAL_ALIGNMENT.md](standards/NARRATION_VISUAL_ALIGNMENT.md)
@@ -28,7 +33,7 @@
 ## 3. Production Pipeline (`projects/<slug>/`) — Plan First, Fast & Amnesia-Proof
 See [productions/README.md](productions/README.md) for how episode workspace artifacts map onto existing `projects/<slug>/` files without duplication.
 
-0. **Plan First (`projects/<slug>/PLAN.md`):** Before coding or delegating, write/fill `PLAN.md` (scaffolded by `npm run beat -- new` / `npm run new`, or copy [templates/PLAN_TEMPLATE.md](templates/PLAN_TEMPLATE.md)). Put the premise, Frame-0 hook, cast/scenes, worker batch queue, and resume state on disk so **200k-context models never suffer amnesia** and workers don't need oral re-explaining. Re-read `PLAN.md` after any context compaction.
+0. **Plan & Reference Study First (`projects/<slug>/PLAN.md`, `frameworkVersion: 4`):** Before coding or delegating, fill ALL sections of `PLAN.md` (scaffolded by `npm run beat -- new` / `npm run new`, or [templates/PLAN_TEMPLATE.md](templates/PLAN_TEMPLATE.md)): Story Snapshot, **Reference Study Ledger (>= 2 real folders in `topics/in-this-town/reference/`)**, **6-Point Scorecard (>= 5/6)**, **7-Step Key-Verb Action Plan**, **Burst Allowlist**, and **>= 2 distinct base zones** (`square-day`/`square-night`/`square-dawn` = 1 zone!). `scripts/reference_gate.py` **FAILs** unfilled placeholders, fake mobs (`snow_golem` box-props), creeper arms, unbuilt wearables, single-zone reskins, and Level-0 prose. Re-read `PLAN.md` after any context compaction.
 1. Write/update `narration.md` & `sound.json` -> check `memory/` for originality. *(Prefer `npm run beat` / `story.py` ~60–120 lines instead of hand-coding 1,000+ raw coordinates!)*
 2. Build sets (`sets/build_sets.py`) & choreography (`anim/build_autokey.py`) -> register composition in `src/Root.tsx`.
 3. Run fast static checks locally *(fast models like Flash: fix, then **re-run once more** after your last edit so nothing slips through!)*:

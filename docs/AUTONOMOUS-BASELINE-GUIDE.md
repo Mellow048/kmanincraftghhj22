@@ -1,19 +1,21 @@
 # Autonomous Baseline & No-Babysitting Guide (`docs/AUTONOMOUS-BASELINE-GUIDE.md`)
 
-> **READ WITH [AGENTS.md](../AGENTS.md).** This is the single operating manual for making videos **at or above the 4-reference baseline** *autonomously* — without asking the user *"is this good?"*, without ignoring `nim_worker.py`, and without stalling forever when Qwen is offline.
+> **READ WITH [AGENTS.md](../AGENTS.md) & [REFERENCE_BASELINE_CARD.md](REFERENCE_BASELINE_CARD.md).** This is the single operating manual for making videos **at or above the 6-reference baseline** *autonomously* — without asking the user *"is this good?"*, without ignoring `topics/in-this-town/reference/` or `nim_worker.py`, and without stalling forever when Qwen is offline.
 
 ---
 
-## 1. The 4-Reference Baseline (Minimum Floor — Never Go Below!)
+## 1. The 6-Reference Baseline (Minimum Floor — Never Go Below!)
 
-| Reference | Owner-Reported Result | What You Must Match (Source Archived Locally!) |
+| Reference (`topics/in-this-town/reference/...`) | Owner-Reported Result | What You Must Match (Source Archived Locally!) |
 |---|---|---|
-| **[Monster Village P1](../topics/in-this-town/reference/monster-village-part-1/source/)** | **20k–24k views** | Human kid among friendly hostile mobs in daylight; clues planted naturally (sun, bread, lantern, sneeze, outward door bar); reframe changes meaning of an earlier image. |
-| **[Creeper Parents](../topics/in-this-town/reference/creeper-parents/source/)** | **20k–24k views** | Iconic mob gag in Frame 0 (`HELLO!` -> creepers flee cat); 3 funny physical tries; vanilla traits drive jokes + climax (fear of cats, hiss, no arms); shrinking table callback (9 -> 6 blocks). |
+| **[Monster Village P1](../topics/in-this-town/reference/monster-village-part-1/source/)** | **20k–24k views** | Human kid among friendly hostile mobs in daylight; new situation every ~8s; clues planted naturally (sun, bread, lantern, sneeze, outward door bar); reframe changes meaning of an earlier image. |
+| **[Creeper Parents](../topics/in-this-town/reference/creeper-parents/source/)** | **20k–24k views** | Iconic mob gag in Frame 0 (`HELLO!` -> creepers flee cat); 3 funny physical tries; **vanilla traits drive jokes + climax** (fear of cats, hiss, **no arms**); shrinking table callback (9 -> 6 blocks). |
 | **[Enderman Parents](../topics/in-this-town/reference/enderman-parents/source/)** | **20k–24k views** | Vertical scale contrast + single burning question (*never seen mum's face*); physical rules = obstacles (eye contact, pumpkins, rain, carrying blocks); silent reveal beat (`wait 0.7s`). |
 | **[Everyone Gets a Flower Except Me](../topics/in-this-town/reference/how-to-make-a-perfect-short-by-the-owner/source/)** | **71% stayed to watch / 2.5k views** | Earned causal arc: specific outsider -> tries -> costly visible rescue -> witness -> mask-off vulnerability -> freely given mercy -> public payoff. |
+| **[Gary overslept](../topics/in-this-town/reference/gary-overslept/ANALYSIS.md)** | **1.1M views** (text study) | `1.80s` median shot, bright Frame 0 (`145.4` luma), `-14 LUFS`, 8 interlocking setup→payoff callbacks, bespoke props, emotional question reversal. |
+| **[The Player Who Sold Everything For A Zombie](../topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/MAKING_A_VIDEO_THAT_IS_NOT_BORING.md)** | **Film #4 + Mandatory Handbook** | **7-step verb decomposition, Level 3–4 acting, phone test, upright tinted hero props, 5-beat handoffs, burst allowlist, 21 production failure logs** (`source/` included!). |
 
-> **Why we use ALL 4 as the baseline (not just Flower):** *Flower* earned **71% stayed to watch** with tight visual-to-word honesty and an earned arc, yet only reached **2.5k views** (owner-reported). The 3 hits reached **20k–24k** by pairing heart with an **immediately funny, iconic, mute-readable vanilla Minecraft mechanic** on Frame 0 (hypothesis, not a controlled experiment). **Never copy any film's plot** — borrow their *craft* and clear **both** bars: **Flower's retention/earned arc** + **the 3 hits' visual Minecraft-mechanic hook**.
+> **Why we use ALL 6 as the baseline (not just Flower):** *Flower* earned **71% stayed to watch** with tight visual-to-word honesty and an earned arc, yet only reached **2.5k views** (owner-reported). The 3 hits reached **20k–24k**, *Gary overslept* hit **1.1M**, and *Film #4* ships the exact engineering handbook (`MAKING_A_VIDEO_THAT_IS_NOT_BORING.md`). **Never copy any film's plot** — borrow their *craft* and clear **both** bars: **Flower's retention/earned arc** + **the hits' visual Minecraft-mechanic hook + Film #4's Level 3–4 staging**. Enforced mechanically by `scripts/reference_gate.py`.
 
 ---
 

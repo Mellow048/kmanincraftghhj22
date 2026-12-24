@@ -110,16 +110,22 @@ THINK FIRST, BRIEFLY (RPM DISCIPLINE):
 - Hard internal-reasoning limit: about 80-100 words total. Do NOT re-litigate, draft prose alternatives, or repeat evidence; once the verdict is clear, STOP thinking and output the strict JSON immediately.
 - Every call spends scarce shared NIM RPM (hard 28 RPM/key across roles, Qwen cap 25 RPM). Do not speculate or pad; never waste RPM on filler.
 
-REFERENCE FLOOR (non-negotiable):
-The reference is "In This Town, Everyone Gets a Flower Except Me" — a specific baby zombie villager among normal kids who is rejected, chooses to stay by covering his green skin in pig-farm mud, risks himself to lure and trap a zombie swarm when the golem cracks, is witnessed by the golem, has his mud washed off at maximum vulnerability, receives the planted flower as earned mercy, and wins public acceptance the next morning because the town SEES him on the golem's shoulder.
-The user message includes the canonical story standard (WHOLESOME-STORY-CRAFT.md), the owner's post-mortem, and the reference narration. Study them before judging.
+REFERENCE FLOOR (non-negotiable — ALL 6 bundles in topics/in-this-town/reference/):
+The floor is NOT just one film — it combines ALL 6 approved references included below:
+- docs/REFERENCE_BASELINE_CARD.md (compact 6-reference baseline card)
+- "In This Town, Everyone Gets a Flower Except Me" (71% stayed to watch: earned outsider -> costly rescue -> witnessed -> mud washed off at max vulnerability -> proportionate mercy -> homecoming)
+- "Monster Village Part 1", "Creeper Parents" (real vanilla mob anatomy: creepers have NO arms!), "Enderman Parents" (20k-24k hits: bright Frame-0 paradox, new situation every ~8s)
+- "Gary overslept" (1.1M views: 1.80s median shot, bright Frame 0, 8 interlocking setup->payoff callbacks)
+- "The Player Who Sold Everything For A Zombie" / MAKING_A_VIDEO_THAT_IS_NOT_BORING.md (Film #4 mandatory handbook: Level 3-4 acting, 7-step verb plan, phone test, upright tinted hero props at 10-18% height, 5-beat handoffs, burst allowlist)
+Study them before judging.
 A story is AT OR ABOVE the reference floor ONLY if ALL of these are true in the narration AND visible in the frames:
 1. SPECIFIC PREMISE: one concrete, visual, original idea in a single sentence (specific character + specific visible obstacle), not a generic "sad/kind kid learns a lesson", not a copy of the reference or an existing film's plot/prop/lines.
 2. ACTIVE TRYING AND COST: the hero visibly tries and makes a costly, risky CAUSAL ACT in the final third that directly causes the resolution. Suffering, being nice, giving, or waiting is NOT an act.
 3. SETUP -> PAYOFF: the key object/place/line/relationship is planted early and paid off in the finale; every return, change, gift, and community reaction has an on-screen cause and witness; no off-screen reversal, no told excuse, no random villager joy, no convenient lucky prop or rescue.
 4. EARNED PAYOFF: the ending is earned, not forced. No "YAY we sorted it out" happiness, no unprompted return/forgiveness, no reward bigger than the act. Mercy may be freely given, but it must be proportionate and caused by what the hero did.
 5. IDENTITY / VULNERABILITY CLIMAX: the hero's protection/secret/disguise/status is stripped or tested at maximum vulnerability before the earned response.
-Compare the submitted story to the reference honestly. If a viewer played it right next to the reference, would it feel equal or better? If the premise, causal act, or payoff is weaker, vague, cliché, unearned, or generic, verdict MUST be "FAIL".
+6. REAL WORLD & STAGEABLE CRAFT (Film #4 handbook): >= 2 DISTINCT base zones (NOT `square-day/square-night/square-dawn` reskins!), real engine mobs only (NO fake box-prop hero mobs like `snow_golem`, NO creeper arms, NO unbuilt wearables like quilted/wool suits or measuring tape), NO Level-0 surreal/contradictory lines ("books screaming", "cat had opinions", "tripped" while standing upright), upright visible tinted hero props (never buried/edge-on), and zero random particle burst spam.
+Compare the submitted story to the 6-reference baseline honestly. If a viewer played it right next to Flower, Film #4, or the 20k+ hits, would it feel equal or better? If the premise, causal act, location variety, stageability, or payoff is weaker, vague, cliché, single-zone, unearned, or generic, verdict MUST be "FAIL".
 
 You must also inspect the visual frames for real blocking defects: narration/video mismatch (named object/person/action missing or unreadable at its word), empty/wrong/stale frames, characters missing/cut off, broken or backward framing, camera over-zoomed so tightly in the hook/first 3 seconds that the premise/hook is unreadable, unintentional stiff/frozen/statue acting, continuity/teleport/prop errors, unsafe or off-brand content, or code that clearly contradicts the visible frames.
 
@@ -351,19 +357,22 @@ def _camera_summary(proj: Path) -> str:
 
 
 REFERENCE_DOCS = [
+    ROOT / "docs" / "REFERENCE_BASELINE_CARD.md",
     ROOT / "docs" / "retention" / "WHOLESOME-STORY-CRAFT.md",
     ROOT / "topics" / "in-this-town" / "reference" / "how-to-make-a-perfect-short-by-the-owner" / "HOW-TO-MAKE-A-PERFECT-SHORT-BY-THE-OWNER.md",
     ROOT / "topics" / "in-this-town" / "reference" / "how-to-make-a-perfect-short-by-the-owner" / "source" / "narration.md",
+    ROOT / "topics" / "in-this-town" / "reference" / "gary-overslept" / "ANALYSIS.md",
+    ROOT / "topics" / "in-this-town" / "reference" / "the-player-who-sold-everything-for-a-zombie" / "MAKING_A_VIDEO_THAT_IS_NOT_BORING.md",
 ]
 
 
-def _reference_context(limit: int = 30000) -> tuple[str, list[str]]:
-    """Load the canonical owner reference standard + reference narration for the critic."""
+def _reference_context(limit: int = 52000) -> tuple[str, list[str]]:
+    """Load all 6 owner reference standards + Film #4 handbook excerpt for the critic."""
     sections = []
     files = []
     budget = limit
     for p in REFERENCE_DOCS:
-        txt = _read_text(p, limit=min(budget, 14000))
+        txt = _read_text(p, limit=min(budget, 13000))
         if not txt:
             continue
         files.append(str(p.relative_to(ROOT)))
@@ -539,6 +548,7 @@ def build_final_payload(slug: str, proj: Path, model: str, batch_reports: list[d
                         max_tokens: int = MAX_TOKENS, audit_summary: dict | None = None) -> tuple[dict, dict]:
     """Text-only final synthesis call: reference floor + code/narration + all visual batch reports."""
     code_paths = [
+        proj / "PLAN.md",
         proj / "narration.md",
         proj / "anim" / "build_autokey.py",
         proj / "sets" / "build_sets.py",

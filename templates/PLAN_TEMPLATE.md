@@ -1,9 +1,9 @@
 # Episode Plan — {{TITLE}}
 
-> **Keep this file open & updated.** It stops 200k-context amnesia, lets workers run in 1 call without re-explaining everything, and keeps fast models honest.
-> Keep it short (under ~80 lines). Update **Resume State** whenever you finish a step.
+> **Keep this file open & filled BEFORE coding.** `scripts/reference_gate.py` (inside `preflight.py`, `ship_check.py`, `ci_gate.py`) **blocks** unfilled placeholders, missing reference study, fake box-prop mobs, creeper arms, unbuilt wearables, single-zone reskins (`square-day/night/dawn`), and Level-0 prose.
+> Read [`docs/REFERENCE_BASELINE_CARD.md`](../../docs/REFERENCE_BASELINE_CARD.md) first (45s).
 
-## 1. Story Snapshot (fill this BEFORE coding!)
+## 1. Story Snapshot (fill BEFORE coding!)
 - **Slug / Topic:** `{{SLUG}}` / `{{TOPIC}}`
 - **One-line premise:** (concrete character + visible Minecraft obstacle — readable on mute!)
 - **Frame-0 hook (0-3s):** (what a 9-year-old can draw with zero text)
@@ -12,33 +12,50 @@
 - **Setup -> Payoff (2+):**
   1. Early plant -> ending payoff
   2. Early plant -> ending payoff
-- **Cast & scenes:** (unique skins; >=2 scenes/zones; switch scene/sky every 2-4 beats)
+- **Cast & scenes (>= 2 DISTINCT base zones — `-day/-night/-dawn` reskins = 1 zone!):** (only real rigs from `src/minecraft/mobs/models.ts`; unique skins; new zone/place ~every 8s)
 
-## 2. Worker Queue (Use When Available — Never Stall!)
+## 2. Reference Study Ledger (MANDATORY — read `topics/in-this-town/reference/`!)
+Cite **>= 2 real folders** from `topics/in-this-town/reference/` + concrete craft lesson borrowed (never copy plot!):
+- [ ] `topics/in-this-town/reference/<folder-1>/`: (name 2+ folders and state the exact pacing, hook, prop, camera, or payoff craft borrowed + how your short is original)
+- [ ] `topics/in-this-town/reference/<folder-2>/`: (second real folder + exact craft mechanic applied here)
+
+## 3. 6-Point Baseline Scorecard (>= 5/6 or rewrite yourself!)
+- [ ] Frame-0 mute-readable concrete paradox (0/1): `(score 0/1)`
+- [ ] Real vanilla Minecraft mechanic drives joke + climax (0/1): `(score 0/1)`
+- [ ] 3 physical escalating tries (no talking-head filler) (0/1): `(score 0/1)`
+- [ ] Bright opening + 1.5–3.5s beat pace + >= 2 distinct base zones (0/1): `(score 0/1)`
+- [ ] Costly causal act + visible witness on screen (0/1): `(score 0/1)`
+- [ ] Reframed callback + earned silence + 1.5–2.5s breathing end (0/1): `(score 0/1)`
+
+## 4. 7-Step Key-Verb Action Plan (Level 3–4 Only — No Level 0–2!)
+Decompose key verbs (`run`, `throw`, `handoff`, `hide`, `drop`, `trip`, `pour`) before coding (`MAKING_A_VIDEO_THAT_IS_NOT_BORING.md §4`):
+- `(verb -> prev state -> stimulus -> anticipation -> motion -> contact on word -> consequence -> persistent state)`
+
+## 5. Burst Allowlist (Consequence Only — Zero Random Dust/Confetti!)
+- `none` *(or list `shot NN: <cause>` for every `raw.bursts` entry)*
+
+## 6. Worker Queue (Use When Available — Never Stall!)
 First check (0 RPM): `export NIM_WORKER_SLOT=1` then `python3 scripts/nim_worker.py --status`
-- If **READY**: batch related work into 1 scoped call using `--plan projects/{{SLUG}}/PLAN.md` so you don't re-explain the video.
-- If **exit 4 (`NIM_WORKER_OFFLINE`) / COOLING_DOWN / no key / auth error (`401`/`403`)**: skip the worker for now and **just do the step yourself**. Never wait or get locked on a rule.
+- If **READY**: batch related work into 1 scoped call using `--plan projects/{{SLUG}}/PLAN.md`.
+- If **exit 4 (`NIM_WORKER_OFFLINE`) / COOLING_DOWN / no key / auth error (`401`/`403`)**: skip the worker and **just do the step yourself**.
 
-- [ ] **Plan/script check:** `python3 scripts/nim_worker.py --plan projects/{{SLUG}}/PLAN.md --context projects/{{SLUG}}/story.py --task "Score 0-6 vs docs/AUTONOMOUS-BASELINE-GUIDE.md and flag abstract/weak beats."`
+- [ ] **Plan/script check:** `python3 scripts/nim_worker.py --plan projects/{{SLUG}}/PLAN.md --context projects/{{SLUG}}/story.py --task "Score 0-6 vs docs/REFERENCE_BASELINE_CARD.md and flag Level 0-2 or unstageable beats."`
 - [ ] **Batch diff / gate triage:** attach changed files or preflight log with `--plan projects/{{SLUG}}/PLAN.md`
-- [ ] **Review draft prep:** draft per-shot checklist notes from your real smoke-sheet observations (never invent unseen pixels!)
 
-## 3. Fast-Model Double-Check Loop (Always Re-Run Once After Edits!)
-Fast models (like Flash) and sub-35 AA models often miss one line on pass 1. Run, fix, **then re-run once more**:
+## 7. Fast-Model Double-Check Loop (Always Re-Run Once After Final Edit!)
 - [ ] `npm run check:itt -- projects/{{SLUG}}/narration.md` *(for `in-this-town`)*
 - [ ] `python3 scripts/beatkit.py check projects/{{SLUG}}/story.py` *(if using BeatKit)*
 - [ ] `python3 scripts/preflight.py {{SLUG}} --strict`
 - [ ] `python3 scripts/test_direction.py`
 - [ ] `npm run typecheck`
-- [ ] Re-run the checks above **once after your last edit** (confirm 0 unexpected FAILs!)
 
-## 4. Critique Plan (Protect Worker RPM!)
-Qwen (`nim_critic.py`) uses the **same `NVIDIA_API_KEY` pool** as `nim_worker.py` (28 RPM/key hard cap under ~30-40 RPM).
+## 8. Critique Plan (Protect Worker RPM!)
+Qwen (`nim_critic.py`) shares the **same `NVIDIA_API_KEY` pool** as `nim_worker.py` (28 RPM/key hard cap under ~30-40 RPM).
 - [ ] **Draft smoke pass (0 NIM RPM):** dispatch `render-chunked-tts.yml` with `engine=edge`, `audit_only=true` (skips Qwen automatically unless `run_qwen=true`; `skip_qwen=true` also works).
-- [ ] **Agent self-critique first:** inspect **every** downloaded `sheet*.png` tile honestly and fill `review.md` (6-point scorecard + devil's advocate + real pixel observations per shot).
-- [ ] **Optional final Qwen check:** run Qwen once right before final ship if RPM is free (`audit_only=false` default, or `qwen-critic.yml`). If Qwen returns exit 4 (`CRITIC_OFFLINE`), complete `## Offline Critic Self-Audit` in `review.md` and keep going.
+- [ ] **Agent self-critique first:** inspect **every** downloaded `sheet*.png` tile honestly and fill `review.md` (phone test + per-shot observations).
+- [ ] **Optional final Qwen check:** once before final ship if RPM is free (`CRITIC_OFFLINE` exit 4 -> complete `## Offline Critic Self-Audit`).
 
-## 5. Resume State (Update After Every Step!)
+## 9. Resume State (Update After Every Step!)
 - **Last completed:** scaffolded `PLAN.md`
-- **Next exact command:** edit `story.py` (or `narration.md` + builders), then run checks in §3
+- **Next exact command:** read `docs/REFERENCE_BASELINE_CARD.md`, fill §§1–5 above, then edit `story.py` / builders
 - **Open fixes / blockers:** none yet

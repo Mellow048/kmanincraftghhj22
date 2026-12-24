@@ -616,6 +616,9 @@ class Beat:
     sfx: str | None = None
     rain: bool = False
     focus: str | None = None
+    # Frame a named thing (a spot in the set: "door_at", "porch_step", "sign_at") instead of a face.
+    # Use when the line names a place or object and the camera would otherwise hold an actor.
+    place: str | None = None
     montage_beats: list[dict[str, Any]] | None = None
 
 
@@ -1870,6 +1873,15 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 f'    _dk = {helper}({sp_ref}.get({ds!r}, {sp_ref}["center"]), {sp_ref}.get({fs!r}, {sp_ref}["left"]))'
             )
             lines.append('    _dk["door"].setdefault("hinge", "-x"); _dk["door"].setdefault("opens", "+z")')
+            # `door_open_peek` derives its facing from the position it is handed, which is the
+            # door-front arrival spot. An actor walking in from elsewhere actually starts at their
+            # previous mark, so the reach target could land behind their back and the stage refuses
+            # the shot. Face the door from the real starting point instead.
+            if who in scene_actor_slot and not is_cut:
+                lines.append(
+                    f'    _dk["facing"] = face_yaw(sb._prev_end_pos.get({who!r}) or {sp_ref}.get({fs!r}, {sp_ref}["left"]), '
+                    f'[float(_dk["door"]["at"][0]) + 0.5, float(_dk["door"]["at"][1]) + 1.0, float(_dk["door"]["at"][2]) + 0.5])'
+                )
             if who in scene_actor_slot and not is_cut:
                 figs_dict[who] = f'walk_path(["prev", {sp_ref}.get({fs!r}, {sp_ref}["left"])], speed=0.14, facing=_dk["facing"], look={sp_ref}.get({ds!r}, {sp_ref}["center"]))'
             else:
@@ -1998,15 +2010,23 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             subject_expr = repr(who)
 
         # Ensure any extra declared beat actors are visibly staged cleanly (never stacking on occupied slots!)
+        # Slots are only referenced inside the generated fig expressions, so occupancy is read back from
+        # them: a slot that any staged actor already names (lead, walk source/dest, talk partner...) is
+        # taken, and extras must fill a different one or they render inside each other.
         extra_ids: list[str] = []
-        extra_i = 0
+        occupied_slots: set[str] = set()
+        for _fig_expr in figs_dict.values():
+            for _sn in slot_names:
+                if f'["{_sn}"]' in _fig_expr or f"get({_sn!r}" in _fig_expr:
+                    occupied_slots.add(_sn)
+        extra_order = [s for s in slot_names if s != "center"] + ["center"]
         for a in actors:
             if a not in figs_dict and kind != "talk":
-                slot = slot_names[min(extra_i + 1, 4)]
+                slot = next((s for s in extra_order if s not in occupied_slots), "center")
+                occupied_slots.add(slot)
                 figs_dict[a] = f'{{"at": {sp_ref}["{slot}"], "facing": 0}}'
                 acts_dict.setdefault(a, '[{"kind": "nod", "f": 6, "n": 1}]')
                 extra_ids.append(a)
-                extra_i += 1
 
         # Also attach a real expr act whenever narration names an emotion verb ("froze", "scared", "cried", ...)
         if re.search(r"\b(?:froze|frozen|scared|terrified|afraid|worried|nervous)\b", beat.say, re.I) and actors:
@@ -2277,6 +2297,10 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 reface_lines.append(f'    _separate_walk_end(_figs, {act["who"]!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
             elif kind == "open_chest" and act.get("jump"):
                 reface_lines.append(f'    _separate_keys_end(_figs, {act["who"]!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
+            # A beat may name a place ("the whole street", "her window"). Apply the framing here,
+            # after every act branch has set its own subject, or the branch result wins.
+            if beat.place:
+                subject_expr = '{"at": ' + sp_ref + f'.get({beat.place!r}, ' + sp_ref + '["center"]), "h": 2.2}'
             call_args.append(f"subject={subject_expr}")
             call_args.append(f"shot={preset!r}")
             if reface_lines:
@@ -2463,7 +2487,7 @@ def compile_film(film: BeatFilm, proj_dir: Path, *, register: bool = False, run_
     proj_cfg = {
         "slug": slug,
         "topic": film.topic,
-        "frameworkVersion": 3,
+        "frameworkVersion": 4,
         **({"width": int(cfg["width"]), "height": int(cfg["height"])} if "width" in cfg else {}),
         "stage": f"public/mc-preview/{slug}",
         "voice": "audio/vo.wav",
@@ -2539,8 +2563,10 @@ def main() -> int:
         story_path = proj / "story.py"
         story_path.write_text(tpl, encoding="utf-8")
         _write_plan_template(proj, args.title, args.topic)
-        print(f"Created {story_path} and {proj / 'PLAN.md'}")
-        print(f"1. Fill projects/{slug}/PLAN.md FIRST (keeps the plan on disk for workers & prevents 200k-context amnesia)")
+        import reference_gate
+        print(f"Created {story_path} and {proj / 'PLAN.md'} (frameworkVersion=4)")
+        print(reference_gate.format_reference_banner(slug))
+        print(f"1. Fill projects/{slug}/PLAN.md §§1-5 FIRST (Reference Study Ledger >=2 folders, Scorecard >=5/6, 7-step verb plan)")
         print(f"2. Optional worker check (0 RPM status; exit 4 = do it yourself): python3 scripts/nim_worker.py --status")
         print(f"3. Edit {story_path}, build & run checks (fast models: re-run once after your final edit!):")
         print(f"     python3 scripts/beatkit.py build projects/{slug}/story.py")

@@ -391,6 +391,14 @@ def main() -> int:
         rerrs = review_errors(slug, proj, shot_ids=shot_ids)
         if rerrs:
             raise SystemExit(rerrs[0])
+    # 4c. Reference-study & anti-slop gate (hard FAIL on frameworkVersion >= 4).
+    if ak_ver >= 4:
+        import reference_gate
+        rg_fails, rg_warns = reference_gate.check_reference_compliance(proj, strict_flag=True, fw_ver=ak_ver)
+        for _w in rg_warns:
+            print(_w)
+        if rg_fails:
+            raise SystemExit(rg_fails[0])
 
     # 5. Thumbnail check
     thumb_candidates = [

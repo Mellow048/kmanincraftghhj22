@@ -1644,8 +1644,17 @@ class ShotBuilder:
                 )
         anim_dir = proj_dir / "anim"
         anim_dir.mkdir(parents=True, exist_ok=True)
+        pjson = anim_dir / "project.json"
+        fw_ver = 4
+        if pjson.exists():
+            try:
+                _cur_cfg = json.loads(pjson.read_text(encoding="utf-8"))
+                if _cur_cfg.get("frameworkVersion") is not None:
+                    fw_ver = int(_cur_cfg["frameworkVersion"])
+            except Exception:
+                fw_ver = 4
         out = {
-            "frameworkVersion": 3,
+            "frameworkVersion": fw_ver,
             "continuous": True,
             "maxCuts": self.cfg["maxCuts"],
             "shader": self.cfg["shader"],
@@ -1659,10 +1668,9 @@ class ShotBuilder:
 
         # Keep project.json sections & shots.json cleanly synchronized
         sids = sorted(self.shots.keys(), key=_shot_sort_key)
-        pjson = anim_dir / "project.json"
         if pjson.exists() and sids:
             cfg = json.loads(pjson.read_text(encoding="utf-8"))
-            cfg["frameworkVersion"] = 3
+            cfg["frameworkVersion"] = max(int(cfg.get("frameworkVersion") or fw_ver), fw_ver)
             cfg["sections"] = {"1": [sids[0], sids[-1]]}
             pjson.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
 

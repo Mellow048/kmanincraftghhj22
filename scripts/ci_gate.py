@@ -50,6 +50,15 @@ def main() -> int:
             print("\n".join(rerrs), file=sys.stderr)
             return 1
         print(f"OK per-shot review: {len(shot_ids)} shot evidence line(s) in projects/{slug}/review.md")
+    if fw >= 4:
+        import reference_gate
+        rg_fails, rg_warns = reference_gate.check_reference_compliance(proj, strict_flag=True, fw_ver=fw)
+        for _w in rg_warns:
+            print(_w, file=sys.stderr)
+        if rg_fails:
+            print("\n".join(rg_fails), file=sys.stderr)
+            return 1
+        print(f"OK reference gate: projects/{slug}/PLAN.md + baseline checks passed")
     return 0
 
 
