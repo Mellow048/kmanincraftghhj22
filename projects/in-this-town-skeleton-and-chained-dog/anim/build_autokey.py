@@ -162,8 +162,8 @@ def build_autokey(proj_dir: Path) -> None:
             "sky": NIGHT_SKY,
             "tags": ["lead:hero"],
             "cam": [
-                cam_key(0, [-5.4, 1.45, 3.4], [-4.0, 1.0, -1.8], 50),
-                cam_key("@until-1", [-5.4, 1.45, 3.4], [-4.0, 1.0, -1.8], 50),
+                cam_key(0, [-4.7, 1.35, 1.2], [-4.0, 1.1, -2.8], 46),
+                cam_key("@until-1", [-4.5, 1.45, 2.9], [-3.9, 1.1, -1.15], 52),
                 cam_key("@until", [-3.0, 1.55, 4.8], [-2.8, 1.15, -1.5], 58, cut=True),
                 cam_key("end", [-3.02, 1.54, 4.74], [-2.8, 1.15, -1.5], 58),
             ],
@@ -198,16 +198,26 @@ def build_autokey(proj_dir: Path) -> None:
     )
     sb.add_shot(
         "03", fit=False, cut=True, set_name="village-night", subject={"at": [6.6, 1.8, 0.0]}, shot="wide",
-        card="reveal: warm lanterns, bunting and glowing cottages across the party village at night",
-        figs={},
+        card="reveal: warm lanterns, bunting and a lit party square with golem and villagers across the village at night",
+        figs={
+            "v1": {"at": [5.6, 0.0, 3.0], "facing": -16},
+            "v2": {"at": [7.9, 0.0, 3.0], "facing": 16},
+            "golem": {"at": [6.6, 0.0, 1.25], "facing": 6.0},
+        },
+        acts={
+            "golem": [{"kind": "nod", "f": 6, "n": 2}, {"kind": "wave", "f": 14, "len": 28}],
+            "v1": [{"kind": "bounce", "f": 0, "len": 54}, {"kind": "wave", "f": 6, "len": 28}],
+            "v2": [{"kind": "bounce", "f": 4, "len": 50}, {"kind": "wave", "f": 12, "len": 24}],
+        },
         compose={"see": [see_point("village-glowing-lanterns", [6.5, 3.15, -3.6], 0, "end"),
-                         see_point("cake-table", [10.5, 1.5, -0.85], 0, "end")]},
+                         see_fig("golem", 0, "end"), see_fig("v1", 0, "end"), see_fig("v2", 0, "end")]},
         raw={
             "sky": NIGHT_SKY,
-            "tags": ["empty_beat"],
+            "tags": ["wide"],
+            "worldMarks": [mark([8.2, 3.1, 2.4], "♪", "#ffd84d", 1.0, 8)],
             "cam": [
-                cam_key(0, [6.7, 2.9, 13.4], [6.7, 1.5, -2.2], 56),
-                cam_key("end", [6.7, 2.9, 13.2], [6.7, 1.5, -2.2], 56),
+                cam_key(0, [6.8, 2.45, 11.6], [7.1, 1.72, -1.4], 52),
+                cam_key("end", [6.8, 2.45, 11.45], [7.1, 1.72, -1.4], 52),
             ],
         },
     )
@@ -221,9 +231,9 @@ def build_autokey(proj_dir: Path) -> None:
         figs={
             "hero": {
                 "keys": [
-                    key(0, [-7.6, 0.0, 0.0], -52.8, "walk"),
-                    key("@ducked", [-5.95, 0.0, 1.25], -52.8, "idle"),
-                    key("end", [-5.95, 0.0, 1.25], -52.8, "idle"),
+                    key(0, [-6.35, 0.0, 0.8], -55.0, "walk"),
+                    key("@ducked", [-5.75, 0.0, 1.1], -55.0, "idle"),
+                    key("end", [-5.75, 0.0, 1.1], -55.0, "idle"),
                 ]
             }
         },
@@ -237,8 +247,8 @@ def build_autokey(proj_dir: Path) -> None:
             "sky": NIGHT_SKY,
             "tags": ["lead:hero"],
             "cam": [
-                cam_key(0, [-5.0, 1.5, 5.2], [-6.55, 0.85, 0.65], 50),
-                cam_key("end", [-5.0, 1.5, 5.2], [-6.55, 0.85, 0.65], 50),
+                cam_key(0, [-7.6, 1.45, 5.6], [-5.55, 0.85, 1.15], 52),
+                cam_key("end", [-7.6, 1.45, 5.6], [-5.55, 0.85, 1.15], 52),
             ],
         },
     )
@@ -345,7 +355,7 @@ def build_autokey(proj_dir: Path) -> None:
         "08", fit=False, cut=True, set_name="village-night", subject="hero", shot="medium",
         card="fear: sitting pinned, the scared skeleton reaches desperately for his bow on the grass",
         figs={
-            "hero": {"at": [-5.85, 0.0, 1.55], "facing": -9.0, "look": [-4.45, 0.15, 2.45]},
+            "hero": {"at": [-5.85, 0.0, 1.55], "facing": -9.0, "look": [-4.7, 0.75, 1.82]},
             "dog": {"at": [-4.75, 0.0, 1.78], "facing": 100.7, "look": "hero"},
         },
         acts={
@@ -353,19 +363,19 @@ def build_autokey(proj_dir: Path) -> None:
                 {"kind": "sit", "f": -10, "len": 999},
                 {"kind": "expr", "f": 0, "expr": "worried"},
                 {"kind": "expr", "f": "@dogs-4", "expr": "shock"},
-                {"kind": "reach", "f": "@reached-6", "len": 24, "target": [-4.45, 0.22, 2.35]},
+                {"kind": "reach", "f": "@reached-6", "len": 24, "target": [-5.02, 0.3, 2.02]},
             ],
             "dog": [{"kind": "bounce", "f": "@dogs", "len": 10}, {"kind": "expr", "f": 0, "expr": "angry"}],
         },
-        compose={"see": [see_fig("hero"), see_fig("dog"), see_point("bow-on-grass", [-4.45, 0.2, 2.45], 0, "end")]},
+        compose={"see": [see_fig("hero"), see_fig("dog"), see_point("bow-on-grass", [-5.02, 0.2, 2.02], 0, "end")]},
         raw={
             "sky": NIGHT_SKY,
             "tethers": leash(),
             "tags": ["lead:hero"],
-            "items": [{"item": "bow", "from": [-4.45, 0.1, 2.45], "land": [-4.45, 0.1, 2.45], "f": 0}],
+            "items": [{"item": "bow", "from": [-5.02, 0.1, 2.02], "land": [-5.02, 0.1, 2.02], "f": 0}],
             "cam": [
-                cam_key(0, [-5.0, 1.35, 6.0], [-5.15, 0.75, 1.85], 52),
-                cam_key("end", [-5.0, 1.35, 6.0], [-5.15, 0.75, 1.85], 52),
+                cam_key(0, [-5.35, 1.35, 6.2], [-5.35, 0.72, 1.85], 52),
+                cam_key("end", [-5.35, 1.35, 6.2], [-5.35, 0.72, 1.85], 52),
             ],
         },
     )
@@ -502,8 +512,8 @@ def build_autokey(proj_dir: Path) -> None:
             "items": [{"item": "bone", "from": [_cx, 0.12, _cz], "land": [_cx, 0.12, _cz], "f": 0}],
             "bursts": [burst(8, [-4.0, 0.95, 2.6], WARM, 10, 1.5), burst(26, [-4.0, 1.0, 2.5], WARM, 10, 1.5), burst(44, [-4.0, 0.95, 2.6], WARM, 10, 1.5)],
             "cam": [
-                cam_key(0, [-3.9, 1.45, 6.3], [-4.0, 0.55, 2.6], 48),
-                cam_key("end", [-3.9, 1.45, 6.3], [-4.0, 0.55, 2.6], 48),
+                cam_key(0, [-4.0, 1.5, 7.2], [-4.0, 0.7, 2.55], 54),
+                cam_key("end", [-4.0, 1.5, 7.12], [-4.0, 0.7, 2.55], 54),
             ],
         },
     )
@@ -511,7 +521,7 @@ def build_autokey(proj_dir: Path) -> None:
         "13", fit=False, cut=True, set_name="village-night", subject="hero", shot="medium",
         card="warmth: watching the happy dog, the skeleton feels happy too and pats his chest",
         figs={
-            "hero": {"at": [-5.6, 0.0, 1.5], "facing": -9.0, "look": "dog"},
+            "hero": {"at": [-5.6, 0.0, 1.5], "facing": -9.0, "look": [-4.1, 0.95, 2.4]},
             "dog": {"at": [-3.95, 0.0, 2.5], "facing": 10.9, "look": "hero"},
         },
         acts={
@@ -532,8 +542,8 @@ def build_autokey(proj_dir: Path) -> None:
             "held": {"dog": [{"f": 0, "item": "bone"}]},
             "bursts": [burst("@happy", [-5.5, 2.0, 1.75], WARM, 12, 1.4), burst("@happy+6", [-3.95, 1.05, 2.5], WARM, 8, 1.3)],
             "cam": [
-                cam_key(0, [-4.5, 1.55, 6.4], [-4.7, 1.0, 1.8], 58),
-                cam_key("end", [-4.5, 1.55, 6.4], [-4.7, 1.0, 1.8], 58),
+                cam_key(0, [-4.25, 1.55, 7.5], [-4.62, 1.0, 1.8], 54),
+                cam_key("end", [-4.25, 1.55, 7.4], [-4.62, 1.0, 1.8], 54),
             ],
         },
     )
@@ -566,26 +576,26 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {
                 "keys": [
                     key(0, [-5.6, 0.0, 1.5], -9.0, "idle"),
-                    key("@bow", [-5.6, 0.0, 1.5], 90.0, "idle"),
-                    key("end", [-10.9, 0.0, 1.8], 90.0, "run"),
+                    key("@bow", [-5.6, 0.0, 1.5], 50.0, "idle"),
+                    key("end", [-9.4, 0.0, 4.7], 50.0, "run"),
                 ]
             }
         },
         acts={"hero": [
-            {"kind": "reach", "f": "@grabbed-3", "len": 8, "target": [-4.45, 0.5, 2.4]},
+            {"kind": "reach", "f": "@grabbed-3", "len": 8, "target": [-5.15, 0.45, 1.95]},
             {"kind": "expr", "f": "@grabbed+2", "expr": "excited"},
         ]},
-        actions=[{"do": "pickup", "who": "hero", "item": "bow", "f": 2, "from": [-4.45, 0.15, 2.45], "len": 6}],
+        actions=[{"do": "pickup", "who": "hero", "item": "bow", "f": 2, "from": [-5.15, 0.15, 1.95], "len": 6}],
         compose={"see": [see_fig("hero", 0, "end")]},
         raw={
             "sky": NIGHT_SKY,
             "tags": ["lead:hero"],
             "cam": [
-                cam_key(0, [-4.9, 1.55, 6.2], [-5.35, 0.95, 1.7], 50),
-                cam_key("@bow", [-5.1, 1.55, 6.25], [-5.5, 0.95, 1.7], 50),
-                cam_key(28, [-6.3, 1.55, 6.3], [-7.0, 0.92, 1.72], 50),
-                cam_key(45, [-8.4, 1.55, 6.3], [-9.0, 0.9, 1.78], 50),
-                cam_key("end", [-9.9, 1.55, 6.4], [-10.7, 0.9, 1.8], 50),
+                cam_key(0, [-6.15, 1.65, 8.1], [-6.1, 1.0, 2.5], 54),
+                cam_key("@bow", [-6.35, 1.65, 8.15], [-6.22, 1.0, 2.6], 54),
+                cam_key(30, [-7.1, 1.65, 8.4], [-7.4, 0.95, 3.15], 54),
+                cam_key(46, [-7.9, 1.65, 8.65], [-8.25, 0.92, 3.55], 54),
+                cam_key("end", [-8.55, 1.65, 8.8], [-8.85, 0.9, 3.7], 54),
             ],
         },
     )
@@ -865,8 +875,8 @@ def build_autokey(proj_dir: Path) -> None:
             "bursts": [burst("@snapped", [5.8, 2.75, 4.5], BRIGHT, 12, 1.7)],
             "worldMarks": [mark([5.8, 3.15, 4.5], "!", "#ffd84d", 1.4, "@snapped")],
             "cam": [
-                cam_key(0, [4.6, 1.55, 9.9], [5.8, 1.35, 4.6], 48),
-                cam_key("end", [4.62, 1.55, 9.8], [5.8, 1.35, 4.6], 48),
+                cam_key(0, [2.4, 1.55, 8.7], [5.7, 1.35, 4.55], 48),
+                cam_key("end", [2.42, 1.55, 8.55], [5.7, 1.35, 4.55], 48),
             ],
         },
     )
@@ -876,9 +886,9 @@ def build_autokey(proj_dir: Path) -> None:
         figs={
             "hero": {
                 "keys": [
-                    key(0, [-4.0, 0.0, 2.25], 114.7, "run"),
-                    key("@ducked", [-5.85, 0.0, 1.4], 114.7, "idle"),
-                    key("end", [-5.85, 0.0, 1.4], 114.7, "idle"),
+                    key(0, [-4.8, 0.0, 1.9], 114.7, "run"),
+                    key("@ducked", [-5.75, 0.0, 1.15], 114.7, "idle"),
+                    key("end", [-5.75, 0.0, 1.15], 114.7, "idle"),
                 ]
             }
         },
@@ -891,10 +901,10 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "sky": NIGHT_SKY,
             "tags": ["lead:hero"],
-            "bursts": [burst("@ducked", [-5.8, 0.35, 1.5], DUST, 10, 1.4)],
+            "bursts": [burst("@ducked", [-5.7, 0.35, 1.25], DUST, 10, 1.4)],
             "cam": [
-                cam_key(0, [-7.0, 1.65, 6.6], [-4.9, 0.95, 1.5], 58),
-                cam_key("end", [-7.0, 1.65, 6.52], [-4.92, 0.95, 1.5], 58),
+                cam_key(0, [-7.4, 1.55, 5.7], [-5.0, 0.85, 1.2], 54),
+                cam_key("end", [-7.4, 1.55, 5.62], [-5.0, 0.85, 1.2], 54),
             ],
         },
     )
@@ -929,8 +939,8 @@ def build_autokey(proj_dir: Path) -> None:
             "cam": [
                 cam_key(0, [1.6, 1.65, 7.2], [-0.6, 1.45, 1.4], 50),
                 cam_key("@stopped-1", [-1.5, 1.6, 6.9], [-2.7, 1.45, 1.1], 50),
-                cam_key("@stopped", [-3.3, 1.55, 6.0], [-3.3, 1.32, 1.08], 48, cut=True),
-                cam_key("end", [-3.3, 1.55, 5.92], [-3.3, 1.32, 1.08], 48),
+                cam_key("@stopped", [-8.5, 1.45, 4.6], [-3.75, 1.3, 1.05], 48, cut=True),
+                cam_key("end", [-8.35, 1.45, 4.52], [-3.72, 1.3, 1.05], 48),
             ],
         },
     )
@@ -1176,27 +1186,27 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "32", fit=False, cut=True, set_name="village-night", subject="dog", shot="medium",
         card="clue: dog looks up, then drops its head - the iron chain hangs taut from its collar to the oak",
-        figs={"dog": {"at": [-3.3, 0.0, 4.4], "facing": 0.0}},
+        figs={"dog": {"at": [-3.6, 0.0, 3.6], "facing": 28.0}},
         acts={"dog": [
             {"kind": "expr", "f": 0, "expr": "sad"},
             {"kind": "lookUp", "f": 0, "len": 12},
             {"kind": "headDrop", "f": "@saw+6", "len": 8},
         ]},
-        compose={"see": [see_fig("dog", 0, "end"), see_point("iron-chain", [-4.4, 0.85, 1.55], 0, "end")]},
+        compose={"see": [see_fig("dog", 0, "end"), see_point("iron-chain", [-4.75, 0.75, 1.95], 0, "end")]},
         raw={
             "sky": NIGHT_SKY,
             "tethers": leash(),
             "tags": ["lead:dog"],
             "cam": [
-                cam_key(0, [-3.4, 0.95, 7.3], [-3.75, 0.66, 2.45], 54),
-                cam_key("end", [-3.4, 0.95, 7.2], [-3.75, 0.66, 2.45], 54),
+                cam_key(0, [-7.5, 1.05, 8.5], [-4.0, 0.62, 2.55], 52),
+                cam_key("end", [-7.48, 1.05, 8.38], [-4.0, 0.62, 2.55], 52),
             ],
         },
     )
     sb.add_shot(
         "33", fit=False, cut=True, set_name="village-night", subject="dog", shot="closeup",
         card="heartbreak: the hungry dog lifts its sad eyes, then hangs its head",
-        figs={"dog": {"at": [-3.3, 0.0, 4.4], "facing": 0.0}},
+        figs={"dog": {"at": [-3.6, 0.0, 3.6], "facing": 0.0}},
         acts={"dog": [
             {"kind": "expr", "f": 0, "expr": "sad"},
             {"kind": "lookUp", "f": 0, "len": 10},
@@ -1208,8 +1218,8 @@ def build_autokey(proj_dir: Path) -> None:
             "tethers": leash(),
             "tags": ["lead:dog"],
             "cam": [
-                cam_key(0, [-3.3, 0.95, 6.9], [-3.3, 0.55, 4.4], 40),
-                cam_key("end", [-3.3, 0.95, 6.78], [-3.3, 0.55, 4.4], 40),
+                cam_key(0, [-3.6, 0.92, 6.1], [-3.6, 0.52, 3.7], 42),
+                cam_key("end", [-3.6, 0.92, 6.0], [-3.6, 0.52, 3.7], 42),
             ],
         },
     )
@@ -1325,15 +1335,40 @@ def build_autokey(proj_dir: Path) -> None:
     )
     sb.add_shot(
         "38", fit=False, cut=True, set_name="village-dawn", subject={"at": [-4.6, 0.95, 1.05]}, shot="closeup",
-        card="gone: quiet closeup on the empty spot where the leash used to hang",
+        card="gone: quiet closeup on the empty iron hook where the leash used to hang, two pale feathers drifting down",
         figs={},
-        compose={"see": [see_point("empty-anchor-spot", [-4.58, 0.98, 1.08], 0, "end")]},
+        compose={"see": [see_point("empty-anchor-hook", [-4.58, 1.02, 1.14], 0, "end")]},
         raw={
             "tags": ["empty_beat"],
-            "items": [
-                {"item": "feather", "from": [-5.0, 1.8, 1.6], "land": [-4.2, 0.12, 0.85], "f": 0, "toss": 16},
-                {"item": "feather", "from": [-4.2, 1.55, 1.25], "land": [-3.75, 0.12, 1.55], "f": 4, "toss": 18},
+            "blockProps": [
+                {"path": [{"f": 0, "at": [-4.6, 0.94, 1.12], "facing": 0.0}],
+                 "boxes": [
+                     {"size": [0.16, 0.06, 0.05], "off": [0, 0.18, 0.02], "color": "#aab4c0"},
+                     {"size": [0.05, 0.16, 0.05], "off": [0.06, 0.03, 0.03], "color": "#8f99a6"},
+                     {"size": [0.15, 0.05, 0.05], "off": [0, 0.0, 0.03], "color": "#aab4c0"},
+                     {"size": [0.07, 0.07, 0.06], "off": [0.0, 0.24, 0.02], "color": "#6c7684"},
+                 ],
+                 "shadow": False, "tags": ["hook"]},
+                {"path": [
+                     {"f": 0, "at": [-4.95, 1.72, 1.75], "facing": 0.0, "rot": [0, 0, 24]},
+                     {"f": 14, "at": [-4.76, 1.24, 1.54], "facing": 40.0, "rot": [22, 18, -14], "ease": "linear"},
+                     {"f": "end", "at": [-4.36, 0.12, 1.35], "facing": 80.0, "rot": [78, 0, 8], "ease": "linear"},
+                 ],
+                 "boxes": [
+                     {"size": [0.11, 0.035, 0.36], "off": [-0.05, 0, 0], "tex": "block/white_wool", "color": "#fff7e6"},
+                     {"size": [0.06, 0.04, 0.24], "off": [0.07, 0.004, 0.06], "tex": "block/white_wool", "color": "#e9dfca"},
+                 ], "shadow": False, "tags": ["feather"]},
+                {"path": [
+                     {"f": 2, "at": [-4.34, 1.64, 1.62], "facing": 20.0, "rot": [10, -12, -26], "ease": "linear"},
+                     {"f": 18, "at": [-4.52, 1.1, 1.42], "facing": 60.0, "rot": [40, 10, 12], "ease": "linear"},
+                     {"f": "end", "at": [-4.68, 0.12, 1.27], "facing": 100.0, "rot": [85, 0, -10], "ease": "linear"},
+                 ],
+                 "boxes": [
+                     {"size": [0.10, 0.035, 0.32], "off": [-0.04, 0, 0], "tex": "block/white_wool", "color": "#fff7e6"},
+                     {"size": [0.055, 0.04, 0.22], "off": [0.065, 0.004, 0.05], "tex": "block/white_wool", "color": "#e2d8c2"},
+                 ], "shadow": False, "tags": ["feather"]},
             ],
+            "bursts": [burst(4, [-4.6, 1.35, 1.5], ["#fff7e6", "#e9dfca", "#ffffff"], 5, 0.45, 0.07)],
             "cam": [
                 cam_key(0, [-4.0, 1.15, 5.6], [-4.55, 1.0, 1.08], 38),
                 cam_key("end", [-4.05, 1.13, 5.15], [-4.55, 1.0, 1.08], 38),
@@ -1342,10 +1377,10 @@ def build_autokey(proj_dir: Path) -> None:
     )
     sb.add_shot(
         "39", fit=False, cut=True, set_name="cave-room-home", subject="dog", shot="two_shot",
-        card="home: inside the cozy cave home, the dog finally eats from its own bowl while the skeleton watches happily",
+        card="home: inside the cozy cave home, the dog finally eats from its own bowl while the skeleton sits beside it smiling",
         figs={
-            "hero": {"at": [-0.42, 0.0, 1.8], "facing": -7.0, "look": "dog"},
-            "dog": {"at": [0.22, 0.0, 2.85], "facing": 100.0},
+            "hero": {"at": [-0.34, 0.0, 2.15], "facing": 8.0, "look": [0.02, 0.72, 2.66]},
+            "dog": {"at": [0.38, 0.0, 2.45], "facing": 48.0},
         },
         acts={
             "hero": [
@@ -1357,27 +1392,27 @@ def build_autokey(proj_dir: Path) -> None:
             "dog": [
                 {"kind": "lookUp", "f": 0, "len": 30},
                 {"kind": "expr", "f": 0, "expr": "worried"},
-                {"kind": "sniff", "f": "@ate-10", "len": 999, "target": [-0.22, 0.35, 2.75]},
+                {"kind": "sniff", "f": "@ate-10", "len": 999, "target": [0.02, 0.32, 2.72]},
                 {"kind": "expr", "f": "@ate+4", "expr": "happy"},
             ],
         },
         compose={"see": [
             see_fig("hero", 0, "end"), see_fig("dog", 0, "end"),
-            see_point("food-bowl", [-0.22, 0.32, 2.75], 0, "end"),
+            see_point("food-bowl", [0.02, 0.32, 2.72], 0, "end"),
         ]},
         raw={
             "sky": NIGHT_SKY,
             "tags": ["lead:dog"],
-            "blockProps": [dog_bowl_prop([-0.22, 0.0, 2.75])],
+            "blockProps": [dog_bowl_prop([0.02, 0.0, 2.72])],
             "items": [
-                {"item": "bone", "from": [0.68, 0.12, 2.1], "land": [0.68, 0.12, 2.1], "f": 0},
-                {"item": "bone", "from": [-0.68, 0.12, 2.35], "land": [-0.68, 0.12, 2.35], "f": 0},
-                {"item": "bone", "from": [0.5, 0.12, 1.45], "land": [0.5, 0.12, 1.45], "f": 0},
+                {"item": "bone", "from": [0.78, 0.12, 3.0], "land": [0.78, 0.12, 3.0], "f": 0},
+                {"item": "bone", "from": [-0.72, 0.12, 2.5], "land": [-0.72, 0.12, 2.5], "f": 0},
+                {"item": "bone", "from": [0.5, 0.12, 1.6], "land": [0.5, 0.12, 1.6], "f": 0},
             ],
-            "bursts": [burst("@ate+6", [-0.1, 0.7, 2.7], WARM, 12, 1.4)],
+            "bursts": [burst("@ate+6", [0.02, 0.62, 2.72], WARM, 12, 1.4)],
             "cam": [
-                cam_key(0, [0.0, 0.95, 5.6], [0.0, 0.58, 1.95], 46),
-                cam_key("end", [0.0, 0.94, 5.47], [0.0, 0.58, 1.95], 46),
+                cam_key(0, [0.0, 0.98, 6.35], [0.0, 0.53, 2.25], 48),
+                cam_key("end", [0.0, 0.97, 6.23], [0.0, 0.53, 2.25], 48),
             ],
         },
     )
@@ -1387,46 +1422,46 @@ def build_autokey(proj_dir: Path) -> None:
                    sub("two", "two:hero,dog", "@someone", "end", -4, 3, 46)],
         card="finale: skeleton sits beside the dog eating from its own bowl, reaches out a bone and smiles with someone to eat with",
         figs={
-            "hero": {"at": [-0.42, 0.0, 1.8], "facing": -7.0, "look": "dog"},
-            "dog": {"at": [0.22, 0.0, 2.85], "facing": 100.0},
+            "hero": {"at": [-0.34, 0.0, 2.15], "facing": 8.0, "look": [0.0, 0.72, 2.62]},
+            "dog": {"at": [0.38, 0.0, 2.45], "facing": 48.0},
         },
         acts={
             "hero": [
                 {"kind": "sit", "f": -10, "len": 999},
                 {"kind": "expr", "f": 0, "expr": "happy"},
                 {"kind": "nod", "f": "@finally", "n": 2},
-                {"kind": "reach", "f": "@eat-14", "len": 26, "target": [-0.05, 1.05, 2.3]},
+                {"kind": "reach", "f": "@eat-14", "len": 26, "target": [-0.18, 0.95, 2.62]},
                 {"kind": "expr", "f": "@someone", "expr": "happy"},
             ],
             "dog": [
                 {"kind": "lookUp", "f": 0, "len": 46},
-                {"kind": "sniff", "f": "@eat-10", "len": 999, "target": [-0.22, 0.35, 2.75]},
+                {"kind": "sniff", "f": "@eat-10", "len": 999, "target": [0.02, 0.32, 2.72]},
                 {"kind": "expr", "f": "@eat", "expr": "happy"},
             ],
         },
         props=[held_prop("bone-hand", "bone", "hero")],
         compose={"see": [
             see_fig("hero", 0, "end"), see_fig("dog", 0, "end"),
-            see_point("food-bowl", [-0.22, 0.32, 2.75], 0, "end"),
+            see_point("food-bowl", [0.02, 0.32, 2.72], 0, "end"),
         ]},
         raw={
             "sky": NIGHT_SKY,
             "tags": ["lead:hero"],
             "held": {"hero": [{"f": 0, "item": "bone-hand"}]},
-            "blockProps": [dog_bowl_prop([-0.22, 0.0, 2.75])],
+            "blockProps": [dog_bowl_prop([0.02, 0.0, 2.72])],
             "items": [
-                {"item": "bone", "from": [0.68, 0.12, 2.1], "land": [0.68, 0.12, 2.1], "f": 0},
-                {"item": "bone", "from": [-0.68, 0.12, 2.35], "land": [-0.68, 0.12, 2.35], "f": 0},
-                {"item": "bone", "from": [0.5, 0.12, 1.45], "land": [0.5, 0.12, 1.45], "f": 0},
+                {"item": "bone", "from": [0.78, 0.12, 3.0], "land": [0.78, 0.12, 3.0], "f": 0},
+                {"item": "bone", "from": [-0.72, 0.12, 2.5], "land": [-0.72, 0.12, 2.5], "f": 0},
+                {"item": "bone", "from": [0.5, 0.12, 1.6], "land": [0.5, 0.12, 1.6], "f": 0},
             ],
             "bursts": [
-                burst("@someone", [0.0, 1.2, 2.4], WARM, 14, 1.5),
-                burst("@finally+14", [-0.3, 1.0, 1.95], WARM, 10, 1.3),
+                burst("@someone", [0.02, 1.05, 2.55], WARM, 14, 1.5),
+                burst("@finally+14", [-0.25, 0.95, 2.25], WARM, 10, 1.3),
             ],
             "cam": [
-                cam_key(0, [0.0, 0.95, 5.7], [0.0, 0.58, 1.95], 46),
-                cam_key("@someone", [0.0, 0.94, 5.45], [0.0, 0.58, 1.95], 46),
-                cam_key("end", [0.0, 0.94, 5.42], [0.0, 0.58, 1.95], 46),
+                cam_key(0, [0.05, 1.0, 6.75], [0.06, 0.55, 2.35], 48),
+                cam_key("@someone", [0.02, 0.95, 6.05], [0.02, 0.55, 2.34], 46, cut=True),
+                cam_key("end", [0.02, 0.94, 5.98], [0.02, 0.55, 2.34], 46),
             ],
         },
     )
