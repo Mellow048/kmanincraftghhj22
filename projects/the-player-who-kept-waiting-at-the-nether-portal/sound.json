@@ -115,7 +115,7 @@
   {
    "cue": "02",
    "sfx": "whoosh_low",
-   "trim": 10,
+   "trim": 2,
    "word": "through"
   },
   {
@@ -169,7 +169,7 @@
   {
    "cue": "07",
    "sfx": "whoosh",
-   "trim": 9,
+   "trim": 0,
    "word": "again"
   },
   {
@@ -301,19 +301,19 @@
   {
    "cue": "18",
    "sfx": "power_down",
-   "trim": 9,
+   "trim": -2,
    "word": "knew"
   },
   {
    "cue": "19",
    "sfx": "place",
-   "trim": 3,
+   "trim": -2,
    "word": "placed"
   },
   {
    "cue": "19",
    "sfx": "sparkle",
-   "trim": 10,
+   "trim": 0,
    "word": "lit"
   },
   {
@@ -349,7 +349,7 @@
   {
    "cue": "22",
    "sfx": "ding",
-   "trim": 9,
+   "trim": -8,
    "word": "Subscribe"
   }
  ]
