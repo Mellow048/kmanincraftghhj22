@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Handcrafted voxel sets for `in-this-town-the-snow-golem-never-sleeps`.
+"""Procedural sets for `in-this-town-the-snow-golem-never-sleeps`.
 
-One snowy-foothill town, built three times at different light levels:
-  square-day    hot summer morning at the foot of the icy mountain
-  square-night  the dry well, the golem melting, the freezer watch
-  square-dawn   the pumpkin wakes, the town gathers, the ice-house payoff
+One compact, bright, deep-ground town built at three light times:
+  - square-day    (01-10): hot bright summer morning, dry well, warm stone plaza
+  - square-night  (11-15, 23): warm lantern-lit night with moon and stars, freezer by the ice house
+  - square-dawn   (16-22, 24): golden frost sunrise, frosted ice house and well
 
-Layout (deliberately NOT the flat square of the other shorts):
-  the lane        a cobbled crescent running west-east across z=2..7
-  north terrace   a raised stone shelf (y=0..1) z=-10..-4 with cottages on top
-  the well        x=-9..-7, z=-1..1 (deep stone well with an ice-cold roof)
-  ice house       x=-11..-9, z=2..4 (ice walls, open south door, freezer outside)
-  clock tower     x=-6..-2, z=-9..-5 (the town landmark instead of a belfry)
-  frozen pond     x=3..8, z=8..11 (ice sheet with a stone rim)
-  cottages        west, east and south edges; spruce pines fill the horizon
+Layout:
+  plaza        x -9..9, z -2..8 (bright stone bricks)
+  well         x -6..-4, z -1..1 (dry stone well, oak posts, ice-capped roof, hanging lantern)
+  ice house    x -11..-9, z 0..2 (packed-ice walls, open south door, snow floor)
+  ice yard     x -15..-12, z 3..6 (mountain-ice yard for the ice kid and dad)
+  mountain     x -24..-10, z -17..-5 (big blue-white ice crag NW behind the ice yard)
+  cottages     north row x -9..18, z -9..-4 (fronts z=-4/-5, all with lanterns)
+  bunting      oak poles x=-8/+8 at z=2 with a rainbow wool strand at y=4 and hanging lanterns
 """
 from __future__ import annotations
 
@@ -27,257 +27,237 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import Stage  # noqa: E402
 
-
-# --------------------------------------------------------------------------- helpers
-def _mix(x: int, y: int, z: int) -> int:
-    return (x * 73856093 ^ y * 19349663 ^ z * 83492791) & 0xFF
+DIRT = "grass_block"
 
 
-def _cottage(st: Stage, x0: int, z0: int, w: int, d: int, *, front: str = "+z",
-             wall: str = "oak_planks", roof: str = "spruce_planks", trim: str = "oak_log",
-             lit: bool = False, door_off: int | None = None, windows: tuple[int, ...] | None = None,
-             base_y: int = 0) -> None:
-    """Solid-shell gabled cottage with trim, windows and a door on the requested face."""
-    x1, z1 = x0 + w - 1, z0 + d - 1
-    for y in range(base_y, base_y + 4):
-        blk = "stone_bricks" if y == base_y else wall
-        for x in range(x0, x1 + 1):
-            st.set(x, y, z0, blk)
-            st.set(x, y, z1, blk)
-        for z in range(z0, z1 + 1):
-            st.set(x0, y, z, blk)
-            st.set(x1, y, z, blk)
-    for px, pz in ((x0, z0), (x1, z0), (x0, z1), (x1, z1)):
-        for y in range(base_y + 1, base_y + 4):
-            st.set(px, y, pz, trim)
-    # gabled roof
-    if front in ("+z", "-z"):
-        st.fill(x0 - 1, base_y + 4, z0, x1 + 1, base_y + 4, z1, roof)
-        if d >= 4:
-            st.fill(x0, base_y + 5, z0 + 1, x1, base_y + 5, z1 - 1, roof)
-        if d >= 5:
-            st.fill(x0, base_y + 6, z0 + 2, x1, base_y + 6, z1 - 2, roof)
+def _tree(st: Stage, tx: int, tz: int, th: int = 7, pine: bool = False) -> None:
+    if pine:
+        for y in range(0, th - 3):
+            st.set(tx, y, tz, "spruce_log")
+        for yy, rad in ((th - 4, 2), (th - 3, 2), (th - 2, 2), (th - 1, 1), (th, 1), (th + 1, 1)):
+            for dx in range(-rad, rad + 1):
+                for dz in range(-rad, rad + 1):
+                    if abs(dx) + abs(dz) > rad + 1:
+                        continue
+                    st.set(tx + dx, yy, tz + dz, "spruce_leaves")
+        st.set(tx, th + 2, tz, "spruce_leaves")
     else:
-        st.fill(x0, base_y + 4, z0 - 1, x1, base_y + 4, z1 + 1, roof)
-        if w >= 4:
-            st.fill(x0 + 1, base_y + 5, z0, x1 - 1, base_y + 5, z1, roof)
-        if w >= 5:
-            st.fill(x0 + 2, base_y + 6, z0, x1 - 2, base_y + 6, z1, roof)
-    for y in range(base_y + 4, base_y + 8):
-        st.set(x1 - 1, y, z0 + 1, "bricks")
-    span = w if front in ("+z", "-z") else d
-    d_off = span // 2 if door_off is None else door_off
-    win = windows if windows is not None else ((d_off - 2, d_off + 2) if span >= 6 else (1,))
-    wb = "lamp_on" if lit else "glass"
-
-    def cell(off: int, y: int):
-        if front == "+z":
-            return x0 + off, y, z1
-        if front == "-z":
-            return x0 + off, y, z0
-        if front == "+x":
-            return x1, y, z0 + off
-        return x0, y, z0 + off
-
-    dx, _, dz = cell(d_off, base_y)
-    st.set(dx, base_y, dz, "oak_door_lower")
-    st.set(dx, base_y + 1, dz, "oak_door_upper")
-    for off in win:
-        if off <= 0 or off >= span - 1 or off == d_off:
-            continue
-        for y in (base_y + 1, base_y + 2):
-            wx, wy, wz = cell(off, y)
-            st.set(wx, wy, wz, wb)
-        lx, ly, lz = cell(off, base_y + 2)
-        st.set(lx, ly + 1, lz, trim)
+        for y in range(0, th - 1):
+            st.set(tx, y, tz, "oak_log")
+        st.fill(tx - 2, th - 2, tz - 2, tx + 2, th - 1, tz + 2, "oak_leaves")
+        st.fill(tx - 1, th, tz - 1, tx + 1, th, tz + 1, "oak_leaves")
 
 
-def _pine(st: Stage, tx: int, tz: int, h: int = 8) -> None:
-    """Tall spruce pine with a layered skirt - the mountain silhouette."""
-    for y in range(0, h - 2):
-        st.set(tx, y, tz, "spruce_log")
-    for i, (yy, rad) in enumerate(((h - 4, 3), (h - 3, 3), (h - 2, 2), (h - 1, 2), (h, 1), (h + 1, 1))):
-        for dx in range(-rad, rad + 1):
-            for dz in range(-rad, rad + 1):
-                if abs(dx) + abs(dz) > rad + 1:
-                    continue
-                st.set(tx + dx, yy, tz + dz, "spruce_leaves")
-    st.set(tx, h + 2, tz, "spruce_leaves")
-
-
-def _well(st: Stage) -> None:
-    """Deep stone well x=-9..-7 z=-1..1 with a frozen roof and a hanging lantern."""
-    st.fill(-9, 0, -1, -7, 0, 1, "stone_bricks")
-    st.set(-8, 0, 0, "water")
-    for px, pz in ((-9, -1), (-7, -1), (-9, 1), (-7, 1)):
-        st.fill(px, 1, pz, px, 2, pz, "oak_log")
-    st.fill(-10, 3, -2, -6, 3, 2, "spruce_planks")
-    st.fill(-9, 4, -1, -7, 4, 1, "ice")
-    st.set(-8, 2, -2, "lantern_hang")
-    # worn stone lip + a little snow
-    st.set(-9, 1, 0, "stone_slab_bot")
-    st.set(-7, 1, 0, "stone_slab_bot")
-    st.set(-8, 1, 1, "white_carpet")
+def _mountain(st: Stage) -> None:
+    """Big blue-white ice crag NW of the town, rising behind the ice yard."""
+    peaks = [(-17, -11, 10), (-13, -12, 7), (-21, -10, 8), (-15, -7, 5), (-22, -6, 5)]
+    for x in range(-24, -9):
+        for z in range(-17, -4):
+            best = 0
+            for px, pz, ph in peaks:
+                d = max(abs(x - px) * 0.95, abs(z - pz), (abs(x - px) + abs(z - pz)) * 0.42)
+                best = max(best, int(round(ph - d * 1.08)))
+            best += 1 if (x * 7 + z * 13) % 5 == 0 else 0
+            if best <= 0:
+                continue
+            for y in range(0, min(best, 11)):
+                if y >= best - 2:
+                    blk = "quartz_block" if (x + y + z) % 3 else "white_wool"
+                elif (x * 3 + y * 5 + z * 7) % 5 in (0, 1):
+                    blk = "ice"
+                elif (x + z) % 6 == 0:
+                    blk = "light_blue_wool"
+                else:
+                    blk = "ice" if y >= best - 4 else "stone"
+                st.set(x, y, z, blk)
+    # small ice boulders at the foot
+    for bx, bz, by in ((-16, -5, 2), (-19, -5, 2), (-14, -5, 1), (-20, -7, 2)):
+        st.fill(bx, 0, bz, bx + 1, by, bz + 1, "ice")
 
 
 def _ice_house(st: Stage) -> None:
-    """Ice hut x=-11..-9, z=2..4: ice walls, open south door, lantern over the freezer."""
+    """Ice hut x -11..-9, z 0..2: packed-ice walls, open south door at x=-10, roof snow, inner lantern."""
+    st.fill(-11, -1, 0, -9, -1, 2, "ice")
     for x in range(-11, -8):
-        for z in range(2, 5):
+        for z in range(0, 3):
             for y in range(0, 3):
-                edge = x in (-11, -9) or z == 2
+                edge = x in (-11, -9) or z == 0 or z == 2
                 if edge:
                     st.set(x, y, z, "ice")
-    st.fill(-11, 3, 2, -9, 3, 4, "ice")
-    st.set(-10, 0, 4, "air")
-    st.set(-10, 1, 4, "air")
-    st.set(-10, 2, 4, "ice")
-    st.set(-11, 2, 4, "lantern_hang")
-    st.set(-9, 0, 4, "barrel")
-    st.set(-11, 0, 1, "white_carpet")
-    st.set(-9, 0, 1, "white_carpet")
+    st.pop(-10, 0, 2)
+    st.pop(-10, 1, 2)
+    st.fill(-11, 3, 0, -9, 3, 2, "ice")
+    st.set(-10, 4, 1, "quartz_block")
+    st.set(-10, 2, 1, "lantern_hang")
+    st.set(-11, 1, 1, "light_blue_wool")
+    st.set(-9, 1, 1, "light_blue_wool")
 
 
-def _pond(st: Stage) -> None:
-    st.fill(3, -1, 8, 8, -1, 11, "ice")
-    for x in range(2, 10):
-        st.set(x, -1, 7, "stone_bricks")
-        st.set(x, -1, 12, "stone_bricks")
-    for z in range(7, 13):
-        st.set(2, -1, z, "stone_bricks")
-        st.set(9, -1, z, "stone_bricks")
-    st.set(5, 0, 10, "lily_pad") if False else None
-    st.set(6, 0, 9, "white_carpet")
-    st.set(4, 0, 11, "white_carpet")
+def _well(st: Stage) -> None:
+    """Dry stone well x -6..-4, z -1..1 with posts, ice-capped plank roof and hanging lantern."""
+    st.fill(-6, 0, -1, -4, 0, 1, "stone_bricks")
+    st.set(-5, 0, 0, "air")
+    st.set(-5, -1, 0, "mossy_cobblestone")
+    for px, pz in ((-6, -1), (-4, -1), (-6, 1), (-4, 1)):
+        st.fill(px, 1, pz, px, 2, pz, "oak_log")
+    st.fill(-7, 3, -2, -3, 3, 2, "spruce_planks")
+    st.set(-5, 4, 0, "ice")
+    st.set(-6, 4, 0, "white_wool")
+    st.set(-4, 4, 0, "white_wool")
+    st.set(-5, 2, 1, "lantern_hang")
+    st.set(-6, 1, 0, "stone_slab_bot")
+    st.set(-4, 1, 0, "stone_slab_bot")
+    st.set(-5, 1, 1, "stone_slab_bot")
 
 
 def _add_town(st: Stage, *, lit_windows: bool) -> dict:
-    st.set_ground(x0=-30, x1=30, z0=-20, z1=24, top="grass_block", path_z=None)
+    st.set_ground(x0=-26, x1=26, z0=-20, z1=22, top=DIRT, path_z=None)
 
-    # cobbled crescent plaza + lane
-    for x in range(-12, 11):
-        for z in range(-2, 13):
-            if (x + z) % 17 == 0:
-                continue
-            m = _mix(x, 3, z) % 19
-            blk = "cobblestone"
-            if m in (0, 1):
-                blk = "stone_bricks"
-            elif m in (2, 3):
-                blk = "mossy_cobblestone"
-            elif m == 4:
-                blk = "andesite"
-            st.set(x, -1, z, blk)
-    for x in range(-30, 31):
-        for z in (3, 4):
-            if _mix(x, 1, z) % 5:
-                st.set(x, -1, z, "dirt_path")
-
-    # north terrace shelf
-    st.fill(-16, 0, -10, 4, 0, -4, "stone_bricks")
-    st.fill(-16, 1, -10, 4, 1, -4, "grass_block")
-    st.fill(-16, 0, -4, 4, 1, -4, "stone_bricks")
-    for x in range(-16, 5, 3):
-        st.set(x, 2, -4, "stone_bricks")
+    # Bright stone-brick plaza x -9..9, z -2..8 with andesite border and smooth accents
+    st.fill(-9, -1, -2, 9, -1, 8, "stone_bricks")
+    for x in range(-10, 11):
+        if st.grid.get((x, -1, 9)) is None:
+            st.set(x, -1, 9, "andesite")
+    for x in range(-9, 10):
+        for z in (-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8):
+            if (x + z) % 11 == 0:
+                st.set(x, -1, z, "smooth_stone")
+    # south approach path from the plaza into the foreground
+    st.fill(-2, -1, 9, 1, -1, 21, "dirt_path")
+    st.fill(-3, -1, 9, 2, -1, 9, "andesite")
 
     _well(st)
     _ice_house(st)
-    _pond(st)
+    _mountain(st)
 
-    # clock tower landmark on the terrace edge
-    st.add_clock_tower(-7, -8, h=12)
+    # North cottages (all with lanterns and lit windows at night)
+    st.add_house(-9, z0=-8, w=6, d=5, wall="oak_planks", roof="spruce_planks", door=True)
+    st.add_house(-2, z0=-8, w=6, d=5, wall="bricks", roof="dark_oak_planks", door=True)
+    st.add_house(5, z0=-9, w=7, d=5, wall="birch_planks", roof="bricks", door=True)
+    st.add_house(13, z0=-8, w=6, d=5, wall="spruce_planks", roof="oak_planks", door=True)
+    if lit_windows:
+        for hx0 in (-9, -2, 5, 13):
+            # warm glowing window blocks on the cottage fronts
+            st.set(hx0 + 1, 1, -4 if hx0 in (-9, -2, 13) else -5, "lamp_on")
 
-    # cottages: terrace row + west/east/south edges
-    _cottage(st, -15, -9, 6, 5, front="+z", wall="oak_planks", roof="spruce_planks", lit=lit_windows, base_y=1)
-    _cottage(st, 0, -9, 6, 5, front="+z", wall="bricks", roof="dark_oak_planks", lit=lit_windows, base_y=1)
-    _cottage(st, -21, 1, 6, 5, front="+x", wall="birch_planks", roof="bricks", lit=lit_windows)
-    _cottage(st, -27, -8, 6, 5, front="+z", wall="spruce_planks", roof="dark_oak_planks", lit=lit_windows)
-    _cottage(st, 13, -6, 6, 5, front="+z", wall="bricks", roof="spruce_planks", lit=lit_windows)
-    _cottage(st, 14, 4, 6, 5, front="-x", wall="oak_planks", roof="spruce_planks", lit=lit_windows)
-    _cottage(st, -18, 14, 7, 5, front="-z", wall="spruce_planks", roof="dark_oak_planks", lit=lit_windows)
-    _cottage(st, 6, 15, 7, 5, front="-z", wall="birch_planks", roof="bricks", lit=lit_windows)
+    # Rainbow bunting between two oak poles at z=2, with hanging lanterns
+    for px in (-8, 8):
+        for py in range(0, 4):
+            st.set(px, py, 2, "oak_log")
+    cols = ("red_wool", "yellow_wool", "light_blue_wool", "magenta_wool",
+            "lime_wool", "orange_wool", "red_wool", "yellow_wool",
+            "light_blue_wool", "magenta_wool", "lime_wool", "orange_wool",
+            "red_wool", "yellow_wool", "light_blue_wool", "magenta_wool", "lime_wool")
+    for i, x in enumerate(range(-8, 9)):
+        st.set(x, 4, 2, cols[i % len(cols)])
+    for lx in (-4, 0, 4):
+        st.set(lx, 3, 2, "lantern_hang")
 
-    # market bits on the lane
-    for px, pz in ((-12, 9), (9, 5)):
-        st.fill(px, 0, pz, px, 2, pz, "oak_log")
-        st.fill(px + 2, 0, pz, px + 2, 2, pz, "oak_log")
-        st.fill(px - 1, 3, pz, px + 3, 3, pz, "red_wool" if (px + pz) % 2 else "white_wool")
-        st.set(px + 1, 0, pz, "barrel")
-        st.set(px + 1, 1, pz, "hay_block")
-        st.set(px + 2, 2, pz, "lantern_hang")
+    # Small market stall on the east side (x 6..8, z 1..2), striped wool awning
+    for sx, sz in ((6, 1), (8, 1)):
+        st.fill(sx, 0, sz, sx, 2, sz, "oak_log")
+    for x in range(6, 9):
+        st.set(x, 3, 1, "red_wool" if x % 2 == 0 else "white_wool")
+    st.set(7, 0, 1, "barrel")
+    st.set(7, 1, 1, "hay_block")
+    st.set(6, 0, 2, "barrel")
+    st.set(8, 0, 2, "hay_block")
 
-    # lampposts
-    for lx, lz in ((-12, 3), (6, 3), (-4, 10), (10, 10)):
-        st.fill(lx, 0, lz, lx, 1, lz, "oak_log")
-        st.set(lx, 2, lz, "lantern")
+    # Lampposts around the plaza edges and ice house
+    for lx, lz in ((-12, 5), (-7, 5), (6, 5), (-4, -2), (7, -3), (11, 8), (-13, 8)):
+        st.add_lamp(lx, lz, lit=True)
 
-    # pines + flower/snow patches
-    for tx, tz, th in ((-24, -4, 8), (-20, 6, 7), (12, 12, 8), (22, -2, 9),
-                       (-26, 14, 8), (18, 16, 7), (0, 20, 8), (-14, 18, 7), (24, 8, 8)):
-        _pine(st, tx, tz, th)
-    for fx, fz, blk in ((-13, 0, "poppy"), (-13, 5, "dandelion"), (-10, 8, "short_grass"),
-                        (7, 1, "poppy"), (11, 1, "short_grass"), (-2, 12, "dandelion"),
-                        (11, 8, "poppy"), (-20, -1, "short_grass"), (12, 0, "dandelion"),
-                        (-12, 12, "poppy"), (2, 13, "short_grass"), (-24, 8, "dandelion")):
-        if st.grid.get((fx, -1, fz)) in ("grass_block", "dirt") and (fx, 0, fz) not in st.grid:
-            st.set(fx, 0, fz, blk)
-    for sx, sz in ((-6, 6), (-5, 6), (5, 6), (-12, 4), (8, 12)):
-        if st.grid.get((sx, -1, sz)) in ("grass_block", "dirt") and (sx, 0, sz) not in st.grid:
+    # Snow drifts and flowers
+    for sx, sz in ((-12, 3), (-12, 4), (-11, 4), (-13, 5), (-14, 6), (-12, 7), (-9, 5), (-8, 6),
+                   (-15, 4), (-16, 6), (-11, 7)):
+        if st.grid.get((sx, -1, sz)) == DIRT and (sx, 0, sz) not in st.grid:
             st.set(sx, 0, sz, "white_carpet")
+    for fx, fz, flw in (
+        (-14, 8, "poppy"), (-13, 9, "dandelion"), (-12, 10, "poppy"), (-11, 9, "short_grass"),
+        (-9, 10, "dandelion"), (-7, 11, "poppy"), (-5, 10, "short_grass"), (4, 10, "poppy"),
+        (6, 11, "dandelion"), (8, 10, "poppy"), (10, 9, "short_grass"), (12, 7, "dandelion"),
+        (11, 4, "poppy"), (12, 2, "dandelion"), (10, -1, "poppy"), (-3, -3, "dandelion"),
+        (2, -3, "poppy"), (-7, -3, "dandelion"), (3, 8, "short_grass"), (5, 9, "dandelion"),
+        (-18, 4, "poppy"), (-19, 7, "dandelion"), (-17, 9, "short_grass"), (16, 3, "poppy"),
+        (18, 5, "dandelion"), (20, 1, "short_grass"),
+    ):
+        if st.grid.get((fx, -1, fz)) == DIRT and (fx, 0, fz) not in st.grid:
+            st.set(fx, 0, fz, flw)
+
+    # Deep backdrop tree ring hiding the horizon on every side
+    for tx, tz, th, pine in [
+        *[(-24 + 4 * i, -18, 8, i % 2 == 0) for i in range(13)],
+        *[(-24 + 4 * i, -14, 7, i % 2 == 1) for i in range(3, 11)],
+        *[(-24 + 4 * i, 19, 7, i % 2 == 0) for i in range(13)],
+        *[(-24 + 4 * i, 22, 8, i % 2 == 1) for i in range(13)],
+        *[(-24, tz, 7, True) for tz in (-10, -4, 2, 8, 14)],
+        *[(24, tz, 7, True) for tz in (-12, -6, 0, 6, 12, 18)],
+        *[(-20, tz, 7, False) for tz in (10, 14)],
+        *[(21, tz, 8, False) for tz in (-2, 4, 10)],
+        (-22, 16, 8, True), (22, 16, 8, True), (-12, 16, 7, False), (8, 16, 7, True),
+        (-4, 17, 8, False), (14, 17, 7, False), (-18, 18, 7, True), (4, 19, 8, False),
+    ]:
+        if st.grid.get((tx, -1, tz)) == DIRT:
+            _tree(st, tx, tz, th, pine=pine)
 
     return _spots()
 
 
 def _spots() -> dict:
     return {
-        "center": [0.0, 0.0, 5.0],
-        "left": [-4.0, 0.0, 5.0],
-        "right": [4.0, 0.0, 5.0],
-        "far_left": [-12.0, 0.0, 5.0],
-        "far_right": [12.0, 0.0, 5.0],
-        "plaza": [0.0, 0.0, 5.0],
-        "well": [-8.0, 0.0, 0.0],
-        "well_front": [-8.0, 0.0, 2.6],
-        "well_east": [-6.4, 0.0, 1.2],
-        "ice_house": [-10.0, 0.0, 5.0],
-        "ice_front": [-10.0, 0.0, 6.6],
-        "freezer": [-10.0, 0.0, 4.4],
-        "lane_mid": [0.0, 0.0, 4.4],
-        "cart_lane": [-6.0, 0.0, 6.0],
-        "clock_front": [-4.0, 0.0, -1.5],
-        "terrace_edge": [-4.0, 0.0, -2.6],
+        "well_center": [-5.0, 0.0, 0.0],
+        "well_see": [-5.0, 1.05, 1.62],
+        "well_side": [-7.6, 0.0, 1.9],
+        "well_east": [-2.6, 0.0, 2.0],
+        "ice_house": [-10.0, 0.0, 1.0],
+        "ice_door": [-10.0, 0.0, 3.0],
+        "ice_front": [-10.0, 1.45, 2.28],
+        "ice_roof": [-10.0, 3.55, 1.2],
+        "freezer": [-10.0, 0.0, 4.0],
+        "freezer_lid": [-10.0, 0.98, 4.3],
+        "ice_yard": [-13.6, 0.0, 4.6],
+        "ice_stack": [-14.4, 0.0, 3.0],
+        "mountain_see": [-17.0, 3.4, -8.0],
+        "plaza": [0.0, 0.0, 4.5],
+        "cart_start": [-2.4, 0.0, 3.4],
+        "cart_end": [1.2, 0.0, 3.8],
+        "bunting": [0.0, 3.7, 2.0],
+        "stall": [7.0, 1.6, 1.4],
     }
 
 
-def _build_exterior(sets_dir: Path, set_id: str, *, sky: str, sky_color: str, fog_color: str,
-                    fog_near: int, fog_far: int, seed: int, lit_windows: bool) -> dict:
-    st = Stage(sky=sky, sky_color=sky_color, fog_color=fog_color, fog_near=fog_near, fog_far=fog_far)
+def _build_set(sets_dir: Path, set_id: str, *, sky: str, sky_color: str | None, fog_color: str | None,
+               fog_near: int, fog_far: int, seed: int, lit_windows: bool) -> dict:
+    st = Stage(sky=sky, fog_near=fog_near, fog_far=fog_far, sky_color=sky_color, fog_color=fog_color)
     spots = _add_town(st, lit_windows=lit_windows)
     Stage.write_variant(sets_dir, set_id, st.build_voxel(set_id), backdrop_seed=seed)
     return spots
 
 
-def build_all() -> None:
-    sets_dir = PROJ / "sets"
-    for pat in ("scene-a.*", "scene-b.*", "scene-c.*"):
-        for old in sets_dir.glob(pat):
-            old.unlink()
-    day = _build_exterior(sets_dir, "square-day", sky="day", sky_color="#8fc7ff", fog_color="#d8e8f5",
-                          fog_near=25, fog_far=95, seed=31, lit_windows=False)
-    night = _build_exterior(sets_dir, "square-night", sky="night", sky_color="#0f1422", fog_color="#1b2334",
-                            fog_near=17, fog_far=64, seed=47, lit_windows=True)
-    dawn = _build_exterior(sets_dir, "square-dawn", sky="sunset", sky_color="#ffc58a", fog_color="#f3dcc4",
-                           fog_near=23, fog_far=92, seed=31, lit_windows=False)
+def build_sets(proj_dir: Path) -> None:
+    sets_dir = proj_dir / "sets"
+    day = _build_set(sets_dir, "square-day", sky="day", sky_color="#7ec8ff", fog_color="#d6ecff",
+                     fog_near=22, fog_far=96, seed=31, lit_windows=False)
+    night = _build_set(sets_dir, "square-night", sky="night", sky_color=None, fog_color=None,
+                       fog_near=10, fog_far=32, seed=47, lit_windows=True)
+    dawn = _build_set(sets_dir, "square-dawn", sky="sunset", sky_color="#ffb36b", fog_color="#ffd9a0",
+                      fog_near=14, fog_far=44, seed=31, lit_windows=False)
+    spots_all = {"square-day": day, "square-night": night, "square-dawn": dawn}
+    (sets_dir / "spots.json").write_text(json.dumps(spots_all, indent=2) + "\n", encoding="utf-8")
 
-    spots = {"square-day": day, "square-night": night, "square-dawn": dawn}
-    (sets_dir / "spots.json").write_text(json.dumps(spots, indent=2) + "\n", encoding="utf-8")
-
-    shot_sets: dict[str, str] = {}
+    shot_ids = [f"{i:02d}" for i in range(1, 25)]
+    shot_sets = {}
     for i in range(1, 25):
         sid = f"{i:02d}"
-        shot_sets[sid] = "square-day" if i <= 10 else ("square-night" if i <= 15 else "square-dawn")
-    Stage.write_anchors(sets_dir, "square-day", [f"{i:02d}" for i in range(1, 25)], day, shot_sets)
+        if i <= 10:
+            shot_sets[sid] = "square-day"
+        elif i <= 15 or i == 23:
+            shot_sets[sid] = "square-night"
+        else:
+            shot_sets[sid] = "square-dawn"
+    Stage.write_anchors(sets_dir, "square-day", shot_ids, {"hero": [-10.0, 0.0, 4.8]}, shot_sets=shot_sets)
+    print(f"wrote 3 sets, anchors.json ({len(shot_ids)} shots), spots.json")
 
 
 if __name__ == "__main__":
-    build_all()
+    build_sets(PROJ)

@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
-"""Handcrafted 24-shot ShotBuilder choreography for `in-this-town-the-snow-golem-never-sleeps`.
+"""Shot choreography for `in-this-town-the-snow-golem-never-sleeps` (full 24-shot remaster).
 
-The snow golem is a modular staged box-prop rig (the engine has no snow-golem actor):
-body / pumpkin head / twig arms / bucket / cart / freezer are separate `raw.blockProps` so
-he can walk, carry, ride, smile, thin out, pour himself into the well, melt and wake up.
-One cue = one shot across three light variants of the same town:
-  square-day    01-10  hot summer: the working golem, the ice cart, the dry well, the pour
-  square-night  11-15  the town drinks, the kid carries him to the freezer and waits
-  square-dawn   16-24  the frosted freezer, the coal eyes blink, the town gathers, cold room, sleep
+Manual locked/tracking cameras (`fit=False` + raw.cam), front 3/4 staging, word-anchored
+acts, explicit compose targets, and a modular box-prop snow-golem rig.
 """
 from __future__ import annotations
 
@@ -39,26 +34,32 @@ CAST = build_cast({
 })
 
 D, N, DA = "square-day", "square-night", "square-dawn"
+FREEZER = [-10.0, 0.0, 4.0]
+LID_CLOSED = [-10.0, 0.80, 3.98]
+LID_OPEN = [-10.0, 1.22, 3.62]
+LID_OPEN_ROT = [-102, 0, 0]
+BED = [-10.0, 0.0, 5.8]
 
-WELL = [-8.0, 0.0, 0.0]
-FREEZER = [-10.0, 0.0, 4.75]       # just outside the open ice-house door (x=-10,z=4)
-ICE = [-10.0, 0.0, 5.6]
+NIGHT_SKY = {"moon": [-0.35, 0.45, -0.82], "stars": 460}
+DAWN_SKY = {"moon": [-0.6, 0.25, -0.76], "stars": 40}
+WATER = ["#8fd4ff", "#bfe6ff", "#ffffff"]
+ICE = ["#d8f2ff", "#ffffff", "#a9dcff"]
+GOLD = ["#ffd84d", "#fff1b8", "#ffffff"]
+SPARKLE = ["#ffffff", "#ffd84d", "#d8f2ff"]
+FROST = ["#ffffff", "#e6f7ff", "#cfeaff"]
+DUST = ["#cbd5e1", "#e2e8f0", "#94a3b8"]
+CONFETTI = ["#ff5577", "#ffd84d", "#55ddff", "#77ff66"]
+ORANGE = ["#ffd84d", "#ffb347", "#fff1b8"]
+WARM = ["#ffe9b8", "#ffffff", "#ffd84d"]
+WOOD = ["#c9a574", "#a97b4f", "#fff1b8"]
 
-DAY_L = {"hemi": 2.0, "hemiSky": "#fff4d6", "hemiGround": "#6b6a55", "sunI": 2.0,
-         "sun": "#fff1d0", "sky": "#63a8ff", "fog": "#cfe6ff", "fogNear": 26, "fogFar": 96, "blockLight": 15}
-NIGHT_L = {"hemi": 1.2, "hemiSky": "#9fb0e0", "hemiGround": "#26304a", "sunI": 0.4,
-           "sun": "#c8d4ff", "sky": "#0e1526", "fog": "#18203a", "fogNear": 18, "fogFar": 68, "blockLight": 14}
-DAWN_L = {"hemi": 1.85, "hemiSky": "#fff0cc", "hemiGround": "#6b5a44", "sunI": 1.6,
-          "sun": "#ffd08a", "sky": "#ffbe7a", "fog": "#f5d9bd", "fogNear": 24, "fogFar": 94, "blockLight": 15}
 
-
-# --------------------------------------------------------------------------- tiny direction helpers
+# --------------------------------------------------------------------------- direction helpers
 def face(a, b):
     return round(-math.degrees(math.atan2(b[0] - a[0], b[2] - a[2])), 1)
 
 
 def vf(actor, cam, target, max_az=78.0):
-    """Actor yaw: mostly toward the camera (front 3/4) while looking at `target`."""
     th_cam = math.degrees(math.atan2(cam[0] - actor[0], cam[2] - actor[2]))
     if target == "cam":
         return round(((-th_cam) + 180) % 360 - 180, 1)
@@ -69,9 +70,22 @@ def vf(actor, cam, target, max_az=78.0):
     return round((facing + 180.0) % 360.0 - 180.0, 1)
 
 
-def ck(f, pos, look, fov, ease="inOut"):
-    return {"f": f, "pos": [round(float(v), 3) for v in pos],
-            "look": [round(float(v), 3) for v in look], "fov": float(fov), "ease": ease}
+def ck(f, pos, look, fov, ease="inOut", cut=False):
+    d = {"f": f, "pos": [round(float(v), 3) for v in pos],
+         "look": [round(float(v), 3) for v in look], "fov": float(fov), "ease": ease}
+    if cut:
+        d["cut"] = True
+    return d
+
+
+def lerp(a, b, t):
+    if isinstance(a, (list, tuple)):
+        return [round(float(x) + (float(y) - float(x)) * t, 3) for x, y in zip(a, b)]
+    return round(float(a) + (float(b) - float(a)) * t, 3)
+
+
+def cam_at(f, t, c0, l0, fv0, c1, l1, fv1, ease="linear"):
+    return ck(f, lerp(c0, c1, t), lerp(l0, l1, t), lerp(fv0, fv1, t), ease)
 
 
 def cam2(p0, l0, fov0, p1, l1, fov1):
@@ -89,10 +103,16 @@ def see_pt(at, name, a=0, b=999):
     return {"at": [round(float(v), 3) for v in at], "name": name, "f": [a, b]}
 
 
+def key(f, at, facing, gait="idle", ease="linear", **kw):
+    d = {"f": f, "at": [round(float(v), 3) for v in at],
+         "facing": round(float(facing), 1), "gait": gait, "ease": ease}
+    d.update(kw)
+    return d
+
+
 def fig(at, cam, look, facing=None, **kw):
     d = {"at": [round(float(v), 3) for v in at],
-         "facing": vf(at, cam, look) if facing is None else facing,
-         "look": look}
+         "facing": vf(at, cam, look) if facing is None else facing, "look": look}
     d.update(kw)
     return d
 
@@ -106,6 +126,18 @@ def act(kind, f=0, **kw):
 def burst(f, at, colors, n=10, speed=0.9, size=0.09):
     return {"f": f, "at": [round(float(v), 3) for v in at], "colors": list(colors),
             "n": int(n), "speed": float(speed), "size": float(size)}
+
+
+def sub(shot, subject, start, end, az, el, fov, cut=False):
+    d = {"shot": shot, "subject": subject, "start": start, "end": end,
+         "azimuth": az, "elevation": el, "fov": fov}
+    if cut:
+        d["move"] = "cut"
+    return d
+
+
+def held_prop(pid, item, who):
+    return {"id": pid, "item": item, "heldBy": who}
 
 
 # --------------------------------------------------------------------------- block props
@@ -137,7 +169,6 @@ PUMPKIN = {"front": "block/carved_pumpkin", "side": "block/pumpkin_side",
 
 
 def gp(base, yaw, lx, ly, lz, s=1.0):
-    """Local golem offset -> world point (facing convention: 0=+Z, -90=+X)."""
     th = math.radians(yaw)
     dx = s * (math.cos(th) * lx - math.sin(th) * lz)
     dz = s * (math.sin(th) * lx + math.cos(th) * lz)
@@ -171,16 +202,14 @@ def head_boxes(s=1.0, eyes=True):
 def arm_boxes(side=1, s=1.0, thin=False):
     th = 0.035 if thin else 0.07
     w = 0.34 if thin else 0.56
-    b = [
+    return [
         bx([w * s, th * s, th * s], [side * (w * 0.5 + 0.04) * s, 0, 0], color="#6b4a2a"),
         bx([0.18 * s, th * 0.85 * s, th * 0.85 * s], [side * (w + 0.08) * s, 0.07 * s, 0.05 * s], color="#6b4a2a"),
     ]
-    return b
 
 
 def rig_parts(base, yaw, s=1.0, *, body_rows=None, head_rows=None, arm_r_rows=None, arm_l_rows=None,
               thin=False, eyes=True, tags=("golem", "snow"), skip=()):
-    """Build the golem rig. Each *_rows = [(f, world_at, hidden?, rot?)] ; defaults = static at base."""
     def nat(lx, ly, lz):
         return gp(base, yaw, lx, ly, lz, s)
 
@@ -237,7 +266,6 @@ def cart_boxes(scale=1.0, canopy=True):
         bx([0.12 * s, 0.24 * s, 0.12 * s], [-0.50 * s, 0.0, 0.30 * s], color="#5b3a22"),
         bx([0.12 * s, 0.24 * s, 0.12 * s], [0.50 * s, 0.0, -0.30 * s], color="#5b3a22"),
         bx([0.12 * s, 0.24 * s, 0.12 * s], [-0.50 * s, 0.0, -0.30 * s], color="#5b3a22"),
-        # ice packed in the bed
         bx([0.42 * s, 0.34 * s, 0.50 * s], [-0.34 * s, 0.30 * s, 0], color="#bfe8ff"),
         bx([0.42 * s, 0.34 * s, 0.50 * s], [0.34 * s, 0.30 * s, 0], color="#a9dcff"),
         bx([0.28 * s, 0.22 * s, 0.34 * s], [0.0, 0.30 * s, 0.16 * s], color="#d8f2ff"),
@@ -257,9 +285,12 @@ def cart_boxes(scale=1.0, canopy=True):
 
 def freezer_boxes():
     return [
-        bx([0.98, 0.72, 0.78], [0, 0, 0], color="#cfeaff"),
-        bx([0.90, 0.10, 0.70], [0, 0.06, 0], "block/white_wool", color="#bfe4fb"),
-        bx([0.84, 0.06, 0.64], [0, 0.72, 0], color="#eefaff"),
+        bx([0.98, 0.68, 0.78], [0, 0, 0], color="#cfeaff"),
+        bx([0.98, 0.12, 0.08], [0, 0.68, 0.35], color="#dff4ff"),
+        bx([0.98, 0.12, 0.08], [0, 0.68, -0.35], color="#dff4ff"),
+        bx([0.08, 0.12, 0.62], [0.45, 0.68, 0], color="#dff4ff"),
+        bx([0.08, 0.12, 0.62], [-0.45, 0.68, 0], color="#dff4ff"),
+        bx([0.84, 0.05, 0.62], [0, 0.64, 0], color="#1f3b52"),
         bx([0.10, 0.08, 0.06], [0.36, 0.44, 0.40], color="#6f8ea8"),
         bx([0.10, 0.08, 0.06], [-0.36, 0.44, 0.40], color="#6f8ea8"),
     ]
@@ -272,16 +303,21 @@ def freezer_lid():
     ]
 
 
-def ice_stack(at, h=1.2, w=1.4, d=0.8):
-    """Packed mountain-ice blocks for the ice-kid's yard."""
-    s = at
+def freezer_props(lid_keys=None, tags=("freezer",)):
+    body = prop(freezer_boxes(), [pk(0, FREEZER, 0)], tags=tags)
+    keys = lid_keys if lid_keys is not None else [pk(0, LID_CLOSED, 0)]
+    lid = prop(freezer_lid(), keys, tags=tags)
+    return [body, lid]
+
+
+def ice_stack(at):
     b = [
-        bx([w, 0.55, d], [0, 0, 0], color="#b9e4ff"),
-        bx([w * 0.72, 0.55, d * 0.8], [-0.12, 0.55, 0.02], color="#cdeeff"),
-        bx([w * 0.4, 0.35, d * 0.6], [0.2, 1.10, 0.0], color="#e6f8ff"),
+        bx([1.4, 0.55, 0.8], [0, 0, 0], color="#b9e4ff"),
+        bx([1.008, 0.55, 0.64], [-0.12, 0.55, 0.02], color="#cdeeff"),
+        bx([0.56, 0.35, 0.48], [0.2, 1.10, 0.0], color="#e6f8ff"),
         bx([0.28, 0.28, 0.2], [-0.4, 0.92, 0.28], color="#eaf9ff"),
     ]
-    return prop(b, [pk(0, s, 0)], tags=["ice"])
+    return prop(b, [pk(0, at, 0)], tags=["ice"])
 
 
 def make_cart(at, facing=0.0, scale=1.0):
@@ -296,1413 +332,1221 @@ def worldmark(at, text, color="#ffd84d", scale=1.0, frm=0, dur=None):
     return d
 
 
+def bed_props():
+    return [
+        prop([bx([1.34, 0.16, 0.94], [0, 0, 0], "block/snow")], [pk(0, BED, 8)], tags=["bed"]),
+        prop([bx([0.48, 0.14, 0.34], [0, 0, 0], "block/white_wool", color="#eaf6ff")],
+             [pk(0, [-10.0, 0.16, 6.27], 8)], tags=["pillow"]),
+        prop([bx([1.0, 0.44, 0.7], [0, 0, 0], "block/snow")],
+             [pk(0, [-10.0, 0.16, 5.77], 8)], tags=["golem", "snow"]),
+        prop([bx([1.08, 0.2, 0.76], [0, 0, 0], "block/white_wool", color="#4f9fe0"),
+              bx([0.92, 0.06, 0.6], [0, 0.2, 0.02], "block/white_wool", color="#6fb4ea")],
+             [pk(0, [-10.0, 0.44, 5.79], 8)], tags=["blanket"]),
+        prop(head_boxes(0.66, eyes=False),
+             [pk(0, [-10.0, 0.2, 6.25], 16, rot=[-14, 0, 0])], tags=["golem", "snow"]),
+        prop([bx([0.46, 0.07, 0.07], [0, 0, 0], color="#6b4a2a")],
+             [pk(0, [-9.53, 0.62, 5.79], 8)], tags=["golem"]),
+        prop([bx([0.46, 0.07, 0.07], [0, 0, 0], color="#6b4a2a")],
+             [pk(0, [-10.47, 0.62, 5.79], 8)], tags=["golem"]),
+    ]
+
+
 def build_autokey(proj_dir: Path) -> None:
     sb = ShotBuilder("in-this-town", cast=CAST, slug=proj_dir.name)
-    # 24 shots, one hard cut per narration cue: the topic default (maxCuts=3) budgets continuous
-    # camera moves inside a location, not a cut per beat, so raise it before the first shot is added.
     sb.cfg = {**sb.cfg, "maxCuts": 40}
 
-    # =====================================================================
-    # ACT I - HOT SUMMER DAY: THE WORKING GOLEM (01-07)
-    # =====================================================================
-    # 01 HOOK: frame 0 golem hauling the bucket in blazing sun -> drip/drip/melt push-in.
-    p0, p1, p2 = [-3.0, 0.0, 4.6], [-1.8, 0.0, 4.48], [-1.1, 0.0, 4.42]
-    yaw = -90.0
-    s = 0.95
-    cam0 = [1.11, 1.82, 10.34]
-    kid1 = [0.7, 0.0, 6.35]
-    g1_see = [-2.3, 1.05, 4.5]
+    # 01 HOOK - golem hauls water, drips and puddles in blazing sun.
+    yaw, s = -45.0, 0.88
+    p0, p30, p61, p98 = [-3.3, 0, 3.7], [-2.05, 0, 4.95], [-0.85, 0, 6.15], [-0.8, 0, 6.22]
     sb.add_shot(
-        "01", set_name=D, cut=True, subject="hero", shot="wide", fit=False,
-        card="HOOK: summer sun, snow golem hauls the water bucket and drips into a growing puddle",
-        # The hook line is entirely about the golem, so the kid is NOT in this shot. The previous
-        # pass carried "hero" in figs+see, which forced a bystander into a shot framed on the golem rig.
-        figs={},
-        acts={},
+        "01", fit=False, cut=True, set_name=D, subject={"at": [-2.5, 1.0, 4.3]}, shot="wide",
+        sub_shots=[
+            sub("wide", {"at": [-2.5, 1.0, 4.3]}, 0, "@but", -16, 6, 48),
+            sub("medium", {"at": [-0.85, 1.0, 6.15]}, "@but", "end", -8, 2, 46, cut=True),
+        ],
+        card="HOOK: blazing summer sun, the snow golem hauls a bucket across the square and drips into a growing puddle",
         raw={
-            "light": DAY_L,
-            # prop-only golem montage (no figures): mark as block ECU so preflight's character-in-frame
-            # check doesn't read the block-built golem as an empty frame.
-            "tags": ["montage", "block_ecu"],
+            "tags": ["block_ecu", "montage"],
             "blockProps": [
                 *rig_parts(p0, yaw, s,
-                           body_rows=[(0, p0), ("@melts", p1), ("end", p2)],
-                           head_rows=[(0, gp(p0, yaw, 0, 1.50, 0, s)),
-                                      ("@melts", gp(p1, yaw, 0, 1.42, 0, s), None, [16, 0, 8]),
-                                      ("end", gp(p2, yaw, 0, 1.46, 0, s), None, [10, 0, 6])],
+                           body_rows=[(0, p0), (30, p30), ("@but-1", p61), ("end", p98)],
+                           head_rows=[(0, gp(p0, yaw, 0, 1.56, 0, s), None, [4, 0, -4]),
+                                      (30, gp(p30, yaw, 0, 1.56, 0, s), None, [0, 0, 4]),
+                                      ("@but-1", gp(p61, yaw, 0, 1.56, 0, s), None, [10, 0, -6]),
+                                      ("@melts", gp(p98, yaw, 0, 1.52, 0, s), None, [16, 0, 8]),
+                                      ("@every", gp(p98, yaw, 0, 1.50, 0, s), None, [20, 0, -6]),
+                                      ("@day", gp(p98, yaw, 0, 1.48, 0, s), None, [24, 0, 4]),
+                                      ("end", gp(p98, yaw, 0, 1.46, 0, s), None, [26, 0, 6])],
                            arm_r_rows=[(0, gp(p0, yaw, 0.38, 1.24, 0, s), None, [0, 0, 18]),
-                                       (48, gp(p1, yaw, 0.38, 1.24, 0, s), None, [0, 0, -16]),
-                                       ("end", gp(p2, yaw, 0.38, 1.24, 0, s), None, [0, 0, 12])],
+                                       (30, gp(p30, yaw, 0.38, 1.24, 0, s), None, [0, 0, -10]),
+                                       ("@but-1", gp(p61, yaw, 0.38, 1.24, 0, s), None, [0, 0, -34]),
+                                       ("@melts", gp(p98, yaw, 0.38, 1.20, 0.06, s), None, [0, 0, 18]),
+                                       ("@every", gp(p98, yaw, 0.38, 1.16, 0.1, s), None, [0, 0, 42]),
+                                       ("@day", gp(p98, yaw, 0.38, 1.10, 0.12, s), None, [0, 0, 58]),
+                                       ("end", gp(p98, yaw, 0.38, 1.08, 0.13, s), None, [0, 0, 64])],
                            arm_l_rows=[(0, gp(p0, yaw, -0.38, 1.24, 0, s), None, [0, 0, -18]),
-                                       (48, gp(p1, yaw, -0.38, 1.24, 0, s), None, [0, 0, 16]),
-                                       ("end", gp(p2, yaw, -0.38, 1.24, 0, s), None, [0, 0, -10])]),
-                prop(bucket_boxes(), [pk(0, [-2.42, 0.36, 4.55], yaw), pk("@melts", [-1.28, 0.38, 4.48], yaw),
-                                      pk("end", [-0.52, 0.36, 4.42], yaw)], tags=["bucket"]),
-                prop(PUDDLE_BOXES, [pk(0, [-2.95, 0.0, 4.78], 0)], tags=["golem", "puddle"]),
-                prop(PUDDLE_BIG, [pk(0, [-2.6, 0.0, 4.72], 0, hidden=True),
-                                  pk("@melts", [-2.6, 0.0, 4.72], 0, hidden=False)], tags=["golem", "puddle"]),
-                prop(PUDDLE_WATER, [pk(0, [-1.7, 0.0, 4.86], 0, hidden=True),
-                                    pk("@melts", [-1.7, 0.0, 4.86], 0, hidden=False)], tags=["puddle"]),
+                                       (30, gp(p30, yaw, -0.38, 1.24, 0, s), None, [0, 0, 10]),
+                                       ("@but-1", gp(p61, yaw, -0.38, 1.24, 0, s), None, [0, 0, 34]),
+                                       ("@melts", gp(p98, yaw, -0.38, 1.20, 0.06, s), None, [0, 0, -18]),
+                                       ("@every", gp(p98, yaw, -0.38, 1.16, 0.1, s), None, [0, 0, -42]),
+                                       ("@day", gp(p98, yaw, -0.38, 1.10, 0.12, s), None, [0, 0, -58]),
+                                       ("end", gp(p98, yaw, -0.38, 1.08, 0.13, s), None, [0, 0, -64])]),
+                prop(bucket_boxes(), [pk(0, gp(p0, yaw, 0.72, 0.42, 0.15, s), yaw),
+                                      pk(30, gp(p30, yaw, 0.72, 0.42, 0.15, s), yaw),
+                                      pk("@but-1", gp(p61, yaw, 0.72, 0.42, 0.15, s), yaw),
+                                      pk("end", gp(p98, yaw, 0.72, 0.42, 0.15, s), yaw)], tags=["bucket"]),
+                prop(PUDDLE_BOXES[:1], [pk(0, [-0.55, 0, 6.0], 0, hidden=True),
+                                        pk("@melts", [-0.55, 0, 6.0], 0, hidden=False)], tags=["puddle"]),
+                prop(PUDDLE_BOXES[:1], [pk(0, [-0.42, 0, 5.92], 0, hidden=True),
+                                        pk("@every", [-0.42, 0, 5.92], 0, hidden=False)], tags=["puddle"]),
+                prop(PUDDLE_BIG, [pk(0, [-0.45, 0, 5.95], 0, hidden=True),
+                                  pk("@day", [-0.45, 0, 5.95], 0, hidden=False)], tags=["puddle", "golem"]),
             ],
             "bursts": [
-                burst("@melts", [-1.85, 1.05, 4.7], ["#bfe6ff", "#e8f6ff", "#8fd4ff"], 14, 1.0, 0.09),
-                burst("@every", [-1.4, 0.95, 4.6], ["#bfe6ff", "#ffffff"], 10, 0.8, 0.07),
-            ],
-        },
-        # 01 is 3.3 s on one action, so it ships as TWO real setups rather than one locked hold:
-        # a wide that establishes the golem working in the blazing sun, then a hard cut to a tighter
-        # three-quarter from the other side as the drip lands and the puddle spreads. (A raw `cam`
-        # list would swallow sub_shots, so the director frames both.)
-        # Both setups MUST frame the GOLEM rig (the thing the line is about), not the kid: the
-        # first pass targeted subject "hero" and the camera solved onto the bystander, so the hook
-        # played on an empty street with no golem in frame at all.
-        sub_shots=[
-            {"shot": "wide", "subject": {"at": [-2.35, 1.10, 4.55]}, "start": 0, "end": "@melts",
-             "azimuth": -26, "azimuthTo": -20, "elevation": 9, "fov": 55, "blend": 0, "headroom": 0.26},
-            {"shot": "three_quarter", "move": "cut", "subject": {"at": [-1.45, 1.10, 4.46]}, "start": "@melts", "end": "end",
-             "azimuth": 30, "azimuthTo": 24, "elevation": 6, "fov": 48, "headroom": 0.22},
-        ],
-        # Only the golem rig is a required read in the hook; the puddle GROWS across both setups so
-        # a fixed ground point is framed by one setup and lost by the other. The puddle still reads
-        # visually (PUDDLE_BIG/PUDDLE_WATER props key in at "@melts") without being a gated see-target.
-        compose={"see": [see_pt(g1_see, "golem")], "open": True},
-    )
-
-    # 02: he carries water to the square - drip, drip, drip (side tracking + three puddles).
-    # The line is about the GOLEM, so (like 01) the shot is golem-only. The old pass walked the ice
-    # kid along at z=5.55, directly between the lens (z~7.5) and the golem (z=4.3): he masked the
-    # golem see-targets for the whole back half and his head clipped the right frame edge at f27-30.
-    # Dropping the kid also lets the shot stage on clean square-day instead of an a02 set carrying
-    # a baked-in hero mob. The camera now tracks the rolling rig: the golem's body rows are inOut
-    # slides from -5.2 to 1.0, and the old cam keys looked 1.5 m AHEAD of it (golem fell off frame).
-    cam0 = [-2.2, 1.7, 8.4]
-    g2a, g2b, g2c, g2d = [-5.2, 0.0, 4.3], [-2.6, 0.0, 4.3], [-1.7, 0.0, 4.3], [-0.5, 0.0, 4.3]
-    g2e = [1.0, 0.0, 4.3]
-    yaw = -90.0
-    s = 0.95
-
-    # compose.see for a blockProp rig has to follow the rolling body (a static point is off screen
-    # once the track passes it, or sits behind the golem's own boxes). Sample the inOut body path and
-    # put one point per ~14-frame window 0.2 m on the camera side of the body; each window is
-    # verified visible + on-screen by the gate.
-    def _ease_io(t):
-        return 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
-
-    _grows = [(0, g2a[0]), (30, g2b[0]), (42, g2c[0]), (50, g2d[0]), (65, g2e[0])]
-
-    def _gx_at(f):
-        if f <= _grows[0][0]:
-            return _grows[0][1]
-        for i in range(1, len(_grows)):
-            if f < _grows[i][0]:
-                t = (f - _grows[i - 1][0]) / (_grows[i][0] - _grows[i - 1][0])
-                return _grows[i - 1][1] + (_grows[i][1] - _grows[i - 1][1]) * _ease_io(t)
-        return _grows[-1][1]
-
-    _gsee = []
-    _f = 0
-    while _f < 66:
-        _b = min(_f + 13, 65)
-        _gsee.append(see_pt([_gx_at((_f + _b) / 2.0), 1.05, 4.5], f"golem_f{_f}", _f, _b if _b < 65 else 999))
-        _f = _b + 1
-
-    sb.add_shot(
-        "02", set_name=D, cut=True, subject={"at": [-5.2, 1.05, 4.3]}, shot="three_quarter", fit=False,
-        card="the golem trundles east with the bucket; at each DRIP a puddle pops behind him",
-        figs={},
-        acts={},
-        raw={
-            "light": DAY_L,
-            # prop-only golem tracking shot (no figures): block ECU, see shot 01 note.
-            "tags": ["block_ecu"],
-            "blockProps": [
-                *rig_parts(g2a, yaw, s,
-                           body_rows=[(0, g2a), (30, g2b), (42, g2c), (50, g2d), ("end", g2e)],
-                           head_rows=[(0, gp(g2a, yaw, 0, 1.50, 0, s)),
-                                      (30, gp(g2b, yaw, 0, 1.50, 0, s), None, [0, 0, 5]),
-                                      (42, gp(g2c, yaw, 0, 1.52, 0, s), None, [0, 0, -4]),
-                                      (50, gp(g2d, yaw, 0, 1.50, 0, s), None, [0, 0, 5]),
-                                      ("end", gp(g2e, yaw, 0, 1.50, 0, s))],
-                           arm_r_rows=[(0, gp(g2a, yaw, 0.38, 1.24, 0, s), None, [0, 0, 15]),
-                                       (30, gp(g2b, yaw, 0.38, 1.24, 0, s), None, [0, 0, -14]),
-                                       (50, gp(g2d, yaw, 0.38, 1.24, 0, s), None, [0, 0, 16]),
-                                       ("end", gp(g2e, yaw, 0.38, 1.24, 0, s), None, [0, 0, -8])],
-                           arm_l_rows=[(0, gp(g2a, yaw, -0.38, 1.24, 0, s), None, [0, 0, -15]),
-                                       (30, gp(g2b, yaw, -0.38, 1.24, 0, s), None, [0, 0, 14]),
-                                       (50, gp(g2d, yaw, -0.38, 1.24, 0, s), None, [0, 0, -16]),
-                                       ("end", gp(g2e, yaw, -0.38, 1.24, 0, s), None, [0, 0, 8])]),
-                prop(bucket_boxes(), [pk(0, [-4.6, 0.36, 4.25], yaw), pk(30, [-2.0, 0.36, 4.25], yaw),
-                                      pk(42, [-1.1, 0.34, 4.25], yaw), pk(50, [-0.4, 0.36, 4.25], yaw),
-                                      pk("end", [1.6, 0.36, 4.25], yaw)], tags=["bucket"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-2.0, 0.0, 4.78], 0, hidden=True),
-                                        pk(42, [-2.0, 0.0, 4.78], 0, hidden=False)], tags=["puddle"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-1.25, 0.0, 4.8], 0, hidden=True),
-                                        pk(50, [-1.25, 0.0, 4.8], 0, hidden=False)], tags=["puddle"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-0.55, 0.0, 4.82], 0, hidden=True),
-                                        pk(57, [-0.55, 0.0, 4.82], 0, hidden=False)], tags=["puddle"]),
-            ],
-            "bursts": [
-                burst(42, [-1.75, 0.75, 4.42], ["#8fd4ff", "#bfe6ff", "#ffffff"], 9, 0.8, 0.07),
-                burst(50, [-1.0, 0.75, 4.42], ["#8fd4ff", "#bfe6ff", "#ffffff"], 9, 0.8, 0.07),
-                burst(57, [-0.35, 0.75, 4.42], ["#8fd4ff", "#bfe6ff", "#ffffff"], 9, 0.8, 0.07),
+                burst("@melts", [-0.9, 1.0, 5.85], WATER, 12, 1.0, 0.08),
+                burst("@every", [-0.75, 0.9, 5.9], WATER, 10, 0.8, 0.07),
+                burst("@day", [-0.55, 0.85, 5.95], WATER, 14, 0.9, 0.08),
             ],
             "cam": [
-                # Keyed to the golem's own body rows (0/30/42/50/end) and looking at its mid-body,
-                # so the rig stays centred through the whole truck. Solved on the gate: 0 issues.
-                ck(0, [-2.2, 1.70, 8.4], [-5.2, 1.05, 4.3], 58, "linear"),
-                ck(30, [0.4, 1.55, 8.0], [-2.6, 1.05, 4.3], 56, "inOut"),
-                ck(42, [1.3, 1.45, 7.8], [-1.7, 1.05, 4.3], 54, "inOut"),
-                ck(50, [2.5, 1.40, 7.6], [-0.5, 1.05, 4.3], 54, "inOut"),
-                ck("end", [4.0, 1.35, 7.4], [1.0, 1.05, 4.3], 52, "inOut"),
+                ck(0, [2.8, 2.0, 12.4], [-2.5, 0.9, 4.2], 48, "linear"),
+                ck("@but-1", [2.6, 1.9, 12.1], [-2.05, 0.95, 5.0], 47, "linear"),
+                ck("@but", [2.0, 1.35, 11.9], [-0.85, 0.95, 6.15], 46, "linear", cut=True),
+                ck("end", [1.8, 1.3, 11.6], [-0.85, 0.95, 6.18], 44, "linear"),
             ],
         },
-        compose={"see": _gsee, "open": True},
+        compose={"see": [see_pt([-2.8, 1.05, 4.3], "golem_f0", 0, 30),
+                         see_pt([-1.8, 1.05, 5.25], "golem_mid", 31, 61),
+                         see_pt([-0.85, 1.05, 6.15], "golem_close", 62, 999),
+                         see_pt([-0.45, 0.18, 5.95], "puddle", 72, 999)], "open": True},
     )
 
-    # 03: nobody thanks him - the farmer rips the bucket away and walks off.
-    # Kid and farmer were both parked on the lens->golem line (golem SEE_BLOCKED 100%). Farmer
-    # now stands right of the bucket and reaches left for it (front arm, target in front of his
-    # facing), turns one key to face east, and runs right to the frame edge; kid stands right of
-    # the line at (-1.2, 4.9) so the golem reads unobstructed between them. Lens lowered 0.15.
-    cam0 = [-0.2, 1.75, 7.8]
-    kid3 = [-1.2, 0.0, 4.9]
-    farm0, farm1 = [-1.95, 0.0, 4.1], [-1.35, 0.0, 4.05]
-    golem3 = [-3.05, 0.0, 4.0]
-    yaw3 = -55.0
-    s = 0.95
+    # 02 - carries water to the square, drip drip drip.
+    yaw, s = -72.0, 0.88
+    g20, g230, g242, g250, g2e = [-4.6, 0, 3.9], [-2.2, 0, 4.67], [-1.32, 0, 4.95], [-0.55, 0, 5.2], [0.15, 0, 5.42]
+    c20, c2e = [0.6, 1.72, 9.8], [5.0, 1.45, 9.2]
+    l20, l2e = [-4.2, 0.9, 3.95], [0.35, 0.9, 5.42]
     sb.add_shot(
-        "03", set_name=D, cut=True, subject="two:hero,neighbor-a", shot="medium", fit=False,
-        card="the farmer grabs the bucket and strides off with it; the kid crosses his arms, hurt",
-        props=[{"id": "farmer-bucket", "item": "bucket", "heldBy": "neighbor-a"}],
+        "02", fit=False, cut=True, set_name=D, subject={"at": [-4.6, 1.05, 3.9]}, shot="three_quarter",
+        card="the snow golem trundles east with the water bucket; each DRIP leaves a fresh puddle behind him",
+        raw={
+            "tags": ["block_ecu"],
+            "blockProps": [
+                *rig_parts(g20, yaw, s,
+                           body_rows=[(0, g20), (30, g230), (42, g242), (50, g250), ("end", g2e)],
+                           head_rows=[(0, gp(g20, yaw, 0, 1.56, 0, s), None, [0, 0, -4]),
+                                      (30, gp(g230, yaw, 0, 1.56, 0, s), None, [0, 0, 4]),
+                                      (42, gp(g242, yaw, 0, 1.55, 0, s), None, [6, 0, -4]),
+                                      (50, gp(g250, yaw, 0, 1.54, 0, s), None, [10, 0, 4]),
+                                      ("end", gp(g2e, yaw, 0, 1.52, 0, s), None, [14, 0, -4])],
+                           arm_r_rows=[(0, gp(g20, yaw, 0.38, 1.24, 0, s), None, [0, 0, 15]),
+                                       (30, gp(g230, yaw, 0.38, 1.24, 0, s), None, [0, 0, -14]),
+                                       (50, gp(g250, yaw, 0.38, 1.24, 0, s), None, [0, 0, 16]),
+                                       ("end", gp(g2e, yaw, 0.38, 1.24, 0, s), None, [0, 0, -8])],
+                           arm_l_rows=[(0, gp(g20, yaw, -0.38, 1.24, 0, s), None, [0, 0, -15]),
+                                       (30, gp(g230, yaw, -0.38, 1.24, 0, s), None, [0, 0, 14]),
+                                       (50, gp(g250, yaw, -0.38, 1.24, 0, s), None, [0, 0, -16]),
+                                       ("end", gp(g2e, yaw, -0.38, 1.24, 0, s), None, [0, 0, 8])]),
+                prop(bucket_boxes(), [pk(0, gp(g20, yaw, 0.62, 0.42, 0.15, s), yaw),
+                                      pk(30, gp(g230, yaw, 0.62, 0.42, 0.15, s), yaw),
+                                      pk(42, gp(g242, yaw, 0.62, 0.42, 0.15, s), yaw),
+                                      pk(50, gp(g250, yaw, 0.62, 0.42, 0.15, s), yaw),
+                                      pk("end", gp(g2e, yaw, 0.62, 0.42, 0.15, s), yaw)], tags=["bucket"]),
+                prop(PUDDLE_BOXES[:1], [pk(0, [-2.2, 0, 4.67], 0, hidden=True),
+                                        pk(42, [-2.2, 0, 4.67], 0, hidden=False)], tags=["puddle"]),
+                prop(PUDDLE_BOXES[:1], [pk(0, [-1.4, 0, 5.05], 0, hidden=True),
+                                        pk(50, [-1.4, 0, 5.05], 0, hidden=False)], tags=["puddle"]),
+                prop(PUDDLE_BOXES[:1], [pk(0, [-0.6, 0, 5.25], 0, hidden=True),
+                                        pk(57, [-0.6, 0, 5.25], 0, hidden=False)], tags=["puddle"]),
+            ],
+            "bursts": [
+                burst(42, [-1.95, 0.7, 4.8], WATER, 9, 0.8, 0.07),
+                burst(50, [-1.15, 0.7, 5.18], WATER, 9, 0.8, 0.07),
+                burst(57, [-0.35, 0.7, 5.38], WATER, 9, 0.8, 0.07),
+            ],
+            "cam": [
+                cam_at(0, 0, c20, l20, 50, c2e, l2e, 50),
+                cam_at(30, 30 / 64, c20, l20, 50, c2e, l2e, 50),
+                cam_at(42, 42 / 64, c20, l20, 50, c2e, l2e, 50),
+                cam_at(50, 50 / 64, c20, l20, 50, c2e, l2e, 50),
+                cam_at("end", 1, c20, l20, 50, c2e, l2e, 50),
+            ],
+        },
+        compose={"see": [see_pt([-3.4, 1.05, 4.35], "golem_f0", 0, 30),
+                         see_pt([-1.76, 1.05, 4.85], "golem_f1", 31, 42),
+                         see_pt([-0.93, 1.05, 5.1], "golem_f2", 43, 50),
+                         see_pt([-0.2, 1.05, 5.34], "golem_f3", 51, 999)], "open": True},
+    )
+
+    # 03 - nobody thanks him; the farmer takes the bucket.
+    cam0, look0 = [-3.4, 1.8, 12.2], [-3.75, 1.0, 4.55]
+    farm0, farm48, farm51, farm_end = [-3.35, 0, 4.55], [-3.15, 0, 4.95], [-3.02, 0, 5.28], [-2.9, 0, 5.45]
+    bkt_g = [-3.7, 0, 4.7]
+    f_farm = vf(farm0, cam0, [bkt_g[0], 0.55, bkt_g[2]])
+    yaw, s = 20.0, 0.88
+    g3 = [-4.55, 0, 4.45]
+    sb.add_shot(
+        "03", fit=False, cut=True, set_name=D, subject="neighbor-a", shot="medium",
+        card="the farmer snatches the bucket from the golem's feet and walks off; the golem droops, unthanked",
+        props=[held_prop("farmer-bucket", "bucket", "neighbor-a")],
         figs={
-            "hero": {"at": kid3, "facing": vf(kid3, cam0, [-1.2, 1.0, 3.9]), "look": [-1.2, 1.0, 3.9]},
-            "neighbor-a": {
-                "keys": [
-                    {"f": 0, "at": farm0, "facing": vf(farm0, cam0, [-2.2, 0.85, 4.05]), "look": [-2.2, 0.85, 4.05]},
-                    {"f": "@They", "at": farm0, "facing": face(farm0, [-2.28, 0.85, 4.08]), "look": [-2.2, 0.85, 4.05]},
-                    {"f": "@take", "at": farm0, "facing": face(farm0, [-2.28, 0.85, 4.08])},
-                    {"f": 42, "at": farm0, "facing": -88, "look": [1.0, 1.0, 4.0]},
-                    {"f": "@bucket", "at": [-2.1, 0.0, 4.03], "facing": -88, "gait": "run"},
-                    {"f": "end", "at": farm1, "facing": -88, "gait": "run"},
-                ],
-            },
+            "neighbor-a": {"keys": [
+                key(0, farm0, f_farm, "idle"),
+                key("@they", farm0, f_farm, "idle"),
+                key("@take", farm0, f_farm, "idle"),
+                key(48, farm48, -26, "walk"),
+                key("@bucket", farm51, -26, "walk"),
+                key("end", farm_end, -26, "walk"),
+            ]},
         },
         acts={
-            "hero": [act("armsCrossed", 0, len=40), act("headShake", "@thanks", len=18),
-                     act("headDrop", "@just", len=22), act("expr", "@take", expr="sad")],
-            "neighbor-a": [act("reach", "@They", target=[-2.2, 0.85, 4.05], len=14),
+            "neighbor-a": [act("reach", "@they", len=14, target=[bkt_g[0], 0.55, bkt_g[2]]),
                            act("lift", "@take", len=14)],
         },
         raw={
-            "light": DAY_L,
             "tags": ["lead:hero"],
             "held": {"neighbor-a": [{"f": 0, "item": None}, {"f": 41, "item": "farmer-bucket"}]},
             "blockProps": [
-                *rig_parts(golem3, yaw3, s,
-                           head_rows=[(0, gp(golem3, yaw3, 0, 1.50, 0, s)),
-                                      ("@thanks", gp(golem3, yaw3, 0, 1.44, 0, s), None, [10, 0, -6]),
-                                      ("end", gp(golem3, yaw3, 0, 1.46, 0, s), None, [8, 0, -6])],
-                           arm_r_rows=[(0, gp(golem3, yaw3, 0.38, 1.24, 0, s), None, [0, 0, 20]),
-                                       ("@take", gp(golem3, yaw3, 0.38, 1.22, 0, s), None, [0, 0, -25]),
-                                       ("end", gp(golem3, yaw3, 0.38, 1.18, 0, s), None, [0, 0, -48])],
-                           arm_l_rows=[(0, gp(golem3, yaw3, -0.38, 1.24, 0, s))]),
-                prop(bucket_boxes(), [pk(0, [-2.28, 0.74, 4.08], yaw3), pk("@They", [-2.12, 0.72, 4.05], yaw3),
-                                      pk("@take", [-2.05, 0.5, 4.02], yaw3, hidden=True)], tags=["bucket"]),
+                *rig_parts(g3, yaw, s,
+                           head_rows=[(0, gp(g3, yaw, 0, 1.56, 0, s), None, [4, 0, 0]),
+                                      ("@thanks", gp(g3, yaw, 0, 1.50, 0, s), None, [14, 0, -6]),
+                                      ("@take", gp(g3, yaw, 0, 1.44, 0, s), None, [22, 0, 6]),
+                                      ("end", gp(g3, yaw, 0, 1.40, 0, s), None, [26, 0, -4])],
+                           arm_r_rows=[(0, gp(g3, yaw, 0.38, 1.24, 0, s), None, [0, 0, 15]),
+                                       ("@thanks", gp(g3, yaw, 0.38, 1.24, 0, s), None, [0, 0, 32]),
+                                       ("@take", gp(g3, yaw, 0.38, 1.22, 0, s), None, [0, 0, 48]),
+                                       ("end", gp(g3, yaw, 0.38, 1.18, 0, s), None, [0, 0, 55])],
+                           arm_l_rows=[(0, gp(g3, yaw, -0.38, 1.24, 0, s), None, [0, 0, -15]),
+                                       ("@thanks", gp(g3, yaw, -0.38, 1.24, 0, s), None, [0, 0, -32]),
+                                       ("@take", gp(g3, yaw, -0.38, 1.22, 0, s), None, [0, 0, -48]),
+                                       ("end", gp(g3, yaw, -0.38, 1.18, 0, s), None, [0, 0, -55])]),
+                prop(bucket_boxes(), [pk(0, bkt_g, 0), pk(41, bkt_g, 0, hidden=True)], tags=["bucket"]),
             ],
-            "cam": [
-                ck(0, cam0, [-1.9, 0.87, 4.4], 66, "linear"),
-                ck("@thanks", [0.0, 1.7, 7.8], [-1.75, 0.85, 4.35], 62),
-                ck("@just", [0.1, 1.66, 7.75], [-1.78, 0.84, 4.33], 62),
-                ck("end", [0.15, 1.62, 7.7], [-1.8, 0.83, 4.32], 61),
-            ],
+            "cam": [ck(0, cam0, look0, 58, "linear"), ck("end", cam0, look0, 58, "linear")],
         },
-        compose={"see": [see_id("hero"), see_pt([-2.7, 1.05, 4.0], "golem"),
-                         see_id("neighbor-a", 0, 46)], "open": True},
+        compose={"see": [see_id("neighbor-a"), see_pt([bkt_g[0], 0.25, bkt_g[2]], "bucket"),
+                         see_pt([g3[0], 1.05, g3[2]], "golem")], "open": True},
     )
 
-    # 04: "I'm the ice kid. My family cuts ice from the mountain." - ice yard by the ice house.
-    # The old rig sat at (-7.20, 1.70, 11.50): the z=9 wall (x -13..-9, top y=3) cut the dad sightline
-    # 3.0 m from the lens (he was BLOCKED + SEE 100%) and the hero clipped the right frame edge.
-    # Solved against a04/world.json (ray trace on hero/dad/ice stack + exact gate box fit): this
-    # 0.5 m shift east/north + 68 deg lens clears the wall and puts BOTH figures inside the safe
-    # zone. Confirmed on the gate: 0 FAIL, 0 WARN.
-    cam0 = [-6.75, 1.70, 11.75]
-    kid4 = [-7.9, 0.0, 6.5]
-    dad4 = [-11.4, 0.0, 6.0]
-    stack4 = [-10.4, 0.0, 5.3]
-    dad4_f = face(dad4, stack4)
+    # 04 - ice kid, family cuts ice from the mountain.
+    cam0, look0 = [-10.0, 1.95, 11.2], [-14.0, 1.30, 3.2]
+    hero4, dad4, stack4, mtn4 = [-12.7, 0, 4.65], [-14.35, 0, 5.35], [-14.4, 0, 3.0], [-16.0, 4.5, -5.05]
     sb.add_shot(
-        "04", set_name=D, cut=True, subject="two:hero,dad", shot="three_quarter", fit=False,
-        props=[{"id": "kid-pick", "item": "iron_pickaxe", "heldBy": "hero"},
-               {"id": "dad-pick", "item": "iron_pickaxe", "heldBy": "dad"}],
-        card="ice kid proudly shows the pickaxe; dad chips packed mountain ice beside the ice house",
+        "04", fit=False, cut=True, set_name=D, subject="two:hero,dad", shot="three_quarter",
+        props=[held_prop("hero-pick", "iron_pickaxe", "hero"),
+               held_prop("dad-pick", "iron_pickaxe", "dad")],
+        card="the ice kid proudly shows his pickaxe while dad chips mountain ice; the ice house and tall peaks sit behind them",
         figs={
-            "hero": {"at": kid4, "facing": vf(kid4, cam0, stack4), "look": stack4},
-            "dad": {"at": dad4, "facing": dad4_f, "look": stack4},
+            "hero": {"at": hero4, "facing": vf(hero4, cam0, stack4), "look": stack4},
+            "dad": {"at": dad4, "facing": vf(dad4, cam0, stack4), "look": stack4},
         },
         acts={
-            "hero": [act("wave", "@ice", side="r", len=16), act("point", "@family", target=[-10.4, 0.9, 5.3], len=18),
-                     act("lift", "@mountain", len=18), act("expr", "@kid", expr="happy")],
-            "dad": [act("mine", "@cuts", target=[-10.4, 0.9, 5.3], len=14),
-                    act("mine", "@ice", target=[-10.4, 0.9, 5.3], len=14),
-                    act("mine", "@mountain", target=[-10.4, 1.0, 5.3], len=14),
-                    act("expr", 0, expr="happy")],
+            "hero": [act("wave", "@ice", side="r", len=16), act("nod", "@family", n=2, len=14),
+                     act("thumbsUp", "@kid", len=16), act("expr", "@kid", expr="happy"),
+                     act("mine", "@mountain", len=14, target=stack4)],
+            "dad": [act("mine", "@cuts", len=14, target=stack4),
+                    act("mine", 51, len=14, target=stack4),
+                    act("mine", "@mountain", len=14, target=stack4),
+                    act("expr", "@kid", expr="happy")],
         },
         raw={
-            "light": DAY_L,
             "tags": ["lead:hero"],
+            "held": {"hero": [{"f": 0, "item": "hero-pick"}], "dad": [{"f": 0, "item": "dad-pick"}]},
             "blockProps": [ice_stack(stack4)],
             "bursts": [
-                burst("@cuts", [-10.1, 1.05, 5.45], ["#d8f2ff", "#ffffff", "#a9dcff"], 12, 1.0, 0.08),
-                burst("@ice", [-9.95, 1.15, 5.4], ["#d8f2ff", "#ffffff", "#bfe8ff"], 10, 0.9, 0.07),
-                burst("@mountain", [-10.0, 1.2, 5.4], ["#d8f2ff", "#ffffff"], 10, 0.9, 0.07),
+                burst("@cuts", [stack4[0], 1.15, stack4[2] + 0.25], ICE, 12, 1.0, 0.08),
+                burst(51, [stack4[0], 1.15, stack4[2] + 0.25], ICE, 10, 0.9, 0.07),
+                burst("@mountain", [stack4[0], 1.2, stack4[2] + 0.25], ICE, 10, 0.9, 0.07),
             ],
-            "cam": [
-                ck(0, [-6.75, 1.70, 11.75], [-9.25, 1.05, 5.90], 68, "linear"),
-                ck("@family", [-6.75, 1.70, 11.75], [-9.25, 1.05, 5.90], 68),
-                ck("@mountain", [-6.75, 1.70, 11.75], [-9.25, 1.05, 5.90], 68),
-                ck("end", [-6.75, 1.70, 11.75], [-9.25, 1.05, 5.90], 68),
-            ],
+            "cam": [ck(0, cam0, look0, 56, "linear"), ck("end", cam0, look0, 56, "linear")],
         },
-        compose={"see": [see_id("hero"), see_id("dad"), see_pt([-10.4, 0.9, 5.3], "ice_stack")], "open": True},
+        compose={"see": [see_id("hero"), see_id("dad"),
+                         see_pt([stack4[0], 0.9, stack4[2]], "ice_stack"),
+                         see_pt(mtn4, "mountain")], "open": True},
     )
 
-    # 05: "So I built him a shaded cart, packed with ice." - hammering the cart, reveal.
-    cam0 = [-1.2, 1.72, 7.0]
-    # Kid moved beside the cart at (-7.0, 5.1): the old spot (-5.7, 5.35) sat 0.26 m off the
-    # lens->cart line and blocked the cart in 100% of frames. Dad moved in from (-9.6, 6.7)
-    # (head clipped the left frame edge and sat outside the safe zone) to (-8.9, 6.2).
-    kid5 = [-7.0, 0.0, 5.1]
-    cart5 = [-7.5, 0.0, 4.3]
-    golem5 = [-8.9, 0.0, 5.3]
-    yaw5 = face(golem5, cart5)
+    # 05 - built him a shaded cart packed with ice.
+    cam0, look0 = [-0.55, 1.82, 14.0], [-1.15, 1.0, 4.4]
+    hero5, cart5, golem5 = [-2.35, 0, 5.05], [-1.55, 0, 4.15], [-0.25, 0, 4.7]
+    yaw5, s5 = 4.0, 0.76
     sb.add_shot(
-        "05", set_name=D, cut=True, subject="hero", shot="medium", fit=False,
-        props=[{"id": "ice-hammer", "item": "fx:hammer", "heldBy": "hero"}],
-        card="the ice kid hammers the shaded canopy cart packed with ice; the golem inspects his new ride",
-        figs={
-            "hero": {"at": kid5, "facing": vf(kid5, cam0, cart5), "look": cart5},
-            "dad": {"at": [-8.9, 0.0, 6.2], "facing": vf([-8.9, 0.0, 6.2], cam0, cart5), "look": cart5},
-        },
+        "05", fit=False, cut=True, set_name=D, subject="hero", shot="medium",
+        props=[held_prop("build-pick", "iron_pickaxe", "hero")],
+        card="the ice kid taps the new shaded cart packed with ice while the snow golem inspects his cool new ride",
+        figs={"hero": {"at": hero5, "facing": vf(hero5, cam0, cart5), "look": cart5}},
         acts={
-            "hero": [act("tap", "@built", len=18), act("place", "@cart", target=[-7.5, 1.0, 4.3], len=18),
-                     act("nod", "@cart", len=12),
+            "hero": [act("tap", "@built", len=18), act("reach", "@cart", len=16, target=[cart5[0], 0.8, cart5[2]]),
+                     act("nod", "@cart", n=2, len=14),
                      act("armsUp", "@ice", len=18), act("expr", "@ice", expr="excited")],
-            "dad": [act("nod", "@cart", len=12), act("expr", "@ice", expr="happy")],
         },
         raw={
-            "light": DAY_L,
             "tags": ["lead:hero"],
+            "held": {"hero": [{"f": 0, "item": "build-pick"}]},
             "blockProps": [
-                prop(cart_boxes(1.0), [pk(0, cart5, face(cart5, kid5))], tags=["cart"]),
-                *rig_parts(golem5, yaw5, 0.82,
-                           body_rows=[(0, golem5), ("@ice", [golem5[0], 0.04, golem5[2]]), ("end", [golem5[0], 0.0, golem5[2]])],
-                           head_rows=[(0, gp(golem5, yaw5, 0, 1.50, 0, 0.82)),
-                                      ("@cart", gp(golem5, yaw5, 0, 1.50, 0, 0.82), None, [8, 0, 0]),
-                                      ("end", gp(golem5, yaw5, 0, 1.50, 0, 0.82), None, [12, 0, 6])]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-9.5, 0.0, 5.85], 0)], tags=["puddle"]),
+                make_cart(cart5, 0),
+                *rig_parts(golem5, yaw5, s5,
+                           body_rows=[(0, golem5), ("@cart", [golem5[0], 0.03, golem5[2]]),
+                                      ("@ice", [golem5[0], 0.0, golem5[2]]), ("end", golem5)],
+                           head_rows=[(0, gp(golem5, yaw5, 0, 1.56, 0, s5), None, [0, 0, 4]),
+                                      ("@cart", gp(golem5, yaw5, 0, 1.56, 0, s5), None, [8, 0, -4]),
+                                      ("@ice", gp(golem5, yaw5, 0, 1.56, 0, s5), None, [4, 0, 6]),
+                                      ("end", gp(golem5, yaw5, 0, 1.56, 0, s5), None, [0, 0, 2])],
+                           arm_r_rows=[(0, gp(golem5, yaw5, 0.38, 1.24, 0, s5), None, [0, 0, 18]),
+                                       ("@cart", gp(golem5, yaw5, 0.38, 1.24, 0, s5), None, [0, 0, -20]),
+                                       ("@ice", gp(golem5, yaw5, 0.38, 1.24, 0, s5), None, [0, 0, -48]),
+                                       ("end", gp(golem5, yaw5, 0.38, 1.24, 0, s5), None, [0, 0, -36])],
+                           arm_l_rows=[(0, gp(golem5, yaw5, -0.38, 1.24, 0, s5), None, [0, 0, -18]),
+                                       ("@cart", gp(golem5, yaw5, -0.38, 1.24, 0, s5), None, [0, 0, 20]),
+                                       ("@ice", gp(golem5, yaw5, -0.38, 1.24, 0, s5), None, [0, 0, 48]),
+                                       ("end", gp(golem5, yaw5, -0.38, 1.24, 0, s5), None, [0, 0, 36])]),
             ],
             "bursts": [
-                burst("@cart", [-7.5, 1.25, 4.45], ["#ffffff", "#bfe8ff", "#ffd84d"], 10, 0.9, 0.07),
-                burst("@ice", [-7.5, 1.45, 4.4], ["#d8f2ff", "#ffffff", "#bfe8ff"], 14, 1.1, 0.08),
+                burst("@built", [cart5[0], 1.1, cart5[2] + 0.2], WOOD, 10, 0.9, 0.07),
+                burst("@cart", [cart5[0], 1.3, cart5[2] + 0.2], SPARKLE, 10, 0.9, 0.07),
+                burst("@ice", [cart5[0], 1.45, cart5[2] + 0.15], ICE, 14, 1.1, 0.08),
             ],
-            "cam": [
-                ck(0, cam0, [-7.6, 0.95, 5.45], 56, "linear"),
-                ck("@built", [-1.2, 1.72, 7.0], [-7.6, 0.95, 5.45], 56),
-                ck("@cart", [-1.5, 1.64, 6.9], [-7.6, 0.95, 5.3], 55),
-                ck("end", [-1.75, 1.56, 6.85], [-7.62, 0.95, 5.15], 55),
-            ],
+            "cam": [ck(0, cam0, look0, 56, "linear"), ck("end", cam0, look0, 56, "linear")],
         },
-        compose={"see": [see_id("hero"), see_pt([-7.5, 1.0, 4.3], "cart")], "open": True},
+        compose={"see": [see_id("hero"), see_pt([cart5[0], 1.0, cart5[2]], "cart"),
+                         see_pt([golem5[0], 1.05, golem5[2] + 0.1], "golem")], "open": True},
     )
 
-    # 06: "He rode it all day. He barely melted at all." - cart rolls east, kid trots alongside.
-    # y=1.85 put the plaza post at x=-4,z=10 across the sightline to the cart once it rolled past
-    # x~0.6, so golem_c and hero went block-hidden for the east half. y=2.6 clears the post for every
-    # cart and kid position (verified by ray trace against a06/world.json).
-    cam0 = [-6.0, 4.00, 13.0]
-    cart_keys = [(0, [-5.6, 0.0, 4.4]), (12, [-4.2, 0.0, 4.4]), (22, [-2.4, 0.0, 4.4]),
-                 (44, [-0.4, 0.0, 4.4]), ("end", [3.2, 0.0, 4.4])]
-    yaw = -90.0
-    s = 0.62
+    # 06 - he rode it all day, barely melted.
+    yaw, s = -55.0, 0.68
+    cp = [(0, -3.6), (22, -2.2), (33, -1.1), ("@barely", -0.4), (51, 1.0), ("end", 2.7)]
+    xs = dict(cp)
     sb.add_shot(
-        "06", set_name=D, cut=True, subject="hero", shot="wide", fit=False,
-        card="travel: the shaded ice cart rolls east across the plaza; the golem rides cool inside",
-        figs={
-            # the kid used to trot at z=5.55, which is BETWEEN the camera (z=13) and the cart (z=4.4),
-            # so he walked in front of the golem for the whole line "he rode it all day". He now trots on
-            # the FAR side at z=3.35 so both reads stay clear.
-            "hero": {
-                "keys": [
-                    # facing -90 = +X, the direction he TROTS (declaring 90 made the gate read him
-                    # moonwalking: "facing 90 but moving toward yaw -90").
-                    {"f": 0, "at": [-5.4, 0.0, 3.35], "facing": -90, "look": [-5.0, 1.0, 4.4]},
-                    {"f": 22, "at": [-2.2, 0.0, 3.35], "facing": -90, "look": [-2.0, 1.0, 4.4]},
-                    {"f": 46, "at": [0.0, 0.0, 3.35], "facing": -90, "look": [0.4, 1.0, 4.4]},
-                    {"f": "end", "at": [3.4, 0.0, 3.35], "facing": -90, "look": [3.0, 1.0, 4.4]},
-                ],
-            },
-            "neighbor-a": {"at": [-0.8, 0.0, 2.65], "facing": vf([-0.8, 0.0, 2.65], cam0, [-1.0, 1.0, 4.4]),
-                           "look": [-1.0, 1.0, 4.4]},
-            # town-kid moved in from (1.4, 2.7) whose box spilled past the right safe-zone edge
-            # (x 0.86-0.91 at f0); (0.6, 2.4) is legal ground and clean inside the gate.
-            "town-kid": {"at": [0.6, 0.0, 2.4], "facing": vf([0.6, 0.0, 2.4], cam0, [0.6, 1.0, 4.4]),
-                         "look": [0.6, 1.0, 4.4]},
-        },
-        acts={
-            "hero": [act("wave", "@rode", len=16), act("bounce", "@barely", len=16),
-                     act("expr", "@barely", expr="happy")],
-            "neighbor-a": [act("wave", 0, len=40), act("nod", "@day", len=14), act("expr", 0, expr="happy")],
-            "town-kid": [act("bounce", 4, len=40, n=2, every=12, hop=0.12), act("expr", 4, expr="excited")],
-        },
+        "06", fit=False, cut=True, set_name=D, subject={"at": [-2.3, 1.15, 4.4]}, shot="wide",
+        sub_shots=[
+            sub("wide", {"at": [-2.3, 1.15, 4.4]}, 0, "@barely", -22, 6, 46),
+            sub("medium", {"at": [-0.4, 1.2, 4.4]}, "@barely", "end", -16, 2, 43, cut=True),
+        ],
+        card="MONTAGE: the shaded ice cart rolls east across the plaza all day while the golem rides cool inside",
         raw={
-            "light": DAY_L,
-            "tags": ["lead:hero", "montage"],
+            "tags": ["block_ecu", "montage"],
             "blockProps": [
-                prop(cart_boxes(1.0), [pk(f, at, yaw) for f, at in cart_keys], tags=["cart"]),
-                *rig_parts([-5.6, 0.18, 4.4], yaw, s,
-                           body_rows=[(f, [at[0], 0.18, at[2]]) for f, at in cart_keys],
-                           head_rows=[(f, gp([at[0], 0.18, at[2]], yaw, 0, 1.50, 0, s),
-                                       None, [0, 0, 5] if f in (22, 44) else None) for f, at in cart_keys],
-                           arm_r_rows=[(0, gp([-5.6, 0.18, 4.4], yaw, 0.38, 1.24, 0, s), None, [0, 0, 25]),
-                                       (22, gp([-2.4, 0.18, 4.4], yaw, 0.38, 1.24, 0, s), None, [0, 0, -18]),
-                                       ("end", gp([3.2, 0.18, 4.4], yaw, 0.38, 1.24, 0, s), None, [0, 0, 22])],
-                           arm_l_rows=[(0, gp([-5.6, 0.18, 4.4], yaw, -0.38, 1.24, 0, s), None, [0, 0, -25]),
-                                       (22, gp([-2.4, 0.18, 4.4], yaw, -0.38, 1.24, 0, s), None, [0, 0, 18]),
-                                       ("end", gp([3.2, 0.18, 4.4], yaw, -0.38, 1.24, 0, s), None, [0, 0, -22])]),
+                prop(cart_boxes(1.0), [pk(f, [x, 0, 4.4], 0) for f, x in cp], tags=["cart"]),
+                *rig_parts([cp[0][1], 0.28, 4.4], yaw, s,
+                           body_rows=[(f, [x, 0.28, 4.4]) for f, x in cp],
+                           head_rows=[(f, gp([x, 0.28, 4.4], yaw, 0, 1.56, 0, s), None,
+                                       [0, 0, 5 if f == 22 else (-5 if f == 33 else (3 if f == 51 else 0))])
+                                      for f, x in cp],
+                           arm_r_rows=[(0, gp([xs[0], 0.28, 4.4], yaw, 0.38, 1.24, 0, s), None, [0, 0, 16]),
+                                       (22, gp([xs[22], 0.28, 4.4], yaw, 0.38, 1.24, 0, s), None, [0, 0, -18]),
+                                       (33, gp([xs[33], 0.28, 4.4], yaw, 0.38, 1.24, 0, s), None, [0, 0, 10]),
+                                       ("@barely", gp([xs["@barely"], 0.28, 4.4], yaw, 0.38, 1.24, 0, s), None, [0, 0, -30]),
+                                       (51, gp([xs[51], 0.28, 4.4], yaw, 0.38, 1.24, 0, s), None, [0, 0, 18]),
+                                       ("end", gp([xs["end"], 0.28, 4.4], yaw, 0.38, 1.24, 0, s), None, [0, 0, -10])],
+                           arm_l_rows=[(0, gp([xs[0], 0.28, 4.4], yaw, -0.38, 1.24, 0, s), None, [0, 0, -16]),
+                                       (22, gp([xs[22], 0.28, 4.4], yaw, -0.38, 1.24, 0, s), None, [0, 0, 18]),
+                                       (33, gp([xs[33], 0.28, 4.4], yaw, -0.38, 1.24, 0, s), None, [0, 0, -10]),
+                                       ("@barely", gp([xs["@barely"], 0.28, 4.4], yaw, -0.38, 1.24, 0, s), None, [0, 0, 30]),
+                                       (51, gp([xs[51], 0.28, 4.4], yaw, -0.38, 1.24, 0, s), None, [0, 0, -18]),
+                                       ("end", gp([xs["end"], 0.28, 4.4], yaw, -0.38, 1.24, 0, s), None, [0, 0, 10])]),
             ],
             "bursts": [
-                burst("@barely", [-0.6, 1.15, 4.45], ["#d8f2ff", "#ffffff"], 8, 0.7, 0.06),
+                burst("@barely", [-0.4, 1.25, 4.55], SPARKLE, 14, 0.9, 0.07),
+                burst(51, [1.0, 1.25, 4.55], ICE + ["#ffd84d"], 12, 0.8, 0.06),
             ],
-            # the pan used to stop at look x=1.3 while the cart still rolled to x=3.2, so the golem
-            # left the frame for the last third of a line that is entirely about him riding. The camera
-            # now tracks the cart all the way out.
             "cam": [
-                ck(0, cam0, [-4.2, 1.15, 4.4], 84, "linear"),
-                ck("@rode", [-6.0, 4.00, 13.0], [-1.6, 1.15, 4.4], 84, "linear"),
-                ck("@day", [-6.1, 3.98, 12.95], [1.0, 1.15, 4.4], 84, "linear"),
-                ck("end", [-6.2, 3.96, 12.9], [3.2, 1.15, 4.4], 83, "linear"),
+                ck(0, [0.8, 1.62, 10.4], [-3.6, 1.22, 4.4], 46, "linear"),
+                ck(22, [2.2, 1.61, 10.25], [-2.2, 1.22, 4.4], 45.7, "linear"),
+                ck(33, [3.3, 1.60, 10.1], [-1.1, 1.22, 4.4], 45, "linear"),
+                ck("@barely-1", [3.93, 1.60, 10.05], [-0.5, 1.22, 4.4], 44.9, "linear"),
+                ck("@barely", [4.2, 1.60, 9.6], [-0.4, 1.32, 4.4], 43, "linear", cut=True),
+                ck(51, [5.6, 1.58, 9.4], [1.0, 1.32, 4.4], 43, "linear"),
+                ck("end", [7.3, 1.55, 9.1], [2.7, 1.32, 4.4], 43, "linear"),
             ],
         },
-        # see-points track where the cart actually is at each window (cart x: -5.6 @0, -4.2 @12,
-        # -2.4 @22, -0.4 @44, 3.2 @end). The old static points left golem_b/golem_c outside the frame.
+        compose={"see": [see_pt([-2.9, 1.15, 4.65], "golem_a", 0, 22),
+                         see_pt([-1.65, 1.15, 4.65], "golem_b", 23, 33),
+                         see_pt([-0.25, 1.15, 4.65], "golem_c", 34, 51),
+                         see_pt([1.85, 1.15, 4.65], "golem_d", 52, 999)], "open": True},
+    )
+
+    # 07 - he even smiled. Well, his pumpkin did.
+    cam0, look0 = [-1.9, 1.68, 13.4], [-1.45, 1.1, 4.8]
+    kid7, gl7 = [-2.25, 0.0, 5.45], [-0.95, 0.0, 4.65]
+    yaw7, s7 = -18.0, 0.84
+    h7 = gp(gl7, yaw7, 0, 1.56, 0, s7)
+    sb.add_shot(
+        "07", fit=False, cut=True, set_name=D, subject="hero", shot="medium",
+        card="the golem's carved pumpkin grin beams while the ice kid gives a proud thumbs-up",
+        figs={
+            "hero": {"at": kid7, "facing": vf(kid7, cam0, [gl7[0], 1.15, gl7[2]]),
+                     "look": [gl7[0], 1.15, gl7[2]]},
+        },
+        acts={
+            "hero": [act("thumbsUp", "@smiled", len=16), act("expr", "@smiled", expr="happy"),
+                     act("nod", "@well", n=2, len=14), act("expr", "@pumpkin", expr="excited")],
+        },
+        raw={
+            "tags": ["lead:hero"],
+            "blockProps": [
+                *rig_parts(gl7, yaw7, s7,
+                           head_rows=[(0, h7, None, [0, 0, -4]),
+                                      ("@smiled", h7, None, [6, 0, 12]),
+                                      ("@well", h7, None, [2, 0, -6]),
+                                      ("@pumpkin", h7, None, [4, 0, 10]),
+                                      ("end", h7, None, [2, 0, 4])],
+                           arm_r_rows=[(0, gp(gl7, yaw7, 0.38, 1.24, 0, s7), None, [0, 0, 22]),
+                                       ("@smiled", gp(gl7, yaw7, 0.38, 1.24, 0, s7), None, [0, 0, -44]),
+                                       ("@well", gp(gl7, yaw7, 0.38, 1.24, 0, s7), None, [0, 0, -38]),
+                                       ("@pumpkin", gp(gl7, yaw7, 0.38, 1.24, 0, s7), None, [0, 0, -20]),
+                                       ("end", gp(gl7, yaw7, 0.38, 1.24, 0, s7), None, [0, 0, -24])],
+                           arm_l_rows=[(0, gp(gl7, yaw7, -0.38, 1.24, 0, s7), None, [0, 0, -22]),
+                                       ("@smiled", gp(gl7, yaw7, -0.38, 1.24, 0, s7), None, [0, 0, 44]),
+                                       ("@well", gp(gl7, yaw7, -0.38, 1.24, 0, s7), None, [0, 0, 38]),
+                                       ("@pumpkin", gp(gl7, yaw7, -0.38, 1.24, 0, s7), None, [0, 0, 20]),
+                                       ("end", gp(gl7, yaw7, -0.38, 1.24, 0, s7), None, [0, 0, 24])]),
+            ],
+            "bursts": [
+                burst("@smiled", [gl7[0], 1.95, gl7[2] + 0.1], GOLD, 12, 0.8, 0.06),
+                burst("@pumpkin", [gl7[0], 1.95, gl7[2] + 0.1], SPARKLE, 12, 0.8, 0.06),
+            ],
+            "cam": [ck(0, cam0, look0, 48, "linear"),
+                    ck("end", [-1.98, 1.62, 12.9], [-1.5, 1.1, 4.8], 47, "linear")],
+        },
         compose={"see": [see_id("hero"),
-                         see_pt([-4.2, 1.35, 4.4], "golem_a", 0, 26),
-                         see_pt([-1.6, 1.35, 4.4], "golem_b", 27, 52),
-                         see_pt([2.9, 1.35, 4.4], "golem_c", 53, 999)], "open": True},
+                         see_pt([gl7[0], 1.85, gl7[2]], "pumpkin_head"),
+                         see_pt([gl7[0], 1.05, gl7[2]], "golem")], "open": True},
     )
 
-    # 07: "He even smiled. Well, his pumpkin did." - close-up pumpkin grin + kid thumbs up.
-    cam0 = [-3.85, 1.52, 9.95]
-    golem7 = [-6.2, 0.0, 4.85]
-    yaw7 = 28.0
-    s = 0.95
-    kid7 = [-4.65, 0.0, 5.95]
+    # 08 - then one day the well ran dry; the whole town was thirsty.
+    cam8, look8 = [-3.2, 2.02, 9.8], [-4.92, 1.12, 1.4]
+    hero8a, hero8b, hero8c, hero8d = [-3.95, 0, 3.0], [-3.9, 0, 3.2], [-3.55, 0, 3.95], [-3.5, 0, 4.02]
+    na8, nb8 = [-6.15, 0, 2.55], [-5.3, 0, 2.7]
+    bkt8 = [-5.2, 0, 2.75]
     sb.add_shot(
-        "07", set_name=D, cut=True, subject="hero", shot="closeup", fit=False,
-        card="close-up: the golem's carved pumpkin head lifts into a grin; the ice kid grins and thumbs up",
+        "08", fit=False, cut=True, set_name=D, subject="hero", shot="wide",
+        card="the town gathers at the dry well - the ice kid shakes his head, neighbours wipe their brows, an empty bucket sits on the stones",
         figs={
-            "hero": {"at": kid7, "facing": vf(kid7, cam0, [-6.1, 1.4, 4.9]), "look": [-6.1, 1.4, 4.9]},
+            "hero": {"keys": [
+                key(0, hero8a, -10, "idle"),
+                key("@ran-6", hero8b, -20, "walk"),
+                key("@dry", hero8c, -24, "idle"),
+                key("end", hero8d, -24, "idle"),
+            ]},
+            "neighbor-a": {"at": na8, "facing": vf(na8, cam8, [-5.0, 1.1, 2.0]),
+                           "look": [-5.0, 1.1, 2.0]},
+            "neighbor-b": {"at": nb8, "facing": vf(nb8, cam8, [-5.0, 1.1, 2.0]),
+                           "look": [-5.0, 1.1, 2.0]},
         },
         acts={
-            "hero": [act("thumbsUp", "@smiled", len=16), act("nod", "@Well", len=12),
-                     act("expr", "@pumpkin", expr="happy")],
-        },
-        raw={
-            "light": DAY_L,
-            "tags": ["lead:hero"],
-            "blockProps": [
-                prop(cart_boxes(1.0), [pk(0, [-6.6, 0.0, 4.3], -10)], tags=["cart"]),
-                *rig_parts(golem7, yaw7, s,
-                           head_rows=[(0, gp(golem7, yaw7, 0, 1.5, 0, s), None, [14, 0, -10]),
-                                      ("@smiled", gp(golem7, yaw7, 0, 1.54, 0, s), None, [-6, 0, 8]),
-                                      ("@Well", gp(golem7, yaw7, 0, 1.5, 0, s), None, [4, 0, -12]),
-                                      ("end", gp(golem7, yaw7, 0, 1.52, 0, s), None, [0, 0, 4])],
-                           arm_r_rows=[(0, gp(golem7, yaw7, 0.38, 1.24, 0, s), None, [0, 0, 0]),
-                                       ("@smiled", gp(golem7, yaw7, 0.38, 1.24, 0, s), None, [0, 0, -26]),
-                                       ("end", gp(golem7, yaw7, 0.38, 1.24, 0, s), None, [0, 0, -8])],
-                           arm_l_rows=[(0, gp(golem7, yaw7, -0.38, 1.24, 0, s), None, [0, 0, 0]),
-                                       ("@smiled", gp(golem7, yaw7, -0.38, 1.24, 0, s), None, [0, 0, 26]),
-                                       ("end", gp(golem7, yaw7, -0.38, 1.24, 0, s), None, [0, 0, 8])]),
-            ],
-            "bursts": [
-                burst("@smiled", [-6.05, 1.55, 4.8], ["#ffd84d", "#fff1b8", "#ffffff"], 10, 0.7, 0.06),
-                burst("@pumpkin", [-6.05, 1.6, 4.8], ["#ffd84d", "#ffffff"], 8, 0.6, 0.05),
-            ],
-            # Dolly shifted 0.25 m nearer: the old start z=9.95 sat 0.05 m from the lantern-post
-            # face at z=10 (CAM_SOLID f0-9). Aim lowered 0.08 so the kid's feet stay in the safe zone.
-            "cam": [
-                # CI sheet: pumpkin head sat at screen x 0.02 (left-cropped), so "his pumpkin
-                # smiled" lost the grin. Aim shifted left 0.30 and fov widened 3 keeps the whole
-                # pumpkin in frame while the kid stays inside the safe zone.
-                ck(0, [-3.85, 1.52, 9.70], [-4.95, 0.80, 5.95], 53, "linear"),
-                ck("@smiled", [-3.75, 1.50, 9.45], [-4.95, 0.78, 5.95], 52),
-                ck("@Well", [-3.67, 1.48, 9.25], [-4.95, 0.77, 5.95], 51),
-                ck("end", [-3.60, 1.46, 9.05], [-4.95, 0.76, 5.95], 50),
-            ],
-        },
-        compose={"see": [see_id("hero"), see_pt([-6.05, 1.42, 4.85], "pumpkin_head")], "open": True},
-    )
-
-    # 08: "Then one day, the well ran dry. The whole town was thirsty." - dry well, empty buckets, golem watching.
-    # The old rig sat beyond the well at z=-2.1, and from there the well/kerb mass at (-8,1,1) traced
-    # between the lens and EVERY gated actor. A first east-rim move to (-1.0, 1.8, 4.0) cleared the
-    # gate but the CI sheet still cropped the well off the right edge (pad x ~1.05, post x ~1.18) and
-    # hid the bucket behind the golem, so the shot did not read as a well. New camera sits SOUTH-EAST
-    # of the well at (-4.8, 1.9, 8.8) aiming (-7.8, 0.95, 2.2) fov 62 with a gentle 4-key push: both
-    # oak posts (screen x 0.40 / 0.72), the stone pad (0.55), the spruce roof across the top and the
-    # golem at the lip (0.52) are now all inside the portrait frame. The kid runs in from the left
-    # (screen x 0.30 -> 0.34) to the rim, the two villagers flank the well at x 0.63 / 0.74, and the
-    # empty bucket sits in the clear gap at (0.47, 0.65) beside the golem's feet. Every figure stays
-    # on the legal ground cells and off the lens->golem ray; gate.check_shot = 0 FAIL, 0 WARN.
-    cam0 = [-4.80, 1.90, 8.80]
-    kid8 = [-7.20, 0.0, 5.00]
-    na8 = [-7.00, 0.0, 2.50]
-    nb8 = [-6.50, 0.0, 2.55]
-    g8 = [-7.65, 0.0, 2.25]
-    yaw8 = -16.0
-    s = 0.95
-    sb.add_shot(
-        "08", set_name=D, cut=True, subject="two:hero,neighbor-a", shot="follow_rear", fit=False,
-        card="the well is dry: villagers tip empty buckets over the bone-dry well while the golem watches",
-        figs={
-            # "The well ran dry" -> the kid runs the last few metres to the rim and stops dead at the
-            # empty well. The three via points are verified legal ground and stay inside the gate's
-            # safe frustum for this camera (solved against a08/world.json, not eyeballed).
-            # Ground here sits at y=-1 (the staged a08 world is solid at -2..-1), but the walk used to
-            # start at y=1.0 -- the gate read the kid floating 1.00 m and easing down to 0.47 on the way.
-            # Via points now sit on the real ground top so the run stays planted end to end.
-            "hero": {"walk": {"via": [[-7.20, 0.0, 5.00], [-7.50, 0.0, 4.25]],
-                              "start": 0, "speed": 0.055},
-                     # declared facing must match the run direction (start -> rim), not the camera:
-                     # the kid runs in from the left and stops at the well rim beside the golem.
-                     "facing": face([-7.20, 0.0, 5.00], [-7.50, 0.0, 4.25]),
-                     "look": [g8[0], 1.10, g8[2]], "gait": "run"},
-            # the villagers are ALREADY at the rim (no second walk: the well is ringed by blocks, so a
-            # second walk lane has nowhere legal to go). Both flank the well so neither blocks the
-            # other or the lens->golem ray from the new south-east camera.
-            "neighbor-a": {"at": na8, "facing": vf(na8, cam0, [g8[0], 1.10, g8[2]]),
-                           "look": [g8[0], 1.10, g8[2]]},
-            "neighbor-b": {"at": nb8, "facing": vf(nb8, cam0, [g8[0], 1.10, g8[2]]),
-                           "look": [g8[0], 1.10, g8[2]]},
-        },
-        acts={
-            # no arm-aiming here: the actor faces the camera at the rim, so `point`/`lift` toward the
-            # well behind him would break the backward-reach guard. Reaction beats carry the beat.
-            "hero": [act("headDrop", "@day", len=18),
-                     act("headShake", "@ran", len=18), act("expr", "@thirsty", expr="worried")],
-            "neighbor-a": [act("headShake", "@well", len=14), act("headDrop", "@dry", len=16),
-                           act("expr", "@dry", expr="worried")],
+            "hero": [act("headShake", "@ran", len=14), act("headDrop", "@dry", len=16),
+                     act("expr", "@thirsty", expr="worried")],
+            "neighbor-a": [act("headShake", "@well", len=14), act("headDrop", "@dry", len=14),
+                           act("expr", "@thirsty", expr="worried"), act("wipeBrow", "@whole", len=16)],
             "neighbor-b": [act("wipeBrow", "@whole", len=16), act("headShake", "@thirsty", len=14),
-                           act("expr", "@thirsty", expr="worried")],
+                           act("expr", "@dry", expr="worried")],
         },
         raw={
-            "light": DAY_L,
             "tags": ["lead:hero"],
             "blockProps": [
-                *rig_parts(g8, yaw8, s,
-                           head_rows=[(0, gp(g8, yaw8, 0, 1.50, 0, s), None, [10, 0, 6]),
-                                      ("@dry", gp(g8, yaw8, 0, 1.44, 0, s), None, [22, 0, 10]),
-                                      ("end", gp(g8, yaw8, 0, 1.46, 0, s), None, [18, 0, 6])],
-                           arm_r_rows=[(0, gp(g8, yaw8, 0.38, 1.24, 0, s), None, [0, 0, 10])],
-                           arm_l_rows=[(0, gp(g8, yaw8, -0.38, 1.24, 0, s), None, [0, 0, -10])]),
-                # the empty dry bucket: set down on the ground between the arriving kid and the
-                # golem's feet at screen (0.47, 0.65), clear of the caption band (y>=0.69). The
-                # earlier foreground spot (-6.3, 4.55) projected to (0.61, 0.69) right behind the
-                # THIRSTY caption, so the "empty bucket" read was lost.
-                prop(bucket_boxes(water=False), [pk(0, [-7.15, 0.0, 3.75], 20),
-                                                 pk("@ran", [-7.15, 0.0, 3.75], 20),
-                                                 pk("@dry", [-7.15, 0.0, 3.75], 20)], tags=["bucket"]),
-                prop(PUDDLE_WATER, [pk(0, [-8.4, 0.0, 3.3], 0, hidden=True),
-                                    pk("@thirsty", [-8.4, 0.0, 3.3], 0, hidden=True)], tags=["puddle"]),
+                prop(bucket_boxes(water=False), [pk(0, bkt8, 0)], tags=["bucket"]),
             ],
             "bursts": [
-                burst("@dry", [-7.9, 1.0, 1.3], ["#d8c9a8", "#bfae8a", "#e8dcc0"], 12, 0.7, 0.06),
-                burst("@thirsty", [-8.1, 0.7, 1.8], ["#d8c9a8", "#e8dcc0"], 10, 0.6, 0.06),
+                burst("@ran", [-3.82, 0.15, 3.3], DUST, 8, 0.6, 0.06),
+                burst("@dry", [-3.55, 0.15, 3.95], DUST, 8, 0.6, 0.06),
             ],
-            "cam": [
-                ck(0, [-4.80, 1.90, 8.80], [-7.80, 0.95, 2.20], 62, "linear"),
-                ck("@ran", [-4.783, 1.913, 8.827], [-7.793, 0.95, 2.207], 61.57),
-                ck("@whole", [-4.767, 1.927, 8.853], [-7.787, 0.95, 2.213], 61.13),
-                ck("end", [-4.75, 1.94, 8.88], [-7.78, 0.95, 2.22], 60.7),
-            ],
+            "cam": [ck(0, cam8, look8, 58, "linear"),
+                    ck("end", [-3.22, 2.01, 9.86], look8, 57.6, "linear")],
         },
         compose={"see": [see_id("hero"), see_id("neighbor-a"), see_id("neighbor-b"),
-                         see_pt([g8[0], 1.35, g8[2]], "golem")], "open": True},
+                         see_pt([-5.0, 0.65, 2.02], "well_face"),
+                         see_pt([-5.0, 3.15, 3.02], "well_roof"),
+                         see_pt([bkt8[0], 0.25, bkt8[2]], "empty_bucket")], "open": True},
     )
 
-    # 09: "The golem looked at his own snow. Then at the empty well." - golem at the well lip, well in frame.
-    cam0 = [-6.60, 1.60, 8.60]
-    g9 = [-7.4, 0.0, 2.35]
-    yaw9 = -34.0
-    s = 0.95
-    # Golem-only beat, like 01/02: the line is about the golem's own gaze (own snow -> empty well),
-    # and the old foreground kid sat on the lens->well sightline (well SEE_BLOCKED 90%) while
-    # clipping the right frame edge when the camera settled. The watcher reaction belongs to 08
-    # (rim) and 12 (carrying him to the ice house), so the rig + well carry this shot.
+    # 09 - the golem looked at his own snow, then at the empty well.
+    cam9, look9 = [3.6, 1.85, 9.4], [-3.2, 1.0, 2.0]
+    g9a, g9b = [-2.4, 0, 3.5], [-2.7, 0, 3.2]
+    yaw9, s9 = 10.0, 0.86
     sb.add_shot(
-        "09", set_name=D, cut=True, subject={"at": [-7.4, 1.05, 2.35]}, shot="three_quarter", fit=False,
-        card="the golem hangs his pumpkin, looks down at his own dripping snow, then turns to the empty well",
-        figs={},
-        acts={},
+        "09", fit=False, cut=True, set_name=D, subject={"at": g9a}, shot="three_quarter",
+        card="the golem hangs his pumpkin, looks down at his own dripping snow, then turns his head toward the empty well",
         raw={
-            "light": DAY_L,
-            # prop-only golem beat (no figures): block ECU, see shots 01/02.
             "tags": ["block_ecu"],
             "blockProps": [
-                *rig_parts(g9, yaw9, s,
-                           body_rows=[(0, g9), ("@Then", [-7.5, 0.0, 2.3]), ("end", [-7.6, 0.0, 2.25])],
-                           head_rows=[(0, gp(g9, yaw9, 0, 1.50, 0, s), None, [30, 0, -8]),
-                                      ("@snow", gp(g9, yaw9, 0, 1.46, 0, s), None, [34, 0, 6]),
-                                      ("@Then", gp(g9, yaw9, 0, 1.50, 0, s), None, [4, 55, 0]),
-                                      ("end", gp(g9, yaw9, 0, 1.48, 0, s), None, [8, 70, 0])],
-                           arm_r_rows=[(0, gp(g9, yaw9, 0.38, 1.24, 0, s), None, [0, 0, 30]),
-                                       ("@snow", gp(g9, yaw9, 0.38, 1.15, 0.06, s), None, [0, 0, 44]),
-                                       ("@Then", gp(g9, yaw9, 0.38, 1.28, 0, s), None, [0, 0, 8]),
-                                       ("end", gp(g9, yaw9, 0.38, 1.3, 0, s), None, [0, 0, -58])],
-                           arm_l_rows=[(0, gp(g9, yaw9, -0.38, 1.24, 0, s), None, [0, 0, -30])]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-7.2, 0.0, 2.55], 0)], tags=["puddle"]),
-                prop(PUDDLE_WATER, [pk(0, [-7.55, 0.0, 2.7], 0, hidden=True),
-                                    pk("@snow", [-7.55, 0.0, 2.7], 0, hidden=False)], tags=["puddle"]),
+                *rig_parts(g9a, yaw9, s9,
+                           body_rows=[(0, g9a), ("@then", g9b), ("end", g9b)],
+                           head_rows=[(0, gp(g9a, yaw9, 0, 1.56, 0, s9), None, [4, 0, -4]),
+                                      ("@looked", gp(g9a, yaw9, 0, 1.56, 0, s9), None, [26, 0, 4]),
+                                      ("@snow", gp(g9a, yaw9, 0, 1.54, 0, s9), None, [32, 0, -6]),
+                                      ("@then", gp(g9b, yaw9, 0, 1.56, 0, s9), None, [12, 55, 0]),
+                                      ("@well", gp(g9b, yaw9, 0, 1.56, 0, s9), None, [18, 70, 0]),
+                                      ("end", gp(g9b, yaw9, 0, 1.56, 0, s9), None, [16, 66, 0])],
+                           arm_r_rows=[(0, gp(g9a, yaw9, 0.38, 1.24, 0, s9), None, [0, 0, 18]),
+                                       ("@looked", gp(g9a, yaw9, 0.38, 1.24, 0, s9), None, [0, 0, 22]),
+                                       ("@snow", gp(g9a, yaw9, 0.38, 1.18, 0.06, s9), None, [0, 0, 16]),
+                                       ("@then", gp(g9b, yaw9, 0.38, 1.24, 0, s9), None, [0, 0, -20]),
+                                       ("@well", gp(g9b, yaw9, 0.38, 1.26, 0, s9), None, [0, 0, -62]),
+                                       ("end", gp(g9b, yaw9, 0.38, 1.26, 0, s9), None, [0, 0, -56])],
+                           arm_l_rows=[(0, gp(g9a, yaw9, -0.38, 1.24, 0, s9), None, [0, 0, -18]),
+                                       ("@looked", gp(g9a, yaw9, -0.38, 1.24, 0, s9), None, [0, 0, -22]),
+                                       ("@snow", gp(g9a, yaw9, -0.38, 1.18, 0.06, s9), None, [0, 0, -16]),
+                                       ("@then", gp(g9b, yaw9, -0.38, 1.24, 0, s9), None, [0, 0, 20]),
+                                       ("@well", gp(g9b, yaw9, -0.38, 1.26, 0, s9), None, [0, 0, 62]),
+                                       ("end", gp(g9b, yaw9, -0.38, 1.26, 0, s9), None, [0, 0, 56])]),
+                prop(PUDDLE_BOXES[:1], [pk(0, [-2.45, 0, 3.55], 0, hidden=True),
+                                        pk("@snow", [-2.45, 0, 3.55], 0, hidden=False)], tags=["puddle"]),
             ],
             "bursts": [
-                burst("@snow", [-7.35, 0.9, 2.55], ["#bfe6ff", "#ffffff", "#8fd4ff"], 9, 0.7, 0.06),
+                burst("@snow", [-2.45, 0.15, 3.55], WATER, 9, 0.7, 0.06),
             ],
-            "cam": [
-                # CI sheet: the old tight west-facing rig left the well as a sliver of post/roof at
-                # the right edge, so "Then at the empty well" had no well in frame. New SE rig sits
-                # at (-6.6, 1.6, 8.6) aiming (-8.05, 0.95, 2.0) fov 54 and lands the golem on the
-                # right (x 0.66) with the full oak-post roof, stone pad and well mouth to the left
-                # (posts x 0.34 / 0.79, pad 0.56, roof across the top). Gentle push-in; gate = clean.
-                ck(0, [-6.60, 1.60, 8.60], [-8.05, 0.95, 2.00], 54, "linear"),
-                ck("@snow", [-6.58, 1.61, 8.627], [-8.047, 0.95, 2.003], 53.5),
-                ck("@Then", [-6.56, 1.62, 8.653], [-8.043, 0.95, 2.007], 53),
-                ck("end", [-6.54, 1.63, 8.68], [-8.04, 0.95, 2.01], 52.5),
-            ],
+            "cam": [ck(0, cam9, look9, 56, "linear"),
+                    ck("end", [3.5, 1.83, 9.28], [-3.25, 1.0, 2.0], 55.5, "linear")],
         },
-        compose={"see": [see_pt([-7.55, 1.45, 2.3], "golem_head"),
-                         see_pt([-8.0, 1.2, 1.2], "well", 0, 999)], "open": True},
+        compose={"see": [see_pt([g9a[0], 1.05, g9a[2]], "golem_0", 0, 46),
+                         see_pt([g9b[0], 1.05, g9b[2]], "golem_1", 47, 999),
+                         see_pt([-4.6, 0.65, 2.02], "well_face"),
+                         see_pt([-4.6, 3.15, 3.02], "well_roof")], "open": True},
     )
 
-    # 10: "He poured himself in. His arms got thin. His head sank." - the sacrifice at the well.
-    cam0 = [-3.3, 1.55, 5.35]
-    g10 = [-7.35, 0.0, 2.45]
-    yaw10 = -36.0
-    s = 0.95
-    # The old kid path walked toward the well right onto the lens->well sightline, and the old
-    # well see-point (-7.85,0.65,1.75) sat inside the well wall (block hit 4.5 m out). Kid now
-    # stands at the golem's side (clear of both gated sightlines, no walk-facing warning), the
-    # well see-point moved onto the visible south face, and the lens nudged +0.16 x / -0.05 y
-    # with +3 fov so the kid boxes inside the safe zone. Gate: 0 FAIL, 1 edge WARN.
-    kid10 = [-6.35, 0.0, 2.5]
+    # 10 - he poured himself in; his arms got thin, his head sank.
+    cam10a, look10a = [-0.3, 1.55, 5.6], [-4.1, 0.85, 2.55]
+    cam10b, look10b = [-0.8, 1.42, 5.2], [-4.0, 0.38, 2.15]
+    g10 = [-4.45, 0, 2.65]
+    yaw10, s10 = -45.0, 0.86
+    kid10 = [-3.38, 0, 2.4]
+    g10b, g10c = [-4.5, 0.12, 2.25], [-4.5, -0.35, 2.05]
+    bkt10_0, bkt10_1, bkt10_2 = [-3.1, 0, 3.15], [-4.0, 0, 2.85], [-4.35, 0, 2.6]
     sb.add_shot(
-        "10", set_name=D, cut=True, subject="hero", shot="medium", fit=False,
-        card="the golem leans over the well and pours himself in - arms thin to twigs, pumpkin head sinks out of sight",
+        "10", fit=False, cut=True, set_name=D, subject="hero", shot="medium",
+        card="the golem leans over the well and pours himself in - his arms thin to twigs and his pumpkin head sinks out of sight",
         figs={
-            "hero": {"at": kid10, "facing": vf(kid10, cam0, [-7.4, 1.1, 2.3]), "look": [-7.4, 1.1, 2.3]},
+            "hero": {"at": kid10, "facing": vf(kid10, cam10a, [-4.1, 0.85, 2.55]),
+                     "look": [-4.1, 0.85, 2.55]},
         },
         acts={
             "hero": [act("doubleTake", "@poured", len=18), act("headGrab", "@himself", len=20),
                      act("expr", "@poured", expr="shock"),
-                     act("expr", "@head", expr="worried")],
+                     act("expr", "@head", expr="worried"),
+                     act("reach", "@arms", len=14, target=[-4.4, 0.5, 2.2]),
+                     act("kneel", "@sank", len=999)],
         },
         raw={
-            "light": DAY_L,
             "tags": ["lead:hero"],
             "blockProps": [
-                # thick arms vanish when the thin twig arms take their place
-                *rig_parts(g10, yaw10, s,
-                           body_rows=[(0, g10), ("@himself", [-7.75, 0.12, 1.95], None, [24, 0, 0]),
-                                      ("@in", [-7.95, -0.42, 1.62], None, [46, 0, 0]),
-                                      ("end", [-7.95, -0.75, 1.5], True, [50, 0, 0])],
-                           head_rows=[(0, gp(g10, yaw10, 0, 1.5, 0, s), None, [6, 0, 6]),
-                                      ("@himself", gp([-7.75, 0.12, 1.95], yaw10, 0, 1.5, 0, s), None, [16, 0, 10]),
-                                      ("@head", [-7.82, 0.82, 1.72], None, [22, 0, 14]),
-                                      ("@sank", [-7.9, 0.28, 1.55], None, [34, 0, 20]),
-                                      ("end", [-7.9, 0.1, 1.5], True, [38, 0, 22])],
-                           skip=("arm_r", "arm_l")),
-                # thick arms, then thin twig arms at @arms
-                prop(arm_boxes(1, s, thin=False), [pk(0, gp(g10, yaw10, 0.38, 1.24, 0, s), yaw10, rot=[0, 0, 18]),
-                                                   pk("@arms", gp(g10, yaw10, 0.38, 1.24, 0, s), yaw10, rot=[0, 0, 18])], tags=["golem", "snow"]),
-                prop(arm_boxes(-1, s, thin=False), [pk(0, gp(g10, yaw10, -0.38, 1.24, 0, s), yaw10, rot=[0, 0, -18]),
-                                                    pk("@arms", gp(g10, yaw10, -0.38, 1.24, 0, s), yaw10, rot=[0, 0, -18])], tags=["golem", "snow"]),
-                prop(arm_boxes(1, s, thin=True), [pk(0, gp(g10, yaw10, 0.38, 1.22, 0, s), yaw10, hidden=True),
-                                                  pk("@arms", gp(g10, yaw10, 0.38, 1.1, 0.08, s), yaw10, hidden=False, rot=[0, 0, 42]),
-                                                  pk("@head", gp(g10, yaw10, 0.38, 0.55, 0.2, s), yaw10, rot=[0, 0, 62]),
-                                                  pk("end", gp(g10, yaw10, 0.38, 0.4, 0.25, s), yaw10, rot=[0, 0, 70])], tags=["golem", "snow"]),
-                prop(arm_boxes(-1, s, thin=True), [pk(0, gp(g10, yaw10, -0.38, 1.22, 0, s), yaw10, hidden=True),
-                                                   pk("@arms", gp(g10, yaw10, -0.38, 1.1, 0.08, s), yaw10, hidden=False, rot=[0, 0, -42]),
-                                                   pk("@head", gp(g10, yaw10, -0.38, 0.55, 0.2, s), yaw10, rot=[0, 0, -62]),
-                                                   pk("end", gp(g10, yaw10, -0.38, 0.4, 0.25, s), yaw10, rot=[0, 0, -70])], tags=["golem", "snow"]),
-                prop(bucket_boxes(), [pk(0, [-6.75, 0.36, 2.3], yaw10), pk("@poured", [-6.85, 0.34, 2.05], yaw10),
-                                      pk("end", [-7.05, 0.3, 1.85], yaw10)], tags=["bucket"]),
-                prop(PUDDLE_BIG, [pk(0, [-7.25, 0.0, 2.7], 0, hidden=True),
-                                  pk("@in", [-7.55, 0.0, 2.35], 0, hidden=False)], tags=["puddle"]),
+                *rig_parts(g10, yaw10, s10,
+                           body_rows=[(0, g10), ("@himself", g10b, None, [24, 0, 0]),
+                                      ("@in", g10c, None, [46, 0, 0]),
+                                      ("end", [-4.5, -0.75, 2.05], True, [50, 0, 0])],
+                           head_rows=[(0, gp(g10, yaw10, 0, 1.56, 0, s10), None, [6, 0, 4]),
+                                      ("@himself", gp(g10b, yaw10, 0, 1.56, 0, s10), None, [18, 0, 5]),
+                                      ("@head", [-4.5, 0.95, 2.0], None, [26, 0, 8]),
+                                      ("@sank", [-4.5, 0.32, 2.0], None, [40, 0, 12]),
+                                      ("end", [-4.5, 0.1, 2.0], True, [44, 0, 14])],
+                           arm_r_rows=[(0, gp(g10, yaw10, 0.38, 1.24, 0, s10), None, [0, 0, 18]),
+                                       ("@himself", gp(g10b, yaw10, 0.38, 1.24, 0, s10), None, [0, 0, 28]),
+                                       ("@in", gp(g10c, yaw10, 0.38, 1.24, 0, s10), None, [0, 0, 34]),
+                                       ("@arms", gp(g10c, yaw10, 0.38, 1.24, 0, s10), True, [0, 0, 34])],
+                           arm_l_rows=[(0, gp(g10, yaw10, -0.38, 1.24, 0, s10), None, [0, 0, -18]),
+                                       ("@himself", gp(g10b, yaw10, -0.38, 1.24, 0, s10), None, [0, 0, -28]),
+                                       ("@in", gp(g10c, yaw10, -0.38, 1.24, 0, s10), None, [0, 0, -34]),
+                                       ("@arms", gp(g10c, yaw10, -0.38, 1.24, 0, s10), True, [0, 0, -34])]),
+                # thick arms have vanished; thin twig arms take over at @arms and droop toward the water.
+                prop(arm_boxes(1, s10, thin=True),
+                     [pk(0, gp([-4.5, -0.5, 2.0], yaw10, 0.36, 1.24, 0, s10), yaw10, hidden=True, rot=[0, 0, 20]),
+                      pk("@arms", gp([-4.5, -0.5, 2.0], yaw10, 0.36, 1.24, 0, s10), yaw10, hidden=False, rot=[0, 0, 42]),
+                      pk("@head", gp([-4.5, -0.5, 2.0], yaw10, 0.36, 1.05, 0, s10), yaw10, rot=[0, 0, 62]),
+                      pk("end", gp([-4.5, -0.65, 2.0], yaw10, 0.36, 0.85, 0, s10), yaw10, rot=[0, 0, 72])],
+                     tags=["golem", "snow"]),
+                prop(arm_boxes(-1, s10, thin=True),
+                     [pk(0, gp([-4.5, -0.5, 2.0], yaw10, -0.36, 1.24, 0, s10), yaw10, hidden=True, rot=[0, 0, -20]),
+                      pk("@arms", gp([-4.5, -0.5, 2.0], yaw10, -0.36, 1.24, 0, s10), yaw10, hidden=False, rot=[0, 0, -42]),
+                      pk("@head", gp([-4.5, -0.5, 2.0], yaw10, -0.36, 1.05, 0, s10), yaw10, rot=[0, 0, -62]),
+                      pk("end", gp([-4.5, -0.65, 2.0], yaw10, -0.36, 0.85, 0, s10), yaw10, rot=[0, 0, -72])],
+                     tags=["golem", "snow"]),
+                prop(bucket_boxes(water=False),
+                     [pk(0, bkt10_0, 0), pk("@in", bkt10_1, 0), pk("@head", bkt10_2, 0)], tags=["bucket"]),
+                prop(PUDDLE_BIG, [pk(0, [-4.55, 0, 2.25], 0, hidden=True),
+                                  pk("@in", [-4.55, 0, 2.25], 0, hidden=False)], tags=["puddle", "golem"]),
+                prop(PUDDLE_WATER, [pk(0, [-4.4, 0, 2.3], 0, hidden=True),
+                                    pk("@head", [-4.4, 0, 2.3], 0, hidden=False)], tags=["puddle"]),
             ],
             "bursts": [
-                burst("@himself", [-7.75, 1.1, 1.95], ["#ffffff", "#bfe6ff", "#d8f2ff"], 16, 1.1, 0.09),
-                burst("@in", [-7.9, 1.2, 1.6], ["#bfe6ff", "#8fd4ff", "#ffffff"], 20, 1.3, 0.1),
-                burst("@head", [-7.85, 1.0, 1.7], ["#8fd4ff", "#bfe6ff"], 14, 1.0, 0.08),
+                burst("@himself", [-4.5, 1.2, 2.25], ICE, 16, 1.1, 0.09),
+                burst("@in", [-4.55, 0.9, 2.25], WATER, 20, 1.3, 0.1),
+                burst("@head", [-4.5, 0.9, 2.0], WATER, 14, 1.0, 0.08),
+                burst("@sank", [-4.5, 0.5, 2.0], WATER + ICE, 12, 0.9, 0.07),
             ],
             "cam": [
-                ck(0, cam0, [-7.13, 0.78, 2.4], 56, "linear"),
-                ck("@poured", [-3.55, 1.5, 5.05], [-7.33, 0.73, 2.2], 54),
-                ck("@arms", [-3.75, 1.46, 4.85], [-7.48, 0.68, 2.05], 52),
-                ck("@head", [-3.9, 1.42, 4.7], [-7.63, 0.48, 1.9], 50),
-                ck("end", [-4.0, 1.4, 4.6], [-7.68, 0.33, 1.8], 49),
+                ck(0, cam10a, look10a, 56, "linear"),
+                cam_at("@poured", 7 / 75, cam10a, look10a, 56, cam10b, look10b, 54),
+                cam_at("@in", 21 / 75, cam10a, look10a, 56, cam10b, look10b, 54),
+                cam_at("@arms", 37 / 75, cam10a, look10a, 56, cam10b, look10b, 54),
+                cam_at("@head", 63 / 75, cam10a, look10a, 56, cam10b, look10b, 54),
+                ck("end", cam10b, look10b, 54, "linear"),
             ],
         },
         compose={"see": [see_id("hero"),
-                         see_pt([-7.6, 1.35, 2.25], "golem", 0, 30),
-                         see_pt([-8.0, 1.2, 2.05], "well", 31, 999)], "open": True},
+                         see_pt([g10[0], 1.05, g10[2]], "golem_0", 0, 24),
+                         see_pt([-4.5, 0.55, 2.0], "golem_1", 25, 56),
+                         see_pt([-5.0, 0.65, 2.02], "well", 57, 999)], "open": True},
     )
 
-    # =====================================================================
-    # ACT II - NIGHT: THE TOWN DRINKS, THE GOLEM MELTS, THE FREEZER WATCH (11-15)
-    # =====================================================================
-    # 11: "The town drank. And the golem kept melting." - night at the well; villagers drink, golem slumps to a puddle.
-    cam0 = [-1.9, 1.66, 8.0]
-    g11 = [-5.9, 0.0, 4.5]
-    yaw11 = -30.0
-    s = 0.95
-    # Kid moved beside the golem (was on the lens->puddle line), neighbors off the well/house
-    # cells and off each other's sightlines; camera keys made monotonic explicit frames.
-    kid11 = [-5.4, 0.0, 4.4]
-    na11 = [-7.35, 0.0, 4.2]
-    nb11 = [-7.6, 0.0, 3.4]
+    # 11 - NIGHT: the town drank, and the golem kept melting.
+    cam11, look11 = [-2.0, 1.8, 11.2], [-3.95, 1.02, 2.5]
+    hero11, na11, nb11 = [-2.7, 0, 4.5], [-5.95, 0, 2.75], [-5.2, 0, 3.1]
+    g11 = [-3.65, 0, 3.15]
+    yaw11, s11 = -12.0, 0.86
     sb.add_shot(
-        "11", set_name=N, cut=True, subject="two:hero,neighbor-a", shot="medium", fit=False,
-        props=[{"id": "na-bucket", "item": "bucket", "heldBy": "neighbor-a"},
-               {"id": "nb-bucket", "item": "bucket", "heldBy": "neighbor-b"}],
-        card="night: villagers gulp from their buckets at the well while the golem melts down into a puddle beside the kid",
+        "11", fit=False, cut=True, set_name=N, subject="hero", shot="medium",
+        props=[held_prop("na-bucket", "bucket", "neighbor-a"),
+               held_prop("nb-bucket", "bucket", "neighbor-b")],
+        card="night at the well: neighbours gulp from their buckets while the golem slumps lower and lower into a puddle beside the worried ice kid",
         figs={
-            "hero": {"at": kid11, "facing": vf(kid11, cam0, [-5.8, 0.7, 4.6], 50), "look": [-5.8, 0.7, 4.6]},
-            "neighbor-a": {"at": na11, "facing": vf(na11, cam0, [-7.9, 1.1, 1.8], 46), "look": [-7.9, 1.1, 1.8]},
-            "neighbor-b": {"at": nb11, "facing": vf(nb11, cam0, [-7.9, 1.1, 1.8], 50), "look": [-7.9, 1.1, 1.8]},
+            "hero": {"at": hero11, "facing": vf(hero11, cam11, [g11[0], 0.9, g11[2]]),
+                     "look": [g11[0], 0.9, g11[2]]},
+            "neighbor-a": {"at": na11, "facing": vf(na11, cam11, [-4.6, 1.0, 2.2]),
+                           "look": [-4.6, 1.0, 2.2]},
+            "neighbor-b": {"at": nb11, "facing": vf(nb11, cam11, [-4.6, 1.0, 2.2]),
+                           "look": [-4.6, 1.0, 2.2]},
         },
         acts={
-            "hero": [act("crouch", 0, len=999, ein=12), act("headDrop", "@golem", len=22),
-                     act("headShake", "@town", len=16), act("expr", "@golem", expr="sad")],
-            "neighbor-a": [act("drink", "@drank", len=22), act("nod", "@town", len=12)],
-            "neighbor-b": [act("drink", "@drank", len=24), act("nod", "@golem", len=12)],
+            "hero": [act("crouch", 0, len=30, ein=12), act("kneel", "@golem", len=999),
+                     act("headDrop", "@golem", len=18), act("expr", "@golem", expr="sad"),
+                     act("reach", "@kept", len=16, target=[-3.65, 0.5, 3.15])],
+            "neighbor-a": [act("drink", "@drank", len=22), act("expr", "@drank", expr="happy")],
+            "neighbor-b": [act("drink", "@drank", len=24), act("expr", "@drank", expr="happy")],
         },
         raw={
-            "light": NIGHT_L,
-            "sky": {"moon": [0.28, 0.52, -0.78], "stars": 420},
+            "sky": NIGHT_SKY,
             "tags": ["lead:hero"],
+            "held": {"neighbor-a": [{"f": 0, "item": "na-bucket"}],
+                     "neighbor-b": [{"f": 0, "item": "nb-bucket"}]},
             "blockProps": [
-                *rig_parts(g11, yaw11, s,
-                           body_rows=[(0, g11), (22, [-5.9, -0.12, 4.5]), (36, [-5.9, -0.34, 4.5], None, [16, 0, 0]),
-                                      (48, [-5.9, -0.6, 4.5], True, [20, 0, 0])],
-                           head_rows=[(0, gp(g11, yaw11, 0, 1.5, 0, s), None, [6, 0, 4]),
-                                      (22, gp([-5.9, -0.12, 4.5], yaw11, 0, 1.5, 0, s), None, [14, 0, 10]),
-                                      (36, [-5.82, 0.86, 4.52], None, [22, 0, 16]),
-                                      (48, [-5.78, 0.5, 4.54], None, [28, 0, 22]),
-                                      ("end", [-5.76, 0.34, 4.55], None, [30, 0, 26])],
-                           arm_r_rows=[(0, gp(g11, yaw11, 0.38, 1.24, 0, s), None, [0, 0, 12]),
-                                       (22, gp(g11, yaw11, 0.38, 1.2, 0, s), None, [0, 0, 30]),
-                                       ("end", gp([-5.9, -0.3, 4.5], yaw11, 0.42, 0.7, 0.1, s), None, [0, 0, 82])],
-                           arm_l_rows=[(0, gp(g11, yaw11, -0.38, 1.24, 0, s), None, [0, 0, -12]),
-                                       (22, gp(g11, yaw11, -0.38, 1.2, 0, s), None, [0, 0, -30]),
-                                       ("end", gp([-5.9, -0.3, 4.5], yaw11, -0.42, 0.7, 0.1, s), None, [0, 0, -82])]),
-                prop(PUDDLE_BIG, [pk(0, [-5.9, 0.0, 4.5], 0, hidden=True),
-                                  pk(36, [-5.9, 0.0, 4.5], 0, hidden=False)], tags=["puddle", "golem"]),
-                prop(PUDDLE_WATER, [pk(0, [-5.75, 0.0, 4.62], 0, hidden=True),
-                                    pk(46, [-5.75, 0.0, 4.62], 0, hidden=False)], tags=["puddle"]),
+                *rig_parts(g11, yaw11, s11,
+                           body_rows=[(0, g11), ("@golem", [g11[0], -0.10, g11[2]]),
+                                      ("@kept", [g11[0], -0.32, g11[2]]),
+                                      ("@melting", [g11[0], -0.62, g11[2]], True),
+                                      ("end", [g11[0], -0.62, g11[2]], True)],
+                           head_rows=[(0, gp(g11, yaw11, 0, 1.56, 0, s11), None, [6, 0, 4]),
+                                      ("@golem", gp([g11[0], -0.10, g11[2]], yaw11, 0, 1.56, 0, s11), None, [14, 0, 8]),
+                                      ("@kept", [-3.65, 0.86, 3.15], None, [20, 0, 12]),
+                                      ("@melting", [-3.65, 0.54, 3.15], None, [24, 0, 16]),
+                                      ("end", [-3.65, 0.28, 3.15], None, [26, 0, 18])],
+                           arm_r_rows=[(0, gp(g11, yaw11, 0.38, 1.24, 0, s11), None, [0, 0, 18]),
+                                       ("@golem", gp([g11[0], -0.10, g11[2]], yaw11, 0.38, 1.24, 0, s11), None, [0, 0, 26]),
+                                       ("@kept", gp([g11[0], -0.32, g11[2]], yaw11, 0.38, 1.18, 0, s11), None, [0, 0, 42]),
+                                       ("@melting", gp([g11[0], -0.62, g11[2]], yaw11, 0.38, 1.0, 0, s11), True, [0, 0, 58]),
+                                       ("end", gp([g11[0], -0.62, g11[2]], yaw11, 0.38, 1.0, 0, s11), True, [0, 0, 58])],
+                           arm_l_rows=[(0, gp(g11, yaw11, -0.38, 1.24, 0, s11), None, [0, 0, -18]),
+                                       ("@golem", gp([g11[0], -0.10, g11[2]], yaw11, -0.38, 1.24, 0, s11), None, [0, 0, -26]),
+                                       ("@kept", gp([g11[0], -0.32, g11[2]], yaw11, -0.38, 1.18, 0, s11), None, [0, 0, -42]),
+                                       ("@melting", gp([g11[0], -0.62, g11[2]], yaw11, -0.38, 1.0, 0, s11), True, [0, 0, -58]),
+                                       ("end", gp([g11[0], -0.62, g11[2]], yaw11, -0.38, 1.0, 0, s11), True, [0, 0, -58])]),
+                prop(PUDDLE_BIG, [pk(0, [-3.65, 0, 3.15], 0, hidden=True),
+                                  pk("@kept", [-3.65, 0, 3.15], 0, hidden=False)], tags=["puddle", "golem"]),
+                prop(PUDDLE_WATER, [pk(0, [-3.45, 0, 3.25], 0, hidden=True),
+                                    pk("@melting", [-3.45, 0, 3.25], 0, hidden=False)], tags=["puddle"]),
             ],
             "bursts": [
-                burst("@golem", [-5.9, 0.75, 4.55], ["#bfe6ff", "#8fd4ff", "#ffffff"], 12, 0.8, 0.07),
-                burst("@golem", [-5.8, 0.4, 4.6], ["#bfe6ff", "#e8f6ff"], 10, 0.7, 0.06),
+                burst("@drank", [-4.4, 1.15, 2.4], WATER, 10, 0.8, 0.06),
+                burst("@melting", [-3.55, 0.35, 3.2], WATER + ICE, 12, 0.9, 0.07),
             ],
-            "cam": [
-                ck(0, cam0, [-6.5, 1.05, 3.4], 58, "linear"),
-                ck(14, [-2.25, 1.60, 7.65], [-6.55, 1.00, 3.5], 56),
-                ck(28, [-2.5, 1.56, 7.35], [-6.45, 0.92, 3.7], 54),
-                ck(44, [-2.75, 1.52, 7.05], [-6.25, 0.80, 4.0], 52),
-                ck(59, [-2.95, 1.5, 6.85], [-6.05, 0.70, 4.2], 50),
-            ],
+            "cam": [ck(0, cam11, look11, 56, "linear"),
+                    ck("end", [-2.05, 1.78, 11.08], look11, 55.5, "linear")],
         },
         compose={"see": [see_id("hero"), see_id("neighbor-a"), see_id("neighbor-b"),
-                         see_pt([-5.86, 1.3, 4.5], "golem", 0, 30),
-                         see_pt([-5.85, 0.55, 4.52], "puddle", 31, 999)], "open": True},
+                         see_pt([g11[0], 1.05, g11[2]], "golem_0", 0, 32),
+                         see_pt([-3.65, 0.55, 3.15], "golem_1", 33, 999),
+                         see_pt([-4.6, 0.65, 2.02], "well_face"),
+                         see_pt([-4.6, 3.15, 3.02], "well_roof")], "open": True},
     )
 
-    # 12: "I carried him to the ice house. That's when I knew." - the kid carries the pumpkin head, puddle trailing.
-    # Follow camera pulled back and left-tracked, aim lowered (old tight start put the kid's feet
-    # at y 0.94 and he drifted to the left frame edge while the crate blocked the freezer_low
-    # sightline). Kid rerouted along the house lane (z<=5.65 end) so he stays east of the
-    # lens->freezer line, with facings aligned to travel; carried head prop follows the new path.
-    cam0 = [-4.2, 1.55, 9.0]
-    k12a, k12b, k12c, k12d, k12e = [-6.55, 0.0, 6.28], [-7.05, 0.0, 6.0], [-7.6, 0.0, 5.65], [-8.05, 0.0, 5.32], [-8.22, 0.0, 5.28]
-    f12 = [119.2, 122.5, 126.3, 103.2, 103.2]
-    head12 = [[-6.93, 0.96, 6.25], [-7.43, 0.96, 5.97], [-7.98, 0.96, 5.62], [-8.43, 0.95, 5.29], [-8.60, 0.92, 5.25]]
+    # 12 - I carried him to the ice house. That's when I knew.
+    cam12a, look12a = [-5.4, 1.6, 10.2], [-8.5, 1.0, 4.0]
+    cam12b, look12b = [-6.0, 1.58, 9.9], [-8.0, 1.0, 5.05]
+    hero12_keys = [(0, [-7.85, 0, 3.35], -14, "walk"),
+                   (16, [-7.6, 0, 3.85], -16, "walk"),
+                   ("@ice", [-7.8, 0, 4.25], -18, "walk"),
+                   ("@house", [-7.9, 0, 4.6], -19, "walk"),
+                   ("@that's", [-7.95, 0, 4.95], -19, "idle"),
+                   ("@knew", [-7.97, 0, 5.1], -18, "idle"),
+                   ("end", [-7.97, 0, 5.12], -18, "idle")]
     sb.add_shot(
-        "12", set_name=N, cut=True, subject="hero", shot="follow_rear", fit=False,
-        card="night: the kid hurries the pumpkin head to the ice house, snowy puddle dripping behind him",
+        "12", fit=False, cut=True, set_name=N, subject="hero", shot="wide",
+        sub_shots=[
+            sub("wide", {"at": [-7.9, 1.0, 3.8]}, 0, "@that's", -16, 7, 56),
+            sub("medium", {"at": [-7.96, 1.05, 5.0]}, "@that's", "end", -13, 4, 50, cut=True),
+        ],
+        card="night: the ice kid carries the golem's pumpkin head to the ice house, a trail of drips behind him; he stops by the freezer and knows what to do",
         figs={
-            "hero": {
-                "keys": [
-                    {"f": 0, "at": k12a, "facing": f12[0], "look": [-8.5, 1.0, 5.2]},
-                    {"f": 16, "at": k12b, "facing": f12[1], "look": [-8.8, 1.0, 5.0]},
-                    {"f": 32, "at": k12c, "facing": f12[2], "look": [-9.5, 0.95, 4.9]},
-                    {"f": 48, "at": k12d, "facing": f12[3], "look": [-9.9, 0.9, 4.8]},
-                    {"f": "end", "at": k12e, "facing": f12[4], "look": [-10.0, 0.85, 4.75]},
-                ],
-            },
+            "hero": {"keys": [key(f, at, facing, gait) for f, at, facing, gait in hero12_keys]},
         },
         acts={
-            "hero": [act("expr", "@house", expr="worried"), act("doubleTake", "@knew", len=18),
-                     act("expr", "@knew", expr="determined"), act("nod", "end", len=16)],
+            "hero": [act("expr", "@house", expr="worried"), act("doubleTake", "@that's", len=16),
+                     act("nod", "@knew", n=2, len=14), act("expr", "@knew", expr="excited")],
         },
         raw={
-            "light": NIGHT_L,
-            "sky": {"moon": [0.28, 0.52, -0.78], "stars": 420},
+            "sky": NIGHT_SKY,
             "tags": ["lead:hero"],
             "blockProps": [
-                prop(head_boxes(s), [pk(0, head12[0], f12[0], rot=[0, 0, 8]),
-                                     pk(16, head12[1], f12[1], rot=[0, 0, -6]),
-                                     pk(32, head12[2], f12[2], rot=[0, 0, 4]),
-                                     pk(48, head12[3], f12[3], rot=[0, 0, -4]),
-                                     pk("end", head12[4], f12[4], rot=[0, 0, 8])], tags=["golem", "snow"]),
-                prop(freezer_boxes(), [pk(0, FREEZER, 0)], tags=["freezer"]),
-                prop(freezer_lid(), [pk(0, [-10.0, 0.80, 4.75], 0)], tags=["freezer"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-5.3, 0.0, 6.45], 0, hidden=True),
-                                        pk(10, [-5.3, 0.0, 6.45], 0, hidden=False)], tags=["puddle"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-6.5, 0.0, 6.2], 0, hidden=True),
-                                        pk(26, [-6.5, 0.0, 6.2], 0, hidden=False)], tags=["puddle"]),
+                prop(head_boxes(0.66),
+                     [pk(f, [at[0] - 0.06, 1.0, at[2] + 0.34], 8) for f, at, _, _ in hero12_keys],
+                     tags=["pumpkin", "golem"]),
+                *freezer_props(),
+                prop(PUDDLE_BOXES[:1], [pk(0, [-7.95, 0, 3.15], 0, hidden=True),
+                                        pk(8, [-7.95, 0, 3.15], 0, hidden=False)], tags=["puddle"]),
+                prop(PUDDLE_BOXES[:1], [pk(0, [-7.95, 0, 3.75], 0, hidden=True),
+                                        pk(20, [-7.95, 0, 3.75], 0, hidden=False)], tags=["puddle"]),
+                prop(PUDDLE_BOXES[:1], [pk(0, [-7.95, 0, 4.35], 0, hidden=True),
+                                        pk(34, [-7.95, 0, 4.35], 0, hidden=False)], tags=["puddle"]),
+                prop(PUDDLE_BOXES[:1], [pk(0, [-7.98, 0, 4.75], 0, hidden=True),
+                                        pk(50, [-7.98, 0, 4.75], 0, hidden=False)], tags=["puddle"]),
             ],
             "bursts": [
-                burst(8, [-5.2, 0.7, 6.4], ["#bfe6ff", "#8fd4ff", "#ffffff"], 8, 0.6, 0.05),
-                burst(24, [-6.4, 0.7, 6.15], ["#bfe6ff", "#8fd4ff"], 8, 0.6, 0.05),
-                burst(40, [-7.45, 0.6, 5.95], ["#bfe6ff", "#ffffff"], 8, 0.6, 0.05),
+                burst(8, [-7.95, 0.5, 3.2], WATER, 7, 0.6, 0.05),
+                burst(20, [-7.95, 0.5, 3.8], WATER, 7, 0.6, 0.05),
+                burst(34, [-7.95, 0.5, 4.4], WATER, 7, 0.6, 0.05),
+                burst(50, [-7.98, 0.5, 4.8], WATER, 8, 0.6, 0.05),
             ],
             "cam": [
-                ck(0, [-4.2, 1.55, 9.0], [-8.3, 0.55, 5.15], 56, "linear"),
-                ck("@ice", [-4.6, 1.53, 8.9], [-8.6, 0.55, 5.0], 54),
-                ck("@house", [-5.0, 1.51, 8.8], [-8.9, 0.54, 4.88], 52),
-                ck("@knew", [-5.3, 1.48, 8.65], [-9.15, 0.53, 4.8], 51),
-                ck("end", [-5.45, 1.46, 8.55], [-9.3, 0.52, 4.76], 50),
+                ck(0, cam12a, look12a, 56, "linear"),
+                ck("@that's-1", [-5.55, 1.58, 10.03], [-8.5, 1.0, 4.05], 55, "linear"),
+                ck("@that's", cam12b, look12b, 50, "linear", cut=True),
+                ck("@knew", [-6.08, 1.56, 9.82], look12b, 49.5, "linear"),
+                ck("end", [-6.12, 1.55, 9.78], [-8.0, 0.98, 5.08], 49, "linear"),
             ],
         },
-        compose={"see": [see_id("hero"), see_pt([-9.9, 1.3, 4.75], "freezer"), see_pt([-9.5, 0.45, 4.75], "freezer_low")], "open": True},
+        compose={"see": [see_id("hero"),
+                         see_pt([-7.65, 1.15, 4.35], "pumpkin_1", 0, 23),
+                         see_pt([-8.0, 1.15, 5.2], "pumpkin_2", 24, 46),
+                         see_pt([-8.0, 1.15, 5.35], "pumpkin_3", 47, 999),
+                         see_pt([-10.0, 0.45, 4.4], "freezer", 0, 46)], "open": True},
     )
 
-    # 13: "I put the pumpkin in the freezer. I waited all night." - lid closes, kid sits beside the freezer.
-    cam0 = [-8.80, 1.60, 10.20]
-    # Kid nudged 0.5 m west/south (was at the right safe-zone edge, box x to 1.01); aim lowered
-    # 0.1 so his feet stay inside the bottom safe-zone edge as the lens drifts in.
-    kid13 = [-8.5, 0.0, 6.15]
+    # 13 - I put the pumpkin in the freezer. I waited all night.
+    cam13a, look13a = [-6.9, 1.68, 9.8], [-9.1, 1.05, 4.55]
+    cam13b, look13b = [-7.05, 1.64, 9.55], [-9.1, 1.0, 4.55]
+    hero13 = [-8.4, 0, 4.95]
+    pk13_0, pk13_1, pk13_2, pk13_3 = [-9.25, 0.98, 4.6], [-9.42, 0.94, 4.48], [-9.82, 0.86, 4.2], [-10.0, 0.6, 4.02]
     sb.add_shot(
-        "13", set_name=N, cut=True, subject="hero", shot="medium", fit=False,
-        card="the pumpkin head slides into the freezer, the lid shuts, and the kid sits beside it waiting all night",
+        "13", fit=False, cut=True, set_name=N, subject="hero", shot="medium",
+        card="the ice kid lowers the pumpkin into the open freezer, closes the lid and sits waiting through the long night",
         figs={
-            "hero": {"at": kid13, "facing": vf(kid13, cam0, [-9.4, 0.85, 5.3], 44), "look": [-9.4, 0.85, 5.3]},
+            "hero": {"at": hero13, "facing": vf(hero13, cam13a, [-9.1, 1.05, 4.55]),
+                     "look": [-9.1, 1.05, 4.55]},
         },
         acts={
-            "hero": [act("crouch", 0, len=999, ein=14),
-                     act("doubleTake", "@pumpkin", len=20),
-                     act("headDrop", "@freezer", len=16),
+            "hero": [act("crouch", 0, len=34, ein=12), act("doubleTake", "@pumpkin", len=16),
+                     act("headDrop", "@freezer", len=18),
                      act("sit", "@waited", len=999, ein=12),
-                     act("expr", "@waited", expr="sad"),
-                     act("headDrop", "@night", len=20)],
+                     act("expr", "@night", expr="sad"), act("headDrop", "@night", len=18)],
         },
         raw={
-            "light": NIGHT_L,
-            "sky": {"moon": [0.28, 0.52, -0.78], "stars": 420},
+            "sky": NIGHT_SKY,
             "tags": ["lead:hero"],
             "blockProps": [
-                prop(freezer_boxes(), [pk(0, FREEZER, 0)], tags=["freezer"]),
-                prop(freezer_lid(), [pk(0, [-10.0, 0.78, 5.06], 0, rot=[-58, 0, 0]),
-                                     pk("@in", [-10.0, 0.78, 5.06], 0, rot=[-58, 0, 0]),
-                                     pk("@freezer", [-10.0, 0.80, 4.75], 0, rot=[0, 0, 0]),
-                                     pk("end", [-10.0, 0.80, 4.75], 0, rot=[0, 0, 0])], tags=["freezer"]),
-                prop(head_boxes(s), [pk(0, [-9.42, 0.98, 5.62], 40, rot=[0, 0, 8]),
-                                     pk("@pumpkin", [-9.86, 0.88, 5.02], 30, rot=[0, 0, 4]),
-                                     pk("@in", [-10.0, 0.56, 4.78], 20, rot=[0, 0, 0]),
-                                     pk("@freezer", [-10.0, 0.2, 4.75], 20, hidden=True, rot=[0, 0, 0])], tags=["golem", "snow"]),
+                prop(head_boxes(0.86),
+                     [pk(0, pk13_0, 0), pk("@put", pk13_1, 0), pk("@pumpkin", pk13_2, 0),
+                      pk("@in", pk13_3, 0), pk("@freezer", [-10.0, 0.56, 4.0], 0, hidden=True),
+                      pk("end", [-10.0, 0.56, 4.0], 0, hidden=True)],
+                     tags=["pumpkin", "golem"]),
+                *freezer_props(lid_keys=[
+                    pk(0, LID_OPEN, 0, rot=LID_OPEN_ROT),
+                    pk("@in", LID_OPEN, 0, rot=LID_OPEN_ROT),
+                    pk("@freezer", LID_CLOSED, 0, rot=[0, 0, 0]),
+                    pk("end", LID_CLOSED, 0, rot=[0, 0, 0]),
+                ]),
             ],
             "bursts": [
-                burst("@freezer", [-9.95, 0.95, 4.8], ["#ffffff", "#bfe6ff", "#d8f2ff"], 10, 0.7, 0.06),
-                burst("@waited", [-9.85, 0.6, 4.9], ["#bfe6ff", "#ffffff"], 8, 0.5, 0.05),
+                burst("@freezer", [-10.0, 0.82, 4.12], FROST, 12, 0.8, 0.06),
+                burst("@waited", [-9.75, 0.55, 4.45], FROST, 8, 0.5, 0.05),
             ],
             "cam": [
-                ck(0, [-8.80, 1.60, 10.20], [-8.80, 0.85, 5.60], 52, "linear"),
-                ck("@pumpkin", [-8.72, 1.58, 10.12], [-8.78, 0.84, 5.60], 51),
-                ck("@freezer", [-8.64, 1.56, 10.04], [-8.76, 0.83, 5.60], 51),
-                ck("@waited", [-8.56, 1.54, 9.96], [-8.74, 0.82, 5.60], 50),
-                ck("end", [-8.50, 1.52, 9.90], [-8.72, 0.81, 5.60], 50),
+                ck(0, cam13a, look13a, 54, "linear"),
+                cam_at("@put", 6 / 73, cam13a, look13a, 54, cam13b, look13b, 52),
+                cam_at("@pumpkin", 17 / 73, cam13a, look13a, 54, cam13b, look13b, 52),
+                cam_at("@in", 25 / 73, cam13a, look13a, 54, cam13b, look13b, 52),
+                cam_at("@freezer", 36 / 73, cam13a, look13a, 54, cam13b, look13b, 52),
+                cam_at("@waited", 55 / 73, cam13a, look13a, 54, cam13b, look13b, 52),
+                cam_at("@night", 66 / 73, cam13a, look13a, 54, cam13b, look13b, 52),
+                ck("end", cam13b, look13b, 52, "linear"),
             ],
         },
-        compose={"see": [see_id("hero"), see_pt([-9.95, 1.25, 4.75], "freezer"), see_pt([-9.9, 0.45, 4.75], "freezer_mid")], "open": True},
+        compose={"see": [see_id("hero"),
+                         see_pt([-10.0, 0.55, 4.42], "freezer"),
+                         see_pt([-9.7, 0.8, 4.3], "pumpkin", 0, 35)], "open": True},
     )
 
-    # 14: "Nothing." - 15-frame true kid POV on the closed freezer.
-    kid14 = [-8.3, 0.0, 6.1]
+    # 14 - Nothing. (silent held beat on the closed freezer)
     sb.add_shot(
-        "14", set_name=N, cut=True, subject={"at": [-10.0, 0.6, 4.75]}, shot="closeup", fit=False,
-        card="kid POV: the closed freezer looms in the night - nothing moves, nothing happens",
-        figs={
-            "hero": {"at": kid14, "facing": face(kid14, FREEZER), "look": FREEZER,
-                     "keys": [{"f": 0, "at": kid14, "facing": face(kid14, FREEZER)},
-                              {"f": 10, "at": [kid14[0] + 0.14, 0.0, kid14[2] + 0.10],
-                               "facing": face(kid14, FREEZER)},
-                              {"f": 26, "at": [kid14[0] + 0.34, 0.0, kid14[2] + 0.24],
-                               "facing": face(kid14, FREEZER)},
-                              {"f": "end", "at": [kid14[0] + 0.46, 0.0, kid14[2] + 0.33],
-                               "facing": face(kid14, FREEZER)}]},
-        },
-        acts={
-            "hero": [act("expr", 2, expr="worried"), act("headDrop", "end", len=12)],
-        },
+        "14", fit=False, cut=True, set_name=N, subject={"at": [-10.0, 0.5, 4.42]}, shot="closeup",
+        card="a silent beat of night - the closed freezer sits still under the stars, nothing moves",
         raw={
-            "light": NIGHT_L,
-            "sky": {"moon": [0.28, 0.52, -0.78], "stars": 420},
-            "pov": [{"actor": "hero", "f0": 0, "f1": 999}],
-            "tags": ["ignore:hero", "empty_beat"],
+            "sky": NIGHT_SKY,
+            "tags": ["block_ecu", "empty_beat"],
             "blockProps": [
-                prop(freezer_boxes(), [pk(0, FREEZER, 0)], tags=["freezer"]),
-                prop(freezer_lid(), [pk(0, [-10.0, 0.80, 4.75], 0)], tags=["freezer"]),
-                # frost glints across the closed lid: the only movement in a dead frame
-                prop([bx([0.22, 0.03, 0.22], [0, 0, 0], color="#dff4ff")],
-                     [pk(0, [-10.18, 0.82, 4.62], 0), pk(14, [-10.16, 0.83, 4.6], 0),
-                      pk("end", [-10.12, 0.84, 4.58], 0)], tags=["frost"]),
+                *freezer_props(),
+                prop([bx([0.10, 0.10, 0.02], [0, 0, 0], "block/white_wool", color="#f4fdff"),
+                      bx([0.18, 0.03, 0.02], [0, 0.04, 0], color="#ffffff")],
+                     [pk(0, [-9.86, 0.84, 4.05], 0, hidden=True),
+                      pk(2, [-9.86, 0.84, 4.05], 0, hidden=False)], tags=["frost"], shadow=False),
             ],
             "bursts": [
-                burst(6, [-10.05, 0.9, 4.7], ["#eef8ff", "#ffffff"], 4, 0.35, 0.03),
-                burst(16, [-9.88, 0.88, 4.82], ["#eef8ff", "#cfeaff"], 4, 0.3, 0.03),
+                burst(2, [-9.86, 0.86, 4.05], SPARKLE, 6, 0.4, 0.04),
             ],
-            "cam": [
-                ck(0, [-8.35, 1.5, 6.2], [-10.0, 0.78, 4.75], 46, "linear"),
-                ck("end", [-8.55, 1.46, 5.98], [-10.0, 0.74, 4.75], 43, "linear"),
-            ],
+            "cam": [ck(0, [-8.6, 1.42, 7.2], [-10.0, 0.85, 4.0], 40, "linear"),
+                    ck("end", [-8.75, 1.4, 6.95], [-10.0, 0.85, 4.0], 38, "linear")],
         },
-        compose={"see": [see_pt([-10.0, 0.55, 4.75], "freezer")], "open": True},
+        compose={"see": [see_pt([-10.0, 0.5, 4.42], "freezer")], "open": True},
     )
 
-    # 15: "I checked at midnight. Nothing." - kid lifts the lid, peeks inside, shakes his head.
-    cam0 = [-6.3, 1.75, 7.9]
-    kid15 = [-8.35, 0.0, 6.05]
+    # 15 - I checked at midnight. Nothing.
+    cam15a, look15a = [-6.4, 1.7, 10.2], [-9.15, 1.02, 4.6]
+    cam15b, look15b = [-6.6, 1.64, 9.85], [-9.2, 0.98, 4.58]
+    hero15 = [-8.5, 0, 4.95]
     sb.add_shot(
-        "15", set_name=N, cut=True, subject="hero", shot="three_quarter", fit=False,
-        card="midnight check: the kid lifts the freezer lid, peers in, and lets it fall - still nothing inside",
+        "15", fit=False, cut=True, set_name=N, subject="hero", shot="medium",
+        card="at midnight the ice kid lifts the freezer lid - the open box is still empty, and he shakes his head in the dark",
         figs={
-            "hero": {"at": kid15, "facing": vf(kid15, cam0, [-9.95, 0.85, 4.85], 42), "look": [-9.95, 0.85, 4.85]},
+            "hero": {"at": hero15, "facing": vf(hero15, cam15a, [-9.15, 1.02, 4.6]),
+                     "look": [-9.15, 1.02, 4.6]},
         },
         acts={
-            "hero": [act("crouch", 0, len=999, ein=14),
-                     act("lift", "@checked", len=16),
+            "hero": [act("crouch", 0, len=999, ein=12), act("lift", "@checked", len=14),
                      act("expr", "@midnight", expr="worried"),
-                     act("headDrop", "@Nothing", len=18),
-                     act("headShake", "end", len=14),
-                     act("expr", "@Nothing", expr="sad")],
+                     act("headDrop", "@nothing", len=16),
+                     act("headShake", "end", len=14), act("expr", "@nothing", expr="sad")],
         },
         raw={
-            "light": NIGHT_L,
-            "sky": {"moon": [0.4, 0.62, -0.68], "stars": 420},
+            "sky": NIGHT_SKY,
             "tags": ["lead:hero"],
             "blockProps": [
-                prop(freezer_boxes(), [pk(0, FREEZER, 0)], tags=["freezer"]),
-                prop(freezer_lid(), [pk(0, [-10.0, 0.80, 4.75], 0, rot=[0, 0, 0]),
-                                     pk(10, [-10.0, 0.80, 4.75], 0, rot=[0, 0, 0]),
-                                     pk("@midnight", [-10.0, 0.88, 4.86], 0, rot=[-30, 0, 0]),
-                                     pk("end", [-10.0, 0.80, 4.75], 0, rot=[0, 0, 0])], tags=["freezer"]),
+                *freezer_props(lid_keys=[
+                    pk(0, LID_CLOSED, 0, rot=[0, 0, 0]),
+                    pk("@midnight", LID_OPEN, 0, rot=LID_OPEN_ROT),
+                    pk("@nothing", LID_CLOSED, 0, rot=[0, 0, 0]),
+                    pk("end", LID_CLOSED, 0, rot=[0, 0, 0]),
+                ]),
             ],
             "bursts": [
-                burst("@midnight", [-9.92, 0.95, 4.84], ["#eef8ff", "#bfe6ff", "#ffffff"], 10, 0.55, 0.05),
-                burst("@Nothing", [-9.9, 0.8, 4.82], ["#eef8ff", "#ffffff"], 6, 0.4, 0.04),
+                burst("@midnight", [-10.0, 0.85, 4.1], FROST, 10, 0.7, 0.06),
+                burst("@nothing", [-9.9, 0.55, 4.2], FROST, 6, 0.5, 0.04),
             ],
-            # Lens pulled back ~1.1-1.6 m and aim lowered ~0.35: the old push-in dropped the
-            # kid's feet below the frame (y to 1.13 at end) and the tight fov clipped him.
-            "cam": [
-                ck(0, [-5.47, 1.75, 8.62], [-9.55, 0.60, 5.1], 52, "linear"),
-                ck("@midnight", [-5.59, 1.68, 8.40], [-9.72, 0.55, 4.98], 51),
-                ck("@Nothing", [-5.56, 1.56, 8.25], [-9.82, 0.51, 4.9], 50),
-                ck("end", [-5.52, 1.52, 8.19], [-9.86, 0.49, 4.86], 49),
-            ],
+            "cam": [ck(0, cam15a, look15a, 52, "linear"),
+                    ck("end", cam15b, look15b, 51, "linear")],
         },
-        compose={"see": [see_id("hero"), see_pt([-9.95, 1.25, 4.78], "freezer")], "open": True},
+        compose={"see": [see_id("hero"),
+                         see_pt([-10.0, 0.5, 4.42], "freezer")], "open": True},
     )
 
-    # =====================================================================
-    # ACT III - DAWN: THE PUMPKIN WAKES, THE TOWN GATHERS, THE COLD ROOM (16-24)
-    # =====================================================================
-    # 16: "At dawn, the freezer was frosted all over." - dawn, frosted freezer, kid waking beside it.
-    cam0 = [-6.90, 1.55, 10.05]
-    kid16 = [-7.95, 0.0, 6.2]
+    # 16 - DAWN: the freezer was frosted all over.
+    cam16a, look16a = [-6.3, 1.58, 9.6], [-9.25, 0.88, 4.45]
+    cam16b, look16b = [-6.4, 1.56, 9.35], [-9.25, 0.86, 4.45]
+    hero16 = [-8.45, 0, 5.3]
+    frost_boxes = [
+        bx([1.04, 0.08, 0.84], [0, 0.90, -0.01], "block/snow"),
+        bx([0.26, 0.12, 0.22], [-0.28, 0.98, -0.05], "block/snow"),
+        bx([0.22, 0.10, 0.20], [0.26, 0.96, 0.10], "block/snow"),
+        bx([0.05, 0.22, 0.05], [-0.32, 0.58, 0.40], "block/snow"),
+        bx([0.05, 0.18, 0.05], [-0.10, 0.62, 0.40], "block/snow"),
+        bx([0.05, 0.24, 0.05], [0.12, 0.56, 0.40], "block/snow"),
+        bx([0.05, 0.16, 0.05], [0.34, 0.64, 0.40], "block/snow"),
+        bx([1.40, 0.10, 1.00], [-0.10, 0, 0.10], "block/snow"),
+        bx([0.70, 0.12, 0.60], [0.55, 0, 0.35], "block/snow"),
+        bx([0.60, 0.10, 0.50], [-0.55, 0, 0.30], "block/snow"),
+    ]
     sb.add_shot(
-        "16", set_name=DA, cut=True, subject="hero", shot="wide", fit=False,
-        card="dawn: the freezer stands frosted white and sparkles; the kid pushes himself up off the ground beside it",
+        "16", fit=False, cut=True, set_name=DA, subject="hero", shot="three_quarter",
+        card="dawn breaks over the yard - the freezer is buried under a thick cap of frost, and the ice kid sits up in shock",
         figs={
-            "hero": {"at": kid16, "facing": vf(kid16, cam0, [-9.7, 0.9, 5.0], 46), "look": [-9.7, 0.9, 5.0]},
+            "hero": {"at": hero16, "facing": vf(hero16, cam16a, [-9.25, 0.88, 4.45]),
+                     "look": [-9.25, 0.88, 4.45]},
         },
         acts={
-            "hero": [act("sitUp", 0, len=16), act("expr", "@frosted", expr="shock"),
-                     act("doubleTake", "@over", len=18), act("headGrab", "@over", len=16)],
+            "hero": [act("sit", 0, len=7, ein=8), act("sitUp", "@dawn", len=14, ein=10),
+                     act("expr", "@frosted", expr="shock"), act("doubleTake", "@over", len=16),
+                     act("headGrab", "@over", len=18)],
         },
         raw={
-            "light": DAWN_L,
-            "sky": {"moon": [-0.5, 0.2, -0.85], "stars": 60},
+            "sky": DAWN_SKY,
             "tags": ["lead:hero"],
             "blockProps": [
-                prop(freezer_boxes(), [pk(0, FREEZER, 0)], tags=["freezer"]),
-                prop(freezer_lid(), [pk(0, [-10.0, 0.80, 4.75], 0)], tags=["freezer"]),
-                # thick frost blanket draped over the freezer top and down its front
-                prop([bx([1.16, 0.12, 0.96], [0, 0, 0], "block/snow"),
-                      bx([1.10, 0.42, 0.08], [0, 0, 0], "block/snow"),
-                      bx([0.34, 0.08, 0.08], [0.30, 0.36, 0], "block/snow"),
-                      bx([0.24, 0.10, 0.08], [-0.32, 0.32, 0], "block/snow")],
-                     [pk(0, [-10.0, 0.84, 4.75], 0)], tags=["frost"]),
-                prop([bx([0.08, 0.10, 0.7], [0, 0, 0], "block/snow"),
-                      bx([0.10, 0.06, 0.3], [0, 0.1, 0.22], "block/snow")],
-                     [pk(0, [-9.48, 0.08, 4.75], 0)], tags=["frost"]),
-                prop([bx([0.5, 0.05, 0.5], [0, 0, 0], "block/snow")],
-                     [pk(0, [-9.4, 0.0, 5.6], 0)], tags=["frost"]),
+                *freezer_props(),
+                prop(frost_boxes, [pk(0, [-10.0, 0, 4.0], 0)], tags=["frost"]),
             ],
             "bursts": [
-                burst(8, [-9.9, 1.05, 4.78], ["#ffffff", "#e6f7ff", "#cfeaff"], 18, 0.8, 0.07),
-                burst("@frosted", [-9.85, 1.25, 4.75], ["#ffffff", "#d8f2ff", "#ffe9b8"], 16, 0.75, 0.06),
-                burst("@over", [-9.55, 0.95, 4.95], ["#ffffff", "#e6f7ff"], 12, 0.6, 0.05),
+                burst("@frosted", [-10.0, 0.92, 4.2], FROST, 12, 0.7, 0.06),
+                burst("@over", [-10.0, 1.0, 4.1], ICE, 10, 0.7, 0.05),
             ],
-            "cam": [
-                ck(0, [-6.90, 1.55, 10.05], [-7.95, 0.92, 6.20], 52, "linear"),
-                ck("@dawn", [-6.78, 1.52, 9.86], [-7.95, 0.90, 6.20], 50),
-                ck("@frosted", [-6.68, 1.50, 9.72], [-7.95, 0.88, 6.20], 49),
-                ck("end", [-6.60, 1.48, 9.60], [-7.95, 0.87, 6.20], 48),
-            ],
+            "cam": [ck(0, cam16a, look16a, 52, "linear"),
+                    ck("end", cam16b, look16b, 51, "linear")],
         },
-        compose={"see": [see_id("hero"), see_pt([-10.0, 1.25, 4.75], "freezer_top"),
-                         see_pt([-9.6, 0.5, 5.0], "freezer_side")], "open": True},
+        compose={"see": [see_id("hero"),
+                         see_pt([-10.0, 0.7, 4.42], "freezer")], "open": True},
     )
 
-    # 17: "I opened it. Two little coal eyes blinked." - lid comes up, small pumpkin with two coal eyes blinks.
-    # CI sheet (audit-itt3): lid now opens back cleanly but the pumpkin head still sat at y 0.55,
-    # buried in the freezer box (top rim y 0.78) so only its top 0.19 m poked out and the coal eyes
-    # hid behind the rim. Head raised to y 0.80 so the full frosted pumpkin + both coal eyes sit
-    # above the open freezer rim, in front of the raised lid.
-    cam0 = [-7.90, 1.52, 9.82]
-    kid17 = [-8.65, 0.0, 5.85]
-    l17 = [-10.0, 0.80, 4.78]
+    # 17 - I opened it. Two little coal eyes blinked.
+    cam17a, look17a = [-6.5, 1.6, 10.2], [-9.4, 1.0, 4.35]
+    hero17 = [-8.45, 0, 4.95]
+    pk17 = [-10.0, 0.65, 4.02]
+    pk17b = [-10.0, 0.70, 4.02]
     sb.add_shot(
-        "17", set_name=DA, cut=True, subject="hero", shot="closeup", fit=False,
-        card="the freezer lid swings open; inside sits a small frosted pumpkin head whose two coal eyes blink awake",
+        "17", fit=False, cut=True, set_name=DA, subject="hero", shot="medium",
+        card="the ice kid throws the lid open - inside the freezer sits a small pumpkin head, and two little coal eyes blink awake",
         figs={
-            "hero": {"at": kid17, "facing": vf(kid17, cam0, [-9.8, 0.9, 4.9], 40), "look": [-9.8, 0.9, 4.9]},
+            "hero": {"at": hero17, "facing": vf(hero17, cam17a, [-9.4, 1.0, 4.35]),
+                     "look": [-9.4, 1.0, 4.35]},
         },
         acts={
-            "hero": [act("crouch", 0, len=999, ein=12),
-                     act("lift", "@opened", len=14),
-                     act("armsUp", "@eyes", len=18), act("expr", "@eyes", expr="excited")],
+            "hero": [act("crouch", 0, len=28, ein=10), act("lift", "@opened", len=14),
+                     act("armsUp", "@eyes", len=18), act("expr", "@eyes", expr="excited"),
+                     act("nod", "@blinked", n=2, len=14), act("expr", "@blinked", expr="happy")],
         },
         raw={
-            "light": DAWN_L,
-            "sky": {"moon": [-0.5, 0.2, -0.85], "stars": 60},
+            "sky": DAWN_SKY,
             "tags": ["lead:hero"],
             "blockProps": [
-                prop(freezer_boxes(), [pk(0, FREEZER, 0)], tags=["freezer"]),
-                # Lid opens BACKWARD off its rear hinge (z 4.36, y 0.80). The old keys rotated the
-                # panel up in front of the freezer ([-72..-82] at z 5.05-5.12) so it became a vertical
-                # wall hiding the pumpkin and its coal eyes at the @eyes beat. New keys swing the
-                # front edge up and back past vertical (-110 -> -118 deg) with the pivot solved so
-                # the rear edge stays fixed on the hinge: the open lid now leans behind the box and
-                # the whole frosted pumpkin + both eyes read unobstructed over the rim.
-                prop(freezer_lid(), [pk(0, [-10.0, 0.80, 4.75], 0, rot=[0, 0, 0]),
-                                     pk(8, [-10.0, 0.80, 4.75], 0, rot=[0, 0, 0]),
-                                     pk("@opened", [-10.0, 1.202, 4.267], 0, rot=[-110, 0, 0]),
-                                     pk("end", [-10.0, 1.186, 4.212], 0, rot=[-118, 0, 0])], tags=["freezer"]),
-                prop(head_boxes(0.72, eyes=False), [pk(0, l17, 14, rot=[-10, 0, 0]),
-                                                     pk("@it", [l17[0], l17[1] + 0.03, l17[2]], 14, rot=[-4, 0, 0])],
-                     tags=["golem", "snow"]),
-                prop([bx([0.102, 0.102, 0.05], [0.10, 0.26, 0.235], color="#161616"),
-                      bx([0.102, 0.102, 0.05], [-0.10, 0.26, 0.235], color="#161616")],
-                     [pk(0, l17, 14, hidden=True), pk("@eyes", [l17[0], l17[1] + 0.03, l17[2]], 14, hidden=False),
-                      pk("@eyes+3", [l17[0], l17[1] + 0.03, l17[2]], 14, hidden=True),
-                      pk("@blinked", [l17[0], l17[1] + 0.03, l17[2]], 14, hidden=False),
-                      pk("end", [l17[0], l17[1] + 0.03, l17[2]], 14, hidden=False)], tags=["eyes"]),
-                prop([bx([0.16, 0.035, 0.06], [0, 0.10, 0.30], color="#e07a1f")],
-                     [pk(0, l17, 14)], tags=["golem"]),
+                *freezer_props(lid_keys=[
+                    pk(0, LID_CLOSED, 0, rot=[0, 0, 0]),
+                    pk("@opened", LID_OPEN, 0, rot=LID_OPEN_ROT),
+                    pk("end", LID_OPEN, 0, rot=LID_OPEN_ROT),
+                ]),
+                prop(head_boxes(0.72, eyes=False),
+                     [pk(0, pk17, 0, hidden=True), pk("@opened", pk17, 0, hidden=False),
+                      pk("@two", pk17b, 0), pk("end", pk17b, 0)],
+                     tags=["pumpkin", "golem"]),
+                prop([bx([0.10, 0.10, 0.05], [0.10, 0.26, 0.25], color="#141414"),
+                      bx([0.10, 0.10, 0.05], [-0.10, 0.26, 0.25], color="#141414")],
+                     [pk(0, pk17b, 0, hidden=True), pk("@eyes", pk17b, 0, hidden=False),
+                      pk(45, pk17b, 0, hidden=True), pk("@blinked", pk17b, 0, hidden=False),
+                      pk("end", pk17b, 0)],
+                     tags=["coal", "eyes"], shadow=False),
             ],
             "bursts": [
-                burst("@opened", [-9.95, 1.25, 4.9], ["#ffffff", "#bfe6ff", "#d8f2ff"], 14, 0.7, 0.06),
-                burst("@eyes", [-9.95, 1.15, 4.85], ["#ffd84d", "#ffe9b8", "#ffffff"], 12, 0.6, 0.05),
+                burst("@opened", [-10.0, 1.05, 4.15], FROST, 10, 0.8, 0.06),
+                burst("@eyes", [-10.0, 0.88, 4.28], ORANGE, 14, 0.8, 0.06),
             ],
-            "cam": [
-                # CI sheet: the freezer pumpkin sat at screen x 0.10 with the coal eyes clipped
-                # near the left edge (right eye x 0.01). Aim shifted left 0.35 and fov widened 8
-                # puts the head at x ~0.30 with both eyes readable and the kid still safe.
-                ck(0, [-7.90, 1.52, 9.82], [-9.00, 0.88, 5.85], 58, "linear"),
-                ck("@it", [-7.84, 1.50, 9.70], [-9.00, 0.86, 5.85], 57),
-                ck("@eyes", [-7.78, 1.48, 9.58], [-9.00, 0.85, 5.85], 56),
-                ck("end", [-7.72, 1.46, 9.46], [-9.00, 0.84, 5.85], 55),
-            ],
+            "cam": [ck(0, cam17a, look17a, 52, "linear"),
+                    ck("end", [-6.62, 1.58, 9.95], look17a, 51.5, "linear")],
         },
-        compose={"see": [see_id("hero"), see_pt([-9.96, 1.15, 4.84], "pumpkin")], "open": True},
+        compose={"see": [see_id("hero"),
+                         see_pt([-10.0, 0.5, 4.42], "freezer"),
+                         see_pt([-10.0, 0.9, 4.25], "pumpkin_face", 7, 999)], "open": True},
     )
 
-    # 18: "He was back. Small, but back." - small full golem hops out beside the kid.
-    cam0 = [-6.80, 1.52, 9.55]
-    kid18 = [-8.25, 0.0, 5.85]
-    g18 = [-9.6, 0.0, 5.55]
-    s18 = 0.78
-    yaw18 = -28.0
+    # 18 - He was back. Small, but back.
+    cam18a, look18a = [-6.0, 1.55, 10.2], [-9.0, 0.95, 4.75]
+    hero18 = [-8.35, 0, 4.8]
+    g18 = [-9.65, 0, 5.05]
+    yaw18, s18 = -10.0, 0.68
+    g18_hi, g18_lo, g18_mid = [-9.65, 0.32, 5.05], [-9.65, 0.02, 5.05], [-9.65, 0.14, 5.05]
+    h18 = lambda b: gp(b, yaw18, 0, 1.56, 0, s18)
+    a18r = lambda b: gp(b, yaw18, 0.38, 1.24, 0, s18)
+    a18l = lambda b: gp(b, yaw18, -0.38, 1.24, 0, s18)
     sb.add_shot(
-        "18", set_name=DA, cut=True, subject="hero", shot="medium", fit=False,
-        card="the kid holds out his hands as a small snow golem pops up beside the open freezer - tiny, but alive",
+        "18", fit=False, cut=True, set_name=DA, subject="hero", shot="medium",
+        card="the ice kid reaches out as a tiny snow golem bounces up out of the freezer - small, wobbly, and alive",
         figs={
-            "hero": {"at": kid18, "facing": vf(kid18, cam0, [g18[0], 1.0, g18[2]], 44), "look": [g18[0], 1.0, g18[2]]},
+            "hero": {"at": hero18, "facing": vf(hero18, cam18a, [-9.65, 0.75, 5.05]),
+                     "look": [-9.65, 0.75, 5.05]},
         },
         acts={
-            "hero": [act("reach", "@was", len=20),
-                     act("armsUp", "@back", len=18), act("bounce", "@Small", len=20, n=2, every=10, hop=0.1),
-                     act("expr", "@back", expr="happy_tears")],
+            "hero": [act("reach", "@was", len=12, target=[-9.65, 0.75, 5.0]),
+                     act("armsUp", "@back", len=20), act("bounce", "@Small", len=16, n=1, hop=0.1),
+                     act("expr", "@back", expr="happy_tears"),
+                     act("expr", "@Small", expr="excited")],
         },
         raw={
-            "light": DAWN_L,
-            "sky": {"moon": [-0.5, 0.2, -0.85], "stars": 60},
+            "sky": DAWN_SKY,
             "tags": ["lead:hero"],
             "blockProps": [
-                prop(freezer_boxes(), [pk(0, FREEZER, 0)], tags=["freezer"]),
-                prop(freezer_lid(), [pk(0, [-10.0, 1.186, 4.212], 0, rot=[-118, 0, 0])], tags=["freezer"]),
-                *rig_parts(g18, yaw18, s18,
-                           body_rows=[(0, g18, True), ("@was", [g18[0], 0.3, g18[2]], False),
-                                      ("@back", [g18[0], 0.0, g18[2]]), ("@Small", [g18[0], 0.06, g18[2]]),
-                                      ("@back+6", [g18[0], 0.0, g18[2]]), ("end", [g18[0], 0.02, g18[2]])],
-                           head_rows=[(0, gp(g18, yaw18, 0, 1.5, 0, s18), True, [14, 0, 6]),
-                                      ("@was", gp([g18[0], 0.3, g18[2]], yaw18, 0, 1.5, 0, s18), False, [10, 0, -4]),
-                                      ("@back", gp(g18, yaw18, 0, 1.5, 0, s18), None, [-4, 0, 6]),
-                                      ("@Small", gp(g18, yaw18, 0, 1.54, 0, s18), None, [4, 0, -6]),
-                                      ("end", gp(g18, yaw18, 0, 1.52, 0, s18), None, [0, 0, 4])],
-                           arm_r_rows=[(0, gp(g18, yaw18, 0.38, 1.24, 0, s18), True),
-                                       ("@was", gp(g18, yaw18, 0.38, 1.24, 0, s18), False, [0, 0, 30]),
-                                       ("@back", gp(g18, yaw18, 0.38, 1.24, 0, s18), None, [0, 0, -34]),
-                                       ("end", gp(g18, yaw18, 0.38, 1.24, 0, s18), None, [0, 0, -18])],
-                           arm_l_rows=[(0, gp(g18, yaw18, -0.38, 1.24, 0, s18), True),
-                                       ("@was", gp(g18, yaw18, -0.38, 1.24, 0, s18), False, [0, 0, -30]),
-                                       ("@back", gp(g18, yaw18, -0.38, 1.24, 0, s18), None, [0, 0, 34]),
-                                       ("end", gp(g18, yaw18, -0.38, 1.24, 0, s18), None, [0, 0, 18])]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [g18[0] + 0.45, 0.0, g18[2] + 0.25], 0, hidden=True),
-                                        pk("@Small", [g18[0] + 0.45, 0.0, g18[2] + 0.25], 0, hidden=False)], tags=["puddle"]),
+                *freezer_props(lid_keys=[
+                    pk(0, LID_OPEN, 0, rot=LID_OPEN_ROT),
+                    pk("end", LID_OPEN, 0, rot=LID_OPEN_ROT),
+                ]),
+                *rig_parts(g18_hi, yaw18, s18,
+                           body_rows=[(0, g18_hi, True), ("@was", g18_hi, False), ("@back", g18_lo),
+                                      ("@Small", g18_mid), (36, g18), ("end", g18)],
+                           head_rows=[(0, h18(g18_hi), True), ("@was", h18(g18_hi), False, [0, 0, -6]),
+                                      ("@back", h18(g18_lo), None, [6, 0, 8]),
+                                      ("@Small", h18(g18_mid), None, [-4, 0, -8]),
+                                      (36, h18(g18), None, [2, 0, 4]), ("end", h18(g18), None, [0, 0, 0])],
+                           arm_r_rows=[(0, a18r(g18_hi), True), ("@was", a18r(g18_hi), False, [0, 0, 10]),
+                                       ("@back", a18r(g18_lo), None, [0, 0, -28]),
+                                       ("@Small", a18r(g18_mid), None, [0, 0, 20]),
+                                       (36, a18r(g18), None, [0, 0, 6]), ("end", a18r(g18), None, [0, 0, 8])],
+                           arm_l_rows=[(0, a18l(g18_hi), True), ("@was", a18l(g18_hi), False, [0, 0, -10]),
+                                       ("@back", a18l(g18_lo), None, [0, 0, 28]),
+                                       ("@Small", a18l(g18_mid), None, [0, 0, -20]),
+                                       (36, a18l(g18), None, [0, 0, -6]), ("end", a18l(g18), None, [0, 0, -8])]),
             ],
             "bursts": [
-                burst("@was", [g18[0], 0.95, g18[2]], ["#ffffff", "#bfe6ff", "#d8f2ff"], 18, 1.0, 0.08),
-                burst("@back", [g18[0], 1.15, g18[2]], ["#ffd84d", "#fff1b8", "#ffffff"], 14, 0.8, 0.06),
-                burst("@Small", [g18[0], 1.0, g18[2]], ["#ffd84d", "#ffffff"], 10, 0.6, 0.05),
+                burst("@was", [-9.65, 0.9, 5.05], FROST, 12, 0.8, 0.06),
+                burst("@back", [-9.65, 0.65, 5.05], SPARKLE, 12, 0.8, 0.06),
+                burst("@Small", [-9.65, 0.85, 5.05], GOLD, 12, 0.8, 0.06),
             ],
-            "cam": [
-                # CI sheet: the small golem was clipped at the left edge (only a partial pumpkin
-                # and body read). Aim shifted left 0.30 and fov widened 4 brings the whole small
-                # golem inside the frame beside the kid.
-                ck(0, [-6.80, 1.52, 9.55], [-8.55, 0.90, 5.85], 56, "linear"),
-                ck("@was", [-6.72, 1.50, 9.42], [-8.55, 0.88, 5.85], 54),
-                ck("@back", [-6.64, 1.48, 9.30], [-8.55, 0.87, 5.85], 53),
-                ck("end", [-6.57, 1.46, 9.20], [-8.55, 0.86, 5.85], 52),
-            ],
+            "cam": [ck(0, cam18a, look18a, 52, "linear"),
+                    ck("end", [-6.08, 1.53, 10.0], look18a, 51.5, "linear")],
         },
-        compose={"see": [see_id("hero"), see_pt([-9.55, 1.15, 5.55], "small_golem")], "open": True},
+        compose={"see": [see_id("hero"),
+                         see_pt([-9.65, 0.85, 5.05], "golem", 7, 999),
+                         see_pt([-10.0, 0.55, 4.42], "freezer")], "open": True},
     )
 
-    # 19: "The whole town came to see him." - crowd of eight around the small golem outside the ice house.
-    # The old camera at (-10.0, 1.72, 12.85) sat DIRECTLY BEHIND the z=9 wall (x -13..-9), so hero, mayor,
-    # dad and small_golem were all read as unframed/blocked for 100% of the shot. A first move to x=-7.0 put
-    # the camera in the open lane but still behind the arch post at cell (-10, y, 9), blocking dad and
-    # neighbor-a. Moving further EAST/SOUTH to (-5.0, 2.40, 13.0) widens the left clearance past that post
-    # (rays to left-side actors now cross z=9 at x >= -9) and the crowd is re-spaced into a compact arc
-    # inside the portrait safe zone: a gate-accurate solve (frustum + ray clearance + figure occlusion
-    # against the real 4453-block staged world) clears all required reads from here.
-    cam0 = [-5.0, 2.40, 13.0]
-    g19 = [-9.85, 0.0, 5.45]
-    s19 = 0.78
-    yaw19 = -22.0
+    # 19 - The whole town came to see him.
+    cam19, look19 = [-4.6, 2.25, 11.8], [-8.35, 1.05, 4.3]
+    hero19, tk19, dad19 = [-7.35, 0, 5.55], [-9.0, 0, 3.65], [-9.55, 0, 5.5]
+    mayor19, na19, nb19 = [-9.85, 0, 3.45], [-10.0, 0, 5.45], [-7.6, 0, 4.45]
+    g19 = [-8.55, 0, 4.45]
+    yaw19, s19 = -8.0, 0.68
+    h19, a19r, a19l = gp(g19, yaw19, 0, 1.56, 0, s19), gp(g19, yaw19, 0.38, 1.24, 0, s19), gp(g19, yaw19, -0.38, 1.24, 0, s19)
     sb.add_shot(
-        "19", set_name=DA, cut=True, subject="hero", shot="wide", fit=False,
-        card="the whole town gathers in a happy arc around the small snow golem outside the ice house",
+        "19", fit=False, cut=True, set_name=DA, subject="hero", shot="wide",
+        card="the whole town crowds into the yard around the tiny snow golem - waving, bouncing and cheering as the kid throws his arms up",
         figs={
-            "hero": {"at": [-8.15, 0.0, 5.75], "facing": vf([-8.15, 0.0, 5.75], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
-            "dad": {"at": [-11.5, 0.0, 6.3], "facing": vf([-11.5, 0.0, 6.3], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
-            "mayor": {"at": [-9.7, 0.0, 6.9], "facing": vf([-9.7, 0.0, 6.9], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
-            "neighbor-a": {"at": [-11.0, 0.0, 6.1], "facing": vf([-11.0, 0.0, 6.1], cam0, g19, 42), "look": [g19[0], 1.0, g19[2]]},
-            "neighbor-b": {"at": [-7.3, 0.0, 4.9], "facing": vf([-7.3, 0.0, 4.9], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
-            "neighbor-c": {"at": [-6.9, 0.0, 5.2], "facing": vf([-6.9, 0.0, 5.2], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
-            "neighbor-d": {"at": [-7.2, 0.0, 6.6], "facing": vf([-7.2, 0.0, 6.6], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
-            "town-kid": {"at": [-8.7, 0.0, 6.5], "facing": vf([-8.7, 0.0, 6.5], cam0, g19, 44), "look": [g19[0], 0.95, g19[2]]},
+            "hero": {"at": hero19, "facing": vf(hero19, cam19, [-8.55, 1.15, 4.45]),
+                     "look": [-8.55, 1.15, 4.45]},
+            "town-kid": {"at": tk19, "facing": vf(tk19, cam19, [-8.55, 1.0, 4.45]),
+                         "look": [-8.55, 1.0, 4.45]},
+            "dad": {"at": dad19, "facing": vf(dad19, cam19, [-8.55, 1.2, 4.45]),
+                    "look": [-8.55, 1.2, 4.45]},
+            "mayor": {"at": mayor19, "facing": vf(mayor19, cam19, [-8.55, 1.2, 4.45]),
+                      "look": [-8.55, 1.2, 4.45]},
+            "neighbor-a": {"at": na19, "facing": vf(na19, cam19, [-8.55, 1.1, 4.45]),
+                           "look": [-8.55, 1.1, 4.45]},
+            "neighbor-b": {"at": nb19, "facing": vf(nb19, cam19, [-8.55, 1.1, 4.45]),
+                           "look": [-8.55, 1.1, 4.45]},
         },
         acts={
-            "hero": [act("armsUp", "@whole", len=20), act("expr", "@town", expr="happy_tears")],
-            "dad": [act("nod", "@see", len=14), act("expr", 0, expr="happy")],
-            "mayor": [act("nod", "@see", len=18), act("expr", 0, expr="happy")],
-            "neighbor-a": [act("wave", "@came", len=20), act("expr", 0, expr="happy")],
-            "neighbor-b": [act("armsUp", "@see", len=18), act("expr", 0, expr="happy")],
-            "neighbor-c": [act("wave", "@came", len=18), act("expr", 0, expr="happy")],
-            "neighbor-d": [act("nod", "@see", len=16), act("expr", 0, expr="happy")],
-            "town-kid": [act("bounce", 4, len=32, n=2, every=12, hop=0.12), act("expr", 4, expr="excited")],
+            "hero": [act("armsUp", "@whole", len=18), act("wave", "@came", len=20),
+                     act("expr", "@whole", expr="happy")],
+            "town-kid": [act("bounce", 0, len=40, n=2, every=12, hop=0.08),
+                         act("expr", "@whole", expr="excited")],
+            "dad": [act("nod", "@whole", n=2, len=14), act("expr", "@came", expr="happy")],
+            "mayor": [act("nod", "@see", n=2, len=14), act("expr", "@whole", expr="happy")],
+            "neighbor-a": [act("wave", "@came", len=20), act("expr", "@see", expr="happy")],
+            "neighbor-b": [act("armsUp", "@see", len=14), act("expr", "@came", expr="happy")],
         },
         raw={
-            "light": DAWN_L,
+            "sky": DAWN_SKY,
             "tags": ["lead:hero"],
             "blockProps": [
-                prop(freezer_boxes(), [pk(0, [-11.35, 0.0, 5.25], 10)], tags=["freezer"]),
-                prop(freezer_lid(), [pk(0, [-11.35, 0.80, 5.25], 10)], tags=["freezer"]),
                 *rig_parts(g19, yaw19, s19,
-                           body_rows=[(0, g19), ("@came", [g19[0], 0.05, g19[2]]), ("end", [g19[0], 0.0, g19[2]])],
-                           head_rows=[(0, gp(g19, yaw19, 0, 1.5, 0, s19), None, [0, 0, 6]),
-                                      ("@came", gp(g19, yaw19, 0, 1.54, 0, s19), None, [0, 0, -8]),
-                                      ("end", gp(g19, yaw19, 0, 1.52, 0, s19), None, [0, 0, 5])],
-                           arm_r_rows=[(0, gp(g19, yaw19, 0.38, 1.24, 0, s19), None, [0, 0, 10]),
-                                       ("@came", gp(g19, yaw19, 0.38, 1.24, 0, s19), None, [0, 0, -40]),
-                                       ("end", gp(g19, yaw19, 0.38, 1.24, 0, s19), None, [0, 0, -20])],
-                           arm_l_rows=[(0, gp(g19, yaw19, -0.38, 1.24, 0, s19), None, [0, 0, -10]),
-                                       ("@came", gp(g19, yaw19, -0.38, 1.24, 0, s19), None, [0, 0, 40]),
-                                       ("end", gp(g19, yaw19, -0.38, 1.24, 0, s19), None, [0, 0, 20])]),
+                           body_rows=[(0, g19), ("@came", [g19[0], 0.04, g19[2]]),
+                                      ("@see", [g19[0], 0.02, g19[2]]), ("end", g19)],
+                           head_rows=[(0, h19, None, [0, 0, -4]),
+                                      ("@came", h19, None, [2, 0, 10]),
+                                      ("@see", h19, None, [2, 0, -10]),
+                                      ("end", h19, None, [0, 0, 4])],
+                           arm_r_rows=[(0, a19r, None, [0, 0, 18]),
+                                       ("@came", a19r, None, [0, 0, -40]),
+                                       ("@see", a19r, None, [0, 0, -20]),
+                                       ("end", a19r, None, [0, 0, -34])],
+                           arm_l_rows=[(0, a19l, None, [0, 0, -18]),
+                                       ("@came", a19l, None, [0, 0, 40]),
+                                       ("@see", a19l, None, [0, 0, 20]),
+                                       ("end", a19l, None, [0, 0, 34])]),
             ],
             "bursts": [
-                burst("@came", [g19[0], 1.25, g19[2]], ["#ffd84d", "#fff1b8", "#ffffff"], 14, 0.9, 0.06),
-                burst("@see", [-7.4, 1.7, 5.9], ["#ffd84d", "#ffffff"], 10, 0.7, 0.05),
+                burst("@came", [-8.0, 1.6, 5.0], CONFETTI, 16, 1.0, 0.07),
+                burst("@see", [-8.4, 1.45, 4.5], CONFETTI, 14, 1.0, 0.07),
             ],
-            "cam": [
-                ck(0, cam0, [-8.70, 1.00, 5.95], 78, "linear"),
-                ck("@town", [-5.02, 2.42, 12.94], [-8.707, 0.993, 5.943], 78),
-                ck("@came", [-5.04, 2.44, 12.88], [-8.713, 0.987, 5.937], 78),
-                ck("end", [-5.06, 2.46, 12.82], [-8.72, 0.98, 5.93], 78),
-            ],
+            "cam": [ck(0, cam19, look19, 60, "linear"),
+                    ck("end", [-4.62, 2.24, 11.74], look19, 59.8, "linear")],
         },
-        # Gated reads are the faces the line actually names: the kid, the mayor and the golem they all
-        # came to see. "dad" stays staged in the crowd (he is drawn on screen), but with eight actors
-        # packed into a 2 m arc there is no placement where he is BOTH unoccluded and not overlapping a
-        # neighbour, so gating him only produced a false failure about staging that reads fine.
-        compose={"see": [see_id("hero"), see_id("mayor"),
-                         see_pt([g19[0], 1.0, g19[2]], "small_golem")], "open": True},
+        compose={"see": [see_id("hero"), see_id("town-kid"), see_id("mayor"),
+                         see_id("neighbor-a"), see_id("neighbor-b"),
+                         see_pt([g19[0], 0.85, g19[2]], "golem")], "open": True},
     )
 
-    # 20: "The mayor said, 'Build that golem a cold room.'" - mayor speaks, points, crowd + kid + golem listen.
-    # Key 0 used to sit at (-5.6, 1.55, 8.5), then jump to (-3.2, 1.5, 9.4) by @mayor: an
-    # outlier 2.5 m off the dolly line that also put the kid's box past the right safe-zone edge
-    # at f0-3. Started on the same smooth pull-back line just behind the @mayor key instead.
-    cam0 = [-3.05, 1.54, 9.48]
-    mayor20 = [-8.9, 0.0, 6.55]
-    kid20 = [-7.75, 0.0, 5.85]
-    g20 = [-9.95, 0.0, 5.4]
-    s20 = 0.78
-    yaw20 = -18.0
+    # 20 - The mayor said, "Build that golem a cold room."
+    cam20a, look20a = [-5.3, 1.68, 11.6], [-8.8, 1.08, 4.9]
+    cam20b = [-5.35, 1.66, 11.25]
+    mayor20, dad20, hero20 = [-8.55, 0, 5.05], [-10.15, 0, 5.5], [-7.5, 0, 5.6]
+    g20 = [-9.85, 0, 4.85]
+    yaw20, s20 = -10.0, 0.68
+    h20, a20r, a20l = gp(g20, yaw20, 0, 1.56, 0, s20), gp(g20, yaw20, 0.38, 1.24, 0, s20), gp(g20, yaw20, -0.38, 1.24, 0, s20)
     sb.add_shot(
-        "20", set_name=DA, cut=True, subject="mayor", shot="two_shot", fit=False,
-        card="the mayor declares 'Build that golem a cold room!' with a sweeping arm toward the ice house",
+        "20", fit=False, cut=True, set_name=DA, subject="mayor", shot="medium",
+        card='the mayor points to the ice house and declares "Build that golem a cold room" - the kid and dad nod while the little golem cheers',
         figs={
-            "mayor": {"at": mayor20, "facing": vf(mayor20, cam0, [-9.9, 1.2, 5.3], 40), "look": [-9.9, 1.2, 5.3]},
-            "hero": {"at": kid20, "facing": vf(kid20, cam0, [mayor20[0], 1.3, mayor20[2]], 46), "look": [mayor20[0], 1.3, mayor20[2]]},
-            "dad": {"at": [-10.7, 0.0, 6.1], "facing": vf([-10.7, 0.0, 6.1], cam0, [mayor20[0], 1.3, mayor20[2]], 42),
+            "mayor": {"at": mayor20, "facing": vf(mayor20, cam20a, [mayor20[0] - 0.1, 1.2, 5.4]),
+                      "look": cam20a},
+            "dad": {"at": dad20, "facing": vf(dad20, cam20a, [mayor20[0], 1.3, mayor20[2]]),
                     "look": [mayor20[0], 1.3, mayor20[2]]},
-            # This cluster is four actors inside one west-bound sightline, so every nudge traded one
-            # occlusion for another: at z=6.85 he masked the kid (0.02 m off that line), and pulling him
-            # to z=7.6 masked the MAYOR and the GOLEM instead. Solved analytically against all three
-            # gated sightlines from every camera key, then confirmed on the gate: (-6.0, 5.0) is clear
-            # of mayor, kid and golem at once and keeps him tucked in beside the kid.
-            "neighbor-b": {"at": [-6.0, 0.0, 5.0], "facing": vf([-6.0, 0.0, 5.0], cam0, [mayor20[0], 1.3, mayor20[2]], 44),
-                           "look": [mayor20[0], 1.3, mayor20[2]]},
+            "hero": {"at": hero20, "facing": vf(hero20, cam20a, [-9.0, 1.2, 4.9]),
+                     "look": [-9.0, 1.2, 4.9]},
         },
         acts={
-            "mayor": [act("talk", 0, len=999), act("armsUp", "@Build", len=26),
-                      act("lift", "@room", len=20), act("expr", "@cold", expr="excited"),
-                      act("nod", "@room", len=16)],
-            "hero": [act("nod", "@cold", len=16), act("expr", "@room", expr="happy")],
-            "dad": [act("nod", "@Build", len=16), act("expr", 0, expr="happy")],
-            "neighbor-b": [act("armsCrossed", 0, len=999), act("nod", "@room", len=18), act("expr", 0, expr="happy")],
+            "mayor": [act("talk", 0, len=999), act("armsUp", "@build", len=18),
+                      act("lift", "@cold", len=16), act("nod", "@room", n=2, len=14),
+                      act("expr", "@cold", expr="excited")],
+            "hero": [act("nod", "@cold", n=2, len=14), act("expr", "@room", expr="happy")],
+            "dad": [act("nod", "@build", n=2, len=14), act("expr", "@room", expr="happy")],
         },
         raw={
-            "light": DAWN_L,
-            "tags": ["lead:mayor"],
+            "sky": DAWN_SKY,
+            "tags": ["lead:hero"],
             "blockProps": [
-                prop(freezer_boxes(), [pk(0, [-11.35, 0.0, 5.25], 10)], tags=["freezer"]),
-                prop(freezer_lid(), [pk(0, [-11.35, 0.80, 5.25], 10)], tags=["freezer"]),
+                *freezer_props(),
                 *rig_parts(g20, yaw20, s20,
-                           head_rows=[(0, gp(g20, yaw20, 0, 1.5, 0, s20), None, [-8, 0, 4]),
-                                      ("@golem", gp(g20, yaw20, 0, 1.54, 0, s20), None, [-2, 0, -4]),
-                                      ("end", gp(g20, yaw20, 0, 1.52, 0, s20), None, [0, 0, 4])],
-                           arm_r_rows=[(0, gp(g20, yaw20, 0.38, 1.24, 0, s20), None, [0, 0, 12]),
-                                       ("@Build", gp(g20, yaw20, 0.38, 1.24, 0, s20), None, [0, 0, -30]),
-                                       ("end", gp(g20, yaw20, 0.38, 1.24, 0, s20), None, [0, 0, -14])],
-                           arm_l_rows=[(0, gp(g20, yaw20, -0.38, 1.24, 0, s20), None, [0, 0, -12])]),
+                           body_rows=[(0, g20), ("@build", [g20[0], 0.05, g20[2]]),
+                                      ("@cold", [g20[0], 0.02, g20[2]]),
+                                      ("@room", [g20[0], 0.04, g20[2]]), ("end", g20)],
+                           head_rows=[(0, h20, None, [4, 0, -4]),
+                                      ("@build", h20, None, [0, 0, 8]),
+                                      ("@cold", h20, None, [0, 0, -6]),
+                                      ("@room", h20, None, [0, 0, 6]),
+                                      ("end", h20, None, [2, 0, 0])],
+                           arm_r_rows=[(0, a20r, None, [0, 0, 18]),
+                                       ("@build", a20r, None, [0, 0, -40]),
+                                       ("@cold", a20r, None, [0, 0, -20]),
+                                       ("@room", a20r, None, [0, 0, -44]),
+                                       ("end", a20r, None, [0, 0, -24])],
+                           arm_l_rows=[(0, a20l, None, [0, 0, -18]),
+                                       ("@build", a20l, None, [0, 0, 40]),
+                                       ("@cold", a20l, None, [0, 0, 20]),
+                                       ("@room", a20l, None, [0, 0, 44]),
+                                       ("end", a20l, None, [0, 0, 24])]),
             ],
             "bursts": [
-                burst("@room", [mayor20[0], 1.85, mayor20[2]], ["#ffd84d", "#fff1b8", "#ffffff"], 12, 0.8, 0.06),
+                burst("@room", [-10.0, 1.6, 3.2], ICE, 14, 0.9, 0.07),
+                burst("@build", [-8.5, 1.5, 5.05], SPARKLE, 12, 0.8, 0.06),
             ],
-            "cam": [
-                ck(0, cam0, [-8.77, 0.95, 6.08], 56, "linear"),
-                ck("@mayor", [-3.2, 1.5, 9.4], [-8.77, 0.95, 6.08], 56),
-                ck("@Build", [-3.28, 1.46, 9.32], [-8.79, 0.94, 6.06], 55),
-                ck("@room", [-3.4, 1.42, 9.2], [-8.81, 0.93, 6.04], 55),
-                ck("end", [-3.46, 1.4, 9.14], [-8.82, 0.92, 6.03], 54),
-            ],
+            "cam": [ck(0, cam20a, look20a, 56, "linear"),
+                    ck("end", cam20b, look20a, 55.5, "linear")],
         },
-        # `cold_room_spot` was gated too, but from this angle it sits directly behind hero AND
-        # neighbor-b (0.06 m and 0.02 m off their sightlines), so it read blocked for the whole shot
-        # no matter how the crowd moved. It is debris on the snow, not a face the line names; the
-        # mayor, the kid and the golem are what "build that golem a cold room" needs on screen.
-        compose={"see": [see_id("mayor"), see_id("hero"), see_pt([-9.95, 0.9, 5.4], "golem")], "open": True},
+        compose={"see": [see_id("mayor"), see_id("hero"),
+                         see_pt([g20[0], 0.85, g20[2]], "golem"),
+                         see_pt([-10.6, 1.45, 3.01], "ice_face")], "open": True},
     )
 
-    # 21: "Now he lives by the well in a house of ice." - the ice house + well + small golem at his new home.
-    # CI sheet: the old south camera (-8.72, 1.60, 9.42) framed the ice house and family but the well
-    # was only a roof sliver at the top-left, so the line's "by the well" wasn't in the picture. New
-    # wide SE camera (-6.8, 2.0, 12.0) looking (-8.85, 1.2, 3.6) fov 62 places the ice house + door +
-    # golem + kid + dad on the left (screen x 0.04-0.61) and the well's posts, roof and stone pad on
-    # the right (posts x 0.59/0.83, pad 0.7, roof 0.67-0.99). A gated "well" see point on the roof
-    # edge (-7.4, 2.9, 2.0) locks the well into frame; ice_house see point moved to the visible south
-    # face corner (-9.0, 2.8, 5.0) so dad no longer crosses its sightline. Gate: clean.
-    cam0 = [-6.80, 2.00, 12.00]
-    g21 = [-10.0, 0.0, 5.05]
-    s21 = 0.78
-    yaw21 = -24.0
-    kid21 = [-8.50, 0.0, 5.70]
-    dad21 = [-9.10, 0.0, 5.40]
+    # 21 - Now he lives by the well in a house of ice.
+    cam21a, look21a = [-0.5, 2.3, 14.6], [-7.2, 1.3, 2.3]
+    cam21b, look21b = [-0.8, 2.36, 15.55], [-7.2, 1.32, 2.3]
+    hero21, dad21, g21 = [-8.15, 0, 4.35], [-9.9, 0, 4.95], [-9.5, 0, 3.45]
+    yaw21, s21 = -8.0, 0.68
+    h21, a21r, a21l = gp(g21, yaw21, 0, 1.56, 0, s21), gp(g21, yaw21, 0.38, 1.24, 0, s21), gp(g21, yaw21, -0.38, 1.24, 0, s21)
+    bkt21 = [-9.05, 0, 3.4]
     sb.add_shot(
-        "21", set_name=DA, cut=True, subject="hero", shot="wide", fit=False,
-        card="the golem's new home: the ice house beside the old well, the little golem standing proudly in its doorway",
+        "21", fit=False, cut=True, set_name=DA, subject="hero", shot="wide",
+        card="wide dawn view of the square - the golem now lives between the well and the ice house, bucket at his feet, kid and dad beaming",
         figs={
-            "hero": {"at": kid21, "facing": vf(kid21, cam0, g21, 46), "look": [g21[0], 1.0, g21[2]]},
-            "dad": {"at": dad21, "facing": vf(dad21, cam0, [g21[0], 1.0, g21[2]], 44), "look": [g21[0], 1.0, g21[2]]},
+            "hero": {"at": hero21, "facing": vf(hero21, cam21a, [-7.2, 1.3, 2.3]),
+                     "look": [-7.2, 1.3, 2.3]},
+            "dad": {"at": dad21, "facing": vf(dad21, cam21a, [-7.2, 1.3, 2.3]),
+                    "look": [-7.2, 1.3, 2.3]},
         },
         acts={
-            "hero": [act("armsUp", "@lives", len=22), act("expr", "@lives", expr="happy"),
+            "hero": [act("armsUp", "@lives", len=20), act("expr", "@lives", expr="happy"),
                      act("wave", "@well", len=18)],
-            "dad": [act("nod", "@house", len=16), act("expr", 0, expr="happy")],
+            "dad": [act("nod", "@house", n=2, len=14), act("expr", "@house", expr="happy")],
         },
         raw={
-            "light": DAWN_L,
+            "sky": DAWN_SKY,
             "tags": ["lead:hero"],
             "blockProps": [
-                prop(freezer_boxes(), [pk(0, [-11.45, 0.0, 5.15], 10)], tags=["freezer"]),
-                prop(freezer_lid(), [pk(0, [-11.45, 0.80, 5.15], 10)], tags=["freezer"]),
                 *rig_parts(g21, yaw21, s21,
-                           body_rows=[(0, g21), ("@well", [g21[0], 0.04, g21[2]]), ("end", [g21[0], 0.0, g21[2]])],
-                           head_rows=[(0, gp(g21, yaw21, 0, 1.5, 0, s21), None, [-4, 0, 6]),
-                                      ("@house", gp(g21, yaw21, 0, 1.54, 0, s21), None, [0, 0, -8]),
-                                      ("end", gp(g21, yaw21, 0, 1.52, 0, s21), None, [0, 0, 6])],
-                           arm_r_rows=[(0, gp(g21, yaw21, 0.38, 1.24, 0, s21), None, [0, 0, 12]),
-                                       ("@lives", gp(g21, yaw21, 0.38, 1.24, 0, s21), None, [0, 0, -42]),
-                                       ("end", gp(g21, yaw21, 0.38, 1.24, 0, s21), None, [0, 0, -18])],
-                           arm_l_rows=[(0, gp(g21, yaw21, -0.38, 1.24, 0, s21), None, [0, 0, -12]),
-                                       ("@lives", gp(g21, yaw21, -0.38, 1.24, 0, s21), None, [0, 0, 42]),
-                                       ("end", gp(g21, yaw21, -0.38, 1.24, 0, s21), None, [0, 0, 18])]),
-                prop([bx([0.06, 0.5, 0.06], [0, 0, 0], "block/oak_planks"),
-                      bx([0.3, 0.08, 0.08], [0, 0.45, 0], "block/oak_planks")],
-                     [pk(0, [-9.15, 0.0, 4.85], 15)], tags=["signpost"]),
+                           body_rows=[(0, g21), ("@lives", [g21[0], 0.05, g21[2]]),
+                                      ("@well", [g21[0], 0.02, g21[2]]), ("end", g21)],
+                           head_rows=[(0, h21, None, [0, 0, -4]),
+                                      ("@lives", h21, None, [4, 0, 8]),
+                                      ("@well", h21, None, [0, 0, -6]),
+                                      ("end", h21, None, [2, 0, 0])],
+                           arm_r_rows=[(0, a21r, None, [0, 0, 18]),
+                                       ("@lives", a21r, None, [0, 0, -40]),
+                                       ("@well", a21r, None, [0, 0, -18]),
+                                       ("end", a21r, None, [0, 0, -10])],
+                           arm_l_rows=[(0, a21l, None, [0, 0, -18]),
+                                       ("@lives", a21l, None, [0, 0, 40]),
+                                       ("@well", a21l, None, [0, 0, 18]),
+                                       ("end", a21l, None, [0, 0, 10])]),
+                prop(bucket_boxes(), [pk(0, bkt21, 0)], tags=["bucket"]),
             ],
             "bursts": [
-                burst("@lives", [-10.0, 2.2, 4.0], ["#ffffff", "#d8f2ff", "#bfe6ff"], 16, 0.7, 0.06),
-                burst("@well", [-7.9, 2.6, 2.2], ["#ffffff", "#d8f2ff"], 10, 0.6, 0.05),
+                burst("@lives", [-8.2, 1.5, 4.1], SPARKLE, 12, 0.8, 0.06),
+                burst("@well", [-5.0, 1.6, 2.4], WATER + GOLD, 14, 0.9, 0.07),
             ],
-            "cam": [
-                ck(0, [-6.80, 2.00, 12.00], [-8.85, 1.20, 3.60], 62, "linear"),
-                ck("@lives", [-6.787, 2.007, 12.027], [-8.847, 1.20, 3.603], 61.5),
-                ck("@well", [-6.773, 2.013, 12.053], [-8.843, 1.20, 3.607], 61),
-                ck("end", [-6.76, 2.02, 12.08], [-8.84, 1.20, 3.61], 60.5),
-            ],
+            "cam": [ck(0, cam21a, look21a, 64, "linear"),
+                    ck("end", cam21b, look21b, 62.5, "linear")],
         },
-        compose={"see": [see_id("hero"), see_id("dad"), see_pt([-9.0, 2.8, 5.0], "ice_house"),
-                         see_pt([g21[0], 1.0, g21[2]], "golem"),
-                         see_pt([-7.4, 2.9, 2.0], "well")], "open": True},
+        compose={"see": [see_id("hero"), see_id("dad"),
+                         see_pt([g21[0], 0.85, g21[2]], "golem"),
+                         see_pt([-4.5, 0.65, 2.02], "well_face"),
+                         see_pt([-4.5, 3.15, 3.02], "well_roof"),
+                         see_pt([-10.0, 1.45, 3.01], "ice_face")], "open": True},
     )
 
-    # 22: "He still carries water. But now everyone says thank you." - golem carries the bucket, town waves thanks.
-    cam0 = [-3.6, 2.1, 11.4]
-    g22a, g22b, g22c, g22d = [-3.95, 0.0, 4.65], [-4.65, 0.0, 4.71], [-5.4, 0.0, 4.77], [-5.95, 0.0, 4.81]
-    yaw22 = 88.0
-    s22 = 0.78
-    k22a, k22b, k22c, k22d = [-4.4, 0.0, 5.6], [-5.1, 0.0, 5.66], [-5.85, 0.0, 5.72], [-6.4, 0.0, 5.76]
+    # 22 - He still carries water. But now everyone says thank you.
+    cam22a, look22a = [-4.6, 2.0, 13.2], [-4.5, 1.05, 5.0]
+    cam22b, look22b = [-4.72, 1.95, 13.05], [-4.5, 1.03, 5.0]
+    hero22_keys = [(0, [-3.55, 0, 5.2], 40, "walk"),
+                   (12, [-3.9, 0, 5.45], 54, "walk"),
+                   ("@but", [-4.25, 0, 5.7], 55, "walk"),
+                   ("@everyone", [-4.5, 0, 5.85], 50, "idle"),
+                   ("end", [-4.5, 0, 5.85], 48, "idle")]
+    na22, nb22, tk22 = [-6.05, 0, 4.2], [-2.85, 0, 4.2], [-3.5, 0, 6.15]
+    yaw22, s22 = 66.0, 0.68
+    cp22 = [(0, [-4.35, 0, 4.75]), (12, [-4.55, 0, 4.86]),
+            (28, [-5.35, 0, 5.14]), (42, [-5.85, 0, 5.35]), ("end", [-5.88, 0, 5.36])]
     sb.add_shot(
-        "22", set_name=DA, cut=True, subject="hero", shot="three_quarter", fit=False,
-        card="the little golem still carries the dripping bucket; the kid walks beside him as neighbours wave thank-you",
+        "22", fit=False, cut=True, set_name=DA, subject="hero", shot="wide",
+        card="the golem still carries his water bucket across the square, but now the kid and every neighbour wave and say thank you",
         figs={
-            "hero": {
-                "keys": [
-                    {"f": 0, "at": k22a, "facing": 88, "look": [g22a[0], 0.75, g22a[2]]},
-                    {"f": 12, "at": k22b, "facing": 88, "look": [g22b[0], 0.75, g22b[2]]},
-                    {"f": 28, "at": k22c, "facing": 88, "look": [g22c[0], 0.75, g22c[2]]},
-                    {"f": 42, "at": k22d, "facing": 88, "look": [g22d[0], 0.75, g22d[2]]},
-                    {"f": "end", "at": k22d, "facing": 88, "look": [g22d[0], 0.75, g22d[2]]},
-                ],
-            },
-            # neighbor-a and town-kid used to straddle the camera->neighbor-b sightline (0.36 m and 0.41 m
-            # off it, against a 0.42 m tolerance), so the gate read neighbor-b as masked by another figure
-            # for the whole shot even though the camera itself was clear. Pushed onto OPPOSITE sides of that
-            # line (-0.35 m and +0.35 m perpendicular), which the gate confirms clears it.
-            "neighbor-a": {"at": [-6.725, 0.0, 4.319], "facing": vf([-7.05, 0.0, 4.45], cam0, [-5.4, 0.8, 4.78], 48),
-                           "look": [-5.4, 0.8, 4.78]},
-            "neighbor-b": {"at": [-7.6, 0.0, 4.05], "facing": vf([-7.6, 0.0, 4.05], cam0, [-5.4, 0.8, 4.78], 46),
-                           "look": [-5.4, 0.8, 4.78]},
-            "town-kid": {"at": [-7.025, 0.0, 5.331], "facing": vf([-6.7, 0.0, 5.2], cam0, [-5.4, 0.8, 4.78], 46),
-                         "look": [-5.4, 0.8, 4.78]},
+            "hero": {"keys": [key(f, at, facing, gait) for f, at, facing, gait in hero22_keys]},
+            "neighbor-a": {"at": na22, "facing": vf(na22, cam22a, [-4.5, 1.0, 5.1]),
+                           "look": [-4.5, 1.0, 5.1]},
+            "neighbor-b": {"at": nb22, "facing": vf(nb22, cam22a, [-4.5, 1.0, 5.1]),
+                           "look": [-4.5, 1.0, 5.1]},
+            "town-kid": {"at": tk22, "facing": vf(tk22, cam22a, [-4.5, 1.0, 5.1]),
+                         "look": [-4.5, 1.0, 5.1]},
         },
         acts={
-            "hero": [act("wave", "@water", len=18), act("thumbsUp", "@everyone", len=18),
-                     act("expr", "@everyone", expr="happy")],
-            "neighbor-a": [act("wave", "@everyone", len=20), act("nod", "@thank", len=16), act("expr", 0, expr="happy")],
-            "neighbor-b": [act("wave", "@thank", len=20), act("expr", 0, expr="happy")],
-            "town-kid": [act("wave", "@thank", len=20), act("bounce", 22, len=30, n=2, every=12, hop=0.12),
-                         act("expr", 4, expr="excited")],
+            "hero": [act("wave", "@everyone", len=16), act("thumbsUp", "@thank", len=16),
+                     act("expr", "@thank", expr="happy")],
+            "neighbor-a": [act("wave", "@thank", len=18), act("nod", "@thank", n=2, len=14),
+                           act("expr", "@thank", expr="happy")],
+            "neighbor-b": [act("wave", "@thank", len=18), act("nod", "@thank", n=2, len=14),
+                           act("expr", "@thank", expr="happy")],
+            "town-kid": [act("wave", "@thank", len=18),
+                         act("bounce", 22, len=30, n=2, every=13, hop=0.08),
+                         act("expr", "@everyone", expr="excited")],
         },
         raw={
-            "light": DAWN_L,
+            "sky": DAWN_SKY,
             "tags": ["lead:hero"],
             "blockProps": [
-                *rig_parts(g22a, yaw22, s22,
-                           body_rows=[(0, g22a), (12, g22b), (28, g22c), (42, g22d), ("end", g22d)],
-                           head_rows=[(0, gp(g22a, yaw22, 0, 1.5, 0, s22), None, [0, 0, -5]),
-                                      (12, gp(g22b, yaw22, 0, 1.52, 0, s22), None, [0, 0, 5]),
-                                      (28, gp(g22c, yaw22, 0, 1.5, 0, s22), None, [0, 0, -5]),
-                                      (42, gp(g22d, yaw22, 0, 1.52, 0, s22), None, [0, 0, 5]),
-                                      ("end", gp(g22d, yaw22, 0, 1.5, 0, s22))],
-                           arm_r_rows=[(0, gp(g22a, yaw22, 0.38, 1.24, 0, s22), None, [0, 0, 22]),
-                                       (12, gp(g22b, yaw22, 0.38, 1.24, 0, s22), None, [0, 0, 8]),
-                                       (28, gp(g22c, yaw22, 0.38, 1.24, 0, s22), None, [0, 0, 22]),
-                                       ("end", gp(g22d, yaw22, 0.38, 1.24, 0, s22), None, [0, 0, 8])],
-                           arm_l_rows=[(0, gp(g22a, yaw22, -0.38, 1.24, 0, s22), None, [0, 0, -14]),
-                                       (12, gp(g22b, yaw22, -0.38, 1.24, 0, s22), None, [0, 0, -28]),
-                                       (28, gp(g22c, yaw22, -0.38, 1.24, 0, s22), None, [0, 0, -14]),
-                                       ("end", gp(g22d, yaw22, -0.38, 1.24, 0, s22), None, [0, 0, -28])]),
-                prop(bucket_boxes(), [pk(0, [-3.02, 0.5, 4.65], yaw22), pk(12, [-4.32, 0.52, 4.72], yaw22),
-                                      pk(28, [-5.62, 0.5, 4.78], yaw22), pk("end", [-6.17, 0.5, 4.8], yaw22)], tags=["bucket"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-2.55, 0.0, 4.9], 0, hidden=True), pk(6, [-2.55, 0.0, 4.9], 0, hidden=False)],
-                     tags=["puddle"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-3.85, 0.0, 4.95], 0, hidden=True), pk(20, [-3.85, 0.0, 4.95], 0, hidden=False)],
-                     tags=["puddle"]),
-                prop(PUDDLE_BOXES[:1], [pk(0, [-5.15, 0.0, 5.0], 0, hidden=True), pk(36, [-5.15, 0.0, 5.0], 0, hidden=False)],
-                     tags=["puddle"]),
+                *rig_parts(cp22[0][1], yaw22, s22,
+                           body_rows=[(f, b) for f, b in cp22],
+                           head_rows=[(f, gp(b, yaw22, 0, 1.56, 0, s22), None, r)
+                                      for (f, b), r in zip(cp22, [[4, 0, -4], [0, 0, 6], [0, 0, -6],
+                                                                  [0, 0, 4], [0, 0, 0]])],
+                           arm_r_rows=[(f, gp(b, yaw22, 0.38, 1.24, 0, s22), None, [0, 0, r])
+                                       for (f, b), r in zip(cp22, [18, -10, 16, -8, 10])],
+                           arm_l_rows=[(f, gp(b, yaw22, -0.38, 1.24, 0, s22), None, [0, 0, -r])
+                                       for (f, b), r in zip(cp22, [18, -10, 16, -8, 10])]),
+                prop(bucket_boxes(),
+                     [pk(f, gp(b, yaw22, 0.62, 0.36, 0.15, s22), yaw22) for f, b in cp22],
+                     tags=["bucket"]),
             ],
             "bursts": [
-                burst(6, [-2.85, 0.35, 4.72], ["#8fd4ff", "#bfe6ff", "#ffffff"], 8, 0.6, 0.05),
-                burst(20, [-4.15, 0.35, 4.78], ["#8fd4ff", "#bfe6ff"], 8, 0.6, 0.05),
-                burst(36, [-5.45, 0.35, 4.85], ["#8fd4ff", "#ffffff"], 8, 0.6, 0.05),
-                burst("@thank", [-6.5, 2.0, 5.4], ["#ffd84d", "#fff1b8", "#ffffff"], 12, 0.8, 0.05),
+                burst("@everyone", [-4.6, 1.5, 5.4], SPARKLE, 12, 0.8, 0.06),
+                burst("@thank", [-5.4, 1.4, 5.3], GOLD, 14, 0.9, 0.07),
             ],
-            "cam": [
-                # The old rig backed to (-3.6, 2.1, 11.4) / (-3.85, 2.08, 11.28), which sits 0.8 m from the
-                # corridor post at (-4, 0..1, 10): hero's head was hidden, 29/45 rays hit that post, and
-                # neighbor-b was occluded. A clearance sweep over the whole lane (frustum + ray + figure
-                # occlusion on the real staged world) ranks (-5.0, 1.8, 10.5) fov 70 as the CLOSEST passing
-                # setup — ~3.5 m from the original intent, so the beside-him tracking beat survives.
-                # Widened 5 deg, pulled back 0.3 m and panned look.x left 0.14: neighbor-b and
-                # town-kid sat on the left frame edge (box x -0.07..0.09) while the whole scene
-                # was already edge-to-edge.
-                ck(0, [-5.0, 1.80, 10.80], [-5.34, 1.00, 4.72], 75, "linear"),
-                ck("@carries", [-5.05, 1.79, 10.72], [-5.36, 1.00, 4.78], 74, "linear"),
-                ck("@everyone", [-5.12, 1.78, 10.64], [-5.38, 1.00, 4.82], 73, "linear"),
-                ck("end", [-5.18, 1.77, 10.56], [-5.40, 1.00, 4.84], 73, "linear"),
-            ],
+            "cam": [ck(0, cam22a, look22a, 62, "linear"),
+                    ck("end", cam22b, look22b, 60, "linear")],
         },
         compose={"see": [see_id("hero"), see_id("neighbor-a"), see_id("neighbor-b"),
-                         see_pt([-3.2, 0.95, 4.65], "golem_a", 0, 30),
-                         see_pt([-5.4, 0.95, 4.78], "golem_b", 31, 999)], "open": True},
+                         see_id("town-kid"),
+                         see_pt([-4.35, 0.85, 4.75], "golem_0", 0, 11),
+                         see_pt([-5.0, 0.85, 5.0], "golem_1", 12, 30),
+                         see_pt([-5.85, 0.85, 5.35], "golem_2", 31, 999)], "open": True},
     )
 
-    # 23: "And every night, he sleeps. Snow golems never slept before." - the golem tucked under a blanket by his ice house.
-    cam0 = [-6.4, 1.7, 13.0]
-    bed23 = [-10.05, 0.0, 6.05]
+    # 23 - And every night he sleeps. Snow golems never slept before.
+    cam23a, look23a = [-6.0, 1.75, 12.5], [-9.65, 0.68, 5.95]
+    cam23b, look23b = [-6.2, 1.72, 12.2], [-9.65, 0.66, 5.95]
+    hero23 = [-8.55, 0, 5.95]
     sb.add_shot(
-        "23", set_name=N, cut=True, subject="hero", shot="medium", fit=False,
-        card="night: the little golem lies asleep under a blue blanket beside his ice house, Zzz rising; the kid sits by him and whispers goodnight",
+        "23", fit=False, cut=True, set_name=N, subject="hero", shot="medium",
+        card="cozy night by the ice house: the golem sleeps in a little snow bed while the kid sits beside him, waving goodnight as Zzz marks drift up",
         figs={
-            "hero": {"at": [-8.45, 0.0, 6.7], "facing": vf([-8.45, 0.0, 6.7], cam0, [-10.0, 0.5, 6.15], 46),
-                     "look": [-10.0, 0.5, 6.15]},
+            "hero": {"at": hero23, "facing": vf(hero23, cam23a, [-10.0, 0.6, 6.1]),
+                     "look": [-10.0, 0.6, 6.1]},
         },
         acts={
             "hero": [act("sit", 0, len=999, ein=14), act("nod", 16, len=16),
@@ -1710,115 +1554,74 @@ def build_autokey(proj_dir: Path) -> None:
                      act("expr", 60, expr="happy")],
         },
         raw={
-            "light": NIGHT_L,
-            "sky": {"moon": [-0.35, 0.45, -0.82], "stars": 460},
+            "sky": NIGHT_SKY,
             "tags": ["lead:hero"],
             "blockProps": [
-                prop([bx([1.34, 0.16, 0.94], [0, 0, 0], "block/snow")], [pk(0, bed23, 8)], tags=["bed"]),
-                prop([bx([0.48, 0.14, 0.34], [0, 0, 0], "block/white_wool", color="#eaf6ff")],
-                     [pk(0, [-10.05, 0.16, 6.52], 8)], tags=["pillow"]),
-                prop([bx([1.0, 0.44, 0.7], [0, 0, 0], "block/snow")],
-                     [pk(0, [-10.05, 0.16, 6.02], 8)], tags=["golem", "snow"]),
-                prop([bx([1.08, 0.2, 0.76], [0, 0, 0], "block/white_wool", color="#4f9fe0"),
-                      bx([0.92, 0.06, 0.6], [0, 0.2, 0.02], "block/white_wool", color="#6fb4ea")],
-                     [pk(0, [-10.05, 0.44, 6.04], 8)], tags=["blanket"]),
-                prop(head_boxes(0.66, eyes=False),
-                     [pk(0, [-10.05, 0.2, 6.5], 16, rot=[-14, 0, 0])], tags=["golem", "snow"]),
-                prop([bx([0.46, 0.07, 0.07], [0, 0, 0], color="#6b4a2a")],
-                     [pk(0, [-9.58, 0.62, 6.04], 8)], tags=["golem"]),
-                prop([bx([0.46, 0.07, 0.07], [0, 0, 0], color="#6b4a2a")],
-                     [pk(0, [-10.52, 0.62, 6.04], 8)], tags=["golem"]),
+                *bed_props(),
+                *freezer_props(),
             ],
             "worldMarks": [
-                worldmark([-9.92, 0.98, 6.46], "z", "#cfe6ff", 0.7, 12, 42),
-                worldmark([-9.72, 1.18, 6.52], "z", "#e6f4ff", 0.9, 26, 42),
-                worldmark([-9.5, 1.44, 6.58], "Z", "#ffffff", 1.05, 42, 42),
+                worldmark([-9.92, 0.98, 6.21], "z", "#dff4ff", 1.0, 12, 42),
+                worldmark([-9.72, 1.18, 6.27], "z", "#dff4ff", 1.2, 26, 42),
+                worldmark([-9.5, 1.44, 6.33], "z", "#dff4ff", 1.4, 42, 42),
             ],
-            "cam": [
-                ck(0, cam0, [-9.85, 0.62, 6.1], 64, "linear"),
-                ck(24, [-6.28, 1.66, 12.72], [-9.85, 0.6, 6.1], 62),
-                ck("end", [-6.28, 1.65, 12.7], [-9.85, 0.58, 6.1], 61),
+            "bursts": [
+                burst(33, [-10.0, 0.65, 6.05], WARM, 8, 0.4, 0.05),
             ],
+            "cam": [ck(0, cam23a, look23a, 60, "linear"),
+                    ck("end", cam23b, look23b, 59, "linear")],
         },
-        compose={"see": [see_id("hero"), see_pt([-10.05, 0.55, 6.05], "sleeping_golem")], "open": True},
+        compose={"see": [see_id("hero"),
+                         see_pt([-10.0, 0.45, 5.9], "sleeping_golem")], "open": True},
     )
 
-    # 24: "In this town, even a snow golem gets to rest." - dawn pull-back: the whole square at peace, then fade to black.
+    # 24 - In this town, even a snow golem gets to rest.
+    cam24a, look24a = [-4.6, 2.12, 13.5], [-8.45, 0.82, 5.5]
+    cam24b, look24b = [-4.15, 2.2, 14.3], [-8.4, 0.86, 5.5]
+    hero24, dad24, tk24 = [-8.2, 0, 6.55], [-10.2, 0, 6.55], [-8.1, 0, 7.7]
     sb.add_shot(
-        "24", set_name=DA, cut=True, subject="hero", shot="wide", fit=False,
-        card="dawn finale: slow pull-back from the sleeping golem to the quiet frosted square, neighbours watching over him, then fade to black",
+        "24", fit=False, cut=True, set_name=DA, subject="hero", shot="wide",
+        card="dawn finale: the kid and dad watch over the sleeping snow golem in the quiet square, a warm glow and drifting Zzz, then a slow fade to black",
         figs={
-            # Hero nudged 0.1 m west to legal ground (-8.3, 6.85): at -8.2 his box spilled past
-            # the right safe-zone edge (x to 0.86) for f0-9 before the pull-back widened.
-            "hero": {"at": [-8.3, 0.0, 6.85], "facing": vf([-8.3, 0.0, 6.85], [-7.6, 1.9, 9.6], [-10.0, 0.5, 6.1], 48),
+            "hero": {"at": hero24, "facing": vf(hero24, cam24a, [-10.0, 0.5, 6.1]),
                      "look": [-10.0, 0.5, 6.1]},
-            "dad": {"at": [-10.45, 0.0, 6.5], "facing": vf([-10.45, 0.0, 6.5], [-8.6, 1.95, 12.2], [-10.0, 0.5, 6.1], 46),
+            "dad": {"at": dad24, "facing": vf(dad24, cam24a, [-10.0, 0.5, 6.1]),
                     "look": [-10.0, 0.5, 6.1]},
-            "town-kid": {"at": [-10.2, 0.0, 7.6], "facing": vf([-10.2, 0.0, 7.6], [-8.6, 1.95, 12.2], [-10.0, 0.5, 6.1], 44),
+            "town-kid": {"at": tk24, "facing": vf(tk24, cam24a, [-10.0, 0.5, 6.1]),
                          "look": [-10.0, 0.5, 6.1]},
         },
         acts={
-            "hero": [act("sit", 0, len=999, ein=12), act("nod", 10, len=18), act("expr", 6, expr="happy")],
-            "dad": [act("armsCrossed", 0, len=999), act("nod", 18, len=16), act("expr", 0, expr="happy")],
+            "hero": [act("sit", 0, len=999, ein=12), act("expr", 6, expr="happy"),
+                     act("nod", 10, len=16)],
+            "dad": [act("armsCrossed", 0, len=999), act("expr", 0, expr="happy"),
+                    act("nod", 18, len=16)],
             "town-kid": [act("handsBehindBack", 0, len=999), act("expr", 4, expr="happy"),
                          act("bounce", 26, len=30, n=2, every=13, hop=0.08)],
         },
         raw={
-            "light": DAWN_L,
-            "sky": {"moon": [-0.6, 0.25, -0.76], "stars": 40},
+            "sky": DAWN_SKY,
             "tags": ["lead:hero"],
-            "blockProps": [
-                prop([bx([1.34, 0.16, 0.94], [0, 0, 0], "block/snow")], [pk(0, bed23, 8)], tags=["bed"]),
-                prop([bx([0.48, 0.14, 0.34], [0, 0, 0], "block/white_wool", color="#eaf6ff")],
-                     [pk(0, [-10.05, 0.16, 6.52], 8)], tags=["pillow"]),
-                prop([bx([1.0, 0.44, 0.7], [0, 0, 0], "block/snow")],
-                     [pk(0, [-10.05, 0.16, 6.02], 8)], tags=["golem", "snow"]),
-                prop([bx([1.08, 0.2, 0.76], [0, 0, 0], "block/white_wool", color="#4f9fe0"),
-                      bx([0.92, 0.06, 0.6], [0, 0.2, 0.02], "block/white_wool", color="#6fb4ea")],
-                     [pk(0, [-10.05, 0.44, 6.04], 8)], tags=["blanket"]),
-                prop(head_boxes(0.66, eyes=False),
-                     [pk(0, [-10.05, 0.2, 6.5], 16, rot=[-14, 0, 0])], tags=["golem", "snow"]),
-                prop([bx([0.46, 0.07, 0.07], [0, 0, 0], color="#6b4a2a")],
-                     [pk(0, [-9.58, 0.62, 6.04], 8)], tags=["golem"]),
-                prop([bx([0.46, 0.07, 0.07], [0, 0, 0], color="#6b4a2a")],
-                     [pk(0, [-10.52, 0.62, 6.04], 8)], tags=["golem"]),
-            ],
+            "blockProps": [*bed_props()],
             "worldMarks": [
-                worldmark([-9.78, 1.12, 6.5], "z", "#ffffff", 0.8, 0, 26),
+                worldmark([-9.98, 1.02, 6.21], "z", "#dff4ff", 1.2, 14, 50),
             ],
             "bursts": [
-                burst(30, [-9.9, 0.95, 6.4], ["#ffffff", "#ffe9b8", "#d8f2ff"], 10, 0.6, 0.05),
+                burst(30, [-10.0, 0.72, 6.0], WARM, 10, 0.6, 0.05),
             ],
             "fadeBlack": [[0, 0.0], ["end-18", 0.0], ["end", 1.0]],
-            "cam": [
-                # The old rig sat at z=12.2..12.8, i.e. BEHIND the z=9 wall that runs x -13..-9, so dad,
-                # town-kid and the sleeping golem all traced into solid blocks and read invisible for the
-                # whole finale. Solved against a24/world.json (ray trace + figure occlusion on all four
-                # gated targets): the nearest clear lane is (-7.25, 1.95, ~11.0), which keeps the slow
-                # dawn pull-back instead of relocating it.
-                # ...and the dolly has to slide EAST as it pulls back: the clear lane along the wall is a
-                # diagonal (z=11.0 clears x -7.25..-4.0; z=13.5 only x -5.0..-1.5). A straight-back
-                # dolly slid behind the z=9 corner and lost town-kid at f12 and dad at f60.
-                ck(0, [-7.00, 1.95, 11.00], [-9.60, 0.80, 6.10], 66, "linear"),
-                ck(30, [-6.30, 1.99, 11.85], [-9.55, 0.82, 6.05], 68),
-                ck("end", [-5.55, 2.03, 12.85], [-9.50, 0.84, 6.00], 69),
-            ],
+            "cam": [ck(0, cam24a, look24a, 60, "linear"),
+                    ck("end", cam24b, look24b, 63, "linear")],
         },
         compose={"see": [see_id("hero"), see_id("dad"), see_id("town-kid"),
-                         see_pt([-10.05, 0.55, 6.05], "sleeping_golem")], "open": True},
+                         see_pt([-10.0, 0.45, 5.9], "sleeping_golem")], "open": True},
     )
 
     sb.write(proj_dir)
-    # This film is 24 deliberate scene cuts: the topic default (maxCuts=3) budgets continuous
-    # camera moves, not a cut per narration beat, so raise the ceiling in both places it is read.
-    ap = proj_dir / "anim" / "autokey.json"
-    spec = json.loads(ap.read_text(encoding="utf-8"))
-    spec["maxCuts"] = 40
-    ap.write_text(json.dumps(spec, indent=1) + "\n", encoding="utf-8")
-    cfg_path = proj_dir / "anim" / "project.json"
-    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    # Keep the staging direction aligned with the continuous-shot cut budget.
+    pj = proj_dir / "anim" / "project.json"
+    cfg = json.loads(pj.read_text(encoding="utf-8"))
     cfg.setdefault("direction", {})["maxCuts"] = 40
-    cfg_path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+    pj.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
