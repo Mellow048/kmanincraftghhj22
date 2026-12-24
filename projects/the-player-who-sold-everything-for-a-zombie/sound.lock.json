@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "the-player-who-sold-everything-for-a-zombie",
   "mix": "projects/the-player-who-sold-everything-for-a-zombie/audio/mix.mp3",
-  "seconds": 65.9333,
+  "seconds": 62.3333,
   "built_from": {
-    "timing.json": "c21d1b388442f5c22bdb349f6314df28f763acdd",
-    "sound.json": "8a77bf788c6028a012ab70b09c539d532b7b223d",
-    "narration.mp3": "6ee9a5317fc30ff0bb525677d9513777d156fe4d"
+    "timing.json": "a401c29eb977db1297a63eb9c161ade15481050a",
+    "sound.json": "498bb0110397ba1aac066ffd0b5fad8015faa769",
+    "narration.mp3": "5623b0973f7b21111f57460307dc42d55b3610bd"
   },
-  "mix_sha1": "d3b3c0a568b717721c671f46f45c6e2de954b95a",
+  "mix_sha1": "017662ce77c4d98e338db74dd3c120dbcec4d6f3",
   "music_sections": [
     {
       "from": "01",
@@ -17,33 +17,21 @@
       "track": "assets/music/up_happy.m4a"
     },
     {
-      "from": "05",
-      "mood": "sad",
-      "at": 8.77,
+      "from": "09",
+      "mood": "curious",
+      "at": 15.73,
       "track": "assets/music/up_sad.m4a"
     },
     {
-      "from": "07",
-      "mood": "hope",
-      "at": 13.3,
-      "track": "assets/music/up_happy.m4a"
-    },
-    {
-      "from": "12",
-      "mood": "sad",
-      "at": 26.33,
-      "track": "assets/music/up_sad.m4a"
-    },
-    {
-      "from": "15",
+      "from": "17",
       "mood": "tense",
-      "at": 34.5,
+      "at": 29.8,
       "track": "assets/music/up_sad.m4a"
     },
     {
-      "from": "18",
+      "from": "24",
       "mood": "hope",
-      "at": 42.1,
+      "at": 46.13,
       "track": "assets/music/up_happy.m4a"
     }
   ],
@@ -61,80 +49,78 @@
       "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
     }
   ],
-  "beds": 5,
+  "beds": 3,
   "measured": {
-    "musicUnderVoiceDb": 16.8,
-    "secondsWithoutMusic": 1.0,
-    "bedsUnderVoiceDb": 26.3,
-    "sfx": 121,
-    "sfxPerMinute": 110.1,
-    "sfxKinds": 35,
-    "longestGapSeconds": 1.6,
-    "longestGapAt": 51.4,
-    "sfxBuried": 1,
-    "voiceOverRestMedianDb": 11.0,
-    "voiceOverRestWorstDb": 3.4,
+    "musicUnderVoiceDb": 17.0,
+    "secondsWithoutMusic": 1.2,
+    "bedsUnderVoiceDb": 26.2,
+    "sfx": 68,
+    "sfxPerMinute": 65.5,
+    "sfxKinds": 29,
+    "longestGapSeconds": 3.1,
+    "longestGapAt": 52.8,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 12.4,
+    "voiceOverRestWorstDb": 4.5,
     "voiceOverRestWorst": [
       {
-        "db": 3.4,
-        "t": 63.1,
-        "cue": "25",
-        "sounding": [
-          "ding",
-          "power_up",
-          "whoosh"
-        ]
-      },
-      {
-        "db": 3.9,
-        "t": 49.0,
-        "cue": "20",
-        "sounding": [
-          "bell",
-          "power_up",
-          "sparkle"
-        ]
-      },
-      {
-        "db": 4.3,
-        "t": 4.8,
+        "db": 4.5,
+        "t": 5.8,
         "cue": "03",
         "sounding": [
-          "bell"
+          "blip",
+          "sting"
         ]
       },
       {
-        "db": 4.3,
-        "t": 57.4,
-        "cue": "23",
+        "db": 4.7,
+        "t": 59.8,
+        "cue": "28",
         "sounding": [
-          "chime"
+          "ding",
+          "stomp"
         ]
       },
       {
-        "db": 4.8,
-        "t": 43.2,
-        "cue": "18",
+        "db": 5.2,
+        "t": 22.3,
+        "cue": "12",
         "sounding": [
           "slide_down",
-          "splash",
+          "sting",
           "whoosh"
         ]
       },
       {
-        "db": 5.1,
-        "t": 50.2,
-        "cue": "21",
+        "db": 5.6,
+        "t": 27.6,
+        "cue": "15",
         "sounding": [
-          "bell",
           "sparkle",
+          "splash"
+        ]
+      },
+      {
+        "db": 6.2,
+        "t": 20.9,
+        "cue": "11",
+        "sounding": [
           "sting"
+        ]
+      },
+      {
+        "db": 6.3,
+        "t": 1.7,
+        "cue": "01",
+        "sounding": [
+          "coin",
+          "sparkle"
         ]
       }
     ],
     "lufs": -14.8,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 1.1
+    "limiterMaxDb": 0.0
   },
   "failures": []
 }
