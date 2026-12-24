@@ -1,0 +1,132 @@
+{
+  "defaultSet": "market-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "market-day",
+    "02": "market-day",
+    "03": "market-day",
+    "04": "market-day",
+    "05": "market-day",
+    "06": "market-day",
+    "07": "market-day",
+    "08": "market-day",
+    "09": "market-dusk",
+    "10": "market-dusk",
+    "11": "market-dusk",
+    "12": "market-dusk",
+    "13": "market-dusk",
+    "14": "market-night",
+    "15": "market-night",
+    "16": "market-night",
+    "17": "market-night",
+    "18": "market-dawn",
+    "19": "market-dawn",
+    "20": "market-dawn",
+    "21": "market-dawn",
+    "22": "market-dawn",
+    "23": "market-dawn",
+    "24": "market-dawn",
+    "25": "market-dawn",
+    "26": "market-cured",
+    "27": "market-cured",
+    "28": "market-cured",
+    "29": "market-cured"
+  },
+  "spots": {
+    "pen_center": [
+      0.5,
+      0.0,
+      1.5
+    ],
+    "pen_front": [
+      0.5,
+      0.0,
+      4.2
+    ],
+    "pen_east": [
+      3.45,
+      0.0,
+      1.6
+    ],
+    "zombie_spot": [
+      1.2,
+      0.0,
+      1.5
+    ],
+    "stall_counter": [
+      7.7,
+      0.0,
+      -0.6
+    ],
+    "stall_sam": [
+      7.7,
+      0.0,
+      -3.1
+    ],
+    "plaza_center": [
+      3.6,
+      0.0,
+      4.6
+    ],
+    "plaza_east": [
+      5.3,
+      0.0,
+      4.1
+    ],
+    "plaza_south": [
+      0.5,
+      0.0,
+      5.6
+    ],
+    "golem_start": [
+      -3.1,
+      0.0,
+      5.2
+    ],
+    "golem_stop": [
+      -1.6,
+      0.0,
+      5.1
+    ],
+    "library_door": [
+      -9.0,
+      0.0,
+      1.4
+    ],
+    "library_front": [
+      -8.5,
+      0.0,
+      2.4
+    ],
+    "library_pedestal": [
+      -8.0,
+      1.0,
+      -2.5
+    ],
+    "library_inside": [
+      -9.4,
+      0.0,
+      -1.35
+    ],
+    "apple_grass": [
+      3.9,
+      0.0,
+      4.4
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

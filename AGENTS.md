@@ -22,7 +22,8 @@
    - [memory/PRODUCTION_FAILURES.md](memory/PRODUCTION_FAILURES.md) *(don't repeat known bugs!)*
 3. **Audio, pacing, captions, and sound:**
    - [standards/EDITING_AND_SOUND_DESIGN.md](standards/EDITING_AND_SOUND_DESIGN.md)
-4. **Before calling ANY video finished:**
+4. **Before calling ANY video finished (and to make sure it is not boring):**
+   - [standards/MAKING_A_VIDEO_THAT_IS_NOT_BORING.md](standards/MAKING_A_VIDEO_THAT_IS_NOT_BORING.md) — the full handbook: hook/story rules, 7-step action decomposition, held-prop & handoff staging, camera/framing, editing/pacing/burst budget, Film #4 case study (rounds 3–4), production failures log 1–25, pre-ship checklist. Also mirrored at `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/MAKING_A_VIDEO_THAT_IS_NOT_BORING.md` with the full source bundle and next to the standalone Tester HTML.
    - [standards/FINAL_QUALITY_ASSURANCE.md](standards/FINAL_QUALITY_ASSURANCE.md)
 
 ## 3. Production Pipeline (`projects/<slug>/`) — Plan First, Fast & Amnesia-Proof
