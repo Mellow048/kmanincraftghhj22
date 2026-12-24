@@ -92,8 +92,11 @@ def burst(f, at, colors, n=16, speed=1.0, size=0.12):
     return {"f": f, "at": list(at), "colors": list(colors), "n": n, "speed": speed, "size": size}
 
 
-def held_prop(pid, item, who):
-    return {"id": pid, "item": item, "heldBy": who}
+def held_prop(pid, item, who, scale=None):
+    d = {"id": pid, "item": item, "heldBy": who}
+    if scale:
+        d["scale"] = scale
+    return d
 
 
 def with_holds(sid, keys):
@@ -1047,7 +1050,6 @@ def build_autokey(proj_dir: Path) -> None:
             "sam": [
                 {"kind": "expr", "f": 0, "expr": "sad"},
                 {"kind": "sit", "f": 0, "len": 9999},
-                {"kind": "hold", "f": 0, "len": 9999, "side": "r", "item": "lantern"},
                 {"kind": "pose", "f": 26, "len": 30, "ein": 8, "eout": 8, "joints": {"head": [0.95, 0.12]}},
             ],
             "zombie": [
@@ -1056,14 +1058,14 @@ def build_autokey(proj_dir: Path) -> None:
                 {"kind": "sigh", "f": 18, "len": 24},
             ],
         },
-        props=[held_prop("lantern", "lantern", "sam")],
+        props=[held_prop("lantern", "lantern", "sam", scale=1.7)],
         raw={
             "held": {"sam": [{"f": 0, "item": "lantern"}]},
             "bursts": [
                 burst(18, [1.55, 1.2, 2.5], GREYS, n=8, speed=0.35),
                 burst(40, [2.9, 1.1, 2.75], GOLDS, n=12, speed=0.5),
             ],
-            "cam": [cam_key(0, [2.6, 1.42, 7.2], [2.6, 1.02, 2.6], 60)],
+            "cam": [cam_key(0, [2.95, 1.45, 8.1], [2.78, 1.0, 2.65], 58)],
         },
         compose={"open": False, "see": [
             see_fig("sam", 0, "end"),
@@ -1293,7 +1295,6 @@ def build_autokey(proj_dir: Path) -> None:
         acts={
             "sam": [
                 {"kind": "expr", "f": 0, "expr": "determined"},
-                {"kind": "hold", "f": 0, "len": 43, "side": "r", "item": "splash_potion"},
                 {"kind": "trip", "f": 28, "len": 9999},
                 {"kind": "expr", "f": 43, "expr": "shock"},
                 {"kind": "expr", "f": 72, "expr": "sad"},
@@ -1315,22 +1316,27 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["airborne:sam@28-77"],
             "held": {"sam": [{"f": 0, "item": "splash-potion"}, {"f": 43, "item": None}]},
             "items": [
-                {"item": "splash_potion", "f": 43, "from": [1.45, 0.12, 4.55], "land": [1.55, 1.12, 2.72],
-                 "toss": 20, "arc": 0.8, "spin": 4, "until": 63},
-                {"item": "golden_apple", "f": 43, "from": [1.45, 0.12, 4.55], "land": [1.4, 0.12, 2.7],
-                 "toss": 22, "arc": 1.35, "spin": 5},
+                {"item": "splash_potion", "f": 43, "from": [1.5, 0.55, 4.55], "land": [1.55, 1.2, 3.0],
+                 "toss": 15, "arc": 0.35, "spin": 4,
+                 "pickup": {"f": 58, "by": "zombie", "len": 5, "height": 1.25}},
+                {"item": "golden_apple", "f": 43, "from": [1.55, 0.6, 4.55], "land": [1.55, 1.25, 3.05],
+                 "toss": 17, "arc": 0.9, "spin": 5,
+                 "pickup": {"f": 60, "by": "zombie", "len": 5, "height": 1.35}},
             ],
             "shake": [{"f": 28, "len": 6, "amp": 0.05}],
             "bursts": [
-                burst(63, [1.55, 1.25, 2.72], POTION, n=16, speed=0.85),
-                burst(65, [1.4, 0.14, 2.7], GOLDS, n=8, speed=0.55),
+                burst(63, [1.55, 1.18, 2.76], POTION, n=18, speed=0.85),
+                burst(65, [1.55, 1.32, 2.78], GOLDS, n=12, speed=0.6),
             ],
-            "cam": [cam_key(0, [3.15, 2.0, 12.6], [2.15, 1.0, 3.0], 62)],
+            "cam": [
+                cam_key(0, [3.15, 2.0, 12.6], [2.15, 1.0, 3.0], 62),
+                cam_key(43, [2.15, 1.3, 6.7], [1.6, 0.98, 2.7], 42, cut=True),
+            ],
         },
         compose={"open": False, "see": [
-            see_fig("sam", 0, "end"),
+            see_fig("sam", 0, 42),
+            see_fig("golem", 0, 42),
             see_fig("zombie", 0, "end"),
-            see_fig("golem", 0, "end"),
         ]},
     )
 
