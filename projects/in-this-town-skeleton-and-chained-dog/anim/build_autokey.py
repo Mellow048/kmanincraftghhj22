@@ -441,7 +441,7 @@ def build_autokey(proj_dir: Path) -> None:
             **party_cast_figs(),
         },
         acts={"dog": [{"kind": "bounce", "f": 6, "len": 28}, {"kind": "expr", "f": 6, "expr": "happy"}]},
-        actions=[{"do": "pickup", "who": "hero", "item": "bow", "f": 4, "from": [-1.25, 0.15, 4.35], "len": 6}],
+        actions=[{"do": "pickup", "who": "hero", "item": "bow", "f": 2, "from": [-1.25, 0.15, 4.35], "len": 6}],
         raw={
             "sky": VILLAGE_SKY,
             "tethers": leash(),

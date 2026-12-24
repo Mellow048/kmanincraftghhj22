@@ -3965,7 +3965,7 @@
        "item": null
       },
       {
-       "f": 8,
+       "f": 6,
        "item": "bow-hero"
       }
      ]
@@ -3986,7 +3986,7 @@
       "f": 0,
       "toss": 1,
       "pickup": {
-       "f": 4,
+       "f": 2,
        "by": "hero",
        "len": 5,
        "height": 0.95
