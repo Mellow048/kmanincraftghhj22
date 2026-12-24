@@ -93,3 +93,17 @@ Sam, a generous player on a survival server, sells every diamond he owns to buy 
 - `python3 scripts/preflight.py the-player-who-sold-everything-for-a-zombie --strict`: **0 FAIL, 1 WARN** (narration [26] 21 words — the extended line; intentional).
 - `python3 scripts/mccheck/gate.py --base public/mc-preview/the-player-who-sold-everything-for-a-zombie/short`: **0 FAIL, 44 WARN → PASS** over 29 shots (remaining WARNs are safe-zone edges / one facing warning).
 - Rebuilt standalone Tester (`npm run tester -- ... --copy --raw --build-only`) and visually checked rebuilt HTML frames 400/430/460/805/815/830/852/1290/1312/1320/1344/1350/1375/1395/1410/1412/1425/1495/1530/1552/1565/1582/1600/1630/1645/1685/1720/1750.
+
+## Offline Critic Self-Audit (Qwen unavailable — CRITIC_OFFLINE exit 4)
+- **CI run:** `51472945451` (commit `0ba1bdc3`, branch `film/sl-zombie-apple`). Mix check, gated stage, verify contract, smoke render, `ci_gate` (29/29 smoke sheets) and visual audit cache all passed; the run failed only at the Qwen pre-render second critic step.
+- **Exact error:** `CRITIC_OFFLINE: the-player-who-sold-everything-for-a-zombie: NIM critic offline/unavailable after retries: HTTP 503: {"error":{"message":"content safety screening is temporarily unavailable"}}`
+- **Decision:** per studio rule, record the error and complete this offline self-audit, then dispatch the final chunked render with `skip_qwen=true` on the cached smoke/gate inputs.
+- **Self-audit (real pixels from the rebuilt standalone Tester HTML):**
+  - Shot 08 (frames 400/430/460): golden apple sits between Sam's hands at chest height for the full shot; no stray particles or talking.
+  - Shot 15 (frames 805/815/830/852): witch holds the grey-liquid splash potion at her chest, reaches, and Sam takes it at f28; composite `potion_overlay` shows the grey liquid in both hands; no head cut.
+  - Shot 23 (frames 1290/1312/1320/1344): one locked camera shows caged Mr. Wren left, golem right pointing at the cage, and Sam walking in, turning to camera, looking at the potion, nodding determined, then looking up at the golem.
+  - Shot 24 (frames 1350/1375/1395/1410/1412/1425): golem stays in frame pointing then flinches at f63; purple splash burst is visible on Mr. Wren at f1412; golden apple burst at f65; no dust bursts.
+  - Shot 26 (frames 1495/1530/1552/1565/1582/1600/1630): Sam slumped then looks up; cut to wide; white/gold sparks cure Mr. Wren into the librarian with book; Sam springs up, pumps both fists, jumps twice; librarian nods and waves.
+  - Shots 27/28 (1645/1685/1720/1750): King and golem react, turn, and march out; no stray bursts.
+  - Shot 29 (frames ~1900+ from Tester): board flips to gold OPEN, cured Mr. Wren beside Sam waving, single gold burst at f53, Subscribe CTA.
+- **Honest limits:** Qwen's independent vision critique did not run, so this is an agent self-audit against `standards/FINAL_QUALITY_ASSURANCE.md`; all changed shots were checked in Tester frames and the 29-shot gate/smoke gate passed.
