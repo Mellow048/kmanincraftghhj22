@@ -1,4 +1,5 @@
 {
+ "frameworkVersion": 3,
  "continuous": true,
  "maxCuts": 3,
  "shader": "default",
@@ -8,7 +9,8 @@
   "y": 0.715,
   "size": 1.05,
   "letterCase": "upper",
-  "motion": "on-beat"
+  "motion": "on-beat",
+  "autoColor": true
  },
  "cast": {
   "kid": {
@@ -6967,7 +6969,7 @@
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "wide",
+      "shot": "establishing",
       "subject": {
        "at": [
         0.5,
@@ -7540,7 +7542,7 @@
     "blend": 0.22,
     "shots": [
      {
-      "shot": "wide",
+      "shot": "follow_rear",
       "size": "wide",
       "sizeTo": "wide",
       "subject": {

@@ -1067,7 +1067,7 @@ def build(proj_dir: Path) -> None:
                        "cells": [[-5, 5, -6], [-4, 5, -6], [-3, 5, -6], [8, 5, 7], [7, 5, 7], [9, 5, 7]]}],
         },
         sub_shots=[
-            {"shot": "wide", "subject": f.point([0.5, 0.0, 0.0], h=4.8, facing=0), "start": 0, "end": "@umbrellas", "azimuth": -22, "azimuthTo": 6, "elevation": 10, "fov": 60, "fovTo": 58, "headroom": 0.22},
+            {"shot": "establishing", "subject": f.point([0.5, 0.0, 0.0], h=4.8, facing=0), "start": 0, "end": "@umbrellas", "azimuth": -22, "azimuthTo": 6, "elevation": 10, "fov": 60, "fovTo": 58, "headroom": 0.22},
             {"shot": "wide", "subject": f.point([0.5, 0.0, 0.0], h=4.8, facing=0), "start": "@umbrellas", "end": "end", "azimuth": 6, "azimuthTo": 14, "elevation": 8, "fov": 60, "fovTo": 58, "headroom": 0.22},
         ])
 
@@ -1135,7 +1135,7 @@ def build(proj_dir: Path) -> None:
             "fadeBlack": [[0, 0.0], ["@hide", 0.0], ["end-24", 0.0], ["end", 1.0]],
         },
         sub_shots=[
-            {"shot": "wide", "size": "wide", "sizeTo": "wide", "subject": f.point([0.5, 0.0, 1.0], h=2.6, facing=-90, min_d=7.2), "start": 0, "end": "@hide", "azimuth": 168, "azimuthTo": 176, "elevation": 10, "fov": 58, "fovTo": 56, "headroom": 0.28},
+            {"shot": "follow_rear", "size": "wide", "sizeTo": "wide", "subject": f.point([0.5, 0.0, 1.0], h=2.6, facing=-90, min_d=7.2), "start": 0, "end": "@hide", "azimuth": 168, "azimuthTo": 176, "elevation": 10, "fov": 58, "fovTo": 56, "headroom": 0.28},
             {"shot": "wide", "size": "wide", "sizeTo": "wide", "subject": f.point([2.2, 0.0, 1.2], h=2.6, facing=-90, min_d=7.2), "start": "@hide", "end": "end", "azimuth": 174, "azimuthTo": 182, "elevation": 11, "fov": 58, "fovTo": 56, "headroom": 0.28},
         ])
 
