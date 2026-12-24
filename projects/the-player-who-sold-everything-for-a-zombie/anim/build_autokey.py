@@ -1050,6 +1050,7 @@ def build_autokey(proj_dir: Path) -> None:
             "sam": [
                 {"kind": "expr", "f": 0, "expr": "sad"},
                 {"kind": "sit", "f": 0, "len": 9999},
+                {"kind": "pose", "f": 0, "len": 9999, "joints": {"r_arm": [-0.65, 0.25, 0.15], "r_elbow": -0.85}},
                 {"kind": "pose", "f": 26, "len": 30, "ein": 8, "eout": 8, "joints": {"head": [0.95, 0.12]}},
             ],
             "zombie": [
@@ -1330,7 +1331,7 @@ def build_autokey(proj_dir: Path) -> None:
             ],
             "cam": [
                 cam_key(0, [3.15, 2.0, 12.6], [2.15, 1.0, 3.0], 62),
-                cam_key(43, [2.15, 1.3, 6.7], [1.6, 0.98, 2.7], 42, cut=True),
+                cam_key(43, [0.95, 1.35, 6.4], [1.55, 1.0, 2.65], 40, cut=True),
             ],
         },
         compose={"open": False, "see": [
