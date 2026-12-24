@@ -15,7 +15,7 @@
 
 # clip 03-frame wait 0.20
 [09] The thing is, there is no second portal out here.
-[10] Just a half finished frame, cold, four blocks tall.
+[10] Just an unfinished frame, cold, four blocks tall.
 [11] Every Sunday he places one block and walks back.
 [12] One obsidian a week, for two years.
 

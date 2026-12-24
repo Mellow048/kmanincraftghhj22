@@ -13,14 +13,14 @@
     ]
   },
   "skins": {
-    "hero": "wide/server_hero",
-    "colead": "wide/server_owner"
+    "hero": "wide/itt_red",
+    "colead": "wide/itt_girl"
   },
   "motion": "vanilla",
   "gaitSync": true,
   "direction": {
     "continuous": true,
-    "maxCuts": 6,
+    "maxCuts": 24,
     "shader": "server-shaders",
     "cameraStyle": "server-lore",
     "captions": {
