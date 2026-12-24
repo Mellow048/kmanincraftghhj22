@@ -20,7 +20,7 @@
   "gaitSync": true,
   "direction": {
     "continuous": true,
-    "maxCuts": 3,
+    "maxCuts": 40,
     "shader": "default",
     "cameraStyle": "in-this-town",
     "captions": {

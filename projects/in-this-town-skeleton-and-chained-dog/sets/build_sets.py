@@ -274,15 +274,15 @@ def _build_cave_room(sets_dir: Path, variant: str, *, home: bool) -> None:
     st.set(4, 1, -3, "lantern")
 
     if home:
-        # Cozy oak dining table on the LEFT (x=-3..-2, z=0) with glowing lantern & cake!
-        st.set(-3, 0, 0, "oak_planks")
+        # Cozy oak dining table on the LEFT (blocks x=-2..-1, z=0..1) with glowing lantern & cake!
         st.set(-2, 0, 0, "oak_planks")
-        st.set(-3, 1, 0, "lantern")
-        st.set(-2, 1, 0, "cake")
-        st.set(-2, 3, -1, "lantern_hang")
-        # Dog wool feeding mat on the RIGHT (x=2, z=0..1)
-        st.set(2, -1, 0, "red_wool")
-        st.set(2, -1, 1, "yellow_wool")
+        st.set(-1, 0, 0, "oak_planks")
+        st.set(-2, 1, 0, "lantern")
+        st.set(-1, 1, 0, "cake")
+        st.set(-1, 3, -1, "lantern_hang")
+        # Dog wool feeding mat on the RIGHT (floor tiles x=1, z=1..2)
+        st.set(1, -1, 1, "red_wool")
+        st.set(1, -1, 2, "yellow_wool")
 
     Stage.write_variant(sets_dir, variant, st.build_voxel(variant), backdrop_seed=53)
 
@@ -313,9 +313,9 @@ def build_sets(proj_dir: Path) -> None:
             "carry_end": [2.2, 0.0, 2.2],
         },
         "cave_home": {
-            "dog_eat": [2.5, 0.0, 0.8],
-            "bowl_at": [2.5, 0.0, 1.55],
-            "hero_table": [-0.35, 0.0, 0.25],
+            "dog_eat": [1.35, 0.0, 0.95],
+            "bowl_at": [1.35, 0.0, 1.6],
+            "hero_table": [0.05, 0.0, 1.25],
         },
         "dawn": ds_spots,
     }

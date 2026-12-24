@@ -1,7 +1,7 @@
 {
  "frameworkVersion": 3,
  "continuous": true,
- "maxCuts": 3,
+ "maxCuts": 40,
  "shader": "default",
  "cameraStyle": "in-this-town",
  "captions": {
@@ -57,15 +57,10 @@
   "01": {
    "set": "cave-mouth-night",
    "cam": {
-    "shot": "follow_rear",
+    "shot": "three_quarter",
     "subject": {
      "targets": [
       "hero"
-     ],
-     "at": [
-      0.0,
-      1.75,
-      0.4
      ]
     },
     "headroom": 0.19,
@@ -87,7 +82,7 @@
        ]
       ],
       "start": 0,
-      "speed": 0.085
+      "speed": 0.0948
      },
      "facing": 180.0,
      "at": [
@@ -97,12 +92,28 @@
      ]
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
-      "kind": "nod",
-      "f": 14,
-      "n": 1
+      "kind": "doubleTake",
+      "f": "@until+2",
+      "len": 16
+     },
+     {
+      "kind": "point",
+      "f": "@until+4",
+      "len": 28,
+      "target": [
+       2.0,
+       1.5,
+       -13.5
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": "@until+4",
+      "expr": "excited"
      }
     ]
    },
@@ -122,62 +133,92 @@
      {
       "f": 0,
       "pos": [
-       0.0,
-       2.3,
-       -9.4
+       -2.4,
+       1.72,
+       0.35
+      ],
+      "look": [
+       0.1,
+       0.95,
+       3.9
+      ],
+      "fov": 50,
+      "ease": "linear"
+     },
+     {
+      "f": "@until-24",
+      "pos": [
+       -1.9,
+       1.68,
+       -1.99
+      ],
+      "look": [
+       0.05,
+       0.95,
+       1.9
+      ],
+      "fov": 48,
+      "ease": "linear"
+     },
+     {
+      "f": "@until-2",
+      "pos": [
+       -1.34,
+       1.63,
+       -4.49
       ],
       "look": [
        0.0,
-       1.75,
-       0.8
+       0.95,
+       -0.11
       ],
-      "fov": 60,
+      "fov": 46,
       "ease": "linear"
      },
      {
       "f": "@until-1",
       "pos": [
-       0.0,
-       2.1,
-       -8.2
+       -1.34,
+       1.63,
+       -4.49
       ],
       "look": [
        0.0,
-       1.75,
-       0.6
+       0.95,
+       -0.11
       ],
-      "fov": 56,
+      "fov": 46,
       "ease": "linear"
      },
      {
       "f": "@until",
       "pos": [
-       0.6,
-       2.2,
-       7.6
+       -0.8,
+       1.8,
+       5.0
       ],
       "look": [
-       0.0,
-       1.3,
-       -12.0
+       0.9,
+       0.3,
+       -8.0
       ],
-      "fov": 62,
+      "fov": 52,
       "ease": "linear",
       "cut": true
      },
      {
       "f": "end",
       "pos": [
-       0.5,
-       2.0,
-       5.4
+       -0.85,
+       1.78,
+       4.7
       ],
       "look": [
-       0.0,
-       1.35,
-       -13.0
+       0.95,
+       0.3,
+       -8.4
       ],
-      "fov": 58,
+      "fov": 50,
       "ease": "linear"
      }
     ]
@@ -185,12 +226,7 @@
    "compose": {
     "see": [
      {
-      "at": [
-       0.0,
-       1.75,
-       0.4
-      ],
-      "name": "target"
+      "id": "hero"
      }
     ]
    },
@@ -202,8 +238,7 @@
     "shot": "low_angle",
     "subject": "hero",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -231,6 +266,7 @@
      ]
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
@@ -258,53 +294,88 @@
      {
       "f": 0,
       "pos": [
-       -0.6,
-       1.15,
-       3.2
+       -1.5,
+       1.05,
+       -1.9
       ],
       "look": [
-       -0.15,
-       1.35,
-       -3.0
+       0.0,
+       0.82,
+       0.5
       ],
-      "fov": 68,
+      "fov": 58,
+      "ease": "linear"
+     },
+     {
+      "f": 12,
+      "pos": [
+       -1.6,
+       0.95,
+       -3.1
+      ],
+      "look": [
+       -0.1,
+       0.88,
+       -0.2
+      ],
+      "fov": 62,
+      "ease": "linear"
+     },
+     {
+      "f": 24,
+      "pos": [
+       -1.7,
+       0.86,
+       -4.4
+      ],
+      "look": [
+       -0.2,
+       0.98,
+       -1.5
+      ],
+      "fov": 64,
+      "ease": "linear"
+     },
+     {
+      "f": 38,
+      "pos": [
+       -1.8,
+       0.78,
+       -5.7
+      ],
+      "look": [
+       -0.25,
+       1.08,
+       -2.4
+      ],
+      "fov": 66,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -0.6,
-       0.95,
-       0.2
+       -1.9,
+       0.72,
+       -7.0
       ],
       "look": [
-       -0.15,
-       2.8,
-       -10.5
+       -0.3,
+       1.18,
+       -3.2
       ],
-      "fov": 72,
+      "fov": 68,
       "ease": "linear"
      }
-    ],
-    "tags": [
-     "exit:hero@0-18"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "hero"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "hero"
-   ]
+   "fit": false
   },
   "03": {
    "set": "cave-mouth-night",
@@ -318,8 +389,7 @@
      ]
     },
     "headroom": 0.28,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -336,6 +406,7 @@
      ]
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
@@ -360,8 +431,7 @@
      "stars": 420
     },
     "tags": [
-     "empty_beat",
-     "exit:hero@0-18"
+     "empty_beat"
     ],
     "cam": [
      {
@@ -404,14 +474,9 @@
        1.5,
        -13.5
       ],
-      "name": "target",
-      "f": [
-       8,
-       "end"
-      ]
+      "name": "target"
      }
-    ],
-    "open": false
+    ]
    },
    "fit": false
   },
@@ -672,9 +737,7 @@
      }
     ]
    },
-   "frame": [
-    "hero"
-   ]
+   "fit": false
   },
   "05": {
    "set": "village-party-night",
@@ -691,8 +754,7 @@
      "pad": 1.6
     },
     "headroom": 0.28,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -757,6 +819,7 @@
      "look": "p1"
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
@@ -969,64 +1032,27 @@
       "fov": 58,
       "ease": "linear"
      }
-    ],
-    "tags": [
-     "exit:hero@0-18",
-     "exit:dog@0-18",
-     "exit:v1@0-18",
-     "exit:v2@0-18",
-     "exit:p1@0-18",
-     "exit:p2@0-18",
-     "exit:golem@0-18"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "v1",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "v1"
      },
      {
-      "id": "v2",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "v2"
      },
      {
-      "id": "p1",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "p1"
      },
      {
-      "id": "p2",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "p2"
      },
      {
-      "id": "golem",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "golem"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "v1",
-    "v2",
-    "p1",
-    "p2",
-    "golem"
-   ],
    "fit": false
   },
   "06": {
@@ -1286,9 +1312,7 @@
      }
     ]
    },
-   "frame": [
-    "dog"
-   ]
+   "fit": false
   },
   "07": {
    "set": "village-tree-night",
@@ -1310,11 +1334,11 @@
     },
     "dog": {
      "at": [
-      -2.85,
+      -2.6,
       0.0,
-      3.25
+      3.35
      ],
-     "facing": -71.6,
+     "facing": -72.6,
      "look": "hero"
     },
     "v1": {
@@ -1368,13 +1392,13 @@
     "hero": [
      {
       "kind": "throw",
-      "f": 6,
-      "len": 14,
-      "height": 0.45,
+      "f": 0,
+      "len": 6,
+      "height": 0.35,
       "from": [
-       -2.25,
+       -2.55,
        0.0,
-       3.75
+       3.95
       ],
       "to": [
        -1.8,
@@ -1384,15 +1408,20 @@
      },
      {
       "kind": "expr",
-      "f": 6,
+      "f": 0,
       "expr": "shock"
      }
     ],
     "dog": [
      {
       "kind": "bounce",
-      "f": 4,
+      "f": 0,
       "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry"
      }
     ],
     "v1": [
@@ -1505,8 +1534,8 @@
     ],
     "shake": [
      {
-      "f": 18,
-      "amp": 0.16,
+      "f": 6,
+      "amp": 0.18,
       "len": 8
      }
     ],
@@ -1514,31 +1543,31 @@
      {
       "f": 0,
       "pos": [
-       -1.8,
-       2.2,
-       10.4
+       -1.9,
+       2.05,
+       9.2
       ],
       "look": [
-       -2.5,
-       0.9,
+       -2.3,
+       0.75,
        3.5
       ],
-      "fov": 56,
+      "fov": 52,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -1.6,
-       1.85,
-       9.0
+       -1.7,
+       1.75,
+       8.2
       ],
       "look": [
-       -2.4,
-       0.72,
+       -2.3,
+       0.65,
        3.5
       ],
-      "fov": 52,
+      "fov": 48,
       "ease": "linear"
      }
     ]
@@ -1553,10 +1582,7 @@
      }
     ]
    },
-   "frame": [
-    "hero",
-    "dog"
-   ]
+   "fit": false
   },
   "08": {
    "set": "village-tree-night",
@@ -1564,8 +1590,7 @@
     "shot": "medium",
     "subject": "hero",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -1578,9 +1603,9 @@
     },
     "dog": {
      "at": [
-      -2.85,
+      -2.6,
       0.0,
-      3.25
+      3.35
      ],
      "facing": -65
     },
@@ -1630,6 +1655,7 @@
      "look": "p1"
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
@@ -1827,32 +1853,16 @@
       "fov": 46,
       "ease": "linear"
      }
-    ],
-    "tags": [
-     "exit:hero@0-18",
-     "exit:dog@0-18",
-     "exit:v1@0-18",
-     "exit:v2@0-18",
-     "exit:p1@0-18",
-     "exit:p2@0-18",
-     "exit:golem@0-18"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "hero"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "hero"
-   ]
+   "fit": false
   },
   "09": {
    "set": "village-tree-night",
@@ -1888,9 +1898,9 @@
     },
     "dog": {
      "at": [
-      -2.85,
+      -2.6,
       0.0,
-      3.25
+      3.35
      ],
      "facing": -55,
      "look": "hero"
@@ -2100,14 +2110,14 @@
      {
       "f": 0,
       "pos": [
-       -1.65,
+       -1.2,
        0.52,
-       3.72
+       4.1
       ],
       "look": [
-       -2.75,
-       0.78,
-       3.25
+       -2.6,
+       0.4,
+       3.35
       ],
       "fov": 60,
       "ease": "linear"
@@ -2115,31 +2125,31 @@
      {
       "f": "@sniffing",
       "pos": [
-       -1.72,
+       -1.27,
        0.5,
-       3.68
+       4.03
       ],
       "look": [
-       -2.72,
-       0.74,
-       3.28
+       -2.6,
+       0.39,
+       3.35
       ],
-      "fov": 54,
+      "fov": 55,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -1.75,
-       0.48,
-       3.65
+       -1.31,
+       0.5,
+       4.0
       ],
       "look": [
-       -2.68,
-       0.72,
-       3.3
+       -2.6,
+       0.38,
+       3.35
       ],
-      "fov": 50,
+      "fov": 54,
       "ease": "linear"
      }
     ]
@@ -2155,9 +2165,6 @@
      }
     ]
    },
-   "frame": [
-    "dog"
-   ],
    "fit": false
   },
   "10": {
@@ -2171,8 +2178,7 @@
      "pad": 1.8
     },
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -2190,9 +2196,9 @@
     },
     "dog": {
      "at": [
-      -2.85,
+      -2.6,
       0.0,
-      3.25
+      3.35
      ],
      "facing": -55
     },
@@ -2242,6 +2248,7 @@
      "look": "p1"
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
@@ -2374,59 +2381,42 @@
      {
       "f": 0,
       "pos": [
-       -2.4,
-       1.6,
-       8.2
+       -2.0,
+       1.55,
+       7.3
       ],
       "look": [
-       -3.5,
-       0.85,
-       2.8
+       -2.1,
+       0.68,
+       2.9
       ],
-      "fov": 50,
+      "fov": 56,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -3.2,
-       1.45,
-       7.2
+       -2.35,
+       1.42,
+       6.6
       ],
       "look": [
-       -3.6,
-       0.8,
-       2.7
+       -2.0,
+       0.64,
+       2.95
       ],
-      "fov": 46,
+      "fov": 52,
       "ease": "linear"
      }
-    ],
-    "tags": [
-     "exit:hero@0-18",
-     "exit:dog@0-18",
-     "exit:v1@0-18",
-     "exit:v2@0-18",
-     "exit:p1@0-18",
-     "exit:p2@0-18",
-     "exit:golem@0-18"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "dog",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "dog"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "dog"
-   ],
    "fit": false
   },
   "11": {
@@ -2435,8 +2425,7 @@
     "shot": "medium",
     "subject": "two:hero,dog",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -2450,9 +2439,9 @@
     },
     "dog": {
      "at": [
-      -2.85,
+      -2.6,
       0.0,
-      3.25
+      3.35
      ],
      "facing": -65,
      "look": "hero"
@@ -2503,6 +2492,7 @@
      "look": "p1"
     }
    },
+   "cut": true,
    "props": [
     {
      "id": "arm-bone",
@@ -2707,40 +2697,19 @@
       "fov": 46,
       "ease": "linear"
      }
-    ],
-    "tags": [
-     "exit:hero@0-18",
-     "exit:dog@0-18",
-     "exit:v1@0-18",
-     "exit:v2@0-18",
-     "exit:p1@0-18",
-     "exit:p2@0-18",
-     "exit:golem@0-18"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "hero"
      },
      {
-      "id": "dog",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "dog"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "hero",
-    "dog"
-   ]
+   "fit": false
   },
   "12": {
    "set": "village-tree-night",
@@ -2748,8 +2717,7 @@
     "shot": "three_quarter",
     "subject": "dog",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -2766,140 +2734,180 @@
       {
        "f": 0,
        "at": [
-        -2.85,
+        -2.6,
         0.0,
-        3.25
+        3.35
        ],
-       "facing": 90,
+       "facing": 1.6,
        "ease": "linear"
       },
       {
-       "f": 5,
+       "f": 4,
        "at": [
-        -3.074,
-        0.42,
-        2.89
+        -2.604,
+        0.36,
+        3.494
        ],
-       "facing": -134.9,
+       "facing": 1.6,
        "ease": "linear"
       },
       {
-       "f": 10,
+       "f": 8,
        "at": [
-        -2.81,
+        -2.507,
         0.0,
-        2.626
+        3.642
        ],
-       "facing": -104.9,
+       "facing": -33.2,
        "ease": "linear"
       },
       {
-       "f": 15,
+       "f": 12,
        "at": [
-        -2.45,
-        0.42,
-        2.53
+        -2.314,
+        0.36,
+        3.735
        ],
-       "facing": -75.0,
+       "facing": -64.3,
+       "ease": "linear"
+      },
+      {
+       "f": 16,
+       "at": [
+        -2.059,
+        0.0,
+        3.721
+       ],
+       "facing": -93.1,
        "ease": "linear"
       },
       {
        "f": 20,
        "at": [
-        -2.09,
+        -1.805,
+        0.36,
+        3.569
+       ],
+       "facing": -120.9,
+       "ease": "linear"
+      },
+      {
+       "f": 24,
+       "at": [
+        -1.731,
         0.0,
-        2.626
+        3.279
        ],
-       "facing": -44.9,
+       "facing": -165.7,
        "ease": "linear"
       },
       {
-       "f": 25,
+       "f": 28,
        "at": [
-        -1.826,
-        0.42,
-        2.89
+        -1.781,
+        0.36,
+        2.984
        ],
-       "facing": -14.9,
+       "facing": -189.6,
        "ease": "linear"
       },
       {
-       "f": 30,
+       "f": 32,
        "at": [
-        -1.73,
+        -1.947,
         0.0,
-        3.25
+        2.735
        ],
-       "facing": 15.0,
+       "facing": -213.7,
        "ease": "linear"
       },
       {
-       "f": 35,
+       "f": 36,
        "at": [
-        -1.826,
-        0.42,
-        3.61
+        -2.2,
+        0.36,
+        2.575
        ],
-       "facing": 45.1,
+       "facing": -237.7,
        "ease": "linear"
       },
       {
        "f": 40,
        "at": [
-        -2.09,
+        -2.496,
         0.0,
-        3.874
+        2.531
        ],
-       "facing": 75.1,
+       "facing": -261.5,
        "ease": "linear"
       },
       {
-       "f": 45,
+       "f": 44,
        "at": [
-        -2.45,
-        0.42,
-        3.97
+        -2.785,
+        0.36,
+        2.612
        ],
-       "facing": 105.0,
+       "facing": -285.7,
        "ease": "linear"
       },
       {
-       "f": 50,
+       "f": 48,
        "at": [
-        -2.81,
+        -3.015,
         0.0,
-        3.874
+        2.804
        ],
-       "facing": 135.1,
+       "facing": -309.9,
        "ease": "linear"
       },
       {
-       "f": 55,
+       "f": 52,
        "at": [
-        -3.074,
-        0.42,
-        3.61
+        -3.148,
+        0.36,
+        3.072
        ],
-       "facing": 165.1,
+       "facing": -333.6,
+       "ease": "linear"
+      },
+      {
+       "f": 56,
+       "at": [
+        -3.16,
+        0.0,
+        3.371
+       ],
+       "facing": -357.7,
+       "ease": "linear"
+      },
+      {
+       "f": 60,
+       "at": [
+        -3.049,
+        0.36,
+        3.649
+       ],
+       "facing": -381.8,
        "ease": "linear"
       },
       {
        "f": "end",
        "at": [
-        -2.85,
+        -3.049,
         0.0,
-        3.25
+        3.649
        ],
-       "facing": -165.0,
+       "facing": -381.8,
        "ease": "linear"
       }
      ],
      "at": [
-      -2.85,
+      -2.6,
       0.0,
-      3.25
+      3.35
      ],
-     "facing": 90
+     "facing": 1.6
     },
     "v1": {
      "at": [
@@ -2947,6 +2955,7 @@
      "look": "p1"
     }
    },
+   "cut": true,
    "acts": {
     "dog": [
      {
@@ -2960,6 +2969,11 @@
       "kind": "nod",
       "f": 10,
       "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "happy"
      }
     ],
     "v1": [
@@ -3077,8 +3091,7 @@
      "exit:v2@0-end",
      "exit:p1@0-end",
      "exit:p2@0-end",
-     "exit:golem@0-end",
-     "exit:dog@0-18"
+     "exit:golem@0-end"
     ],
     "items": [
      {
@@ -3117,14 +3130,14 @@
      {
       "f": 0,
       "pos": [
-       -6.0,
-       2.7,
-       5.0
+       -5.6,
+       2.5,
+       6.2
       ],
       "look": [
-       -2.45,
-       0.65,
-       3.25
+       -2.2,
+       0.55,
+       3.3
       ],
       "fov": 54,
       "ease": "linear"
@@ -3133,13 +3146,13 @@
       "f": "end",
       "pos": [
        -5.2,
-       2.4,
-       4.6
+       2.3,
+       5.8
       ],
       "look": [
-       -2.45,
-       0.65,
-       3.25
+       -2.2,
+       0.5,
+       3.3
       ],
       "fov": 50,
       "ease": "linear"
@@ -3149,18 +3162,11 @@
    "compose": {
     "see": [
      {
-      "id": "dog",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "dog"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "dog"
-   ]
+   "fit": false
   },
   "13": {
    "set": "village-tree-night",
@@ -3168,8 +3174,7 @@
     "shot": "face_closeup",
     "subject": "hero",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -3183,9 +3188,9 @@
     },
     "dog": {
      "at": [
-      -2.85,
+      -3.049,
       0.0,
-      3.25
+      3.649
      ],
      "facing": -40
     },
@@ -3235,6 +3240,7 @@
      "look": "p1"
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
@@ -3401,25 +3407,17 @@
      "exit:v2@0-end",
      "exit:p1@0-end",
      "exit:p2@0-end",
-     "exit:golem@0-end",
-     "exit:hero@0-18"
+     "exit:golem@0-end"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "hero"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "hero"
-   ]
+   "fit": false
   },
   "14": {
    "set": "village-tree-night",
@@ -3427,8 +3425,7 @@
     "shot": "medium",
     "subject": "hero",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -3441,9 +3438,9 @@
     },
     "dog": {
      "at": [
-      -2.85,
+      -3.049,
       0.0,
-      3.25
+      3.649
      ],
      "facing": -35
     },
@@ -3493,6 +3490,7 @@
      "look": "p1"
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
@@ -3624,19 +3622,19 @@
     "glints": [
      {
       "actor": "hero",
-      "f": 6
+      "f": 4
      }
     ],
     "worldMarks": [
      {
       "at": [
-       -1.8,
-       2.35,
-       3.6
+       -0.85,
+       2.15,
+       3.5
       ],
       "text": "!",
       "color": "#ffd84d",
-      "scale": 1.15,
+      "scale": 1.4,
       "from": 6
      }
     ],
@@ -3644,59 +3642,43 @@
      {
       "f": 0,
       "pos": [
-       -0.5,
-       1.9,
-       7.6
+       -0.35,
+       1.95,
+       7.4
       ],
       "look": [
-       -1.8,
-       1.35,
+       -1.65,
+       1.3,
        3.6
       ],
-      "fov": 48,
+      "fov": 46,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -0.8,
-       1.8,
+       -0.6,
+       1.85,
        6.8
       ],
       "look": [
-       -1.8,
-       1.35,
+       -1.65,
+       1.3,
        3.6
       ],
-      "fov": 44,
+      "fov": 42,
       "ease": "linear"
      }
-    ],
-    "tags": [
-     "exit:hero@0-18",
-     "exit:dog@0-18",
-     "exit:v1@0-18",
-     "exit:v2@0-18",
-     "exit:p1@0-18",
-     "exit:p2@0-18",
-     "exit:golem@0-18"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "hero"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "hero"
-   ]
+   "fit": false
   },
   "15": {
    "set": "village-tree-night",
@@ -3704,8 +3686,7 @@
     "shot": "wide",
     "subject": "hero",
     "headroom": 0.28,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -3717,36 +3698,49 @@
         0.0,
         3.6
        ],
-       "facing": -33
+       "facing": -33,
+       "gait": "idle"
       },
       {
-       "f": 10,
+       "f": 3,
        "at": [
-        -1.8,
+        -1.5,
         0.0,
-        3.6
+        4.0
        ],
-       "facing": -33
+       "facing": -33,
+       "gait": "walk"
       },
       {
-       "f": 16,
+       "f": 5,
        "at": [
-        -2.8,
+        -1.5,
         0.0,
-        3.7
+        4.4
        ],
-       "facing": 88,
-       "gait": "run"
+       "facing": -33,
+       "gait": "walk"
+      },
+      {
+       "f": 6,
+       "at": [
+        -1.5,
+        0.0,
+        4.4
+       ],
+       "facing": 90,
+       "gait": "idle"
       },
       {
        "f": "end",
        "at": [
         -10.5,
         0.0,
-        4.2
+        4.65
        ],
        "facing": 90,
-       "gait": "run"
+       "gait": "run",
+       "ease": "linear"
       }
      ],
      "at": [
@@ -3758,11 +3752,12 @@
     },
     "dog": {
      "at": [
-      -2.85,
+      -2.55,
       0.0,
-      3.25
+      3.55
      ],
-     "facing": 65
+     "facing": -55,
+     "look": "hero"
     },
     "v1": {
      "at": [
@@ -3810,12 +3805,8 @@
      "look": "p1"
     }
    },
+   "cut": true,
    "props": [
-    {
-     "id": "hero-bow",
-     "item": "bow",
-     "heldBy": "hero"
-    },
     {
      "id": "bow-hero",
      "item": "bow",
@@ -3827,92 +3818,12 @@
      {
       "kind": "bounce",
       "f": 6,
-      "len": 24
-     }
-    ],
-    "v1": [
-     {
-      "kind": "bounce",
-      "f": 0,
-      "len": 48
-     },
-     {
-      "kind": "wave",
-      "f": 2,
-      "len": 42
-     },
-     {
-      "kind": "pump",
-      "f": 10,
       "len": 28
-     }
-    ],
-    "v2": [
-     {
-      "kind": "bounce",
-      "f": 4,
-      "len": 48
      },
      {
-      "kind": "armsUp",
-      "f": 0,
-      "len": 44
-     },
-     {
-      "kind": "shuffle",
+      "kind": "expr",
       "f": 6,
-      "len": 30
-     }
-    ],
-    "p1": [
-     {
-      "kind": "bounce",
-      "f": 2,
-      "len": 48
-     },
-     {
-      "kind": "wave",
-      "f": 6,
-      "len": 40
-     },
-     {
-      "kind": "pump",
-      "f": 14,
-      "len": 28
-     }
-    ],
-    "p2": [
-     {
-      "kind": "bounce",
-      "f": 0,
-      "len": 48
-     },
-     {
-      "kind": "armsUp",
-      "f": 4,
-      "len": 42
-     },
-     {
-      "kind": "shuffle",
-      "f": 8,
-      "len": 30
-     }
-    ],
-    "golem": [
-     {
-      "kind": "bounce",
-      "f": 0,
-      "len": 48
-     },
-     {
-      "kind": "nod",
-      "f": 8,
-      "n": 3
-     },
-     {
-      "kind": "wave",
-      "f": 12,
-      "len": 28
+      "expr": "happy"
      }
     ],
     "hero": [
@@ -3954,31 +3865,31 @@
      {
       "f": 0,
       "pos": [
-       -6.0,
-       3.1,
-       20.6
+       -2.9,
+       1.85,
+       8.6
       ],
       "look": [
-       -6.0,
-       1.25,
-       3.9
+       -1.5,
+       0.95,
+       4.15
       ],
-      "fov": 68,
+      "fov": 50,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -6.6,
-       2.9,
-       19.8
+       -4.4,
+       1.72,
+       8.3
       ],
       "look": [
-       -6.6,
-       1.25,
-       3.9
+       -9.2,
+       0.85,
+       4.65
       ],
-      "fov": 66,
+      "fov": 46,
       "ease": "linear"
      }
     ],
@@ -4016,32 +3927,16 @@
        "height": 0.95
       }
      }
-    ],
-    "tags": [
-     "exit:hero@0-18",
-     "exit:dog@0-18",
-     "exit:v1@0-18",
-     "exit:v2@0-18",
-     "exit:p1@0-18",
-     "exit:p2@0-18",
-     "exit:golem@0-18"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "hero"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "hero"
-   ]
+   "fit": false
   },
   "16": {
    "set": "cave-room",
@@ -4142,9 +4037,7 @@
      }
     ]
    },
-   "frame": [
-    "hero"
-   ]
+   "fit": false
   },
   "17": {
    "set": "cave-room",
@@ -4158,8 +4051,7 @@
      ]
     },
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -4176,6 +4068,7 @@
      ]
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
@@ -4325,36 +4218,33 @@
      {
       "f": 0,
       "pos": [
-       0.45,
+       3.9,
        3.05,
-       3.4
+       2.6
       ],
       "look": [
-       -0.3,
-       0.85,
-       -0.1
+       -0.32,
+       0.74,
+       -0.28
       ],
-      "fov": 62,
+      "fov": 58,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       0.35,
-       2.85,
-       3.0
+       3.45,
+       2.9,
+       2.15
       ],
       "look": [
-       -0.3,
-       0.85,
-       -0.1
+       -0.28,
+       0.7,
+       -0.28
       ],
-      "fov": 58,
+      "fov": 54,
       "ease": "linear"
      }
-    ],
-    "tags": [
-     "exit:hero@0-18"
     ]
    },
    "compose": {
@@ -4365,14 +4255,9 @@
        0.85,
        -0.5
       ],
-      "name": "target",
-      "f": [
-       8,
-       "end"
-      ]
+      "name": "target"
      }
-    ],
-    "open": false
+    ]
    },
    "fit": false
   },
@@ -4382,8 +4267,7 @@
     "shot": "medium",
     "subject": "hero",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -4419,6 +4303,7 @@
      "facing": -38.1
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
@@ -4508,26 +4393,16 @@
       "fov": 50,
       "ease": "linear"
      }
-    ],
-    "tags": [
-     "exit:hero@0-18"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "hero"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "hero"
-   ]
+   "fit": false
   },
   "19": {
    "set": "village-party-night",
@@ -4548,11 +4423,11 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -2.6,
       0.0,
-      3.0
+      3.5
      ],
-     "facing": -40
+     "facing": 40
     },
     "v1": {
      "at": [
@@ -4587,59 +4462,17 @@
      "facing": 25
     },
     "golem": {
-     "keys": [
-      {
-       "f": 0,
-       "at": [
-        11.4,
-        0.0,
-        3.0
-       ],
-       "facing": 55,
-       "look": "p1",
-       "gait": "idle"
-      },
-      {
-       "f": 20,
-       "at": [
-        11.4,
-        0.0,
-        3.0
-       ],
-       "facing": 55,
-       "look": "p1",
-       "gait": "walk"
-      },
-      {
-       "f": 38,
-       "at": [
-        10.8,
-        0.0,
-        3.6
-       ],
-       "facing": 100,
-       "look": "dog",
-       "gait": "idle",
-       "ease": "linear"
-      },
-      {
-       "f": "end",
-       "at": [
-        10.8,
-        0.0,
-        3.6
-       ],
-       "facing": 100,
-       "look": "dog",
-       "gait": "idle"
-      }
-     ],
      "at": [
-      11.4,
+      8.4,
       0.0,
-      3.0
+      4.8
      ],
-     "facing": 55
+     "facing": 99,
+     "look": [
+      -2.8,
+      0.8,
+      3.0
+     ]
     }
    },
    "cut": true,
@@ -4647,13 +4480,13 @@
     "golem": [
      {
       "kind": "armsCrossed",
-      "f": 4,
-      "len": 22
+      "f": 0,
+      "len": 999
      },
      {
       "kind": "doubleTake",
-      "f": 22,
-      "len": 24
+      "f": 30,
+      "len": 22
      }
     ],
     "dog": [
@@ -4764,45 +4597,46 @@
       "f": 0
      }
     ],
-    "cam": [
-     {
-      "f": 0,
-      "pos": [
-       6.8,
-       1.45,
-       8.8
-      ],
-      "look": [
-       10.8,
-       1.95,
-       3.4
-      ],
-      "fov": 54,
-      "ease": "linear"
-     },
-     {
-      "f": "end",
-      "pos": [
-       7.6,
-       1.35,
-       7.6
-      ],
-      "look": [
-       10.8,
-       1.9,
-       3.5
-      ],
-      "fov": 46,
-      "ease": "linear"
-     }
-    ],
     "tags": [
+     "lead:golem",
      "exit:hero@0-end",
      "exit:dog@0-end",
      "exit:v1@0-end",
      "exit:v2@0-end",
      "exit:p1@0-end",
      "exit:p2@0-end"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       4.6,
+       1.35,
+       7.6
+      ],
+      "look": [
+       8.4,
+       1.95,
+       4.8
+      ],
+      "fov": 52,
+      "ease": "linear"
+     },
+     {
+      "f": "end",
+      "pos": [
+       5.2,
+       1.3,
+       7.1
+      ],
+      "look": [
+       8.4,
+       1.85,
+       4.8
+      ],
+      "fov": 46,
+      "ease": "linear"
+     }
     ]
    },
    "compose": {
@@ -4812,9 +4646,7 @@
      }
     ]
    },
-   "frame": [
-    "golem"
-   ]
+   "fit": false
   },
   "20": {
    "set": "village-tree-night",
@@ -4835,11 +4667,12 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -2.6,
       0.0,
-      3.0
+      3.45
      ],
-     "facing": -35
+     "facing": -25,
+     "look": "hero"
     },
     "v1": {
      "at": [
@@ -4871,11 +4704,11 @@
     },
     "golem": {
      "at": [
-      2.6,
+      -4.1,
       0.0,
-      6.2
+      6.0
      ],
-     "facing": 122,
+     "facing": -149.5,
      "look": "dog"
     }
    },
@@ -4888,21 +4721,21 @@
       "n": 3
      },
      {
-      "kind": "bounce",
+      "kind": "expr",
       "f": 0,
-      "len": 30
+      "expr": "happy"
      }
     ],
     "golem": [
      {
-      "kind": "headDrop",
-      "f": 4,
-      "len": 26
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 999
      },
      {
-      "kind": "armsUp",
+      "kind": "headDrop",
       "f": 0,
-      "len": 6
+      "len": 999
      }
     ],
     "v1": [
@@ -4956,6 +4789,23 @@
       "color": "#8e98aa"
      }
     ],
+    "held": {
+     "dog": [
+      {
+       "f": 0,
+       "item": "bone"
+      }
+     ]
+    },
+    "tags": [
+     "lead:dog",
+     "exit:hero@0-end",
+     "exit:v1@0-end",
+     "exit:v2@0-end",
+     "exit:p1@0-end",
+     "exit:p2@0-end",
+     "exit:golem@0-end"
+    ],
     "items": [
      {
       "item": "bone",
@@ -4976,41 +4826,33 @@
      {
       "f": 0,
       "pos": [
-       -0.8,
-       2.05,
-       7.6
+       0.9,
+       2.0,
+       9.0
       ],
       "look": [
-       -2.75,
+       -2.6,
        0.72,
-       3.1
+       3.45
       ],
-      "fov": 50,
+      "fov": 40,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -1.2,
-       1.9,
-       6.8
+       0.85,
+       1.95,
+       8.7
       ],
       "look": [
-       -2.8,
-       0.72,
-       3.1
+       -2.6,
+       0.7,
+       3.45
       ],
-      "fov": 46,
+      "fov": 36,
       "ease": "linear"
      }
-    ],
-    "tags": [
-     "exit:hero@0-end",
-     "exit:v1@0-end",
-     "exit:v2@0-end",
-     "exit:p1@0-end",
-     "exit:p2@0-end",
-     "exit:golem@0-end"
     ]
    },
    "compose": {
@@ -5020,9 +4862,7 @@
      }
     ]
    },
-   "frame": [
-    "dog"
-   ]
+   "fit": false
   },
   "21": {
    "set": "village-party-night",
@@ -5067,9 +4907,9 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -2.6,
       0.0,
-      3.0
+      3.45
      ],
      "facing": -35
     },
@@ -5322,21 +5162,13 @@
      }
     ]
    },
-   "frame": [
-    "golem"
-   ]
+   "fit": false
   },
   "22": {
    "set": "village-tree-night",
    "cam": {
-    "shot": "closeup",
-    "subject": {
-     "at": [
-      -1.5,
-      0.55,
-      4.7
-     ]
-    },
+    "shot": "medium",
+    "subject": "hero",
     "headroom": 0.19,
     "min_d": 3.2
    },
@@ -5357,31 +5189,22 @@
       {
        "f": "@tripped",
        "at": [
-        -3.4,
+        -3.65,
         0.0,
         4.8
        ],
        "facing": -90,
-       "gait": "run",
-       "ease": "linear"
-      },
-      {
-       "f": "@dropped",
-       "at": [
-        -3.35,
-        0.0,
-        4.8
-       ],
-       "facing": -90
+       "gait": "idle"
       },
       {
        "f": "end",
        "at": [
-        -3.35,
+        -3.65,
         0.0,
         4.8
        ],
-       "facing": -90
+       "facing": -90,
+       "gait": "idle"
       }
      ],
      "at": [
@@ -5393,9 +5216,9 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -2.6,
       0.0,
-      3.0
+      3.45
      ],
      "facing": -20
     },
@@ -5442,7 +5265,17 @@
      {
       "kind": "lift",
       "f": 0,
-      "len": 34
+      "len": 32
+     },
+     {
+      "kind": "trip",
+      "f": "@tripped",
+      "len": 50
+     },
+     {
+      "kind": "expr",
+      "f": "@tripped",
+      "expr": "shock"
      }
     ],
     "dog": [
@@ -5490,13 +5323,6 @@
      ],
      "stars": 420
     },
-    "pov": [
-     {
-      "actor": "hero",
-      "f0": "@tripped",
-      "f1": 999
-     }
-    ],
     "tethers": [
      {
       "from": [
@@ -5511,7 +5337,11 @@
      }
     ],
     "tags": [
-     "ignore:golem@34-68"
+     "ignore:v1",
+     "ignore:v2",
+     "ignore:p1",
+     "ignore:p2",
+     "ignore:golem"
     ],
     "shake": [
      {
@@ -5539,12 +5369,12 @@
         0.0
        ],
        [
-        "@dropped",
+        "@tripped",
         0.15
        ],
        [
-        "@dropped+8",
-        0.85
+        "@tripped+12",
+        0.88
        ]
       ],
       "pos": [
@@ -5559,25 +5389,25 @@
        [
         "@tripped",
         [
-         -2.62,
+         -2.87,
          0.78,
          4.8
         ]
        ],
        [
-        "@dropped",
+        "@tripped+12",
         [
-         -1.75,
-         0.3,
-         4.72
+         -1.68,
+         0.35,
+         4.74
         ]
        ],
        [
-        "@dropped+8",
+        "@tripped+18",
         [
-         -1.5,
+         -1.55,
          0.0,
-         4.7
+         4.72
         ]
        ]
       ],
@@ -5593,21 +5423,21 @@
        [
         "@tripped",
         [
-         20,
+         30,
          0,
-         -16
+         -18
         ]
        ],
        [
-        "@dropped",
+        "@tripped+12",
         [
-         48,
+         55,
          0,
-         -12
+         -10
         ]
        ],
        [
-        "@dropped+8",
+        "@tripped+18",
         [
          0,
          0,
@@ -5622,62 +5452,100 @@
      {
       "item": "bone",
       "from": [
-       -1.8,
-       0.62,
+       -1.7,
+       0.75,
        4.7
       ],
       "land": [
-       -1.75,
+       -1.3,
        0.1,
-       5.25
+       5.02
       ],
-      "f": "@dropped",
-      "toss": 1
+      "f": "@tripped+10"
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.72,
+       0.76,
+       4.68
+      ],
+      "land": [
+       -1.48,
+       0.1,
+       5.28
+      ],
+      "f": "@tripped+10"
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.68,
+       0.74,
+       4.72
+      ],
+      "land": [
+       -1.86,
+       0.1,
+       4.44
+      ],
+      "f": "@tripped+10"
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.74,
+       0.78,
+       4.7
+      ],
+      "land": [
+       -1.7,
+       0.1,
+       5.18
+      ],
+      "f": "@tripped+10"
      },
      {
       "item": "bone",
       "from": [
        -1.7,
-       0.68,
-       4.65
+       0.75,
+       4.74
       ],
       "land": [
-       -1.25,
+       -2.12,
        0.1,
-       5.05
+       4.78
       ],
-      "f": "@dropped",
-      "toss": 1
+      "f": "@tripped+10"
      },
      {
       "item": "bone",
       "from": [
-       -1.6,
-       0.64,
-       4.7
+       -1.76,
+       0.77,
+       4.68
       ],
       "land": [
-       -1.5,
-       0.56,
-       4.7
+       -1.22,
+       0.1,
+       4.78
       ],
-      "f": "@dropped",
-      "toss": 1
+      "f": "@tripped+10"
      },
      {
       "item": "bone",
       "from": [
-       -1.65,
-       0.6,
-       4.75
+       -1.72,
+       0.74,
+       4.72
       ],
       "land": [
-       -1.95,
+       -2.06,
        0.1,
-       4.42
+       5.2
       ],
-      "f": "@dropped",
-      "toss": 1
+      "f": "@tripped+10"
      }
     ],
     "bursts": [
@@ -5701,120 +5569,69 @@
      {
       "f": 0,
       "pos": [
-       -2.4,
-       2.05,
-       11.4
+       -2.0,
+       2.2,
+       10.6
       ],
       "look": [
-       -3.8,
-       1.05,
+       -5.0,
+       1.0,
        4.8
       ],
-      "fov": 70,
+      "fov": 56,
       "ease": "linear"
      },
      {
-      "f": "@tripped-1",
+      "f": 30,
       "pos": [
-       -1.2,
-       1.9,
-       9.8
+       -1.9,
+       2.1,
+       10.3
       ],
       "look": [
-       -2.4,
-       0.95,
+       -3.45,
+       0.9,
        4.8
       ],
-      "fov": 64,
+      "fov": 56,
       "ease": "linear"
      },
      {
-      "f": "@tripped",
+      "f": 44,
       "pos": [
-       -3.35,
-       1.58,
+       -1.8,
+       2.0,
+       10.0
+      ],
+      "look": [
+       -2.8,
+       0.72,
        4.8
       ],
-      "look": [
-       -1.2,
-       0.85,
-       4.8
-      ],
-      "fov": 66,
-      "ease": "inOut",
-      "cut": true
-     },
-     {
-      "f": "@tripped+7",
-      "pos": [
-       -3.05,
-       0.92,
-       4.78
-      ],
-      "look": [
-       -1.35,
-       0.15,
-       4.74
-      ],
-      "fov": 68,
-      "ease": "inOut"
-     },
-     {
-      "f": "@dropped",
-      "pos": [
-       -2.9,
-       0.36,
-       4.76
-      ],
-      "look": [
-       -1.45,
-       0.35,
-       4.72
-      ],
-      "fov": 66,
-      "ease": "inOut"
-     },
-     {
-      "f": "@dropped+6",
-      "pos": [
-       -2.92,
-       0.44,
-       4.77
-      ],
-      "look": [
-       -1.45,
-       0.38,
-       4.72
-      ],
-      "fov": 65,
-      "ease": "inOut"
+      "fov": 55,
+      "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -2.95,
-       0.36,
-       4.78
+       -1.7,
+       1.9,
+       9.8
       ],
       "look": [
-       -1.45,
-       0.42,
-       4.72
+       -2.55,
+       0.65,
+       4.85
       ],
-      "fov": 62,
-      "ease": "inOut"
+      "fov": 54,
+      "ease": "linear"
      }
     ]
    },
    "compose": {
     "see": [
      {
-      "at": [
-       -1.5,
-       0.55,
-       4.7
-      ],
-      "name": "target"
+      "id": "hero"
      }
     ]
    },
@@ -5839,9 +5656,9 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -2.6,
       0.0,
-      3.0
+      3.45
      ],
      "facing": -20
     },
@@ -6070,7 +5887,7 @@
        9.2
       ],
       "look": [
-       -2.8,
+       -3.2,
        0.52,
        4.75
       ],
@@ -6132,9 +5949,7 @@
      }
     ]
    },
-   "frame": [
-    "golem"
-   ]
+   "fit": false
   },
   "24": {
    "set": "village-tree-night",
@@ -6142,50 +5957,65 @@
     "shot": "follow_rear",
     "subject": "hero",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
-     "walk": {
-      "via": [
-       [
-        -3.65,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -5.9,
         0.0,
-        4.8
+        0.9
        ],
-       [
-        -6.6,
-        0.0,
-        4.2
-       ],
-       [
-        -6.8,
-        0.0,
-        1.8
-       ],
-       [
-        -5.2,
+       "facing": -126,
+       "gait": "run",
+       "ease": "linear"
+      },
+      {
+       "f": 4,
+       "at": [
+        -5.22,
         0.0,
         0.4
-       ]
-      ],
-      "start": 0,
-      "speed": 0.13
-     },
-     "facing": 0.0,
-     "gait": "run",
+       ],
+       "facing": -126,
+       "gait": "idle"
+      },
+      {
+       "f": 8,
+       "at": [
+        -5.22,
+        0.0,
+        0.4
+       ],
+       "facing": -45,
+       "gait": "idle"
+      },
+      {
+       "f": "end",
+       "at": [
+        -5.22,
+        0.0,
+        0.4
+       ],
+       "facing": -45,
+       "gait": "idle"
+      }
+     ],
      "at": [
-      -3.65,
+      -5.9,
       0.0,
-      4.8
-     ]
+      0.9
+     ],
+     "facing": -126
     },
     "dog": {
      "at": [
-      -2.8,
+      -2.6,
       0.0,
-      3.0
+      3.45
      ],
      "facing": 40
     },
@@ -6226,15 +6056,14 @@
         5.0
        ],
        [
-        2.6,
+        2.8,
         0.0,
-        6.4
+        6.5
        ]
       ],
       "start": 0,
       "speed": 0.09
      },
-     "facing": 90.0,
      "at": [
       5.8,
       0.0,
@@ -6242,11 +6071,17 @@
      ]
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
+      "kind": "duck",
+      "f": 1,
+      "len": 999
+     },
+     {
       "kind": "doubleTake",
-      "f": 52,
+      "f": 10,
       "len": 20
      }
     ],
@@ -6308,6 +6143,9 @@
       "color": "#8e98aa"
      }
     ],
+    "tags": [
+     "ignore:golem"
+    ],
     "chests": [
      {
       "at": [
@@ -6316,113 +6154,123 @@
        4
       ],
       "facing": "south",
-      "open": 0.85,
+      "open": 0.88,
       "pos": [
        [
         0,
         [
-         -1.5,
+         -1.55,
          0.0,
-         4.7
+         4.72
         ]
        ]
       ]
+     }
+    ],
+    "items": [
+     {
+      "item": "bone",
+      "from": [
+       -1.7,
+       0.1,
+       5.18
+      ],
+      "land": [
+       -1.7,
+       0.1,
+       5.18
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.48,
+       0.1,
+       5.28
+      ],
+      "land": [
+       -1.48,
+       0.1,
+       5.28
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.86,
+       0.1,
+       4.44
+      ],
+      "land": [
+       -1.86,
+       0.1,
+       4.44
+      ],
+      "f": 0
      }
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       -15.8,
-       2.6,
-       3.6
+       -8.6,
+       1.9,
+       4.7
       ],
       "look": [
-       -5.4,
-       1.15,
-       3.8
+       -5.2,
+       0.85,
+       1.4
       ],
-      "fov": 68,
+      "fov": 52,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -12.8,
-       2.2,
-       0.8
+       -7.8,
+       1.75,
+       4.1
       ],
       "look": [
-       -5.4,
-       1.05,
-       0.6
+       -5.15,
+       0.8,
+       1.1
       ],
-      "fov": 60,
+      "fov": 46,
       "ease": "linear"
      }
-    ],
-    "tags": [
-     "exit:hero@0-18",
-     "exit:dog@0-18",
-     "exit:v1@0-18",
-     "exit:v2@0-18",
-     "exit:p1@0-18",
-     "exit:p2@0-18",
-     "exit:golem@0-18"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "hero"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "hero"
-   ]
+   "fit": false
   },
   "25": {
    "set": "village-tree-night",
    "cam": {
     "shot": "medium",
-    "subject": {
-     "at": [
-      -5.0,
-      1.1,
-      3.4
-     ]
-    },
+    "subject": "golem",
     "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
       "shot": "medium",
-      "subject": {
-       "at": [
-        -5.0,
-        1.1,
-        3.4
-       ]
-      },
+      "subject": "golem",
       "start": 0,
-      "end": "@peeked"
+      "end": "@stopped"
      },
      {
-      "shot": "medium",
-      "subject": {
-       "at": [
-        -6.0,
-        1.0,
-        2.4
-       ]
-      },
-      "start": "@peeked",
+      "shot": "closeup",
+      "subject": "golem",
+      "start": "@stopped",
       "end": "end"
      }
     ]
@@ -6438,9 +6286,9 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -2.6,
       0.0,
-      3.0
+      3.45
      ],
      "facing": 30
     },
@@ -6473,54 +6321,139 @@
      ]
     },
     "golem": {
-     "walk": {
-      "via": [
-       [
-        -3.2,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        2.8,
         0.0,
-        7.6
+        6.5
        ],
-       [
-        -3.6,
+       "facing": 60.3,
+       "gait": "walk",
+       "ease": "linear"
+      },
+      {
+       "f": 5,
+       "at": [
+        1.4,
         0.0,
-        6.8
+        7.05
        ],
-       [
-        -3.9,
+       "facing": 68.5,
+       "gait": "walk",
+       "ease": "linear"
+      },
+      {
+       "f": 13,
+       "at": [
+        -0.35,
         0.0,
-        6.2
-       ]
-      ],
-      "start": 0,
-      "speed": 0.06
-     },
-     "facing": 145.0,
-     "look": [
-      -5.2,
-      0.0,
-      0.4
+        6.75
+       ],
+       "facing": 99.7,
+       "gait": "walk",
+       "ease": "linear"
+      },
+      {
+       "f": 18,
+       "at": [
+        -2.6,
+        0.0,
+        5.4
+       ],
+       "facing": 120.9,
+       "gait": "walk",
+       "ease": "linear"
+      },
+      {
+       "f": 21,
+       "at": [
+        -3.5,
+        0.0,
+        4.75
+       ],
+       "facing": 125.8,
+       "gait": "idle"
+      },
+      {
+       "f": "@peeked-8",
+       "at": [
+        -3.5,
+        0.0,
+        4.75
+       ],
+       "facing": 125.8,
+       "gait": "idle"
+      },
+      {
+       "f": "@peeked-4",
+       "at": [
+        -4.15,
+        0.0,
+        4.86
+       ],
+       "facing": 90,
+       "gait": "idle"
+      },
+      {
+       "f": "@peeked",
+       "at": [
+        -4.15,
+        0.0,
+        4.86
+       ],
+       "facing": 166,
+       "look": [
+        -5.2,
+        0.7,
+        0.6
+       ],
+       "gait": "idle"
+      },
+      {
+       "f": "end",
+       "at": [
+        -4.15,
+        0.0,
+        4.86
+       ],
+       "facing": 166,
+       "look": [
+        -5.2,
+        0.7,
+        0.6
+       ],
+       "gait": "idle"
+      }
      ],
      "at": [
-      -3.2,
+      2.8,
       0.0,
-      7.6
-     ]
+      6.5
+     ],
+     "facing": 60.3
     }
    },
    "cut": true,
    "acts": {
     "golem": [
      {
+      "kind": "doubleTake",
+      "f": "@peeked-6",
+      "len": 18
+     },
+     {
       "kind": "headShake",
-      "f": "@peeked+10",
-      "len": 22
+      "f": "@peeked+20",
+      "len": 26
      }
     ],
     "dog": [
      {
       "kind": "headDrop",
       "f": 0,
-      "len": 30
+      "len": 999
      }
     ]
    },
@@ -6533,13 +6466,6 @@
      ],
      "stars": 420
     },
-    "pov": [
-     {
-      "actor": "golem",
-      "f0": 0,
-      "f1": 999
-     }
-    ],
     "tethers": [
      {
       "from": [
@@ -6554,27 +6480,9 @@
      }
     ],
     "tags": [
-     "empty_beat",
      "airborne:hero@0-999",
-     "ignore:golem",
+     "lead:golem",
      "ignore:hero"
-    ],
-    "shake": [
-     {
-      "f": 10,
-      "amp": 0.14,
-      "len": 6
-     },
-     {
-      "f": 28,
-      "amp": 0.14,
-      "len": 6
-     },
-     {
-      "f": "@stopped",
-      "amp": 0.18,
-      "len": 5
-     }
     ],
     "chests": [
      {
@@ -6584,108 +6492,225 @@
        4
       ],
       "facing": "south",
-      "open": 0.85,
+      "open": 0.88,
       "pos": [
        [
         0,
         [
-         -1.5,
+         -1.55,
          0.0,
-         4.7
+         4.72
         ]
        ]
       ]
+     }
+    ],
+    "items": [
+     {
+      "item": "bone",
+      "from": [
+       -1.72,
+       0.56,
+       4.68
+      ],
+      "land": [
+       -1.72,
+       0.56,
+       4.68
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.45,
+       0.62,
+       4.62
+      ],
+      "land": [
+       -1.45,
+       0.62,
+       4.62
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.25,
+       0.5,
+       4.68
+      ],
+      "land": [
+       -1.25,
+       0.5,
+       4.68
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.75,
+       0.1,
+       5.25
+      ],
+      "land": [
+       -1.75,
+       0.1,
+       5.25
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.3,
+       0.1,
+       5.05
+      ],
+      "land": [
+       -1.3,
+       0.1,
+       5.05
+      ],
+      "f": 0
      }
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       -3.3,
-       2.1,
-       7.6
+       -8.4,
+       2.2,
+       7.4
       ],
       "look": [
-       -5.4,
-       1.1,
-       2.8
+       -0.5,
+       1.45,
+       6.6
       ],
-      "fov": 60,
+      "fov": 54,
       "ease": "linear"
      },
      {
-      "f": 14,
+      "f": 5,
       "pos": [
-       -3.4,
-       2.02,
-       7.3
+       -8.6,
+       2.2,
+       7.2
       ],
       "look": [
-       -5.5,
-       1.08,
-       2.6
+       -0.8,
+       1.45,
+       6.8
       ],
-      "fov": 60,
+      "fov": 54,
       "ease": "linear"
      },
      {
-      "f": 28,
+      "f": 13,
       "pos": [
-       -3.5,
-       2.18,
+       -8.5,
+       2.15,
        7.0
       ],
       "look": [
-       -5.6,
-       1.06,
-       2.5
+       -1.6,
+       1.45,
+       6.2
       ],
-      "fov": 58,
+      "fov": 54,
       "ease": "linear"
      },
      {
-      "f": "@stopped",
+      "f": 18,
       "pos": [
+       -8.3,
+       2.1,
+       6.6
+      ],
+      "look": [
+       -2.9,
+       1.45,
+       5.4
+      ],
+      "fov": 52,
+      "ease": "linear"
+     },
+     {
+      "f": 21,
+      "pos": [
+       -8.0,
+       2.05,
+       6.2
+      ],
+      "look": [
        -3.6,
-       2.1,
-       6.8
+       1.45,
+       4.8
       ],
-      "look": [
-       -5.7,
-       1.05,
-       2.4
-      ],
-      "fov": 58,
+      "fov": 52,
       "ease": "linear"
      },
      {
-      "f": "@peeked",
+      "f": 43,
       "pos": [
-       -3.75,
-       2.1,
-       6.5
+       -8.2,
+       2.05,
+       6.1
       ],
       "look": [
-       -6.0,
-       1.02,
-       2.0
+       -4.0,
+       1.4,
+       4.7
       ],
-      "fov": 58,
+      "fov": 52,
+      "ease": "linear"
+     },
+     {
+      "f": 47,
+      "pos": [
+       -8.35,
+       2.05,
+       6.2
+      ],
+      "look": [
+       -4.1,
+       1.38,
+       4.82
+      ],
+      "fov": 52,
+      "ease": "linear"
+     },
+     {
+      "f": 51,
+      "pos": [
+       -8.4,
+       2.05,
+       6.2
+      ],
+      "look": [
+       -4.15,
+       1.35,
+       4.86
+      ],
+      "fov": 52,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -3.9,
-       2.1,
-       6.2
+       -8.45,
+       2.05,
+       6.1
       ],
       "look": [
-       -6.4,
-       1.0,
-       1.6
+       -4.15,
+       1.3,
+       4.86
       ],
-      "fov": 58,
+      "fov": 52,
       "ease": "linear"
      }
     ]
@@ -6693,15 +6718,10 @@
    "compose": {
     "see": [
      {
-      "at": [
-       -5.0,
-       1.1,
-       3.4
-      ],
-      "name": "target",
+      "id": "golem",
       "f": [
        0,
-       "@peeked"
+       "@stopped"
       ]
      }
     ]
@@ -6712,13 +6732,7 @@
    "set": "village-tree-night",
    "cam": {
     "shot": "medium",
-    "subject": {
-     "at": [
-      -5.2,
-      0.9,
-      0.4
-     ]
-    },
+    "subject": "golem",
     "headroom": 0.19,
     "min_d": 3.2
    },
@@ -6733,9 +6747,9 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -2.6,
       0.0,
-      3.0
+      3.45
      ],
      "facing": 30
     },
@@ -6769,15 +6783,15 @@
     },
     "golem": {
      "at": [
-      -3.5,
+      -4.15,
       0.0,
-      0.9
+      4.86
      ],
-     "facing": 120,
+     "facing": 166.8,
      "look": [
       -5.2,
-      0.0,
-      0.4
+      0.7,
+      0.6
      ]
     }
    },
@@ -6786,8 +6800,15 @@
     "golem": [
      {
       "kind": "headShake",
-      "f": 4,
-      "len": 20
+      "f": 1,
+      "len": 15
+     }
+    ],
+    "dog": [
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 999
      }
     ]
    },
@@ -6800,13 +6821,6 @@
      ],
      "stars": 420
     },
-    "pov": [
-     {
-      "actor": "golem",
-      "f0": 0,
-      "f1": 999
-     }
-    ],
     "tethers": [
      {
       "from": [
@@ -6823,8 +6837,13 @@
     "tags": [
      "airborne:hero@0-999",
      "empty_beat",
-     "ignore:golem",
-     "ignore:hero"
+     "lead:golem",
+     "ignore:hero",
+     "ignore:dog",
+     "ignore:v1",
+     "ignore:v2",
+     "ignore:p1",
+     "ignore:p2"
     ],
     "chests": [
      {
@@ -6834,48 +6853,120 @@
        4
       ],
       "facing": "south",
-      "open": 0.85,
+      "open": 0.88,
       "pos": [
        [
         0,
         [
-         -1.5,
+         -1.55,
          0.0,
-         4.7
+         4.72
         ]
        ]
       ]
+     }
+    ],
+    "items": [
+     {
+      "item": "bone",
+      "from": [
+       -1.72,
+       0.56,
+       4.68
+      ],
+      "land": [
+       -1.72,
+       0.56,
+       4.68
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.45,
+       0.62,
+       4.62
+      ],
+      "land": [
+       -1.45,
+       0.62,
+       4.62
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.25,
+       0.5,
+       4.68
+      ],
+      "land": [
+       -1.25,
+       0.5,
+       4.68
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.75,
+       0.1,
+       5.25
+      ],
+      "land": [
+       -1.75,
+       0.1,
+       5.25
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.3,
+       0.1,
+       5.05
+      ],
+      "land": [
+       -1.3,
+       0.1,
+       5.05
+      ],
+      "f": 0
      }
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       -3.4,
-       2.3,
-       0.7
+       -8.8,
+       1.9,
+       5.9
       ],
       "look": [
-       -5.5,
-       1.0,
-       0.2
+       -4.1,
+       1.12,
+       4.8
       ],
-      "fov": 62,
+      "fov": 52,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -3.7,
-       2.2,
-       0.6
+       -8.5,
+       1.84,
+       5.8
       ],
       "look": [
-       -5.3,
-       0.85,
-       0.3
+       -4.09,
+       1.05,
+       4.8
       ],
-      "fov": 58,
+      "fov": 51,
       "ease": "linear"
      }
     ]
@@ -6883,12 +6974,7 @@
    "compose": {
     "see": [
      {
-      "at": [
-       -5.2,
-       0.9,
-       0.4
-      ],
-      "name": "target"
+      "id": "golem"
      }
     ]
    },
@@ -6900,9 +6986,9 @@
     "shot": "high_angle",
     "subject": {
      "at": [
-      -1.5,
+      -1.45,
       0.55,
-      4.7
+      4.75
      ]
     },
     "headroom": 0.19,
@@ -6919,9 +7005,9 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -2.6,
       0.0,
-      3.0
+      3.45
      ],
      "facing": -20
     },
@@ -6955,15 +7041,15 @@
     },
     "golem": {
      "at": [
-      -3.3,
+      -4.15,
       0.0,
-      1.3
+      4.86
      ],
-     "facing": -35,
+     "facing": -92.3,
      "look": [
-      -1.5,
-      0.4,
-      4.7
+      -1.45,
+      0.55,
+      4.75
      ]
     }
    },
@@ -6974,6 +7060,13 @@
       "kind": "nod",
       "f": 10,
       "n": 1
+     }
+    ],
+    "dog": [
+     {
+      "kind": "bounce",
+      "f": 6,
+      "len": 24
      }
     ]
    },
@@ -6986,13 +7079,6 @@
      ],
      "stars": 420
     },
-    "pov": [
-     {
-      "actor": "golem",
-      "f0": 0,
-      "f1": 999
-     }
-    ],
     "tethers": [
      {
       "from": [
@@ -7009,8 +7095,7 @@
     "tags": [
      "airborne:hero@0-999",
      "ignore:hero",
-     "ignore:golem",
-     "ignore:dog"
+     "ignore:golem"
     ],
     "chests": [
      {
@@ -7025,9 +7110,9 @@
        [
         0,
         [
-         -1.5,
+         -1.55,
          0.0,
-         4.7
+         4.72
         ]
        ]
       ]
@@ -7037,42 +7122,14 @@
      {
       "item": "bone",
       "from": [
-       -1.72,
+       -1.92,
        0.56,
        4.68
       ],
       "land": [
-       -1.72,
+       -1.92,
        0.56,
        4.68
-      ],
-      "f": 0
-     },
-     {
-      "item": "bone",
-      "from": [
-       -1.52,
-       0.64,
-       4.62
-      ],
-      "land": [
-       -1.52,
-       0.64,
-       4.62
-      ],
-      "f": 0
-     },
-     {
-      "item": "bone",
-      "from": [
-       -1.32,
-       0.6,
-       4.7
-      ],
-      "land": [
-       -1.32,
-       0.6,
-       4.7
       ],
       "f": 0
      },
@@ -7080,12 +7137,40 @@
       "item": "bone",
       "from": [
        -1.62,
-       0.72,
-       4.58
+       0.68,
+       4.62
       ],
       "land": [
        -1.62,
-       0.72,
+       0.68,
+       4.62
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.36,
+       0.62,
+       4.7
+      ],
+      "land": [
+       -1.36,
+       0.62,
+       4.7
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.74,
+       0.76,
+       4.58
+      ],
+      "land": [
+       -1.74,
+       0.76,
        4.58
       ],
       "f": 0
@@ -7093,13 +7178,13 @@
      {
       "item": "bone",
       "from": [
-       -1.42,
-       0.74,
+       -1.48,
+       0.78,
        4.66
       ],
       "land": [
-       -1.42,
-       0.74,
+       -1.48,
+       0.78,
        4.66
       ],
       "f": 0
@@ -7107,26 +7192,12 @@
      {
       "item": "bone",
       "from": [
-       -1.92,
-       0.12,
-       5.2
-      ],
-      "land": [
-       -1.92,
-       0.12,
-       5.2
-      ],
-      "f": 0
-     },
-     {
-      "item": "bone",
-      "from": [
-       -1.45,
+       -2.1,
        0.12,
        5.3
       ],
       "land": [
-       -1.45,
+       -2.1,
        0.12,
        5.3
       ],
@@ -7135,14 +7206,56 @@
      {
       "item": "bone",
       "from": [
-       -1.18,
+       -1.85,
        0.12,
-       5.0
+       5.48
       ],
       "land": [
-       -1.18,
+       -1.85,
        0.12,
-       5.0
+       5.48
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.55,
+       0.12,
+       5.2
+      ],
+      "land": [
+       -1.55,
+       0.12,
+       5.2
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.3,
+       0.12,
+       5.38
+      ],
+      "land": [
+       -1.3,
+       0.12,
+       5.38
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.1,
+       0.12,
+       5.15
+      ],
+      "land": [
+       -1.1,
+       0.12,
+       5.15
       ],
       "f": 0
      }
@@ -7151,31 +7264,31 @@
      {
       "f": 0,
       "pos": [
-       -3.1,
-       2.1,
-       1.8
+       -0.2,
+       2.4,
+       8.8
       ],
       "look": [
-       -1.4,
+       -1.45,
        0.55,
-       4.7
+       4.75
       ],
-      "fov": 50,
+      "fov": 46,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -2.8,
-       1.95,
-       2.1
+       -0.55,
+       2.25,
+       8.3
       ],
       "look": [
-       -1.4,
-       0.48,
-       4.7
+       -1.45,
+       0.5,
+       4.72
       ],
-      "fov": 48,
+      "fov": 43,
       "ease": "linear"
      }
     ]
@@ -7184,9 +7297,9 @@
     "see": [
      {
       "at": [
-       -1.5,
+       -1.45,
        0.55,
-       4.7
+       4.75
       ],
       "name": "target"
      }
@@ -7213,9 +7326,9 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -2.6,
       0.0,
-      3.0
+      3.45
      ],
      "facing": -35
     },
@@ -7251,29 +7364,29 @@
      "walk": {
       "via": [
        [
-        -3.3,
+        -4.15,
         0.0,
-        1.3
+        4.86
        ],
        [
-        -3.2,
+        -2.8,
+        0.0,
+        6.9
+       ],
+       [
+        2.0,
         0.0,
         7.2
        ],
        [
-        1.4,
+        6.8,
         0.0,
-        7.2
+        6.2
        ],
        [
-        6.4,
+        10.2,
         0.0,
-        6.4
-       ],
-       [
-        10.4,
-        0.0,
-        4.6
+        4.4
        ],
        [
         11.4,
@@ -7281,14 +7394,14 @@
         3.0
        ]
       ],
-      "start": 0,
-      "speed": 0.14
+      "start": 8,
+      "speed": 0.3
      },
-     "facing": -90.0,
+     "facing": -139.4,
      "at": [
-      -3.3,
+      -4.15,
       0.0,
-      1.3
+      4.86
      ]
     }
    },
@@ -7298,17 +7411,17 @@
      {
       "kind": "shrug",
       "f": 2,
-      "len": 20
+      "len": 24
      },
      {
       "kind": "bounce",
-      "f": 22,
-      "len": 46
+      "f": 26,
+      "len": 40
      },
      {
       "kind": "wave",
-      "f": 28,
-      "len": 28
+      "f": 34,
+      "len": 26
      }
     ],
     "v1": [
@@ -7421,7 +7534,8 @@
      }
     ],
     "tags": [
-     "airborne:hero@0-999"
+     "airborne:hero@0-999",
+     "ignore:hero"
     ],
     "chests": [
      {
@@ -7431,48 +7545,227 @@
        4
       ],
       "facing": "south",
-      "open": 0.92,
+      "open": 0.9,
       "pos": [
        [
         0,
         [
-         -1.5,
+         -1.55,
          0.0,
-         4.7
+         4.72
         ]
        ]
       ]
+     }
+    ],
+    "items": [
+     {
+      "item": "bone",
+      "from": [
+       -2.1,
+       0.12,
+       5.3
+      ],
+      "land": [
+       -2.1,
+       0.12,
+       5.3
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.85,
+       0.12,
+       5.48
+      ],
+      "land": [
+       -1.85,
+       0.12,
+       5.48
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -1.55,
+       0.12,
+       5.2
+      ],
+      "land": [
+       -1.55,
+       0.12,
+       5.2
+      ],
+      "f": 0
      }
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       -3.6,
-       3.3,
-       21.8
+       0.12,
+       2.75,
+       15.21
       ],
       "look": [
-       -3.2,
-       1.6,
-       3.2
+       -3.4,
+       1.2,
+       6.72
       ],
-      "fov": 72,
+      "fov": 55,
+      "ease": "linear"
+     },
+     {
+      "f": 8,
+      "pos": [
+       0.12,
+       2.75,
+       15.21
+      ],
+      "look": [
+       -3.4,
+       1.2,
+       6.72
+      ],
+      "fov": 55,
+      "ease": "linear"
+     },
+     {
+      "f": 12,
+      "pos": [
+       0.46,
+       2.75,
+       15.17
+      ],
+      "look": [
+       -2.82,
+       1.2,
+       6.64
+      ],
+      "fov": 55,
+      "ease": "linear"
+     },
+     {
+      "f": 20,
+      "pos": [
+       1.38,
+       2.75,
+       15.06
+      ],
+      "look": [
+       -1.2,
+       1.2,
+       6.44
+      ],
+      "fov": 55,
+      "ease": "linear"
+     },
+     {
+      "f": 28,
+      "pos": [
+       2.58,
+       2.75,
+       14.91
+      ],
+      "look": [
+       0.91,
+       1.2,
+       6.18
+      ],
+      "fov": 55,
+      "ease": "linear"
+     },
+     {
+      "f": 36,
+      "pos": [
+       3.76,
+       2.75,
+       14.77
+      ],
+      "look": [
+       3.0,
+       1.2,
+       5.92
+      ],
+      "fov": 55,
+      "ease": "linear"
+     },
+     {
+      "f": 44,
+      "pos": [
+       4.94,
+       2.75,
+       14.63
+      ],
+      "look": [
+       5.06,
+       1.2,
+       5.66
+      ],
+      "fov": 55,
+      "ease": "linear"
+     },
+     {
+      "f": 52,
+      "pos": [
+       6.06,
+       2.75,
+       14.5
+      ],
+      "look": [
+       7.04,
+       1.2,
+       5.41
+      ],
+      "fov": 55,
+      "ease": "linear"
+     },
+     {
+      "f": 60,
+      "pos": [
+       6.93,
+       2.85,
+       15.83
+      ],
+      "look": [
+       7.93,
+       1.2,
+       5.03
+      ],
+      "fov": 56,
+      "ease": "linear"
+     },
+     {
+      "f": 67,
+      "pos": [
+       7.8,
+       2.95,
+       17.3
+      ],
+      "look": [
+       8.75,
+       1.2,
+       4.6
+      ],
+      "fov": 58,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       6.8,
-       3.3,
-       21.8
+       7.8,
+       2.95,
+       17.3
       ],
       "look": [
-       6.8,
-       1.6,
-       3.2
+       8.75,
+       1.2,
+       4.6
       ],
-      "fov": 72,
+      "fov": 58,
       "ease": "linear"
      }
     ]
@@ -7484,9 +7777,7 @@
      }
     ]
    },
-   "frame": [
-    "golem"
-   ]
+   "fit": false
   },
   "29": {
    "set": "village-tree-night",
@@ -7494,8 +7785,7 @@
     "shot": "low_angle",
     "subject": "hero",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -7508,9 +7798,9 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -2.6,
       0.0,
-      3.0
+      3.45
      ],
      "facing": -35
     },
@@ -7551,6 +7841,7 @@
      "facing": 40
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
@@ -7601,8 +7892,7 @@
      "exit:v2@0-end",
      "exit:p1@0-end",
      "exit:p2@0-end",
-     "exit:golem@0-end",
-     "exit:hero@0-18"
+     "exit:golem@0-end"
     ],
     "chests": [
      {
@@ -7661,27 +7951,19 @@
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "hero"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "hero"
-   ]
+   "fit": false
   },
   "30": {
    "set": "village-tree-night",
    "cam": {
     "shot": "three_quarter",
-    "subject": "two:hero,dog",
+    "subject": "hero",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -7693,54 +7975,120 @@
         5.0,
         2.5
        ],
-       "facing": -30
+       "facing": -62,
+       "ease": "linear"
       },
       {
-       "f": 6,
+       "f": 4,
        "at": [
-        -4.2,
-        5.55,
-        3.6
+        -3.65,
+        5.6,
+        2.95
        ],
-       "facing": -30
+       "facing": -62,
+       "ease": "linear"
       },
       {
-       "f": 12,
+       "f": 8,
        "at": [
-        -3.7,
-        5.1,
+        -2.55,
+        5.65,
+        3.55
+       ],
+       "facing": -60,
+       "ease": "linear"
+      },
+      {
+       "f": 11,
+       "at": [
+        -1.35,
+        5.35,
+        4.25
+       ],
+       "facing": -58,
+       "ease": "linear"
+      },
+      {
+       "f": 13,
+       "at": [
+        -0.6,
+        4.4,
+        4.75
+       ],
+       "facing": -30,
+       "ease": "linear"
+      },
+      {
+       "f": 15,
+       "at": [
+        -0.55,
+        2.4,
         5.3
        ],
-       "facing": -32
+       "facing": 25,
+       "ease": "linear"
       },
       {
-       "f": 18,
+       "f": 17,
        "at": [
-        -3.2,
-        2.6,
-        5.4
+        -0.8,
+        0.0,
+        5.45
        ],
-       "facing": -35
+       "facing": 92,
+       "ease": "linear"
+      },
+      {
+       "f": 20,
+       "at": [
+        -1.0,
+        0.0,
+        5.7
+       ],
+       "facing": 75,
+       "ease": "linear"
+      },
+      {
+       "f": 22,
+       "at": [
+        -2.3,
+        0.0,
+        5.2
+       ],
+       "facing": 155,
+       "ease": "linear"
       },
       {
        "f": 24,
        "at": [
-        -3.2,
+        -2.1,
         0.0,
-        4.2
+        4.3
        ],
-       "facing": -161.6,
-       "look": "dog"
+       "facing": 150,
+       "ease": "linear"
+      },
+      {
+       "f": 26,
+       "at": [
+        -2.1,
+        0.0,
+        4.3
+       ],
+       "facing": -165.4,
+       "look": "dog",
+       "gait": "idle"
       },
       {
        "f": "end",
        "at": [
-        -3.2,
+        -2.1,
         0.0,
-        4.2
+        4.3
        ],
-       "facing": -161.6,
-       "look": "dog"
+       "facing": -165.4,
+       "look": "dog",
+       "gait": "idle"
       }
      ],
      "at": [
@@ -7748,15 +8096,15 @@
       5.0,
       2.5
      ],
-     "facing": -30
+     "facing": -62
     },
     "dog": {
      "at": [
-      -2.8,
+      -1.8,
       0.0,
-      3.0
+      3.15
      ],
-     "facing": 40,
+     "facing": 14.6,
      "look": "hero"
     },
     "v1": {
@@ -7796,6 +8144,7 @@
      "facing": 40
     }
    },
+   "cut": true,
    "props": [
     {
      "id": "bone-two",
@@ -7807,30 +8156,30 @@
     "hero": [
      {
       "kind": "armsUp",
-      "f": 4,
-      "len": 16
-     },
-     {
-      "kind": "duck",
-      "f": 23,
-      "len": 8
+      "f": 3,
+      "len": 14
      },
      {
       "kind": "reach",
-      "f": "@tossed",
+      "f": 26,
       "len": 18,
       "target": [
-       -2.8,
-       0.0,
-       3.0
+       -1.85,
+       0.45,
+       3.35
       ]
      }
     ],
     "dog": [
      {
       "kind": "bounce",
-      "f": "@tossed",
+      "f": 28,
       "len": 22
+     },
+     {
+      "kind": "lookUp",
+      "f": 26,
+      "len": 20
      }
     ],
     "v1": [
@@ -7885,27 +8234,25 @@
      }
     ],
     "tags": [
-     "airborne:hero@0-24",
-     "exit:hero@0-18",
-     "exit:dog@0-18",
-     "exit:v1@0-18",
-     "exit:v2@0-18",
-     "exit:p1@0-18",
-     "exit:p2@0-18",
-     "exit:golem@0-18"
+     "airborne:hero@0-17",
+     "lead:hero",
+     "frame:hero",
+     "frame:dog",
+     "exit:dog@0-end",
+     "exit:v1@0-end",
+     "exit:v2@0-end",
+     "exit:p1@0-end",
+     "exit:p2@0-end",
+     "exit:golem@0-end"
     ],
     "held": {
      "hero": [
       {
        "f": 0,
-       "item": null
-      },
-      {
-       "f": 28,
        "item": "bone-two"
       },
       {
-       "f": "@tossed",
+       "f": 28,
        "item": null
       }
      ]
@@ -7935,26 +8282,25 @@
      {
       "item": "bone",
       "from": [
-       -3.0,
-       1.0,
-       4.0
+       -2.05,
+       0.95,
+       4.2
       ],
       "land": [
-       -2.8,
+       -1.95,
        0.12,
-       3.1
+       3.45
       ],
-      "f": "@tossed",
-      "toss": 1
+      "f": 28
      }
     ],
     "bursts": [
      {
-      "f": 24,
+      "f": 17,
       "at": [
-       -3.2,
+       -0.8,
        0.15,
-       4.2
+       5.45
       ],
       "colors": [
        "#a0805a",
@@ -7962,37 +8308,141 @@
       ],
       "n": 10,
       "speed": 1.6
+     },
+     {
+      "f": 40,
+      "at": [
+       -1.95,
+       0.45,
+       3.35
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff"
+      ],
+      "n": 8,
+      "speed": 1.3
      }
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       -1.2,
-       3.3,
-       14.6
+       -0.5,
+       6.0,
+       -0.8
       ],
       "look": [
-       -3.5,
-       2.9,
-       3.2
+       -4.2,
+       5.7,
+       2.6
       ],
-      "fov": 62,
+      "fov": 46,
+      "ease": "linear"
+     },
+     {
+      "f": 8,
+      "pos": [
+       -0.75,
+       4.3,
+       -1.9
+      ],
+      "look": [
+       -2.6,
+       5.8,
+       3.6
+      ],
+      "fov": 48,
+      "ease": "linear"
+     },
+     {
+      "f": 11,
+      "pos": [
+       -0.7,
+       4.4,
+       -2.6
+      ],
+      "look": [
+       -1.5,
+       3.5,
+       4.1
+      ],
+      "fov": 74,
+      "ease": "linear"
+     },
+     {
+      "f": 13,
+      "pos": [
+       -0.7,
+       4.0,
+       -2.6
+      ],
+      "look": [
+       -1.0,
+       2.9,
+       4.5
+      ],
+      "fov": 76,
+      "ease": "linear"
+     },
+     {
+      "f": 15,
+      "pos": [
+       -0.75,
+       3.4,
+       -2.4
+      ],
+      "look": [
+       -1.0,
+       2.0,
+       4.8
+      ],
+      "fov": 68,
+      "ease": "linear"
+     },
+     {
+      "f": 17,
+      "pos": [
+       -0.8,
+       2.7,
+       -1.8
+      ],
+      "look": [
+       -1.2,
+       1.1,
+       4.8
+      ],
+      "fov": 56,
+      "ease": "linear"
+     },
+     {
+      "f": 24,
+      "pos": [
+       -0.8,
+       2.0,
+       -1.0
+      ],
+      "look": [
+       -2.0,
+       0.7,
+       4.1
+      ],
+      "fov": 50,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -1.2,
-       2.0,
-       10.0
+       -0.85,
+       1.9,
+       -0.8
       ],
       "look": [
-       -3.0,
-       1.0,
-       3.6
+       -1.95,
+       0.7,
+       3.9
       ],
-      "fov": 54,
+      "fov": 48,
       "ease": "linear"
      }
     ]
@@ -8000,26 +8450,11 @@
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "dog",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "hero"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "hero",
-    "dog"
-   ]
+   "fit": false
   },
   "31": {
    "set": "village-tree-night",
@@ -8032,20 +8467,24 @@
    "figs": {
     "hero": {
      "at": [
-      -2.1,
+      -2.15,
       0.0,
-      4.3
+      4.35
      ],
-     "facing": 151.7,
-     "look": "dog"
+     "facing": 140.2,
+     "look": [
+      -2.9,
+      0.7,
+      3.45
+     ]
     },
     "dog": {
      "at": [
-      -2.8,
+      -1.8,
       0.0,
-      3.0
+      3.15
      ],
-     "facing": -35,
+     "facing": 16.3,
      "look": "hero"
     },
     "v1": {
@@ -8089,18 +8528,23 @@
    "acts": {
     "hero": [
      {
+      "kind": "lift",
+      "f": 0,
+      "len": 26
+     },
+     {
       "kind": "reach",
-      "f": 4,
-      "len": 30,
+      "f": 6,
+      "len": 26,
       "target": [
        -2.8,
-       0.0,
-       3.0
+       0.7,
+       3.55
       ]
      },
      {
       "kind": "expr",
-      "f": 6,
+      "f": 2,
       "expr": "happy"
      }
     ],
@@ -8150,48 +8594,48 @@
       "open": [
        [
         0,
-        0.9
+        0.92
        ],
        [
-        6,
+        5,
         1.0
        ],
        [
         "end",
-        0.95
+        0.92
        ]
       ],
       "pos": [
        [
         0,
         [
-         -1.5,
+         -1.55,
          0.0,
-         4.7
+         4.72
         ]
        ],
        [
-        8,
+        5,
         [
-         -2.42,
-         0.92,
-         3.68
+         -2.58,
+         0.95,
+         3.82
         ]
        ],
        [
-        30,
+        26,
         [
-         -2.42,
-         0.92,
-         3.68
+         -2.58,
+         0.95,
+         3.82
         ]
        ],
        [
         "end",
         [
-         -1.5,
+         -1.55,
          0.0,
-         4.7
+         4.72
         ]
        ]
       ],
@@ -8205,7 +8649,7 @@
         ]
        ],
        [
-        10,
+        5,
         [
          -78,
          0,
@@ -8213,7 +8657,7 @@
         ]
        ],
        [
-        28,
+        26,
         [
          -78,
          0,
@@ -8236,146 +8680,137 @@
      {
       "item": "bone",
       "from": [
-       -2.05,
-       1.05,
+       -2.9,
+       0.12,
+       3.42
+      ],
+      "land": [
+       -2.9,
+       0.12,
+       3.42
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -3.02,
+       0.12,
+       3.58
+      ],
+      "land": [
+       -3.02,
+       0.12,
+       3.58
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -2.62,
+       0.88,
+       3.68
+      ],
+      "land": [
+       -2.72,
+       0.1,
+       3.2
+      ],
+      "f": 4
+     },
+     {
+      "item": "bone",
+      "from": [
+       -2.64,
+       0.9,
        3.7
       ],
       "land": [
-       -2.85,
-       0.1,
-       3.15
-      ],
-      "f": 8,
-      "toss": 1
-     },
-     {
-      "item": "bone",
-      "from": [
-       -2.0,
-       1.1,
-       3.65
-      ],
-      "land": [
-       -2.65,
+       -2.9,
        0.12,
-       2.95
+       3.08
       ],
-      "f": 11,
-      "toss": 1
+      "f": 6
      },
      {
       "item": "bone",
       "from": [
-       -2.05,
-       1.08,
-       3.75
+       -2.6,
+       0.92,
+       3.72
       ],
       "land": [
        -3.1,
        0.1,
-       3.05
+       3.28
       ],
-      "f": 14,
-      "toss": 1
+      "f": 8
      },
      {
       "item": "bone",
       "from": [
-       -2.02,
-       1.05,
-       3.7
+       -2.66,
+       0.89,
+       3.68
       ],
       "land": [
        -2.55,
        0.12,
-       3.3
+       3.36
       ],
-      "f": 17,
-      "toss": 1
+      "f": 10
      },
      {
       "item": "bone",
       "from": [
-       -2.06,
-       1.12,
-       3.68
-      ],
-      "land": [
-       -2.95,
-       0.18,
-       3.1
-      ],
-      "f": 20,
-      "toss": 1
-     },
-     {
-      "item": "bone",
-      "from": [
-       -2.04,
-       1.06,
+       -2.62,
+       0.91,
        3.72
       ],
       "land": [
-       -2.7,
-       0.22,
-       3.2
+       -2.98,
+       0.16,
+       3.5
       ],
-      "f": 23,
-      "toss": 1
+      "f": 12
      },
      {
       "item": "bone",
       "from": [
-       -2.05,
-       1.1,
+       -2.64,
+       0.9,
        3.7
       ],
       "land": [
-       -3.25,
+       -3.28,
        0.1,
-       3.25
+       3.6
       ],
-      "f": 26,
-      "toss": 1
+      "f": 14
      },
      {
       "item": "bone",
       "from": [
-       -2.02,
-       1.08,
+       -2.6,
+       0.92,
        3.68
       ],
       "land": [
-       -2.45,
-       0.1,
-       2.85
-      ],
-      "f": 29,
-      "toss": 1
-     },
-     {
-      "item": "bone",
-      "from": [
-       -2.04,
-       1.06,
-       3.7
-      ],
-      "land": [
-       -2.8,
-       0.26,
+       -2.48,
+       0.12,
        3.05
       ],
-      "f": 32,
-      "toss": 1
+      "f": 16
      }
     ],
     "bursts": [
      {
-      "f": 18,
+      "f": 12,
       "at": [
-       -2.8,
-       0.7,
-       3.1
+       -2.9,
+       0.55,
+       3.5
       ],
       "colors": [
        "#ffffff",
@@ -8390,14 +8825,14 @@
      {
       "f": 0,
       "pos": [
-       -4.2,
-       2.2,
-       9.8
+       -5.8,
+       2.0,
+       5.9
       ],
       "look": [
-       -2.4,
-       0.9,
-       3.6
+       -2.28,
+       0.68,
+       4.15
       ],
       "fov": 54,
       "ease": "linear"
@@ -8405,14 +8840,14 @@
      {
       "f": "end",
       "pos": [
-       -3.6,
-       1.95,
-       9.0
+       -5.2,
+       1.88,
+       5.3
       ],
       "look": [
-       -2.45,
-       0.88,
-       3.6
+       -2.22,
+       0.62,
+       4.05
       ],
       "fov": 50,
       "ease": "linear"
@@ -8429,10 +8864,7 @@
      }
     ]
    },
-   "frame": [
-    "hero",
-    "dog"
-   ]
+   "fit": false
   },
   "32": {
    "set": "village-tree-night",
@@ -8440,9 +8872,9 @@
     "shot": "closeup",
     "subject": {
      "at": [
-      -3.9,
-      0.85,
-      2.75
+      -3.35,
+      0.8,
+      2.8
      ]
     },
     "headroom": 0.19,
@@ -8459,11 +8891,12 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -1.8,
       0.0,
-      3.0
+      3.15
      ],
-     "facing": 20
+     "facing": 16,
+     "look": "hero"
     },
     "v1": {
      "at": [
@@ -8558,43 +8991,101 @@
        [
         0,
         [
-         -1.5,
+         -1.55,
          0.0,
-         4.7
+         4.72
         ]
        ]
       ]
+     }
+    ],
+    "items": [
+     {
+      "item": "bone",
+      "from": [
+       -2.85,
+       0.12,
+       3.15
+      ],
+      "land": [
+       -2.85,
+       0.12,
+       3.15
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -2.55,
+       0.12,
+       3.3
+      ],
+      "land": [
+       -2.55,
+       0.12,
+       3.3
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -2.95,
+       0.18,
+       3.1
+      ],
+      "land": [
+       -2.95,
+       0.18,
+       3.1
+      ],
+      "f": 0
+     },
+     {
+      "item": "bone",
+      "from": [
+       -2.7,
+       0.22,
+       3.2
+      ],
+      "land": [
+       -2.7,
+       0.22,
+       3.2
+      ],
+      "f": 0
      }
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       -2.4,
-       1.5,
-       4.2
+       -1.0,
+       1.7,
+       6.4
       ],
       "look": [
-       -4.3,
-       0.85,
-       2.55
+       -3.35,
+       0.8,
+       2.8
       ],
-      "fov": 42,
+      "fov": 56,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -2.5,
-       1.45,
-       4.1
+       -1.05,
+       1.68,
+       6.2
       ],
       "look": [
-       -4.3,
-       0.85,
-       2.55
+       -3.35,
+       0.8,
+       2.8
       ],
-      "fov": 40,
+      "fov": 54,
       "ease": "linear"
      }
     ]
@@ -8603,9 +9094,9 @@
     "see": [
      {
       "at": [
-       -3.9,
-       0.85,
-       2.75
+       -3.35,
+       0.8,
+       2.8
       ],
       "name": "target"
      }
@@ -8632,9 +9123,9 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -1.8,
       0.0,
-      3.0
+      3.15
      ],
      "facing": -30,
      "look": "hero"
@@ -8778,31 +9269,31 @@
      {
       "f": 0,
       "pos": [
-       -2.1,
-       1.5,
-       4.2
+       -2.25,
+       1.62,
+       4.45
       ],
       "look": [
-       -2.8,
-       0.72,
-       3.0
+       -1.8,
+       0.5,
+       3.15
       ],
-      "fov": 46,
+      "fov": 50,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
        -2.2,
-       1.45,
-       4.0
+       1.58,
+       4.3
       ],
       "look": [
-       -2.8,
-       0.7,
-       3.0
+       -1.8,
+       0.48,
+       3.15
       ],
-      "fov": 42,
+      "fov": 46,
       "ease": "linear"
      }
     ]
@@ -8814,9 +9305,7 @@
      }
     ]
    },
-   "frame": [
-    "dog"
-   ]
+   "fit": false
   },
   "34": {
    "set": "village-party-night",
@@ -8844,9 +9333,9 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -1.8,
       0.0,
-      3.0
+      3.15
      ],
      "facing": 0
     },
@@ -9111,11 +9600,6 @@
      }
     ]
    },
-   "frame": [
-    "v1",
-    "p1",
-    "p2"
-   ],
    "fit": false
   },
   "35": {
@@ -9164,11 +9648,11 @@
         0.0,
         4.3
        ],
-       "facing": 135,
+       "facing": -165.4,
        "look": [
-        -2.8,
-        0.72,
-        3.0
+        -1.8,
+        0.55,
+        3.15
        ],
        "ease": "linear"
       },
@@ -9179,11 +9663,11 @@
         0.0,
         4.3
        ],
-       "facing": 135,
+       "facing": -165.4,
        "look": [
-        -2.8,
-        0.72,
-        3.0
+        -1.8,
+        0.55,
+        3.15
        ]
       }
      ],
@@ -9196,11 +9680,11 @@
     },
     "dog": {
      "at": [
-      -2.8,
+      -1.8,
       0.0,
-      3.0
+      3.15
      ],
-     "facing": -30,
+     "facing": 14.6,
      "look": "hero"
     },
     "v1": {
@@ -9315,25 +9799,25 @@
       ],
       "look": [
        -2.1,
-       1.45,
+       1.35,
        4.3
       ],
-      "fov": 44,
+      "fov": 46,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -4.2,
-       1.78,
-       7.0
+       -4.35,
+       1.8,
+       7.15
       ],
       "look": [
        -2.1,
-       1.45,
+       1.2,
        4.3
       ],
-      "fov": 40,
+      "fov": 48,
       "ease": "linear"
      }
     ],
@@ -9353,9 +9837,7 @@
      }
     ]
    },
-   "frame": [
-    "hero"
-   ]
+   "fit": false
   },
   "36": {
    "set": "village-dawn-sleep",
@@ -9454,47 +9936,37 @@
     ],
     "p1": [
      {
-      "kind": "bed",
+      "kind": "sit",
       "f": -10,
-      "ein": 0,
-      "target": [
-       5.3,
-       0.0,
-       1.5
-      ],
-      "to": [
-       6.5,
-       0.0,
-       1.5
-      ]
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": -10,
+      "len": 999
      }
     ],
     "p2": [
      {
-      "kind": "bed",
+      "kind": "sit",
       "f": -10,
-      "ein": 0,
-      "target": [
-       7.5,
-       0.0,
-       1.5
-      ],
-      "to": [
-       8.7,
-       0.0,
-       1.5
-      ]
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": -10,
+      "len": 999
      }
     ],
     "golem": [
      {
       "kind": "sit",
-      "f": 0,
+      "f": -10,
       "len": 999
      },
      {
       "kind": "headDrop",
-      "f": 0,
+      "f": -10,
       "len": 999
      }
     ]
@@ -9504,31 +9976,31 @@
      {
       "f": 0,
       "pos": [
-       7.8,
+       8.0,
        3.8,
-       17.8
+       19.0
       ],
       "look": [
-       7.8,
-       1.3,
-       2.6
+       8.45,
+       1.25,
+       2.9
       ],
-      "fov": 62,
+      "fov": 64,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       7.8,
-       3.4,
-       16.4
+       8.0,
+       3.5,
+       18.0
       ],
       "look": [
-       7.8,
-       1.2,
-       2.6
+       8.45,
+       1.15,
+       2.9
       ],
-      "fov": 58,
+      "fov": 60,
       "ease": "linear"
      }
     ]
@@ -9552,13 +10024,6 @@
      }
     ]
    },
-   "frame": [
-    "v1",
-    "v2",
-    "p1",
-    "p2",
-    "golem"
-   ],
    "fit": false
   },
   "37": {
@@ -9573,8 +10038,7 @@
      ]
     },
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "v1": {
@@ -9614,6 +10078,7 @@
      "facing": 15
     }
    },
+   "cut": true,
    "acts": {
     "v1": [
      {
@@ -9651,47 +10116,37 @@
     ],
     "p1": [
      {
-      "kind": "bed",
+      "kind": "sit",
       "f": -10,
-      "ein": 0,
-      "target": [
-       5.3,
-       0.0,
-       1.5
-      ],
-      "to": [
-       6.5,
-       0.0,
-       1.5
-      ]
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": -10,
+      "len": 999
      }
     ],
     "p2": [
      {
-      "kind": "bed",
+      "kind": "sit",
       "f": -10,
-      "ein": 0,
-      "target": [
-       7.5,
-       0.0,
-       1.5
-      ],
-      "to": [
-       8.7,
-       0.0,
-       1.5
-      ]
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": -10,
+      "len": 999
      }
     ],
     "golem": [
      {
       "kind": "sit",
-      "f": 0,
+      "f": -10,
       "len": 999
      },
      {
       "kind": "headDrop",
-      "f": 0,
+      "f": -10,
       "len": 999
      }
     ]
@@ -9703,12 +10158,24 @@
      "ignore:v2",
      "ignore:p1",
      "ignore:p2",
-     "ignore:golem",
-     "exit:v1@0-18",
-     "exit:v2@0-18",
-     "exit:p1@0-18",
-     "exit:p2@0-18",
-     "exit:golem@0-18"
+     "ignore:golem"
+    ],
+    "tethers": [
+     {
+      "from": [
+       -4.5,
+       0.9,
+       3.1
+      ],
+      "to": [
+       -4.5,
+       0.35,
+       3.5
+      ],
+      "yOffset": 0.0,
+      "links": 10,
+      "color": "#8e98aa"
+     }
     ],
     "cam": [
      {
@@ -9751,14 +10218,9 @@
        1.0,
        3.15
       ],
-      "name": "target",
-      "f": [
-       8,
-       "end"
-      ]
+      "name": "target"
      }
-    ],
-    "open": false
+    ]
    },
    "fit": false
   },
@@ -9774,8 +10236,7 @@
      ]
     },
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "v1": {
@@ -9815,6 +10276,7 @@
      "facing": 15
     }
    },
+   "cut": true,
    "acts": {
     "v1": [
      {
@@ -9852,47 +10314,37 @@
     ],
     "p1": [
      {
-      "kind": "bed",
+      "kind": "sit",
       "f": -10,
-      "ein": 0,
-      "target": [
-       5.3,
-       0.0,
-       1.5
-      ],
-      "to": [
-       6.5,
-       0.0,
-       1.5
-      ]
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": -10,
+      "len": 999
      }
     ],
     "p2": [
      {
-      "kind": "bed",
+      "kind": "sit",
       "f": -10,
-      "ein": 0,
-      "target": [
-       7.5,
-       0.0,
-       1.5
-      ],
-      "to": [
-       8.7,
-       0.0,
-       1.5
-      ]
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": -10,
+      "len": 999
      }
     ],
     "golem": [
      {
       "kind": "sit",
-      "f": 0,
+      "f": -10,
       "len": 999
      },
      {
       "kind": "headDrop",
-      "f": 0,
+      "f": -10,
       "len": 999
      }
     ]
@@ -9904,12 +10356,7 @@
      "ignore:v2",
      "ignore:p1",
      "ignore:p2",
-     "ignore:golem",
-     "exit:v1@0-18",
-     "exit:v2@0-18",
-     "exit:p1@0-18",
-     "exit:p2@0-18",
-     "exit:golem@0-18"
+     "ignore:golem"
     ],
     "items": [
      {
@@ -9924,8 +10371,7 @@
        0.08,
        3.45
       ],
-      "f": "@gone",
-      "toss": 1
+      "f": "@gone"
      }
     ],
     "tethers": [
@@ -9996,14 +10442,9 @@
        0.9,
        3.15
       ],
-      "name": "target",
-      "f": [
-       8,
-       "end"
-      ]
+      "name": "target"
      }
-    ],
-    "open": false
+    ]
    },
    "fit": false
   },
@@ -10018,28 +10459,28 @@
    "figs": {
     "dog": {
      "at": [
-      2.5,
+      1.35,
       0.0,
-      0.8
+      0.95
      ],
      "facing": 0,
      "look": [
-      2.5,
+      1.35,
       0.0,
-      1.55
+      1.6
      ]
     },
     "hero": {
      "at": [
-      -0.35,
+      0.05,
       0.0,
-      0.25
+      1.25
      ],
-     "facing": 25,
+     "facing": -103.0,
      "look": [
-      2.5,
+      1.35,
       0.0,
-      0.8
+      0.95
      ]
     }
    },
@@ -10052,9 +10493,9 @@
       "n": 4
      },
      {
-      "kind": "bounce",
+      "kind": "expr",
       "f": 0,
-      "len": 40
+      "expr": "happy"
      }
     ],
     "hero": [
@@ -10082,9 +10523,9 @@
        {
         "f": 0,
         "at": [
-         2.5,
+         1.35,
          0.0,
-         1.55
+         1.6
         ],
         "facing": 0.0
        }
@@ -10172,32 +10613,35 @@
       "shadow": true
      }
     ],
+    "tags": [
+     "lead:dog"
+    ],
     "items": [
      {
       "item": "bone",
       "from": [
-       2.42,
-       0.25,
-       1.52
+       1.22,
+       0.12,
+       1.48
       ],
       "land": [
-       2.42,
-       0.25,
-       1.52
+       1.22,
+       0.12,
+       1.48
       ],
       "f": 0
      },
      {
       "item": "bone",
       "from": [
-       2.58,
-       0.28,
-       1.58
+       1.5,
+       0.12,
+       1.72
       ],
       "land": [
-       2.58,
-       0.28,
-       1.58
+       1.5,
+       0.12,
+       1.72
       ],
       "f": 0
      }
@@ -10206,31 +10650,31 @@
      {
       "f": 0,
       "pos": [
-       2.4,
-       1.45,
-       5.4
+       0.9,
+       1.55,
+       6.3
       ],
       "look": [
-       2.45,
-       0.55,
-       1.1
+       0.7,
+       0.62,
+       1.2
       ],
-      "fov": 46,
+      "fov": 50,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       2.1,
-       1.45,
-       5.4
+       0.85,
+       1.5,
+       6.05
       ],
       "look": [
-       2.1,
-       0.65,
-       1.0
+       0.68,
+       0.6,
+       1.2
       ],
-      "fov": 46,
+      "fov": 50,
       "ease": "linear"
      }
     ]
@@ -10242,9 +10686,7 @@
      }
     ]
    },
-   "frame": [
-    "dog"
-   ]
+   "fit": false
   },
   "40": {
    "set": "cave-room-home",
@@ -10252,37 +10694,37 @@
     "shot": "medium",
     "subject": "hero",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "dog": {
      "at": [
-      2.5,
+      1.35,
       0.0,
-      0.8
+      0.95
      ],
      "facing": 0,
      "look": [
-      2.5,
+      1.35,
       0.0,
-      1.55
+      1.6
      ]
     },
     "hero": {
      "at": [
-      -0.35,
+      0.05,
       0.0,
-      0.25
+      1.25
      ],
-     "facing": 25,
+     "facing": -103.0,
      "look": [
-      2.5,
+      1.35,
       0.0,
-      0.8
+      0.95
      ]
     }
    },
+   "cut": true,
    "acts": {
     "dog": [
      {
@@ -10291,9 +10733,9 @@
       "n": 3
      },
      {
-      "kind": "bounce",
+      "kind": "expr",
       "f": 0,
-      "len": 40
+      "expr": "happy"
      }
     ],
     "hero": [
@@ -10321,9 +10763,9 @@
        {
         "f": 0,
         "at": [
-         2.5,
+         1.35,
          0.0,
-         1.55
+         1.6
         ],
         "facing": 0.0
        }
@@ -10419,32 +10861,35 @@
       }
      ]
     },
+    "tags": [
+     "lead:hero"
+    ],
     "items": [
      {
       "item": "bone",
       "from": [
-       2.42,
-       0.25,
-       1.52
+       1.22,
+       0.12,
+       1.48
       ],
       "land": [
-       2.42,
-       0.25,
-       1.52
+       1.22,
+       0.12,
+       1.48
       ],
       "f": 0
      },
      {
       "item": "bone",
       "from": [
-       2.58,
-       0.28,
-       1.58
+       1.5,
+       0.12,
+       1.72
       ],
       "land": [
-       2.58,
-       0.28,
-       1.58
+       1.5,
+       0.12,
+       1.72
       ],
       "f": 0
      }
@@ -10467,69 +10912,43 @@
      {
       "f": 0,
       "pos": [
-       2.1,
-       1.45,
-       5.4
+       0.35,
+       1.78,
+       6.7
       ],
       "look": [
-       2.1,
        0.65,
+       0.72,
        1.0
       ],
-      "fov": 46,
-      "ease": "linear"
-     },
-     {
-      "f": 26,
-      "pos": [
-       -0.6,
-       1.65,
-       5.4
-      ],
-      "look": [
-       -1.1,
-       0.95,
-       0.15
-      ],
-      "fov": 54,
+      "fov": 62,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       -0.6,
-       1.58,
-       5.0
+       0.35,
+       1.62,
+       5.9
       ],
       "look": [
-       -1.1,
-       0.95,
-       0.15
+       0.65,
+       0.7,
+       1.0
       ],
-      "fov": 52,
+      "fov": 58,
       "ease": "linear"
      }
-    ],
-    "tags": [
-     "exit:dog@0-18",
-     "exit:hero@0-18"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "hero"
      }
-    ],
-    "open": false
+    ]
    },
-   "frame": [
-    "hero"
-   ]
+   "fit": false
   }
  }
 }

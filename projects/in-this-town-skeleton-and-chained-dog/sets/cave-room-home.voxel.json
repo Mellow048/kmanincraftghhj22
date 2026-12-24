@@ -5723,28 +5723,10 @@
       "op": "block",
       "at": [
         -3,
-        0,
-        0
-      ],
-      "block": "oak_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
         1,
         -5
       ],
       "block": "deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        1,
-        0
-      ],
-      "block": "lantern"
     },
     {
       "op": "block",
@@ -6383,22 +6365,643 @@
         1,
         0
       ],
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        2,
+        -5
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        3,
+        -5
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        4,
+        -5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        -5
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        -4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        -3
+      ],
+      "block": "andesite"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        -2
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        -1
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        0
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        1
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        2
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        4
+      ],
+      "block": "andesite"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        5
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        6
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
+        7
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -8
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -7
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -6
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        0
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        6
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        7
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        8
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        9
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        10
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        11
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        12
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -12
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -11
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -10
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -9
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -8
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -7
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -6
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -5
+      ],
+      "block": "gravel"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -4
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -3
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -2
+      ],
+      "block": "cobbled_deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -1
+      ],
+      "block": "andesite"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        0
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        1
+      ],
+      "block": "gravel"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        2
+      ],
+      "block": "mossy_cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        3
+      ],
+      "block": "mossy_cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        4
+      ],
+      "block": "mossy_cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        5
+      ],
+      "block": "mossy_cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        6
+      ],
+      "block": "andesite"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        7
+      ],
+      "block": "gravel"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        8
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        9
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        10
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        11
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        12
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        13
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        14
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        15
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        16
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        0,
+        -5
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        0,
+        0
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        1,
+        -5
+      ],
+      "block": "cobbled_deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        1,
+        0
+      ],
       "block": "cake"
     },
     {
       "op": "block",
       "at": [
-        -2,
+        -1,
         2,
-        -5
-      ],
-      "block": "deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        3,
         -5
       ],
       "block": "stone"
@@ -6406,623 +7009,20 @@
     {
       "op": "block",
       "at": [
-        -2,
+        -1,
+        3,
+        -5
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
         3,
         -1
       ],
       "block": "lantern_hang"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        4,
-        -5
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        -5
-      ],
-      "block": "deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        -4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        -3
-      ],
-      "block": "andesite"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        -2
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        -1
-      ],
-      "block": "deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        0
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        1
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        2
-      ],
-      "block": "deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        4
-      ],
-      "block": "andesite"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        5
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        6
-      ],
-      "block": "deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        5,
-        7
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -8
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -7
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -6
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -5
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        0
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        5
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        6
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        7
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        8
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        9
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        10
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        11
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        12
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -12
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -11
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -10
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -9
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -8
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -7
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -6
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -5
-      ],
-      "block": "gravel"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -4
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -3
-      ],
-      "block": "deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -2
-      ],
-      "block": "cobbled_deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -1
-      ],
-      "block": "andesite"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        0
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        1
-      ],
-      "block": "gravel"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        2
-      ],
-      "block": "mossy_cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        3
-      ],
-      "block": "mossy_cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        4
-      ],
-      "block": "mossy_cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        5
-      ],
-      "block": "mossy_cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        6
-      ],
-      "block": "andesite"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        7
-      ],
-      "block": "gravel"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        8
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        9
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        10
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        11
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        12
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        13
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        14
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        15
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        16
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        0,
-        -5
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        1,
-        -5
-      ],
-      "block": "cobbled_deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        2,
-        -5
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        3,
-        -5
-      ],
-      "block": "deepslate"
     },
     {
       "op": "block",
@@ -8083,620 +8083,620 @@
         1,
         -1,
         1
-      ],
-      "block": "andesite"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        2
-      ],
-      "block": "cobbled_deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        3
-      ],
-      "block": "deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        4
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        5
-      ],
-      "block": "gravel"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        6
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        7
-      ],
-      "block": "cobbled_deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        8
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        9
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        10
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        11
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        12
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        13
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        14
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        15
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        16
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        0,
-        -5
-      ],
-      "block": "mossy_cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        1,
-        -5
-      ],
-      "block": "mossy_cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        2,
-        -5
-      ],
-      "block": "coal_ore"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        3,
-        -5
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        4,
-        -5
-      ],
-      "block": "cobbled_deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        -5
-      ],
-      "block": "deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        -4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        -3
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        -2
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        -1
-      ],
-      "block": "coal_ore"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        0
-      ],
-      "block": "cobbled_deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        1
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        2
-      ],
-      "block": "deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        4
-      ],
-      "block": "andesite"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        5
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        6
-      ],
-      "block": "coal_ore"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        7
-      ],
-      "block": "cobbled_deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -8
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -7
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -6
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -5
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        0
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        5
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        6
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        7
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        8
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        9
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        10
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        11
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        12
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -12
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -11
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -10
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -9
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -8
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -7
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -6
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -5
-      ],
-      "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -4
-      ],
-      "block": "mossy_cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -3
-      ],
-      "block": "mossy_cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -2
-      ],
-      "block": "gravel"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -1
-      ],
-      "block": "andesite"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        0
       ],
       "block": "red_wool"
     },
     {
       "op": "block",
       "at": [
+        1,
+        -1,
+        2
+      ],
+      "block": "yellow_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        3
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        4
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        5
+      ],
+      "block": "gravel"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        6
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        7
+      ],
+      "block": "cobbled_deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        8
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        9
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        10
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        11
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        12
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        13
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        14
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        15
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        16
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        0,
+        -5
+      ],
+      "block": "mossy_cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        1,
+        -5
+      ],
+      "block": "mossy_cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        2,
+        -5
+      ],
+      "block": "coal_ore"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        3,
+        -5
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        4,
+        -5
+      ],
+      "block": "cobbled_deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        -5
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        -4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        -3
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        -2
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        -1
+      ],
+      "block": "coal_ore"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        0
+      ],
+      "block": "cobbled_deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        1
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        2
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        4
+      ],
+      "block": "andesite"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        5
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        6
+      ],
+      "block": "coal_ore"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
+        7
+      ],
+      "block": "cobbled_deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -8
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -7
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -6
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        0
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        6
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        7
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        8
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        9
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        10
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        11
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        12
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -12
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -11
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -10
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -9
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -8
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -7
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -6
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -5
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -4
+      ],
+      "block": "mossy_cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -3
+      ],
+      "block": "mossy_cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -2
+      ],
+      "block": "gravel"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -1
+      ],
+      "block": "andesite"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        0
+      ],
+      "block": "mossy_cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
         2,
         -1,
         1
       ],
-      "block": "yellow_wool"
+      "block": "mossy_cobblestone"
     },
     {
       "op": "block",
