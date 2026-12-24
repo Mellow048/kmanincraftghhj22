@@ -44,33 +44,36 @@ Sam, a generous player on a survival server, sells every diamond he owns to buy 
 - **Watched / follow it:** Every turn follows from the last: the King's deadline makes Sam search the library; the empty library makes the witch's potion the only lead; Sam's fear for Mr. Wren makes him wait; the golem's raised arm forces the throw; the splash plus apple causes the cure.
 - **Why-now / reference test:** It uses the upgraded continuous-direction framework with sub-shot cuts, word-synced SFX, zombie/librarian handoff, held item switches, raw item flights, golem smash acts, cage geometry, and the standalone Tester for owner review. It stands beside *The Player Who Dug A Hole In Spawn* with a specific visible premise, a real cost, a dangerous choice, and a cure that is set up before it pays off.
 
-## Per-Shot Evidence
-- [01] Diamond stall: Sam holds one glowing golden apple over five diamond items, then a hard cut to the cage.
-- [02] Cage two-shot: Sam reaches toward Mr. Wren with the golden apple behind the tall glass cage.
-- [03] Mr. Wren close-up: the zombie librarian's nametag and drooping pose fill the frame.
-- [04] Wide market: Sam and Mr. Wren together with the library sign, showing the whole cage setup.
-- [05] King Villager, wearing a gold crown and flanked by two iron golem bodyguards, points at the cage.
-- [06] King close-up: he warns there are three days, then nods at the deadline.
-- [07] Golem threat: the iron golem raises an arm beside the worried zombie in the cage.
-- [08] Sam close-up: he promises with a nod, then shakes his head because he does not know how.
-- [09] Sam runs from the plaza toward the library, tracking camera following his path around the pen.
-- [10] Library interior: Sam pulls books from the shelf and reads while a potion and an apple sit on the barrel.
-- [11] Book close-up: Sam flips pages, sighs, and drops his head because no page explains the cure.
-- [12] Library door: Sam walks out empty-handed, and the CLOSED sign hangs behind him.
-- [13] Foggy dusk: a witch steps out of the fog toward shocked Sam.
-- [14] Witch handoff: the grey splash potion passes from the witch's hand to Sam's.
-- [15] Witch exit: she laughs and walks away into the fog while Sam watches.
-- [16] Sam close-up: he holds the potion tight, looks at the cage, and does not throw it.
-- [17] Day one: Mr. Wren groans in the cage, knocks the apple away, and Sam reaches after it.
-- [18] Day two: Sam sits by the cage with a lantern while the zombie droops in the dark.
-- [19] Day three: the crowned King returns with two iron golems at the market, all facing the cage.
-- [20] King low angle: he says time is up and points at the zombie.
-- [21] Golem wide: the huge iron arm rises toward the cage while Mr. Wren crouches.
-- [22] Last resort: Sam throws the grey potion, then pushes the golden apple into the pen.
-- [23] Nothing happens: Mr. Wren twitches and shakes while Sam waits in panic.
-- [24] Cure reveal: white sparks fill the cage, the zombie vanishes, and the librarian appears.
-- [25] Hero reveal: Mr. Wren stands as the librarian and waves in the glowing cage light.
-- [26] Library CTA: Sam, Mr. Wren, and the King wave by the OPEN sign with the Subscribed toast.
+## Per-Shot Evidence (29-shot round-3 cut — Tester frames + smoke sheets inspected)
+- [01] Diamond stall: Sam sells his last diamond, hard cut to the zombie in the cage; only one gold sparkle burst (f12).
+- [02] Sam buys one golden apple and a strong cage, tipping the apple through the glass; one gold burst at f36.
+- [03] The old librarian Mr. Wren smiles with his book outside the OPEN library, white sparks flip him to the zombie clutching the book behind the glass; one gold burst at f30.
+- [04] Sam walks out and stands guard in front of the cage with his arms crossed, keeping Mr. Wren safe inside.
+- [05] The King arrives with his iron golem and points at the cage while the golem looms behind him.
+- [06] Close on the King: he says "Cure him in three days" and nods at the deadline.
+- [07] The iron golem raises both arms and smashes the ground twice while warning he will smash the zombie.
+- [08] Sam holds the golden apple in both hands through the whole close-up, promises with a nod, then looks worried because he does not know how (Tester frames 400/430/460).
+- [09] Sam sprints from the plaza to the library, opens the door, and pulls books off the shelves.
+- [10] Library interior: Sam reads every book and finds no cure, dropping the last one onto the pile.
+- [11] Book close-up: Sam turns page after page; no page explains how to cure a zombie.
+- [12] The library board reads CLOSED; Sam walks out empty-handed.
+- [13] Sam stops dead on the foggy path, then turns as a witch stands in the trees.
+- [14] Fog curls as the witch steps out of it toward Sam.
+- [15] The witch holds the grey splash potion at her chest, reaches out, and presses it into Sam's hand at f28; Sam raises it and looks at it (grey liquid visible through the new potion overlay, Tester frames 805/815/830/852).
+- [16] The witch laughs and strolls into the fog while Sam stares at the potion in his hand.
+- [17] Sam holds the potion tight, then looks from it up to Mr. Wren in the cage; it might hurt him.
+- [18] Day one: Sam offers a golden apple through the hatch; Mr. Wren groans, knocks it away, and slumps.
+- [19] Day two: Sam sits outside the cage with a lantern and turns his head to look at Mr. Wren inside.
+- [20] Day three: the King marches back with his iron golem; the golem stomps and Mr. Wren cowers in the cage.
+- [21] Close on the King: "Time is up." He points and orders the golem to smash the zombie.
+- [22] The golem stomps forward step by heavy step while Mr. Wren curls up under its shadow.
+- [23] One locked camera: the golem points at caged Mr. Wren, Sam steps in holding the weakness potion (facing -22), looks at it, turns determined, nods, then looks up at the golem (Tester frames 1290/1312/1320/1344).
+- [24] Sam sprints for the cage, trips at the hatch, and the potion and golden apple fly out; purple splash lands on Mr. Wren at f63 (visible f1412) while the golem stays in frame pointing then reacting in shock.
+- [25] Mr. Wren shakes behind the glass waiting for the potion, and nothing happens; he sighs and droops.
+- [26] Sam sits slumped by the hatch, hears the sound and looks up; cut to wide as white/gold sparks cure Mr. Wren into the librarian with his book, and Sam springs up, pumps both fists and jumps twice while the librarian waves (Tester frames 1495/1530/1552/1565/1582/1600/1630).
+- [27] The King stares and shakes his head; the golem lowers its arm, looks down, then turns its head to its master and both turn away.
+- [28] The King turns his back and marches away; the golem glances back at the cage, then follows him out of the plaza.
+- [29] Payoff: the library board reads a gold OPEN, cured Mr. Wren stands beside Sam and both wave with one gold burst at f53; Subscribe CTA.
 
 ## Final Render
 - No final MP4 exists for this rework yet. The earlier release `render-85/ThePlayerWhoSoldEverythingForAZombie.mp4` was built from the old story and old cameras, so it does not represent this version.
