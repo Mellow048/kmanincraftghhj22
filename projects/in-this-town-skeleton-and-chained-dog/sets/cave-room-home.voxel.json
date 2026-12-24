@@ -5723,6 +5723,15 @@
       "op": "block",
       "at": [
         -3,
+        0,
+        2
+      ],
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
         1,
         -5
       ],
@@ -7463,7 +7472,7 @@
         -1,
         1
       ],
-      "block": "stone"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -7472,7 +7481,7 @@
         -1,
         2
       ],
-      "block": "mossy_cobblestone"
+      "block": "yellow_wool"
     },
     {
       "op": "block",
@@ -8841,6 +8850,15 @@
         -5
       ],
       "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        0,
+        3
+      ],
+      "block": "lantern"
     },
     {
       "op": "block",

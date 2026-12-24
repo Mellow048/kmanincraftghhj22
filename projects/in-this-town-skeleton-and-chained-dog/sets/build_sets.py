@@ -280,9 +280,14 @@ def _build_cave_room(sets_dir: Path, variant: str, *, home: bool) -> None:
         st.set(-2, 1, 0, "lantern")
         st.set(-1, 1, 0, "cake")
         st.set(-1, 3, -1, "lantern_hang")
-        # Dog wool feeding mat on the RIGHT (floor tiles x=1, z=1..2)
+        # Dog wool feeding mat on the RIGHT (2x2 tiles: world x 0..2, z 1..3)
+        st.set(0, -1, 1, "red_wool")
         st.set(1, -1, 1, "red_wool")
+        st.set(0, -1, 2, "yellow_wool")
         st.set(1, -1, 2, "yellow_wool")
+        # South/front floor lanterns: warm light on the south faces of the table, skeleton and dog
+        st.set(-3, 0, 2, "lantern")
+        st.set(2, 0, 3, "lantern")
 
     Stage.write_variant(sets_dir, variant, st.build_voxel(variant), backdrop_seed=53)
 
@@ -313,9 +318,9 @@ def build_sets(proj_dir: Path) -> None:
             "carry_end": [2.2, 0.0, 2.2],
         },
         "cave_home": {
-            "dog_eat": [1.35, 0.0, 0.95],
-            "bowl_at": [1.35, 0.0, 1.6],
-            "hero_table": [0.05, 0.0, 1.25],
+            "dog_eat": [1.25, 0.0, 2.05],
+            "bowl_at": [0.55, 0.0, 2.05],
+            "hero_table": [0.05, 0.0, 1.50],
         },
         "dawn": ds_spots,
     }

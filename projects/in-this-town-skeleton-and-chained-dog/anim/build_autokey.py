@@ -4,8 +4,8 @@ Shot choreography for `in-this-town-skeleton-and-chained-dog` (V3 Full Direction
 
 Fixes every single viewer-experience issue:
   - [01] Frame 0 INSIDE real organic rocky cavern + waterfall looking NORTH straight out at the GLOWING VILLAGE!
-  - [02] Skeleton literally STEPS across the cave mouth lip into open night air -> low-angle tilt WAY UP into
-         REAL NightSky: 420 crisp stars + glowing square Minecraft moon!
+  - [02] Skeleton literally STEPS across the cave lip into open night air -> east-side profile tracking shot tilts
+         up as he steps out and raises his arms to the open starry sky (420 stars; moon stays out of frame)!
   - [03] Over-the-shoulder wide reveal looking directly down at the multi-house glowing village & campfire plaza!
   - [04-35] FULL solid stone/wood/leaf privacy wall (x=0..1, z=-3..3, y=0..3) physically hides the secluded
          west oak-grove dog corner from the loud east rainbow party plaza! Zero party sightline to skeleton!
@@ -15,8 +15,9 @@ Fixes every single viewer-experience issue:
   - [28-31] Wide pan (golem fully framed), canopy reveal, grounded hop-down, tilted chest pouring 9 bones
   - [32-34] 3-cut 1st-person skeleton POV: iron chain -> hungry dog -> loud party ignoring it
   - [36-38] Golden sunrise sleepers + slumped golem -> bare oak trunk drops coiled lead ("GONE")
-  - [39-40] Matching organic rocky cave room callback: dog eats from bowl -> pan LEFT to smiling skeleton
-            sitting warmly lit right beside the glowing lantern-and-cake oak table!
+  - [39-40] Matching organic rocky cave room callback: dog eats happily from its wooden bowl on the wool mat beside
+            scattered bones; skeleton stands smiling beside the warmly lit lantern-and-cake oak table, holding a
+            bone in the wide final two-shot!
 """
 from __future__ import annotations
 
@@ -70,12 +71,12 @@ def dog_bowl_prop(at: list[float]) -> dict:
     return {
         "path": [{"f": 0, "at": list(at), "facing": 0.0}],
         "boxes": [
-            {"size": [0.76, 0.10, 0.76], "color": "#7a542d", "off": [0, 0.0, 0]},
-            {"size": [0.76, 0.16, 0.10], "color": "#966939", "off": [0, 0.10, 0.33]},
-            {"size": [0.76, 0.16, 0.10], "color": "#966939", "off": [0, 0.10, -0.33]},
-            {"size": [0.10, 0.16, 0.56], "color": "#966939", "off": [0.33, 0.10, 0]},
-            {"size": [0.10, 0.16, 0.56], "color": "#966939", "off": [-0.33, 0.10, 0]},
-            {"size": [0.56, 0.10, 0.56], "color": "#c9a574", "off": [0, 0.10, 0]},
+            {"size": [0.58, 0.09, 0.58], "color": "#7a542d", "off": [0, 0.0, 0]},
+            {"size": [0.58, 0.15, 0.09], "color": "#966939", "off": [0, 0.09, 0.245]},
+            {"size": [0.58, 0.15, 0.09], "color": "#966939", "off": [0, 0.09, -0.245]},
+            {"size": [0.09, 0.15, 0.40], "color": "#966939", "off": [0.245, 0.09, 0]},
+            {"size": [0.09, 0.15, 0.40], "color": "#966939", "off": [-0.245, 0.09, 0]},
+            {"size": [0.40, 0.10, 0.40], "color": "#c9a574", "off": [0, 0.09, 0]},
         ],
         "shadow": True,
     }
@@ -176,20 +177,19 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
     )
-    # [02] Literally STEPS OUT past the rocky overhang -> camera tilts WAY UP into 420 STARS + SQUARE MOON!
+    # [02] Literally STEPS OUT past the rocky overhang -> east-side profile track tilts UP into open starry sky!
     sb.add_shot(
         "02", fit=False, cut=True, set_name="cave-mouth-night", subject="hero", shot="low_angle",
-        card="stars: skeleton steps out of cave threshold into cool night air and gazes up at 420 stars + moon",
+        card="stars: skeleton steps out of cave threshold into cool night air and gazes up at 420 stars",
         figs={"hero": walk_path([[0.0, 0.0, 0.6], CM["hero_out"]], speed=0.085, facing=180)},
         acts={"hero": [{"kind": "lookUp", "f": 10, "len": 32}, {"kind": "armsUp", "f": 14, "len": 22}]},
         raw={
             "sky": NIGHT_SKY,
             "cam": [
-                {"f": 0, "pos": [-1.5, 1.05, -1.9], "look": [0.0, 0.82, 0.5], "fov": 58, "ease": "linear"},
-                {"f": 12, "pos": [-1.6, 0.95, -3.1], "look": [-0.1, 0.88, -0.2], "fov": 62, "ease": "linear"},
-                {"f": 24, "pos": [-1.7, 0.86, -4.4], "look": [-0.2, 0.98, -1.5], "fov": 64, "ease": "linear"},
-                {"f": 38, "pos": [-1.8, 0.78, -5.7], "look": [-0.25, 1.08, -2.4], "fov": 66, "ease": "linear"},
-                {"f": "end", "pos": [-1.9, 0.72, -7.0], "look": [-0.3, 1.18, -3.2], "fov": 68, "ease": "linear"},
+                {"f": 0, "pos": [3.1, 1.0, 1.2], "look": [-0.05, 1.05, 0.45], "fov": 58, "ease": "linear"},
+                {"f": 16, "pos": [3.3, 0.97, -0.1], "look": [-0.12, 1.1, -0.95], "fov": 60, "ease": "linear"},
+                {"f": 32, "pos": [3.45, 0.94, -1.5], "look": [-0.18, 1.3, -2.2], "fov": 61, "ease": "linear"},
+                {"f": 58, "pos": [3.55, 0.9, -2.75], "look": [-0.22, 1.5, -4.0], "fov": 62, "ease": "linear"},
             ],
         },
     )
@@ -424,26 +424,35 @@ def build_autokey(proj_dir: Path) -> None:
     )
     sb.add_shot(
         "15", fit=False, cut=True, set_name="village-tree-night", subject="hero", shot="wide",
-        card="action: skeleton grabs bow and runs west back toward his cave",
+        card="action: skeleton grabs his bow (upright in frame) and hurries west back toward his cave",
         figs={
             "hero": {
                 "keys": [
                     {"f": 0, "at": [-1.8, 0.0, 3.6], "facing": -33, "gait": "idle"},
-                    {"f": 3, "at": [-1.5, 0.0, 4.0], "facing": -33, "gait": "walk"},
-                    {"f": 5, "at": [-1.5, 0.0, 4.4], "facing": -33, "gait": "walk"},
-                    {"f": 6, "at": [-1.5, 0.0, 4.4], "facing": 90, "gait": "idle"},
-                    {"f": "end", "at": [-10.5, 0.0, 4.65], "facing": 90, "gait": "run", "ease": "linear"},
+                    {"f": 3, "at": [-1.62, 0.0, 3.98], "facing": -33, "gait": "walk"},
+                    {"f": 5, "at": [-1.55, 0.0, 4.12], "facing": -33, "gait": "idle"},
+                    {"f": 7, "at": [-1.55, 0.0, 4.12], "facing": -33, "gait": "idle"},
+                    {"f": 9, "at": [-1.55, 0.0, 4.12], "facing": 90, "gait": "idle"},
+                    {"f": 62, "at": [-10.5, 0.0, 4.65], "facing": 90, "gait": "run", "ease": "linear"},
+                    {"f": 75, "at": [-10.5, 0.0, 4.65], "facing": 90, "ease": "linear"},
                 ]
             },
             "dog": {"at": [-2.55, 0.0, 3.55], "facing": -55, "look": "hero"},
             **party_cast_figs(),
         },
         acts={"dog": [{"kind": "bounce", "f": 6, "len": 28}, {"kind": "expr", "f": 6, "expr": "happy"}]},
-        actions=[{"do": "pickup", "who": "hero", "item": "bow", "f": 4, "from": [-1.25, 0.15, 4.45]}],
+        actions=[{"do": "pickup", "who": "hero", "item": "bow", "f": 4, "from": [-1.25, 0.15, 4.35], "len": 6}],
         raw={
             "sky": VILLAGE_SKY,
             "tethers": leash(),
-            "cam": cam2([-2.9, 1.85, 8.6], [-1.5, 0.95, 4.15], 50, [-4.4, 1.72, 8.3], [-9.2, 0.85, 4.65], 46),
+            "cam": [
+                {"f": 0, "pos": [-3.1, 1.6, 8.8], "look": [-1.6, 0.9, 4.12], "fov": 50, "ease": "linear"},
+                {"f": 10, "pos": [-3.1, 1.58, 8.65], "look": [-1.65, 0.9, 4.12], "fov": 50, "ease": "linear"},
+                {"f": 24, "pos": [-3.8, 1.5, 8.5], "look": [-3.7, 0.82, 4.28], "fov": 49, "ease": "linear"},
+                {"f": 36, "pos": [-4.8, 1.46, 8.4], "look": [-5.6, 0.8, 4.4], "fov": 48, "ease": "linear"},
+                {"f": 48, "pos": [-5.8, 1.42, 8.3], "look": [-7.7, 0.78, 4.5], "fov": 47, "ease": "linear"},
+                {"f": 62, "pos": [-6.5, 1.4, 8.2], "look": [-9.6, 0.76, 4.62], "fov": 46, "ease": "linear"},
+            ],
         },
     )
 
@@ -550,7 +559,7 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {"at": [-10.5, 0.0, 4.6], "facing": -75},
             "dog": {"at": [-2.6, 0.0, 3.45], "facing": -25, "look": "hero"},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
-            "golem": {"at": [-4.1, 0.0, 6.0], "facing": face([-4.1, 0.0, 6.0], [-2.6, 0.0, 3.45]), "look": "dog"},
+            "golem": {"at": [-2.6, 0.0, 5.2], "facing": face([-2.6, 0.0, 5.2], [-2.6, 0.0, 3.45]), "look": "dog"},
         },
         acts={
             "dog": [{"kind": "nod", "f": 2, "n": 3}, {"kind": "expr", "f": 0, "expr": "happy"}],
@@ -564,7 +573,7 @@ def build_autokey(proj_dir: Path) -> None:
             "held": {"dog": [{"f": 0, "item": "bone"}]},
             "tags": ["lead:dog"],
             "items": [{"item": "bone", "from": [-2.45, 0.12, 3.25], "land": [-2.45, 0.12, 3.25], "f": 0}],
-            "cam": cam2([0.9, 2.0, 9.0], [-2.6, 0.72, 3.45], 40, [0.85, 1.95, 8.7], [-2.6, 0.7, 3.45], 36),
+            "cam": cam2([0.6, 2.1, 8.0], [-2.54, 1.06, 4.25], 48, [0.5, 2.02, 7.6], [-2.55, 1.02, 4.05], 46),
         },
     )
     # [21] Dynamic side-tracking truck with booming heavy golem strides + villagers parting + locked chest carry!
@@ -1070,11 +1079,11 @@ def build_autokey(proj_dir: Path) -> None:
         card="POV 2/3: skeleton's eyes snap right onto the hungry chained dog sitting in bones",
         figs={
             "hero": {"at": [-2.1, 0.0, 4.3], "facing": 145},
-            "dog": {"at": "prev", "facing": -30, "look": "hero"},
+            "dog": {"at": "prev", "facing": face([-1.8, 0.0, 3.15], [-2.1, 0.0, 4.3]), "look": "hero"},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
             "golem": {"at": "prev", "facing": 40},
         },
-        acts={"dog": [{"kind": "headDrop", "f": 0, "len": 30}, {"kind": "expr", "f": 0, "expr": "sad"}]},
+        acts={"dog": [{"kind": "lookUp", "f": 0, "len": 30}, {"kind": "expr", "f": 0, "expr": "sad"}]},
         raw={
             "sky": VILLAGE_SKY,
             "pov": [{"actor": "hero", "f0": 0, "f1": 999}],
@@ -1082,10 +1091,12 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["ignore:hero"],
             "chests": [real_chest([-2, 0, 4], facing="south", open_k=0.95, pos=[[0, [-1.5, 0.0, 4.7]]])],
             "items": [
-                {"item": "bone", "from": [-2.85, 0.12, 3.15], "land": [-2.85, 0.12, 3.15], "f": 0},
-                {"item": "bone", "from": [-2.55, 0.12, 3.30], "land": [-2.55, 0.12, 3.30], "f": 0},
+                {"item": "bone", "from": [-2.26, 0.12, 3.62], "land": [-2.26, 0.12, 3.62], "f": 0},
+                {"item": "bone", "from": [-2.05, 0.12, 3.55], "land": [-2.05, 0.12, 3.55], "f": 0},
+                {"item": "bone", "from": [-1.80, 0.12, 3.76], "land": [-1.80, 0.12, 3.76], "f": 0},
+                {"item": "bone", "from": [-1.52, 0.12, 3.62], "land": [-1.52, 0.12, 3.62], "f": 0},
             ],
-            "cam": cam2([-2.25, 1.62, 4.45], [-1.8, 0.5, 3.15], 50, [-2.2, 1.58, 4.3], [-1.8, 0.48, 3.15], 46),
+            "cam": cam2([-2.15, 1.40, 4.55], [-1.82, 0.52, 3.25], 60, [-2.13, 1.37, 4.46], [-1.82, 0.51, 3.25], 57),
         },
     )
     sb.add_shot(
@@ -1184,46 +1195,50 @@ def build_autokey(proj_dir: Path) -> None:
     )
     sb.add_shot(
         "39", fit=False, cut=True, set_name="cave-room-home", subject="dog", shot="medium",
-        card="warm cave ending 1/2: inside matching organic rocky cave, dog eats happily from wooden bowl on wool mat, skeleton seated by table",
+        card="warm cave ending 1/2: inside the matching rocky cave room, the dog eats happily from its wooden bowl on the wool mat with bones scattered around while the standing skeleton smiles beside the table",
         figs={
-            "dog": {"at": CH["dog_eat"], "facing": 0, "look": CH["bowl_at"]},
-            "hero": {"at": CH["hero_table"], "facing": face(CH["hero_table"], CH["dog_eat"]), "look": CH["dog_eat"]},
+            "dog": {"at": CH["dog_eat"], "facing": 90, "look": CH["bowl_at"]},
+            "hero": {"at": CH["hero_table"], "facing": -28, "look": "dog"},
         },
         acts={
             "dog": [{"kind": "nod", "f": 4, "n": 4}, {"kind": "expr", "f": 0, "expr": "happy"}],
-            "hero": [{"kind": "sit", "f": 0, "len": 999}, {"kind": "nod", "f": 8, "n": 3}, {"kind": "expr", "f": 0, "expr": "happy"}],
+            "hero": [{"kind": "nod", "f": 8, "n": 3}, {"kind": "expr", "f": 0, "expr": "happy"}],
         },
         raw={
             "blockProps": [dog_bowl_prop(CH["bowl_at"])],
             "tags": ["lead:dog"],
             "items": [
-                {"item": "bone", "from": [1.22, 0.12, 1.48], "land": [1.22, 0.12, 1.48], "f": 0},
-                {"item": "bone", "from": [1.50, 0.12, 1.72], "land": [1.50, 0.12, 1.72], "f": 0},
+                {"item": "bone", "from": [0.80, 0.12, 2.50], "land": [0.80, 0.12, 2.50], "f": 0},
+                {"item": "bone", "from": [1.15, 0.12, 2.60], "land": [1.15, 0.12, 2.60], "f": 0},
+                {"item": "bone", "from": [1.55, 0.12, 2.38], "land": [1.55, 0.12, 2.38], "f": 0},
+                {"item": "bone", "from": [0.98, 0.12, 2.82], "land": [0.98, 0.12, 2.82], "f": 0},
             ],
-            "cam": cam2([0.9, 1.55, 6.3], [0.70, 0.62, 1.2], 50, [0.85, 1.5, 6.05], [0.68, 0.6, 1.2], 50),
+            "cam": cam2([0.68, 1.16, 6.62], [0.68, 0.62, 1.9], 50, [0.62, 1.14, 6.38], [0.66, 0.60, 1.9], 49),
         },
     )
     sb.add_shot(
         "40", fit=False, cut=True, set_name="cave-room-home", subject="hero", shot="medium",
-        card="warm cave ending 2/2: wide two-shot — smiling skeleton seated beside the table holds a bone while the dog eats at his feet",
+        card="warm cave ending 2/2: wide two-shot — smiling skeleton stands beside the glowing lantern-and-cake table holding a bone while the dog eats from its bowl at his side",
         figs={
-            "dog": {"at": CH["dog_eat"], "facing": 0, "look": CH["bowl_at"]},
-            "hero": {"at": CH["hero_table"], "facing": face(CH["hero_table"], CH["dog_eat"]), "look": CH["dog_eat"]},
+            "dog": {"at": CH["dog_eat"], "facing": 90, "look": CH["bowl_at"]},
+            "hero": {"at": CH["hero_table"], "facing": -28, "look": "dog"},
         },
         acts={
             "dog": [{"kind": "nod", "f": 2, "n": 3}, {"kind": "expr", "f": 0, "expr": "happy"}],
-            "hero": [{"kind": "sit", "f": 0, "len": 999}, {"kind": "nod", "f": 6, "n": 3}, {"kind": "expr", "f": 0, "expr": "happy"}],
+            "hero": [{"kind": "nod", "f": 6, "n": 3}, {"kind": "expr", "f": 0, "expr": "happy"}],
         },
         raw={
             "blockProps": [dog_bowl_prop(CH["bowl_at"])],
             "held": {"hero": [{"f": 0, "item": "bone"}]},
             "tags": ["lead:hero"],
             "items": [
-                {"item": "bone", "from": [1.22, 0.12, 1.48], "land": [1.22, 0.12, 1.48], "f": 0},
-                {"item": "bone", "from": [1.50, 0.12, 1.72], "land": [1.50, 0.12, 1.72], "f": 0},
+                {"item": "bone", "from": [0.80, 0.12, 2.50], "land": [0.80, 0.12, 2.50], "f": 0},
+                {"item": "bone", "from": [1.15, 0.12, 2.60], "land": [1.15, 0.12, 2.60], "f": 0},
+                {"item": "bone", "from": [1.55, 0.12, 2.38], "land": [1.55, 0.12, 2.38], "f": 0},
+                {"item": "bone", "from": [0.98, 0.12, 2.82], "land": [0.98, 0.12, 2.82], "f": 0},
             ],
             "fadeBlack": [[0, 0], ["end", 0.0], ["end+65", 1.0]],
-            "cam": cam2([0.35, 1.78, 6.7], [0.65, 0.72, 1.0], 62, [0.35, 1.62, 5.9], [0.65, 0.70, 1.0], 58),
+            "cam": cam2([0.42, 1.56, 8.30], [0.15, 0.98, 1.02], 60, [0.38, 1.48, 8.06], [0.15, 0.96, 1.06], 59),
         },
     )
 
