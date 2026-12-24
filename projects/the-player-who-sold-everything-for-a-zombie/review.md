@@ -76,8 +76,8 @@ Sam, a generous player on a survival server, sells every diamond he owns to buy 
 - [29] Payoff: the library board reads a gold OPEN, cured Mr. Wren stands beside Sam and both wave with one gold burst at f53; Subscribe CTA.
 
 ## Final Render
-- No final MP4 exists for this rework yet. The earlier release `render-85/ThePlayerWhoSoldEverythingForAZombie.mp4` was built from the old story and old cameras, so it does not represent this version.
-- The owner reviews this cut in the standalone Tester HTML at `tools/tester/tester-the-player-who-sold-everything-for-a-zombie.html`.
+- **Shipped:** `https://github.com/Mellow048/kmanincraftghhj22/releases/download/render-141/ThePlayerWhoSoldEverythingForAZombie.mp4` (39,282,791 bytes, 1080x1920, run `51479489043`, 11 chunks + join/publish all green, `skip_qwen=true` after `CRITIC_OFFLINE` recorded above).
+- Standalone Tester HTML for owner review: `tools/tester/tester-the-player-who-sold-everything-for-a-zombie.html` (copied to Desktop `subq-film-4`).
 
 ## Round 3 — Owner Critique Fixes (29 shots, 61.5s)
 - **Shot 26 extended:** narration line 26 now reads "Then he heard a sound he knew. He looked up. White sparks! Mr. Wren was cured, and Sam jumped up cheering." (144 frames / 4.8s). Split into two visual setups via `sub_shots`: close two-shot of Sam sitting slumped then looking up, then a cut to a wide during the cure. Sam springs up, pumps both fists, and does two panic jumps; the librarian holds his book, nods, and waves twice. Verified in Tester frames 1495/1530/1552/1565/1582/1600/1630.
