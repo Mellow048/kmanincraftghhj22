@@ -76,7 +76,8 @@ Sam, a generous player on a survival server, sells every diamond he owns to buy 
 - [29] Payoff: the library board reads a gold OPEN, cured Mr. Wren stands beside Sam and both wave with one gold burst at f53; Subscribe CTA.
 
 ## Final Render
-- **Shipped:** `https://github.com/Mellow048/kmanincraftghhj22/releases/download/render-141/ThePlayerWhoSoldEverythingForAZombie.mp4` (39,282,791 bytes, 1080x1920, run `51479489043`, 11 chunks + join/publish all green, `skip_qwen=true` after `CRITIC_OFFLINE` recorded above).
+- **Shipped (round 4):** `https://github.com/Mellow048/kmanincraftghhj22/releases/download/render-150/ThePlayerWhoSoldEverythingForAZombie.mp4` — CI run `51545515728` (commit `143cfed8`, `skip_qwen=true` after `CRITIC_OFFLINE` recorded above), 11 render chunks + join/publish all green. File: `/home/mellbot/Downloads/ThePlayerWhoSoldEverythingForAZombie.mp4`, 39,180,473 bytes, 1080x1920, 30 fps, 62.334 s (1,870 frames), sha256 `080cde99668a7ee5e616d70de54f2a7d747d158401709b23015a4cd117c5e180`.
+- **Previous (round 3):** `https://github.com/Mellow048/kmanincraftghhj22/releases/download/render-141/ThePlayerWhoSoldEverythingForAZombie.mp4` (39,282,791 bytes, run `51479489043`).
 - Standalone Tester HTML for owner review: `tools/tester/tester-the-player-who-sold-everything-for-a-zombie.html` (copied to Desktop `subq-film-4`).
 
 ## Round 3 — Owner Critique Fixes (29 shots, 61.5s)

@@ -68,5 +68,19 @@ Every Sunday, Tao logs in for ninety seconds, walks straight into a nether porta
 - [21] Low angle: the open portal burning purple behind Tao, three weeks later.
 - [22] Final two-shot: Tao and Dara side by side facing the open portal; purple Subscribe burst at @subscribe and "Subscribed" toast; neither turns away.
 
+## Offline Critic Self-Audit (Qwen unavailable — CRITIC_OFFLINE exit 4)
+- **CI run:** `51554761637` (commit `af3a24e1`, branch `film/sl-zombie-apple`). Prepare/TTS, align, rebuilt sound mix check (all adjusted sfx levels under dialogue passed), gated stage, verify contract, smoke render, `ci_gate` and visual audit cache all passed; the run failed only at the Qwen pre-render second critic step.
+- **Exact error:** `CRITIC_OFFLINE: the-player-who-kept-waiting-at-the-nether-portal: NIM critic offline/unavailable after retries: network/timeout: TimeoutError` (exit code 4; four retry timeouts logged from 09:38 to 09:46 UTC on 2026-12-24).
+- **Decision:** per studio rule, record the exact error and complete this offline self-audit, then dispatch the final chunked render with `skip_qwen=true` on the cached smoke/gate inputs.
+- **Self-audit (staged direction + HTTP Tester frames + gate/smoke evidence):**
+  - Shot 02: Tao walks into the cold frame opening and back out; held keys at @portal/@through/@back; frame pillars and missing top cell read clearly.
+  - Shot 06/07: Dara crouched behind crates watching; intentional sub-shot cut at `@in-12` to Tao entering the frame in the dark and emerging.
+  - Shot 08/11/19: held obsidian prop visible in hand, cube prop flies to the stack top in 08/11, final cube lands in the missing top cell in 19; flint-and-steel appears after the block is placed, purple burst and portal surface appear only at the flint strike.
+  - Shot 13–15: storm rain + overcast look on `plaza-rain`; Tao points at the rule sign, crosses arms, kneels at the frame.
+  - Shot 16–18: tally board SUNDAYS / 104 / BLOCKS readable; Dara reaches for the ledger; Tao looks up at the gap in the frame.
+  - Shot 22: final two-shot facing the open purple portal, Subscribe burst at `@subscribe` and "Subscribed" toast; neither turns away.
+  - Mix fix: `ding`, `power_down`, `sparkle`, `place`, `whoosh`, `whoosh_low` trims lowered; CI mix check passed with dialogue clear over all speaking half-seconds.
+- **Honest limits:** Qwen's independent vision critique did not run, so this is an agent self-audit against `standards/FINAL_QUALITY_ASSURANCE.md`; all 22 shots were inspected in staged Tester frames and the 22-shot gate/smoke gate passed.
+
 ## Final Render
 - Pending CI run — update this section with release URL, run id, and MP4 size/hash after the workflow finishes.
