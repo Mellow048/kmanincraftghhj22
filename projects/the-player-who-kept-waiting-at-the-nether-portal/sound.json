@@ -253,19 +253,19 @@
   {
    "cue": "14",
    "sfx": "boom",
-   "trim": 9,
+   "trim": -4,
    "word": "through"
   },
   {
    "cue": "15",
    "sfx": "heartbeat",
-   "trim": 2,
+   "trim": -4,
    "word": "died"
   },
   {
    "cue": "15",
    "sfx": "power_down",
-   "trim": 10,
+   "trim": 0,
    "word": "finished"
   },
   {
