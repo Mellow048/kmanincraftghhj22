@@ -73,13 +73,13 @@ def add(sb):
     sb.add_shot(
         "03", set_name="home-dusk", cut=True, subject="two:mira,hero", shot="two_shot", fov=46,
         figs={
-            "mira": {"at": [5.45, 0.0, 3.25], "facing": 110, "look": [5.0, 1.75, 3.1]},
-            "hero": {"at": [3.95, 0.0, 3.45], "facing": -55, "look": [5.0, 1.75, 3.1]},
+            "mira": {"at": [5.38, 0.0, 3.3], "facing": 95, "look": [5.0, 1.75, 3.1]},
+            "hero": {"at": [4.0, 0.0, 3.2], "facing": -35, "look": [5.0, 1.75, 3.1]},
         },
         acts={
             "mira": [
-                {"kind": "reach", "f": "@hung-8", "len": 16, "target": [5.0, 1.55, 3.1]},
-                {"kind": "reach", "f": "@hung+4", "len": 16, "target": [5.0, 2.15, 3.08]},
+                {"kind": "reach", "f": "@hung-8", "len": 16, "target": [5.02, 1.6, 3.12]},
+                {"kind": "reach", "f": "@hung+4", "len": 16, "target": [5.0, 2.18, 3.08]},
                 {"kind": "expr", "f": "@hung+6", "expr": "happy"},
                 {"kind": "nod", "f": "@hung+16", "n": 2},
             ],
@@ -90,8 +90,8 @@ def add(sb):
         },
         sub_shots=subs("two_shot", "medium", "two:mira,hero", az_a=-8, az_b=8, el_a=5, el_b=3),
         raw={
-            "cam": cam2([3.93, 1.8, 9.62], [4.88, 1.15, 3.21], 46,
-                        [3.96, 1.77, 9.37], [4.88, 1.17, 3.21], 45),
+            "cam": cam2([2.28, 1.77, 8.62], [4.92, 0.96, 3.15], 44,
+                        [2.26, 1.76, 8.5], [4.93, 1.0, 3.15], 43.8),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(LANTERN_STAND, lit=True),
@@ -137,11 +137,11 @@ def add(sb):
     sb.add_shot(
         "05", set_name="home-dusk", cut=True, subject="hero", shot="three_quarter", fov=48,
         figs={"hero": {
-            "at": [3.62, 0.0, 3.38], "facing": -22, "look": [3.8, 1.55, 8.0],
-            "keys": [{"f": 0, "at": [3.62, 0.0, 3.38], "facing": -22, "look": [3.8, 1.55, 8.0]},
-                     {"f": "@banged-2", "at": [3.62, 0.0, 3.38], "facing": -22, "look": [3.8, 1.55, 8.0]},
-                     {"f": "@banged+2", "at": [3.62, 0.0, 3.38], "facing": 68, "look": [2.65, 1.5, 1.1]},
-                     {"f": "end", "at": [3.62, 0.0, 3.38], "facing": 68, "look": [2.65, 1.5, 1.1]}]},
+            "at": [3.75, 0.0, 3.6], "facing": -15, "look": [3.8, 1.5, 8.0],
+            "keys": [{"f": 0, "at": [3.75, 0.0, 3.6], "facing": -15, "look": [3.8, 1.5, 8.0]},
+                     {"f": "@banged-2", "at": [3.75, 0.0, 3.6], "facing": -15, "look": [3.8, 1.5, 8.0]},
+                     {"f": "@banged+2", "at": [3.75, 0.0, 3.6], "facing": 20, "look": [2.6, 1.5, 1.06]},
+                     {"f": "end", "at": [3.75, 0.0, 3.6], "facing": 20, "look": [2.6, 1.5, 1.06]}]},
         },
         acts={
             "hero": [
@@ -154,11 +154,11 @@ def add(sb):
         },
         sub_shots=subs("three_quarter", "medium", "hero", az_a=-8, az_b=8, el_a=5, el_b=3),
         raw={
-            "cam": cam2([5.36, 1.82, 9.72], [3.4, 1.23, 1.85], 48,
-                        [5.28, 1.78, 9.42], [3.42, 1.25, 1.85], 47),
+            "cam": cam2([4.9, 1.62, 8.15], [3.42, 0.83, 2.45], 48,
+                        [4.86, 1.6, 8.02], [3.44, 0.88, 2.45], 47.5),
             "tags": ["_scene"],
             "blockProps": [lantern_static(LANTERN_STAND, lit=True), star_full(), shutter_prop()],
-            "rims": [rim_fixed("hero", [3.8, 1.8, 5.5], color="#ffe0b0", i=0.7, reach=5.5, flicker=0.05)],
+            "rims": [rim_fixed("hero", [3.8, 1.7, 5.6], color="#ffe0b0", i=0.75, reach=5.5, flicker=0.05)],
             "bursts": [dust("@banged", [2.6, 1.5, 1.15], colors=("#c9b18a", "#8a7250", "#e6d6b8"), n=6, speed=1.2)],
         },
     )
@@ -210,77 +210,79 @@ def add(sb):
 
     # 07 — the star tears and its bottom point falls
     sb.add_shot(
-        "07", set_name="home-dusk", cut=True, subject="hero", shot="prop_closeup", fov=46,
-        figs={"hero": {"at": [4.35, 0.0, 3.55], "facing": -52, "look": [4.9, 1.9, 3.25]}},
+        "07", set_name="home-dusk", cut=True, subject="hero", shot="prop_closeup", fov=50,
+        figs={"hero": {"at": [5.4, 0.0, 3.45], "facing": 60, "look": [5.0, 2.1, 3.08]}},
         acts={
             "hero": [
-                {"kind": "reach", "f": "@tore-8", "len": 16, "target": [4.88, 1.95, 3.15]},
+                {"kind": "reach", "f": "@tore-8", "len": 16, "target": [5.12, 1.92, 3.16]},
                 {"kind": "expr", "f": "@tore", "expr": "shock"},
-                {"kind": "armsUp", "f": "@fell", "len": 22},
+                {"kind": "armsUp", "f": "@fell", "len": 20},
                 {"kind": "headDrop", "f": "@fell+10", "len": 22},
                 {"kind": "expr", "f": "@fell+24", "expr": "sad"},
             ],
         },
         sub_shots=subs("prop_closeup", "medium", "hero", az_a=-7, az_b=7, el_a=5, el_b=3),
         raw={
-            "cam": cam2([5.64, 1.74, 8.59], [4.84, 1, 3.32], 46,
-                        [5.6, 1.7, 8.39], [4.84, 1.02, 3.32], 45),
+            "cam": cam2([3.0, 1.72, 9.0], [4.8, 0.96, 3.25], 50,
+                        [3.02, 1.7, 8.8], [4.8, 0.98, 3.25], 49.5),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(LANTERN_STAND, lit=False),
                 star_full(path=[bkey(0, STAR, hidden=False), bkey("@tore", STAR, hidden=True), bkey("end", STAR, hidden=True)]),
                 star_torn(path=[bkey(0, STAR, hidden=True), bkey("@tore", STAR, hidden=False), bkey("end", STAR, hidden=False)]),
-                star_point(path=[
+                star_point_big(path=[
                     bkey(0, POINT_AT_STAR, hidden=True),
                     bkey("@tore", POINT_AT_STAR, hidden=False),
                     bkey("@fell", POINT_AT_STAR, hidden=False),
-                    bkey("@fell+14", [4.94, 0.06, 3.35], ease="expoIn", hidden=False),
-                    bkey("end", [4.94, 0.06, 3.35], hidden=False),
-                ]),
+                    bkey("@fell+14", [4.78, 0.20, 3.52], ease="expoIn", hidden=False),
+                    bkey("end", [4.78, 0.20, 3.52], hidden=False),
+                ], k=1.6),
             ],
             "rims": [
                 rim_fixed("hero", [4.7, 1.8, 5.6], color="#ffe0b0", i=0.8, reach=5.0, flicker=0.04),
                 rim_fixed("star", [5.0, 2.2, 4.2], color="#ffe6b8", i=0.55, reach=2.5, flicker=0.02),
             ],
-            "bursts": [dust("@tore", [5.0, 1.75, 3.1], colors=WARM, n=5, speed=1.0)],
+            "bursts": [
+                dust("@tore", [5.0, 1.75, 3.1], colors=WARM, n=6, speed=0.9),
+                dust("@fell", [4.8, 0.5, 3.5], colors=WARM, n=6, speed=0.9),
+            ],
         },
     )
 
     # 08 — hero catches the torn point (Mira absent)
     sb.add_shot(
         "08", set_name="home-dusk", cut=True, subject="hero", shot="reaction_closeup", fov=46,
-        figs={"hero": {"at": [5.15, 0.0, 3.55], "facing": -4, "look": [5.05, 1.4, 6.4]}},
+        figs={"hero": {"at": [5.25, 0.0, 3.62], "facing": 0, "look": [4.86, 0.4, 3.56]}},
         acts={
             "hero": [
-                {"kind": "crouch", "f": 0, "len": 9999},
-                {"kind": "reach", "f": 0, "len": 14, "target": [4.98, 0.98, 3.74]},
+                {"kind": "crouch", "f": 0, "len": 8},
+                {"kind": "reach", "f": 0, "len": 14, "target": [4.88, 0.45, 3.70]},
                 {"kind": "expr", "f": 0, "expr": "worried"},
-                {"kind": "headDrop", "f": "@caught+4", "len": 14},
-                {"kind": "sigh", "f": "@caught+2", "len": 22},
-                {"kind": "expr", "f": "@caught+14", "expr": "happy"},
-                {"kind": "lookHands", "f": "@caught+4", "len": 24},
+                {"kind": "headDrop", "f": "@caught+2", "len": 16},
+                {"kind": "lookHands", "f": "@caught+2", "len": 14},
+                {"kind": "palms", "f": "@caught+12", "len": 9999},
+                {"kind": "sigh", "f": "@caught+18", "len": 22},
             ],
         },
         sub_shots=subs("reaction_closeup", "medium", "hero", az_a=-6, az_b=6, el_a=4, el_b=3),
         raw={
-            "cam": cam2([5.4, 1.42, 8.05], [5.08, 0.9, 3.6], 46,
-                        [5.38, 1.4, 7.85], [5.08, 0.92, 3.6], 45),
+            "cam": cam2([5.25, 1.52, 8.6], [5.18, 0.86, 3.62], 46,
+                        [5.26, 1.5, 8.38], [5.16, 0.87, 3.62], 45.5),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(LANTERN_STAND, lit=False),
                 star_torn(),
-                star_point(path=[
-                    bkey(0, [4.95, 1.15, 3.38], hidden=False),
-                    bkey("@caught-2", [4.9, 1.05, 3.6], ease="inOut"),
-                    bkey("@caught+2", [4.86, 0.98, 3.74], ease="linear"),
-                    bkey("@caught+4", [4.84, 0.95, 3.75], ease="cubicOut"),
-                    bkey("@caught+12", [4.98, 1.08, 3.66], ease="cubicOut"),
-                    bkey("@caught+16", [4.98, 1.08, 3.66], hidden=True),
-                    bkey("end", [4.98, 1.08, 3.66], hidden=True),
-                ]),
+                star_point_big(path=[
+                    bkey(0, [4.78, 0.20, 3.52], hidden=False),
+                    bkey("@caught-1", [4.80, 0.26, 3.55], hidden=False),
+                    bkey("@caught", [4.88, 0.42, 3.70], ease="cubicOut", hidden=False),
+                    bkey("@caught+4", [4.90, 0.62, 3.74], hidden=False),
+                    bkey("@caught+12", [5.71, 1.32, 3.96], ease="inOut", hidden=False),
+                    bkey("end", [5.71, 1.32, 3.96], hidden=False),
+                ], k=1.5),
             ],
             "rims": [rim_fixed("hero", [5.15, 1.6, 5.5], color="#ffe0b0", i=0.9, reach=4.5, flicker=0.04)],
-            "bursts": [dust("@caught", [4.86, 1.0, 3.74], colors=WARM, n=4, speed=0.7)],
+            "bursts": [dust("@caught", [4.82, 0.4, 3.56], colors=WARM, n=4, speed=0.7)],
         },
     )
 
@@ -326,15 +328,15 @@ def add(sb):
     sb.add_shot(
         "10", set_name="home-dusk", cut=True, subject="hero", shot="three_quarter", fov=47,
         figs={"hero": {
-            "at": [3.9, 0.0, 3.3], "facing": -38, "look": [4.5, 1.4, 2.6],
-            "keys": [{"f": 0, "at": [3.9, 0.0, 3.3], "facing": -38, "look": [4.5, 1.4, 2.6]},
-                     {"f": "@lied-6", "at": [3.9, 0.0, 3.3], "facing": -38, "look": [4.5, 1.4, 2.6]},
-                     {"f": "@lied-4", "at": [3.9, 0.0, 3.3], "facing": -10, "look": [4.2, 1.5, 8.0]},
-                     {"f": "end", "at": [3.9, 0.0, 3.3], "facing": -10, "look": [4.2, 1.5, 8.0]}]},
+            "at": [3.9, 0.0, 3.3], "facing": -128, "look": [4.5, 1.05, 2.55],
+            "keys": [{"f": 0, "at": [3.9, 0.0, 3.3], "facing": -128, "look": [4.5, 1.05, 2.55]},
+                     {"f": "@lied-10", "at": [3.9, 0.0, 3.3], "facing": -128, "look": [4.5, 1.05, 2.55]},
+                     {"f": "@lied-8", "at": [3.9, 0.0, 3.3], "facing": -38, "look": [6.5, 1.5, 5.8]},
+                     {"f": "end", "at": [3.9, 0.0, 3.3], "facing": -38, "look": [6.5, 1.5, 5.8]}]},
         },
         acts={
             "hero": [
-                {"kind": "talk", "f": "@lied-10", "len": 24},
+                {"kind": "talk", "f": "@lied-12", "len": 24},
                 {"kind": "expr", "f": 4, "expr": "worried"},
                 {"kind": "headDrop", "f": "@lied+4", "len": 24},
                 {"kind": "sigh", "f": "@lied+18", "len": 20},
@@ -342,8 +344,8 @@ def add(sb):
         },
         sub_shots=subs("three_quarter", "reaction_closeup", "hero", az_a=-8, az_b=8, el_a=5, el_b=3),
         raw={
-            "cam": cam2([4.57, 1.65, 8.4], [4.22, 0.99, 2.95], 47,
-                        [4.55, 1.63, 8.18], [4.23, 1.01, 2.95], 46),
+            "cam": cam2([6.95, 1.68, 8.3], [4.35, 1.18, 2.95], 46,
+                        [6.92, 1.66, 8.1], [4.35, 1.19, 2.95], 45.5),
             "tags": ["_scene"],
             "blockProps": [lantern_static(LANTERN_STAND, lit=False), star_torn()],
             "rims": [
@@ -387,8 +389,8 @@ def add(sb):
 
     # 12 — grey smoke curls from the dead wick
     sb.add_shot(
-        "12", set_name="home-dusk", cut=True, subject="hero", shot="three_quarter", fov=47,
-        figs={"hero": {"at": [3.78, 0.0, 3.3], "facing": -45, "look": [4.5, 1.75, 2.55]}},
+        "12", set_name="home-dusk", cut=True, subject="hero", shot="three_quarter", fov=45,
+        figs={"hero": {"at": [3.55, 0.0, 2.95], "facing": -58, "look": [4.5, 1.75, 2.55]}},
         acts={
             "hero": [
                 {"kind": "headDrop", "f": 4, "len": 30},
@@ -399,34 +401,32 @@ def add(sb):
         },
         sub_shots=subs("three_quarter", "reaction_closeup", "hero", az_a=-8, az_b=8, el_a=5, el_b=3),
         raw={
-            "cam": cam2([4.67, 1.62, 9.18], [4.35, 1.14, 2.82], 47,
-                        [4.62, 1.58, 8.95], [4.35, 1.16, 2.82], 46),
+            "cam": cam2([5.06, 1.58, 8.2], [4.24, 1.04, 2.82], 45,
+                        [5.0, 1.56, 7.95], [4.24, 1.08, 2.82], 44.6),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(LANTERN_STAND, lit=False),
                 star_torn(),
                 smoke_prop([
-                    bkey(0, [4.5, 1.84, 2.52]),
-                    bkey("@curled", [4.54, 2.1, 2.5], ease="cubicOut"),
-                    bkey("end", [4.44, 2.65, 2.5], ease="inOut"),
+                    bkey(0, [4.5, 1.62, 2.58]),
+                    bkey("@curled", [4.48, 1.98, 2.55], ease="cubicOut"),
+                    bkey("end", [4.42, 2.35, 2.5], ease="inOut"),
                 ]),
             ],
             "rims": [
-                rim_fixed("hero", [4.1, 1.75, 5.5], color="#ffe0b0", i=0.8, reach=4.8, flicker=0.04),
-                rim_fixed("hero", [3.7, 1.75, 5.5], color="#cfe0ff", i=0.45, reach=4.8, flicker=0.03),
+                rim_fixed("hero", [3.95, 1.75, 5.3], color="#ffe0b0", i=0.8, reach=4.8, flicker=0.04),
+                rim_fixed("hero", [3.55, 1.75, 5.3], color="#cfe0ff", i=0.45, reach=4.8, flicker=0.03),
             ],
         },
     )
 
     # 13 — two matches, each spark dies
     sb.add_shot(
-        "13", set_name="home-dusk", cut=True, subject="hero", shot="prop_closeup", fov=45,
-        figs={"hero": {"at": [3.95, 0.0, 3.45], "facing": 0, "look": [3.98, 1.0, 3.62]}},
+        "13", set_name="home-dusk", cut=True, subject="hero", shot="prop_closeup", fov=46,
+        figs={"hero": {"at": [3.65, 0.0, 2.8], "facing": -8, "look": [4.04, 1.2, 3.07]}},
         acts={
             "hero": [
-                {"kind": "crouch", "f": 0, "len": 9999},
-                {"kind": "reach", "f": "@struck-3", "len": 14, "target": [3.98, 1.0, 3.62]},
-                {"kind": "lookHands", "f": "@struck", "len": 30},
+                {"kind": "reach", "f": 0, "len": 9999, "side": "l", "target": [4.04, 1.06, 3.07]},
                 {"kind": "expr", "f": 4, "expr": "worried"},
                 {"kind": "headDrop", "f": "@died-4", "len": 24},
                 {"kind": "expr", "f": "@died", "expr": "sad"},
@@ -435,31 +435,30 @@ def add(sb):
         },
         sub_shots=subs("prop_closeup", "three_quarter", "hero", az_a=-6, az_b=6, el_a=5, el_b=3),
         raw={
-            "cam": cam2([4.12, 1.08, 7.27], [4.06, 0.67, 3.05], 45,
-                        [4.11, 1.06, 7.06], [4.06, 0.69, 3.05], 44),
+            "cam": cam2([4.32, 1.42, 7.65], [4.18, 0.98, 2.92], 46,
+                        [4.33, 1.4, 7.5], [4.18, 1.02, 2.92], 45.6),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(LANTERN_STAND, lit=False),
                 star_torn(),
-                lantern_static([4.42, 0.02, 3.18], lit=False),
-                match_prop([bkey(0, [3.86, 0.86, 3.64], hidden=False), bkey("@struck", [3.86, 0.86, 3.64], hidden=False),
-                            bkey("@two", [3.86, 0.86, 3.64], hidden=True)], scale=1.5),
-                flame_prop([bkey(0, [3.86, 1.08, 3.64], hidden=True), bkey("@struck", [3.86, 1.08, 3.64], hidden=False),
-                            bkey("@two", [3.86, 1.08, 3.64], hidden=True)], scale=1.5),
-                match_prop([bkey(0, [4.06, 0.86, 3.66], hidden=True), bkey("@two", [4.06, 0.86, 3.66], hidden=False),
-                            bkey("@died+3", [4.06, 0.86, 3.66], hidden=True)], scale=1.5),
-                flame_prop([bkey(0, [4.06, 1.08, 3.66], hidden=True), bkey("@two", [4.06, 1.08, 3.66], hidden=False),
-                            bkey("@died", [4.06, 1.08, 3.66], hidden=True)], scale=1.5),
+                match_prop([bkey(0, [4.031, 1.02, 3.070], hidden=False), bkey("@struck", [4.031, 1.02, 3.070], hidden=False),
+                            bkey("@two", [4.031, 1.02, 3.070], hidden=True)], scale=1.5),
+                flame_prop([bkey(0, [4.031, 1.36, 3.090], hidden=True), bkey("@struck", [4.031, 1.36, 3.090], hidden=False),
+                            bkey("@two", [4.031, 1.36, 3.090], hidden=True)], scale=2.0),
+                match_prop([bkey(0, [4.08, 0.98, 3.0], hidden=True), bkey("@two", [4.08, 0.98, 3.0], hidden=False),
+                            bkey("@died+3", [4.08, 0.98, 3.0], hidden=True)], scale=1.5),
+                flame_prop([bkey(0, [4.08, 1.32, 3.0], hidden=True), bkey("@two", [4.08, 1.32, 3.0], hidden=False),
+                            bkey("@died", [4.08, 1.32, 3.0], hidden=True)], scale=2.0),
             ],
             "rims": [
-                rim_fixed("hero", [4.0, 1.5, 5.2], color="#ffe0b0", i=0.85, reach=4.5, flicker=0.05),
-                rim_fixed("hand", [3.98, 1.25, 3.85], color="#ffcf8a", i=0.85, reach=2.5, flicker=0.1,
+                rim_fixed("hero", [3.95, 1.55, 5.3], color="#ffe0b0", i=0.85, reach=4.5, flicker=0.05),
+                rim_fixed("hand", [4.04, 1.5, 3.1], color="#ffcf8a", i=0.85, reach=2.5, flicker=0.1,
                           keys=[[0, 0.2], ["@struck", 1.0], ["@two", 1.0], ["@died", 0.1]]),
             ],
             "bursts": [
-                dust("@struck", [3.86, 1.15, 3.64], colors=WARM, n=5, speed=0.9),
-                dust("@two", [4.06, 1.15, 3.66], colors=WARM, n=5, speed=0.9),
-                dust("@died", [4.06, 1.15, 3.66], colors=GRAY, n=7, speed=1.1),
+                dust("@struck", [4.031, 1.15, 3.07], colors=WARM, n=5, speed=0.9),
+                dust("@two", [4.08, 1.15, 3.0], colors=WARM, n=5, speed=0.9),
+                dust("@died", [4.08, 1.15, 3.0], colors=GRAY, n=7, speed=1.1),
             ],
         },
     )
@@ -591,8 +590,8 @@ def add(sb):
     sb.add_shot(
         "17", set_name="mine-road-night", cut=True, subject="two:mira,hero", shot="two_shot", fov=63,
         figs={
-            "mira": {"at": [-0.45, 0.0, -2.75], "facing": 8, "look": [0.4, 1.1, 0.6]},
-            "hero": {"at": [-1.35, 0.0, -0.6], "facing": -125, "look": [-0.45, 1.0, -2.75]},
+            "mira": {"at": [-0.45, 0.0, -2.55], "facing": 12, "look": [-1.2, 1.0, -0.65]},
+            "hero": {"at": [-1.2, 0.0, -0.65], "facing": -135, "look": [-0.45, 1.0, -2.55]},
         },
         acts={
             "mira": [
@@ -601,7 +600,7 @@ def add(sb):
                 {"kind": "headDrop", "f": 2, "len": 9999},
                 {"kind": "expr", "f": 4, "expr": "sad"},
                 {"kind": "sniff", "f": "@crying", "len": 22},
-                {"kind": "sigh", "f": "@crying+14", "len": 24},
+                {"kind": "sigh", "f": "@crying+14", "len": 16},
             ],
             "hero": [
                 {"kind": "expr", "f": 6, "expr": "worried"},
@@ -611,55 +610,53 @@ def add(sb):
         },
         sub_shots=subs("two_shot", "medium", "two:mira,hero", az_a=-6, az_b=6, el_a=5, el_b=3),
         raw={
-            "cam": cam2([3.39, 1.54, 1.94], [-1.16, 1.05, -2.07], 63,
-                        [3.39, 1.52, 1.79], [-1.16, 1.05, -2.07], 62),
+            "cam": cam2([3.15, 1.52, 2.0], [-0.9, 1.0, -2.0], 63,
+                        [3.12, 1.5, 1.86], [-0.9, 1.01, -2.0], 62.5),
             "tags": ["_scene"],
             "blockProps": [
-                star_torn(at=[-0.45, 0.60, -2.45]),
-                lantern_static([-1.003, 0.68, -0.453], lit=False),
+                star_torn(at=[-0.512, 0.62, -2.257]),
+                lantern_static([-0.7, 0.02, -1.0], lit=False),
             ],
             "rims": [
-                rim_actor("mira", color="#ffcf9a", i=1.45, back=0.8, up=1.25, reach=4.5, flicker=0.04),
-                rim_fixed("hero", [-0.9, 1.7, 1.6], color="#bcd4ff", i=1.15, reach=6.0, flicker=0.03),
+                rim_fixed("mira", [-0.4, 1.2, -1.2], color="#ffcf9a", i=1.25, reach=4.5, flicker=0.04),
+                rim_fixed("hero", [-1.0, 1.7, 0.9], color="#bcd4ff", i=1.15, reach=6.0, flicker=0.03),
             ],
         },
     )
 
     # 18 — last match at the mine mouth
     sb.add_shot(
-        "18", set_name="mine-road-night", cut=True, subject="hero", shot="three_quarter", fov=46,
-        figs={"hero": {"at": [1.2, 0.0, 0.35], "facing": 0, "look": [1.16, 1.0, 0.95]}},
+        "18", set_name="mine-road-night", cut=True, subject="hero", shot="three_quarter", fov=44.5,
+        figs={"hero": {"at": [1.2, 0.0, 0.35], "facing": 0, "look": [1.56, 1.2, 0.67]}},
         acts={
             "hero": [
-                {"kind": "crouch", "f": 0, "len": 9999},
-                {"kind": "reach", "f": 0, "len": 30, "target": [1.13, 0.95, 0.85]},
+                {"kind": "reach", "f": 0, "len": 9999, "side": "l", "target": [1.56, 1.06, 0.67]},
                 {"kind": "expr", "f": 4, "expr": "worried"},
-                {"kind": "lookHands", "f": "@struck", "len": 26},
                 {"kind": "headDrop", "f": "@died", "len": 24},
                 {"kind": "expr", "f": "@died", "expr": "sad"},
-                {"kind": "sigh", "f": "@died+8", "len": 24},
+                {"kind": "sigh", "f": "@died+8", "len": 16},
             ],
         },
         sub_shots=subs("three_quarter", "reaction_closeup", "hero", az_a=-6, az_b=6, el_a=5, el_b=3),
         raw={
-            "cam": cam2([1.18, 1.04, 4.35], [1.15, 0.72, 0.35], 46,
-                        [1.18, 1.02, 4.15], [1.15, 0.74, 0.35], 45),
+            "cam": cam2([1.24, 1.4, 5.5], [1.2, 1.0, 0.35], 44.5,
+                        [1.23, 1.38, 5.32], [1.2, 1.02, 0.35], 44.3),
             "tags": ["_scene"],
             "blockProps": [
-                lantern_static([1.72, 0.02, 0.5], lit=False),
-                match_prop([bkey(0, [1.18, 0.86, 0.95], hidden=False), bkey("end", [1.18, 0.86, 0.95], hidden=False)], scale=1.6),
-                flame_prop([bkey(0, [1.18, 1.10, 0.95], hidden=True), bkey("@struck", [1.18, 1.10, 0.95], hidden=False),
-                            bkey("@died", [1.18, 1.10, 0.95], hidden=True)], scale=1.6),
+                lantern_static([1.78, 0.02, 0.45], lit=False),
+                match_prop([bkey(0, [1.56, 1.0, 0.67], hidden=False), bkey("end", [1.56, 1.0, 0.67], hidden=False)], scale=1.8),
+                flame_prop([bkey(0, [1.56, 1.34, 0.67], hidden=True), bkey("@struck", [1.56, 1.34, 0.67], hidden=False),
+                            bkey("@died", [1.56, 1.34, 0.67], hidden=True)], scale=2.0),
             ],
             "rims": [
                 rim_fixed("hero", [1.15, 1.4, 2.8], color="#cfe0ff", i=1.25, reach=5.0, flicker=0.03),
-                rim_fixed("hand", [1.18, 1.15, 1.1], color="#ffcf8a", i=1.0, reach=2.5, flicker=0.12,
+                rim_fixed("hand", [1.56, 1.4, 0.75], color="#ffcf8a", i=1.0, reach=2.5, flicker=0.12,
                           keys=[[0, 0.15], ["@struck", 1.0], ["@spark", 1.25], ["@died", 0.1]]),
             ],
             "bursts": [
-                dust("@struck", [1.18, 1.12, 0.95], colors=WARM, n=5, speed=0.8),
-                dust("@spark", [1.18, 1.12, 0.95], colors=WARM, n=7, speed=1.2),
-                dust("@died", [1.18, 1.1, 0.95], colors=GRAY, n=7, speed=1.0),
+                dust("@struck", [1.56, 1.15, 0.67], colors=WARM, n=5, speed=0.8),
+                dust("@spark", [1.56, 1.15, 0.67], colors=WARM, n=7, speed=1.2),
+                dust("@died", [1.56, 1.15, 0.67], colors=GRAY, n=7, speed=1.0),
             ],
         },
     )
@@ -673,8 +670,9 @@ def add(sb):
                 {"kind": "expr", "f": 0, "expr": "worried"},
                 {"kind": "panicJump", "f": "@scared", "len": 22},
                 {"kind": "expr", "f": "@scared", "expr": "shock"},
-                {"kind": "armsUp", "f": "@scared+8", "len": 20},
-                {"kind": "headShake", "f": "@froze", "len": 20},
+                {"kind": "armsUp", "f": "@scared+8", "len": 14},
+                {"kind": "armsCrossed", "f": "@froze", "len": 9999},
+                {"kind": "headShake", "f": "@froze+2", "len": 24},
             ],
         },
         sub_shots=subs("three_quarter", "reaction_closeup", "hero", az_a=-6, az_b=6, el_a=5, el_b=3),
