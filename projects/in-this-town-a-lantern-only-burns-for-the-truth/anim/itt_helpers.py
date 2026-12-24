@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 
 # ---------------------------------------------------------------- geometry / prop builders
-STAR = [5.0, 2.30, 3.08]
+STAR = [4.0, 2.30, 3.08]
 CELL = 0.072
 STAR_POINT_OFF = [0.0, -4 * CELL, 0.0]
 POINT_AT_STAR = [STAR[0], STAR[1] - 4 * CELL, STAR[2]]
@@ -16,9 +16,24 @@ def loff(at, facing, lx, ly, lz):
     c, s = math.cos(r), math.sin(r)
     return [round(at[0] + lx * c - lz * s, 3), round(at[1] + ly, 3), round(at[2] + lx * s + lz * c, 3)]
 LANTERN_STAND = [4.5, 1.0, 2.5]
-SHUTTER_HINGE = [2.25, 1.05, 1.06]
+SHUTTER_HINGE = [1.14, 1.40, 1.06]
 WARM = ("#ffd56b", "#ffb347", "#fff1b8")
 GRAY = ("#9a9a9a", "#6b6b6b", "#c4c4c4")
+
+# Per-shot lighting overrides (merged into the set's SkyLook).
+# Warm front-lit sunset for the home set (sun from front-right so faces/walls are lit).
+HOME_L = {"hemi": 1.55, "hemiSky": "#ffe1c4", "hemiGround": "#6f4a3c", "sun": "#ffd3a0", "sunI": 2.65,
+          "sunDir": [0.38, 0.66, 0.72], "sky": "#ff9a5e", "fog": "#ffc79e", "fogNear": 16, "fogFar": 76,
+          "blockLight": 14}
+# Moonlit night with a gentle cool key from front-right + strong practicals.
+NIGHT_L = {"hemi": 1.12, "hemiSky": "#a7b8ee", "hemiGround": "#2c3350", "sun": "#cfdcff", "sunI": 0.55,
+           "sunDir": [0.45, 0.8, 0.55], "sky": "#121d42", "fog": "#1f2e5c", "fogNear": 14, "fogFar": 62,
+           "blockLight": 14}
+# Same moonlit look but keyed from the -z side (actors facing -z / away from the +z camera side).
+NIGHT_L_N = dict(NIGHT_L, sunDir=[0.4, 0.8, -0.55])
+# Warm-lit cave interior (lantern blocks do the heavy lifting).
+TUNNEL_L = {"hemi": 0.62, "hemiSky": "#d8c2a0", "hemiGround": "#3d342c", "sunI": 0, "sky": "#0c1018",
+            "fog": "#171b29", "fogNear": 9, "fogFar": 32, "blockLight": 15}
 
 
 def face(a, b):
@@ -211,23 +226,34 @@ def star_point_big(path=None, at=None, k=1.7):
 
 # ---------------------------------------------------------------- shutter / matches / smoke
 SHUTTER_BOXES = [
-    bx([0.72, 0.95, 0.07], [0.36, 0.0, 0.0], tex="block/oak_planks", uv=[2, 3]),
-    bx([0.62, 0.07, 0.04], [0.36, 0.16, 0.045], color="#6b4a2e"),
-    bx([0.62, 0.07, 0.04], [0.36, 0.44, 0.045], color="#6b4a2e"),
-    bx([0.62, 0.07, 0.04], [0.36, 0.72, 0.045], color="#6b4a2e"),
-    bx([0.10, 0.10, 0.10], [0.03, 0.16, 0.0], color="#24262b"),
-    bx([0.10, 0.10, 0.10], [0.03, 0.78, 0.0], color="#24262b"),
+    # big painted storybook shutter: dark spruce panels + bold red battens + cream stiles + iron hinges
+    bx([0.86, 1.08, 0.07], [0.43, 0.0, 0.0], tex="block/spruce_planks", uv=[2, 3]),
+    bx([0.86, 0.10, 0.05], [0.43, 0.10, 0.055], color="#c9462f"),
+    bx([0.86, 0.10, 0.05], [0.43, 0.49, 0.055], color="#c9462f"),
+    bx([0.86, 0.10, 0.05], [0.43, 0.88, 0.055], color="#c9462f"),
+    bx([0.09, 1.02, 0.05], [0.10, 0.03, 0.05], color="#f3ddb0"),
+    bx([0.09, 1.02, 0.05], [0.76, 0.03, 0.05], color="#f3ddb0"),
+    bx([0.18, 0.10, 0.09], [0.08, 0.10, 0.0], color="#24262b"),
+    bx([0.18, 0.10, 0.09], [0.08, 0.88, 0.0], color="#24262b"),
+    bx([0.12, 0.12, 0.06], [0.68, 0.48, 0.085], color="#3b3f47"),
 ]
+
+
+def cord_prop(at=None, h=0.32, color="#3b2a1a"):
+    """Hanger cord from the star's top point up to the porch arm."""
+    at = list(at or [STAR[0], STAR[1] + 0.395, 3.03])
+    return bprop([bx([0.03, h, 0.03], [0, 0, 0], color=color)], [bkey(0, at)], tags=["cord"], shadow=False)
 
 
 def shutter_prop():
     return bprop(SHUTTER_BOXES, [
-        bkey(0, SHUTTER_HINGE, facing=0),
-        bkey("@banged-2", SHUTTER_HINGE, facing=0),
-        bkey("@banged+3", SHUTTER_HINGE, facing=-72, ease="expoOut"),
+        bkey(0, SHUTTER_HINGE, facing=-22),
+        bkey("@banged-4", SHUTTER_HINGE, facing=-22),
+        bkey("@banged+2", SHUTTER_HINGE, facing=-74, ease="expoOut"),
         bkey("@banged+14", SHUTTER_HINGE, facing=-8, ease="inOut"),
-        bkey("@banged+24", SHUTTER_HINGE, facing=-45, ease="inOut"),
-        bkey("end", SHUTTER_HINGE, facing=-22),
+        bkey("@banged+26", SHUTTER_HINGE, facing=-52, ease="inOut"),
+        bkey("@banged+38", SHUTTER_HINGE, facing=-14, ease="inOut"),
+        bkey("end", SHUTTER_HINGE, facing=-38),
     ], tags=["shutter"])
 
 
@@ -257,8 +283,9 @@ SMOKE_BOXES = [
 ]
 
 
-def smoke_prop(path):
-    return bprop(SMOKE_BOXES, path, tags=["smoke"], shadow=False)
+def smoke_prop(path, scale=1.0):
+    boxes = scale_boxes(SMOKE_BOXES, scale) if scale != 1.0 else SMOKE_BOXES
+    return bprop(boxes, path, tags=["smoke"], shadow=False)
 
 
 # ---------------------------------------------------------------- rock fall

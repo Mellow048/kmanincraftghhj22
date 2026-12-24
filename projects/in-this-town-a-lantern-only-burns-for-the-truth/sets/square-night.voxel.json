@@ -5,14 +5,20 @@
   "theme": "village",
   "mcVersion": "1.21.10",
   "palette": {
+    "barrel": "barrel[facing=up,open=false]",
+    "bookshelf": "bookshelf",
     "bricks": "bricks",
     "cobblestone": "cobblestone",
+    "dandelion": "dandelion",
     "dark_oak_planks": "dark_oak_planks",
     "deepslate_bricks": "deepslate_bricks",
     "dirt": "dirt",
-    "gilded_blackstone": "gilded_blackstone",
     "glass": "glass",
+    "gold_block": "gold_block",
     "grass_block": "grass_block",
+    "hay_block": "hay_block",
+    "lantern": "lantern",
+    "lantern_hang": "lantern[hanging=true]",
     "mossy_cobblestone": "mossy_cobblestone",
     "oak_door_lower": "oak_door[facing=north,half=lower,hinge=left,open=false]",
     "oak_door_upper": "oak_door[facing=north,half=upper,hinge=left,open=false]",
@@ -20,9 +26,15 @@
     "oak_log": "oak_log",
     "oak_planks": "oak_planks",
     "oak_slab_top": "oak_slab[type=top]",
+    "poppy": "poppy",
+    "potted_poppy": "potted_poppy",
+    "red_wool": "red_wool",
+    "short_grass": "short_grass",
+    "shroomlight": "shroomlight",
     "spruce_planks": "spruce_planks",
     "stone_bricks": "stone_bricks",
-    "water": "water"
+    "water": "water",
+    "white_wool": "white_wool"
   },
   "ops": [
     {
@@ -551,7 +563,7 @@
       "op": "block",
       "at": [
         -16,
-        6,
+        7,
         -10
       ],
       "block": "oak_leaves"
@@ -560,7 +572,7 @@
       "op": "block",
       "at": [
         -16,
-        6,
+        7,
         -9
       ],
       "block": "oak_leaves"
@@ -569,7 +581,7 @@
       "op": "block",
       "at": [
         -16,
-        6,
+        7,
         -8
       ],
       "block": "oak_leaves"
@@ -578,7 +590,7 @@
       "op": "block",
       "at": [
         -16,
-        6,
+        7,
         -7
       ],
       "block": "oak_leaves"
@@ -587,7 +599,7 @@
       "op": "block",
       "at": [
         -16,
-        6,
+        7,
         -6
       ],
       "block": "oak_leaves"
@@ -596,7 +608,7 @@
       "op": "block",
       "at": [
         -16,
-        7,
+        8,
         -10
       ],
       "block": "oak_leaves"
@@ -605,7 +617,7 @@
       "op": "block",
       "at": [
         -16,
-        7,
+        8,
         -9
       ],
       "block": "oak_leaves"
@@ -614,7 +626,7 @@
       "op": "block",
       "at": [
         -16,
-        7,
+        8,
         -8
       ],
       "block": "oak_leaves"
@@ -623,7 +635,7 @@
       "op": "block",
       "at": [
         -16,
-        7,
+        8,
         -7
       ],
       "block": "oak_leaves"
@@ -632,7 +644,7 @@
       "op": "block",
       "at": [
         -16,
-        7,
+        8,
         -6
       ],
       "block": "oak_leaves"
@@ -1164,6 +1176,51 @@
       "at": [
         -15,
         6,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        6,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        6,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        6,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        6,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        7,
         -10
       ],
       "block": "oak_leaves"
@@ -1172,7 +1229,7 @@
       "op": "block",
       "at": [
         -15,
-        6,
+        7,
         -9
       ],
       "block": "oak_leaves"
@@ -1181,7 +1238,7 @@
       "op": "block",
       "at": [
         -15,
-        6,
+        7,
         -8
       ],
       "block": "oak_leaves"
@@ -1190,7 +1247,7 @@
       "op": "block",
       "at": [
         -15,
-        6,
+        7,
         -7
       ],
       "block": "oak_leaves"
@@ -1199,7 +1256,7 @@
       "op": "block",
       "at": [
         -15,
-        6,
+        7,
         -6
       ],
       "block": "oak_leaves"
@@ -1209,6 +1266,51 @@
       "at": [
         -15,
         7,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        7,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        7,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        7,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        7,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        8,
         -10
       ],
       "block": "oak_leaves"
@@ -1217,7 +1319,7 @@
       "op": "block",
       "at": [
         -15,
-        7,
+        8,
         -9
       ],
       "block": "oak_leaves"
@@ -1226,7 +1328,7 @@
       "op": "block",
       "at": [
         -15,
-        7,
+        8,
         -8
       ],
       "block": "oak_leaves"
@@ -1235,7 +1337,7 @@
       "op": "block",
       "at": [
         -15,
-        7,
+        8,
         -7
       ],
       "block": "oak_leaves"
@@ -1244,7 +1346,7 @@
       "op": "block",
       "at": [
         -15,
-        7,
+        8,
         -6
       ],
       "block": "oak_leaves"
@@ -1254,6 +1356,15 @@
       "at": [
         -15,
         8,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        9,
         -9
       ],
       "block": "oak_leaves"
@@ -1262,7 +1373,7 @@
       "op": "block",
       "at": [
         -15,
-        8,
+        9,
         -8
       ],
       "block": "oak_leaves"
@@ -1271,7 +1382,7 @@
       "op": "block",
       "at": [
         -15,
-        8,
+        9,
         -7
       ],
       "block": "oak_leaves"
@@ -1857,6 +1968,60 @@
       "at": [
         -14,
         6,
+        -8
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        6,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        6,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        6,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        6,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        6,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        7,
         -10
       ],
       "block": "oak_leaves"
@@ -1865,7 +2030,7 @@
       "op": "block",
       "at": [
         -14,
-        6,
+        7,
         -9
       ],
       "block": "oak_leaves"
@@ -1874,7 +2039,7 @@
       "op": "block",
       "at": [
         -14,
-        6,
+        7,
         -8
       ],
       "block": "oak_leaves"
@@ -1883,7 +2048,7 @@
       "op": "block",
       "at": [
         -14,
-        6,
+        7,
         -7
       ],
       "block": "oak_leaves"
@@ -1892,7 +2057,7 @@
       "op": "block",
       "at": [
         -14,
-        6,
+        7,
         -6
       ],
       "block": "oak_leaves"
@@ -1902,6 +2067,51 @@
       "at": [
         -14,
         7,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        7,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        7,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        7,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        7,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        8,
         -10
       ],
       "block": "oak_leaves"
@@ -1910,7 +2120,7 @@
       "op": "block",
       "at": [
         -14,
-        7,
+        8,
         -9
       ],
       "block": "oak_leaves"
@@ -1919,7 +2129,7 @@
       "op": "block",
       "at": [
         -14,
-        7,
+        8,
         -8
       ],
       "block": "oak_leaves"
@@ -1928,7 +2138,7 @@
       "op": "block",
       "at": [
         -14,
-        7,
+        8,
         -7
       ],
       "block": "oak_leaves"
@@ -1937,7 +2147,7 @@
       "op": "block",
       "at": [
         -14,
-        7,
+        8,
         -6
       ],
       "block": "oak_leaves"
@@ -1947,6 +2157,33 @@
       "at": [
         -14,
         8,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        8,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        8,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        9,
         -9
       ],
       "block": "oak_leaves"
@@ -1955,7 +2192,7 @@
       "op": "block",
       "at": [
         -14,
-        8,
+        9,
         -8
       ],
       "block": "oak_leaves"
@@ -1964,7 +2201,7 @@
       "op": "block",
       "at": [
         -14,
-        8,
+        9,
         -7
       ],
       "block": "oak_leaves"
@@ -2540,6 +2777,15 @@
       "op": "block",
       "at": [
         -13,
+        0,
+        3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
         1,
         -4
       ],
@@ -2585,6 +2831,15 @@
       "op": "block",
       "at": [
         -13,
+        1,
+        3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
         2,
         -4
       ],
@@ -2630,6 +2885,15 @@
       "op": "block",
       "at": [
         -13,
+        2,
+        3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
         3,
         -4
       ],
@@ -2675,6 +2939,15 @@
       "op": "block",
       "at": [
         -13,
+        3,
+        3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
         4,
         -4
       ],
@@ -2715,12 +2988,75 @@
         0
       ],
       "block": "spruce_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        4,
+        3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        5,
+        3
+      ],
+      "block": "oak_log"
     },
     {
       "op": "block",
       "at": [
         -13,
         6,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        6,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        6,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        6,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        6,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        7,
         -10
       ],
       "block": "oak_leaves"
@@ -2729,7 +3065,7 @@
       "op": "block",
       "at": [
         -13,
-        6,
+        7,
         -9
       ],
       "block": "oak_leaves"
@@ -2738,7 +3074,7 @@
       "op": "block",
       "at": [
         -13,
-        6,
+        7,
         -8
       ],
       "block": "oak_leaves"
@@ -2747,7 +3083,7 @@
       "op": "block",
       "at": [
         -13,
-        6,
+        7,
         -7
       ],
       "block": "oak_leaves"
@@ -2756,7 +3092,7 @@
       "op": "block",
       "at": [
         -13,
-        6,
+        7,
         -6
       ],
       "block": "oak_leaves"
@@ -2766,43 +3102,52 @@
       "at": [
         -13,
         7,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        7,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        7,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        7,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        7,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        8,
         -10
-      ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        -13,
-        7,
-        -9
-      ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        -13,
-        7,
-        -8
-      ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        -13,
-        7,
-        -7
-      ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        -13,
-        7,
-        -6
       ],
       "block": "oak_leaves"
     },
@@ -2836,6 +3181,87 @@
     {
       "op": "block",
       "at": [
+        -13,
+        8,
+        -6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        8,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        8,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        8,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        8,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        8,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        9,
+        -9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        9,
+        -8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        9,
+        -7
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
         -12,
         -2,
         -12
@@ -3377,6 +3803,33 @@
       "op": "block",
       "at": [
         -12,
+        0,
+        1
+      ],
+      "block": "potted_poppy"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        6
+      ],
+      "block": "dandelion"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        9
+      ],
+      "block": "short_grass"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
         1,
         -4
       ],
@@ -3407,7 +3860,7 @@
         2,
         0
       ],
-      "block": "bricks"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -3504,6 +3957,51 @@
       "at": [
         -12,
         6,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        6,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        6,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        6,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        6,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        7,
         -10
       ],
       "block": "oak_leaves"
@@ -3512,7 +4010,7 @@
       "op": "block",
       "at": [
         -12,
-        6,
+        7,
         -9
       ],
       "block": "oak_leaves"
@@ -3521,7 +4019,7 @@
       "op": "block",
       "at": [
         -12,
-        6,
+        7,
         -8
       ],
       "block": "oak_leaves"
@@ -3530,7 +4028,7 @@
       "op": "block",
       "at": [
         -12,
-        6,
+        7,
         -7
       ],
       "block": "oak_leaves"
@@ -3539,7 +4037,7 @@
       "op": "block",
       "at": [
         -12,
-        6,
+        7,
         -6
       ],
       "block": "oak_leaves"
@@ -3549,6 +4047,51 @@
       "at": [
         -12,
         7,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        7,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        7,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        7,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        7,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        8,
         -10
       ],
       "block": "oak_leaves"
@@ -3557,7 +4100,7 @@
       "op": "block",
       "at": [
         -12,
-        7,
+        8,
         -9
       ],
       "block": "oak_leaves"
@@ -3566,7 +4109,7 @@
       "op": "block",
       "at": [
         -12,
-        7,
+        8,
         -8
       ],
       "block": "oak_leaves"
@@ -3575,7 +4118,7 @@
       "op": "block",
       "at": [
         -12,
-        7,
+        8,
         -7
       ],
       "block": "oak_leaves"
@@ -3584,8 +4127,35 @@
       "op": "block",
       "at": [
         -12,
-        7,
+        8,
         -6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        8,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        8,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        8,
+        4
       ],
       "block": "oak_leaves"
     },
@@ -4133,6 +4703,24 @@
       "op": "block",
       "at": [
         -11,
+        0,
+        1
+      ],
+      "block": "poppy"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        0,
+        3
+      ],
+      "block": "dandelion"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
         1,
         -4
       ],
@@ -4143,9 +4731,18 @@
       "at": [
         -11,
         1,
+        -1
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        1,
         0
       ],
-      "block": "bricks"
+      "block": "glass"
     },
     {
       "op": "block",
@@ -4161,9 +4758,18 @@
       "at": [
         -11,
         2,
+        -1
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        2,
         0
       ],
-      "block": "bricks"
+      "block": "glass"
     },
     {
       "op": "block",
@@ -4254,6 +4860,123 @@
         -1
       ],
       "block": "spruce_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        6,
+        -3
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        6,
+        -2
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        6,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        6,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        6,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        6,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        6,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        7,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        7,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        7,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        7,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        7,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        8,
+        3
+      ],
+      "block": "oak_leaves"
     },
     {
       "op": "block",
@@ -4924,6 +5647,24 @@
     {
       "op": "block",
       "at": [
+        -10,
+        6,
+        -3
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        6,
+        -2
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
         -9,
         -2,
         -12
@@ -5496,6 +6237,15 @@
         -4
       ],
       "block": "bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        1,
+        -1
+      ],
+      "block": "shroomlight"
     },
     {
       "op": "block",
@@ -5520,9 +6270,18 @@
       "at": [
         -9,
         2,
+        -1
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        2,
         0
       ],
-      "block": "bricks"
+      "block": "glass"
     },
     {
       "op": "block",
@@ -6314,7 +7073,7 @@
         2,
         0
       ],
-      "block": "bricks"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -6392,6 +7151,15 @@
       "op": "block",
       "at": [
         -8,
+        3,
+        2
+      ],
+      "block": "lantern_hang"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
         4,
         -4
       ],
@@ -6854,7 +7622,7 @@
         -1,
         5
       ],
-      "block": "cobblestone"
+      "block": "mossy_cobblestone"
     },
     {
       "op": "block",
@@ -6863,7 +7631,7 @@
         -1,
         6
       ],
-      "block": "cobblestone"
+      "block": "mossy_cobblestone"
     },
     {
       "op": "block",
@@ -6872,7 +7640,7 @@
         -1,
         7
       ],
-      "block": "cobblestone"
+      "block": "mossy_cobblestone"
     },
     {
       "op": "block",
@@ -6881,7 +7649,7 @@
         -1,
         8
       ],
-      "block": "cobblestone"
+      "block": "mossy_cobblestone"
     },
     {
       "op": "block",
@@ -6890,7 +7658,7 @@
         -1,
         9
       ],
-      "block": "cobblestone"
+      "block": "mossy_cobblestone"
     },
     {
       "op": "block",
@@ -6981,6 +7749,24 @@
         3
       ],
       "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -7,
+        0,
+        5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -7,
+        1,
+        5
+      ],
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -7553,6 +8339,15 @@
       "op": "block",
       "at": [
         -6,
+        0,
+        10
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -6,
         1,
         -4
       ],
@@ -7593,6 +8388,15 @@
         0
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -6,
+        1,
+        10
+      ],
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -8268,6 +9072,15 @@
         0
       ],
       "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -5,
+        0,
+        1
+      ],
+      "block": "potted_poppy"
     },
     {
       "op": "block",
@@ -8312,7 +9125,7 @@
         2,
         0
       ],
-      "block": "oak_planks"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -8943,6 +9756,15 @@
         0
       ],
       "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        0,
+        1
+      ],
+      "block": "barrel"
     },
     {
       "op": "block",
@@ -8967,9 +9789,27 @@
       "at": [
         -4,
         1,
+        -1
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        1,
         0
       ],
-      "block": "oak_planks"
+      "block": "glass"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        1,
+        1
+      ],
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -8985,9 +9825,27 @@
       "at": [
         -4,
         2,
+        -1
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        2,
         0
       ],
-      "block": "oak_planks"
+      "block": "glass"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        2,
+        1
+      ],
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -9006,6 +9864,15 @@
         0
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        3,
+        1
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -9076,6 +9943,24 @@
         -4,
         5,
         -1
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        6,
+        -3
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        6,
+        -2
       ],
       "block": "dark_oak_planks"
     },
@@ -9623,6 +10508,15 @@
       "op": "block",
       "at": [
         -3,
+        0,
+        1
+      ],
+      "block": "barrel"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
         1,
         -4
       ],
@@ -9659,6 +10553,15 @@
       "op": "block",
       "at": [
         -3,
+        2,
+        1
+      ],
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
         3,
         -4
       ],
@@ -9672,6 +10575,15 @@
         0
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        3,
+        1
+      ],
+      "block": "white_wool"
     },
     {
       "op": "block",
@@ -9742,6 +10654,24 @@
         -3,
         5,
         -1
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        6,
+        -3
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        6,
+        -2
       ],
       "block": "dark_oak_planks"
     },
@@ -10284,6 +11214,15 @@
         0
       ],
       "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        0,
+        1
+      ],
+      "block": "bookshelf"
     },
     {
       "op": "block",
@@ -10293,6 +11232,15 @@
         -4
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        1,
+        -1
+      ],
+      "block": "shroomlight"
     },
     {
       "op": "block",
@@ -10307,6 +11255,15 @@
       "op": "block",
       "at": [
         -2,
+        1,
+        1
+      ],
+      "block": "potted_poppy"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
         2,
         -4
       ],
@@ -10317,9 +11274,18 @@
       "at": [
         -2,
         2,
+        -1
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        2,
         0
       ],
-      "block": "oak_planks"
+      "block": "glass"
     },
     {
       "op": "block",
@@ -10338,6 +11304,15 @@
         0
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        3,
+        1
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -10982,6 +11957,15 @@
       "op": "block",
       "at": [
         -1,
+        0,
+        1
+      ],
+      "block": "barrel"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
         1,
         -4
       ],
@@ -11027,6 +12011,15 @@
       "op": "block",
       "at": [
         -1,
+        1,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
         2,
         -4
       ],
@@ -11066,7 +12059,16 @@
         2,
         0
       ],
-      "block": "oak_planks"
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        2,
+        1
+      ],
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -11112,6 +12114,15 @@
         0
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        3,
+        1
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -12971,6 +13982,15 @@
       "op": "block",
       "at": [
         2,
+        0,
+        1
+      ],
+      "block": "potted_poppy"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
         1,
         -4
       ],
@@ -13001,7 +14021,7 @@
         2,
         0
       ],
-      "block": "bricks"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -13647,9 +14667,18 @@
       "at": [
         3,
         1,
+        -1
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        1,
         0
       ],
-      "block": "bricks"
+      "block": "glass"
     },
     {
       "op": "block",
@@ -13665,9 +14694,18 @@
       "at": [
         3,
         2,
+        -1
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        2,
         0
       ],
-      "block": "bricks"
+      "block": "glass"
     },
     {
       "op": "block",
@@ -13758,6 +14796,24 @@
         -1
       ],
       "block": "spruce_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        6,
+        -3
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        6,
+        -2
+      ],
+      "block": "dark_oak_planks"
     },
     {
       "op": "block",
@@ -14437,6 +15493,24 @@
     {
       "op": "block",
       "at": [
+        4,
+        6,
+        -3
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        6,
+        -2
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
         5,
         -2,
         -12
@@ -14973,6 +16047,15 @@
         0
       ],
       "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        5,
+        0,
+        1
+      ],
+      "block": "potted_poppy"
     },
     {
       "op": "block",
@@ -14997,6 +16080,15 @@
       "at": [
         5,
         1,
+        -1
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        5,
+        1,
         0
       ],
       "block": "glass"
@@ -15015,9 +16107,18 @@
       "at": [
         5,
         2,
+        -1
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        5,
+        2,
         0
       ],
-      "block": "bricks"
+      "block": "glass"
     },
     {
       "op": "block",
@@ -15680,6 +16781,15 @@
       "op": "block",
       "at": [
         6,
+        0,
+        1
+      ],
+      "block": "barrel"
+    },
+    {
+      "op": "block",
+      "at": [
+        6,
         1,
         -4
       ],
@@ -15764,7 +16874,7 @@
         2,
         0
       ],
-      "block": "bricks"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -16277,7 +17387,7 @@
         -1,
         5
       ],
-      "block": "cobblestone"
+      "block": "mossy_cobblestone"
     },
     {
       "op": "block",
@@ -16286,7 +17396,7 @@
         -1,
         6
       ],
-      "block": "cobblestone"
+      "block": "mossy_cobblestone"
     },
     {
       "op": "block",
@@ -16295,7 +17405,7 @@
         -1,
         7
       ],
-      "block": "cobblestone"
+      "block": "mossy_cobblestone"
     },
     {
       "op": "block",
@@ -16304,7 +17414,7 @@
         -1,
         8
       ],
-      "block": "cobblestone"
+      "block": "mossy_cobblestone"
     },
     {
       "op": "block",
@@ -16313,7 +17423,7 @@
         -1,
         9
       ],
-      "block": "cobblestone"
+      "block": "mossy_cobblestone"
     },
     {
       "op": "block",
@@ -16377,6 +17487,24 @@
         16
       ],
       "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        7,
+        0,
+        2
+      ],
+      "block": "hay_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        7,
+        1,
+        2
+      ],
+      "block": "hay_block"
     },
     {
       "op": "block",
@@ -16940,6 +18068,24 @@
       "op": "block",
       "at": [
         8,
+        0,
+        3
+      ],
+      "block": "barrel"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        0,
+        5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
         1,
         -4
       ],
@@ -16971,6 +18117,15 @@
         -1
       ],
       "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        1,
+        5
+      ],
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -17822,6 +18977,15 @@
       "op": "block",
       "at": [
         9,
+        0,
+        10
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
         1,
         -4
       ],
@@ -17853,6 +19017,15 @@
         -1
       ],
       "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        1,
+        10
+      ],
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -18032,7 +19205,7 @@
         6,
         -1
       ],
-      "block": "deepslate_bricks"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -18141,6 +19314,24 @@
         -1
       ],
       "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        10,
+        -3
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        10,
+        -2
+      ],
+      "block": "dark_oak_planks"
     },
     {
       "op": "block",
@@ -18878,7 +20069,7 @@
         5,
         -1
       ],
-      "block": "deepslate_bricks"
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -18914,7 +20105,7 @@
         6,
         -1
       ],
-      "block": "deepslate_bricks"
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -18950,7 +20141,7 @@
         7,
         -1
       ],
-      "block": "deepslate_bricks"
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -19011,9 +20202,18 @@
       "at": [
         10,
         10,
+        -3
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        10,
         -2
       ],
-      "block": "gilded_blackstone"
+      "block": "dark_oak_planks"
     },
     {
       "op": "block",
@@ -19577,6 +20777,24 @@
       "op": "block",
       "at": [
         11,
+        0,
+        2
+      ],
+      "block": "poppy"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        0,
+        4
+      ],
+      "block": "short_grass"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
         1,
         -4
       ],
@@ -19758,51 +20976,6 @@
       "at": [
         11,
         6,
-        -10
-      ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        11,
-        6,
-        -9
-      ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        11,
-        6,
-        -8
-      ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        11,
-        6,
-        -7
-      ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        11,
-        6,
-        -6
-      ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        11,
-        6,
         -4
       ],
       "block": "deepslate_bricks"
@@ -19832,7 +21005,7 @@
         6,
         -1
       ],
-      "block": "deepslate_bricks"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -19920,6 +21093,51 @@
       "at": [
         11,
         8,
+        -10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        8,
+        -9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        8,
+        -8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        8,
+        -7
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        8,
+        -6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        8,
         -4
       ],
       "block": "deepslate_bricks"
@@ -19986,6 +21204,24 @@
         -1
       ],
       "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        10,
+        -3
+      ],
+      "block": "dark_oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        10,
+        -2
+      ],
+      "block": "dark_oak_planks"
     },
     {
       "op": "block",
@@ -20549,6 +21785,24 @@
       "op": "block",
       "at": [
         12,
+        0,
+        6
+      ],
+      "block": "poppy"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        0,
+        9
+      ],
+      "block": "dandelion"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
         1,
         -4
       ],
@@ -20730,6 +21984,87 @@
       "at": [
         12,
         6,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        6,
+        -3
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        6,
+        -2
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        6,
+        -1
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        6,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        6,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        6,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        6,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        6,
+        6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        7,
         -10
       ],
       "block": "oak_leaves"
@@ -20738,7 +22073,7 @@
       "op": "block",
       "at": [
         12,
-        6,
+        7,
         -9
       ],
       "block": "oak_leaves"
@@ -20747,7 +22082,7 @@
       "op": "block",
       "at": [
         12,
-        6,
+        7,
         -8
       ],
       "block": "oak_leaves"
@@ -20756,7 +22091,7 @@
       "op": "block",
       "at": [
         12,
-        6,
+        7,
         -7
       ],
       "block": "oak_leaves"
@@ -20765,7 +22100,7 @@
       "op": "block",
       "at": [
         12,
-        6,
+        7,
         -6
       ],
       "block": "oak_leaves"
@@ -20774,7 +22109,7 @@
       "op": "block",
       "at": [
         12,
-        6,
+        7,
         -4
       ],
       "block": "deepslate_bricks"
@@ -20783,7 +22118,7 @@
       "op": "block",
       "at": [
         12,
-        6,
+        7,
         -3
       ],
       "block": "deepslate_bricks"
@@ -20792,7 +22127,7 @@
       "op": "block",
       "at": [
         12,
-        6,
+        7,
         -2
       ],
       "block": "deepslate_bricks"
@@ -20801,7 +22136,7 @@
       "op": "block",
       "at": [
         12,
-        6,
+        7,
         -1
       ],
       "block": "deepslate_bricks"
@@ -20811,6 +22146,51 @@
       "at": [
         12,
         7,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        7,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        7,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        7,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        7,
+        6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        8,
         -10
       ],
       "block": "oak_leaves"
@@ -20819,7 +22199,7 @@
       "op": "block",
       "at": [
         12,
-        7,
+        8,
         -9
       ],
       "block": "oak_leaves"
@@ -20828,7 +22208,7 @@
       "op": "block",
       "at": [
         12,
-        7,
+        8,
         -8
       ],
       "block": "oak_leaves"
@@ -20837,7 +22217,7 @@
       "op": "block",
       "at": [
         12,
-        7,
+        8,
         -7
       ],
       "block": "oak_leaves"
@@ -20846,7 +22226,7 @@
       "op": "block",
       "at": [
         12,
-        7,
+        8,
         -6
       ],
       "block": "oak_leaves"
@@ -20855,7 +22235,7 @@
       "op": "block",
       "at": [
         12,
-        7,
+        8,
         -4
       ],
       "block": "deepslate_bricks"
@@ -20864,7 +22244,7 @@
       "op": "block",
       "at": [
         12,
-        7,
+        8,
         -3
       ],
       "block": "deepslate_bricks"
@@ -20873,7 +22253,7 @@
       "op": "block",
       "at": [
         12,
-        7,
+        8,
         -2
       ],
       "block": "deepslate_bricks"
@@ -20882,7 +22262,7 @@
       "op": "block",
       "at": [
         12,
-        7,
+        8,
         -1
       ],
       "block": "deepslate_bricks"
@@ -20892,6 +22272,15 @@
       "at": [
         12,
         8,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        9,
         -9
       ],
       "block": "oak_leaves"
@@ -20900,7 +22289,7 @@
       "op": "block",
       "at": [
         12,
-        8,
+        9,
         -8
       ],
       "block": "oak_leaves"
@@ -20909,46 +22298,10 @@
       "op": "block",
       "at": [
         12,
-        8,
+        9,
         -7
       ],
       "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        12,
-        8,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        12,
-        8,
-        -3
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        12,
-        8,
-        -2
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        12,
-        8,
-        -1
-      ],
-      "block": "deepslate_bricks"
     },
     {
       "op": "block",
@@ -21567,6 +22920,60 @@
       "at": [
         13,
         6,
+        -8
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        6,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        6,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        6,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        6,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        6,
+        6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        7,
         -10
       ],
       "block": "oak_leaves"
@@ -21575,7 +22982,7 @@
       "op": "block",
       "at": [
         13,
-        6,
+        7,
         -9
       ],
       "block": "oak_leaves"
@@ -21584,7 +22991,7 @@
       "op": "block",
       "at": [
         13,
-        6,
+        7,
         -8
       ],
       "block": "oak_leaves"
@@ -21593,7 +23000,7 @@
       "op": "block",
       "at": [
         13,
-        6,
+        7,
         -7
       ],
       "block": "oak_leaves"
@@ -21602,7 +23009,7 @@
       "op": "block",
       "at": [
         13,
-        6,
+        7,
         -6
       ],
       "block": "oak_leaves"
@@ -21612,6 +23019,51 @@
       "at": [
         13,
         7,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        7,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        7,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        7,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        7,
+        6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        8,
         -10
       ],
       "block": "oak_leaves"
@@ -21620,7 +23072,7 @@
       "op": "block",
       "at": [
         13,
-        7,
+        8,
         -9
       ],
       "block": "oak_leaves"
@@ -21629,7 +23081,7 @@
       "op": "block",
       "at": [
         13,
-        7,
+        8,
         -8
       ],
       "block": "oak_leaves"
@@ -21638,7 +23090,7 @@
       "op": "block",
       "at": [
         13,
-        7,
+        8,
         -7
       ],
       "block": "oak_leaves"
@@ -21647,7 +23099,7 @@
       "op": "block",
       "at": [
         13,
-        7,
+        8,
         -6
       ],
       "block": "oak_leaves"
@@ -21657,6 +23109,33 @@
       "at": [
         13,
         8,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        8,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        8,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        13,
+        9,
         -9
       ],
       "block": "oak_leaves"
@@ -21665,7 +23144,7 @@
       "op": "block",
       "at": [
         13,
-        8,
+        9,
         -8
       ],
       "block": "oak_leaves"
@@ -21674,7 +23153,7 @@
       "op": "block",
       "at": [
         13,
-        8,
+        9,
         -7
       ],
       "block": "oak_leaves"
@@ -22205,8 +23684,62 @@
       "op": "block",
       "at": [
         14,
+        0,
+        4
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        1,
+        4
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        2,
+        4
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        3,
+        4
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        4,
+        4
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        5,
+        4
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
         6,
-        -10
+        2
       ],
       "block": "oak_leaves"
     },
@@ -22215,7 +23748,7 @@
       "at": [
         14,
         6,
-        -9
+        3
       ],
       "block": "oak_leaves"
     },
@@ -22224,7 +23757,7 @@
       "at": [
         14,
         6,
-        -8
+        4
       ],
       "block": "oak_leaves"
     },
@@ -22233,7 +23766,7 @@
       "at": [
         14,
         6,
-        -7
+        5
       ],
       "block": "oak_leaves"
     },
@@ -22242,7 +23775,7 @@
       "at": [
         14,
         6,
-        -6
+        6
       ],
       "block": "oak_leaves"
     },
@@ -22288,6 +23821,60 @@
         14,
         7,
         -6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        7,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        7,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        7,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        7,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        7,
+        6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        8,
+        -10
       ],
       "block": "oak_leaves"
     },
@@ -22321,6 +23908,87 @@
     {
       "op": "block",
       "at": [
+        14,
+        8,
+        -6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        8,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        8,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        8,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        8,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        8,
+        6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        9,
+        -9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        9,
+        -8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        14,
+        9,
+        -7
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
         15,
         -2,
         -12
@@ -22845,6 +24513,51 @@
       "at": [
         15,
         6,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        6,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        6,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        6,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        6,
+        6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        7,
         -10
       ],
       "block": "oak_leaves"
@@ -22853,7 +24566,7 @@
       "op": "block",
       "at": [
         15,
-        6,
+        7,
         -9
       ],
       "block": "oak_leaves"
@@ -22862,7 +24575,7 @@
       "op": "block",
       "at": [
         15,
-        6,
+        7,
         -8
       ],
       "block": "oak_leaves"
@@ -22871,7 +24584,7 @@
       "op": "block",
       "at": [
         15,
-        6,
+        7,
         -7
       ],
       "block": "oak_leaves"
@@ -22880,7 +24593,7 @@
       "op": "block",
       "at": [
         15,
-        6,
+        7,
         -6
       ],
       "block": "oak_leaves"
@@ -22890,6 +24603,51 @@
       "at": [
         15,
         7,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        7,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        7,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        7,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        7,
+        6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        8,
         -10
       ],
       "block": "oak_leaves"
@@ -22898,7 +24656,7 @@
       "op": "block",
       "at": [
         15,
-        7,
+        8,
         -9
       ],
       "block": "oak_leaves"
@@ -22907,7 +24665,7 @@
       "op": "block",
       "at": [
         15,
-        7,
+        8,
         -8
       ],
       "block": "oak_leaves"
@@ -22916,7 +24674,7 @@
       "op": "block",
       "at": [
         15,
-        7,
+        8,
         -7
       ],
       "block": "oak_leaves"
@@ -22925,8 +24683,35 @@
       "op": "block",
       "at": [
         15,
-        7,
+        8,
         -6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        8,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        8,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        15,
+        8,
+        5
       ],
       "block": "oak_leaves"
     },
@@ -23451,14 +25236,113 @@
         16
       ],
       "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        16,
+        6,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        16,
+        6,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        16,
+        6,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        16,
+        6,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        16,
+        6,
+        6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        16,
+        7,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        16,
+        7,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        16,
+        7,
+        4
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        16,
+        7,
+        5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        16,
+        7,
+        6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        16,
+        8,
+        4
+      ],
+      "block": "oak_leaves"
     }
   ],
   "sky": {
     "preset": "night",
-    "fogNear": 13,
-    "fogFar": 58,
-    "skyColor": "#101830",
-    "fogColor": "#1b2746"
+    "fogNear": 14,
+    "fogFar": 60,
+    "skyColor": "#131f46",
+    "fogColor": "#20305e"
   },
   "mobs": [],
   "props": [],
