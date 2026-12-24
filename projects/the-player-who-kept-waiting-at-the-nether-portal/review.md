@@ -83,4 +83,6 @@ Every Sunday, Tao logs in for ninety seconds, walks straight into a nether porta
 - **Honest limits:** Qwen's independent vision critique did not run, so this is an agent self-audit against `standards/FINAL_QUALITY_ASSURANCE.md`; all 22 shots were inspected in staged Tester frames and the 22-shot gate/smoke gate passed.
 
 ## Final Render
-- Pending CI run — update this section with release URL, run id, and MP4 size/hash after the workflow finishes.
+- Release `render-155` (`ThePlayerWhoKeptWaitingAtTheNetherPortal — chunked render 155`): https://github.com/Mellow048/kmanincraftghhj22/releases/tag/render-155
+- CI run `51560642731` (commit `af3a24e1`, branch `film/sl-zombie-apple`, `skip_qwen=true` after recorded CRITIC_OFFLINE audit) — success.
+- Asset: `ThePlayerWhoKeptWaitingAtTheNetherPortal.mp4` — 1080x1920, 30 fps, h264 High 4.0 / AAC 48 kHz stereo, 1464 frames, 48.801 s, 30,362,302 bytes, sha256 `fe7eeb7902cb79074351889f3f1a60911998abf0eb3f0cbf09abea0478bdd91d`; delivered to `/home/mellbot/Downloads/ThePlayerWhoKeptWaitingAtTheNetherPortal.mp4`.
