@@ -101,6 +101,17 @@ def hull_boxes(boxes, center=None, size=1.0):
     return out
 
 
+def scale_boxes(boxes, size=1.0):
+    """Scale both box sizes and their local offsets about the group origin."""
+    out = []
+    for b in boxes:
+        nb = dict(b)
+        nb["size"] = [round(v * size, 4) for v in b["size"]]
+        nb["off"] = [round(v * size, 4) for v in b.get("off", [0, 0, 0])]
+        out.append(nb)
+    return out
+
+
 # ---------------------------------------------------------------- lantern
 def lantern_boxes(lit=True):
     steel, steel2, steel3 = "#2b2e35", "#3a3f48", "#555d6b"
@@ -193,6 +204,11 @@ def star_point(path=None, at=None):
     return bprop(STAR_POINT_BOXES, path or [bkey(0, at or POINT_AT_STAR)], tags=["star-point", "star"], shadow=False)
 
 
+def star_point_big(path=None, at=None, k=1.7):
+    return bprop(scale_boxes(STAR_POINT_BOXES, k), path or [bkey(0, at or POINT_AT_STAR)],
+                 tags=["star-point", "star"], shadow=False)
+
+
 # ---------------------------------------------------------------- shutter / matches / smoke
 SHUTTER_BOXES = [
     bx([0.72, 0.95, 0.07], [0.36, 0.0, 0.0], tex="block/spruce_planks", uv=[2, 3]),
@@ -208,8 +224,10 @@ def shutter_prop():
     return bprop(SHUTTER_BOXES, [
         bkey(0, SHUTTER_HINGE, facing=0),
         bkey("@banged-2", SHUTTER_HINGE, facing=0),
-        bkey("@banged+5", SHUTTER_HINGE, facing=-58, ease="expoOut"),
-        bkey("end", SHUTTER_HINGE, facing=-20),
+        bkey("@banged+3", SHUTTER_HINGE, facing=-72, ease="expoOut"),
+        bkey("@banged+14", SHUTTER_HINGE, facing=-8, ease="inOut"),
+        bkey("@banged+24", SHUTTER_HINGE, facing=-45, ease="inOut"),
+        bkey("end", SHUTTER_HINGE, facing=-22),
     ], tags=["shutter"])
 
 
@@ -223,12 +241,12 @@ FLAME_BOXES = [
 ]
 
 
-def match_prop(path):
-    return bprop(MATCH_BOXES, path, tags=["match"])
+def match_prop(path, scale=1.0):
+    return bprop(scale_boxes(MATCH_BOXES, scale), path, tags=["match"])
 
 
-def flame_prop(path):
-    return bprop(FLAME_BOXES, path, tags=["flame", "lantern-flame"], shadow=False)
+def flame_prop(path, scale=1.0):
+    return bprop(scale_boxes(FLAME_BOXES, scale), path, tags=["flame", "lantern-flame"], shadow=False)
 
 
 SMOKE_BOXES = [
@@ -260,8 +278,11 @@ def boulder_boxes(variant=0):
     return [bx(s, o, color=ROCK_PALETTE[(i + variant) % len(ROCK_PALETTE)]) for i, (s, o) in enumerate(sets)]
 
 
-def rock_prop(path, variant=0, tags=None):
-    return bprop(boulder_boxes(variant), path, tags=tags or ["rock", "rockfall"], shadow=True)
+def rock_prop(path, variant=0, tags=None, scale=1.0):
+    boxes = boulder_boxes(variant)
+    if scale != 1.0:
+        boxes = scale_boxes(boxes, scale)
+    return bprop(boxes, path, tags=tags or ["rock", "rockfall"], shadow=True)
 
 
 # ---------------------------------------------------------------- rims
