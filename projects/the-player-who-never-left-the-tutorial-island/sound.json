@@ -85,265 +85,265 @@
   {
    "cue": "01",
    "sfx": "tick",
-   "trim": 2,
+   "trim": 0.0,
    "word": "Four"
   },
   {
    "cue": "01",
    "sfx": "blip",
-   "trim": 10,
+   "trim": -1.0,
    "word": "Arlo"
   },
   {
    "cue": "02",
    "sfx": "plink",
-   "trim": 2,
+   "trim": 0.0,
    "word": "voice"
   },
   {
    "cue": "02",
    "sfx": "tick",
-   "trim": 9,
+   "trim": 0.0,
    "word": "tree"
   },
   {
    "cue": "03",
    "sfx": "tick",
-   "trim": 3,
+   "trim": 0.0,
    "word": "thousand"
   },
   {
    "cue": "03",
    "sfx": "blip",
-   "trim": 10,
+   "trim": -1.0,
    "word": "times"
   },
   {
    "cue": "04",
    "sfx": "whoosh",
-   "trim": 3,
+   "trim": -2.0,
    "word": "sailed"
   },
   {
    "cue": "04",
    "sfx": "gust",
-   "trim": 10,
+   "trim": 0.0,
    "word": "away"
   },
   {
    "cue": "05",
    "sfx": "blip",
-   "trim": 2,
+   "trim": -1.0,
    "word": "stayed"
   },
   {
    "cue": "05",
    "sfx": "tick",
-   "trim": 10,
+   "trim": 0.0,
    "word": "first"
   },
   {
    "cue": "06",
    "sfx": "tick",
-   "trim": 3,
+   "trim": 0.0,
    "word": "kept"
   },
   {
    "cue": "06",
    "sfx": "tick",
-   "trim": 10,
+   "trim": 0.0,
    "word": "words"
   },
   {
    "cue": "07",
    "sfx": "dig",
-   "trim": 2,
+   "trim": -4.0,
    "word": "Punch"
   },
   {
    "cue": "07",
    "sfx": "clank",
-   "trim": 9,
+   "trim": -2.0,
    "word": "workbench"
   },
   {
    "cue": "08",
    "sfx": "tick",
-   "trim": 3,
+   "trim": 0.0,
    "word": "years"
   },
   {
    "cue": "08",
    "sfx": "gust",
-   "trim": 10,
+   "trim": 0.0,
    "word": "sentences"
   },
   {
    "cue": "09",
    "sfx": "blip",
-   "trim": 2,
+   "trim": -1.0,
    "word": "small"
   },
   {
    "cue": "09",
    "sfx": "clank",
-   "trim": 9,
+   "trim": -2.0,
    "word": "chest"
   },
   {
    "cue": "10",
    "sfx": "creak",
-   "trim": 3,
+   "trim": -2.0,
    "word": "empty"
   },
   {
    "cue": "10",
    "sfx": "tick",
-   "trim": 10,
+   "trim": 0.0,
    "word": "never"
   },
   {
    "cue": "11",
    "sfx": "place",
-   "trim": 3,
+   "trim": -1.0,
    "word": "log"
   },
   {
    "cue": "11",
    "sfx": "thud",
-   "trim": 10,
+   "trim": -4.0,
    "word": "pile"
   },
   {
    "cue": "12",
    "sfx": "drop",
-   "trim": 3,
+   "trim": -4.0,
    "word": "thousand"
   },
   {
    "cue": "12",
    "sfx": "power_down",
-   "trim": 10,
+   "trim": -2.0,
    "word": "table"
   },
   {
    "cue": "13",
    "sfx": "tick",
-   "trim": 3,
+   "trim": 0.0,
    "word": "never"
   },
   {
    "cue": "13",
    "sfx": "buzz",
-   "trim": 10,
+   "trim": -2.0,
    "word": "why"
   },
   {
    "cue": "14",
    "sfx": "step_grass",
-   "trim": 3,
+   "trim": -1.0,
    "word": "walked"
   },
   {
    "cue": "14",
    "sfx": "splash",
-   "trim": 10,
+   "trim": -3.0,
    "word": "water"
   },
   {
    "cue": "15",
    "sfx": "sting",
-   "trim": 3,
+   "trim": -5.0,
    "word": "no"
   },
   {
    "cue": "15",
    "sfx": "gust",
-   "trim": 10,
+   "trim": 0.0,
    "word": "boat"
   },
   {
    "cue": "16",
    "sfx": "glitch",
-   "trim": 3,
+   "trim": -2.0,
    "word": "feature"
   },
   {
    "cue": "16",
    "sfx": "heartbeat",
-   "trim": 10,
+   "trim": -5.0,
    "word": "person"
   },
   {
    "cue": "17",
    "sfx": "tick",
-   "trim": 3,
+   "trim": 0.0,
    "word": "retyping"
   },
   {
    "cue": "17",
    "sfx": "blip",
-   "trim": 10,
+   "trim": -1.0,
    "word": "desk"
   },
   {
    "cue": "18",
    "sfx": "power_down",
-   "trim": 3,
+   "trim": -2.0,
    "word": "four"
   },
   {
    "cue": "18",
    "sfx": "boom",
-   "trim": 10,
+   "trim": -10.0,
    "word": "there"
   },
   {
    "cue": "19",
    "sfx": "splash",
-   "trim": 3,
+   "trim": -3.0,
    "word": "swam"
   },
   {
    "cue": "19",
    "sfx": "whoosh_low",
-   "trim": 10,
+   "trim": -2.0,
    "word": "night"
   },
   {
    "cue": "20",
    "sfx": "gust",
-   "trim": 3,
+   "trim": 0.0,
    "word": "behind"
   },
   {
    "cue": "20",
    "sfx": "tick",
-   "trim": 10,
+   "trim": 0.0,
    "word": "stacked"
   },
   {
    "cue": "21",
    "sfx": "tick",
-   "trim": 3,
+   "trim": 0.0,
    "word": "typing"
   },
   {
    "cue": "21",
    "sfx": "sting",
-   "trim": 10,
+   "trim": -5.0,
    "word": "nobody"
   },
   {
    "cue": "22",
    "sfx": "thud",
-   "trim": 3,
+   "trim": -4.0,
    "word": "nothing"
   },
   {
    "cue": "22",
    "sfx": "ding",
-   "trim": 10,
+   "trim": -3.0,
    "word": "Subscribe"
   }
  ]
