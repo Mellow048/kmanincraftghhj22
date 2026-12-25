@@ -1708,6 +1708,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             props,
             cam,
             gen,
+            cam,
+            camMeta: q.cam && typeof q.cam === 'object' ? q.cam : null,
+            allowRear: Array.isArray(r.tags) && r.tags.some((t) => String(t).startsWith('allow_rear')),
             subject: meta.subject || r.subject,
             type: meta.shot || 'medium',
             acts,
@@ -3246,10 +3249,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           r.item = item;
         }
       }
-      function _resolveGenSubject(s, states) {
-        const subj = s.subject;
+      function _resolveGenSubject(s, states, subjOverride) {
+        const subj = subjOverride !== undefined ? subjOverride : s.subject;
         if (subj && typeof subj === 'object' && valid(subj.at)) {
-          return { p: subj.at, h: 1.8, span: 1.0, facing: 0 };
+          return { p: subj.at, h: Number(subj.h) || 1.4, span: Number(subj.span) || 1.0, facing: Number(subj.facing) || 0, isPoint: true };
         }
         if (typeof subj === 'string') {
           if (states[subj]) {
@@ -3272,7 +3275,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                 maxH = Math.max(maxH, s.actors[id]?.h || 1.8);
               }
               const n = ids.length;
-              return { p: [sx / n, sy / n, sz / n], h: maxH, span: Math.hypot(maxX - minX, maxZ - minZ), facing: states[ids[0]].facing || 0 };
+              return { p: [sx / n, sy / n, sz / n], h: maxH, span: Math.hypot(maxX - minX, maxZ - minZ), facing: 0 };
             }
           }
         }
@@ -3283,7 +3286,27 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       function cameraState(s, f, states) {
         let o = sample(s.cam, f);
         if (s.gen) {
-          const rs = _resolveGenSubject(s, states);
+          const dur = Math.max(1, (s.b - s.a) - 1);
+          const meta = s.camMeta || {};
+          // Pick active sub_shot (`cam.shots`) when present so raw Tester preview matches Remotion cuts!
+          let active = meta;
+          let lf0 = 0, lf1 = dur;
+          if (Array.isArray(meta.shots) && meta.shots.length) {
+            const parts = meta.shots.map((sp, i) => {
+              const stRaw = sp.start ?? sp.at;
+              const enRaw = sp.end;
+              const p0 = typeof stRaw === 'number' ? stRaw : stRaw === 'mid' ? dur * 0.5 : stRaw === 'end' ? dur : (i * dur) / meta.shots.length;
+              const p1 = typeof enRaw === 'number' ? enRaw : enRaw === 'mid' ? dur * 0.5 : enRaw === 'end' ? dur : ((i + 1) * dur) / meta.shots.length;
+              return { sp, p0, p1: Math.max(p0 + 1, p1) };
+            });
+            const hit = parts.find((pt) => f >= pt.p0 && f < pt.p1) || parts[parts.length - 1];
+            active = hit.sp;
+            lf0 = hit.p0;
+            lf1 = hit.p1;
+          }
+          const u = clamp((f - lf0) / Math.max(1, lf1 - lf0), 0, 1);
+          const activeType = active.shot || s.type || 'medium';
+          const rs = _resolveGenSubject(s, states, active.subject ?? meta.subject ?? s.subject);
           if (!rs) {
             let c = s.env.build.center;
             return {
@@ -3294,45 +3317,53 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           }
           const p = rs.p || arr(s.env.build.center),
             h = rs.h || 1.8,
-            hRef = Math.min(2.15, Math.max(1.2, h)),
+            hRef = Math.min(2.15, Math.max(0.9, h)),
             sp = Math.min(4.5, rs.span || 0),
-            // Add span cleanly in meters instead of double-multiplying by tall-mob height
             distBoost = 1 + sp * 0.24;
-          const presets = {
-            wide: { off: [0.85, 0.92, 2.75], lookY: 0.52, fov: 56 },
-            establishing: { off: [0.95, 1.05, 3.05], lookY: 0.5, fov: 58 },
-            medium: { off: [0.42, 0.8, 1.85], lookY: 0.72, fov: 50 },
-            two_shot: { off: [0.22, 0.78, 2.15], lookY: 0.65, fov: 52 },
-            closeup: { off: [0.16, 0.88, 1.15], lookY: 0.82, fov: 44 },
-            face_closeup: { off: [0.14, 0.9, 1.05], lookY: 0.84, fov: 42 },
-            reaction_closeup: { off: [-0.22, 0.88, 1.12], lookY: 0.82, fov: 44 },
-            ecu_eye: { off: [0.06, 0.9, 0.72], lookY: 0.87, fov: 38 },
-            three_quarter: { off: [1.05, 0.82, 1.65], lookY: 0.66, fov: 52 },
-            low_angle: { off: [0.5, 0.25, 1.75], lookY: 0.72, fov: 54 },
-            hero: { off: [-0.6, 0.34, 1.8], lookY: 0.7, fov: 52 },
-            high_angle: { off: [0.65, 1.55, 1.9], lookY: 0.45, fov: 54 },
-            over_shoulder: { off: [0.48, 0.94, -1.1], lookY: 0.72, lookZ: 1.6, fov: 52, actorSpace: true },
-            follow_rear: { off: [0.35, 1.02, -1.9], lookY: 0.68, lookZ: 1.5, fov: 54, actorSpace: true },
-            pov: { off: [0, 0.86, 0.12], lookY: 0.84, lookZ: 2.2, fov: 58, actorSpace: true },
+          const sizeDist = {
+            wide: 2.8, establishing: 3.1, macro_wide: 3.2,
+            medium: 1.9, two_shot: 2.15, three_quarter: 1.85,
+            hero: 1.85, low_angle: 1.78, high_angle: 2.05,
+            closeup: 1.25, face_closeup: 1.12, reaction_closeup: 1.18,
+            prop_closeup: 1.15, ecu_eye: 0.78, over_shoulder: 1.8, follow_rear: 2.0,
           };
-          const pr = presets[s.type] || presets.medium;
-          if (pr.actorSpace) {
-            const yaw = (rs.facing || 0) * rad;
-            const sn = Math.sin(yaw), cs = Math.cos(yaw);
-            const ox = pr.off[0] * hRef, oy = pr.off[1] * h, oz = pr.off[2] * hRef;
-            const lz = pr.lookZ || 0;
-            o = {
-              pos: [p[0] + oz * sn + ox * cs, p[1] + oy, p[2] + oz * cs - ox * sn],
-              look: [p[0] + lz * sn, p[1] + h * pr.lookY, p[2] + lz * cs],
-              fov: pr.fov,
-            };
-          } else {
-            o = {
-              pos: [p[0] + pr.off[0] * hRef * distBoost, p[1] + pr.off[1] * h, p[2] + pr.off[2] * hRef * distBoost],
-              look: [p[0], p[1] + h * pr.lookY, p[2] + (pr.lookZ || 0)],
-              fov: pr.fov,
-            };
+          const defEl = {
+            wide: 10, establishing: 12, high_angle: 24, low_angle: -3, hero: 2,
+            prop_closeup: 14, face_closeup: 2, reaction_closeup: 2,
+          };
+          const defFov = { wide: 52, establishing: 54, face_closeup: 40, prop_closeup: 40, ecu_eye: 36 };
+          const hasAz = Number.isFinite(active.azimuth);
+          let az0 = hasAz ? Number(active.azimuth) : (activeType === 'three_quarter' ? -16 : activeType === 'low_angle' ? 14 : 0);
+          let az1 = Number.isFinite(active.azimuthTo) ? Number(active.azimuthTo) : az0 + (az0 <= 0 ? 10 : -10);
+          // Prevent back-of-head angles on single actors unless tagged allow_rear
+          const isSingle = typeof (active.subject ?? s.subject) === 'string' && !String(active.subject ?? s.subject).startsWith('two:') && !String(active.subject ?? s.subject).startsWith('group:');
+          if (isSingle && !s.allowRear && activeType !== 'follow_rear') {
+            if (Math.abs(az0) > 72) az0 = Math.sign(az0) * 42;
+            if (Math.abs(az1) > 72) az1 = Math.sign(az1) * 32;
           }
+          const el0 = Number.isFinite(active.elevation) ? Number(active.elevation) : (defEl[activeType] ?? 6);
+          const el1 = Number.isFinite(active.elevationTo) ? Number(active.elevationTo) : el0;
+          const fov0 = Number.isFinite(active.fov) ? Number(active.fov) : (defFov[activeType] ?? 46);
+          const fov1 = Number.isFinite(active.fovTo) ? Number(active.fovTo) : Math.max(34, fov0 - 4.0);
+          const az = az0 + (az1 - az0) * u;
+          const el = el0 + (el1 - el0) * u;
+          const fov = fov0 + (fov1 - fov0) * u;
+          // Continuous slight dolly-in push (matching 0/176 static holds in 25k-view hits!)
+          const baseDist = (sizeDist[activeType] ?? 1.9) * hRef * distBoost * (1 - 0.06 * u);
+          const lookY = rs.isPoint ? p[1] + h * 0.45 : (activeType.includes('closeup') || activeType === 'ecu_eye' ? p[1] + h * 0.78 : p[1] + h * 0.56);
+          const isWorldSpace = rs.isPoint || typeof (active.subject ?? s.subject) === 'string' && (String(active.subject ?? s.subject).startsWith('two:') || String(active.subject ?? s.subject).startsWith('group:'));
+          const baseYaw = isWorldSpace ? 0 : -(rs.facing || 0) * rad;
+          const th = baseYaw + az * rad;
+          const elr = el * rad;
+          o = {
+            pos: [
+              p[0] + Math.cos(elr) * Math.sin(th) * baseDist,
+              Math.max(0.45, lookY + Math.sin(elr) * baseDist),
+              p[2] + Math.cos(elr) * Math.cos(th) * baseDist,
+            ],
+            look: [p[0], lookY, p[2]],
+            fov,
+          };
         }
         for (let x of s.shake)
           if (f >= x.f && f < x.f + x.len) {

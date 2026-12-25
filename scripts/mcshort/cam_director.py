@@ -126,16 +126,16 @@ def zoom_audit(raw_cam: dict, is_hook: bool = True) -> list[str]:
     return out
 
 MOVES = {
-    "track":        {"size0": "full",   "size1": "full",   "az0": 6,   "az1": 18,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.42, "ease": "linear",   "arc": 0.0},
-    "orbit":        {"size0": "full",   "size1": "full",   "az0": -18, "az1": 18,  "el0": 6,  "el1": 8,  "fov0": 45, "fov1": 43, "blend": 0.45, "ease": "linear",   "arc": 0.05},
-    "push":         {"size0": "full",   "size1": "medium", "az0": 16,  "az1": 6,   "el0": 5,  "el1": 4,  "fov0": 46, "fov1": 40, "blend": 0.42, "ease": "cubicOut", "arc": 0.08},
-    "low_hero":     {"size0": "full",   "size1": "full",   "az0": 18,  "az1": 8,   "el0": 2,  "el1": -5, "fov0": 42, "fov1": 38, "blend": 0.45, "ease": "linear",   "arc": 0.08},
-    "snap_zoom":    {"size0": "full",   "size1": "medium", "az0": 14,  "az1": 6,   "el0": 4,  "el1": 2,  "fov0": 44, "fov1": 36, "blend": 0.28, "ease": "expoOut",  "arc": 0.0},
-    "crane":        {"size0": "wide",   "size1": "full",   "az0": 14,  "az1": -8,  "el0": 20, "el1": 9,  "fov0": 48, "fov1": 44, "blend": 0.50, "ease": "linear",   "arc": 0.06},
-    "whip":         {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 22,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.26, "ease": "expoOut",  "arc": 0.0},
-    "hold":         {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 18,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.38, "ease": "linear",   "arc": 0.0},
-    "pull_back":    {"size0": "medium", "size1": "wide",   "az0": 10,  "az1": -8,  "el0": 5,  "el1": 8,  "fov0": 42, "fov1": 50, "blend": 0.45, "ease": "cubicOut", "arc": 0.05},
-    "face_closeup": {"size0": "medium", "size1": "close",  "az0": 8,   "az1": -6,  "el0": 1,  "el1": 0,  "fov0": 42, "fov1": 38, "blend": 0.32, "ease": "cubicOut", "arc": 0.02, "headroom": 0.19},
+    "track":        {"size0": "full",   "size1": "full",   "az0": 6,   "az1": 18,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.20, "ease": "linear",   "arc": 0.0},
+    "orbit":        {"size0": "full",   "size1": "full",   "az0": -18, "az1": 18,  "el0": 6,  "el1": 8,  "fov0": 45, "fov1": 42, "blend": 0.22, "ease": "linear",   "arc": 0.05},
+    "push":         {"size0": "full",   "size1": "medium", "az0": 16,  "az1": 6,   "el0": 5,  "el1": 4,  "fov0": 46, "fov1": 40, "blend": 0.20, "ease": "cubicOut", "arc": 0.08},
+    "low_hero":     {"size0": "full",   "size1": "full",   "az0": 18,  "az1": 8,   "el0": 2,  "el1": -5, "fov0": 42, "fov1": 38, "blend": 0.22, "ease": "linear",   "arc": 0.08},
+    "snap_zoom":    {"size0": "full",   "size1": "medium", "az0": 14,  "az1": 6,   "el0": 4,  "el1": 2,  "fov0": 44, "fov1": 36, "blend": 0.18, "ease": "expoOut",  "arc": 0.0},
+    "crane":        {"size0": "wide",   "size1": "full",   "az0": 14,  "az1": -8,  "el0": 20, "el1": 9,  "fov0": 48, "fov1": 44, "blend": 0.24, "ease": "linear",   "arc": 0.06},
+    "whip":         {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 22,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.18, "ease": "expoOut",  "arc": 0.0},
+    "hold":         {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 18,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.18, "ease": "linear",   "arc": 0.0},
+    "pull_back":    {"size0": "medium", "size1": "wide",   "az0": 10,  "az1": -8,  "el0": 5,  "el1": 8,  "fov0": 42, "fov1": 50, "blend": 0.22, "ease": "cubicOut", "arc": 0.05},
+    "face_closeup": {"size0": "medium", "size1": "close",  "az0": 8,   "az1": -6,  "el0": 1,  "el1": 0,  "fov0": 42, "fov1": 38, "blend": 0.18, "ease": "cubicOut", "arc": 0.02, "headroom": 0.19},
     "cut":          {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 14,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.0,  "ease": "linear",   "arc": 0.0},
 }
 
@@ -518,9 +518,11 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
         if "arc" not in spec:
             s["arc"] = float(s.get("arc", 0.03)) * 0.40
     elif camera_style == "in-this-town":
-        # Story-driven Town drama: linear camera glide avoids slow->FAST->slow speed bumps (Film #4 parity)
+        # Story-driven Town drama: linear camera glide + tight blend avoids "moves 1s then stops" (25k-hit parity)
         if "ease" not in spec and mv not in ("snap_zoom", "whip"):
             s["ease"] = "linear"
+        if "blend" not in spec:
+            s["blend"] = min(0.22, float(s.get("blend", 0.22)))
     if has_az:
         s["az0"] = float(spec["azimuth"])
         s["az1"] = float(spec["azimuthTo"]) if has_az_to else s["az0"]
@@ -533,6 +535,17 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
     if has_size:
         s["size0"] = spec["size"]
         s["size1"] = spec["sizeTo"] if has_size_to else s["size0"]
+    # Continuous motion guarantee (0/176 static holds across the 3 25k-view hits):
+    # if both azimuth & fov & size stay flat and caller didn't request move="cut"/"hold" or static_cam, add a live glide!
+    if (
+        mv != "cut"
+        and not spec.get("static_cam")
+        and abs(float(s["az1"]) - float(s["az0"])) < 1.0
+        and abs(float(s["fov1"]) - float(s["fov0"])) < 0.8
+        and s["size0"] == s["size1"]
+    ):
+        s["az1"] = round(float(s["az0"]) + (10.0 if float(s["az0"]) <= 0 else -10.0), 1)
+        s["fov1"] = round(max(34.0, float(s["fov0"]) - 4.0), 1)
     if "headroom" not in s:
         subj_str = str(s["subject"]) if isinstance(s["subject"], str) else ""
         s["headroom"] = 0.12 if (subj_str.startswith("face:") or s["size1"] in ("close", "ecu")) else 0.14
@@ -625,6 +638,11 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
     e = _ease_fn(s["ease"])(u)
     S = _subject_state(s["subject"], f, keys, heights, set_mobs)
     az = _lerp(s["az0"], s["az1"], e)
+    # Keep single-actor frontal shots out of back-of-head angles unless caller explicitly allows rear framing!
+    _subj_s = str(s.get("subject") or "")
+    _is_single = isinstance(s.get("subject"), str) and not _subj_s.startswith(("two:", "group:"))
+    if _is_single and not s.get("allow_rear") and s.get("shot") != "follow_rear" and abs(az) > 72.0:
+        az = math.copysign(48.0, az)
     el = _lerp(s["el0"], s["el1"], e)
     fov = _lerp(s["fov0"], s["fov1"], e)
     f0_val = SIZE_FRAC.get(s["size0"], 0.58) if isinstance(s["size0"], str) else float(s["size0"])
@@ -654,11 +672,11 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
     bad_pt = lambda pt: (bool(cells) and (_blocked_pt(pt, cells) or _los_blocked(pt, S["top"], cells) or _los_blocked(pt, chest, cells))) or _actor_blocked(pt, f, keys, heights, set_mobs)
     if not s.get("wipe") and not s.get("keepAngle") and bad_pt(pos):
         found = False
-        # Try open front/side angles at current distance before tightening/widening or wrapping around cave walls
-        for scale_d in (1.0, 1.15, 0.85, 1.32):
-            for da in (0.0, 28.0, -28.0, 60.0, -60.0, 78.0, -78.0, 96.0, -96.0, 140.0, -140.0, 180.0):
-                for de in (0.0, 10.0, 20.0):
-                    cp = cand_pos(az + da, min(34.0, el + de), scale_d)
+        # Exhaust front/side angles across heights and distances FIRST so obstacles never flip the camera behind an actor's back!
+        for de in (0.0, 10.0, 20.0, 28.0):
+            for scale_d in (1.0, 0.85, 0.72, 1.15, 1.32):
+                for da in (0.0, 22.0, -22.0, 42.0, -42.0, 62.0, -62.0):
+                    cp = cand_pos(az + da, min(38.0, el + de), scale_d)
                     if cp[1] >= 0.35 and not bad_pt(cp):
                         pos = cp
                         found = True
@@ -667,6 +685,19 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
                     break
             if found:
                 break
+        if not found:
+            for scale_d in (1.0, 1.2):
+                for da in (85.0, -85.0, 115.0, -115.0, 150.0, -150.0, 180.0):
+                    for de in (6.0, 16.0):
+                        cp = cand_pos(az + da, min(36.0, el + de), scale_d)
+                        if cp[1] >= 0.35 and not bad_pt(cp):
+                            pos = cp
+                            found = True
+                            break
+                    if found:
+                        break
+                if found:
+                    break
     if not s.get("wipe"):
         pos = _clear_solid(pos, S["top"], cells)
     roll_deg = _lerp(s.get("roll0", 0.0), s.get("roll1", 0.0), e)

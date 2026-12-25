@@ -2122,6 +2122,139 @@ def check_reference_compliance(
                 "FIX: add physical diegetic props (`make_sign_board` + `glyph_line`, `make_crown_prop`, `blockProps`), `items`, `shake`, `glints`, `rim`, `doors`, or `worldMarks`."
             )
 
+        # 11e. 25k-hit + Film #4 continuous motion & framing gates (fw >= 4, >= 12 shots)
+        #   - ACT_DEAD_TAIL_FREEZE: actors finish moving and freeze >20f (0.67s) before the cut
+        #   - SINGLE_ACTOR_REAR_ANGLE: over_shoulder/ots_*/follow_rear or |azimuth| > 85 deg on a single actor
+        #   - FLAT_WIDE_NAMED_OBJECT: narrator names a focal object while camera holds a bare wide/establishing shot
+        #   - STATIC_CAM_NO_DRIFT: camera has zero push/orbit/sub_shot/raw.cam (0/176 static holds in the 3x 25k hits!)
+        shot_durs: dict[str, int] = {}
+        sh_json_p = proj / "anim" / "shots.json"
+        if sh_json_p.is_file():
+            for sh_it in (_read_json(sh_json_p).get("shots") or []):
+                if isinstance(sh_it, dict) and sh_it.get("id") is not None:
+                    try:
+                        shot_durs[str(sh_it["id"])] = max(1, int(sh_it["b"]) - int(sh_it["a"]) + 1)
+                    except (TypeError, ValueError):
+                        pass
+
+        _FOCAL_OBJ_RE = re.compile(
+            r"\b(?:fence|poppy|flower|chest|door|sign|bread|seeds?|wheat|well|stall|table|bell|bed|ladder|furnace|"
+            r"lantern|cake|key|map|book|bottle|potion|apple|emerald|diamond|crown|board|gate|bridge|glass|cage)\b",
+            re.I,
+        )
+        _SINGLE_REAR_PRESETS = {"over_shoulder", "ots_left", "ots_right", "ots_dialogue", "follow_rear"}
+        dead_tail_hits: list[str] = []
+        rear_hits: list[str] = []
+        flat_wide_hits: list[str] = []
+        static_cam_hits: list[str] = []
+
+        for sid, sp in sorted(shots.items()):
+            if not isinstance(sp, dict):
+                continue
+            cam = sp.get("cam") if isinstance(sp.get("cam"), dict) else {}
+            raw = sp.get("raw") if isinstance(sp.get("raw"), dict) else {}
+            tags = {str(t) for t in (raw.get("tags") or []) if isinstance(t, str)}
+            subj = cam.get("subject")
+            preset = str(cam.get("shot") or "")
+            cue_txt = str(cue_map.get(str(sid)) or "")
+
+            # Static cam check (skip intentional static_cam or raw.cam / sub_shots)
+            if "static_cam" not in tags and not raw.get("cam") and not cam.get("shots") and not cam.get("move"):
+                az0 = cam.get("azimuth")
+                az1 = cam.get("azimuthTo")
+                fv0 = cam.get("fov")
+                fv1 = cam.get("fovTo")
+                sz0 = cam.get("size")
+                sz1 = cam.get("sizeTo")
+                has_drift = (
+                    (az0 is not None and az1 is not None and abs(float(az1) - float(az0)) >= 1.0)
+                    or (fv0 is not None and fv1 is not None and abs(float(fv1) - float(fv0)) >= 0.8)
+                    or (sz0 is not None and sz1 is not None and sz0 != sz1)
+                    or any(cam.get(k) is not None for k in ("elevationTo", "rollTo"))
+                )
+                if not has_drift:
+                    static_cam_hits.append(str(sid))
+
+            # Single-actor rear angle check (unless allow_rear)
+            is_single = isinstance(subj, str) and not subj.startswith(("two:", "group:"))
+            if is_single and "allow_rear" not in tags and not any(t.startswith("allow_rear") for t in tags):
+                az_val = cam.get("azimuth")
+                if (isinstance(az_val, (int, float)) and abs(float(az_val)) > 85.0) or (az_val is None and preset in _SINGLE_REAR_PRESETS):
+                    rear_hits.append(f"{sid}({preset},az={az_val})")
+
+            # Flat wide shot naming a focal object without sub_shots, raw.cam, or object focus
+            if (
+                preset in ("wide", "establishing", "macro_wide")
+                and cue_txt
+                and _FOCAL_OBJ_RE.search(cue_txt)
+                and not cam.get("shots")
+                and not raw.get("cam")
+                and not (isinstance(subj, dict) and "at" in subj)
+            ):
+                m_obj = _FOCAL_OBJ_RE.search(cue_txt)
+                flat_wide_hits.append(f"{sid}({m_obj.group(0).lower()})")
+
+            # Dead tail check: skip held_beat / poof / explicit raw.cam / shots without real numeric durations
+            if (
+                "held_beat" not in tags
+                and not raw.get("fadeBlack")
+                and str(sid) in shot_durs
+                and shot_durs[str(sid)] >= 45
+                and (sp.get("acts") or {})
+            ):
+                dur_f = shot_durs[str(sid)]
+                max_end = 0.0
+                for lst in (sp.get("acts") or {}).values():
+                    if not isinstance(lst, list):
+                        continue
+                    for a in lst:
+                        if not isinstance(a, dict):
+                            continue
+                        f_a = a.get("f", 0)
+                        ln_a = a.get("len", 12)
+                        if isinstance(f_a, (int, float)) and isinstance(ln_a, (int, float)):
+                            max_end = max(max_end, float(f_a) + float(ln_a))
+                for fv in (sp.get("figs") or {}).values():
+                    if not isinstance(fv, dict):
+                        continue
+                    wk = fv.get("walk")
+                    if isinstance(wk, dict) and isinstance(wk.get("via"), list) and len(wk["via"]) >= 2:
+                        st_w = wk.get("start", 0)
+                        sp_w = float(wk.get("speed") or 0.1)
+                        if isinstance(st_w, (int, float)) and sp_w > 0:
+                            dist_w = 0.0
+                            pts = wk["via"]
+                            for i in range(1, len(pts)):
+                                if _is_v3(pts[i - 1]) and _is_v3(pts[i]):
+                                    dist_w += math.dist(pts[i - 1], pts[i])
+                            max_end = max(max_end, float(st_w) + dist_w / sp_w)
+                    ks = fv.get("keys")
+                    if isinstance(ks, list) and ks and isinstance(ks[-1], dict) and isinstance(ks[-1].get("f"), (int, float)):
+                        max_end = max(max_end, float(ks[-1]["f"]))
+                if dur_f - max_end > 20.0:
+                    dead_tail_hits.append(f"{sid}({int(dur_f - max_end)}f)")
+
+        if dead_tail_hits:
+            fail(
+                f"ACT_DEAD_TAIL_FREEZE: shot(s) {dead_tail_hits[:8]} finish acting/walking >20f (>0.67s) before shot end — characters freeze before every cut! "
+                "FIX: add follow-through acts (`nod`/`lookHands`/`sigh`/`headDrop`/`wave`), extend `len`, or lower walk `speed` so motion carries across the cut."
+            )
+        if rear_hits:
+            fail(
+                f"SINGLE_ACTOR_REAR_ANGLE: shot(s) {rear_hits[:8]} point at a single actor's BACK! "
+                "FIX: use frontal `three_quarter`/`two_shot`/`hero`/`medium` (|azimuth| <= 85°), frame both speakers with `two:a,b`, or tag `allow_rear` only for intentional OTS reveals."
+            )
+        if flat_wide_hits:
+            fail(
+                f"FLAT_WIDE_NAMED_OBJECT: shot(s) {flat_wide_hits[:8]} narrate a concrete object inside a bare wide/establishing shot! "
+                "FIX: add `sub_shots` cutting to `prop_closeup` (`subject={'at': [x,y,z], 'h': 0.9}`), or frame the object directly so narration matches what fills the phone screen."
+            )
+        if static_cam_hits and len(static_cam_hits) > len(shots) * 0.2:
+            fail(
+                f"STATIC_CAM_NO_DRIFT: {len(static_cam_hits)}/{len(shots)} shot(s) {static_cam_hits[:8]} have zero continuous camera drift (0/176 static holds in creeper-parents/enderman-parents/monster-village)! "
+                "FIX: add `fov_to`/`azimuth_to` drift, `sub_shots`, or `raw.cam`."
+            )
+
     return list(dict.fromkeys(fails)), list(dict.fromkeys(warns))
 
 

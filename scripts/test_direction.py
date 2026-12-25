@@ -4359,8 +4359,8 @@ def fixture_remaster_v5_anti_slop_and_tester(tmp: Path) -> None:
             "cam": {"shot": presets[i - 1], "subject": "hero" if i % 2 else "two:hero,baker", "fov": 46, "fovTo": 42, "azimuth": 0, "azimuthTo": 5},
             "figs": {"hero": {"at": [0, 0, 2], "facing": 0}, "baker": {"at": [1.5, 0, 2], "facing": 90}},
             "acts": {
-                "hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": "nod", "f": 14, "n": 2}],
-                "baker": [{"kind": "reach", "f": 4, "len": 12}, {"kind": "headShake", "f": 20}],
+                "hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": "nod", "f": 14, "n": 2}, {"kind": "lookHands", "f": 44, "len": 16}],
+                "baker": [{"kind": "reach", "f": 4, "len": 12}, {"kind": "headShake", "f": 20}, {"kind": "nod", "f": 44, "len": 16, "n": 2}],
             },
             "raw": raw,
         }
@@ -4608,7 +4608,8 @@ def fixture_v6_review_regressions(tmp: Path) -> None:
         and "villager: ['arms', [0, 3.5, -6.2]]" in mhtml
         and "fxState.texts" in mhtml and "tx.mesh.visible" in mhtml
         and "_itemBlockTexUrl" in mhtml
-        and "oz * sn + ox * cs" in mhtml
+        and "-(rs.facing || 0) * rad" in mhtml
+        and "Math.cos(elr) * Math.sin(th) * baseDist" in mhtml
         and "data:image/png;base64" not in mhtml,
         f"pref_itx={sorted(pref_itx.keys())}",
     )
@@ -4649,7 +4650,7 @@ def fixture_v7_engine_and_calibration_fixes(tmp: Path) -> None:
         and "FLAT_WIDE_REPEAT" not in z_txt
         and "NO_EARNED_SILENCE" in z_txt
         and "SINGLE_BASE_ZONE" in z_txt
-        and o_codes == ["PLAN_MISSING"]
+        and (set(o_codes) - {"ACT_DEAD_TAIL_FREEZE", "SINGLE_ACTOR_REAR_ANGLE"}) == {"PLAN_MISSING"}
         and any("VARIANT_HEAL_NO_CAUSE" in w for w in ow),
         f"z_fails={len(zf)} o_codes={o_codes} ow={ow}",
     )
@@ -5558,6 +5559,90 @@ def fixture_last_pass_saboteur_fixes(tmp: Path) -> None:
             f"chest={chest_ok} fw={fw_ok} rig={rig_ok}")
 
 
+def fixture_v11_continuous_motion_and_front_angles(tmp: Path) -> None:
+    """Verify v11 upgrades: tight blend + continuous drift, front-angle safety, grounded library lanterns, keep-alive tail, and 4 new reference_gate checks."""
+    from mcshort import cam_director
+    import reference_gate as rg
+    import safecraft as sc
+
+    # 1. cam_director tight blend & auto continuous glide on flat specs
+    blend_ok = all(cam_director.MOVES[m]["blend"] <= 0.24 for m in cam_director.MOVES)
+    exp = cam_director._expand_spec({"shot": "wide", "subject": "hero", "azimuth": 0, "fov": 48}, "hero", camera_style="in-this-town")
+    drift_ok = abs(float(exp["az1"]) - float(exp["az0"])) >= 8.0 and float(exp["fov1"]) < float(exp["fov0"])
+    cd_src = (ROOT / "scripts" / "mcshort" / "cam_director.py").read_text(encoding="utf-8")
+    front_ok = "abs(az) > 72.0" in cd_src and "for de in (0.0, 10.0, 20.0, 28.0):" in cd_src
+    _report("v11_cam_director_continuous_glide_and_front_angles", blend_ok and drift_ok and front_ok,
+            f"blend={blend_ok} drift={drift_ok} front={front_ok} exp=({exp['az0']}->{exp['az1']}, {exp['fov0']}->{exp['fov1']})")
+
+    # 2. safecraft: library lanterns grounded to y=5 under y=6 roof, rear single-actor rejected, auto-drift & keep-alive tail active
+    st_lib = sc.Stage(sky="day")
+    st_lib.add_library()
+    lantern_ys = {y for (x, y, z), b in st_lib.grid.items() if b == "lantern_hang"}
+    sb = sc.ShotBuilder("in-this-town", cast={"hero": {"mob": "player", "h": 1.8}})
+    rear_blocked = False
+    try:
+        sb.add_shot("01", set_name="s", shot="over_shoulder", subject="hero", figs={"hero": {"at": [0, 0, 2], "facing": 0}}, acts={"hero": [{"kind": "nod", "f": 4, "len": 10}]})
+    except ValueError:
+        rear_blocked = True
+    sb.add_shot("01", set_name="s", shot="three_quarter", subject="hero", figs={"hero": {"at": [0, 0, 2], "facing": 0}}, acts={"hero": [{"kind": "wave", "f": 4, "len": 14}]})
+    s01 = sb.shots["01"]
+    cam01 = s01["cam"]
+    acts01 = s01["acts"]["hero"]
+    sc_ok = (
+        lantern_ys == {5}
+        and rear_blocked
+        and abs(float(cam01["azimuthTo"]) - float(cam01["azimuth"])) >= 9.5
+        and float(cam01["fov0"] if "fov0" in cam01 else cam01["fov"]) - float(cam01["fovTo"]) >= 4.5
+        and any(a.get("f", 0) >= 48 for a in acts01)
+    )
+    _report("v11_safecraft_grounded_lanterns_rear_ban_drift_and_keepalive", sc_ok,
+            f"lantern_ys={lantern_ys} rear_blocked={rear_blocked} cam={cam01} acts={acts01}")
+
+    # 3. tester.html raw camera parity (camMeta, sub_shots, negated Minecraft yaw, 0 base64)
+    html_txt = (ROOT / "tools" / "tester" / "tester.html").read_text(encoding="utf-8")
+    t_ok = (
+        "camMeta:" in html_txt
+        and "Array.isArray(meta.shots)" in html_txt
+        and "-(rs.facing || 0) * rad" in html_txt
+        and "data:image/png;base64" not in html_txt
+    )
+    _report("v11_tester_raw_camera_honors_subshots_drift_and_mc_yaw", t_ok)
+
+    # 4. reference_gate catches all 4 new checks on a sloppy 12-shot fw4 episode
+    slop = tmp / "v11-slop"
+    (slop / "anim").mkdir(parents=True, exist_ok=True)
+    (slop / "PLAN.md").write_text(
+        "# Plan\n## 1. Story Snapshot\n- Two zones: yard, hut.\n"
+        "## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/creeper-parents/` (`ANALYSIS.md`): 2.03s median cuts and physical comedy.\n"
+        "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/` (`MAKING_A_VIDEO_THAT_IS_NOT_BORING.md`): 7-step verb plan and burst allowlist.\n"
+        "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
+        "## 4. 7-Step Key-Verb Action Plan\n- a (01): s1->s2->s3->s4->s5->s6.\n- b (02): s1->s2->s3->s4->s5->s6.\n- c (03): s1->s2->s3->s4->s5->s6.\n"
+        "## 5. Burst Allowlist\n- none\n",
+        encoding="utf-8",
+    )
+    cues = ["# Slop", "# clip 01-a", "[01] Why did he stare at the wooden fence?"] + [f"[{i:02d}] He stepped past the fence quietly." for i in range(2, 12)] + ["# clip 02-b wait 1.0", "[12] Quiet breath at dawn."]
+    (slop / "narration.md").write_text("\n".join(cues) + "\n", encoding="utf-8")
+    (slop / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4}), encoding="utf-8")
+    (slop / "anim" / "shots.json").write_text(json.dumps({"fps": 30, "shots": [{"id": f"{i:02d}", "a": (i - 1) * 75, "b": i * 75 - 1, "cam": "wide"} for i in range(1, 13)]}), encoding="utf-8")
+    shots12 = {
+        f"{i:02d}": {
+            "set": "yard-day" if i <= 6 else "hut-dawn",
+            "cam": {"shot": "over_shoulder" if i == 2 else "wide", "subject": "hero"},
+            "figs": {"hero": {"at": [0, 0, 2], "facing": 0}},
+            "acts": {"hero": [{"kind": "nod", "f": 4, "len": 12}]},
+            "raw": {},
+        }
+        for i in range(1, 13)
+    }
+    (slop / "anim" / "autokey.json").write_text(json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player"}}, "shots": shots12}), encoding="utf-8")
+    sf, _ = rg.check_reference_compliance(slop, strict_flag=True, fw_ver=4)
+    stxt = "\n".join(sf)
+    need_v11 = ("ACT_DEAD_TAIL_FREEZE", "SINGLE_ACTOR_REAR_ANGLE", "FLAT_WIDE_NAMED_OBJECT", "STATIC_CAM_NO_DRIFT")
+    missing_v11 = [k for k in need_v11 if k not in stxt]
+    _report("v11_reference_gate_catches_dead_tail_rear_wide_and_static_cam", not missing_v11, f"missing={missing_v11}")
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -5604,7 +5689,8 @@ def main() -> int:
                    fixture_v9_skeleton_well_slop_regressions,
                    fixture_v10_prior_attempt_bypasses_closed,
                    fixture_saboteur_audit_fixes,
-                   fixture_last_pass_saboteur_fixes):
+                   fixture_last_pass_saboteur_fixes,
+                   fixture_v11_continuous_motion_and_front_angles):
             try:
                 fn(tmp)
             except Exception:

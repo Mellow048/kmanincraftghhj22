@@ -818,7 +818,7 @@ class Stage:
         if display_block in SAFE_BLOCKS:
             self.set(x1 + 2, 0, z0 + 1, display_block)
             self.set(x1 + 2, 1, z0 + 1, display_block)
-        self.set(x0, 3, z1, "lantern_hang")
+        self.set(x0, 2, z1, "lantern_hang")
         cx = round((x0 + x1) / 2.0, 2)
         return {
             "counter": [cx, 0.0, float(z0 + 1.4)],
@@ -858,7 +858,7 @@ class Stage:
         self.set(door_x + 2, 0, z0 + 2, "barrel")
         for lx in (x0 + 3, x1 - 2):
             for lz in (z0 + 3, z1 - 1):
-                self.set(lx, 4, lz, "lantern_hang")
+                self.set(lx, 5, lz, "lantern_hang")
         # Grounded exterior post lanterns + potted poppies
         self.set(x0, 0, z1 + 1, "oak_log")
         self.set(x0, 1, z1 + 1, "lantern")
@@ -1568,6 +1568,26 @@ class ShotBuilder:
                                 "or bring them closer / use a natural forward/cam look."
                             )
 
+        # Guard 2b-bis: ban back-of-head rear angles on single actors unless tagged 'allow_rear' (fw >= 4).
+        _is_single_subj = isinstance(orig_subject, str) and not orig_subject.startswith(("two:", "group:"))
+        if (
+            self._fw_ver() >= 4
+            and _is_single_subj
+            and "allow_rear" not in _raw_tags
+            and not any(isinstance(t, str) and t.startswith("allow_rear") for t in _raw_tags)
+        ):
+            if shot in ("over_shoulder", "ots_left", "ots_right", "ots_dialogue", "follow_rear"):
+                raise ValueError(
+                    f"Shot {sid}: '{shot}' on single actor '{orig_subject}' points at the actor's BACK! "
+                    "Use 'three_quarter' / 'two_shot' / 'hero' / 'medium' from the front, frame both actors with 'two:a,b', "
+                    "or add raw.tags=['allow_rear'] only for an intentional over-the-shoulder reveal."
+                )
+            if azimuth is not None and abs(float(azimuth)) > 85.0:
+                raise ValueError(
+                    f"Shot {sid}: azimuth={azimuth}° on single actor '{orig_subject}' puts the camera behind their BACK! "
+                    "Keep single-actor shots in [-85°, +85°] (or add raw.tags=['allow_rear'])."
+                )
+
         # Guard 2c: prevent frozen mannequin shots (STIFF_SHOT)
         _has_motion = any(
             bool(fspec.get("walk"))
@@ -1694,7 +1714,7 @@ class ShotBuilder:
         ):
             if v_val is not None:
                 cam_obj[k_name] = v_val
-        # Auto-cinematic camera drift: prevent dead frozen CCTV shots when author omits explicit move/sub_shots/raw.cam!
+        # Auto-cinematic camera drift (matches 0/176 static holds across creeper-parents, enderman-parents, monster-village):
         _has_explicit_cam_move = bool(
             cam_overrides
             or sub_shots
@@ -1707,9 +1727,9 @@ class ShotBuilder:
             _base_az = float(azimuth) if azimuth is not None else 0.0
             _sign = 1.0 if (len(self.shots) % 2 == 0) else -1.0
             cam_obj["fov"] = _base_fov
-            cam_obj["fovTo"] = round(max(36.0, _base_fov - 3.5), 1)
+            cam_obj["fovTo"] = round(max(35.0, _base_fov - 5.0), 1)
             cam_obj["azimuth"] = _base_az
-            cam_obj["azimuthTo"] = round(_base_az + _sign * 4.5, 1)
+            cam_obj["azimuthTo"] = round(_base_az + _sign * 10.0, 1)
         if min_d and float(min_d) > 2.4:
             cam_obj["min_d"] = float(min_d)
         if not is_cut and self.shots:
@@ -1851,6 +1871,41 @@ class ShotBuilder:
         elif sub_shots or isinstance(orig_subject, dict):
             # cam_director already frames live multi-part sub_shots & point subjects cleanly without single-centroid fit() distortion.
             entry["fit"] = False
+
+        # Auto-keep-alive tail (fw >= 4): prevent characters from stopping dead ~1s before the cut!
+        if self._fw_ver() >= 4 and "held_beat" not in (raw.get("tags") or []) and not raw.get("fadeBlack"):
+            for _ak_idx, (_ak_id, _ak_fspec) in enumerate(figs.items()):
+                _mob_k = str((self.cast.get(_ak_id) or {}).get("mob") or _ak_id).lower()
+                if _mob_k in ("creeper", "cat", "wolf", "bat", "pig", "cow", "sheep", "horse", "chicken"):
+                    continue
+                _alst = acts.get(_ak_id) or []
+                if any(a.get("kind") in ("poof", "fallBack", "bed", "sit", "trip") for a in _alst if isinstance(a, dict)):
+                    continue
+                _max_e = 0.0
+                for _a in _alst:
+                    if isinstance(_a, dict):
+                        _af, _alen = _a.get("f", 0), _a.get("len", 12)
+                        if isinstance(_af, (int, float)) and isinstance(_alen, (int, float)):
+                            _max_e = max(_max_e, float(_af) + float(_alen))
+                _wk = _ak_fspec.get("walk")
+                if isinstance(_wk, dict) and isinstance(_wk.get("via"), list) and len(_wk["via"]) >= 2:
+                    _ws, _wsp = _wk.get("start", 0), float(_wk.get("speed") or 0.1)
+                    if isinstance(_ws, (int, float)) and _wsp > 0:
+                        _wd = sum(
+                            math.dist(_wk["via"][i - 1], _wk["via"][i])
+                            for i in range(1, len(_wk["via"]))
+                            if isinstance(_wk["via"][i - 1], list) and isinstance(_wk["via"][i], list)
+                        )
+                        _max_e = max(_max_e, float(_ws) + _wd / _wsp)
+                if _alst and _max_e < 56.0:
+                    _ft = 48 + (_ak_idx * 4) % 10
+                    _tail_kind = "nod" if _ak_idx % 2 == 0 else "lookHands"
+                    _tail_act = {"kind": _tail_kind, "f": _ft, "len": 22}
+                    if _tail_kind == "nod":
+                        _tail_act["n"] = 2
+                    acts.setdefault(_ak_id, []).append(_tail_act)
+        if acts:
+            entry["acts"] = acts
 
         # Warn on sudden cast disappearance, on-camera teleporting, or excessive same-spot scene reuse
         cur_set = set_name or self.default_set
