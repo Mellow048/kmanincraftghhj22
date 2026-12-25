@@ -3072,11 +3072,17 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             )
             if cam_lock_cnt > max(4, int(len(shots) * 0.5)):
                 enforce(f"look='cam' stalker spam ({cam_lock_cnt}/{len(shots)} non-closeup shots force look='cam') — let characters look naturally at props, destinations, or partners!")
-            sun_cues = sum(1 for txt in cues.values() if re.search(r"\b(sun|sunlight|sunbeams)\b", txt.lower()))
-            if sun_cues >= 3:
-                sun_disc_cnt = sum(1 for sspec in shots.values() if (sspec.get("raw") or {}).get("sunDisc"))
-                if sun_disc_cnt < 2:
-                    enforce(f"narration mentions sunlight/sun {sun_cues} times, but only {sun_disc_cnt} shot(s) include raw.sunDisc — add a visible glaring sunDisc in outdoor sun shots!")
+            if fw_ver < 4:
+                bad_sun = [
+                    sid_s for sid_s, sspec in shots.items()
+                    if isinstance((sspec.get("raw") or {}).get("sunDisc"), dict)
+                    and ((sspec.get("raw") or {}).get("cycle") is None or (sspec.get("raw") or {}).get("cycle") in ([], "", {}))
+                ]
+                if bad_sun:
+                    enforce(
+                        f"raw.sunDisc set without raw.cycle on shot(s) {sorted(bad_sun)} — "
+                        "TapperFx.tsx renders nothing when cycle is undefined! Remove dead sunDisc or add raw.cycle + size 12..20."
+                    )
         if len(shots) >= 8 and len(rear_shots) > max(2, int(len(shots) * 0.22)):
             enforce_v3(
                 f"BACK_SHOT_SPAM — {len(rear_shots)}/{len(shots)} shots ({rear_shots}) use rear/over-shoulder angles showing backs of heads! "

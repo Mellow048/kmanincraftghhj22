@@ -330,6 +330,20 @@ class Stage:
             self.fill(tx - 2, h - 1, z - 2, tx + 2, h, z + 2, "oak_leaves")
             self.fill(tx - 1, h + 1, z - 1, tx + 1, h + 1, z + 1, "oak_leaves")
 
+    def add_shade_tree(self, x: int, z: int, h: int = 5, overhang_dx: int = 0, overhang_dz: int = 0, radius: int = 2) -> None:
+        """Build a real oak shade tree with an optional cantilevered canopy directly over an actor's XZ spot."""
+        for y in range(0, h):
+            self.set(x, y, z, "oak_log")
+        cx, cz = x + int(overhang_dx), z + int(overhang_dz)
+        if overhang_dx or overhang_dz:
+            # Connect trunk to canopy center with a branch log so the canopy never floats disconnected.
+            xa, xb = sorted((int(x), int(cx)))
+            za, zb = sorted((int(z), int(cz)))
+            self.fill(xa, h - 1, za, xb, h - 1, zb, "oak_log")
+        self.fill(cx - radius, h, cz - radius, cx + radius, h + 1, cz + radius, "oak_leaves")
+        if radius >= 2:
+            self.fill(cx - (radius - 1), h + 2, cz - (radius - 1), cx + (radius - 1), h + 2, cz + (radius - 1), "oak_leaves")
+
     def add_lamp(self, x: int, z: int = 2, lit: bool = True, use_lamp: bool = False) -> None:
         self.set(x, 0, z, "oak_log")
         self.set(x, 1, z, ("lamp_on" if lit else "lamp_off") if use_lamp else "lantern")

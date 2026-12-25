@@ -1468,6 +1468,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             props = obj(),
             acts = obj(),
             held = obj(),
+            armor = obj(),
             cast = { ...d.raw?.cast, ...an.cast, ...env.actors },
             rawCam = Array.isArray(r.cam)
               ? r.cam
@@ -1634,6 +1635,15 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             held[who] = track(list, {}, who, true);
             if (!actors[who]) note('Held item on absent actor', who);
           }
+          for (let [who, spec] of entries(r.armor || {})) {
+            armor[who] = typeof spec === 'string' ? [{ f: 0, tier: spec }] : track(Array.isArray(spec) ? spec : [], {}, who, true);
+            if (!actors[who]) note('Armor on absent actor', who);
+          }
+          if (r.sunDisc && typeof r.sunDisc === 'object') {
+            const hasCycle = r.cycle != null && !(Array.isArray(r.cycle) && !r.cycle.length) && r.cycle !== '';
+            if (!hasCycle) note('sunDisc set without raw.cycle — Remotion renders NOTHING when cycle is absent!', 'FX', 0, 'WARN');
+            else if (Number(r.sunDisc.size ?? 16) < 6) note(`sunDisc.size=${r.sunDisc.size} is tiny in sky units (default is 16)`, 'FX', 0, 'WARN');
+          }
           // Resolve @word / end / mid inside extra raw FX (chests, items, worldMarks, bursts, glints, pov, tethers, blockProps)
           const resolveFX = (arr) =>
             Array.isArray(arr)
@@ -1671,6 +1681,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             texts: resolveFX(r.texts),
             bursts: resolveFX(r.bursts),
             glints: resolveFX(r.glints),
+            fires: resolveFX(r.fires),
+            sunDisc: r.sunDisc && typeof r.sunDisc === 'object' ? { ...r.sunDisc } : null,
+            cycle: Array.isArray(r.cycle) ? (r.cycle.length ? resolvePairs(r.cycle) : null) : (typeof r.cycle === 'number' && Number.isFinite(r.cycle) ? [[0, r.cycle]] : null),
             pov: resolveFX(r.pov),
             chatHud: r.chatHud || null,
             endToast: r.endToast || null,
@@ -1699,6 +1712,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             type: meta.shot || 'medium',
             acts,
             held,
+            armor,
             global: !!global,
             shake: track(r.shake || [], {}, 'Shake', true),
             fade: fadePairs,
@@ -1731,7 +1745,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         }
         for (let s of shots) {
           let known = new Set(
-            'id shotId a b startFrame endFrame environmentId set narrationText narration cameraDirectives cam cameraKeys figs mobs props acts held shake fadeBlack eyelids pov tags raw subject name metadata blockProps bells items light storm cut dof motion gaitSync compose autokey chests tethers worldMarks bursts glints sky trans cues fit frame'.split(
+            'id shotId a b startFrame endFrame environmentId set narrationText narration cameraDirectives cam cameraKeys figs mobs props acts held armor shake fadeBlack eyelids pov tags raw subject name metadata blockProps bells items fires light storm sunDisc cycle cut dof motion gaitSync compose autokey chests tethers worldMarks bursts glints sky trans cues fit frame'.split(
               ' ',
             ),
           );
@@ -2942,6 +2956,61 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             j.itemAnchor.clear();
             if (item) propModel(j.itemAnchor, { kind: item, size: 0.62, held: true });
             r.item = item;
+          }
+          // Preview raw.armor (vanilla humanoid tiers: helmet/chest/legs/boots in px Y-down part space)
+          const armorList = s.armor?.[d.id];
+          let armorTier = 'none', armorPieces = ['helmet', 'chest', 'legs', 'boots'], armorDye = '';
+          if (armorList?.length) {
+            for (let ai = 0; ai < armorList.length; ai++) {
+              const ak = armorList[ai];
+              if (ak.f <= f || ai === 0) {
+                armorTier = String(ak.tier || 'none').toLowerCase();
+                armorPieces = Array.isArray(ak.pieces) ? ak.pieces : ['helmet', 'chest', 'legs', 'boots'];
+                armorDye = ak.dye || '';
+              }
+            }
+          }
+          const armorKey = armorTier === 'none' ? 'none' : `${armorTier}|${armorPieces.join(',')}|${armorDye}`;
+          if (armorKey !== (r.armorKey || 'none')) {
+            if (r.armorMeshes?.length) {
+              for (const am of r.armorMeshes) am.parent?.remove(am);
+            }
+            r.armorMeshes = [];
+            if (armorTier !== 'none' && model.rig === 'humanoid') {
+              const TIER_COL = { leather: '#a06540', iron: '#d8d8d8', gold: '#f4d03f', diamond: '#4fe0d8', netherite: '#4a4446' };
+              const col = armorTier === 'leather' && armorDye ? armorDye : (TIER_COL[armorTier] || '#f4d03f');
+              const addPartBox = (partName, cx, cy, cz, sx, sy, sz) => {
+                const host = mc.parts.get(partName);
+                if (!host) return;
+                const m = box(host, cx, cy, cz, sx, sy, sz, col);
+                m.userData.isArmorPreview = true;
+                r.armorMeshes.push(m);
+              };
+              const has = (p) => armorPieces.includes(p);
+              if (has('helmet')) {
+                // Open-face cap so eyes/skull stay readable under the helmet!
+                addPartBox('head', 0, -8.3, 0, 9.8, 2.0, 9.8);
+                addPartBox('head', 0, -4.6, 4.3, 9.8, 7.6, 1.3);
+                addPartBox('head', -4.3, -4.6, 0, 1.3, 7.6, 9.8);
+                addPartBox('head', 4.3, -4.6, 0, 1.3, 7.6, 9.8);
+                addPartBox('head', 0, -6.5, -4.3, 9.8, 2.0, 1.3);
+              }
+              if (has('chest')) {
+                addPartBox('body', 0, 5.5, 0, 9.6, 12.6, 5.6);
+                addPartBox('right_arm', -1, 2.4, 0, 5.6, 8.2, 5.6);
+                addPartBox('left_arm', 1, 2.4, 0, 5.6, 8.2, 5.6);
+              }
+              if (has('legs')) {
+                addPartBox('body', 0, 10.2, 0, 9.0, 4.2, 5.0);
+                addPartBox('right_leg', 0, 4.5, 0, 4.9, 8.5, 4.9);
+                addPartBox('left_leg', 0, 4.5, 0, 4.9, 8.5, 4.9);
+              }
+              if (has('boots')) {
+                addPartBox('right_leg', 0, 9.4, 0, 5.6, 5.6, 5.6);
+                addPartBox('left_leg', 0, 9.4, 0, 5.6, 5.6, 5.6);
+              }
+            }
+            r.armorKey = armorKey;
           }
           return;
         }
@@ -4380,7 +4449,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       let shadowMat = new T.MeshBasicMaterial({ color: 0x170f28, transparent: true, opacity: 0.36, depthWrite: false }),
         shadowGeo = new T.CircleGeometry(1, 12),
         fxGroup = new T.Group(),
-        fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], texts: [], bursts: [], glints: [] };
+        fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], texts: [], bursts: [], glints: [], fires: [], sunDisc: null };
       sceneRoot.parent?.add?.(fxGroup);
       function chestModel() {
         const MR = window.__MC_RIGS__;
@@ -4474,7 +4543,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         });
         fxGroup.clear();
         sceneRoot.add(fxGroup);
-        fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], texts: [], bursts: [], glints: [] };
+        fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], texts: [], bursts: [], glints: [], fires: [], sunDisc: null };
         const fx = s.fx || {};
         const CHEST_ROT = window.__MC_RIGS__?.CHEST_ROT || { south: 0, north: 180, east: 270, west: 90 };
         for (const c of fx.chests || []) {
@@ -4579,6 +4648,47 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           fxGroup.add(sp);
           fxState.glints.push({ spec: gl, sprite: sp });
         }
+        for (const fi of fx.fires || []) {
+          const cells = Array.isArray(fi.cells) ? fi.cells : [];
+          const n = cells.length, f0 = Number(fi.f0 ?? 0), f1 = Number(fi.f1 ?? f0);
+          const fh = Number(fi.h ?? 1.4);
+          cells.forEach((cell, ci) => {
+            if (!Array.isArray(cell) || cell.length < 3) return;
+            const cx = Number(cell[0]), cy = Number(cell[1]), cz = Number(cell[2]);
+            const ign = cell.length > 3 ? Number(cell[3]) : f0 + (n > 1 ? ((f1 - f0) * ci) / (n - 1) : 0);
+            const hasBlk = E && column(E, cx + 0.5, cz + 0.5).some((bb) => bb.min.y <= cy + 0.5 && bb.max.y >= cy + 0.5);
+            if (!hasBlk) {
+              const fmsg = `fires cell [${cx},${cy},${cz}] is empty air/non-solid — flames float above y=${cy + 1}!`;
+              console.warn(`[tester] Shot ${s.id} f=${s.a + ign}: ${fmsg}`);
+              if (Array.isArray(issues) && !issues.some((it) => it.id === s.id && it.msg === fmsg)) {
+                issues.push({ msg: fmsg, id: s.id, f: s.a + ign, who: 'FX', severity: 'WARNING', cat: 'FX' });
+              }
+            }
+            const fg = new T.Group();
+            fg.position.set(cx + 0.5, cy + 1.0, cz + 0.5);
+            const outerMat = new T.MeshBasicMaterial({ color: '#ff7a1a', transparent: true, opacity: 0.88, side: T.DoubleSide, depthWrite: false });
+            const innerMat = new T.MeshBasicMaterial({ color: '#ffe066', transparent: true, opacity: 0.92, side: T.DoubleSide, depthWrite: false });
+            for (let ri = 0; ri < 2; ri++) {
+              const p1 = new T.Mesh(new T.PlaneGeometry(0.88, fh), outerMat);
+              p1.position.y = fh * 0.5; p1.rotation.y = ri * Math.PI / 2 + Math.PI / 4;
+              const p2 = new T.Mesh(new T.PlaneGeometry(0.5, fh * 0.65), innerMat);
+              p2.position.y = fh * 0.34; p2.rotation.y = ri * Math.PI / 2 + Math.PI / 4;
+              fg.add(p1, p2);
+            }
+            fxGroup.add(fg);
+            fxState.fires.push({ group: fg, ign, life: fi.life == null ? Infinity : Number(fi.life), seed: ci * 13 + cx * 7 + cz });
+          });
+        }
+        if (fx.sunDisc && fx.cycle != null && (!Array.isArray(fx.cycle) || fx.cycle.length > 0)) {
+          const sz = Number(fx.sunDisc.size ?? 16);
+          const sm = new T.Mesh(
+            new T.PlaneGeometry(sz, sz),
+            new T.MeshBasicMaterial({ color: '#fff3b0', fog: false, depthWrite: false, side: T.DoubleSide }),
+          );
+          sm.renderOrder = -5;
+          fxGroup.add(sm);
+          fxState.sunDisc = { mesh: sm, cycle: fx.cycle };
+        }
       }
       function updateShotFX(s, f) {
         for (const ch of fxState.chests) {
@@ -4682,6 +4792,28 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             const u = age / 18;
             gl.sprite.position.set(tr.root.position.x, tr.root.position.y + 2.25, tr.root.position.z);
             gl.sprite.scale.setScalar(Math.sin(u * Math.PI) * 1.15);
+          }
+        }
+        for (const fi of fxState.fires) {
+          const age = f - fi.ign;
+          const active = age >= 0 && age < fi.life;
+          fi.group.visible = active;
+          if (active) {
+            const wob = 0.88 + 0.18 * Math.abs(Math.sin(f * 0.45 + fi.seed));
+            fi.group.scale.set(1, wob, 1);
+          }
+        }
+        if (fxState.sunDisc) {
+          const days = evalPairScalar(fxState.sunDisc.cycle, f, 0.25);
+          const p = ((days % 1) + 1) % 1;
+          const ang = p * Math.PI * 2;
+          const rawY = Math.sin(ang);
+          fxState.sunDisc.mesh.visible = rawY > 0.02;
+          if (fxState.sunDisc.mesh.visible) {
+            const vx = Math.cos(ang), vy = rawY, vz = -0.5;
+            const vl = Math.hypot(vx, vy, vz) || 1;
+            fxState.sunDisc.mesh.position.set((vx / vl) * 140, (vy / vl) * 140, (vz / vl) * 140);
+            fxState.sunDisc.mesh.lookAt(0, 0, 0);
           }
         }
       }

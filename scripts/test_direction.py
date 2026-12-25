@@ -4977,6 +4977,449 @@ console.log("OK");
         _report("v8_mob_item_forward_offset_all_poses", False, "node or three.module.js missing")
 
 
+def fixture_v9_skeleton_well_slop_regressions(tmp: Path) -> None:
+    """Verify v9 real-geometry/continuity gates catch Helium skeleton-well slop AND accept genuine craft fixes."""
+    import reference_gate as rg
+    import safecraft as sc
+
+    # 1. Bad fixture reproducing every real visual/physical/scope defect from why-does-this-skeleton-live-in-a-well
+    bad = tmp / "v9-slop"
+    (bad / "anim").mkdir(parents=True, exist_ok=True)
+    (bad / "sets").mkdir(parents=True, exist_ok=True)
+    (bad / "sets" / "spawn.voxel.json").write_text(json.dumps({"palette": {"g": "grass_block"}, "ops": [{"op": "block", "at": [0, -1, 0], "block": "g"}]}), encoding="utf-8")
+    (bad / "sets" / "well-yard.voxel.json").write_text(json.dumps({
+        "palette": {"g": "grass_block", "c": "cobblestone", "w": "water", "l": "oak_leaves"},
+        "sky": {"preset": "day"},
+        "ops": [
+            {"op": "fill", "from": [-4, -1, -6], "to": [4, -1, 6], "block": "g"},
+            {"op": "block", "at": [0, 0, -1], "block": "w"},
+            {"op": "fill", "from": [-1, 4, -6], "to": [1, 5, -4], "block": "l"},
+        ],
+    }), encoding="utf-8")
+    (bad / "sets" / "smith-shop.voxel.json").write_text(json.dumps({
+        "palette": {"p": "oak_planks", "ln": "lantern", "sb": "stone_bricks"},
+        "sky": {"preset": "day"},
+        "ops": [
+            {"op": "fill", "from": [-3, -1, -3], "to": [3, -1, 3], "block": "p"},
+            {"op": "fill", "from": [-2, 0, -1], "to": [2, 0, -1], "block": "p"},
+            {"op": "fill", "from": [-2, 1, 0], "to": [2, 1, 0], "block": "sb"},
+            {"op": "block", "at": [0, 3, 0], "block": "ln"},
+        ],
+    }), encoding="utf-8")
+    (bad / "PLAN.md").write_text(
+        "# Episode Plan — Why Does This Mob Live In A Well\n\n"
+        "## 1. Story Snapshot\n- Two zones: well-yard, smith-shop.\n\n"
+        "## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/enderman-parents/` (`ANALYSIS.md`): vertical height framing and silent pumpkin clue.\n"
+        "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/` (`MAKING_A_VIDEO_THAT_IS_NOT_BORING.md`): upright potion prop and burst allowlist.\n\n"
+        "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n\n"
+        "## 4. 7-Step Key-Verb Action Plan\n"
+        "- hand (04): a -> b -> c -> d -> e -> f.\n"
+        "- mine (05): a -> b -> c -> d -> e -> f.\n"
+        "- save (10): a -> b -> c -> d -> e -> f.\n\n"
+        "## 5. Burst Allowlist\n- none\n",
+        encoding="utf-8",
+    )
+    cues = [
+        "# Why Does This Mob Live In A Well",
+        "# clip 01-hook",
+        "[01] Why's a skeleton hiding in shade beside our well?",
+    ] + [f"[{i:02d}] He ran through the yard today." for i in range(2, 16)] + [
+        "# clip 02-turn wait 1.1",
+        "[16] He stepped straight into bright sun.",
+    ]
+    cues[6] = "[05] I swung my pickaxe and an ingot dropped."
+    cues[14] = '[13] "Look!" I didn\'t stop moving.'
+    (bad / "narration.md").write_text("\n".join(cues) + "\n", encoding="utf-8")
+    (bad / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4}), encoding="utf-8")
+    (bad / "anim" / "shots.json").write_text(
+        json.dumps({"fps": 30, "shots": [{"id": f"{i:02d}", "a": (i - 1) * 90, "b": i * 90 - 1, "cam": "wide"} for i in range(1, 17)]}),
+        encoding="utf-8",
+    )
+    b_presets = ["three_quarter", "two_shot", "low_angle", "medium"]
+    b_shots = {}
+    for i in range(1, 17):
+        sid = f"{i:02d}"
+        sn = "well-yard" if (i <= 3 or i >= 10) else "smith-shop"
+        if i in (1, 2, 3):
+            figs = {"hero": {"at": [-1, 0, 2.5]}, "bones": {"at": [1.0, 0, 2.5]}}
+            acts = {}
+            raw = {"sunDisc": {"size": 1.05}} if i == 1 else ({"fires": [{"cells": [[1, 0, 3]], "f0": 4, "f1": 12}]} if i == 2 else {})
+        elif i == 4:
+            figs = {"smith": {"at": [0, 0, -1.8]}, "hero": {"at": [0, 0, 0.8]}}
+            acts = {}
+            raw = {"held": {"smith": [{"f": 0, "item": "iron_pickaxe"}, {"f": 12}], "hero": [{"f": 12, "item": "iron_pickaxe"}]}}
+        elif i == 5:
+            figs = {"hero": {"at": [0, 0, 2.0]}}
+            acts = {"hero": [{"kind": "mine", "f": 4, "len": 16}]}
+            raw = {"items": [{"item": "gold_ingot", "from": [0, 1, 1], "land": [0, 0.1, 1.5], "f": 10}], "held": {"hero": [{"f": 0, "item": "gold_ingot"}]}}
+        elif i == 6:
+            figs = {"hero": {"at": [0, 0, 2.0]}}
+            acts = {}
+            raw = {"held": {"hero": [{"f": 0, "item": "golden_helmet"}]}}
+        elif i == 11:
+            figs = {"bones": {"at": [1.0, 0, 2.5]}, "z1": {"at": [2.5, 0, 2.5]}}
+            acts = {"z1": [{"kind": "charge", "f": 4, "len": 20}]}
+            raw = {}
+        elif i == 16:
+            figs = {"bones": {"at": [1.0, 0, 3.0]}}
+            acts = {}
+            raw = {}
+        else:
+            figs = {"hero": {"at": [0, 0, 2.0]}, "bones": {"at": [1.0, 0, 2.5]}}
+            acts = {}
+            raw = {}
+        b_shots[sid] = {
+            "set": sn,
+            "cam": {"shot": b_presets[i % 4], "subject": "bones" if i in (1, 16) else "hero"},
+            "figs": figs,
+            "acts": acts,
+            "raw": raw,
+        }
+    (bad / "anim" / "autokey.json").write_text(
+        json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player"}, "bones": {"mob": "skeleton"}, "smith": {"mob": "villager"}, "z1": {"mob": "zombie"}}, "shots": b_shots}),
+        encoding="utf-8",
+    )
+    bf, bw = rg.check_reference_compliance(bad, strict_flag=True)
+    btxt = "\n".join(bf)
+    wtxt = "\n".join(bw)
+    want = [
+        "NARRATION_TOO_THIN", "PLACEHOLDER_SHOTS_JSON", "FLOATING_LANTERN",
+        "TINY_WELL_PUDDLE", "DEAD_SUNDISC_NO_CYCLE", "FIRE_IN_AIR",
+        "SHADE_CLAIM_NO_COVER", "HANDOFF_BLOCKED_WALL", "HANDOFF_TELEPORT_GAP",
+        "ORE_TO_INGOT_SKIP", "HELD_ITEM_CROSS_SHOT_MORPH", "THREAT_ACTOR_VANISHED",
+        "SUN_STEP_NOT_FROM_SHADE", "WELL_PREMISE_MISMATCH",
+    ]
+    missing = [c for c in want if c not in btxt]
+    _report("v9_skeleton_well_slop_all_14_gates_fail", not missing and "UNUSED_SET_FILE" in wtxt, f"missing={missing} fails={len(bf)} warns={len(bw)}")
+
+    # 2. Clean positive fixture: grounded lantern, real rimmed well shaft, Stage.add_shade_tree cover,
+    #    reaction closeup cutaway doesn't false-fail THREAT_ACTOR_VANISHED, sunDisc WITH cycle passes,
+    #    and tester.html previews armor/fires/sunDisc while staying base64-free.
+    good = tmp / "v9-clean"
+    (good / "anim").mkdir(parents=True, exist_ok=True)
+    (good / "sets").mkdir(parents=True, exist_ok=True)
+    st = sc.Stage(sky="day")
+    st.set_ground(-6, 6, -6, 6, top="grass_block", path_z=None)
+    st.fill(-1, -1, -1, 1, -1, 1, "cobblestone")
+    st.set(0, -1, 0, "water")
+    st.set(0, -2, 0, "water")
+    st.set(-1, 0, -1, "cobblestone"); st.set(0, 0, -1, "cobblestone"); st.set(1, 0, -1, "cobblestone")
+    st.set(-1, 0, 0, "cobblestone"); st.set(1, 0, 0, "cobblestone")
+    st.set(-1, 0, 1, "cobblestone"); st.set(1, 0, 1, "cobblestone")
+    st.add_shade_tree(4, 2, h=4, overhang_dx=-2, overhang_dz=0, radius=1)
+    st.set(0, 1, -1, "lantern")
+    sc.Stage.write_variant(good / "sets", "well-yard", st.build_voxel("well-yard"), backdrop_seed=7)
+    (good / "sets" / "forge-room.voxel.json").write_text(json.dumps({
+        "palette": {"p": "oak_planks", "fn": "furnace"},
+        "sky": {"preset": "day"},
+        "ops": [{"op": "fill", "from": [-3, -1, -3], "to": [3, -1, 3], "block": "p"}, {"op": "block", "at": [0, 0, -1], "block": "fn"}],
+    }), encoding="utf-8")
+    (good / "PLAN.md").write_text(
+        "# Plan — Shade Guard\n## 1. Story Snapshot\n- Two zones: well-yard, forge-room.\n"
+        "## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/enderman-parents/` (`ANALYSIS.md`): vertical height framing and silent pumpkin clue.\n"
+        "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/` (`MAKING_A_VIDEO_THAT_IS_NOT_BORING.md`): upright potion prop and burst allowlist.\n"
+        "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
+        "## 4. 7-Step Key-Verb Action Plan\n"
+        "- shade (01): waits -> threat -> leans -> hides -> stays -> relief.\n"
+        "- smelt (05): raw gold -> furnace -> places -> heats -> ingot -> ready.\n"
+        "- handoff (06): lifts -> walks -> reaches -> switch -> inspects -> keeps.\n"
+        "## 5. Burst Allowlist\n- none\n",
+        encoding="utf-8",
+    )
+    gcues = [
+        "# Shade Guard", "# clip 01-a",
+        "[01] Why is he hiding in shade beside the rim?",
+        "[02] A zombie lunged forward at dusk.",
+        "[03] \"Hold on!\" I whispered in terror.",
+        "[04] He shot the zombie back into the alley.",
+        "[05] I smelted raw gold beside the furnace.",
+        "[06] Then he handed me the golden helmet.",
+        "# clip 02-turn wait 1.0",
+        "[07] Wait — would the helmet really work?",
+        "[08] He stepped straight into bright sun.",
+    ] + [f"[{i:02d}] The village gate stood warm and quiet." for i in range(9, 13)]
+    (good / "narration.md").write_text("\n".join(gcues) + "\n", encoding="utf-8")
+    (good / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4}), encoding="utf-8")
+    g_presets = ["three_quarter", "two_shot", "face_closeup", "low_angle", "medium", "two_shot", "over_shoulder", "hero", "three_quarter", "medium", "low_angle", "two_shot"]
+    g_shots = {}
+    for i in range(1, 13):
+        sid = f"{i:02d}"
+        sn = "well-yard" if i not in (5, 6) else "forge-room"
+        if i == 1:
+            figs = {"bones": {"at": [2.2, 0, 2.0]}, "hero": {"at": [0.5, 0, 2.0]}}
+            acts = {}
+            raw = {"sunDisc": {"size": 16}, "cycle": [[0, 0.2], [30, 0.25]], "fires": [{"cells": [[-1, 0, -1]], "f0": 0, "f1": 10}]}
+        elif i == 2:
+            figs = {"bones": {"at": [2.2, 0, 2.0]}, "z1": {"at": [0.2, 0, 2.0]}}
+            acts = {"z1": [{"kind": "charge", "f": 4, "len": 16}]}
+            raw = {}
+        elif i == 3:
+            figs = {"hero": {"at": [0.5, 0, 2.0]}}
+            acts = {}
+            raw = {}
+        elif i == 4:
+            figs = {"bones": {"at": [2.2, 0, 2.0]}, "z1": {"at": [0.2, 0, 2.0]}}
+            acts = {"z1": [{"kind": "hurt", "f": 6, "len": 10}]}
+            raw = {}
+        elif i == 5:
+            figs = {"hero": {"at": [0.5, 0, 0.4]}}
+            acts = {"hero": [{"kind": "reach", "f": 4, "len": 10, "target": [0.5, 0.5, -0.5]}]}
+            raw = {"held": {"hero": [{"f": 0, "item": "gold_ingot"}]}}
+        elif i == 6:
+            figs = {"hero": {"at": [0.0, 0, 0.5]}, "smith": {"at": [1.4, 0, 0.5]}}
+            acts = {}
+            raw = {"held": {"hero": [{"f": 0, "item": "golden_helmet"}, {"f": 10}], "smith": [{"f": 10, "item": "golden_helmet"}]}}
+        elif i == 8:
+            figs = {"bones": {"walk": {"via": [[2.2, 0, 2.0], [0.0, 0, 4.0]], "speed": 0.1}}, "hero": {"at": [-1.2, 0, 3.0]}}
+            acts = {}
+            raw = {}
+        else:
+            figs = {"hero": {"at": [0.5, 0, 2.5]}, "bones": {"at": [2.2, 0, 2.0]}}
+            acts = {}
+            raw = {}
+        g_shots[sid] = {"set": sn, "cam": {"shot": g_presets[i - 1], "subject": "bones" if i in (1, 8) else "hero"}, "figs": figs, "acts": acts, "raw": raw}
+    (good / "anim" / "autokey.json").write_text(
+        json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player"}, "bones": {"mob": "skeleton"}, "smith": {"mob": "villager"}, "z1": {"mob": "zombie"}}, "shots": g_shots}),
+        encoding="utf-8",
+    )
+    gf, gw = rg.check_reference_compliance(good, strict_flag=True)
+    mhtml = (ROOT / "tools" / "tester" / "tester.html").read_text(encoding="utf-8")
+    digest = rg.build_reference_digest()
+    _report(
+        "v9_clean_shade_well_cutaway_and_tester_fx_pass",
+        not gf and not gw
+        and "fxState.fires" in mhtml and "fxState.sunDisc" in mhtml and "isArmorPreview" in mhtml
+        and "data:image/png;base64" not in mhtml
+        and "metrics=[" not in digest,
+        f"gf={gf} gw={gw}",
+    )
+
+
+def fixture_v10_prior_attempt_bypasses_closed(tmp: Path) -> None:
+    """Verify every bypass & tester.html runtime bug found in the v9 review stays closed."""
+    import reference_gate as rg
+
+    # 1. Digest must NOT leak extra gary-overslept tokens (159.4s, interlocking) while keeping 1.80s contract.
+    dig = rg.build_reference_digest()
+    _report(
+        "v10_digest_stops_gary_token_leak",
+        "1.80s" in dig and "159.4s" not in dig and "interlocking" not in dig,
+        f"has_159={'159.4s' in dig} has_interlock={'interlocking' in dig}",
+    )
+
+    presets = ["three_quarter", "two_shot", "low_angle", "medium", "over_shoulder", "hero"]
+
+    def _mk(name: str, shots: dict, cues: list[str], extra_sets: dict | None = None, end_cue: str = "[12] Quiet breath.") -> tuple[list[str], list[str]]:
+        p = tmp / name
+        (p / "anim").mkdir(parents=True, exist_ok=True)
+        (p / "sets").mkdir(parents=True, exist_ok=True)
+        (p / "sets" / "yard.voxel.json").write_text(json.dumps({
+            "palette": {"g": "grass_block", "c": "cobblestone", "w": "water", "fl": "poppy", "o": "oak_planks"},
+            "sky": {"preset": "day"},
+            "ops": [
+                {"op": "fill", "from": [-5, -1, -5], "to": [5, -1, 5], "block": "g"},
+                {"op": "block", "at": [0, 0, 0], "block": "w"},
+                {"op": "block", "at": [1, 0, 0], "block": "fl"},
+                {"op": "block", "at": [0, 4, 0], "block": "o"},
+            ],
+        }), encoding="utf-8")
+        (p / "sets" / "shop.voxel.json").write_text(json.dumps({
+            "palette": {"p": "oak_planks", "f": "furnace"},
+            "sky": {"preset": "day"},
+            "ops": [
+                {"op": "fill", "from": [-5, -1, -5], "to": [5, -1, 5], "block": "p"},
+                {"op": "block", "at": [-3, 0, -3], "block": "f"},
+            ],
+        }), encoding="utf-8")
+        for k, v in (extra_sets or {}).items():
+            (p / "sets" / f"{k}.voxel.json").write_text(json.dumps(v), encoding="utf-8")
+        (p / "PLAN.md").write_text(
+            "# Plan\n## 1. Story Snapshot\n- Two zones: yard, shop.\n"
+            "## 2. Reference Study Ledger\n"
+            "- `topics/in-this-town/reference/enderman-parents/` (`ANALYSIS.md`): vertical height framing and silent pumpkin clue.\n"
+            "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/` (`MAKING_A_VIDEO_THAT_IS_NOT_BORING.md`): upright potion prop and burst allowlist.\n"
+            "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
+            "## 4. 7-Step Key-Verb Action Plan\n"
+            "- a (01): a -> b -> c -> d -> e -> f.\n- b (02): a -> b -> c -> d -> e -> f.\n- c (03): a -> b -> c -> d -> e -> f.\n"
+            "## 5. Burst Allowlist\n- none\n",
+            encoding="utf-8",
+        )
+        (p / "narration.md").write_text("# Test\n# clip 01-a\n" + "\n".join(cues) + f"\n# clip 02-b wait 1.0\n{end_cue}\n", encoding="utf-8")
+        (p / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4}), encoding="utf-8")
+        (p / "anim" / "autokey.json").write_text(
+            json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player"}, "smith": {"mob": "villager"}, "z1": {"mob": "zombie"}, "bones": {"mob": "skeleton"}}, "shots": shots}),
+            encoding="utf-8",
+        )
+        return rg.check_reference_compliance(p, strict_flag=True)
+
+    def _base_shots() -> dict:
+        return {
+            f"{i:02d}": {
+                "set": "yard" if i < 6 else "shop",
+                "cam": {"shot": presets[i % len(presets)], "subject": "hero"},
+                "figs": {"hero": {"at": [0, 0, 2]}},
+                "acts": {},
+                "raw": {},
+            }
+            for i in range(1, 13)
+        }
+
+    base_cues = [f"[{i:02d}] Why did the lantern glow? \"Run!\" I didn't wait." for i in range(1, 12)]
+
+    # 2. cycle=0 sunrise must NOT falsely trigger DEAD_SUNDISC_NO_CYCLE
+    s_cyc0 = _base_shots()
+    s_cyc0["01"]["raw"] = {"sunDisc": {"size": 16}, "cycle": 0}
+    fc0, _ = _mk("v10-cycle0", s_cyc0, base_cues)
+    _report("v10_cycle_zero_allowed", not any("DEAD_SUNDISC_NO_CYCLE" in x for x in fc0), str(fc0))
+
+    # 3. HELD_ITEM_CROSS_SHOT_MORPH catches f=1, empty-shot gap, noun "smith", AND allows swapping gold_ingot -> iron_pickaxe!
+    s_f1 = _base_shots()
+    s_f1["01"]["raw"] = {"held": {"hero": [{"f": 0, "item": "gold_ingot"}]}}
+    s_f1["02"]["raw"] = {"held": {"hero": [{"f": 0}, {"f": 1, "item": "golden_helmet"}]}}
+    ff1, _ = _mk("v10-f1", s_f1, base_cues)
+
+    s_emp = _base_shots()
+    s_emp["01"]["raw"] = {"held": {"hero": [{"f": 0, "item": "gold_ingot"}]}}
+    s_emp["02"]["raw"] = {"held": {"hero": [{"f": 0}]}}
+    s_emp["03"]["raw"] = {"held": {"hero": [{"f": 0, "item": "golden_helmet"}]}}
+    femp, _ = _mk("v10-emp", s_emp, base_cues)
+
+    s_sn = _base_shots()
+    s_sn["01"]["raw"] = {"held": {"hero": [{"f": 0, "item": "gold_ingot"}]}}
+    s_sn["02"]["raw"] = {"held": {"hero": [{"f": 0, "item": "golden_helmet"}]}}
+    c_sn = list(base_cues); c_sn[1] = "[02] The smith laughed from the porch."
+    fsn, _ = _mk("v10-smith-noun", s_sn, c_sn)
+
+    s_diff = _base_shots()
+    s_diff["01"]["raw"] = {"held": {"hero": [{"f": 0, "item": "gold_ingot"}]}}
+    s_diff["02"]["raw"] = {"held": {"hero": [{"f": 0, "item": "iron_pickaxe"}]}}
+    fdiff, _ = _mk("v10-diff-mat", s_diff, base_cues)
+
+    _report(
+        "v10_cross_shot_morph_bypasses_closed_and_material_aware",
+        any("HELD_ITEM_CROSS_SHOT_MORPH" in x for x in ff1)
+        and any("HELD_ITEM_CROSS_SHOT_MORPH" in x for x in femp)
+        and any("HELD_ITEM_CROSS_SHOT_MORPH" in x for x in fsn)
+        and not any("HELD_ITEM_CROSS_SHOT_MORPH" in x for x in fdiff),
+        f"f1={ff1} emp={femp} sn={fsn} diff={fdiff}",
+    )
+
+    # 4. HANDOFF_TELEPORT_GAP catches unrelated apple raw.items
+    s_app = _base_shots()
+    s_app["02"]["figs"] = {"hero": {"at": [0, 0, 2]}, "smith": {"at": [0, 0, -2]}}
+    s_app["02"]["raw"] = {
+        "held": {"smith": [{"f": 0, "item": "iron_pickaxe"}, {"f": 10}], "hero": [{"f": 10, "item": "iron_pickaxe"}]},
+        "items": [{"item": "apple", "from": [0, 1, 0], "land": [1, 0, 0], "dur": 10}],
+    }
+    fapp, _ = _mk("v10-apple", s_app, base_cues)
+
+    # 5. ORE_TO_INGOT_SKIP catches mine act + gold_ingot without "pickaxe"/"ingot" words
+    s_ore = _base_shots()
+    s_ore["02"]["acts"] = {"hero": [{"kind": "mine", "f": 4, "len": 16}]}
+    s_ore["02"]["raw"] = {"items": [{"item": "gold_ingot", "from": [0, 1, 0], "land": [1, 0, 0], "dur": 10}]}
+    c_ore = list(base_cues); c_ore[1] = "[02] I mined the glowing gold ore."
+    fore, _ = _mk("v10-ore", s_ore, c_ore)
+
+    # 6. FIRE_IN_AIR catches water & flower cells
+    s_fw = _base_shots()
+    s_fw["02"]["raw"] = {"fires": [{"cells": [[0, 0, 0]], "f0": 0, "f1": 10}]}
+    s_fw["03"]["raw"] = {"fires": [{"cells": [[1, 0, 0]], "f0": 0, "f1": 10}]}
+    ffw, _ = _mk("v10-fire-nonsolid", s_fw, base_cues)
+
+    # 7. THREAT_ACTOR_VANISHED catches closeup cutaway before zone switch
+    s_tv = _base_shots()
+    s_tv["04"]["figs"] = {"hero": {"at": [0, 0, 2]}, "z1": {"at": [2, 0, 2]}}
+    s_tv["04"]["acts"] = {"z1": [{"kind": "charge", "f": 4, "len": 20}]}
+    s_tv["05"]["cam"] = {"shot": "face_closeup", "subject": "hero"}
+    s_tv["05"]["figs"] = {"hero": {"at": [0, 0, 2]}}
+    s_tv["06"]["set"] = "shop"
+    ftv, _ = _mk("v10-threat-cu", s_tv, base_cues)
+
+    # 8. TINY_WELL_PUDDLE catches 2 flat water blocks without raised rim
+    s_wp = _base_shots()
+    s_wp["01"]["set"] = "well-flat"
+    fwp, _ = _mk("v10-well2", s_wp, base_cues, extra_sets={
+        "well-flat": {
+            "palette": {"g": "grass_block", "w": "water"}, "sky": {"preset": "day"},
+            "ops": [
+                {"op": "fill", "from": [-5, -1, -5], "to": [5, -1, 5], "block": "g"},
+                {"op": "block", "at": [0, 0, 0], "block": "w"},
+                {"op": "block", "at": [1, 0, 0], "block": "w"},
+            ],
+        },
+    })
+
+    # 9. SHADE_CLAIM_NO_COVER catches 1.8m diagonal roof (xz_pad fix) AND ignores "hiding beside a barrel"
+    s_sh = _base_shots()
+    s_sh["01"]["figs"] = {"hero": {"at": [-1, 0, 2]}, "bones": {"at": [1.8, 0, 1.0]}}
+    fsh, _ = _mk("v10-shade-diag", s_sh, ["[01] Skeleton hiding in shade beside well."] + base_cues[1:])
+    fbar, _ = _mk("v10-hiding-barrel", s_sh, ["[01] Skeleton hiding beside a barrel."] + base_cues[1:])
+
+    _report(
+        "v10_handoff_ore_fire_threat_well_shade_bypasses_closed",
+        any("HANDOFF_TELEPORT_GAP" in x for x in fapp)
+        and any("ORE_TO_INGOT_SKIP" in x for x in fore)
+        and sum("FIRE_IN_AIR" in x for x in ffw) == 2
+        and any("THREAT_ACTOR_VANISHED" in x for x in ftv)
+        and any("TINY_WELL_PUDDLE" in x for x in fwp)
+        and any("SHADE_CLAIM_NO_COVER" in x for x in fsh)
+        and not any("SHADE_CLAIM_NO_COVER" in x for x in fbar),
+        f"app={fapp} ore={fore} fw={ffw} tv={ftv} wp={fwp} sh={fsh} bar={fbar}",
+    )
+
+    # 10. NARRATION_TOO_THIN catches 15-shot/15-cue/90-word dodge AND 26-cue 1-word padding
+    s15 = {f"{i:02d}": {"set": "yard" if i < 8 else "shop", "cam": {"shot": presets[i % len(presets)], "subject": "hero"}, "figs": {"hero": {"at": [0, 0, 2]}}, "acts": {}, "raw": {}} for i in range(1, 16)}
+    c15 = [f"[{i:02d}] Why? \"No!\" I didn't move yet." for i in range(1, 15)]
+    f15, _ = _mk("v10-thin15", s15, c15, end_cue="[15] Quiet breath.")
+    _report("v10_thin_narration_15_shot_caught", any("NARRATION_TOO_THIN" in x for x in f15), str(f15))
+
+    # 11. Real Node runtime check of tester.html buildShotFX/updateShotFX (no undefined warn(), midnight sun hidden!)
+    html = (ROOT / "tools" / "tester" / "tester.html").read_text(encoding="utf-8")
+    b_start = html.index("function buildShotFX(s) {")
+    s_start = html.index("function switchShot(s) {")
+    fx_src = html[b_start:s_start]
+    node_bin = shutil.which("node")
+    if node_bin:
+        import subprocess
+        probe = (
+            "const window = {};\n"
+            "const THREE_NOOP = class { constructor(){ this.position={set(){}}; this.rotation={}; this.scale={set(){},setScalar(){}}; this.visible=true; this.children=[]; } add(...a){this.children.push(...a);} clear(){this.children=[];} traverse(){} lookAt(){} };\n"
+            "const T = { Group: THREE_NOOP, Mesh: THREE_NOOP, PlaneGeometry: class{}, MeshBasicMaterial: class{} };\n"
+            "const E = {}, fxGroup = new THREE_NOOP(), sceneRoot = new THREE_NOOP(), issues = [], logs = [];\n"
+            "let fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], texts: [], bursts: [], glints: [], fires: [], sunDisc: null };\n"
+            "const origWarn = console.warn; console.warn = (...a) => logs.push(a.join(' '));\n"
+            "function column(){ return []; }\n"
+            "function evalPairScalar(spec, f, def){ return typeof spec === 'number' ? spec : (Array.isArray(spec) && spec.length ? spec[0][1] : def); }\n"
+            "const clamp = (v,a,b) => Math.max(a, Math.min(b, v));\n"
+            + fx_src + "\n"
+            "const shotNoon = { id: '01', a: 0, fx: { fires: [{ cells: [[1,0,3]], f0: 0, life: 12 }], sunDisc: { size: 16 }, cycle: [[0, 0.25]] } };\n"
+            "buildShotFX(shotNoon);\n"
+            "updateShotFX(shotNoon, 0);\n"
+            "const noonVis = fxState.sunDisc.mesh.visible;\n"
+            "const shotMid = { id: '02', a: 30, fx: { sunDisc: { size: 16 }, cycle: [[0, 0.75]] } };\n"
+            "buildShotFX(shotMid);\n"
+            "updateShotFX(shotMid, 0);\n"
+            "const midVis = fxState.sunDisc.mesh.visible;\n"
+            "const shotC0 = { id: '03', a: 60, fx: { sunDisc: { size: 16 }, cycle: 0 } };\n"
+            "buildShotFX(shotC0);\n"
+            "const hasC0 = !!fxState.sunDisc;\n"
+            "console.warn = origWarn;\n"
+            "console.log(JSON.stringify({ noonVis, midVis, hasC0, issuesLen: issues.length, logsLen: logs.length }));\n"
+        )
+        res = subprocess.run([node_bin, "-e", probe], capture_output=True, text=True, timeout=10)
+        ok_js = False
+        detail = res.stderr.strip() or res.stdout.strip()
+        if res.returncode == 0:
+            out = json.loads(res.stdout.strip().splitlines()[-1])
+            ok_js = bool(out["noonVis"] is True and out["midVis"] is False and out["hasC0"] is True and out["issuesLen"] == 1 and out["logsLen"] == 1)
+            detail = str(out)
+        _report("v10_tester_fx_runtime_no_warn_crash_and_midnight_sun_hidden", ok_js, detail)
+    else:
+        _report("v10_tester_fx_runtime_no_warn_crash_and_midnight_sun_hidden", False, "node missing")
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -5019,7 +5462,9 @@ def main() -> int:
                    fixture_remaster_v5_anti_slop_and_tester,
                    fixture_v6_review_regressions,
                    fixture_v7_engine_and_calibration_fixes,
-                   fixture_v8_review_fixes):
+                   fixture_v8_review_fixes,
+                   fixture_v9_skeleton_well_slop_regressions,
+                   fixture_v10_prior_attempt_bypasses_closed):
             try:
                 fn(tmp)
             except Exception:

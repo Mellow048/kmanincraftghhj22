@@ -418,12 +418,12 @@ def _line_verifies_reference(line: str, folder: str, ref_info: dict) -> bool:
     return len(unique_hits) >= 2
 
 
-def _solid_voxel_set(voxel_path: Path) -> tuple[set[tuple[int, int, int]], set[tuple[int, int, int]]]:
-    """Return (opaque_full_cubes, furnace_cells) applying voxel ops in order so carved `air` removes solids."""
+def _raw_voxel_grid(voxel_path: Path) -> dict[tuple[int, int, int], str]:
+    """Return full non-air block grid applying voxel ops in order."""
     grid: dict[tuple[int, int, int], str] = {}
     vd = _read_json(voxel_path)
     if not vd:
-        return set(), set()
+        return grid
     pal = vd.get("palette") or {}
     for op in vd.get("ops") or []:
         if not isinstance(op, dict):
@@ -444,7 +444,15 @@ def _solid_voxel_set(voxel_path: Path) -> tuple[set[tuple[int, int, int]], set[t
         else:
             continue
         for pt in pts:
-            grid[pt] = base
+            if not base or base == "air":
+                grid.pop(pt, None)
+            else:
+                grid[pt] = base
+    return grid
+
+
+def _voxel_grid_and_solids(voxel_path: Path) -> tuple[dict[tuple[int, int, int], str], set[tuple[int, int, int]], set[tuple[int, int, int]]]:
+    grid = _raw_voxel_grid(voxel_path)
     solids: set[tuple[int, int, int]] = set()
     furnaces: set[tuple[int, int, int]] = set()
     for pt, base in grid.items():
@@ -454,7 +462,155 @@ def _solid_voxel_set(voxel_path: Path) -> tuple[set[tuple[int, int, int]], set[t
             suf in base for suf in ("_slab", "_stairs", "_trapdoor", "_door", "_carpet", "_fence", "_pane", "_wall")
         ):
             solids.add(pt)
+    return grid, solids, furnaces
+
+
+def _solid_voxel_set(voxel_path: Path) -> tuple[set[tuple[int, int, int]], set[tuple[int, int, int]]]:
+    """Return (opaque_full_cubes, furnace_cells) applying voxel ops in order so carved `air` removes solids."""
+    _, solids, furnaces = _voxel_grid_and_solids(voxel_path)
     return solids, furnaces
+
+
+def _actor_pos_start(fv: dict) -> list[float] | None:
+    pts = _actor_path_pts(fv)
+    return pts[0] if pts else None
+
+
+def _actor_pos_end(fv: dict) -> list[float] | None:
+    pts = _actor_path_pts(fv)
+    return pts[-1] if pts else None
+
+
+_MATERIAL_ROOTS = ("gold", "iron", "copper", "diamond", "netherite", "coal", "emerald", "lapis", "redstone", "quartz", "stone")
+
+
+def _same_craft_material(raw_item: str, out_item: str) -> bool:
+    for mat in _MATERIAL_ROOTS:
+        if mat in raw_item and mat in out_item:
+            return True
+    return False
+
+
+def _has_cycle(val: object) -> bool:
+    return val is not None and val not in ([], "", {})
+
+
+def _is_non_solid_fire_base(blk: str | None) -> bool:
+    if not blk:
+        return True
+    b = blk.lower()
+    if b in (
+        "air", "water", "flowing_water", "lava", "flowing_lava",
+        "torch", "wall_torch", "soul_torch", "lantern", "soul_lantern",
+        "poppy", "dandelion", "cornflower", "oxeye_daisy", "rose_bush", "blue_orchid",
+        "allium", "azure_bluet", "lily_of_the_valley", "short_grass", "tall_grass",
+        "fern", "large_fern", "sapling", "oak_sapling", "birch_sapling", "spruce_sapling",
+        "sweet_berry_bush", "cobweb", "string", "tripwire",
+    ):
+        return True
+    return any(b.endswith(suf) for suf in ("_tulip", "_sapling", "_flower", "_carpet", "_banner", "_sign", "_button", "_pressure_plate"))
+
+
+def _actor_pos_at_frame(fv: dict, frame: int) -> list[float] | None:
+    if not isinstance(fv, dict):
+        return None
+    kpts = [
+        (float(k.get("f", 0)), list(k["at"]))
+        for k in (fv.get("keys") or [])
+        if isinstance(k, dict) and _is_v3(k.get("at")) and isinstance(k.get("f", 0), (int, float))
+    ]
+    if kpts:
+        kpts.sort(key=lambda pair: pair[0])
+        if frame <= kpts[0][0]:
+            return kpts[0][1]
+        for (f0, p0), (f1, p1) in zip(kpts, kpts[1:]):
+            if frame <= f1:
+                t = 0.0 if f1 <= f0 else (frame - f0) / (f1 - f0)
+                return [p0[i] + (p1[i] - p0[i]) * t for i in range(3)]
+        return kpts[-1][1]
+    return _actor_pos_end(fv) or _actor_pos_start(fv)
+
+
+def _has_overhead_cover(pt: list[float], grid: dict[tuple[int, int, int], str], *, max_h: int = 12) -> bool:
+    """True if any opaque shade block sits directly over the actor's XZ footprint (+-0.35m)."""
+    px, iy, pz = float(pt[0]), math.floor(float(pt[1])), float(pt[2])
+    cols = {
+        (math.floor(px + dx), math.floor(pz + dz))
+        for dx in (-0.35, 0.0, 0.35)
+        for dz in (-0.35, 0.0, 0.35)
+    }
+    for cx, cz in cols:
+        for y in range(iy + 2, iy + max_h + 1):
+            blk = grid.get((cx, y, cz))
+            if not blk:
+                continue
+            bl = blk.lower()
+            if bl in ("air", "water", "torch", "wall_torch", "lantern", "soul_lantern", "glass", "tinted_glass"):
+                continue
+            if "stained_glass" in bl or bl.endswith("_glass_pane") or bl == "glass_pane":
+                continue
+            return True
+    return False
+
+
+def _segment_hits_solid(p1: list[float], p2: list[float], solids: set[tuple[int, int, int]], y_levels: tuple[int, ...]) -> tuple[int, int, int] | None:
+    steps = max(8, int(_dist3([p1[0], 0.0, p1[2]], [p2[0], 0.0, p2[2]]) * 8))
+    for i in range(1, steps):
+        t = i / steps
+        x = float(p1[0]) + (float(p2[0]) - float(p1[0])) * t
+        z = float(p1[2]) + (float(p2[2]) - float(p1[2])) * t
+        cx, cz = math.floor(x), math.floor(z)
+        for y in y_levels:
+            if (cx, y, cz) in solids:
+                return (cx, y, cz)
+    return None
+
+
+def _held_transfers(sspec: dict) -> list[tuple[str, str, str, int]]:
+    """Return list of (giver, receiver, item, frame) for held-item giver->receiver switches in a shot."""
+    raw = sspec.get("raw") if isinstance(sspec.get("raw"), dict) else {}
+    held = raw.get("held") if isinstance(raw.get("held"), dict) else {}
+    losses: list[tuple[str, str, int]] = []
+    gains: list[tuple[str, str, int]] = []
+    for aid, seq in held.items():
+        if not isinstance(seq, list):
+            continue
+        prev = None
+        for idx, e in enumerate(seq):
+            if not isinstance(e, dict):
+                continue
+            item = str(e.get("item") or "").strip().lower() or None
+            f = int(e.get("f", 0)) if isinstance(e.get("f", 0), (int, float)) else 0
+            if idx == 0 and f == 0:
+                prev = item
+                continue
+            if item != prev:
+                if prev is not None:
+                    losses.append((aid, prev, f))
+                if item is not None:
+                    gains.append((aid, item, f))
+                prev = item
+    out: list[tuple[str, str, str, int]] = []
+    for ga, gi, gf in losses:
+        for ra, ri, rf in gains:
+            if ga != ra and (gi == ri or gi.endswith(ri) or ri.endswith(gi)):
+                out.append((ga, ra, gi, max(gf, rf)))
+    return out
+
+
+_HOSTILE_MOBS = {"zombie", "skeleton", "creeper", "pillager", "vindicator", "evoker", "ravager", "witch", "piglin_brute"}
+_THREAT_ACTS = {"charge", "attack", "aim", "fire", "bite", "roar"}
+_SHADE_CUE_RE = re.compile(
+    r"\b(?:hiding\s+from\s+(?:the\s+)?(?:sun|daylight|sunlight)|in\s+(?:the\s+)?(?:shade|shadow)|under\s+(?:the\s+)?(?:oak\s+|shade\s+|tree\s+)?(?:shade|shadow|tree|canopy|cover|overhang|roof))\b",
+    re.I,
+)
+_STEP_SUN_RE = re.compile(r"\bstep(?:ped|s)?\s+(?:straight\s+|right\s+)?(?:out\s+)?into\s+(?:bright\s+|full\s+|the\s+|morning\s+){0,2}sun(?:light)?\b", re.I)
+_CRAFT_OR_SMELT_ITEM_UPGRADE_RE = re.compile(r"(?:^raw_|_ore$|_ingot$)")
+_FINISHED_GEAR_RE = re.compile(r"_(?:helmet|chestplate|leggings|boots|sword|pickaxe|axe|shovel|hoe|ingot)$")
+_WELL_SET_TOKEN_RE = re.compile(r"(?:^|[-_])well(?:[-_]|$)", re.I)
+_WELL_PREMISE_RE = re.compile(r"\b(?:live[sd]?|living|trapped|stays?|stuck)\s+(?:in|inside)\s+(?:a|the|this|that)\s+well\b", re.I)
+_MINING_VERB_RE = re.compile(r"\b(?:mined?|mining|dug|digging|swung|broke|struck|pickaxe)\b", re.I)
+_PROCESS_VERB_RE = re.compile(r"\b(?:smelt(?:ed|ing)?|craft(?:ed|ing)?|forged?|smithed|smithing|hammered)\b", re.I)
 
 
 def _actor_hidden_at_f0(fv: dict) -> bool:
@@ -774,20 +930,24 @@ def build_reference_digest(ref_dir: Path | None = None, only_folder: str | None 
     lines = [
         "=== KMANINCRAFT 6-REFERENCE BASELINE DIGEST (REAL FILES ON DISK) ===",
         "Rule: Borrow CRAFT (pacing, hooks, vanilla mechanics, handoffs, silence, callbacks). NEVER clone a reference plot/title/hook/CTA!",
+        "IMPORTANT: Do NOT just echo numbers from this digest into PLAN.md — actually open >= 2 reference folders (ANALYSIS.md / source/narration.md / handbook)!",
         "",
     ]
     for name, info in sorted(targets.items()):
         md_preview = ", ".join(info["md_files"][:4])
         cues = info["cues"]
-        t = info["text_low"]
-        metrics = re.findall(r"\b\d+\.\d+s\b|\b145\.4\b|\b152\.5\b|\b121\.6\b|\b71%\b|\b1\.1m\b", t)
-        uniq_m = list(dict.fromkeys(metrics))[:5]
+        words = sum(len(t.split()) for _, t in cues)
         extra = ""
         if cues:
-            extra = f" | hook='{cues[0][1]}' | end='{cues[-1][1]}' | {len(cues)} cues"
-        mstr = f" | metrics={uniq_m}" if uniq_m else ""
-        lines.append(f"- {name}/ [{md_preview}]{mstr}{extra}")
+            extra = f" | {len(cues)} cues, {words} words | hook='{cues[0][1]}' | end='{cues[-1][1]}'"
+        elif name == "gary-overslept":
+            extra = " | 1.80s median shot (open ANALYSIS.md for runtime & callback structure)"
+        lines.append(f"- {name}/ [{md_preview}]{extra}")
     lines.extend([
+        "",
+        "REAL REFERENCE FLOOR (STOP WRITING 20-CUE FETCH-QUEST SLOP!):",
+        "  * Shortest reference (Film #4): 29 cues / 260 words; viral InThisTown hits: 36-74 cues / 402-713 words (2.0-2.55s median shots).",
+        "  * Full fw4 episodes (>= 16 shots) FAIL if < 26 cues OR < 240 words, OR if PLAN.md lies about zone counts/shade/handoffs/silence/bursts!",
         "",
         "HARD GATES ENFORCED BY reference_gate.py (fw >= 4):",
         "  1. PLAN.md §§1-5 filled honestly; §2 cites >=2 folders + REAL file/metric/term inside each (verified on disk!).",
@@ -795,8 +955,8 @@ def build_reference_digest(ref_dir: Path | None = None, only_folder: str | None 
         "  3. >=2 distinct base zones (`market-day`/`market-dawn` = 1 zone!), <=6 consecutive shots per set variant.",
         "  4. NO flat wide->wide cuts, NO duplicate same-subject closeups, NO identical consecutive (set, shot, subject).",
         "  5. Frame-0 hook has paradox/question/contrast; >=1 earned silence `# clip ... wait 0.7..2.0`; NO Subscribe killing a tender ending; NO robotic 0-question/0-quote synopsis.",
-        "  6. Physical truth on raw autokey.json: NO reach>2.6m, NO crack-level heal without cause or swap before contact, NO held-item morph, NO item landed inside solid block, NO 'set poppy'/'launched back'/'smelted'/'stone cracked'/'across his back' lies!",
-        "  7. Burst allowlist in PLAN.md §5 must list EVERY shot with `raw.bursts` (consequence only).",
+        "  6. Physical & geometry truth on raw autokey.json + voxel sets: NO FLOATING_LANTERN, NO HANDOFF_BLOCKED_WALL (solid block between giver/receiver) or HANDOFF_TELEPORT_GAP (>1.85m w/o raw.items arc), NO HELD_ITEM_CROSS_SHOT_MORPH (gold_ingot->golden_helmet w/o smelt/craft!), NO ORE_TO_INGOT_SKIP, NO THREAT_ACTOR_VANISHED, NO SHADE_CLAIM_NO_COVER / SUN_STEP_NOT_FROM_SHADE, NO TINY_WELL_PUDDLE / WELL_PREMISE_MISMATCH, NO DEAD_SUNDISC_NO_CYCLE, NO FIRE_IN_AIR, NO reach>2.6m, NO crack-level heal without cause or swap before contact, NO item landed inside solid block.",
+        "  7. Burst allowlist in PLAN.md §5 must list EVERY shot with `raw.bursts` (consequence only). PLACEHOLDER_SHOTS_JSON (uniform 90f 'wide') FAILS `--strict` & CI/ship checks!",
         "  8. Use `python3 scripts/beatkit.py` (`story.py`) unless you need custom geometry — and verify real visuals in `npm run tester -- <slug> --copy --raw --build-only`.",
     ])
     return "\n".join(lines)
@@ -1101,6 +1261,16 @@ def check_reference_compliance(
                     "FIX: add natural human voice, contractions, direct spoken dialogue (`\"...\"`), and at least one curiosity question (`?`)."
                 )
 
+        # Reference scope floor for full episodes (14+ shots): Film #4 = 29 cues / 260 words; viral InThisTown = 36-74 cues / 402-713 words.
+        total_words = sum(len(t.split()) for _, t in cue_items)
+        substantive_cues = sum(1 for _, t in cue_items if len(t.split()) >= 4)
+        if len(ordered_shots) >= 14 and (len(cue_items) < 26 or total_words < 240 or substantive_cues < 22):
+            fail(
+                f"NARRATION_TOO_THIN: {len(ordered_shots)}-shot episode has only {len(cue_items)} cues / {total_words} words ({substantive_cues} >=4-word lines) "
+                "(reference floor: >= 26 cues, >= 240 words, >= 22 substantive lines; shortest ref Film #4 = 29 cues / 260 words, creeper-parents = 50 / 402). "
+                "FIX: expand real escalating tries, obstacle turns, setup->payoff plants, and earned reaction beats — never submit a thin fetch-quest summary or padded 1-word lines!"
+            )
+
     # Placeholder uniform shots.json check (or missing shots.json when require_real_shots=True)
     shots_p = proj / "anim" / "shots.json"
     if is_v4 and require_real_shots and not shots_p.is_file() and len(ordered_shots) >= 10:
@@ -1118,7 +1288,7 @@ def check_reference_compliance(
                 f"PLACEHOLDER_SHOTS_JSON: anim/shots.json is un-timed stub placeholders ({ph_desc})! "
                 "FIX: generate real TTS-aligned timings via CI / narration.py (or vary shot lengths 1.5–3.5s and real camera tags — never ship uniform 90f 'wide' stubs)."
             )
-            (fail if (require_real_shots or has_timing) else warn)(msg)
+            (fail if (require_real_shots or has_timing or strict_flag) else warn)(msg)
 
     # ------------------------------------------------------------------ 4. Base Zones, Streaks & Visual Variety
     if len(shots) >= 12 and len(base_zones) < 2 and not allow_single_zone:
@@ -1269,18 +1439,104 @@ def check_reference_compliance(
 
     # ------------------------------------------------------------------ 7. Raw Physical Continuity & Verb-to-Pixel Checks (fw >= 4!)
     if is_v4 and ordered_shots:
-        voxel_cache: dict[str, tuple[set[tuple[int, int, int]], set[tuple[int, int, int]]]] = {}
+        voxel_cache: dict[str, tuple[dict[tuple[int, int, int], str], set[tuple[int, int, int]], set[tuple[int, int, int]]]] = {}
 
-        def _get_voxel(set_name: str) -> tuple[set[tuple[int, int, int]], set[tuple[int, int, int]]]:
+        def _get_voxel_full(set_name: str) -> tuple[dict[tuple[int, int, int], str], set[tuple[int, int, int]], set[tuple[int, int, int]]]:
             if set_name not in voxel_cache:
                 vp = proj / "sets" / f"{set_name}.voxel.json"
-                voxel_cache[set_name] = _solid_voxel_set(vp) if vp.is_file() else (set(), set())
+                voxel_cache[set_name] = _voxel_grid_and_solids(vp) if vp.is_file() else ({}, set(), set())
             return voxel_cache[set_name]
+
+        def _get_voxel(set_name: str) -> tuple[set[tuple[int, int, int]], set[tuple[int, int, int]]]:
+            _, s_set_sol, f_set = _get_voxel_full(set_name)
+            return s_set_sol, f_set
+
+        # 7.0 Set-level physical sanity (floating lanterns, tiny 1-block "well" puddles, unused dead template sets)
+        used_set_names = sorted({str(sp.get("set") or "") for _, sp in ordered_shots if isinstance(sp, dict) and sp.get("set")})
+        sets_dir = proj / "sets"
+        if sets_dir.is_dir() and len(ordered_shots) >= 16:
+            all_set_files = sorted(p.name.removesuffix(".voxel.json") for p in sets_dir.glob("*.voxel.json"))
+            unused_sets = [sn for sn in all_set_files if sn not in used_set_names]
+            if unused_sets:
+                warn(
+                    f"UNUSED_SET_FILE: unused set file(s) {unused_sets} left in sets/! "
+                    "FIX: delete stale template sets (e.g. spawn/spawn-night) so sets/ reflects only real episode zones."
+                )
+
+        title_full = _parse_title(nar_path, plan_txt, slug)
+        well_premise = bool(_WELL_PREMISE_RE.search(title_full) or _WELL_PREMISE_RE.search(full_nar))
+        well_water_by_set: dict[str, list[tuple[int, int, int]]] = {}
+        well_close_hit = False
+
+        sky_preset_cache: dict[str, str] = {}
+
+        def _get_sky_preset(set_name: str) -> str:
+            if set_name not in sky_preset_cache:
+                vp = proj / "sets" / f"{set_name}.voxel.json"
+                sky_preset_cache[set_name] = str(((_read_json(vp) if vp.is_file() else {}).get("sky") or {}).get("preset") or "day").lower()
+            return sky_preset_cache[set_name]
+
+        for sn in used_set_names:
+            grid, _, _ = _get_voxel_full(sn)
+            if not grid:
+                continue
+            floating = [
+                pt for pt, blk in grid.items()
+                if blk in ("lantern", "soul_lantern")
+                and (pt[0], pt[1] + 1, pt[2]) not in grid
+                and (pt[0], pt[1] - 1, pt[2]) not in grid
+                and not any((pt[0] + dx, pt[1], pt[2] + dz) in grid for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            ]
+            wall_only = [
+                pt for pt, blk in grid.items()
+                if blk in ("lantern", "soul_lantern")
+                and (pt[0], pt[1] + 1, pt[2]) not in grid
+                and (pt[0], pt[1] - 1, pt[2]) not in grid
+                and any((pt[0] + dx, pt[1], pt[2] + dz) in grid for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            ]
+            if floating:
+                fail(
+                    f"FLOATING_LANTERN [{sn}]: {len(floating)} lantern(s) float in mid-air with zero support block around them (e.g. {sorted(floating)[:4]})! "
+                    "FIX: hang lanterns under a ceiling/beam/chain block or place them on top of a solid post/counter/floor."
+                )
+            if wall_only:
+                warn(
+                    f"WALL_SIDE_LANTERN [{sn}]: {len(wall_only)} lantern(s) sit beside a wall with nothing directly above or below (e.g. {sorted(wall_only)[:4]}) — vanilla lanterns only mount top/bottom! "
+                    "FIX: add a fence/chain/bracket above or log/post underneath so they look grounded."
+                )
+            waters = [pt for pt, blk in grid.items() if blk == "water"]
+            if _WELL_SET_TOKEN_RE.search(sn):
+                well_water_by_set[sn] = waters
+                has_rim = False
+                has_shaft = False
+                if waters:
+                    for wx, wy, wz in waters:
+                        rim_sides = sum(
+                            1 for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                            if grid.get((wx + dx, wy + 1, wz + dz)) not in (None, "water", "air")
+                        )
+                        if rim_sides >= 3:
+                            has_rim = True
+                            break
+                        if wy < 0 and sum(
+                            1 for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                            if grid.get((wx + dx, wy, wz + dz)) not in (None, "water", "air")
+                        ) >= 3:
+                            has_shaft = True
+                if not has_rim and not (has_shaft and len(waters) >= 2):
+                    fail(
+                        f"TINY_WELL_PUDDLE [{sn}]: set '{sn}' has {len(waters)} water block(s) with no raised well rim (y+1 solid on >=3 sides) and no recessed shaft! "
+                        "FIX: build a real multi-block well shaft (deep water column + raised cobblestone wall rim around it), not a flat puddle."
+                    )
 
         prev_crack_by_mob: dict[str, tuple[str, str, int, str]] = {}  # mob -> (prev_sid, prev_aid, lvl, prev_set)
         prev_texts_by_set: dict[str, list[dict]] = {}  # set_name -> previous shot's raw.texts
+        prev_held_end: dict[str, tuple[str, str]] = {}  # actor -> (prev_sid, last_item)
+        prev_threats: list[tuple[str, str, str, list[str]]] = []  # (prev_sid, zone, aid, acts_kinds)
+        prev_shaded_state: dict[str, tuple[str, str, bool]] = {}  # actor -> (prev_sid, set, had_cover)
+        has_process_between: bool = False  # reset on craft/smelt/furnace/smith shots
 
-        for sid, sp in ordered_shots:
+        for s_idx, (sid, sp) in enumerate(ordered_shots):
             if not isinstance(sp, dict):
                 continue
             figs = sp.get("figs") if isinstance(sp.get("figs"), dict) else {}
@@ -1289,12 +1545,206 @@ def check_reference_compliance(
             cam = sp.get("cam") if isinstance(sp.get("cam"), dict) else {}
             c_shot = str(cam.get("shot") or "").lower()
             s_set = str(sp.get("set") or "")
+            s_zone = base_zone_name(s_set)
             cue = cue_map.get(sid, "")
             cue_l = cue.lower()
             held = raw.get("held") if isinstance(raw.get("held"), dict) else {}
             items = raw.get("items") if isinstance(raw.get("items"), list) else []
             texts = raw.get("texts") if isinstance(raw.get("texts"), list) else []
             bursts = raw.get("bursts") if isinstance(raw.get("bursts"), list) else []
+            s_grid, s_solids, s_furnaces = _get_voxel_full(s_set) if s_set else ({}, set(), set())
+
+            # Track well-premise proximity across shots
+            if well_premise and s_set in well_water_by_set and well_water_by_set[s_set]:
+                wpts = well_water_by_set[s_set]
+                for aid, fv in figs.items():
+                    if aid == "hero":
+                        continue
+                    for p in _actor_path_pts(fv):
+                        if any(math.hypot(p[0] - (wx + 0.5), p[2] - (wz + 0.5)) <= 1.65 for wx, _, wz in wpts):
+                            well_close_hit = True
+                            break
+
+            # 7.0b Dead raw.sunDisc without raw.cycle (TapperFx.tsx:392 renders NOTHING when days===undefined!)
+            sun_disc = raw.get("sunDisc")
+            if isinstance(sun_disc, dict):
+                if not _has_cycle(raw.get("cycle")):
+                    fail(
+                        f"DEAD_SUNDISC_NO_CYCLE [{sid}]: raw.sunDisc is set without raw.cycle — TapperFx.tsx renders NOTHING when `cycle` is absent! "
+                        "FIX: remove fake raw.sunDisc OR add `cycle` keyframes AND sky-unit `size` (~12–20)."
+                    )
+                else:
+                    sz = sun_disc.get("size")
+                    if isinstance(sz, (int, float)) and sz < 6:
+                        warn(
+                            f"TINY_SUNDISC [{sid}]: raw.sunDisc.size={sz} is tiny in sky units (default is 16!). "
+                            "FIX: set size=12..20 so the square sun reads clearly."
+                        )
+
+            # 7.0c raw.fires placed on empty air or non-solid blocks float flames (Fire.tsx draws floor fire at y+1!)
+            for f_idx, fi in enumerate(raw.get("fires") or []):
+                if not isinstance(fi, dict) or not s_grid:
+                    continue
+                for cell in (fi.get("cells") or []):
+                    if _is_v3(cell):
+                        ci = (int(cell[0]), int(cell[1]), int(cell[2]))
+                        blk = s_grid.get(ci)
+                        if _is_non_solid_fire_base(blk):
+                            desc = f"non-solid '{blk}'" if blk else "empty air"
+                            fail(
+                                f"FIRE_IN_AIR [{sid}]: raw.fires[{f_idx}] references {desc} cell {list(ci)} in '{s_set}'! "
+                                "FIX: target an actual solid block cell (e.g. ground y=-1 or prop block), not air/water/flowers/lanterns."
+                            )
+                            break
+
+            # 7.0d Track whether this shot shows a real crafting/smelting beat (furnace or crafting_table near actor, not just a handoff)
+            is_process_shot = False
+            shot_transfers = _held_transfers(sp)
+            if _PROCESS_VERB_RE.search(cue_l):
+                is_process_shot = True
+            elif s_grid and not shot_transfers:
+                craft_blocks = [pt for pt, b in s_grid.items() if b in ("furnace", "blast_furnace", "smoker", "crafting_table", "anvil")]
+                if any(
+                    _min_dist_to_path(_actor_path_pts(fv), [cx + 0.5, cy + 0.5, cz + 0.5]) <= 2.4
+                    for fv in figs.values()
+                    for (cx, cy, cz) in craft_blocks
+                ) and any(
+                    isinstance(a, dict) and a.get("kind") in ("reach", "place", "tap", "mine", "careTap", "press")
+                    for alist in acts.values() if isinstance(alist, list) for a in alist
+                ):
+                    is_process_shot = True
+            if is_process_shot:
+                has_process_between = True
+
+            # 7.0e Cross-shot held-item jump/morph (e.g. gold_ingot -> golden_helmet with zero smelt/craft/handoff!)
+            # Tracks across empty-handed gaps AND catches non-f=0 swaps (e.g. [{"f": 0}, {"f": 1, "item": "golden_helmet"}]).
+            for aid, seq in held.items():
+                if not isinstance(seq, list) or not seq:
+                    continue
+                first_item_e = next((e for e in seq if isinstance(e, dict) and str(e.get("item") or "").strip()), None)
+                last_e = seq[-1] if isinstance(seq[-1], dict) else {}
+                it_first = str(first_item_e.get("item") or "").strip().lower() if first_item_e else None
+                it_last = str(last_e.get("item") or "").strip().lower() or None
+                if aid in prev_held_end and it_first:
+                    psid, prev_it = prev_held_end[aid]
+                    if prev_it and it_first != prev_it:
+                        is_upgrade = bool(
+                            _CRAFT_OR_SMELT_ITEM_UPGRADE_RE.search(prev_it)
+                            and _FINISHED_GEAR_RE.search(it_first)
+                            and _same_craft_material(prev_it, it_first)
+                        )
+                        if is_upgrade and not has_process_between:
+                            fail(
+                                f"HELD_ITEM_CROSS_SHOT_MORPH [{psid}->{sid}]: '{aid}' jumps from holding '{prev_it}' to finished '{it_first}' with ZERO smelting/crafting/smith beat in between! "
+                                "FIX: show the furnace/crafting/anvil step (or handoff) before switching to the finished item."
+                            )
+                if it_last is not None:
+                    prev_held_end[aid] = (sid, it_last)
+                    if _CRAFT_OR_SMELT_ITEM_UPGRADE_RE.search(it_last) and not is_process_shot:
+                        has_process_between = False
+
+            # 7.0f Blocked / teleport handoff check across real voxel geometry
+            for ga, ra, gi, hf in shot_transfers:
+                if ga not in figs or ra not in figs:
+                    continue
+                gp = _actor_pos_at_frame(figs[ga], hf)
+                rp = _actor_pos_at_frame(figs[ra], hf)
+                if gp is None or rp is None:
+                    continue
+                hd = math.hypot(gp[0] - rp[0], gp[2] - rp[2])
+                if s_solids:
+                    wall = _segment_hits_solid(gp, rp, s_solids, (math.floor(gp[1]) + 1,))
+                    if wall is not None:
+                        fail(
+                            f"HANDOFF_BLOCKED_WALL [{sid}]: '{ga}' hands '{gi}' to '{ra}' at f={hf} straight through solid wall block {list(wall)} in '{s_set}'! "
+                            "FIX: move actors to a clear doorway/open side of the counter before handing props over."
+                        )
+                gi_l = gi.lower()
+                has_item_arc = any(
+                    isinstance(it, dict)
+                    and (
+                        (it_n := str(it.get("item") or "").strip().lower())
+                        and (it_n == gi_l or gi_l in it_n or it_n in gi_l)
+                    )
+                    and (it.get("pickup") or it.get("toss") or (it.get("from") and it.get("land") and it.get("dur")))
+                    for it in items
+                )
+                if hd > 1.85 and not has_item_arc:
+                    counter_blk = _segment_hits_solid(gp, rp, s_solids, (math.floor(gp[1]),)) if s_solids else None
+                    extra = f" across solid block {list(counter_blk)}" if counter_blk is not None else ""
+                    fail(
+                        f"HANDOFF_TELEPORT_GAP [{sid}]: '{ga}' transfers '{gi}' to '{ra}' across {hd:.2f}m{extra} at f={hf} with NO matching `raw.items` arc/pickup! "
+                        "FIX: move giver & receiver within <=1.8m (no solid counter/wall blocking hands) OR animate the item arcing via `raw.items`."
+                    )
+
+            # 7.0g Threat actor vanished in same base zone without defeat/exit/poof (only allow 1-shot closeup cutaway if threat returns next shot in same zone)
+            if prev_threats:
+                nxt_sp = ordered_shots[s_idx + 1][1] if s_idx + 1 < len(ordered_shots) else None
+                nxt_figs = nxt_sp.get("figs") if isinstance(nxt_sp, dict) and isinstance(nxt_sp.get("figs"), dict) else {}
+                nxt_zone = base_zone_name(str((nxt_sp or {}).get("set") or "")) if isinstance(nxt_sp, dict) else ""
+                for psid, pzone, paid, _ in prev_threats:
+                    if pzone == s_zone and paid not in figs:
+                        is_cutaway = nxt_zone == s_zone and paid in nxt_figs
+                        if not is_cutaway:
+                            fail(
+                                f"THREAT_ACTOR_VANISHED [{psid}->{sid}]: hostile threat '{paid}' was actively attacking/aiming in zone '{s_zone}' and vanished completely in shot {sid}! "
+                                "FIX: resolve the threat on screen (arrow hit/poof, flee walk, knockback, or defeat) instead of deleting the actor."
+                            )
+            cur_threats: list[tuple[str, str, str, list[str]]] = []
+            for aid, fv in figs.items():
+                mob_n = str((cast.get(aid) or {}).get("mob") or "").lower()
+                if mob_n not in _HOSTILE_MOBS:
+                    continue
+                akinds = [str(a.get("kind") or "") for a in (acts.get(aid) or []) if isinstance(a, dict)]
+                resolved = any(k in ("poof", "hurt", "fallBack", "trip", "tumble") for k in akinds) or bool(fv.get("hidden"))
+                if any(k in _THREAT_ACTS for k in akinds) and not resolved:
+                    cur_threats.append((sid, s_zone, aid, akinds))
+            prev_threats = cur_threats
+
+            # 7.0h Shade / tree-shadow claim & "stepped into sun" physical truth
+            if s_grid and _get_sky_preset(s_set) in ("day", "sunset", "sunrise"):
+                for aid, fv in figs.items():
+                    pts_a = _actor_path_pts(fv)
+                    if not pts_a:
+                        continue
+                    p0_cov = _has_overhead_cover(pts_a[0], s_grid)
+                    if aid != "hero" and _SHADE_CUE_RE.search(cue_l):
+                        mob_n = str((cast.get(aid) or {}).get("mob") or "").lower()
+                        if mob_n in ("skeleton", "zombie", "zombie_villager"):
+                            if not any(_has_overhead_cover(p, s_grid) for p in pts_a):
+                                fail(
+                                    f"SHADE_CLAIM_NO_COVER [{sid}]: '{aid}' is described as hiding in shade/tree cover, yet NO block/leaves sit directly overhead in '{s_set}' (at {[round(v,2) for v in pts_a[0]]})! "
+                                    "FIX: place a real canopy/roof/overhang directly over the actor's XZ column (Stage.add_shade_tree)."
+                                )
+                    if _STEP_SUN_RE.search(cue_l):
+                        subj_ids = _subject_actor_ids(cam.get("subject"), figs)
+                        if aid in subj_ids:
+                            prev_cov = prev_shaded_state.get(aid, ("", "", False))[2]
+                            if not p0_cov and not prev_cov:
+                                fail(
+                                    f"SUN_STEP_NOT_FROM_SHADE [{sid}]: narration says '{aid}' stepped into bright sun, but '{aid}' was ALREADY in unshaded open daylight (no overhead cover at start or in previous shot)! "
+                                    "FIX: start the actor under real overhead shade/gate-arch cover before walking into the sun."
+                                )
+                    prev_shaded_state[aid] = (sid, s_set, _has_overhead_cover(pts_a[-1], s_grid))
+
+            # 7.0i Direct ore/pickaxe -> smelted ingot skip (no furnace)
+            has_mine_act = any(
+                isinstance(a, dict) and a.get("kind") == "mine"
+                for alist in acts.values() if isinstance(alist, list) for a in alist
+            )
+            if (has_mine_act or _MINING_VERB_RE.search(cue_l)) and any(
+                "ingot" in str(it.get("item") or "").lower() for it in items if isinstance(it, dict)
+            ):
+                near_fn = any(
+                    _min_dist_to_path(_actor_path_pts(fv), [fx + 0.5, fy + 0.5, fz + 0.5]) <= 3.0
+                    for fv in figs.values()
+                    for (fx, fy, fz) in s_furnaces
+                )
+                if not near_fn:
+                    fail(
+                        f"ORE_TO_INGOT_SKIP [{sid}]: mining spawns a smelted ingot directly with NO furnace/smelting beat! "
+                        "FIX: drop raw ore (`raw_gold`/`raw_iron`) when mining, then show smelting at a furnace before holding an ingot."
+                    )
 
             # 7a. Crackiness/damage overlay continuity across actor-variant swaps (respecting `hidden: True` at f=0!)
             cur_cracks: dict[str, tuple[str, int]] = {}
@@ -1567,6 +2017,13 @@ def check_reference_compliance(
 
             if s_set and texts:
                 prev_texts_by_set[base_zone_name(s_set)] = texts
+
+        if well_premise and well_water_by_set and not well_close_hit:
+            fail(
+                f"WELL_PREMISE_MISMATCH: title/narration claims a mob lives/is trapped inside a well, "
+                f"but NO non-hero actor ever stands inside or within 1.65m of water in {sorted(well_water_by_set)}! "
+                "FIX: stage the character visibly inside/at the well shaft rim (not 3 blocks away on flat grass)."
+            )
 
     # ------------------------------------------------------------------ 8. Burst Allowlist Hygiene
     total_bursts = 0

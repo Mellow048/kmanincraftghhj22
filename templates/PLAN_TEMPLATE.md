@@ -1,7 +1,7 @@
 # Episode Plan — {{TITLE}}
 
-> **Keep this file open & filled BEFORE coding.** `scripts/reference_gate.py` (inside `preflight.py`, `ship_check.py`, `ci_gate.py`) **blocks** unfilled placeholders, unverified reference citations, cloned reference plots/hooks/CTAs, lied-about zone counts/handoffs/silence/bursts, fake box-prop mobs, creeper arms, unbuilt wearables, single-zone reskins (`square-day/night/dawn`), zone camping (>6 shots), wide->wide cuts, reach>2.6m, crack-level cheats, held-item morphs, items inside solid blocks, un-animated verbs, and Level-0 prose.
-> **FIRST COMMAND (45s, fits 200k ctx):** `python3 scripts/reference_gate.py --digest` (and open [`docs/REFERENCE_BASELINE_CARD.md`](../../docs/REFERENCE_BASELINE_CARD.md)).
+> **Keep this file open & filled BEFORE coding.** `scripts/reference_gate.py` (inside `preflight.py`, `ship_check.py`, `ci_gate.py`) **blocks** unfilled placeholders, unverified reference citations, cloned plots/hooks/CTAs, thin `<26`-cue / `<240`-word `16+`-shot scripts, floating lanterns, 1-block "well" puddles, blocked/teleport handoffs, cross-shot item morphs (`gold_ingot -> golden_helmet` w/o furnace/craft), ore-to-ingot skips, vanishing threats, fake shade/sun steps, dead `raw.sunDisc` w/o `raw.cycle`, air-cell `raw.fires`, uniform 90f `"wide"` `shots.json` (`--strict`/CI/ship), and Level-0 prose.
+> **FIRST COMMAND (45s, fits 200k ctx):** `python3 scripts/reference_gate.py --digest` (and open >= 2 real folders + [`docs/REFERENCE_BASELINE_CARD.md`](../../docs/REFERENCE_BASELINE_CARD.md)).
 
 ## 1. Story Snapshot (fill BEFORE coding!)
 - **Slug / Topic:** `{{SLUG}}` / `{{TOPIC}}`
