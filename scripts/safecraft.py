@@ -1606,6 +1606,22 @@ class ShotBuilder:
                 "Add physical acting ('talk', 'crouch', 'headDrop', 'golemSmash', 'fallBack', etc.), movement ('walk'/'keys'), or interactive FX."
             )
 
+        # Auto-life for fw >= 4: never let stationary background/companion actors stand like frozen mannequins!
+        _al_tags = list(raw.get("tags") or [])
+        if self._fw_ver() >= 4 and "statue_ok" not in _al_tags and "held_beat" not in _al_tags:
+            _held_map_al = raw.get("held") if isinstance(raw.get("held"), dict) else {}
+            for _al_i, (_al_fid, _al_spec) in enumerate(figs.items()):
+                if _al_spec.get("hidden") or _al_spec.get("walk") or (isinstance(_al_spec.get("keys"), list) and len(_al_spec["keys"]) >= 2):
+                    continue
+                _cur_acts = [a for a in (acts.get(_al_fid) or []) if isinstance(a, dict) and a.get("kind") not in _PASSIVE_ACTS]
+                if not _cur_acts:
+                    acts.setdefault(_al_fid, [])
+                    _al_f = 8 + (_al_i * 7) % 18
+                    if _al_fid in _held_map_al:
+                        acts[_al_fid].append({"kind": "lookHands", "f": _al_f, "len": 16})
+                    else:
+                        acts[_al_fid].append({"kind": "nod", "f": _al_f, "n": 1})
+
         # Guard 3: auto-adjust SoulFlames & Tethers lower when actors are sitting
         sitting = {fid for fid, lst in acts.items() if any(a.get("kind") in ("sit", "fallBack") for a in lst)}
         if raw.get("soulFlames"):

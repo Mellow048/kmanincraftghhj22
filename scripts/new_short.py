@@ -33,12 +33,12 @@ import reference_gate  # noqa: E402
 
 TEMPLATE_SCRIPTS = {
     "in-this-town": [
-        "[01] Every promise broke the blue glass straight under your feet.",
-        "[02] My sister gave me a glowing emerald to guard all night.",
-        "[03] Out by the dark gate, a rival demanded the gem.",
-        "[04] My voice shook, so I lied about hiding the emerald.",
-        "[05] On the bridge, blue glass cracked wide beneath us both.",
-        "[06] I knelt with the emerald, and she smiled through happy tears.",
+        "[01] Why does every villager in town hide whenever my dad sneezes?",
+        "[02] He's a creeper who guards our gate, and one hiss clears the whole street.",
+        "[03] Out by the dark oak gate, I grabbed a stray cat to prove he's gentle.",
+        "[04] Dad froze, puffed white, and backed straight behind the stone wall.",
+        "[05] Then night hit, and a zombie rushed right toward the open bakery door.",
+        "[06] Dad stepped out anyway, hissed loud, and stared down at our little cat.",
     ],
     "explainer": [
         "[01] Why did one loaf of bread double to twenty emeralds overnight?",

@@ -57,6 +57,7 @@ def build_organic_village(
     # Organic trees, flower patches, and warm street lanterns
     st.add_trees([-28, -15, -3, 7, 19, 33], z=-11, h=5)
     st.add_trees([-26, 35], z=-7, h=4)
+    st.add_tree_ring(x0=-28, x1=32, z_back=-13, z_front=20)
     st.add_lamp(-7, 2, lit=True)
     st.add_lamp(9, 2, lit=True)
     st.add_lamp(21, 2, lit=True)
@@ -208,6 +209,7 @@ def build_town_porch_and_doors(
     # Central square warm lantern post
     st.add_lamp(2, 1, lit=True)
     st.add_trees([-22, -14, 21, 26], z=-9, h=5)
+    st.add_tree_ring(x0=-24, x1=26, z_back=-13, z_front=19)
     return st, {
         "door_at": hero_h["door_at"],
         "door_front": [-4.5, 0.0, 1.4],

@@ -19,32 +19,45 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import ShotBuilder, Stage
-from prefabs import build_cast, build_organic_village, slide_item_across, walk_path
+from prefabs import (
+    build_cast,
+    build_organic_village,
+    glyph_line,
+    make_sign_board,
+    slide_item_across,
+    sub_shot,
+    walk_path,
+)
 
 
 def build_sets(proj_dir: Path) -> None:
     sets_dir = proj_dir / "sets"
 
-    # Scene A: Organic sunlit village neighborhood with staggered cottages & central well
-    st_a, s_spots = build_organic_village(fog_near=24, fog_far=96, sky="day")
+    # Scene A: Organic sunlit village neighborhood (tree ring, staggered cottages, central well — Film #4 density!)
+    st_a, s_spots = build_organic_village(fog_near=20, fog_far=52, sky="day")
     Stage.write_variant(sets_dir, "scene-a", st_a.build_voxel("scene-a"), backdrop_seed=19)
 
-    # Scene B: Isolated dark oak outskirts gate (zero line-of-sight bleed from village!)
-    st_b = Stage(sky="night", fog_near=14, fog_far=56)
-    st_b.set_ground(x0=36, x1=68, z0=-10, z1=14, path_z=(3, 7), path_block="cobblestone")
+    # Scene B: Isolated dark oak outskirts gate (360° tree ring — zero void bleed!)
+    st_b = Stage(sky="night", fog_near=14, fog_far=40)
+    st_b.set_ground(x0=24, x1=84, z0=-28, z1=32, path_z=(3, 7), path_block="cobblestone")
     st_b.fill(48, 0, -3, 56, 4, -2, "dark_oak_log")
     st_b.fill(51, 0, -3, 53, 2, -2, "air")
-    st_b.set(49, 2, -1, "soul_lantern")
-    st_b.set(55, 2, -1, "soul_lantern")
-    st_b.add_trees([40, 44, 60, 64], z=-7, h=5)
+    st_b.set(49, 0, -1, "oak_log")
+    st_b.set(49, 1, -1, "soul_lantern")
+    st_b.set(55, 0, -1, "oak_log")
+    st_b.set(55, 1, -1, "soul_lantern")
+    st_b.add_tree_ring(x0=32, x1=72, z_back=-13, z_front=19)
     Stage.write_variant(sets_dir, "scene-b", st_b.build_voxel("scene-b"), backdrop_seed=42)
 
-    # Scene C: Translucent cyan-glass overlook platform (ideal for dramatic promise cracks!)
-    st_c = Stage(sky="night", fog_near=16, fog_far=64)
-    st_c.set_ground(x0=76, x1=108, z0=-10, z1=14, path_z=(2, 7), path_block="deepslate_bricks")
+    # Scene C: Translucent cyan-glass overlook platform (360° tree ring + grounded lamps!)
+    st_c = Stage(sky="night", fog_near=14, fog_far=44)
+    st_c.set_ground(x0=64, x1=124, z0=-28, z1=32, path_z=(2, 7), path_block="deepslate_bricks")
     st_c.fill(88, -1, 1, 96, -1, 6, "cyan_glass")
+    st_c.set(87, 0, 0, "stone_bricks")
     st_c.set(87, 1, 0, "soul_lantern")
+    st_c.set(97, 0, 0, "stone_bricks")
     st_c.set(97, 1, 0, "soul_lantern")
+    st_c.add_tree_ring(x0=72, x1=112, z_back=-13, z_front=19)
     Stage.write_variant(sets_dir, "scene-c", st_c.build_voxel("scene-c"), backdrop_seed=63)
 
     spots = {
@@ -77,25 +90,30 @@ def build_autokey(proj_dir: Path) -> None:
     })
     sb = ShotBuilder("in-this-town", cast=cast, slug=proj_dir.name)
 
-    # 01 HOOK: Immediate town curse on glass + open doorway action
+    # 01 HOOK: Bright daylight curiosity question + physical village door + sign board + sub_shot!
     sb.add_shot(
         "01",
         set_name="scene-a",
         subject="two:hero,girl",
         shot="three_quarter",
         elevation=6,
+        sub_shots=[
+            sub_shot("three_quarter", "hero", 0, "mid", azimuth=14, elevation=6, fov=46),
+            sub_shot("two_shot", "two:hero,girl", "mid", azimuth=-12, elevation=5, fov=48),
+        ],
         figs={
             "hero": {"at": spots["a_hero"], "facing": -75, "look": "girl"},
             "girl": {"at": spots["a_girl"], "facing": 85, "look": "hero"},
             "eld1": {"at": spots["a_eld1"], "facing": 70, "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "point", "f": 8, "target": [-17.5, 0.0, 4.6], "len": 24}, {"kind": "expr", "f": 10, "expr": "worried"}],
-            "girl": [{"kind": "talk", "f": 4, "len": 30}],
+            "hero": [{"kind": "point", "f": 8, "target": [-17.5, 0.0, 4.6], "len": 24}, {"kind": "doubleTake", "f": 32, "len": 16}, {"kind": "expr", "f": 10, "expr": "worried"}],
+            "girl": [{"kind": "talk", "f": 4, "len": 30}, {"kind": "nod", "f": 36, "n": 1}],
         },
         raw={
             "doors": [{"at": spots["a_door"], "hinge": "-x", "opens": "+z", "open": [[0, 1]]}],
-            "worldMarks": [{"at": [-17.0, 2.3, 4.5], "text": "?", "color": "#38bdf8", "scale": 1.15, "from": 8}],
+            "blockProps": [make_sign_board([-17.0, 2.2, 1.0])],
+            "worldMarks": glyph_line("WAIT", -17.0, 2.7, 1.09, 0.32, "#38bdf8", f=6),
         },
     )
 
