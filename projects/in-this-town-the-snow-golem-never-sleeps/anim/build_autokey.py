@@ -1005,7 +1005,7 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["lead:hero"],
             "blockProps": [
                 prop(head_boxes(0.66),
-                     [pk(f, [at[0] - 0.06, 1.0, at[2] + 0.34], 8) for f, at, _, _ in hero12_keys],
+                     [pk(f, [at[0] + 0.36, 0.84, at[2] + 0.14], 8) for f, at, _, _ in hero12_keys],
                      tags=["pumpkin", "golem"]),
                 *freezer_props(),
                 prop(PUDDLE_BOXES[:1], [pk(0, [-7.95, 0, 3.15], 0, hidden=True),
@@ -1032,29 +1032,29 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
         compose={"see": [see_id("hero"),
-                         see_pt([-7.65, 1.15, 4.35], "pumpkin_1", 0, 23),
-                         see_pt([-8.0, 1.15, 5.2], "pumpkin_2", 24, 46),
-                         see_pt([-8.0, 1.15, 5.35], "pumpkin_3", 47, 999),
+                         see_pt([-7.5, 1.05, 3.5], "pumpkin_1", 0, 23),
+                         see_pt([-7.55, 1.05, 4.5], "pumpkin_2", 24, 46),
+                         see_pt([-7.63, 1.05, 5.24], "pumpkin_3", 47, 999),
                          see_pt([-10.0, 0.45, 4.4], "freezer", 0, 46)], "open": True},
     )
 
     # 13 - I put the pumpkin in the freezer. I waited all night.
-    cam13a, look13a = [-6.9, 1.68, 9.8], [-9.1, 1.05, 4.55]
-    cam13b, look13b = [-7.05, 1.64, 9.55], [-9.1, 1.0, 4.55]
+    cam13a, look13a = [-7.15, 1.66, 9.6], [-8.9, 1.0, 4.6]
+    cam13b, look13b = [-7.3, 1.62, 9.35], [-8.9, 0.98, 4.58]
     hero13 = [-8.4, 0, 4.95]
     pk13_0, pk13_1, pk13_2, pk13_3 = [-9.25, 0.98, 4.6], [-9.42, 0.94, 4.48], [-9.82, 0.86, 4.2], [-10.0, 0.6, 4.02]
     sb.add_shot(
         "13", fit=False, cut=True, set_name=N, subject="hero", shot="medium",
         card="the ice kid lowers the pumpkin into the open freezer, closes the lid and sits waiting through the long night",
         figs={
-            "hero": {"at": hero13, "facing": vf(hero13, cam13a, [-9.1, 1.05, 4.55]),
+            "hero": {"at": hero13, "facing": vf(hero13, cam13a, [-9.1, 1.05, 4.55], max_az=34),
                      "look": [-9.1, 1.05, 4.55]},
         },
         acts={
-            "hero": [act("crouch", 0, len=34, ein=12), act("doubleTake", "@pumpkin", len=16),
-                     act("headDrop", "@freezer", len=18),
+            "hero": [act("crouch", 0, len=30, ein=10), act("doubleTake", "@pumpkin", len=16),
+                     act("expr", "@freezer", expr="worried"),
                      act("sit", "@waited", len=999, ein=12),
-                     act("expr", "@night", expr="sad"), act("headDrop", "@night", len=18)],
+                     act("expr", "@night", expr="sad")],
         },
         raw={
             "sky": NIGHT_SKY,
@@ -1116,21 +1116,20 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 15 - I checked at midnight. Nothing.
-    cam15a, look15a = [-6.4, 1.7, 10.2], [-9.15, 1.02, 4.6]
-    cam15b, look15b = [-6.6, 1.64, 9.85], [-9.2, 0.98, 4.58]
+    cam15a, look15a = [-6.65, 1.67, 9.75], [-9.15, 1.02, 4.6]
+    cam15b, look15b = [-6.85, 1.62, 9.45], [-9.2, 0.98, 4.58]
     hero15 = [-8.5, 0, 4.95]
     sb.add_shot(
         "15", fit=False, cut=True, set_name=N, subject="hero", shot="medium",
         card="at midnight the ice kid lifts the freezer lid - the open box is still empty, and he shakes his head in the dark",
         figs={
-            "hero": {"at": hero15, "facing": vf(hero15, cam15a, [-9.15, 1.02, 4.6]),
+            "hero": {"at": hero15, "facing": vf(hero15, cam15a, [-9.15, 1.02, 4.6], max_az=34),
                      "look": [-9.15, 1.02, 4.6]},
         },
         acts={
-            "hero": [act("crouch", 0, len=999, ein=12), act("lift", "@checked", len=14),
+            "hero": [act("crouch", 0, len=16, ein=8), act("lift", "@checked", len=14),
                      act("expr", "@midnight", expr="worried"),
-                     act("headDrop", "@nothing", len=16),
-                     act("headShake", "end", len=14), act("expr", "@nothing", expr="sad")],
+                     act("headShake", "@nothing", len=14), act("expr", "@nothing", expr="sad")],
         },
         raw={
             "sky": NIGHT_SKY,
@@ -1155,8 +1154,8 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 16 - DAWN: the freezer was frosted all over.
-    cam16a, look16a = [-6.3, 1.58, 9.6], [-9.25, 0.88, 4.45]
-    cam16b, look16b = [-6.4, 1.56, 9.35], [-9.25, 0.86, 4.45]
+    cam16a, look16a = [-6.7, 1.56, 9.45], [-9.25, 0.82, 4.45]
+    cam16b, look16b = [-6.8, 1.54, 9.2], [-9.25, 0.8, 4.45]
     hero16 = [-8.45, 0, 5.3]
     frost_boxes = [
         bx([1.04, 0.08, 0.84], [0, 0.90, -0.01], "block/snow"),
@@ -1174,13 +1173,13 @@ def build_autokey(proj_dir: Path) -> None:
         "16", fit=False, cut=True, set_name=DA, subject="hero", shot="three_quarter",
         card="dawn breaks over the yard - the freezer is buried under a thick cap of frost, and the ice kid sits up in shock",
         figs={
-            "hero": {"at": hero16, "facing": vf(hero16, cam16a, [-9.25, 0.88, 4.45]),
+            "hero": {"at": hero16, "facing": vf(hero16, cam16a, [-9.25, 0.88, 4.45], max_az=34),
                      "look": [-9.25, 0.88, 4.45]},
         },
         acts={
-            "hero": [act("sit", 0, len=7, ein=8), act("sitUp", "@dawn", len=14, ein=10),
-                     act("expr", "@frosted", expr="shock"), act("doubleTake", "@over", len=16),
-                     act("headGrab", "@over", len=18)],
+            "hero": [act("crouch", 0, len=16, ein=6), act("doubleTake", "@dawn", len=14),
+                     act("expr", "@frosted", expr="shock"),
+                     act("headGrab", "@over", len=16)],
         },
         raw={
             "sky": DAWN_SKY,
@@ -1201,7 +1200,7 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 17 - I opened it. Two little coal eyes blinked.
-    cam17a, look17a = [-6.5, 1.6, 10.2], [-9.4, 1.0, 4.35]
+    cam17a, look17a = [-7.3, 1.56, 9.4], [-8.95, 0.82, 4.5]
     hero17 = [-8.45, 0, 4.95]
     pk17 = [-10.0, 0.65, 4.02]
     pk17b = [-10.0, 0.70, 4.02]
@@ -1209,11 +1208,11 @@ def build_autokey(proj_dir: Path) -> None:
         "17", fit=False, cut=True, set_name=DA, subject="hero", shot="medium",
         card="the ice kid throws the lid open - inside the freezer sits a small pumpkin head, and two little coal eyes blink awake",
         figs={
-            "hero": {"at": hero17, "facing": vf(hero17, cam17a, [-9.4, 1.0, 4.35]),
+            "hero": {"at": hero17, "facing": vf(hero17, cam17a, [-9.4, 1.0, 4.35], max_az=34),
                      "look": [-9.4, 1.0, 4.35]},
         },
         acts={
-            "hero": [act("crouch", 0, len=28, ein=10), act("lift", "@opened", len=14),
+            "hero": [act("crouch", 0, len=18, ein=8), act("lift", "@opened", len=14),
                      act("armsUp", "@eyes", len=18), act("expr", "@eyes", expr="excited"),
                      act("nod", "@blinked", n=2, len=14), act("expr", "@blinked", expr="happy")],
         },
@@ -1241,8 +1240,8 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@opened", [-10.0, 1.05, 4.15], FROST, 10, 0.8, 0.06),
                 burst("@eyes", [-10.0, 0.88, 4.28], ORANGE, 14, 0.8, 0.06),
             ],
-            "cam": [ck(0, cam17a, look17a, 52, "linear"),
-                    ck("end", [-6.62, 1.58, 9.95], look17a, 51.5, "linear")],
+            "cam": [ck(0, cam17a, look17a, 49, "linear"),
+                    ck("end", [-7.42, 1.54, 9.2], look17a, 48.5, "linear")],
         },
         compose={"see": [see_id("hero"),
                          see_pt([-10.0, 0.5, 4.42], "freezer"),
@@ -1250,11 +1249,11 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 18 - He was back. Small, but back.
-    cam18a, look18a = [-6.0, 1.55, 10.2], [-9.0, 0.95, 4.75]
-    hero18 = [-8.35, 0, 4.8]
-    g18 = [-9.65, 0, 5.05]
-    yaw18, s18 = -10.0, 0.68
-    g18_hi, g18_lo, g18_mid = [-9.65, 0.32, 5.05], [-9.65, 0.02, 5.05], [-9.65, 0.14, 5.05]
+    cam18a, look18a = [-7.05, 1.48, 9.5], [-8.55, 0.82, 5.15]
+    hero18 = [-8.25, 0, 5.15]
+    g18 = [-9.35, 0, 5.35]
+    yaw18, s18 = -8.0, 0.82
+    g18_hi, g18_lo, g18_mid = [-9.35, 0.38, 5.35], [-9.35, 0.02, 5.35], [-9.35, 0.16, 5.35]
     h18 = lambda b: gp(b, yaw18, 0, 1.56, 0, s18)
     a18r = lambda b: gp(b, yaw18, 0.38, 1.24, 0, s18)
     a18l = lambda b: gp(b, yaw18, -0.38, 1.24, 0, s18)
@@ -1262,11 +1261,11 @@ def build_autokey(proj_dir: Path) -> None:
         "18", fit=False, cut=True, set_name=DA, subject="hero", shot="medium",
         card="the ice kid reaches out as a tiny snow golem bounces up out of the freezer - small, wobbly, and alive",
         figs={
-            "hero": {"at": hero18, "facing": vf(hero18, cam18a, [-9.65, 0.75, 5.05]),
-                     "look": [-9.65, 0.75, 5.05]},
+            "hero": {"at": hero18, "facing": vf(hero18, cam18a, [-9.35, 0.80, 5.35], max_az=32),
+                     "look": [-9.35, 0.80, 5.35]},
         },
         acts={
-            "hero": [act("reach", "@was", len=12, target=[-9.65, 0.75, 5.0]),
+            "hero": [act("reach", "@was", len=12, target=[-9.35, 0.80, 5.35]),
                      act("armsUp", "@back", len=20), act("bounce", "@Small", len=16, n=1, hop=0.1),
                      act("expr", "@back", expr="happy_tears"),
                      act("expr", "@Small", expr="excited")],
@@ -1296,15 +1295,15 @@ def build_autokey(proj_dir: Path) -> None:
                                        (36, a18l(g18), None, [0, 0, -6]), ("end", a18l(g18), None, [0, 0, -8])]),
             ],
             "bursts": [
-                burst("@was", [-9.65, 0.9, 5.05], FROST, 12, 0.8, 0.06),
-                burst("@back", [-9.65, 0.65, 5.05], SPARKLE, 12, 0.8, 0.06),
-                burst("@Small", [-9.65, 0.85, 5.05], GOLD, 12, 0.8, 0.06),
+                burst("@was", [-9.35, 0.9, 5.35], FROST, 12, 0.8, 0.06),
+                burst("@back", [-9.35, 0.7, 5.35], SPARKLE, 12, 0.8, 0.06),
+                burst("@Small", [-9.35, 0.95, 5.35], GOLD, 12, 0.8, 0.06),
             ],
-            "cam": [ck(0, cam18a, look18a, 52, "linear"),
-                    ck("end", [-6.08, 1.53, 10.0], look18a, 51.5, "linear")],
+            "cam": [ck(0, cam18a, look18a, 48, "linear"),
+                    ck("end", [-7.18, 1.46, 9.25], look18a, 47.5, "linear")],
         },
         compose={"see": [see_id("hero"),
-                         see_pt([-9.65, 0.85, 5.05], "golem", 7, 999),
+                         see_pt([-9.35, 0.95, 5.35], "golem", 7, 999),
                          see_pt([-10.0, 0.55, 4.42], "freezer")], "open": True},
     )
 
@@ -1319,17 +1318,17 @@ def build_autokey(proj_dir: Path) -> None:
         "19", fit=False, cut=True, set_name=DA, subject="hero", shot="wide",
         card="the whole town crowds into the yard around the tiny snow golem - waving, bouncing and cheering as the kid throws his arms up",
         figs={
-            "hero": {"at": hero19, "facing": vf(hero19, cam19, [-8.55, 1.15, 4.45]),
+            "hero": {"at": hero19, "facing": vf(hero19, cam19, [-8.55, 1.15, 4.45], max_az=34),
                      "look": [-8.55, 1.15, 4.45]},
-            "town-kid": {"at": tk19, "facing": vf(tk19, cam19, [-8.55, 1.0, 4.45]),
+            "town-kid": {"at": tk19, "facing": vf(tk19, cam19, [-8.55, 1.0, 4.45], max_az=34),
                          "look": [-8.55, 1.0, 4.45]},
-            "dad": {"at": dad19, "facing": vf(dad19, cam19, [-8.55, 1.2, 4.45]),
+            "dad": {"at": dad19, "facing": vf(dad19, cam19, [-8.55, 1.2, 4.45], max_az=34),
                     "look": [-8.55, 1.2, 4.45]},
-            "mayor": {"at": mayor19, "facing": vf(mayor19, cam19, [-8.55, 1.2, 4.45]),
+            "mayor": {"at": mayor19, "facing": vf(mayor19, cam19, [-8.55, 1.2, 4.45], max_az=34),
                       "look": [-8.55, 1.2, 4.45]},
-            "neighbor-a": {"at": na19, "facing": vf(na19, cam19, [-8.55, 1.1, 4.45]),
+            "neighbor-a": {"at": na19, "facing": vf(na19, cam19, [-8.55, 1.1, 4.45], max_az=34),
                            "look": [-8.55, 1.1, 4.45]},
-            "neighbor-b": {"at": nb19, "facing": vf(nb19, cam19, [-8.55, 1.1, 4.45]),
+            "neighbor-b": {"at": nb19, "facing": vf(nb19, cam19, [-8.55, 1.1, 4.45], max_az=34),
                            "look": [-8.55, 1.1, 4.45]},
         },
         acts={
@@ -1387,9 +1386,9 @@ def build_autokey(proj_dir: Path) -> None:
         figs={
             "mayor": {"at": mayor20, "facing": vf(mayor20, cam20a, [mayor20[0] - 0.1, 1.2, 5.4]),
                       "look": cam20a},
-            "dad": {"at": dad20, "facing": vf(dad20, cam20a, [mayor20[0], 1.3, mayor20[2]]),
+            "dad": {"at": dad20, "facing": vf(dad20, cam20a, [mayor20[0], 1.3, mayor20[2]], max_az=38),
                     "look": [mayor20[0], 1.3, mayor20[2]]},
-            "hero": {"at": hero20, "facing": vf(hero20, cam20a, [-9.0, 1.2, 4.9]),
+            "hero": {"at": hero20, "facing": vf(hero20, cam20a, [-9.0, 1.2, 4.9], max_az=38),
                      "look": [-9.0, 1.2, 4.9]},
         },
         acts={
@@ -1439,7 +1438,7 @@ def build_autokey(proj_dir: Path) -> None:
     # 21 - Now he lives by the well in a house of ice.
     cam21a, look21a = [-2.0, 1.75, 11.4], [-6.4, 0.95, 3.6]
     cam21b, look21b = [-2.12, 1.77, 11.18], [-6.42, 0.96, 3.6]
-    hero21, dad21, g21 = [-5.05, 0, 6.4], [-4.15, 0, 6.2], [-6.35, 0, 6.45]
+    hero21, dad21, g21 = [-5.38, 0, 6.45], [-4.72, 0, 6.4], [-6.35, 0, 6.45]
     yaw21, s21 = 22.0, 0.82
     h21, a21r, a21l = gp(g21, yaw21, 0, 1.56, 0, s21), gp(g21, yaw21, 0.38, 1.24, 0, s21), gp(g21, yaw21, -0.38, 1.24, 0, s21)
     bkt21 = [-6.55, 0, 6.9]
@@ -1447,10 +1446,10 @@ def build_autokey(proj_dir: Path) -> None:
         "21", fit=False, cut=True, set_name=DA, subject="hero", shot="wide",
         card="wide dawn view of the square - the golem now lives between the well and the ice house, bucket at his feet, kid and dad beaming",
         figs={
-            "hero": {"at": hero21, "facing": vf(hero21, cam21a, [g21[0], 1.0, g21[2]]),
-                     "look": [g21[0], 1.0, g21[2]]},
-            "dad": {"at": dad21, "facing": vf(dad21, cam21a, [g21[0], 1.0, g21[2]]),
-                    "look": [g21[0], 1.0, g21[2]]},
+            "hero": {"at": hero21, "facing": vf(hero21, cam21a, [g21[0], 1.15, g21[2]], max_az=32),
+                     "look": [g21[0], 1.15, g21[2]]},
+            "dad": {"at": dad21, "facing": vf(dad21, cam21a, [g21[0], 1.15, g21[2]], max_az=32),
+                    "look": [g21[0], 1.15, g21[2]]},
         },
         acts={
             "hero": [act("armsUp", "@lives", len=20), act("expr", "@lives", expr="happy"),
@@ -1559,15 +1558,15 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 23 - And every night he sleeps. Snow golems never slept before.
-    cam23a, look23a = [-6.0, 1.75, 12.5], [-9.65, 0.68, 5.95]
-    cam23b, look23b = [-6.2, 1.72, 12.2], [-9.65, 0.66, 5.95]
-    hero23 = [-8.55, 0, 5.95]
+    cam23a, look23a = [-7.0, 1.62, 11.15], [-9.35, 0.66, 5.95]
+    cam23b, look23b = [-7.15, 1.6, 10.9], [-9.35, 0.64, 5.95]
+    hero23 = [-8.5, 0, 6.55]
     sb.add_shot(
         "23", fit=False, cut=True, set_name=N, subject="hero", shot="medium",
         card="cozy night by the ice house: the golem sleeps in a little snow bed while the kid sits beside him, waving goodnight as Zzz marks drift up",
         figs={
-            "hero": {"at": hero23, "facing": vf(hero23, cam23a, [-10.0, 0.6, 6.1]),
-                     "look": [-10.0, 0.6, 6.1]},
+            "hero": {"at": hero23, "facing": vf(hero23, cam23a, [-10.0, 0.75, 6.1], max_az=26),
+                     "look": [-10.0, 0.75, 6.1]},
         },
         acts={
             "hero": [act("sit", 0, len=999, ein=14), act("nod", 16, len=16),
@@ -1589,8 +1588,8 @@ def build_autokey(proj_dir: Path) -> None:
             "bursts": [
                 burst(33, [-10.0, 0.65, 6.05], WARM, 8, 0.4, 0.05),
             ],
-            "cam": [ck(0, cam23a, look23a, 60, "linear"),
-                    ck("end", cam23b, look23b, 59, "linear")],
+            "cam": [ck(0, cam23a, look23a, 54, "linear"),
+                    ck("end", cam23b, look23b, 53, "linear")],
         },
         compose={"see": [see_id("hero"),
                          see_pt([-10.0, 0.45, 5.9], "sleeping_golem")], "open": True},
@@ -1604,10 +1603,10 @@ def build_autokey(proj_dir: Path) -> None:
         "24", fit=False, cut=True, set_name=DA, subject="hero", shot="wide",
         card="dawn finale: the kid and dad watch over the sleeping snow golem in the quiet square, a warm glow and drifting Zzz, then a slow fade to black",
         figs={
-            "hero": {"at": hero24, "facing": vf(hero24, cam24a, [-10.0, 0.5, 6.1]),
-                     "look": [-10.0, 0.5, 6.1]},
-            "dad": {"at": dad24, "facing": vf(dad24, cam24a, [-10.0, 0.5, 6.1]),
-                    "look": [-10.0, 0.5, 6.1]},
+            "hero": {"at": hero24, "facing": vf(hero24, cam24a, [-10.0, 0.7, 6.05], max_az=24),
+                     "look": [-10.0, 0.7, 6.05]},
+            "dad": {"at": dad24, "facing": vf(dad24, cam24a, [-10.0, 0.7, 6.05], max_az=24),
+                    "look": [-10.0, 0.7, 6.05]},
         },
         acts={
             "hero": [act("sit", 0, len=999, ein=12), act("expr", 6, expr="happy"),
