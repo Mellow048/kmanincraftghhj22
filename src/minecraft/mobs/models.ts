@@ -412,6 +412,7 @@ const ZOMBIE_VILLAGER: MobModel = {
 /** Vanilla IronGolemModel (128x128): humanoid rig mapping head/body/arms/legs at 2.7m scale with stone nose & chest. */
 const IRON_GOLEM: MobModel = {
   tex: [128, 128], rig: "humanoid", head: "head", defaultTexture: "entity/iron_golem/iron_golem",
+  legSwing: 0.55,
   textures: (t) => t === "entity/iron_golem/iron_golem" || t.startsWith("entity/iron_golem/iron_golem_crackiness_"),
   parts: [
     { name: "head", at: [0, -7, -2], cubes: [c(0, 0, [-4, -12, -5.5], [8, 10, 8]), c(24, 0, [-1, -5, -7.5], [2, 4, 2])] },

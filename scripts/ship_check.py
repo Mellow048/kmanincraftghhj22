@@ -341,11 +341,11 @@ def main() -> int:
     # 1. Sets + Preflight (strict mode for frameworkVersion >= 2 projects)
     run([sys.executable, "scripts/mccheck/sets.py", slug], "sets.py")
     ak_path = proj / "anim" / "autokey.json"
-    ak_ver = 1
-    if ak_path.is_file():
-        ak_ver = int(json.loads(ak_path.read_text(encoding="utf-8")).get("frameworkVersion") or 1)
     pj_path = proj / "anim" / "project.json"
     pj_cfg = json.loads(pj_path.read_text(encoding="utf-8")) if pj_path.is_file() else {}
+    ak_ver = int(pj_cfg.get("frameworkVersion") or 1)
+    if ak_path.is_file():
+        ak_ver = max(ak_ver, int(json.loads(ak_path.read_text(encoding="utf-8")).get("frameworkVersion") or 1))
     topic = str(pj_cfg.get("topic") or "")
     expected_thumb_size = (int(pj_cfg.get("width") or 1920), int(pj_cfg.get("height") or 1080)) if topic == "story-time" else (1080, 1920)
     pf_cmd = [sys.executable, "scripts/preflight.py", slug] + (["--strict"] if ak_ver >= 2 else [])

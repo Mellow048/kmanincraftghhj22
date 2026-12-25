@@ -156,6 +156,7 @@ def chest_open_jump(
         fig["look"] = look
     chest_raw = {
         "at": [int(math.floor(chest_at[0])), int(math.floor(chest_at[1])), int(math.floor(chest_at[2]))],
+        "facing": "south",
         "open": [[max(0, int(open_at)), 0], [max(1, int(open_at) + 6), float(lid_open_val)], [max(int(land_at) + 6, int(f_end)), float(lid_open_val)]],
     }
     acts = [

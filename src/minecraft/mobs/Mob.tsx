@@ -399,7 +399,7 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
   if (model.rig === "humanoid" || model.rig === "villager" || model.rig === "illager") {
     // legs: walk swing (dropped under a pose), the knee folding as the leg swings forward, a soft idle knee; legs
     // cancel the body lean (posed against world vertical: a lean never swings the feet off the floor)
-    const legK = 1 - (ac?.legW ?? 0), vk = model.rig !== "humanoid" ? (model.legSwing ?? 0.5) : 1;
+    const legK = 1 - (ac?.legW ?? 0), vk = model.legSwing ?? (model.rig !== "humanoid" ? 0.5 : 1);
     rx("right_leg", swing * 1.4 * amt * vk * legK - lean); rx("left_leg", anti * 1.4 * amt * vk * legK - lean);
     if (ac) {
       rx("right_leg", ac.rLeg[0]); ry("right_leg", ac.rLeg[1]); rz("right_leg", ac.rLeg[2]);

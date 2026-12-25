@@ -282,13 +282,14 @@ export const camAt = (d: ShotDirection, f: number, seed = 0): { pos: V3; look: V
 
 /** gaitSync: leg swing amount for a ground speed (blocks per 30 fps frame; vanilla limbSwingAmount = 4 x blocks per
  *  tick), capped at a stroll (walk) or a sprint (run) */
-export const gaitAmt = (spd: number, run: boolean, vanilla = false) => Math.max(0.15, Math.min(vanilla ? (run ? VAN_RUN : VAN_WALK) : run ? 0.82 : 0.6, 6 * spd));
+export const gaitAmt = (spd: number, run: boolean, vanilla = false) =>
+  Math.max(spd < 0.025 && !run ? 0.06 : 0.15, Math.min(vanilla ? (run ? VAN_RUN : VAN_WALK) : run ? 0.82 : 0.6, 6 * spd));
 /** motion "vanilla": the swing amount of a walk / sprint (legs 1.4 x, arms 1 x this, rad): between the old stroll and the game's 0.86 / 1 */
 export const VAN_WALK = 0.62, VAN_RUN = 0.81;
 /** gaitSync: leg phase per block so the planted foot moves with the ground (0.75-block legs, half a swing cycle =
  *  one foot's stance = 2 L sin(1.4 amt) blocks) */
 const gaitRate = (amt: number) => (Math.PI / 0.6662) / Math.max(0.25, 1.5 * Math.sin(1.4 * amt));
-const GAIT_MIN = 0.004, GAIT_RUN = 0.17, GAIT_JUMP = 1.5, GAIT_WARP = 1.5, GAIT_HOP = 0.2;
+const GAIT_MIN = 0.012, GAIT_RUN = 0.17, GAIT_JUMP = 1.5, GAIT_WARP = 1.5, GAIT_HOP = 0.2;
 /** gaitSync: leg phase per frame never faster than a brisk walk / a sprint cadence (a very fast key move slides a
  *  little instead of a blur of legs) */
 const GAIT_CAD = (run: boolean) => (run ? 1.2 : 0.8);

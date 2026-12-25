@@ -5525,6 +5525,39 @@ def fixture_saboteur_audit_fixes(tmp: Path) -> None:
     _report("saboteur_skill_docs_and_templates_cleaned", docs_ok, f"prose_ghost={prose_ghost}")
 
 
+def fixture_last_pass_saboteur_fixes(tmp: Path) -> None:
+    """Verify final complaint-driven saboteur fixes: south chest default, ci_gate/ship_check fw_ver, golem legSwing, GAIT_MIN, tester duck depth."""
+    from prefabs import chest_open_jump
+
+    sc_txt = (ROOT / "scripts" / "safecraft.py").read_text(encoding="utf-8")
+    chest_ok = (
+        'act.get("facing") or "north"' not in sc_txt
+        and sc_txt.count('act.get("facing") or "south"') == 2
+        and chest_open_jump([0, 0, 0], [0, 0, 2], [1, 0, 2])["chest"].get("facing") == "south"
+    )
+    ci_txt = (ROOT / "scripts" / "ci_gate.py").read_text(encoding="utf-8")
+    sh_txt = (ROOT / "scripts" / "ship_check.py").read_text(encoding="utf-8")
+    fw_ok = (
+        'proj / "anim" / "project.json"' in ci_txt
+        and 'proj / "anim" / "autokey.json"' in ci_txt
+        and 'ak_ver = int(pj_cfg.get("frameworkVersion") or 1)' in sh_txt
+    )
+    dir_txt = (ROOT / "src" / "minecraft" / "direction.ts").read_text(encoding="utf-8")
+    mod_txt = (ROOT / "src" / "minecraft" / "mobs" / "models.ts").read_text(encoding="utf-8")
+    mob_txt = (ROOT / "src" / "minecraft" / "mobs" / "Mob.tsx").read_text(encoding="utf-8")
+    html_txt = (ROOT / "tools" / "tester" / "tester.html").read_text(encoding="utf-8")
+    rig_ok = (
+        "GAIT_MIN = 0.012" in dir_txt
+        and "spd < 0.025 && !run ? 0.06 : 0.15" in dir_txt
+        and "legSwing: 0.55" in mod_txt
+        and 'model.legSwing ?? (model.rig !== "humanoid" ? 0.5 : 1)' in mob_txt
+        and "body.position.y = -wHold * 0.36" not in html_txt
+        and "body.position.y = -wHold * (0.34" not in html_txt
+    )
+    _report("last_pass_chest_south_fw_gates_and_rig_fixes", chest_ok and fw_ok and rig_ok,
+            f"chest={chest_ok} fw={fw_ok} rig={rig_ok}")
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -5570,7 +5603,8 @@ def main() -> int:
                    fixture_v8_review_fixes,
                    fixture_v9_skeleton_well_slop_regressions,
                    fixture_v10_prior_attempt_bypasses_closed,
-                   fixture_saboteur_audit_fixes):
+                   fixture_saboteur_audit_fixes,
+                   fixture_last_pass_saboteur_fixes):
             try:
                 fn(tmp)
             except Exception:

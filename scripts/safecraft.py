@@ -1120,7 +1120,7 @@ class ShotBuilder:
                     held[who].append({"f": f, "item": None})
             elif do == "open_chest":
                 at = [int(v) for v in act["at"]]
-                facing = str(act.get("facing") or "north")
+                facing = str(act.get("facing") or "south")
                 chests.append({"at": at, "facing": facing, "open": [[0, 0], [f, 1]]})
                 who = act.get("who")
                 if who:
@@ -1141,7 +1141,7 @@ class ShotBuilder:
                     items.append(it_entry)
             elif do == "close_chest":
                 at = [int(v) for v in act["at"]]
-                facing = str(act.get("facing") or "north")
+                facing = str(act.get("facing") or "south")
                 chests.append({"at": at, "facing": facing, "open": [[0, 1], [f, 0]]})
                 who = act.get("who")
                 if who:

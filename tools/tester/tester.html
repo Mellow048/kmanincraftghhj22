@@ -3146,20 +3146,20 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             case 'crouch':
             case 'duck': {
               const wHold = env(lt, 4, len, 4);
-              body.position.y = -wHold * 0.36;
+              body.position.y = -wHold * 0.14;
               body.rotation.x = 0.42 * wHold;
-              j.lLeg.rotation.x = -0.9 * wHold;
-              j.rLeg.rotation.x = 0.55 * wHold;
+              j.lLeg.rotation.x = -0.72 * wHold;
+              j.rLeg.rotation.x = 0.48 * wHold;
               j.lArm.rotation.x = j.rArm.rotation.x = -0.5 * wHold;
               break;
             }
             case 'crouchRun': {
               const wHold = env(lt, 5, len, 5),
                 ph = lt * 0.65;
-              body.position.y = -wHold * (0.34 - 0.03 * Math.abs(Math.sin(ph)));
+              body.position.y = -wHold * (0.14 - 0.03 * Math.abs(Math.sin(ph)));
               body.rotation.x = 0.52 * wHold;
-              j.lLeg.rotation.x = (-0.85 + 0.55 * Math.sin(ph + Math.PI)) * wHold;
-              j.rLeg.rotation.x = (-0.85 + 0.55 * Math.sin(ph)) * wHold;
+              j.lLeg.rotation.x = (-0.65 + 0.45 * Math.sin(ph + Math.PI)) * wHold;
+              j.rLeg.rotation.x = (-0.65 + 0.45 * Math.sin(ph)) * wHold;
               j.lArm.rotation.x = (-0.8 + 0.35 * Math.sin(ph)) * wHold;
               j.rArm.rotation.x = (-0.8 + 0.35 * Math.sin(ph + Math.PI)) * wHold;
               break;

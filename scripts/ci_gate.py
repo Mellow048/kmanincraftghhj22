@@ -25,13 +25,13 @@ def main() -> int:
     proj = ROOT / "projects" / slug
     staged = ROOT / "public" / "mc-preview" / slug / "short"
     audit = ROOT / "out" / "smoke" / slug
-    ak_p = proj / "anim" / "autokey.json"
     fw = 1
-    if ak_p.is_file():
-        try:
-            fw = max(fw, int(json.loads(ak_p.read_text(encoding="utf-8")).get("frameworkVersion") or 1))
-        except Exception:
-            pass
+    for ver_p in (proj / "anim" / "project.json", proj / "anim" / "autokey.json"):
+        if ver_p.is_file():
+            try:
+                fw = max(fw, int(json.loads(ver_p.read_text(encoding="utf-8")).get("frameworkVersion") or 1))
+            except Exception:
+                pass
     if fw >= 2:
         errs = ship_check.visual_audit_errors(slug, proj, audit_dir=audit, staged_dir=staged)
         if errs:
