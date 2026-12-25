@@ -1,0 +1,22 @@
+{
+  "slug": "in-this-town-i-flooded-my-own-village",
+  "title": "I Dug A Water Moat Around My House And Everyone Thought I Was Crazy",
+  "topic": "in-this-town",
+  "frameworkVersion": 4,
+  "stage": "public/mc-preview/in-this-town-i-flooded-my-own-village",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownIFloodedMyOwnVillage",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "sections": {
+    "1": [
+      "01",
+      "30"
+    ]
+  },
+  "direction": {
+    "shader": "server-shaders",
+    "captions": "autocolor"
+  }
+}

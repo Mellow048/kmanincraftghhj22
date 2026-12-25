@@ -41,6 +41,8 @@ export type BoomSpec = {
   dust?: number;
   /** blast radius scale (default 1) */
   size?: number;
+  /** water-contained blast (blue/cyan splash puffs + steam instead of fiery dry smoke) */
+  water?: boolean;
 };
 
 const rnd = (i: number, k: number) => { const x = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
@@ -96,10 +98,12 @@ const BoomOne: React.FC<{ lw: LoadedWorld; worlds: WorldMap; spec: BoomSpec; fx:
   });
   // the smoke that hangs: grey puffs filling the spot over the first 10 f, rising slowly, clearing by `smoke` frames
   const smoke = spec.smoke ?? 40;
+  const waterCols = ["#e0f2fe", "#7dd3fc", "#38bdf8", "#bae6fd"];
   for (let j = 0; j < 22; j++) {
     const s0 = i * 131 + j, t0 = 2 + Math.floor(rnd(s0, 1) * 8), life = smoke * (0.75 + 0.25 * rnd(s0, 2));
     const a = rnd(s0, 3) * Math.PI * 2, r = (0.2 + rnd(s0, 4) * 1.8) * S;
-    nodes.push(<SmokePuff key={`s${j}`} fx={fx} at={[spec.at[0] + Math.cos(a) * r, spec.at[1] - 0.3 + rnd(s0, 5) * 1.4 * S, spec.at[2] + Math.sin(a) * r * 0.7]} u={u - t0} life={life} rise={0.9 + rnd(s0, 6) * 0.9} size={(2.4 + rnd(s0, 7) * 1.6) * S} color={j % 3 ? "#b6b6b2" : "#8e8e8a"} opacity={1} seed={s0} />);
+    const col = spec.water ? waterCols[j % waterCols.length] : (j % 3 ? "#b6b6b2" : "#8e8e8a");
+    nodes.push(<SmokePuff key={`s${j}`} fx={fx} at={[spec.at[0] + Math.cos(a) * r, spec.at[1] - 0.3 + rnd(s0, 5) * (spec.water ? 2.1 : 1.4) * S, spec.at[2] + Math.sin(a) * r * 0.7]} u={u - t0} life={life} rise={(spec.water ? 1.4 : 0.9) + rnd(s0, 6) * 0.9} size={(2.4 + rnd(s0, 7) * 1.6) * S} color={col} opacity={1} seed={s0} />);
   }
   // dust shaken loose (no-damage blast): pale grey motes falling off the face it hit
   const motes: Mote[] = [];

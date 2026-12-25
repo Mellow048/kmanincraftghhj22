@@ -5773,10 +5773,10 @@ def fixture_v13_shader_nametags_skin_phasing_and_look_cam(tmp: Path) -> None:
         and "T.ACESFilmicToneMapping" in th_txt
         and "R.shadowMap.enabled = true;" in th_txt
         and "function _makeNameTagSprite(" in th_txt
-        and "const holdSz = isGolemH ? 1.18" in th_txt
+        and "const holdSz = isGolemH ? 0.92" in th_txt
         and "Clean vanilla Minecraft sign ink directly on the oak_planks board" in th_txt
         and "const dFitW = (spanEff * 0.68)" in th_txt
-        and "Anti-clipping: nudge camera out of solid voxel blocks" in th_txt
+        and "Anti-clipping & occlusion:" in th_txt
         and "data:image/png;base64" not in th_txt
     )
     _report("v13_tester_shader_nametag_prop_sign_and_anticlip", ok_th, "")

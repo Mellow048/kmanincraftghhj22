@@ -2460,7 +2460,7 @@ def check_reference_compliance(
 
             # Narration-to-pixel smoke / fire / offer-handoff checks
             if cue_txt and _SMOKE_RE.search(cue_txt):
-                has_smoke = any(bool(raw.get(k)) for k in ("bursts", "smoke", "fires", "steam"))
+                has_smoke = any(bool(raw.get(k)) for k in ("bursts", "booms", "smoke", "fires", "steam"))
                 if not has_smoke:
                     smoke_hits.append(str(sid))
 

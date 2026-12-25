@@ -71,6 +71,37 @@ def make_sign_board(at: tuple[float, float, float] | list[float], facing: float 
     return make_block_prop(boxes, keys=keys, shadow=True, tags=list(tags))
 
 
+def make_boom(at: tuple[float, float, float] | list[float], f: int,
+              *, mob: str | None = None, fuse: int = 45,
+              cells: list[list[int]] | None = None,
+              power: float = 7.0, size: float = 1.25, smoke: int = 42,
+              flash: int = 2, shake: list[float] | bool | None = None,
+              water: bool = False) -> dict:
+    """Real Minecraft creeper/TNT explosion (`raw.booms` → `Boom.tsx` + `tester.html`!):
+    Drives creeper swell + alternating white emissive flash during `[f - fuse, f)`,
+    hides the detonating mob at `f`, triggers 2-frame white blast flash, damped shake,
+    and rolling smoke/water-splash puffs. For a pure hiss/fuse buildup shot with no blast yet,
+    set `f` past the shot end (e.g. `f=78`, `fuse=68`)."""
+    d: dict = {
+        "f": int(f),
+        "at": [round(float(v), 3) for v in at],
+        "fuse": int(fuse),
+        "power": float(power),
+        "size": float(size),
+        "smoke": int(smoke),
+        "flash": int(flash),
+    }
+    if mob:
+        d["mob"] = str(mob)
+    if cells:
+        d["cells"] = [[int(c[0]), int(c[1]), int(c[2])] for c in cells]
+    if shake is not None:
+        d["shake"] = shake
+    if water:
+        d["water"] = True
+    return d
+
+
 def make_crown_prop(at: tuple[float, float, float] | list[float] = (0.0, 0.0, 0.0),
                     keys: list[dict] | None = None,
                     tags: tuple[str, ...] | list[str] = ("crown",)) -> dict:

@@ -94,3 +94,12 @@ for `#` expressions regardless.
 - Height/scale/tilt/frames must be finite; `init`/`end` frame integers.
 - If the default scene still appears, check the transient toast / `#err` text or console error
   first — it names the exact shot and field (`Shot <id> → <name>[i].<field>: ...`).
+
+## Master `tools/tester/tester.html` Features (2026-12-25)
+
+- **Fullscreen / maximize fix:** `body.max` uses `grid-template-rows: minmax(0, 1fr) 158px;` so the 3D viewport fills the screen above the timeline instead of collapsing to `0px`.
+- **Shading parity with `tester-the-player-who-sold-everything-for-a-zombie.html`:** `ACESFilmicToneMapping`, `PCFSoftShadowMap` (`2048×2048`), dynamic `_MC_SKY` + `_MC_SHADER_RIG` (`server-shaders` default: warm key `#ffdfbb` / `2.45`, lavender bounce `#b7a1c6` / `1.35`, cool sky `#e1ecff`), plus up to 12 warm `#ffd9a0` lantern/torch/campfire/furnace `PointLight`s.
+- **Vanilla Minecraft NameTags:** renders `_makeNameTagSprite()` (white pixel text on translucent black bar above heads) from `tag` acts and `cast[id]["tag"]`, matching `src/minecraft/NameTag.tsx`.
+- **Hand items & auto-sync:** `r.props` array entries containing `{heldBy, item}` auto-merge into `held[who]`; rig-proportional scales (`iron_golem: 1.18`, `humanoid: 0.88`, `villager/illager: 0.72`, `quadruped/cat: 0.68`, fallback `0.88`) with golem fist forward offset (`-4.4`). Script API: `api.hold(id, item, f = 0, to = null)`.
+- **Bone-locked accessories:** mirrors `src/minecraft/mobs/accessories.ts` (`_slotAnchor` / `_buildWearMesh` / `_attachWear`) directly onto `mc.parts` for 13 built-in 3D kinds + custom Minecraft items across 9 slots. `scripts/tester.py` automatically embeds `cast[*].wear[*].item` PNGs into standalone copies. Script API: `api.wear(id, specOrList)`.
+- **Signs, 9:16 width fit, 3/4 two-shots & anti-clipping:** `fx.texts` honors `tx.size` (with clean transparent Minecraft sign ink — no dark HUD bezel) and `fx.blockProps` honors `bx.tex` from `window.__PRELOADED_PROJECT__.textures`. `cameraState` fits horizontal width (`hfov` + `spanEff`, defaulting `span = 2.0` near signs), biases opposing `two:`/`group:` shots onto a 3/4 diagonal instead of flat side profiles, and nudges the camera out of solid voxel blocks.

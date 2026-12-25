@@ -1,0 +1,127 @@
+{
+  "hero-house-day": {
+    "plaza_center": [
+      1.5,
+      0.0,
+      8.0
+    ],
+    "door_front": [
+      0.0,
+      0.0,
+      0.2
+    ],
+    "moat_front": [
+      0.0,
+      0.0,
+      1.5
+    ],
+    "yard_front": [
+      0.0,
+      0.0,
+      4.0
+    ]
+  },
+  "hero-house-night": {
+    "plaza_center": [
+      1.5,
+      0.0,
+      8.0
+    ],
+    "door_front": [
+      0.0,
+      0.0,
+      0.2
+    ],
+    "moat_front": [
+      0.0,
+      0.0,
+      1.5
+    ],
+    "yard_front": [
+      0.0,
+      0.0,
+      4.0
+    ]
+  },
+  "town-intact-day": {
+    "plaza_center": [
+      0.5,
+      0.0,
+      7.5
+    ],
+    "house_west_front": [
+      -6.0,
+      0.0,
+      0.5
+    ],
+    "house_east_front": [
+      6.5,
+      0.0,
+      0.5
+    ],
+    "golem_post": [
+      0.0,
+      0.0,
+      1.5
+    ],
+    "lane_center": [
+      0.0,
+      0.0,
+      3.5
+    ]
+  },
+  "town-ruins-night": {
+    "plaza_center": [
+      0.5,
+      0.0,
+      7.5
+    ],
+    "house_west_front": [
+      -6.0,
+      0.0,
+      0.5
+    ],
+    "house_east_front": [
+      6.5,
+      0.0,
+      0.5
+    ],
+    "golem_post": [
+      0.0,
+      0.0,
+      1.5
+    ],
+    "lane_center": [
+      0.0,
+      0.0,
+      3.5
+    ]
+  },
+  "town-ruins-day": {
+    "plaza_center": [
+      0.5,
+      0.0,
+      7.5
+    ],
+    "house_west_front": [
+      -6.0,
+      0.0,
+      0.5
+    ],
+    "house_east_front": [
+      6.5,
+      0.0,
+      0.5
+    ],
+    "golem_post": [
+      0.0,
+      0.0,
+      1.5
+    ],
+    "lane_center": [
+      0.0,
+      0.0,
+      3.5
+    ]
+  }
+}

@@ -1,0 +1,5601 @@
+{
+ "frameworkVersion": 4,
+ "continuous": true,
+ "maxCuts": 18,
+ "shader": "server-shaders",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.715,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat",
+  "autoColor": true
+ },
+ "cast": {
+  "leo": {
+   "mob": "player",
+   "skin": "wide/itt_red",
+   "h": 1.85,
+   "tag": "Leo",
+   "wear": [
+    {
+     "kind": "cap",
+     "slot": "hat",
+     "color": "#2563eb"
+    },
+    {
+     "kind": "scarf",
+     "slot": "neck",
+     "color": "#dc2626"
+    }
+   ]
+  },
+  "mom": {
+   "mob": "player",
+   "skin": "wide/server_mom",
+   "h": 1.82,
+   "tag": "Mom",
+   "wear": [
+    {
+     "kind": "sun_hat",
+     "slot": "hat",
+     "color": "#e8c468"
+    }
+   ]
+  },
+  "mayor": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/librarian"
+   ],
+   "h": 1.95,
+   "tag": "Mayor",
+   "wear": [
+    {
+     "kind": "crown",
+     "slot": "hat",
+     "color": "#f5c83c"
+    },
+    {
+     "kind": "glasses",
+     "slot": "eyes",
+     "color": "#1a1f28"
+    }
+   ]
+  },
+  "farmer": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/farmer"
+   ],
+   "h": 1.95,
+   "tag": "Farmer",
+   "wear": [
+    {
+     "kind": "mustache",
+     "slot": "chin",
+     "color": "#5c3a21"
+    }
+   ]
+  },
+  "golem": {
+   "mob": "iron_golem",
+   "h": 2.7,
+   "tag": "Golem"
+  },
+  "creeper1": {
+   "mob": "creeper",
+   "h": 1.7,
+   "tag": "Creeper"
+  },
+  "creeper2": {
+   "mob": "creeper",
+   "h": 1.7,
+   "tag": "Creeper"
+  },
+  "creeper3": {
+   "mob": "creeper",
+   "h": 1.7,
+   "tag": "Creeper"
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "hero-house-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:leo,mom",
+    "headroom": 0.28,
+    "azimuth": -18,
+    "azimuthTo": -6,
+    "elevation": 10,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:leo,mom",
+      "start": 0,
+      "azimuth": -18,
+      "elevation": 10,
+      "fov": 52,
+      "end": 38,
+      "azimuthTo": -8,
+      "fovTo": 47,
+      "move": "cut"
+     },
+     {
+      "shot": "medium",
+      "subject": "leo",
+      "start": 38,
+      "azimuth": 14,
+      "elevation": 6,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": 4,
+      "fovTo": 40,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        0.8,
+        0.0,
+        4.0
+       ],
+       [
+        0.2,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.025
+     },
+     "facing": 123.7,
+     "look": [
+      0.2,
+      0.1,
+      2.2
+     ],
+     "at": [
+      0.8,
+      0.0,
+      4.0
+     ]
+    },
+    "mom": {
+     "at": [
+      -2.0,
+      0.0,
+      3.8
+     ],
+     "look": "leo",
+     "facing": -42.0
+    },
+    "mayor": {
+     "at": [
+      -3.8,
+      0.0,
+      3.9
+     ],
+     "look": "leo",
+     "facing": -42.0
+    }
+   },
+   "props": [
+    {
+     "id": "held-leo-iron-shovel",
+     "item": "iron_shovel",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 10,
+      "len": 16,
+      "target": [
+       0.2,
+       0.1,
+       2.6
+      ]
+     },
+     {
+      "kind": "tap",
+      "f": 28,
+      "len": 16
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "headGrab",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "headShake",
+      "f": 38
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 10,
+      "len": 28
+     },
+     {
+      "kind": "headShake",
+      "f": 42
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 18,
+      "at": [
+       0.2,
+       0.15,
+       2.7
+      ],
+      "n": 14,
+      "colors": [
+       "#7c5536",
+       "#5c3d24",
+       "#4ade80"
+      ],
+      "cause": "moat_dig_dirt"
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       -2.0,
+       2.55,
+       3.8
+      ],
+      "text": "?",
+      "color": "#ffd84d",
+      "scale": 0.9,
+      "from": 20
+     }
+    ],
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "iron_shovel"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       0,
+       38
+      ]
+     },
+     {
+      "id": "mom",
+      "f": [
+       0,
+       38
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "leo",
+    "mom"
+   ],
+   "fit": false
+  },
+  "02": {
+   "set": "hero-house-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "leo",
+    "headroom": 0.19,
+    "azimuth": 22,
+    "azimuthTo": 8,
+    "elevation": 10,
+    "fov": 46,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        0.2,
+        0.0,
+        3.6
+       ],
+       [
+        2.2,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "facing": 165.0,
+     "look": [
+      2.0,
+      0.1,
+      2.2
+     ],
+     "at": [
+      0.2,
+      0.0,
+      3.6
+     ]
+    },
+    "mom": {
+     "at": [
+      -2.0,
+      0.0,
+      3.8
+     ],
+     "look": "leo",
+     "facing": -42.0
+    },
+    "mayor": {
+     "at": [
+      -3.8,
+      0.0,
+      3.9
+     ],
+     "look": "leo",
+     "facing": -42.0
+    }
+   },
+   "props": [
+    {
+     "id": "held-leo-iron-shovel",
+     "item": "iron_shovel",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 14,
+      "len": 16,
+      "target": [
+       1.8,
+       0.1,
+       2.6
+      ]
+     },
+     {
+      "kind": "tap",
+      "f": 32,
+      "len": 14
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 48,
+      "len": 20
+     }
+    ],
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 16,
+      "len": 26
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 20,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 18,
+      "at": [
+       1.2,
+       0.15,
+       2.7
+      ],
+      "n": 14,
+      "colors": [
+       "#7c5536",
+       "#5c3d24",
+       "#6b7280"
+      ],
+      "cause": "moat_dig_dirt"
+     },
+     {
+      "f": 38,
+      "at": [
+       2.1,
+       0.15,
+       2.7
+      ],
+      "n": 14,
+      "colors": [
+       "#7c5536",
+       "#5c3d24",
+       "#6b7280"
+      ],
+      "cause": "moat_dig_dirt"
+     }
+    ],
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "iron_shovel"
+      }
+     ]
+    },
+    "tags": [
+     "exit:mom@0-end",
+     "exit:mayor@0-end",
+     "exit:leo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo"
+   ]
+  },
+  "03": {
+   "set": "hero-house-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "leo",
+    "headroom": 0.19,
+    "azimuth": -18,
+    "azimuthTo": -6,
+    "elevation": 22,
+    "fov": 50,
+    "fovTo": 44,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        2.2,
+        0.0,
+        3.6
+       ],
+       [
+        0.4,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 168.0,
+     "look": [
+      0.4,
+      0.0,
+      1.8
+     ],
+     "at": [
+      2.2,
+      0.0,
+      3.6
+     ]
+    },
+    "mom": {
+     "at": [
+      -2.0,
+      0.0,
+      3.8
+     ],
+     "look": "leo",
+     "facing": -42.0
+    },
+    "mayor": {
+     "at": [
+      -3.8,
+      0.0,
+      3.9
+     ],
+     "look": "leo",
+     "facing": -42.0
+    }
+   },
+   "props": [
+    {
+     "id": "held-leo-water-bucket",
+     "item": "water_bucket",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "lift",
+      "f": 8,
+      "len": 18
+     },
+     {
+      "kind": "reach",
+      "f": 28,
+      "len": 20,
+      "target": [
+       0.4,
+       0.1,
+       2.0
+      ]
+     },
+     {
+      "kind": "hipsHands",
+      "f": 52,
+      "len": 18
+     }
+    ],
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "handsBehindBack",
+      "f": 18,
+      "len": 28
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "water_bucket",
+      "from": [
+       0.4,
+       1.2,
+       3.2
+      ],
+      "land": [
+       0.4,
+       0.1,
+       1.9
+      ],
+      "f": 26,
+      "toss": 6
+     }
+    ],
+    "bursts": [
+     {
+      "f": 32,
+      "at": [
+       0.4,
+       0.2,
+       1.9
+      ],
+      "n": 18,
+      "colors": [
+       "#e0f2fe",
+       "#7dd3fc",
+       "#38bdf8"
+      ],
+      "cause": "moat_water_pour"
+     }
+    ],
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "water_bucket"
+      }
+     ]
+    },
+    "tags": [
+     "exit:mom@0-end",
+     "exit:mayor@0-end",
+     "exit:leo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo"
+   ]
+  },
+  "04": {
+   "set": "hero-house-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:mom,farmer",
+    "headroom": 0.28,
+    "azimuth": 16,
+    "azimuthTo": 4,
+    "elevation": 6,
+    "fov": 46,
+    "fovTo": 40,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        -2.2,
+        0.0,
+        3.9
+       ],
+       [
+        -1.4,
+        0.0,
+        3.9
+       ]
+      ],
+      "start": 0,
+      "speed": 0.025
+     },
+     "facing": -90.0,
+     "look": "farmer",
+     "at": [
+      -2.2,
+      0.0,
+      3.9
+     ]
+    },
+    "farmer": {
+     "walk": {
+      "via": [
+       [
+        2.0,
+        0.0,
+        4.0
+       ],
+       [
+        1.2,
+        0.0,
+        4.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.025
+     },
+     "facing": 90.0,
+     "look": "mom",
+     "at": [
+      2.0,
+      0.0,
+      4.0
+     ]
+    },
+    "leo": {
+     "at": [
+      -0.1,
+      0.0,
+      4.8
+     ],
+     "look": "mom",
+     "facing": 42.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-farmer-bread",
+     "item": "bread",
+     "heldBy": "farmer"
+    }
+   ],
+   "acts": {
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 46
+     },
+     {
+      "kind": "sigh",
+      "f": 46,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "len": 56,
+      "expr": "worried"
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 24
+     },
+     {
+      "kind": "shrug",
+      "f": 38,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "len": 50,
+      "expr": "excited"
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 14,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.2,
+       2.65,
+       4.0
+      ],
+      "text": "HA!",
+      "color": "#ffd84d",
+      "scale": 0.85,
+      "from": 22
+     }
+    ],
+    "held": {
+     "farmer": [
+      {
+       "f": 0,
+       "item": "bread"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     },
+     {
+      "id": "farmer"
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "farmer"
+   ]
+  },
+  "05": {
+   "set": "town-intact-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:golem,creeper1",
+    "headroom": 0.28,
+    "azimuth": -18,
+    "azimuthTo": -6,
+    "elevation": 10,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "golem": {
+     "at": [
+      -1.2,
+      0.0,
+      3.2
+     ],
+     "facing": 20.0
+    },
+    "creeper1": {
+     "walk": {
+      "via": [
+       [
+        3.8,
+        0.0,
+        2.6
+       ],
+       [
+        1.8,
+        0.0,
+        2.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.032
+     },
+     "facing": 90.0,
+     "look": "golem",
+     "at": [
+      3.8,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-golem-poppy",
+     "item": "poppy",
+     "heldBy": "golem"
+    }
+   ],
+   "acts": {
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Golem",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 75
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "bounce",
+      "f": 16,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -1.2,
+       3.15,
+       3.2
+      ],
+      "text": "ZZZ",
+      "color": "#93c5fd",
+      "scale": 0.82,
+      "from": 4
+     }
+    ],
+    "held": {
+     "golem": [
+      {
+       "f": 0,
+       "item": "poppy"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem"
+     },
+     {
+      "id": "creeper1"
+     }
+    ]
+   },
+   "frame": [
+    "golem",
+    "creeper1"
+   ]
+  },
+  "06": {
+   "set": "town-intact-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:golem,creeper1",
+    "headroom": 0.28,
+    "azimuth": 16,
+    "azimuthTo": 4,
+    "elevation": 6,
+    "fov": 48,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem": {
+     "at": [
+      -1.2,
+      0.0,
+      3.2
+     ],
+     "facing": 20.0
+    },
+    "creeper1": {
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        2.6
+       ],
+       [
+        -4.2,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.085
+     },
+     "facing": 93.8,
+     "look": [
+      -5.5,
+      0.0,
+      2.2
+     ],
+     "at": [
+      1.8,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-golem-poppy",
+     "item": "poppy",
+     "heldBy": "golem"
+    }
+   ],
+   "acts": {
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Golem",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 72
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": 10,
+      "len": 46
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -1.2,
+       3.15,
+       3.2
+      ],
+      "text": "ZZZ",
+      "color": "#93c5fd",
+      "scale": 0.82,
+      "from": 0
+     }
+    ],
+    "held": {
+     "golem": [
+      {
+       "f": 0,
+       "item": "poppy"
+      }
+     ]
+    },
+    "tags": [
+     "exit:golem@0-18",
+     "exit:creeper1@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "creeper1",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "golem",
+    "creeper1"
+   ]
+  },
+  "07": {
+   "set": "town-ruins-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "creeper1",
+    "headroom": 0.28,
+    "azimuth": 18,
+    "azimuthTo": 6,
+    "elevation": 10,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "golem": {
+     "at": [
+      -2.6,
+      0.0,
+      3.4
+     ],
+     "facing": 15.0
+    },
+    "creeper1": {
+     "walk": {
+      "via": [
+       [
+        2.2,
+        0.0,
+        2.8
+       ],
+       [
+        5.8,
+        0.0,
+        1.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.056
+     },
+     "facing": -112.6,
+     "look": [
+      6.5,
+      1.0,
+      -1.0
+     ],
+     "at": [
+      2.2,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Golem",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 72
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": 12,
+      "len": 48
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -2.6,
+       3.15,
+       3.4
+      ],
+      "text": "ZZZ",
+      "color": "#93c5fd",
+      "scale": 0.78,
+      "from": 0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "creeper1"
+     }
+    ]
+   },
+   "frame": [
+    "creeper1"
+   ]
+  },
+  "08": {
+   "set": "town-ruins-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      6.5,
+      1.2,
+      -0.4
+     ],
+     "h": 2.4,
+     "span": 3.2
+    },
+    "headroom": 0.19,
+    "azimuth": -16,
+    "azimuthTo": -4,
+    "elevation": 4,
+    "fov": 54,
+    "fovTo": 46,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "creeper1": {
+     "at": [
+      5.8,
+      0.0,
+      1.3
+     ],
+     "look": [
+      6.5,
+      1.0,
+      -1.0
+     ],
+     "facing": -42.0
+    },
+    "golem": {
+     "at": [
+      -2.6,
+      0.0,
+      3.4
+     ],
+     "facing": 15.0
+    }
+   },
+   "acts": {
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Golem",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 78
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 8,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "booms": [
+     {
+      "f": 26,
+      "at": [
+       6.5,
+       0.8,
+       -0.4
+      ],
+      "fuse": 24,
+      "power": 7.0,
+      "size": 1.45,
+      "smoke": 50,
+      "flash": 2,
+      "mob": "creeper1",
+      "cells": [
+       [
+        6,
+        0,
+        -1
+       ],
+       [
+        5,
+        1,
+        -1
+       ],
+       [
+        7,
+        1,
+        -1
+       ],
+       [
+        6,
+        2,
+        -1
+       ]
+      ],
+      "shake": [
+       0.22,
+       14
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       6.5,
+       3.2,
+       -0.4
+      ],
+      "text": "BOOM!",
+      "color": "#fde047",
+      "scale": 1.15,
+      "from": 26,
+      "to": 60
+     }
+    ],
+    "tags": [
+     "exit:creeper1@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       6.5,
+       1.2,
+       -0.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "09": {
+   "set": "town-ruins-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:mom,mayor",
+    "headroom": 0.28,
+    "azimuth": 16,
+    "azimuthTo": 4,
+    "elevation": 10,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        2.2,
+        0.0,
+        3.6
+       ],
+       [
+        3.6,
+        0.0,
+        3.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -98.1,
+     "look": [
+      6.5,
+      1.0,
+      -1.0
+     ],
+     "at": [
+      2.2,
+      0.0,
+      3.6
+     ]
+    },
+    "mayor": {
+     "walk": {
+      "via": [
+       [
+        0.2,
+        0.0,
+        3.8
+       ],
+       [
+        1.6,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -98.1,
+     "look": [
+      6.5,
+      1.0,
+      -1.0
+     ],
+     "at": [
+      0.2,
+      0.0,
+      3.8
+     ]
+    },
+    "farmer": {
+     "at": [
+      -1.8,
+      0.0,
+      3.8
+     ],
+     "look": [
+      6.5,
+      1.0,
+      -1.0
+     ],
+     "facing": -42.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "headGrab",
+      "f": 10,
+      "len": 28
+     },
+     {
+      "kind": "doubleTake",
+      "f": 42,
+      "len": 24
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 14,
+      "len": 28
+     },
+     {
+      "kind": "hipsHands",
+      "f": 44,
+      "len": 22
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 16,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       3.6,
+       2.55,
+       3.4
+      ],
+      "text": "WHOA!",
+      "color": "#f87171",
+      "scale": 0.85,
+      "from": 18
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     },
+     {
+      "id": "mayor"
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "mayor"
+   ]
+  },
+  "10": {
+   "set": "hero-house-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:mayor,leo",
+    "headroom": 0.28,
+    "azimuth": -16,
+    "azimuthTo": -6,
+    "elevation": 8,
+    "fov": 48,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mayor": {
+     "walk": {
+      "via": [
+       [
+        -2.4,
+        0.0,
+        4.0
+       ],
+       [
+        -1.4,
+        0.0,
+        3.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": -101.3,
+     "look": "leo",
+     "at": [
+      -2.4,
+      0.0,
+      4.0
+     ]
+    },
+    "farmer": {
+     "at": [
+      -3.6,
+      0.0,
+      3.9
+     ],
+     "look": "leo",
+     "facing": -42.0
+    },
+    "leo": {
+     "at": [
+      1.2,
+      0.0,
+      3.8
+     ],
+     "look": "mayor",
+     "facing": 42.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-leo-water-bucket",
+     "item": "water_bucket",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": 10,
+      "len": 28
+     },
+     {
+      "kind": "headShake",
+      "f": 42
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 14,
+      "len": 28
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 12,
+      "len": 26
+     },
+     {
+      "kind": "patChest",
+      "f": 42,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -1.4,
+       2.65,
+       3.8
+      ],
+      "text": "SUS...",
+      "color": "#facc15",
+      "scale": 0.82,
+      "from": 18
+     }
+    ],
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "water_bucket"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mayor"
+     },
+     {
+      "id": "leo"
+     }
+    ]
+   },
+   "frame": [
+    "mayor",
+    "leo"
+   ]
+  },
+  "11": {
+   "set": "hero-house-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "mayor",
+    "headroom": 0.19,
+    "azimuth": 16,
+    "azimuthTo": 4,
+    "elevation": 4,
+    "fov": 42,
+    "fovTo": 37,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "mayor": {
+     "at": [
+      -1.4,
+      0.0,
+      3.8
+     ],
+     "look": "leo",
+     "facing": -42.0
+    },
+    "leo": {
+     "at": [
+      1.2,
+      0.0,
+      3.8
+     ],
+     "look": "mayor",
+     "facing": 42.0
+    },
+    "farmer": {
+     "at": [
+      -3.6,
+      0.0,
+      3.9
+     ],
+     "look": "leo",
+     "facing": -42.0
+    }
+   },
+   "props": [
+    {
+     "id": "held-leo-water-bucket",
+     "item": "water_bucket",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 50
+     },
+     {
+      "kind": "point",
+      "f": 24,
+      "len": 26,
+      "target": [
+       1.2,
+       1.4,
+       3.8
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "len": 56,
+      "expr": "angry"
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 18,
+      "len": 28
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "water_bucket"
+      }
+     ]
+    },
+    "tags": [
+     "exit:mayor@0-18",
+     "exit:leo@0-18",
+     "exit:farmer@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mayor",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "mayor"
+   ]
+  },
+  "12": {
+   "set": "town-ruins-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:creeper1,creeper2",
+    "headroom": 0.28,
+    "azimuth": -18,
+    "azimuthTo": -6,
+    "elevation": 10,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 3.2
+   },
+   "figs": {
+    "creeper1": {
+     "walk": {
+      "via": [
+       [
+        -6.8,
+        0.0,
+        3.2
+       ],
+       [
+        -3.2,
+        0.0,
+        3.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": -90.0,
+     "look": [
+      0.0,
+      0.0,
+      3.2
+     ],
+     "gait": "run",
+     "at": [
+      -6.8,
+      0.0,
+      3.2
+     ]
+    },
+    "creeper2": {
+     "walk": {
+      "via": [
+       [
+        -8.0,
+        0.0,
+        4.2
+       ],
+       [
+        -4.6,
+        0.0,
+        4.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.058
+     },
+     "facing": -93.4,
+     "look": [
+      0.0,
+      0.0,
+      3.8
+     ],
+     "gait": "run",
+     "at": [
+      -8.0,
+      0.0,
+      4.2
+     ]
+    },
+    "creeper3": {
+     "walk": {
+      "via": [
+       [
+        -9.2,
+        0.0,
+        2.4
+       ],
+       [
+        -5.8,
+        0.0,
+        2.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.056
+     },
+     "facing": -86.6,
+     "look": [
+      0.0,
+      0.0,
+      2.6
+     ],
+     "gait": "run",
+     "at": [
+      -9.2,
+      0.0,
+      2.4
+     ]
+    },
+    "golem": {
+     "at": [
+      1.8,
+      0.0,
+      3.2
+     ],
+     "facing": 20.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Golem",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 72
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": 8,
+      "len": 56
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": 12,
+      "len": 50
+     }
+    ],
+    "creeper3": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.8,
+       3.15,
+       3.2
+      ],
+      "text": "ZZZ",
+      "color": "#93c5fd",
+      "scale": 0.78,
+      "from": 0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "creeper1"
+     },
+     {
+      "id": "creeper2"
+     }
+    ]
+   },
+   "frame": [
+    "creeper1",
+    "creeper2"
+   ]
+  },
+  "13": {
+   "set": "town-ruins-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:golem,creeper1",
+    "headroom": 0.28,
+    "azimuth": 16,
+    "azimuthTo": 4,
+    "elevation": 6,
+    "fov": 48,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem": {
+     "at": [
+      1.8,
+      0.0,
+      3.2
+     ],
+     "facing": 20.0
+    },
+    "creeper1": {
+     "walk": {
+      "via": [
+       [
+        -3.2,
+        0.0,
+        3.2
+       ],
+       [
+        1.2,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.068
+     },
+     "facing": -100.3,
+     "look": [
+      5.0,
+      0.0,
+      2.0
+     ],
+     "gait": "run",
+     "at": [
+      -3.2,
+      0.0,
+      3.2
+     ]
+    },
+    "creeper2": {
+     "walk": {
+      "via": [
+       [
+        -4.6,
+        0.0,
+        4.0
+       ],
+       [
+        -1.2,
+        0.0,
+        3.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.056
+     },
+     "facing": -93.4,
+     "look": [
+      3.0,
+      0.0,
+      3.5
+     ],
+     "gait": "run",
+     "at": [
+      -4.6,
+      0.0,
+      4.0
+     ]
+    },
+    "creeper3": {
+     "walk": {
+      "via": [
+       [
+        -5.8,
+        0.0,
+        2.6
+       ],
+       [
+        -4.2,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.032
+     },
+     "facing": -126.9,
+     "look": [
+      -5.5,
+      1.0,
+      -1.0
+     ],
+     "gait": "run",
+     "at": [
+      -5.8,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "acts": {
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Golem",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 72
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     }
+    ],
+    "creeper3": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.8,
+       3.15,
+       3.2
+      ],
+      "text": "ZZZ",
+      "color": "#93c5fd",
+      "scale": 0.85,
+      "from": 0
+     }
+    ],
+    "tags": [
+     "exit:golem@0-18",
+     "exit:creeper1@0-18",
+     "exit:creeper2@0-18",
+     "exit:creeper3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "creeper1",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "golem",
+    "creeper1"
+   ]
+  },
+  "14": {
+   "set": "town-ruins-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      -6.0,
+      1.2,
+      -0.4
+     ],
+     "h": 2.4,
+     "span": 3.2
+    },
+    "headroom": 0.28,
+    "azimuth": 18,
+    "azimuthTo": 6,
+    "elevation": 10,
+    "fov": 54,
+    "fovTo": 46,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "creeper3": {
+     "at": [
+      -4.2,
+      0.0,
+      1.4
+     ],
+     "look": [
+      -5.5,
+      1.0,
+      -1.0
+     ],
+     "facing": 42.0
+    },
+    "creeper1": {
+     "walk": {
+      "via": [
+       [
+        1.2,
+        0.0,
+        2.4
+       ],
+       [
+        5.0,
+        0.0,
+        1.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": -110.2,
+     "look": [
+      6.5,
+      1.0,
+      -1.0
+     ],
+     "gait": "run",
+     "at": [
+      1.2,
+      0.0,
+      2.4
+     ]
+    },
+    "creeper2": {
+     "walk": {
+      "via": [
+       [
+        -1.2,
+        0.0,
+        3.8
+       ],
+       [
+        1.6,
+        0.0,
+        3.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "facing": -90.0,
+     "look": [
+      5.0,
+      0.0,
+      3.5
+     ],
+     "gait": "run",
+     "at": [
+      -1.2,
+      0.0,
+      3.8
+     ]
+    },
+    "golem": {
+     "at": [
+      1.8,
+      0.0,
+      3.2
+     ],
+     "facing": 20.0
+    }
+   },
+   "acts": {
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Golem",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 75
+     }
+    ],
+    "creeper3": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 8,
+      "len": 18
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "booms": [
+     {
+      "f": 26,
+      "at": [
+       -6.0,
+       0.8,
+       -0.4
+      ],
+      "fuse": 24,
+      "power": 7.0,
+      "size": 1.45,
+      "smoke": 48,
+      "flash": 2,
+      "mob": "creeper3",
+      "cells": [
+       [
+        -6,
+        0,
+        -1
+       ],
+       [
+        -5,
+        1,
+        -1
+       ],
+       [
+        -7,
+        1,
+        -1
+       ]
+      ],
+      "shake": [
+       0.2,
+       12
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       -6.0,
+       3.1,
+       -0.4
+      ],
+      "text": "BOOM!",
+      "color": "#fde047",
+      "scale": 1.1,
+      "from": 26,
+      "to": 60
+     }
+    ],
+    "tags": [
+     "exit:creeper3@0-18",
+     "exit:creeper1@0-18",
+     "exit:creeper2@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -6.0,
+       1.2,
+       -0.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "15": {
+   "set": "town-ruins-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      6.5,
+      1.2,
+      -0.4
+     ],
+     "h": 2.4,
+     "span": 3.4
+    },
+    "headroom": 0.19,
+    "azimuth": -18,
+    "azimuthTo": -6,
+    "elevation": 18,
+    "fov": 54,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "creeper1": {
+     "at": [
+      5.8,
+      0.0,
+      1.3
+     ],
+     "look": [
+      6.5,
+      1.0,
+      -1.0
+     ],
+     "facing": -42.0
+    },
+    "creeper2": {
+     "walk": {
+      "via": [
+       [
+        1.6,
+        0.0,
+        3.8
+       ],
+       [
+        4.6,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "facing": -82.4,
+     "look": [
+      6.5,
+      0.0,
+      4.2
+     ],
+     "gait": "run",
+     "at": [
+      1.6,
+      0.0,
+      3.8
+     ]
+    },
+    "golem": {
+     "at": [
+      1.8,
+      0.0,
+      3.2
+     ],
+     "facing": 20.0
+    },
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        4.4
+       ],
+       [
+        -3.8,
+        0.0,
+        4.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "facing": 95.0,
+     "look": [
+      6.5,
+      0.8,
+      -0.4
+     ],
+     "gait": "run",
+     "at": [
+      -1.6,
+      0.0,
+      4.4
+     ]
+    },
+    "mayor": {
+     "walk": {
+      "via": [
+       [
+        -3.2,
+        0.0,
+        4.6
+       ],
+       [
+        -5.2,
+        0.0,
+        4.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "facing": 95.0,
+     "look": [
+      6.5,
+      0.8,
+      -0.4
+     ],
+     "gait": "run",
+     "at": [
+      -3.2,
+      0.0,
+      4.6
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Golem",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 75
+     }
+    ],
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "armsUp",
+      "f": 20,
+      "len": 40
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "armsUp",
+      "f": 22,
+      "len": 40
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 18
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "booms": [
+     {
+      "f": 20,
+      "at": [
+       6.5,
+       0.8,
+       -0.4
+      ],
+      "fuse": 18,
+      "power": 7.0,
+      "size": 1.5,
+      "smoke": 48,
+      "flash": 2,
+      "mob": "creeper1",
+      "cells": [
+       [
+        6,
+        0,
+        -1
+       ],
+       [
+        5,
+        1,
+        -1
+       ],
+       [
+        7,
+        1,
+        -1
+       ]
+      ],
+      "shake": [
+       0.24,
+       14
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       6.5,
+       3.2,
+       -0.4
+      ],
+      "text": "BOOM!",
+      "color": "#ff9e64",
+      "scale": 1.15,
+      "from": 20,
+      "to": 58
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       6.5,
+       1.2,
+       -0.4
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "16": {
+   "set": "town-ruins-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "two:mom,mayor",
+    "headroom": 0.19,
+    "azimuth": 18,
+    "azimuthTo": 6,
+    "elevation": 8,
+    "fov": 54,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        -3.8,
+        0.0,
+        4.4
+       ],
+       [
+        -8.2,
+        0.0,
+        4.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.072
+     },
+     "facing": 90.0,
+     "look": [
+      -9.5,
+      1.0,
+      4.4
+     ],
+     "gait": "run",
+     "at": [
+      -3.8,
+      0.0,
+      4.4
+     ]
+    },
+    "mayor": {
+     "walk": {
+      "via": [
+       [
+        -5.2,
+        0.0,
+        4.6
+       ],
+       [
+        -9.4,
+        0.0,
+        4.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": 90.0,
+     "look": [
+      -10.5,
+      1.0,
+      4.6
+     ],
+     "gait": "run",
+     "at": [
+      -5.2,
+      0.0,
+      4.6
+     ]
+    },
+    "creeper2": {
+     "walk": {
+      "via": [
+       [
+        4.6,
+        0.0,
+        4.2
+       ],
+       [
+        0.2,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.072
+     },
+     "facing": 90.0,
+     "look": "mom",
+     "gait": "run",
+     "at": [
+      4.6,
+      0.0,
+      4.2
+     ]
+    },
+    "golem": {
+     "at": [
+      1.8,
+      0.0,
+      3.2
+     ],
+     "facing": 20.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "armsUp",
+      "f": 6,
+      "len": 50
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "armsUp",
+      "f": 8,
+      "len": 48
+     }
+    ],
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Golem",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 72
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -5.2,
+       2.75,
+       4.4
+      ],
+      "text": "RUN!",
+      "color": "#ef4444",
+      "scale": 0.9,
+      "from": 10
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     },
+     {
+      "id": "mayor"
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "mayor"
+   ]
+  },
+  "17": {
+   "set": "hero-house-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:mom,mayor",
+    "headroom": 0.28,
+    "azimuth": -16,
+    "azimuthTo": -4,
+    "elevation": 10,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        4.4
+       ],
+       [
+        1.6,
+        0.0,
+        4.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.025
+     },
+     "facing": 111.8,
+     "look": [
+      0.0,
+      1.6,
+      -2.0
+     ],
+     "at": [
+      2.6,
+      0.0,
+      4.4
+     ]
+    },
+    "mayor": {
+     "walk": {
+      "via": [
+       [
+        4.0,
+        0.0,
+        4.6
+       ],
+       [
+        3.0,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.025
+     },
+     "facing": 111.8,
+     "look": [
+      0.0,
+      1.6,
+      -2.0
+     ],
+     "at": [
+      4.0,
+      0.0,
+      4.6
+     ]
+    },
+    "farmer": {
+     "at": [
+      4.6,
+      0.0,
+      3.4
+     ],
+     "facing": 148.0,
+     "look": [
+      0.0,
+      1.6,
+      -2.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 10,
+      "len": 26
+     },
+     {
+      "kind": "patChest",
+      "f": 40,
+      "len": 24
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 14,
+      "len": 26
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "armsUp",
+      "f": 12,
+      "len": 30
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     },
+     {
+      "id": "mayor"
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "mayor"
+   ]
+  },
+  "18": {
+   "set": "hero-house-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.2,
+      -1.0
+     ],
+     "h": 2.6,
+     "span": 4.2
+    },
+    "headroom": 0.19,
+    "azimuth": 18,
+    "azimuthTo": -4,
+    "elevation": 28,
+    "fov": 56,
+    "fovTo": 50,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      1.6,
+      0.0,
+      4.0
+     ],
+     "look": [
+      0.0,
+      1.6,
+      -2.0
+     ],
+     "facing": 42.0
+    },
+    "mayor": {
+     "at": [
+      3.0,
+      0.0,
+      4.2
+     ],
+     "look": [
+      0.0,
+      1.6,
+      -2.0
+     ],
+     "facing": 42.0
+    },
+    "farmer": {
+     "at": [
+      4.6,
+      0.0,
+      3.4
+     ],
+     "facing": 148.0,
+     "look": [
+      0.0,
+      1.6,
+      -2.0
+     ]
+    }
+   },
+   "acts": {
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 10,
+      "len": 36
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 14,
+      "len": 36
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:mom@0-18",
+     "exit:mayor@0-18",
+     "exit:farmer@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.2,
+       -1.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "19": {
+   "set": "hero-house-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:creeper1,creeper2",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": -8,
+    "elevation": 10,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      1.6,
+      0.0,
+      4.0
+     ],
+     "facing": 95.0,
+     "look": "creeper1"
+    },
+    "mayor": {
+     "at": [
+      3.0,
+      0.0,
+      4.2
+     ],
+     "facing": 95.0,
+     "look": "creeper1"
+    },
+    "farmer": {
+     "at": [
+      4.6,
+      0.0,
+      3.4
+     ],
+     "facing": 115.0,
+     "look": "creeper1"
+    },
+    "creeper1": {
+     "walk": {
+      "via": [
+       [
+        -7.6,
+        0.0,
+        3.3
+       ],
+       [
+        -4.6,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.056
+     },
+     "facing": -99.5,
+     "look": [
+      0.0,
+      0.0,
+      1.5
+     ],
+     "gait": "run",
+     "at": [
+      -7.6,
+      0.0,
+      3.3
+     ]
+    },
+    "creeper2": {
+     "walk": {
+      "via": [
+       [
+        -8.8,
+        0.0,
+        3.8
+       ],
+       [
+        -5.8,
+        0.0,
+        3.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.056
+     },
+     "facing": -101.3,
+     "look": [
+      0.0,
+      0.0,
+      1.5
+     ],
+     "gait": "run",
+     "at": [
+      -8.8,
+      0.0,
+      3.8
+     ]
+    }
+   },
+   "acts": {
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "headGrab",
+      "f": 36,
+      "len": 26
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "armsUp",
+      "f": 14,
+      "len": 34
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:mom@0-18",
+     "exit:mayor@0-18",
+     "exit:farmer@0-18",
+     "exit:creeper1@0-18",
+     "exit:creeper2@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "creeper1",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "creeper2",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "creeper1",
+    "creeper2"
+   ]
+  },
+  "20": {
+   "set": "hero-house-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:creeper1,creeper2",
+    "headroom": 0.19,
+    "azimuth": 16,
+    "azimuthTo": 4,
+    "elevation": 18,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "creeper1": {
+     "walk": {
+      "via": [
+       [
+        -4.6,
+        0.0,
+        2.8
+       ],
+       [
+        -3.4,
+        -0.55,
+        1.6
+       ],
+       [
+        -2.6,
+        -0.55,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.036
+     },
+     "facing": -90.0,
+     "look": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "wading": true,
+     "at": [
+      -4.6,
+      0.0,
+      2.8
+     ]
+    },
+    "creeper2": {
+     "walk": {
+      "via": [
+       [
+        -5.8,
+        0.0,
+        3.2
+       ],
+       [
+        -4.2,
+        -0.55,
+        2.1
+       ],
+       [
+        -3.8,
+        -0.55,
+        1.8
+       ]
+      ],
+      "start": 4,
+      "speed": 0.042
+     },
+     "facing": -126.9,
+     "look": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "wading": true,
+     "at": [
+      -5.8,
+      0.0,
+      3.2
+     ]
+    },
+    "mom": {
+     "at": [
+      1.6,
+      0.0,
+      4.0
+     ],
+     "facing": 125.0,
+     "look": "creeper1"
+    },
+    "mayor": {
+     "at": [
+      3.0,
+      0.0,
+      4.2
+     ],
+     "facing": 125.0,
+     "look": "creeper1"
+    },
+    "farmer": {
+     "at": [
+      4.6,
+      0.0,
+      3.4
+     ],
+     "facing": 115.0,
+     "look": "creeper1"
+    }
+   },
+   "acts": {
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "bounce",
+      "f": 24,
+      "len": 28
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "bounce",
+      "f": 32,
+      "len": 28
+     }
+    ],
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 22,
+      "at": [
+       -3.2,
+       0.15,
+       1.6
+      ],
+      "n": 18,
+      "colors": [
+       "#e0f2fe",
+       "#7dd3fc",
+       "#38bdf8"
+      ],
+      "cause": "creeper_moat_splash"
+     },
+     {
+      "f": 30,
+      "at": [
+       -3.8,
+       0.15,
+       2.1
+      ],
+      "n": 18,
+      "colors": [
+       "#e0f2fe",
+       "#7dd3fc",
+       "#38bdf8"
+      ],
+      "cause": "creeper_moat_splash"
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       -3.2,
+       1.7,
+       1.6
+      ],
+      "text": "SPLASH!",
+      "color": "#7dd3fc",
+      "scale": 0.82,
+      "from": 22
+     }
+    ],
+    "tags": [
+     "exit:creeper1@0-18",
+     "exit:creeper2@0-18",
+     "exit:mom@0-18",
+     "exit:mayor@0-18",
+     "exit:farmer@0-18",
+     "airborne:creeper1@0-end",
+     "airborne:creeper2@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "creeper1",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "creeper2",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "creeper1",
+    "creeper2"
+   ]
+  },
+  "21": {
+   "set": "hero-house-night",
+   "cam": {
+    "shot": "hero",
+    "subject": "leo",
+    "headroom": 0.19,
+    "azimuth": -14,
+    "azimuthTo": -4,
+    "elevation": 4,
+    "fov": 44,
+    "fovTo": 38,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        0.1
+       ],
+       [
+        0.0,
+        0.0,
+        0.45
+       ]
+      ],
+      "start": 0,
+      "speed": 0.015
+     },
+     "facing": -0.0,
+     "look": "creeper1",
+     "at": [
+      0.0,
+      0.0,
+      0.1
+     ]
+    },
+    "creeper1": {
+     "walk": {
+      "via": [
+       [
+        -2.6,
+        -0.55,
+        1.6
+       ],
+       [
+        -0.8,
+        -0.55,
+        1.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.026
+     },
+     "facing": -93.2,
+     "look": "leo",
+     "wading": true,
+     "at": [
+      -2.6,
+      -0.55,
+      1.6
+     ]
+    },
+    "creeper2": {
+     "at": [
+      -3.8,
+      -0.55,
+      1.8
+     ],
+     "look": "leo",
+     "wading": true,
+     "facing": -42.0
+    },
+    "mom": {
+     "at": [
+      1.6,
+      0.0,
+      4.0
+     ],
+     "facing": 145.0,
+     "look": "leo"
+    },
+    "mayor": {
+     "at": [
+      3.0,
+      0.0,
+      4.2
+     ],
+     "facing": 140.0,
+     "look": "leo"
+    },
+    "farmer": {
+     "at": [
+      4.6,
+      0.0,
+      3.4
+     ],
+     "facing": 135.0,
+     "look": "leo"
+    }
+   },
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "lift",
+      "f": 10,
+      "len": 30
+     },
+     {
+      "kind": "hipsHands",
+      "f": 44,
+      "len": 22
+     }
+    ],
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 16,
+      "len": 26
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 18,
+      "len": 18
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 25,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "shield"
+      }
+     ]
+    },
+    "glints": [
+     {
+      "actor": "leo",
+      "f": 18,
+      "len": 22,
+      "color": "#fde047"
+     }
+    ],
+    "tags": [
+     "exit:leo@0-18",
+     "exit:creeper1@0-18",
+     "exit:creeper2@0-18",
+     "exit:mom@0-18",
+     "exit:mayor@0-18",
+     "exit:farmer@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo"
+   ]
+  },
+  "22": {
+   "set": "town-ruins-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "mom",
+    "headroom": 0.19,
+    "azimuth": 18,
+    "azimuthTo": 6,
+    "elevation": 6,
+    "fov": 46,
+    "fovTo": 40,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      -1.2,
+      0.0,
+      4.2
+     ],
+     "look": "golem",
+     "facing": -42.0
+    },
+    "golem": {
+     "at": [
+      1.8,
+      0.0,
+      3.2
+     ],
+     "facing": 20.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 48
+     },
+     {
+      "kind": "headGrab",
+      "f": 44,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "len": 60,
+      "expr": "worried"
+     }
+    ],
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Golem",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 72
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -1.2,
+       2.55,
+       4.2
+      ],
+      "text": "?!",
+      "color": "#ef4444",
+      "scale": 0.9,
+      "from": 14
+     },
+     {
+      "at": [
+       1.8,
+       3.15,
+       3.2
+      ],
+      "text": "ZZZ",
+      "color": "#93c5fd",
+      "scale": 0.85,
+      "from": 4
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     }
+    ]
+   },
+   "frame": [
+    "mom"
+   ]
+  },
+  "23": {
+   "set": "hero-house-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:leo,creeper1",
+    "headroom": 0.28,
+    "azimuth": -18,
+    "azimuthTo": -6,
+    "elevation": 8,
+    "fov": 46,
+    "fovTo": 40,
+    "min_d": 3.2
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        0.45
+       ],
+       [
+        -0.4,
+        0.0,
+        0.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.015
+     },
+     "facing": 82.9,
+     "look": "creeper1",
+     "at": [
+      0.0,
+      0.0,
+      0.45
+     ]
+    },
+    "creeper1": {
+     "at": [
+      -0.8,
+      -0.55,
+      1.5
+     ],
+     "look": "leo",
+     "wading": true,
+     "facing": -42.0
+    },
+    "creeper2": {
+     "at": [
+      -3.8,
+      -0.55,
+      1.8
+     ],
+     "look": "leo",
+     "wading": true,
+     "facing": -42.0
+    },
+    "mom": {
+     "at": [
+      1.6,
+      0.0,
+      4.0
+     ],
+     "facing": 145.0,
+     "look": "leo"
+    },
+    "mayor": {
+     "at": [
+      3.0,
+      0.0,
+      4.2
+     ],
+     "facing": 140.0,
+     "look": "leo"
+    },
+    "farmer": {
+     "at": [
+      4.6,
+      0.0,
+      3.4
+     ],
+     "facing": 135.0,
+     "look": "leo"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "lift",
+      "f": 8,
+      "len": 44
+     }
+    ],
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "headGrab",
+      "f": 12,
+      "len": 32
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 18,
+      "len": 18
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 25,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "shield"
+      }
+     ]
+    },
+    "booms": [
+     {
+      "f": 145,
+      "at": [
+       -0.8,
+       -0.1,
+       1.5
+      ],
+      "fuse": 115,
+      "power": 7.0,
+      "size": 1.35,
+      "smoke": 42,
+      "flash": 2,
+      "mob": "creeper1",
+      "shake": false,
+      "water": true
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo"
+     },
+     {
+      "id": "creeper1"
+     }
+    ]
+   },
+   "frame": [
+    "leo",
+    "creeper1"
+   ]
+  },
+  "24": {
+   "set": "hero-house-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": "creeper1",
+    "headroom": 0.19,
+    "azimuth": 16,
+    "azimuthTo": 4,
+    "elevation": 4,
+    "fov": 40,
+    "fovTo": 35,
+    "min_d": 3.2
+   },
+   "figs": {
+    "creeper1": {
+     "at": [
+      -0.8,
+      -0.55,
+      1.5
+     ],
+     "look": "leo",
+     "wading": true,
+     "facing": -37.8
+    },
+    "creeper2": {
+     "at": [
+      -3.8,
+      -0.55,
+      1.8
+     ],
+     "look": "leo",
+     "wading": true,
+     "facing": -42.0
+    },
+    "leo": {
+     "at": [
+      -0.4,
+      0.0,
+      0.5
+     ],
+     "look": "creeper1",
+     "facing": 12.5
+    }
+   },
+   "cut": true,
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 8,
+      "len": 56
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 18
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 15,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "shield"
+      }
+     ]
+    },
+    "booms": [
+     {
+      "f": 84,
+      "at": [
+       -0.8,
+       -0.1,
+       1.5
+      ],
+      "fuse": 76,
+      "power": 7.0,
+      "size": 1.35,
+      "smoke": 42,
+      "flash": 2,
+      "mob": "creeper1",
+      "shake": false,
+      "water": true
+     }
+    ],
+    "shake": [
+     {
+      "f": 18,
+      "len": 32,
+      "amp": 0.032
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       -0.8,
+       1.9,
+       1.5
+      ],
+      "text": "HISS!",
+      "color": "#4ade80",
+      "scale": 0.85,
+      "from": 8
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "creeper1"
+     }
+    ]
+   },
+   "frame": [
+    "creeper1"
+   ]
+  },
+  "25": {
+   "set": "hero-house-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:creeper1,leo",
+    "headroom": 0.28,
+    "azimuth": -16,
+    "azimuthTo": -4,
+    "elevation": 8,
+    "fov": 50,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "creeper1": {
+     "at": [
+      -0.8,
+      -0.55,
+      1.5
+     ],
+     "look": "leo",
+     "wading": true,
+     "facing": -37.8
+    },
+    "creeper2": {
+     "at": [
+      -3.8,
+      -0.55,
+      1.8
+     ],
+     "look": "leo",
+     "wading": true,
+     "facing": -42.0
+    },
+    "leo": {
+     "at": [
+      -0.4,
+      0.0,
+      0.5
+     ],
+     "look": "creeper1",
+     "facing": 12.5
+    },
+    "mom": {
+     "at": [
+      1.6,
+      0.0,
+      4.0
+     ],
+     "facing": 145.0,
+     "look": "leo"
+    },
+    "mayor": {
+     "at": [
+      3.0,
+      0.0,
+      4.2
+     ],
+     "facing": 140.0,
+     "look": "leo"
+    },
+    "farmer": {
+     "at": [
+      4.6,
+      0.0,
+      3.4
+     ],
+     "facing": 135.0,
+     "look": "leo"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": 36
+     },
+     {
+      "kind": "lift",
+      "f": 38,
+      "len": 28
+     }
+    ],
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "headGrab",
+      "f": 12,
+      "len": 38
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "headGrab",
+      "f": 14,
+      "len": 38
+     }
+    ],
+    "creeper1": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 8,
+      "len": 18
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 25,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "shield"
+      }
+     ]
+    },
+    "booms": [
+     {
+      "f": 12,
+      "at": [
+       -0.8,
+       0.1,
+       1.5
+      ],
+      "fuse": 14,
+      "power": 7.0,
+      "size": 1.45,
+      "smoke": 54,
+      "flash": 2,
+      "mob": "creeper1",
+      "shake": [
+       0.22,
+       14
+      ],
+      "water": true
+     }
+    ],
+    "eyelids": [
+     [
+      0,
+      0.0
+     ],
+     [
+      18,
+      0.0
+     ],
+     [
+      32,
+      0.96
+     ],
+     [
+      74,
+      0.98
+     ]
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       -0.8,
+       2.5,
+       1.5
+      ],
+      "text": "BOOM!",
+      "color": "#ffffff",
+      "scale": 1.15,
+      "from": 12,
+      "to": 42
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "creeper1"
+     },
+     {
+      "id": "leo"
+     }
+    ]
+   },
+   "frame": [
+    "creeper1",
+    "leo"
+   ]
+  },
+  "26": {
+   "set": "hero-house-night",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "leo",
+    "headroom": 0.19,
+    "azimuth": 16,
+    "azimuthTo": 4,
+    "elevation": 4,
+    "fov": 40,
+    "fovTo": 36,
+    "min_d": 3.2
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      -0.4,
+      0.0,
+      0.5
+     ],
+     "look": [
+      0.4,
+      1.6,
+      2.0
+     ],
+     "facing": -20.6
+    },
+    "creeper2": {
+     "at": [
+      -3.8,
+      -0.55,
+      1.8
+     ],
+     "look": "leo",
+     "wading": true,
+     "facing": -42.0
+    },
+    "mom": {
+     "at": [
+      1.6,
+      0.0,
+      4.0
+     ],
+     "facing": 145.0,
+     "look": "leo"
+    },
+    "mayor": {
+     "at": [
+      3.0,
+      0.0,
+      4.2
+     ],
+     "facing": 140.0,
+     "look": "leo"
+    },
+    "farmer": {
+     "at": [
+      4.6,
+      0.0,
+      3.4
+     ],
+     "facing": 135.0,
+     "look": "leo"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 28,
+      "len": 32
+     },
+     {
+      "kind": "expr",
+      "f": 24,
+      "len": 46,
+      "expr": "excited"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 30,
+      "len": 26
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 32,
+      "len": 26
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "shield"
+      }
+     ]
+    },
+    "eyelids": [
+     [
+      0,
+      0.98
+     ],
+     [
+      14,
+      0.96
+     ],
+     [
+      28,
+      0.12
+     ],
+     [
+      38,
+      0.55
+     ],
+     [
+      50,
+      0.0
+     ],
+     [
+      74,
+      0.0
+     ]
+    ],
+    "glints": [
+     {
+      "actor": "leo",
+      "f": 34,
+      "len": 22,
+      "color": "#4ade80"
+     }
+    ],
+    "tags": [
+     "exit:creeper2@0-end",
+     "exit:mom@0-end",
+     "exit:mayor@0-end",
+     "exit:farmer@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo"
+     }
+    ]
+   },
+   "frame": [
+    "leo"
+   ]
+  },
+  "27": {
+   "set": "hero-house-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:creeper2,leo",
+    "headroom": 0.28,
+    "azimuth": -18,
+    "azimuthTo": -6,
+    "elevation": 8,
+    "fov": 50,
+    "fovTo": 44,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "creeper2": {
+     "walk": {
+      "via": [
+       [
+        -3.8,
+        -0.55,
+        1.8
+       ],
+       [
+        -0.4,
+        -0.55,
+        1.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.095
+     },
+     "facing": -95.0,
+     "look": "leo",
+     "wading": true,
+     "at": [
+      -3.8,
+      -0.55,
+      1.8
+     ]
+    },
+    "leo": {
+     "at": [
+      -0.4,
+      0.0,
+      0.5
+     ],
+     "look": "creeper2",
+     "facing": 42.0
+    },
+    "mom": {
+     "at": [
+      1.6,
+      0.0,
+      4.0
+     ],
+     "facing": 145.0,
+     "look": "leo"
+    },
+    "mayor": {
+     "at": [
+      3.4,
+      0.0,
+      4.4
+     ],
+     "facing": 140.0,
+     "look": "leo"
+    },
+    "farmer": {
+     "at": [
+      4.6,
+      0.0,
+      3.4
+     ],
+     "facing": 135.0,
+     "look": "leo"
+    }
+   },
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 48,
+      "len": 24
+     }
+    ],
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 44,
+      "len": 26
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 46,
+      "len": 26
+     }
+    ],
+    "creeper2": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Creeper",
+      "len": 999
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "shield"
+      }
+     ]
+    },
+    "booms": [
+     {
+      "f": 36,
+      "at": [
+       -0.4,
+       0.1,
+       1.5
+      ],
+      "fuse": 26,
+      "power": 7.0,
+      "size": 1.4,
+      "smoke": 46,
+      "flash": 2,
+      "mob": "creeper2",
+      "shake": [
+       0.2,
+       12
+      ],
+      "water": true
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       -0.4,
+       2.4,
+       1.5
+      ],
+      "text": "BOOM!",
+      "color": "#7dd3fc",
+      "scale": 1.1,
+      "from": 36,
+      "to": 68
+     }
+    ],
+    "tags": [
+     "exit:creeper2@0-18",
+     "exit:leo@0-18",
+     "exit:mom@0-18",
+     "exit:mayor@0-18",
+     "exit:farmer@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "creeper2",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "creeper2",
+    "leo"
+   ]
+  },
+  "28": {
+   "set": "hero-house-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:leo,mom",
+    "headroom": 0.28,
+    "azimuth": 16,
+    "azimuthTo": 4,
+    "elevation": 6,
+    "fov": 48,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      -0.4,
+      0.0,
+      0.5
+     ],
+     "look": "mom",
+     "facing": -29.4
+    },
+    "mom": {
+     "at": [
+      1.6,
+      0.0,
+      4.0
+     ],
+     "facing": 145.0,
+     "look": "leo"
+    },
+    "mayor": {
+     "at": [
+      3.4,
+      0.0,
+      4.4
+     ],
+     "facing": 140.0,
+     "look": "leo"
+    },
+    "farmer": {
+     "at": [
+      4.6,
+      0.0,
+      3.4
+     ],
+     "facing": 135.0,
+     "look": "leo"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 56
+     },
+     {
+      "kind": "point",
+      "f": 18,
+      "len": 30,
+      "target": [
+       -0.4,
+       0.0,
+       1.5
+      ]
+     }
+    ],
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 20,
+      "len": 28
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 26,
+      "n": 2
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "shield"
+      }
+     ]
+    },
+    "worldMarks": [
+     {
+      "at": [
+       -0.4,
+       2.55,
+       0.5
+      ],
+      "text": "WATER!",
+      "color": "#7dd3fc",
+      "scale": 0.85,
+      "from": 18
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo"
+     },
+     {
+      "id": "mom"
+     }
+    ]
+   },
+   "frame": [
+    "leo",
+    "mom"
+   ]
+  },
+  "29": {
+   "set": "town-ruins-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:mom,mayor",
+    "headroom": 0.28,
+    "azimuth": -18,
+    "azimuthTo": -6,
+    "elevation": 12,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        -3.0,
+        0.0,
+        3.8
+       ],
+       [
+        -2.2,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.02
+     },
+     "facing": -104.0,
+     "look": [
+      -2.2,
+      0.1,
+      2.4
+     ],
+     "at": [
+      -3.0,
+      0.0,
+      3.8
+     ]
+    },
+    "mayor": {
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        3.8
+       ],
+       [
+        3.4,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.02
+     },
+     "facing": -104.0,
+     "look": [
+      3.4,
+      0.1,
+      2.4
+     ],
+     "at": [
+      2.6,
+      0.0,
+      3.8
+     ]
+    },
+    "farmer": {
+     "walk": {
+      "via": [
+       [
+        -0.2,
+        0.0,
+        4.4
+       ],
+       [
+        0.4,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.02
+     },
+     "facing": -108.4,
+     "look": [
+      0.4,
+      0.1,
+      2.8
+     ],
+     "at": [
+      -0.2,
+      0.0,
+      4.4
+     ]
+    },
+    "golem": {
+     "at": [
+      -6.2,
+      0.0,
+      3.6
+     ],
+     "facing": 15.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-mom-iron-shovel",
+     "item": "iron_shovel",
+     "heldBy": "mom"
+    }
+   ],
+   "acts": {
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 10,
+      "len": 16,
+      "target": [
+       -2.2,
+       0.1,
+       2.6
+      ]
+     },
+     {
+      "kind": "tap",
+      "f": 28,
+      "len": 16
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 16,
+      "len": 16,
+      "target": [
+       3.4,
+       0.1,
+       2.6
+      ]
+     },
+     {
+      "kind": "tap",
+      "f": 34,
+      "len": 16
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Farmer",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 22,
+      "len": 16,
+      "target": [
+       0.4,
+       0.1,
+       3.0
+      ]
+     },
+     {
+      "kind": "tap",
+      "f": 40,
+      "len": 16
+     }
+    ],
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Golem",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 78
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 20,
+      "at": [
+       -2.2,
+       0.15,
+       2.6
+      ],
+      "n": 14,
+      "colors": [
+       "#7c5536",
+       "#5c3d24",
+       "#4ade80"
+      ],
+      "cause": "villager_moat_dig"
+     },
+     {
+      "f": 28,
+      "at": [
+       3.4,
+       0.15,
+       2.6
+      ],
+      "n": 14,
+      "colors": [
+       "#7c5536",
+       "#5c3d24",
+       "#4ade80"
+      ],
+      "cause": "villager_moat_dig"
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       -6.2,
+       3.15,
+       3.6
+      ],
+      "text": "ZZZ",
+      "color": "#93c5fd",
+      "scale": 0.9,
+      "from": 0
+     }
+    ],
+    "held": {
+     "mom": [
+      {
+       "f": 0,
+       "item": "iron_shovel"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     },
+     {
+      "id": "mayor"
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "mayor"
+   ]
+  },
+  "30": {
+   "set": "hero-house-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:leo,mom",
+    "headroom": 0.28,
+    "azimuth": -6,
+    "azimuthTo": -18,
+    "elevation": 10,
+    "fov": 52,
+    "fovTo": 52,
+    "min_d": 3.2
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        0.2,
+        0.0,
+        3.6
+       ],
+       [
+        0.8,
+        0.0,
+        4.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.025
+     },
+     "facing": 58.0,
+     "look": "mom",
+     "at": [
+      0.2,
+      0.0,
+      3.6
+     ]
+    },
+    "mom": {
+     "at": [
+      -2.0,
+      0.0,
+      3.8
+     ],
+     "look": "leo",
+     "facing": -42.0
+    },
+    "mayor": {
+     "at": [
+      -3.8,
+      0.0,
+      3.9
+     ],
+     "look": "leo",
+     "facing": -42.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-leo-iron-shovel",
+     "item": "iron_shovel",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 8,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "len": 54,
+      "expr": "excited"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mom",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 12,
+      "len": 34
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mayor",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 20,
+      "n": 2
+     },
+     {
+      "kind": "wave",
+      "f": 40,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "glints": [
+     {
+      "actor": "leo",
+      "f": 18,
+      "len": 24,
+      "color": "#7dd3fc"
+     }
+    ],
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "iron_shovel"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo"
+     },
+     {
+      "id": "mom"
+     }
+    ]
+   },
+   "frame": [
+    "leo",
+    "mom"
+   ]
+  }
+ }
+}

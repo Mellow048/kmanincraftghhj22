@@ -1539,7 +1539,41 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     solid.add((int(q[0]), int(q[1]), int(q[2])))
         return solid
 
+    def _extra_grids(vd: dict) -> tuple[set, set]:
+        """Extract (water_cells, emissive_light_cells) from voxel ops for physical sanity gates."""
+        pal = vd.get("palette") or {}
+        water_names = {"water", "flowing_water"}
+        light_names = {"lantern", "soul_lantern", "glowstone", "sea_lantern", "jack_o_lantern", "shroomlight", "redstone_lamp", "end_rod"}
+        waters: set = set()
+        lights: set = set()
+        for op in vd.get("ops") or []:
+            kind = op.get("op")
+            if kind == "block":
+                pts, blk = [op.get("at")], op.get("block")
+            elif kind == "fill":
+                a, b = op.get("from") or [], op.get("to") or []
+                if len(a) < 3 or len(b) < 3:
+                    continue
+                pts = [[x, y, z] for x in range(min(a[0], b[0]), max(a[0], b[0]) + 1)
+                       for y in range(min(a[1], b[1]), max(a[1], b[1]) + 1)
+                       for z in range(min(a[2], b[2]), max(a[2], b[2]) + 1)]
+                blk = op.get("block")
+            else:
+                continue
+            if blk is None:
+                continue
+            name = str(pal.get(blk, blk)).split("[")[0].replace("minecraft:", "")
+            target = waters if name in water_names else lights if name in light_names else None
+            if target is None:
+                continue
+            for q in pts:
+                if isinstance(q, list) and len(q) >= 3:
+                    target.add((int(q[0]), int(q[1]), int(q[2])))
+        return waters, lights
+
     _grids: dict = {}
+    _water_grids: dict = {}
+    _light_grids: dict = {}
     _cast_h: dict = {}
     try:
         # anim/autokey.json is the document that actually records cast heights (body height matters for
@@ -3102,6 +3136,464 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 f"BACK_SHOT_SPAM — {len(rear_shots)}/{len(shots)} shots ({rear_shots}) use rear/over-shoulder angles showing backs of heads! "
                 "Keep rear/OTS angles <= 22% and vary frontal three_quarter, two_shot, low_angle, hero, face_closeup."
             )
+
+        # ---- fw >= 4 HARD REALITY, CONTINUITY, CAMERA & LOOP GATES ----
+        if fw_ver >= 4:
+            _cast_map = (_pcfg.get("cast") or {}) if isinstance(_pcfg, dict) else {}
+            _HOSTILES = {"creeper", "zombie", "husk", "drowned", "skeleton", "stray", "vindicator", "pillager", "ravager", "witch"}
+            _HUMANOIDS = {"player", "villager", "iron_golem", "wandering_trader", "witch", "pillager", "vindicator"}
+            _SHOT_DIST = {
+                "wide": 2.8, "establishing": 3.1, "macro_wide": 3.2,
+                "medium": 1.9, "two_shot": 2.15, "three_quarter": 1.85,
+                "hero": 1.85, "low_angle": 1.78, "high_angle": 2.05,
+                "closeup": 1.25, "face_closeup": 1.12, "reaction_closeup": 1.18,
+                "prop_closeup": 1.15, "ecu_eye": 0.78, "over_shoulder": 1.8, "follow_rear": 2.0,
+            }
+            _DEF_EL = {"wide": 10, "establishing": 12, "high_angle": 24, "low_angle": -3, "hero": 2, "prop_closeup": 14, "face_closeup": 2, "reaction_closeup": 2}
+            _DEF_FOV = {"wide": 52, "establishing": 54, "face_closeup": 40, "prop_closeup": 40, "ecu_eye": 36}
+
+            def _mob_of(aid: str) -> str:
+                return str((_cast_map.get(aid) or {}).get("mob") or aid).lower()
+
+            def _walk_info(fs: dict, prev_map: dict[str, list[float]], aid: str, shot_dur: int) -> tuple[list[list[float]], float, float, float, str]:
+                """Return (pts, total_xz_dist, start_f, end_f, gait)."""
+                wk = fs.get("walk")
+                gait = str(fs.get("gait") or "")
+                pts: list[list[float]] = []
+                if isinstance(wk, dict) and isinstance(wk.get("via"), list) and wk["via"]:
+                    for vp in wk["via"]:
+                        if vp == "prev" and aid in prev_map:
+                            pts.append(list(prev_map[aid]))
+                        elif _is_v3(vp):
+                            pts.append([float(vp[0]), float(vp[1]), float(vp[2])])
+                    if len(pts) >= 2:
+                        td = sum(math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]) for i in range(1, len(pts)))
+                        st = float(wk.get("start") or 0) if isinstance(wk.get("start"), (int, float)) else 0.0
+                        sp = float(wk.get("speed") or 0.1) if isinstance(wk.get("speed"), (int, float)) else 0.1
+                        dur_m = (td * 30.0 / sp) if sp > 0.75 else (td / max(0.005, sp))
+                        return pts, td, st, st + dur_m, (gait or "walk")
+                ks = [k for k in (fs.get("keys") or []) if isinstance(k, dict) and _is_v3(k.get("at"))]
+                if len(ks) >= 2:
+                    pts = [[float(k["at"][0]), float(k["at"][1]), float(k["at"][2])] for k in ks]
+                    td = sum(math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]) for i in range(1, len(pts)))
+                    st = float(ks[0].get("f") or 0) if isinstance(ks[0].get("f"), (int, float)) else 0.0
+                    en = float(ks[-1].get("f") or shot_dur) if isinstance(ks[-1].get("f"), (int, float)) else float(shot_dur)
+                    return pts, td, st, en, str(ks[0].get("gait") or gait or "walk")
+                ap = fs.get("at")
+                if ap == "prev" and aid in prev_map:
+                    return [list(prev_map[aid])], 0.0, 0.0, 0.0, "idle"
+                if _is_v3(ap):
+                    return [[float(ap[0]), float(ap[1]), float(ap[2])]], 0.0, 0.0, 0.0, "idle"
+                return [], 0.0, 0.0, 0.0, "idle"
+
+            def _eval_at_u(pts: list[list[float]], u: float) -> list[float]:
+                if not pts:
+                    return [0.0, 0.0, 0.0]
+                if len(pts) == 1:
+                    return list(pts[0])
+                seg = u * (len(pts) - 1)
+                idx = min(len(pts) - 2, max(0, int(seg)))
+                t = seg - idx
+                return [pts[idx][k] + (pts[idx + 1][k] - pts[idx][k]) * t for k in range(3)]
+
+            def _resolve_yaw_deg(fs: dict, pts: list[list[float]], u: float) -> float:
+                if isinstance(fs.get("facing"), (int, float)):
+                    return float(fs["facing"])
+                if len(pts) >= 2:
+                    dx = pts[-1][0] - pts[0][0]
+                    dz = pts[-1][2] - pts[0][2]
+                    if math.hypot(dx, dz) > 0.05:
+                        return -math.degrees(math.atan2(dx, dz))
+                return 0.0
+
+            def _angle_diff_deg(a: float, b: float) -> float:
+                d = (a - b + 180.0) % 360.0 - 180.0
+                return abs(d)
+
+            _prev_e: dict[str, list[float]] = {}
+            _ordered_ak = sorted(shots.items(), key=lambda kv: _shot_sort_key(kv[0]))
+            _shot_durs: dict[str, int] = {}
+            _sjson_p = proj / "anim" / "shots.json"
+            if _sjson_p.is_file():
+                try:
+                    for _sr in (json.loads(_sjson_p.read_text(encoding="utf-8")).get("shots") or []):
+                        if isinstance(_sr, dict) and _sr.get("id") is not None:
+                            _shot_durs[str(_sr["id"])] = max(1, int(_sr.get("b", 71)) - int(_sr.get("a", 0)) + 1)
+                except Exception:
+                    pass
+
+            _first_info: dict | None = None
+            _last_info: dict | None = None
+            _prev_set_of: dict[str, str] = {}
+            _TIME_SKIP_RE = re.compile(
+                r"\b(?:next\s+day|next\s+morning|the\s+morning|at\s+dawn|by\s+dawn|at\s+sunrise|"
+                r"later|hours\s+later|minutes\s+later|by\s+midnight|at\s+night|one\s+night|that\s+night|"
+                r"at\s+dusk|at\s+sunset|tomorrow|meanwhile|suddenly\s+at)\b",
+                re.I,
+            )
+
+            for _sid_g, _ss_g in _ordered_ak:
+                _s_set_g = str(_ss_g.get("set") or proj_cfg.get("defaultSet") or "")
+                if sets_dir.is_dir() and _s_set_g and _s_set_g not in _water_grids:
+                    _vf_g = sets_dir / f"{_s_set_g}.voxel.json"
+                    if _vf_g.is_file():
+                        try:
+                            _vd_g = json.loads(_vf_g.read_text(encoding="utf-8"))
+                            _wg, _lg = _extra_grids(_vd_g)
+                            _water_grids[_s_set_g], _light_grids[_s_set_g] = _wg, _lg
+                            if _s_set_g not in _grids:
+                                _grids[_s_set_g] = _solid_grid(_vd_g)
+                        except Exception:
+                            _water_grids[_s_set_g], _light_grids[_s_set_g] = set(), set()
+                _wg_s = _water_grids.get(_s_set_g, set())
+                _lg_s = _light_grids.get(_s_set_g, set())
+                _sg_s = _grids.get(_s_set_g, set())
+                _dur_g = _shot_durs.get(_sid_g, 72)
+                _raw_g = _ss_g.get("raw") or {}
+                _tags_g = set(str(t) for t in (_raw_g.get("tags") or []))
+                _figs_g = _ss_g.get("figs") or {}
+                _booms_g = [b for b in (_raw_g.get("booms") or []) if isinstance(b, dict)]
+                _boom_mobs = {str(b.get("mob")) for b in _booms_g if b.get("mob")}
+                _cue_g = cues.get(_sid_g, "")
+                _clow_g = _cue_g.lower()
+
+                _winfo: dict[str, tuple[list[list[float]], float, float, float, str]] = {}
+                for _aid_g, _fs_g in _figs_g.items():
+                    if not isinstance(_fs_g, dict) or _fs_g.get("hidden"):
+                        continue
+                    _winfo[_aid_g] = _walk_info(_fs_g, _prev_e, _aid_g, _dur_g)
+
+                # 0) SAME_SET_CONTINUITY_RESET — prevent chasing hostiles resetting backward on the same set (even with cut=True!),
+                #    or non-cut actors jumping >2.5m inside the same 10m pocket! (Intentional cut=True zone jumps on giant sets stay allowed.)
+                if "time_skip" not in _tags_g and not _TIME_SKIP_RE.search(_clow_g):
+                    _is_cut_g = bool(_ss_g.get("cut")) or (_raw_g.get("trans") == "cut")
+                    for _aid_g, (_pts_g, _, _, _, _) in _winfo.items():
+                        if _aid_g in _prev_e and _prev_set_of.get(_aid_g) == _s_set_g and _pts_g:
+                            _jmp = math.hypot(_pts_g[0][0] - _prev_e[_aid_g][0], _pts_g[0][2] - _prev_e[_aid_g][2])
+                            _is_hostile_a = _mob_of(_aid_g) in _HOSTILES
+                            _same_pocket = (round(_pts_g[0][0] / 10.0), round(_pts_g[0][2] / 10.0)) == (round(_prev_e[_aid_g][0] / 10.0), round(_prev_e[_aid_g][2] / 10.0))
+                            if _jmp > 2.5 and (_is_hostile_a or (not _is_cut_g and _same_pocket)):
+                                fail(
+                                    f"autokey shot {_sid_g}: SAME_SET_CONTINUITY_RESET — '{_aid_g}' jumped {_jmp:.1f}m on the same set '{_s_set_g}' "
+                                    f"({[round(v, 2) for v in _prev_e[_aid_g]]} -> {[round(v, 2) for v in _pts_g[0]]}) with no time skip! "
+                                    "FIX: continue from the actor's previous end position (never reset a chasing creeper backward!), or tag 'time_skip' if time actually passed."
+                                )
+
+                # 0b) LITERAL SHOW-IT CHECKS (eyelids, shield, dig, sleep, house boom)
+                _all_held_items = {
+                    str(pr.get("item")).lower()
+                    for pr in ((_ss_g.get("props") or []) + (_raw_g.get("props") or []))
+                    if isinstance(pr, dict) and pr.get("item")
+                }
+                for _hv_list in (_raw_g.get("held") or {}).values():
+                    if isinstance(_hv_list, list):
+                        for _hi in _hv_list:
+                            if isinstance(_hi, dict) and _hi.get("item"):
+                                _all_held_items.add(str(_hi["item"]).lower())
+                if re.search(r"\b(?:squint(?:ed|ing|s)?|shut\s+(?:their|our|his|her|my)\s+eyes|closed\s+(?:their|our|his|her|my)\s+eyes|opened\s+(?:their|our|his|her|my)\s+eyes|blink(?:ed|ing|s)?)\b", _clow_g):
+                    if not (_raw_g.get("eyelids")):
+                        fail(
+                            f"autokey shot {_sid_g}: EYELIDS_MISSING — narration mentions squinting/closing/opening eyes (\"{_cue_g}\"), "
+                            "but raw.eyelids is empty! FIX: add raw.eyelids=[[0,0],[12,0.96],[30,0.96],[50,0.0]] for realistic closing & blinking."
+                        )
+                if re.search(r"\bshield\b", _clow_g) and not re.search(r"\bno\s+shield\b", _clow_g):
+                    if not any("shield" in it for it in _all_held_items):
+                        fail(
+                            f"autokey shot {_sid_g}: SHIELD_NOT_HELD — narration says 'shield' (\"{_cue_g}\"), "
+                            "but nobody holds a shield! FIX: add props=[hold_item('<actor>', 'shield')]."
+                        )
+                if re.search(r"\b(?:dig|dug|digging|excavat\w*)\b", _clow_g):
+                    _has_dig_vis = any(("shovel" in it or "pickaxe" in it) for it in _all_held_items) or bool(_raw_g.get("bursts")) or bool(_raw_g.get("waves"))
+                    if not _has_dig_vis:
+                        fail(
+                            f"autokey shot {_sid_g}: DIG_NOT_SHOWN — narration says digging (\"{_cue_g}\"), "
+                            "with no shovel/pickaxe held and no dirt burst/wave! FIX: add hold_item('<actor>', 'iron_shovel') + dirt raw.bursts."
+                        )
+                if re.search(r"\b(?:sleep(?:s|ing)?|asleep|snooz\w*|snor\w*|napping)\b", _clow_g) and not re.search(r"\b(?:can'?t|never|didn'?t|not)\s+sleep", _clow_g):
+                    _acts_all = [str(a.get("kind") or "") for al in (_ss_g.get("acts") or {}).values() if isinstance(al, list) for a in al if isinstance(a, dict)]
+                    _marks_txt = " ".join(str(m.get("text") or "").upper() for m in (_raw_g.get("worldMarks") or []) if isinstance(m, dict))
+                    if not (set(_acts_all) & {"lying", "bed", "headDrop", "sit", "kneel"}) and "Z" not in _marks_txt:
+                        fail(
+                            f"autokey shot {_sid_g}: SLEEP_NOT_SHOWN — narration says sleeping (\"{_cue_g}\"), "
+                            "with no resting pose (lying/headDrop/sit) or 'ZZZ' worldMarks! FIX: add headDrop/lying + ZZZ worldMarks."
+                        )
+                if re.search(r"\b(?:blew\s+up|blow(?:s|ing)?\s+up|explod(?:e|ed|es|ing)|crater)\b", _clow_g) and re.search(r"\b(?:house|houses|roof|wall|home|cottage|library|stall)\b", _clow_g):
+                    if not _booms_g:
+                        fail(
+                            f"autokey shot {_sid_g}: HOUSE_BOOM_MISSING — narration says a house/wall blew up (\"{_cue_g}\"), "
+                            "but raw.booms is empty! FIX: add raw.booms=[make_boom(at=..., f=..., cells=[...], water=False)] so chunks actually blow apart."
+                        )
+
+                # 1) WATER_WALKING_ACTOR — never let actors Jesus-walk on open water!
+                _water_ok_tags = {"in_water", "swimming", "wading", "boat"}
+                if _wg_s and not (_tags_g & _water_ok_tags):
+                    for _aid_g, (_pts_g, _, _, _, _) in _winfo.items():
+                        _fs_g = _figs_g[_aid_g]
+                        if _fs_g.get("in_water") or _fs_g.get("swimming") or _fs_g.get("wading"):
+                            continue
+                        _water_hit = None
+                        for _pi in range(len(_pts_g)):
+                            _segs_w = [(_pts_g[_pi], _pts_g[_pi])] if len(_pts_g) == 1 else ([(_pts_g[_pi], _pts_g[_pi + 1])] if _pi + 1 < len(_pts_g) else [])
+                            for _pa, _pb in _segs_w:
+                                for _pt_w in _interp_pts(_pa, _pb, step=0.25):
+                                    _bx, _bz = math.floor(_pt_w[0]), math.floor(_pt_w[2])
+                                    if (_bx, -1, _bz) in _wg_s and (_bx, 0, _bz) not in _sg_s and _pt_w[1] >= -0.05:
+                                        _water_hit = ([round(_pt_w[0], 2), round(_pt_w[1], 2), round(_pt_w[2], 2)], (_bx, -1, _bz))
+                                        break
+                                if _water_hit:
+                                    break
+                            if _water_hit:
+                                break
+                        if _water_hit:
+                            fail(
+                                f"autokey shot {_sid_g}: WATER_WALKING_ACTOR — '{_aid_g}' stands/walks on open water at {_water_hit[0]} "
+                                f"(water block {_water_hit[1]} in '{_s_set_g}', y>=0)! "
+                                "FIX: route actors onto solid ground/bridge outside the water, OR lower y to -0.55 and set wading=True to show splashing in the water."
+                            )
+
+                # 2) CREEPER_HISS_OR_BOOM_FAKE — real raw.booms required (no fake bounce/confetti!)
+                _creepers = [aid for aid in _winfo if _mob_of(aid) == "creeper"]
+                if _creepers:
+                    if re.search(r"\b(?:hiss(?:ed|es|ing)?|swell(?:s|ed|ing)?|fuse|ignit(?:e|ed|es|ing)?)\b", _clow_g) and not re.search(r"\b(?:not|never|didn'?t|no)\s+(?:hiss|swell|ignit)", _clow_g):
+                        if not any(c in _boom_mobs for c in _creepers):
+                            fail(
+                                f"autokey shot {_sid_g}: CREEPER_HISS_WITHOUT_SWELL — narration describes hiss/swell/fuse (\"{_cue_g}\"), "
+                                f"but raw.booms has NO entry for creeper {_creepers}! "
+                                "FIX: add raw.booms=[make_boom(at=..., f=78, mob='creeper1', fuse=68, water=True)] (or f inside shot for blast) so BOTH Remotion & Tester swell + flash white."
+                            )
+                    if re.search(r"\b(?:boom|explod(?:e|ed|es|ing)|explosion|blew\s+up|blow(?:s|ing)?\s+up|detonat(?:e|ed|es|ing))\b", _clow_g):
+                        if not any(str(b.get("mob") or "") in _creepers and 0 <= float(b.get("f", -1)) <= _dur_g for b in _booms_g):
+                            fail(
+                                f"autokey shot {_sid_g}: CREEPER_BOOM_FAKE — narration describes explosion/BOOM (\"{_cue_g}\"), "
+                                f"but raw.booms has NO blast at 0<=f<={_dur_g} targeting {_creepers}! "
+                                "FIX: use make_boom(at=..., f=..., mob='creeper1', water=True) so the creeper vanishes with real flash + smoke/splash puffs."
+                            )
+
+                # 3) CREEPER_PROXIMITY_IDLE & HOSTILE_THREAT_STALL
+                _non_creepers = [aid for aid in _winfo if _mob_of(aid) in _HUMANOIDS]
+                for _cid_g in _creepers:
+                    if _cid_g in _boom_mobs:
+                        continue
+                    _cpts, _cdist, _cst, _cen, _cgait = _winfo[_cid_g]
+                    _c_mid = _eval_at_u(_cpts, 0.5)
+                    for _hid_g in _non_creepers:
+                        _hpts = _winfo[_hid_g][0]
+                        _h_mid = _eval_at_u(_hpts, 0.5)
+                        _d_min = min(
+                            math.hypot(_eval_at_u(_cpts, u)[0] - _eval_at_u(_hpts, u)[0], _eval_at_u(_cpts, u)[2] - _eval_at_u(_hpts, u)[2])
+                            for u in (0.15, 0.5, 0.85)
+                        )
+                        if _d_min < 2.8 and _cdist < 1.8:
+                            fail(
+                                f"autokey shot {_sid_g}: CREEPER_PROXIMITY_IDLE — creeper '{_cid_g}' sits {_d_min:.1f}m from '{_hid_g}' "
+                                f"with no fuse/blast and only {_cdist:.1f}m movement! "
+                                "FIX: keep creeper >= 3.2m away while advancing/chasing, OR add raw.booms=[make_boom(..., mob='" + _cid_g + "')] so it realistically swells & blows up."
+                            )
+                            break
+                if re.search(r"\b(?:chas(?:e|ed|es|ing)|pursu(?:e|ed|es|ing)|march(?:ed|es|ing)?\s+closer|stepp(?:ed|ing)\s+closer|advanc(?:e|ed|es|ing)|head(?:ed|ing)\s+straight)\b", _clow_g):
+                    for _hid_m in [a for a in _winfo if _mob_of(a) in _HOSTILES and a not in _boom_mobs]:
+                        _hpts, _hdist, _hst, _hen, _ = _winfo[_hid_m]
+                        if _hdist > 0.1 and _hen < max(36.0, _dur_g * 0.62):
+                            fail(
+                                f"autokey shot {_sid_g}: HOSTILE_THREAT_STALL — '{_hid_m}' finishes moving at frame {_hen:.0f}/{_dur_g} and freezes still during a chase/threat beat! "
+                                "FIX: extend its walk/run path & speed so it keeps advancing relentlessly across >= 65% of the shot."
+                            )
+
+                # 4) SPRINT_TOO_SHORT — narration says sprint/dash/flee/ran, actor must actually cover real ground!
+                if re.search(r"\b(?:sprint(?:ed|ing|s)?|dash(?:ed|ing|es)?|bolted|fled|raced|ran\s+(?:back|away|hard|fast|straight))\b", _clow_g) and not re.search(r"\b(?:didn'?t|never|couldn'?t|not)\s+(?:sprint|dash|bolt|flee|race|run)\b", _clow_g):
+                    _runners = [(a, v) for a, v in _winfo.items() if v[1] >= 2.8 and ("run" in v[4] or v[1] >= 3.5)]
+                    if not _runners:
+                        _best_d = max((v[1] for v in _winfo.values()), default=0.0)
+                        fail(
+                            f"autokey shot {_sid_g}: SPRINT_TOO_SHORT — narration says sprint/dash/run (\"{_cue_g}\"), "
+                            f"but max actor travel is only {_best_d:.1f}m (<2.8m)! "
+                            "FIX: give the sprinting actor a real run_path spanning >= 3.5m across the shot (and set speed so it runs >= 60% of the shot duration)."
+                        )
+
+                # 5) REACT_FACING_AWAY_FROM_THREAT — prevent impossible 180-deg owl-neck camera reactions!
+                for _aid_g, _fs_g in _figs_g.items():
+                    if _aid_g not in _winfo:
+                        continue
+                    _lk_g = _fs_g.get("look")
+                    if not isinstance(_lk_g, str) or _lk_g not in _winfo or _lk_g == _aid_g:
+                        continue
+                    _pts_a, _, _, _, _ = _winfo[_aid_g]
+                    _pts_t, _, _, _, _ = _winfo[_lk_g]
+                    _pa0 = _eval_at_u(_pts_a, 0.25)
+                    _pt0 = _eval_at_u(_pts_t, 0.25)
+                    _dx_t, _dz_t = _pt0[0] - _pa0[0], _pt0[2] - _pa0[2]
+                    if math.hypot(_dx_t, _dz_t) < 0.8:
+                        continue
+                    _want_yaw = -math.degrees(math.atan2(_dx_t, _dz_t))
+                    _body_yaw = _resolve_yaw_deg(_fs_g, _pts_a, 0.25)
+                    _diff = _angle_diff_deg(_want_yaw, _body_yaw)
+                    if _diff > 125.0 and "allow_turn_back" not in _tags_g:
+                        fail(
+                            f"autokey shot {_sid_g}: REACT_FACING_AWAY_FROM_THREAT — '{_aid_g}' body faces yaw={_body_yaw:.0f}° "
+                            f"while look='{_lk_g}' is {_diff:.0f}° behind them! (Physically impossible owl-neck stare toward camera!) "
+                            f"FIX: face '{_aid_g}' toward '{_lk_g}' (within ±90°) during the reaction, or cut to a sprint shot after turning."
+                        )
+
+                # 6) CAM_INSIDE_BLOCK / CAM_NEAR_EMISSIVE_BLOCK / CAM_INSIDE_ACTOR / CAM_OCCLUDED_BY_ACTOR
+                _cam_g = _ss_g.get("cam") or {}
+                _sub_list = _cam_g.get("shots") if isinstance(_cam_g.get("shots"), list) and _cam_g.get("shots") else [_cam_g]
+                for _sp_i, _sp_g in enumerate(_sub_list):
+                    if not isinstance(_sp_g, dict):
+                        continue
+                    _subj_g = _sp_g.get("subject", _cam_g.get("subject"))
+                    _stype = str(_sp_g.get("shot") or _cam_g.get("shot") or "medium")
+                    _st_raw = _sp_g.get("start", 0)
+                    _en_raw = _sp_g.get("end", _dur_g)
+                    _p0 = float(_st_raw) if isinstance(_st_raw, (int, float)) else (_dur_g * 0.5 if _st_raw == "mid" else 0.0)
+                    _p1 = float(_en_raw) if isinstance(_en_raw, (int, float)) else (_dur_g * 0.5 if _en_raw == "mid" else float(_dur_g))
+                    for _us in (0.15, 0.5, 0.85):
+                        _ug = max(0.0, min(1.0, (_p0 + (_p1 - _p0) * _us) / max(1.0, float(_dur_g))))
+                        # Resolve subject center, height, span, yaw
+                        _s_ids: set[str] = set()
+                        _is_pt = False
+                        _grp_yaw = 0.0
+                        if isinstance(_subj_g, dict) and _is_v3(_subj_g.get("at")):
+                            _sp_pt = [float(v) for v in _subj_g["at"]]
+                            _sh = float(_subj_g.get("h") or 1.4)
+                            _sspan = float(_subj_g.get("span") or 1.0)
+                            _syaw = math.radians(-float(_subj_g.get("facing") or 0.0))
+                            _is_pt = True
+                        elif isinstance(_subj_g, str) and (_subj_g.startswith("two:") or _subj_g.startswith("group:")):
+                            _ids_l = [x.strip() for x in _subj_g.split(":", 1)[1].split(",") if x.strip() in _winfo]
+                            if not _ids_l:
+                                continue
+                            _s_ids = set(_ids_l)
+                            _pts_l = [_eval_at_u(_winfo[x][0], _ug) for x in _ids_l]
+                            _sp_pt = [sum(q[k] for q in _pts_l) / len(_pts_l) for k in range(3)]
+                            _sh = max(_cast_h.get(x, 1.8) for x in _ids_l)
+                            _sspan = min(4.5, math.hypot(max(q[0] for q in _pts_l) - min(q[0] for q in _pts_l), max(q[2] for q in _pts_l) - min(q[2] for q in _pts_l)))
+                            _fx = sum(math.sin(-math.radians(_resolve_yaw_deg(_figs_g[x], _winfo[x][0], _ug))) for x in _ids_l)
+                            _fz = sum(math.cos(-math.radians(_resolve_yaw_deg(_figs_g[x], _winfo[x][0], _ug))) for x in _ids_l)
+                            _grp_yaw = max(-0.72, min(0.72, math.atan2(_fx, _fz))) if math.hypot(_fx, _fz) > 0.25 else (0.48 if len("".join(_ids_l)) % 2 == 0 else -0.48)
+                            _syaw = _grp_yaw
+                        else:
+                            _tid = str(_subj_g or "").replace("face:", "").strip()
+                            if _tid not in _winfo:
+                                continue
+                            _s_ids = {_tid}
+                            _sp_pt = _eval_at_u(_winfo[_tid][0], _ug)
+                            _sh = _cast_h.get(_tid, 1.8)
+                            _sspan = 0.0
+                            _syaw = -math.radians(_resolve_yaw_deg(_figs_g[_tid], _winfo[_tid][0], _ug))
+                        _az0 = float(_sp_g["azimuth"]) if isinstance(_sp_g.get("azimuth"), (int, float)) else (-16.0 if _stype == "three_quarter" else 0.0)
+                        _az1 = float(_sp_g["azimuthTo"]) if isinstance(_sp_g.get("azimuthTo"), (int, float)) else (_az0 + (10.0 if _az0 <= 0 else -10.0))
+                        _el0 = float(_sp_g["elevation"]) if isinstance(_sp_g.get("elevation"), (int, float)) else float(_DEF_EL.get(_stype, 6))
+                        _el1 = float(_sp_g["elevationTo"]) if isinstance(_sp_g.get("elevationTo"), (int, float)) else _el0
+                        _fov0 = float(_sp_g["fov"]) if isinstance(_sp_g.get("fov"), (int, float)) else float(_DEF_FOV.get(_stype, 46))
+                        _fov1 = float(_sp_g["fovTo"]) if isinstance(_sp_g.get("fovTo"), (int, float)) else max(34.0, _fov0 - 4.0)
+                        _az = _az0 + (_az1 - _az0) * _us
+                        _el = _el0 + (_el1 - _el0) * _us
+                        _fov = _fov0 + (_fov1 - _fov0) * _us
+                        _href = min(2.15, max(0.9, _sh))
+                        _bdist = _SHOT_DIST.get(_stype, 1.9) * _href * (1.0 + min(4.5, _sspan) * 0.24) * (1.0 - 0.06 * _us)
+                        if _sspan > 0:
+                            _hfov = 2.0 * math.atan(math.tan(math.radians(_fov) * 0.5) * (9.0 / 16.0))
+                            _bdist = max(_bdist, (_sspan * 0.68) / max(0.08, math.tan(_hfov * 0.5)))
+                        _ly = _sp_pt[1] + (_sh * 0.45 if _is_pt else (_sh * 0.78 if ("closeup" in _stype or _stype == "ecu_eye") else _sh * 0.56))
+                        _th = _syaw + math.radians(_az)
+                        _elr = math.radians(_el)
+                        _cpos = [
+                            _sp_pt[0] + math.cos(_elr) * math.sin(_th) * _bdist,
+                            max(0.45, _ly + math.sin(_elr) * _bdist),
+                            _sp_pt[2] + math.cos(_elr) * math.cos(_th) * _bdist,
+                        ]
+                        _cb = (math.floor(_cpos[0]), math.floor(_cpos[1]), math.floor(_cpos[2]))
+                        if _cb in _sg_s:
+                            fail(f"autokey shot {_sid_g}: CAM_INSIDE_BLOCK — camera lands inside solid block {list(_cb)} at u={_us:.2f}! Adjust azimuth/elevation/fov so lens stays in open air.")
+                            break
+                        _bad_light = next((lc for lc in _lg_s if math.dist(_cpos, [lc[0] + 0.5, lc[1] + 0.5, lc[2] + 0.5]) < 0.78), None)
+                        if _bad_light:
+                            fail(f"autokey shot {_sid_g}: CAM_NEAR_EMISSIVE_BLOCK — camera sits <0.78m from glowing block {list(_bad_light)} (causes whiteout glare!). Shift azimuth or move the lantern away.")
+                            break
+                        _hit_actor = None
+                        for _oa, (_opts, _, _, _, _) in _winfo.items():
+                            _op = _eval_at_u(_opts, _ug)
+                            _oh = _cast_h.get(_oa, 1.8)
+                            _cdxz = math.hypot(_cpos[0] - _op[0], _cpos[2] - _op[2])
+                            if _cdxz < 0.58 and (_op[1] - 0.1) <= _cpos[1] <= (_op[1] + _oh + 0.35):
+                                _hit_actor = _oa
+                                break
+                        if _hit_actor:
+                            fail(f"autokey shot {_sid_g}: CAM_INSIDE_ACTOR — camera clips inside '{_hit_actor}' at {[round(v, 2) for v in _cpos]} (u={_us:.2f})! Shift azimuth/elevation or spread extras clear of the camera lane.")
+                            break
+                        # Check non-subject actor blocking the sightline between camera and subject eyes
+                        _rx, _ry, _rz = _sp_pt[0] - _cpos[0], _ly - _cpos[1], _sp_pt[2] - _cpos[2]
+                        _rlen2 = _rx * _rx + _ry * _ry + _rz * _rz
+                        if _rlen2 > 0.25:
+                            for _oa, (_opts, _, _, _, _) in _winfo.items():
+                                if _oa in _s_ids:
+                                    continue
+                                _op = _eval_at_u(_opts, _ug)
+                                _oh = _cast_h.get(_oa, 1.8)
+                                _tt = ((_op[0] - _cpos[0]) * _rx + ((_op[1] + _oh * 0.55) - _cpos[1]) * _ry + (_op[2] - _cpos[2]) * _rz) / _rlen2
+                                if 0.15 < _tt < 0.85:
+                                    _qx, _qy, _qz = _cpos[0] + _tt * _rx, _cpos[1] + _tt * _ry, _cpos[2] + _tt * _rz
+                                    if math.hypot(_qx - _op[0], _qz - _op[2]) < 0.48 and (_op[1] - 0.05) <= _qy <= (_op[1] + _oh + 0.25):
+                                        fail(f"autokey shot {_sid_g}: CAM_OCCLUDED_BY_ACTOR — '{_oa}' walks right between the camera and subject '{_subj_g}' (u={_us:.2f})! Rotate camera azimuth or reposition '{_oa}' clear of the sightline.")
+                                        break
+
+                # Record end positions for next shot + loop check
+                for _aid_g, (_pts_g, _, _, _, _) in _winfo.items():
+                    if _pts_g:
+                        _prev_e[_aid_g] = list(_pts_g[-1])
+                        _prev_set_of[_aid_g] = _s_set_g
+                _held_map = {str(pr.get("heldBy")): str(pr.get("item")) for pr in (_raw_g.get("props") or []) if isinstance(pr, dict) and pr.get("heldBy") and pr.get("item")}
+                for _hk, _hv in (_raw_g.get("held") or {}).items():
+                    if isinstance(_hv, list) and _hv and isinstance(_hv[-1], dict) and _hv[-1].get("item"):
+                        _held_map[str(_hk)] = str(_hv[-1]["item"])
+                if _first_info is None:
+                    _subj0 = _cam_g.get("subject")
+                    _lead0 = str(_subj0).replace("two:", "").replace("group:", "").split(",")[0].strip() if isinstance(_subj0, str) else next(iter(_winfo), "")
+                    _first_info = {
+                        "sid": _sid_g, "set": _s_set_g, "lead": _lead0,
+                        "pos": list(_winfo[_lead0][0][0]) if _lead0 in _winfo and _winfo[_lead0][0] else None,
+                        "item": _held_map.get(_lead0),
+                        "shot": str(_cam_g.get("shot") or ""),
+                        "az": float(_cam_g.get("azimuth") or 0.0),
+                    }
+                _leadL = _first_info["lead"]
+                _last_info = {
+                    "sid": _sid_g, "set": _s_set_g, "lead": _leadL,
+                    "pos": list(_winfo[_leadL][0][-1]) if _leadL in _winfo and _winfo[_leadL][0] else None,
+                    "item": _held_map.get(_leadL),
+                    "shot": str(_cam_g.get("shot") or ""),
+                    "az": float(_cam_g.get("azimuthTo") if isinstance(_cam_g.get("azimuthTo"), (int, float)) else (_cam_g.get("azimuth") or 0.0)),
+                }
+
+            # 7) LOOP_VISUAL_MISMATCH — looping narration MUST loop visually!
+            if _first_info and _last_info and len(_ordered_ak) >= 4:
+                _last_cue = cues.get(_last_info["sid"], "")
+                _is_loop = bool(proj_cfg.get("loop")) or bool(re.search(r"(?:and\s+that'?s\s+how|that'?s\s+why|\.\.\.\s*$|…\s*$)", _last_cue, re.I))
+                if _is_loop:
+                    if _last_info["set"] != _first_info["set"]:
+                        fail(
+                            f"LOOP_VISUAL_MISMATCH: final narration loops (\"{_last_cue}\"), but last shot '{_last_info['sid']}' uses set '{_last_info['set']}' "
+                            f"while shot '{_first_info['sid']}' opens on '{_first_info['set']}'! "
+                            "FIX: end the final shot on the EXACT same set, lighting, framing, held item, and hero position as Shot 01 so the video loops seamlessly!"
+                        )
+                    elif _first_info["pos"] and _last_info["pos"]:
+                        _ldist = math.hypot(_last_info["pos"][0] - _first_info["pos"][0], _last_info["pos"][2] - _first_info["pos"][2])
+                        if _ldist > 1.5:
+                            fail(
+                                f"LOOP_VISUAL_MISMATCH: hero '{_first_info['lead']}' ends shot '{_last_info['sid']}' at {[round(v, 2) for v in _last_info['pos']]} "
+                                f"but starts shot '{_first_info['sid']}' at {[round(v, 2) for v in _first_info['pos']]} ({_ldist:.1f}m jump on loop!). "
+                                "FIX: return the hero to within <=1.5m of Shot 01's opening position for a seamless visual loop."
+                            )
+                    if _first_info["item"] and _last_info["item"] != _first_info["item"]:
+                        fail(
+                            f"LOOP_VISUAL_MISMATCH: hero '{_first_info['lead']}' opens shot '{_first_info['sid']}' holding '{_first_info['item']}' "
+                            f"but ends shot '{_last_info['sid']}' holding '{_last_info['item']}'!"
+                        )
+                    if _angle_diff_deg(_last_info["az"], _first_info["az"]) > 28.0:
+                        fail(
+                            f"LOOP_VISUAL_MISMATCH: final shot '{_last_info['sid']}' camera azimuth={_last_info['az']:.0f}° "
+                            f"jumps >28° from Shot '{_first_info['sid']}' opening azimuth={_first_info['az']:.0f}°!"
+                        )
 
     if staged_dir_p.is_file() and not pre_stage:
         dd = json.loads(staged_dir_p.read_text(encoding="utf-8"))
