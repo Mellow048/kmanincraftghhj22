@@ -31,8 +31,8 @@ bukan terjemahan baris EN. Hindari "Bukan X, melainkan Y", "Padahal…" sebagai 
 
 ## 4. Meminjam dari referensi
 - **Boleh (cara bertutur):** gaya bicara, ritme, kata sambung pendek (< 6 kata, kebiasaan genre), bentuk tanya-jawab,
-  langkah First / Then / Now, jenis hook, pacing. Frasa genre 6+ kata yang dipakai ≥ 2 creator ada di
-  `scripts/genre_phrases.txt` (dengan dua sumber di komentar).
+  langkah First / Then / Now, jenis hook, pacing. Frasa genre 6+ kata yang dipakai ≥ 2 creator dapat disimpan di daftar
+  lokal (mis. file `genre_phrases.txt` bila ada, dengan dua sumber di komentar).
 - **Harus milik sendiri:** sudut cerita, twist, payoff, punchline, kalimat utuh, dan kalimat tanda tangan creator
   (mis. BoomBlocks "the secret that makes this work is insane").
 - Topik yang sudah ramai di YouTube boleh kalau cerita, sudut, twist, dan payoff-nya sendiri.

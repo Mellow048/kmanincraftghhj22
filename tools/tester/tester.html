@@ -1681,6 +1681,29 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                   return c;
                 })
               : [];
+          const resolveWaves = (arr) =>
+            Array.isArray(arr)
+              ? arr.map((wv) => {
+                  if (!wv || typeof wv !== 'object') return wv;
+                  const c = { ...wv };
+                  for (const fk of ['f0', 'f1']) {
+                    if (typeof c[fk] === 'string') {
+                      const rv = resolveK(c[fk]);
+                      if (Number.isFinite(rv)) c[fk] = rv;
+                    }
+                  }
+                  if (Array.isArray(c.cells)) {
+                    c.cells = c.cells.map((cell) => {
+                      if (Array.isArray(cell) && cell.length > 3 && typeof cell[3] === 'string') {
+                        const rv = resolveK(cell[3]);
+                        return [cell[0], cell[1], cell[2], Number.isFinite(rv) ? rv : 0];
+                      }
+                      return cell;
+                    });
+                  }
+                  return c;
+                })
+              : [];
           const fxExtras = {
             chests: resolveFX(r.chests),
             blockProps: resolveFX(r.blockProps),
@@ -1690,6 +1713,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             texts: resolveFX(r.texts),
             bursts: resolveFX(r.bursts),
             booms: resolveFX(r.booms),
+            waves: resolveWaves(r.waves),
             glints: resolveFX(r.glints),
             fires: resolveFX(r.fires),
             sunDisc: r.sunDisc && typeof r.sunDisc === 'object' ? { ...r.sunDisc } : null,
@@ -1832,7 +1856,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       };
       function material(color, lit = false) {
         let k = color + ':' + lit;
-        if (!mats.has(k)) mats.set(k, new (lit ? T.MeshBasicMaterial : T.MeshLambertMaterial)({ color }));
+        if (!mats.has(k)) {
+          const m = new (lit ? T.MeshBasicMaterial : T.MeshLambertMaterial)({ color });
+          m.userData.sharedCached = true;
+          mats.set(k, m);
+        }
         return mats.get(k);
       }
       function box(g, x, y, z, w, h, d, c, lit = false) {
@@ -2061,6 +2089,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           root = new T.Group(),
           bins = new Map(),
           cells = new Map(),
+          cellRefs = new Map(),
+          cellBlocks = new Map(),
+          lightCells = [],
           bounds = new T.Box3(),
           resources = [],
           materials = [],
@@ -2355,11 +2386,19 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               }
           }
           let light = data.light || /glowstone|lantern|lava|torch/.test(key),
+            _baseId = key.split(':').pop().split('[')[0],
             trans = /glass|water|ice/.test(key) || data.layer === 'translucent',
-            tex = data.tex || 'block/' + key.split(':').pop().split('[')[0],
+            tex = data.tex || 'block/' + _baseId,
+            pk = size[0] === 1 && size[1] === 1 && size[2] === 1 ? Math.floor(at[0]) + ',' + Math.floor(at[1]) + ',' + Math.floor(at[2]) : null,
             hash = [key, tex, data.tint, light, trans, data.layer, JSON.stringify(el?.faces)].join('|');
-          if (!bins.has(hash)) bins.set(hash, { id, key, tex, data, el, light, trans, items: [] });
-          bins.get(hash).items.push(matrix);
+          if (pk && !cellBlocks.has(pk)) cellBlocks.set(pk, key);
+          if (pk && /^(?:lantern|soul_lantern|glowstone|sea_lantern|jack_o_lantern|shroomlight|redstone_lamp|end_rod)$/.test(_baseId)) {
+            lightCells.push([pos.x, pos.y, pos.z]);
+          }
+          if (!bins.has(hash)) bins.set(hash, { id, key, tex, data, el, light, trans, items: [], posKeys: [] });
+          const bin = bins.get(hash);
+          bin.items.push(matrix);
+          bin.posKeys.push(pk);
           if (light && !w.demo && lights++ < 10) {
             let l = new T.PointLight(0xffa43c, 4.5, 9);
             l.position.copy(pos);
@@ -2412,7 +2451,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           }
         }
         if (!count) messages.push('No block geometry in ' + env.id);
-        for (let { id, key, data, tex, el, items, light, trans } of bins.values()) {
+        for (let { id, key, data, tex, el, items, posKeys, light, trans } of bins.values()) {
           let geom = cube,
             faces = ['east', 'west', 'up', 'down', 'south', 'north'];
           function mat(name, faceSide, faceTint) {
@@ -2462,6 +2501,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           items.forEach((m, i) => {
             mesh.setMatrixAt(i, m);
             if (w.pixel) mesh.setColorAt(i, new T.Color().setScalar(0.76 + seed() * 0.39));
+            const pk = posKeys[i];
+            if (pk) {
+              if (!cellRefs.has(pk)) cellRefs.set(pk, []);
+              cellRefs.get(pk).push([mesh, i, m]);
+            }
           });
           root.add(mesh);
           resources.push(mesh);
@@ -2474,7 +2518,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         }
         let center = bounds.getCenter(new T.Vector3()),
           radius = Math.max(4, bounds.getSize(new T.Vector3()).length() * 0.55);
-        return { root, cells, bounds, center, radius, count, materials, resources, urls, strips, messages, hits };
+        return { root, cells, cellRefs, cellBlocks, lightCells, bounds, center, radius, count, materials, resources, urls, strips, messages, hits };
       }
       function column(e, x, z) {
         return e.build.cells.get(Math.floor(x) + ',' + Math.floor(z)) || [];
@@ -2521,6 +2565,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         acacia_log: { top: 'block/acacia_log_top', down: 'block/acacia_log_top', north: 'block/acacia_log', south: 'block/acacia_log', east: 'block/acacia_log', west: 'block/acacia_log' },
         cherry_log: { top: 'block/cherry_log_top', down: 'block/cherry_log_top', north: 'block/cherry_log', south: 'block/cherry_log', east: 'block/cherry_log', west: 'block/cherry_log' },
         deepslate: { top: 'block/deepslate_top', down: 'block/deepslate_top', north: 'block/deepslate', south: 'block/deepslate', east: 'block/deepslate', west: 'block/deepslate' },
+        quartz_block: { top: 'block/quartz_block_top', down: 'block/quartz_block_bottom', north: 'block/quartz_block_side', south: 'block/quartz_block_side', east: 'block/quartz_block_side', west: 'block/quartz_block_side' },
       };
       function _rawBlockFaces(rawId) {
         const raw = String(rawId || '');
@@ -2534,7 +2579,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         if (base === 'iron_bars') return { tex: 'block/iron_bars', layer: 'cutout', decor: true, el: { from: [7, 0, 0], to: [9, 16, 16] } };
         if (base === 'lantern' || base === 'soul_lantern') return { tex: 'block/' + base, layer: 'cutout', decor: true, el: { from: [5, 0, 5], to: [11, 9, 11] } };
         if (base === 'torch' || base === 'soul_torch') return { tex: 'block/' + base, layer: 'cutout', decor: true, el: { from: [7, 0, 7], to: [9, 10, 9] } };
-        if (base === 'campfire') return { tex: 'block/campfire_log_lit', layer: 'cutout', decor: true, el: { from: [0, 0, 0], to: [16, 7, 16] } };
+        if (base === 'campfire' || base === 'soul_campfire') return { tex: base === 'soul_campfire' ? 'block/soul_campfire_log_lit' : 'block/campfire_log_lit', layer: 'cutout', decor: true, el: { from: [0, 0, 0], to: [16, 7, 16] } };
         if (base === 'wheat_stage7') return { tex: 'block/wheat_stage7', layer: 'cutout', decor: true, el: { from: [1, 0, 1], to: [15, 13, 15] } };
         if (base === 'nether_portal') return { tex: 'block/nether_portal', layer: 'translucent', decor: true, el: { from: [0, 0, 6], to: [16, 16, 10] } };
         if (base === 'glass') return { tex: 'block/glass', layer: 'translucent' };
@@ -2573,6 +2618,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       }
       // Real Minecraft item/block sprite loader (embedded data URI -> HTTP /mc-assets item->block fallback -> null)
       const _itemMatCache = new Map();
+      const _ITEM_TEX_ALIASES = { compass: 'compass_00', clock: 'clock_00', recovery_compass: 'recovery_compass_00' };
       function _cleanItemKey(name) {
         return String(name || '')
           .trim()
@@ -2581,9 +2627,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           .replace(/\.png$/, '');
       }
       function _itemTexUrl(name) {
-        const clean = _cleanItemKey(name);
-        if (!clean || !/^[a-z0-9_]+$/.test(clean)) return null;
+        const rawClean = _cleanItemKey(name);
+        if (!rawClean || !/^[a-z0-9_]+$/.test(rawClean)) return null;
+        const clean = _ITEM_TEX_ALIASES[rawClean] || rawClean;
         const pre = window.__PRELOADED_PROJECT__?.itemTextures || {};
+        if (pre[rawClean]) return pre[rawClean];
         if (pre[clean]) return pre[clean];
         if (!/^https?:/.test(location.protocol)) return null;
         return '/mc-assets/vanilla/1.21.10/textures/item/' + clean + '.png';
@@ -3752,6 +3800,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           );
           const _blocksCam = (pt) => {
             if (inside(s.env, pt)) return true;
+            for (const lc of s.env?.build?.lightCells || []) {
+              if (Math.hypot(pt[0] - lc[0], pt[1] - lc[1], pt[2] - lc[2]) < 0.78) return true;
+            }
             for (const [aid, ast] of entries(states)) {
               if (!ast?.at || ast.hidden || subjIds.has(aid)) continue;
               const ah = s.actors[aid]?.h || 1.85;
@@ -3777,6 +3828,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               camPos[0] = mix(lookPt[0], camPos[0], Math.max(0.45, hitT - 0.08));
               camPos[1] = Math.max(0.55, mix(lookPt[1], camPos[1], Math.max(0.45, hitT - 0.08)) + 0.2);
               camPos[2] = mix(lookPt[2], camPos[2], Math.max(0.45, hitT - 0.08));
+            }
+            // Keep camera smoothly above terrain surface (and nudge off any lantern/block hit by lifting)
+            const hSurf = support(s.env, camPos);
+            if (isFinite(hSurf) && camPos[1] < hSurf + 0.45) {
+              camPos[1] = hSurf + 0.45;
+              for (let step = 0; step < 2 && _blocksCam(camPos); step++) camPos[1] += 0.42;
             }
           }
           o = {
@@ -4920,7 +4977,65 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       let shadowMat = new T.MeshBasicMaterial({ color: 0x170f28, transparent: true, opacity: 0.36, depthWrite: false }),
         shadowGeo = new T.CircleGeometry(1, 12),
         fxGroup = new T.Group(),
-        fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], texts: [], bursts: [], booms: [], glints: [], fires: [], sunDisc: null };
+        fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], texts: [], bursts: [], booms: [], waves: [], glints: [], fires: [], sunDisc: null },
+        _fxBuildGen = 0;
+      const _zeroMat = new T.Matrix4().makeScale(0, 0, 0);
+      const _modifiedCellMap = new Map();
+      const _tmpWaveM = new T.Matrix4(),
+        _tmpWavePos = new T.Vector3(),
+        _tmpWaveQuat = new T.Quaternion(),
+        _tmpWaveSc = new T.Vector3(),
+        _tmpWaveSc2 = new T.Vector3();
+      function _wavePopScale(u) {
+        if (u < 0) return 0;
+        if (u < 3) return 0.6 + 0.48 * (1 - Math.pow(1 - u / 3, 2));
+        if (u < 6) {
+          const k = Math.max(0, Math.min(1, (u - 3) / 3));
+          return 1.08 - 0.08 * (k * k * (3 - 2 * k));
+        }
+        return 1;
+      }
+      function _setCellRefMatrix(ref, nextMat) {
+        const mesh = ref[0], idx = ref[1], orig = ref[2];
+        const key = mesh.uuid + ':' + idx;
+        if (!_modifiedCellMap.has(key)) _modifiedCellMap.set(key, [mesh, idx, orig]);
+        mesh.setMatrixAt(idx, nextMat);
+        mesh.instanceMatrix.needsUpdate = true;
+      }
+      function _restoreModifiedCells() {
+        if (!_modifiedCellMap.size) return;
+        const touched = new Set();
+        for (const [mesh, idx, orig] of _modifiedCellMap.values()) {
+          mesh.setMatrixAt(idx, orig);
+          touched.add(mesh);
+        }
+        for (const mesh of touched) mesh.instanceMatrix.needsUpdate = true;
+        _modifiedCellMap.clear();
+      }
+      function _disposeSubtree(root) {
+        if (!root) return;
+        const geos = new Set(),
+          ms = new Set(),
+          texs = new Set();
+        root.traverse((obj) => {
+          if (obj.userData?.sharedItemMat) return;
+          if (obj.isLight && typeof obj.dispose === 'function') obj.dispose();
+          const g = obj.geometry;
+          if (g && g !== cube && g !== shadowGeo) geos.add(g);
+          const rawM = obj.material;
+          const mList = Array.isArray(rawM) ? rawM : rawM ? [rawM] : [];
+          for (const m of mList) {
+            if (!m || m === shadowMat || m === glowTexture || m.userData?.sharedCached || m.userData?.sharedItemMat) continue;
+            ms.add(m);
+            if ((m.userData?.ownedTex || obj.isSprite || obj.userData?.isSignText) && m.map && !m.userData?.sharedTex) {
+              texs.add(m.map);
+            }
+          }
+        });
+        for (const t of texs) t.dispose?.();
+        for (const m of ms) m.dispose?.();
+        for (const g of geos) g.dispose?.();
+      }
       sceneRoot.parent?.add?.(fxGroup);
       function chestModel() {
         const MR = window.__MC_RIGS__;
@@ -5013,16 +5128,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         return new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
       }
       function buildShotFX(s) {
-        fxGroup.traverse((obj) => {
-          if (obj.userData?.sharedItemMat) return;
-          if ((obj.isSprite || obj.userData?.isSignText) && obj.material) {
-            obj.material.map?.dispose?.();
-            obj.material.dispose?.();
-          }
-        });
+        const myGen = typeof _fxBuildGen !== 'undefined' ? ++_fxBuildGen : 0;
+        if (typeof _restoreModifiedCells === 'function') _restoreModifiedCells();
+        if (typeof _disposeSubtree === 'function') _disposeSubtree(fxGroup);
         fxGroup.clear();
         sceneRoot.add(fxGroup);
-        fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], texts: [], bursts: [], booms: [], glints: [], fires: [], sunDisc: null };
+        fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], texts: [], bursts: [], booms: [], waves: [], glints: [], fires: [], sunDisc: null };
         const fx = s.fx || {};
         const CHEST_ROT = window.__MC_RIGS__?.CHEST_ROT || { south: 0, north: 180, east: 270, west: 90 };
         for (const c of fx.chests || []) {
@@ -5039,12 +5150,17 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             const m = box(g, ox, oy + sy * 0.5, oz, sx, sy, sz, bx.color || '#a67b4b');
             if (bx.tex) {
               const cleanT = String(bx.tex).replace(/\.png$/, '');
+              const stemT = cleanT.replace(/^(?:block|item)\//, '');
               const preMap = window.__PRELOADED_PROJECT__?.textures || {};
-              const preB = preMap[cleanT] || preMap[cleanT.replace(/^block\//, '')] || preMap['block/' + cleanT.replace(/^block\//, '')];
+              const preItems = window.__PRELOADED_PROJECT__?.itemTextures || {};
+              const preB = preMap[cleanT] || preMap[stemT] || preMap['block/' + stemT] || preItems[stemT] || preItems[_ITEM_TEX_ALIASES[stemT] || stemT];
               const bUrl = preB || (/^https?:/.test(location.protocol) ? '/mc-assets/vanilla/1.21.10/textures/' + cleanT + '.png' : null);
               if (bUrl) {
                 new T.TextureLoader().load(bUrl, (tx) => {
-                  m.material = new T.MeshLambertMaterial({ map: crisp(tx) });
+                  if (typeof _fxBuildGen !== 'undefined' && myGen !== _fxBuildGen) { tx.dispose(); return; }
+                  const mat = new T.MeshLambertMaterial({ map: crisp(tx) });
+                  mat.userData.ownedTex = true;
+                  m.material = mat;
                   dirty = true;
                 });
               }
@@ -5186,7 +5302,51 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               })
             : [];
           fxGroup.add(g);
-          fxState.booms.push({ spec: bm, root: g, flashSphere, flashMat, blastLight, ring, ringMat, puffs, hiss, debris, size: S });
+          const boomRefs = [];
+          if (Array.isArray(bm.cells) && bm.cells.length && E?.build?.cellRefs) {
+            for (const c of bm.cells) {
+              if (!Array.isArray(c) || c.length < 3) continue;
+              const hit = E.build.cellRefs.get(Math.floor(c[0]) + ',' + Math.floor(c[1]) + ',' + Math.floor(c[2]));
+              if (hit) for (const ref of hit) boomRefs.push(ref);
+            }
+          }
+          fxState.booms.push({ spec: bm, root: g, flashSphere, flashMat, blastLight, ring, ringMat, puffs, hiss, debris, size: S, cellRefs: boomRefs, cellsHidden: null });
+        }
+        // Lightweight preview for raw.waves (scales real InstancedMesh blocks for base swaps; translucent/colored proxy cubes for cross-set/ghost swaps)
+        let _waveBudget = 240;
+        for (const wv of fx.waves || []) {
+          if (_waveBudget <= 0 || !Array.isArray(wv?.cells) || !wv.cells.length) continue;
+          const n = wv.cells.length,
+            f0 = Number(wv.f0 ?? 0),
+            f1 = Number(wv.f1 ?? f0),
+            fromSrc = String(wv.from || 'air'),
+            toSrc = String(wv.to || 'base'),
+            style = String(wv.style || 'pop'),
+            toWorld = toSrc !== 'base' && toSrc !== 'air' ? P.worlds?.[toSrc] : null;
+          for (let ci = 0; ci < n && _waveBudget > 0; ci++) {
+            const cell = wv.cells[ci];
+            if (!Array.isArray(cell) || cell.length < 3) continue;
+            const cx = Math.floor(Number(cell[0])),
+              cy = Math.floor(Number(cell[1])),
+              cz = Math.floor(Number(cell[2])),
+              cf = cell.length > 3 ? Number(cell[3]) : f0 + (n > 1 ? ((f1 - f0) * ci) / (n - 1) : 0),
+              pk = cx + ',' + cy + ',' + cz,
+              baseRefs = E?.build?.cellRefs?.get(pk) || null;
+            let proxy = null;
+            if (style === 'ghost' || (toSrc !== 'base' && toSrc !== 'air')) {
+              const blkId = toWorld?.build?.cellBlocks?.get(pk) || (style === 'ghost' ? null : 'stone');
+              const col = style === 'ghost' ? (wv.ghostColor || '#4de1ff') : color(blkId || 'stone');
+              const mat = style === 'ghost'
+                ? new T.MeshBasicMaterial({ color: col, transparent: true, opacity: Number(wv.ghostAlpha ?? 0.45), depthWrite: false })
+                : new T.MeshLambertMaterial({ color: col });
+              proxy = new T.Mesh(cube, mat);
+              proxy.position.set(cx + 0.5, cy + 0.5, cz + 0.5);
+              proxy.visible = false;
+              fxGroup.add(proxy);
+            }
+            fxState.waves.push({ cf, fromSrc, toSrc, style, baseRefs, proxy, lastKey: null });
+            _waveBudget--;
+          }
         }
         for (const gl of fx.glints || []) {
           const sp = makeGlintSprite();
@@ -5331,10 +5491,46 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             }
           }
         }
+        for (const wv of fxState.waves || []) {
+          const u = f - wv.cf;
+          const sc = wv.style === 'cut' ? (u >= 0 ? 1 : 0) : typeof _wavePopScale === 'function' ? _wavePopScale(u) : u >= 0 ? 1 : 0;
+          const qKey = sc <= 0.001 ? -1 : sc >= 0.999 ? 100 : Math.round(sc * 50);
+          if (qKey === wv.lastKey) continue;
+          wv.lastKey = qKey;
+          if (wv.proxy) {
+            wv.proxy.visible = sc > 0.001;
+            if (wv.proxy.visible) wv.proxy.scale.setScalar(sc);
+          }
+          if (wv.baseRefs && wv.style !== 'ghost' && typeof _setCellRefMatrix === 'function') {
+            if (wv.toSrc === 'base' && wv.fromSrc === 'air') {
+              for (const ref of wv.baseRefs) {
+                if (sc <= 0.001) _setCellRefMatrix(ref, _zeroMat);
+                else if (sc >= 0.999) _setCellRefMatrix(ref, ref[2]);
+                else {
+                  ref[2].decompose(_tmpWavePos, _tmpWaveQuat, _tmpWaveSc);
+                  _tmpWaveSc2.copy(_tmpWaveSc).multiplyScalar(sc);
+                  _tmpWaveM.compose(_tmpWavePos, _tmpWaveQuat, _tmpWaveSc2);
+                  _setCellRefMatrix(ref, _tmpWaveM);
+                }
+              }
+            } else if (wv.fromSrc === 'base' && wv.toSrc !== 'base') {
+              const hide = u >= 0;
+              for (const ref of wv.baseRefs) _setCellRefMatrix(ref, hide ? _zeroMat : ref[2]);
+            }
+          }
+        }
         for (const bm of fxState.booms || []) {
           const sp = bm.spec, bf = Number(sp.f ?? 0), fuse = Math.max(1, Number(sp.fuse ?? 45));
           const at = sp.at || zero;
           const u = f - bf;
+          if (bm.cellRefs?.length && typeof _setCellRefMatrix === 'function') {
+            const hideCells = u >= 0;
+            if (hideCells !== bm.cellsHidden) {
+              bm.cellsHidden = hideCells;
+              for (const ref of bm.cellRefs) _setCellRefMatrix(ref, hideCells ? _zeroMat : ref[2]);
+              if (!hideCells) for (const wv of fxState.waves || []) wv.lastKey = null;
+            }
+          }
           const inFuse = u < 0 && u >= -fuse;
           bm.root.visible = inFuse || (u >= 0 && u < Number(sp.smoke ?? 42) + 12);
           if (!bm.root.visible) continue;
@@ -5431,6 +5627,20 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         }
       }
       function switchShot(s) {
+        _restoreModifiedCells();
+        _disposeSubtree(fxGroup);
+        for (let r of vals(rigs)) {
+          if (r.waterRipple) {
+            r.waterRipple.mesh?.geometry?.dispose?.();
+            r.waterRipple.mat?.dispose?.();
+            r.waterRipple = null;
+          }
+          if (r.nameTag) {
+            r.nameTag.material?.dispose?.();
+            r.nameTag = null;
+          }
+          _disposeSubtree(r.root);
+        }
         let change = E !== s.env;
         if (change) {
           E?.build.root.removeFromParent();
@@ -5505,6 +5715,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           tex = _nameTagTexCache.get(clean);
         }
         const sp = new T.Sprite(new T.SpriteMaterial({ map: tex.tex, transparent: true, depthTest: false, fog: false, toneMapped: false }));
+        sp.material.userData.sharedTex = true;
         sp.center.set(0.5, 0);
         sp.renderOrder = 1100;
         const hW = 0.28;
@@ -5563,7 +5774,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           const tagLabel = tagAct?.text || r.d?.tag || '';
           if (tagLabel && !r.d?.prop) {
             if (!r.nameTag || r.nameTagLabel !== tagLabel) {
-              if (r.nameTag) r.nameTag.removeFromParent();
+              if (r.nameTag) {
+                r.nameTag.material?.dispose?.();
+                r.nameTag.removeFromParent();
+              }
               r.nameTag = _makeNameTagSprite(tagLabel);
               r.nameTagLabel = tagLabel;
               if (r.nameTag) sceneRoot.add(r.nameTag);
@@ -5626,15 +5840,23 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           lidEl.style.borderBlock = '0px solid transparent';
           lidEl.style.boxShadow = 'none';
         } else {
-          // Realistic feathered eyelid squint / blink (soft rounded dark shadow lids closing smoothly from top & bottom)
-          const pClose = Math.min(50, lidAmt * 50);
-          const feather = Math.max(2, (1 - lidAmt * 0.85) * 18);
-          const lo = Math.max(0, pClose - feather * 0.4);
-          const hi = Math.min(50, pClose + feather);
+          // Match src/minecraft/McShort.tsx feathered dual-lid gradient + >0.85 smooth blackout ramp
+          const hPct = Math.min(55, 55 * lidAmt);
+          const op = clamp(lidAmt * 2.2, 0, 1);
+          const blk = lidAmt > 0.85 ? clamp((lidAmt - 0.85) / 0.15, 0, 1) : 0;
+          const tSolid = (hPct * 0.72).toFixed(1),
+            tMid = (hPct * 0.88).toFixed(1),
+            tEnd = hPct.toFixed(1),
+            bSolid = (100 - hPct * 0.72).toFixed(1),
+            bMid = (100 - hPct * 0.88).toFixed(1),
+            bEnd = (100 - hPct).toFixed(1),
+            sa = op.toFixed(3),
+            ea = (0.88 * op).toFixed(3);
           lidEl.style.borderBlock = '0px solid transparent';
           lidEl.style.background =
-            `linear-gradient(to bottom, #020308 0%, #020308 ${lo.toFixed(1)}%, rgba(2,3,8,0.82) ${pClose.toFixed(1)}%, rgba(0,0,0,0) ${hi.toFixed(1)}%, rgba(0,0,0,0) ${(100 - hi).toFixed(1)}%, rgba(2,3,8,0.82) ${(100 - pClose).toFixed(1)}%, #020308 ${(100 - lo).toFixed(1)}%, #020308 100%)`;
-          lidEl.style.boxShadow = `inset 0 0 ${Math.round(32 + lidAmt * 70)}px rgba(0,0,0,${(0.4 + lidAmt * 0.55).toFixed(2)})`;
+            `linear-gradient(rgba(2,3,5,${blk.toFixed(3)}), rgba(2,3,5,${blk.toFixed(3)})), ` +
+            `linear-gradient(to bottom, rgba(2,3,5,${sa}) 0%, rgba(2,3,5,${sa}) ${tSolid}%, rgba(2,3,5,${ea}) ${tMid}%, rgba(2,3,5,0) ${tEnd}%, rgba(2,3,5,0) ${bEnd}%, rgba(2,3,5,${ea}) ${bMid}%, rgba(2,3,5,${sa}) ${bSolid}%, rgba(2,3,5,${sa}) 100%)`;
+          lidEl.style.boxShadow = `inset 0 0 ${Math.round(28 + lidAmt * 64)}px rgba(0,0,0,${(0.35 + lidAmt * 0.55).toFixed(2)})`;
         }
         const isPov =
           Boolean(activePov) ||

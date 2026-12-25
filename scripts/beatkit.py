@@ -1807,7 +1807,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             if who in scene_actor_slot and not is_cut:
                 src_pt = '"prev"'
             look_arg = f', look={act["to"]!r}' if act.get("to") else ""
-            figs_dict[who] = f'{fn}([{src_pt}, {dst_pt}], speed={spd}, facing=0{look_arg})'
+            figs_dict[who] = f'{fn}([{src_pt}, {dst_pt}], speed={spd}{look_arg})'
             move_acts = []
             if beat.mood in ("town", "hope") and not SOMBER_WALK_RE.search(beat.say):
                 move_acts.append('{"kind": "bounce", "f": 2, "len": 28}')
@@ -1818,7 +1818,8 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         elif kind == "crowd_flee":
             who_list = act["who_list"]
             from_who = act["from_who"]
-            figs_dict[from_who] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": "cam"}}'
+            from_look = f', "look": {who_list[0]!r}' if who_list else ""
+            figs_dict[from_who] = f'{{"at": {sp_ref}["center"], "facing": 0{from_look}}}'
             acts_dict[from_who] = '[{"kind": "wave", "f": 0, "len": 30}, {"kind": "talk", "f": 0, "len": 36}]'
             at_f = 4
             for ci, cid in enumerate(who_list):
@@ -2004,13 +2005,17 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             rk = act.get("kind", "wave")
             akind, default_expr = REACT_TO_ACT.get(rk, ("wave", "happy"))
             expr = act.get("expr") or default_expr
-            look_part = f', "look": {act["target"]!r}' if act.get("target") else ""
+            tgt_id = act.get("target")
+            look_part = f', "look": {tgt_id!r}' if tgt_id else ""
             figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0{look_part}}}'
             al = [f'{{"kind": {akind!r}, "f": 2, "len": 28}}']
             if expr:
                 al.append(f'{{"kind": "expr", "f": 4, "expr": {expr!r}}}')
             acts_dict[who] = "[" + ", ".join(al) + "]"
-            subject_expr = repr(who)
+            if isinstance(tgt_id, str) and tgt_id != who and tgt_id in film.cast:
+                subject_expr = f'"two:{who},{tgt_id}"'
+            else:
+                subject_expr = repr(who)
 
         # Ensure any extra declared beat actors are visibly staged cleanly (never stacking on occupied slots!)
         # Slots are only referenced inside the generated fig expressions, so occupancy is read back from

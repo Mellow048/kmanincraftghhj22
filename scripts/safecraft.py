@@ -172,11 +172,75 @@ WEAR_DEFAULT_SLOTS: dict[str, str] = {
     "scarf": "neck",
 }
 
+NON_DRAWABLE_CONTAINER_ITEMS: frozenset[str] = frozenset({
+    "chest", "trapped_chest", "ender_chest", "shulker_box",
+})
+
+
+def _load_non_drawable_items() -> frozenset[str]:
+    """Load Minecraft special-renderer items (no sprite, no block model -> PROP_NOT_DRAWABLE in mc-stage)."""
+    fallback = {
+        "air", "shield", "chest", "trapped_chest", "ender_chest", "shulker_box",
+        "decorated_pot", "conduit", "big_dripleaf", "small_dripleaf",
+        "player_head", "creeper_head", "skeleton_skull", "wither_skeleton_skull",
+        "zombie_head", "piglin_head", "dragon_head",
+        "white_banner", "red_banner", "blue_banner", "black_banner",
+        "white_bed", "red_bed", "blue_bed", "black_bed",
+    }
+    manifest = Path(__file__).resolve().parents[1] / "mc-assets" / "manifest.json"
+    if not manifest.is_file():
+        return frozenset(fallback)
+    try:
+        items = json.loads(manifest.read_text(encoding="utf-8")).get("items") or {}
+        found = {k for k, v in items.items() if isinstance(v, dict) and not v.get("blockModel") and not v.get("layers")}
+        return frozenset(found | fallback)
+    except Exception:
+        return frozenset(fallback)
+
+
+NON_DRAWABLE_ITEMS: frozenset[str] = _load_non_drawable_items()
+
+ACT_ALIASES: dict[str, str] = {
+    "lying": "bed",
+}
+
+SHIELD_REMOTION_TEX = "entity/shield/shield_base_nopattern"
+
+
+def _ensure_shield_remotion_act(
+    acts: dict,
+    actor: str,
+    f: int | str = 0,
+    to: int | str | None = None,
+    block: bool = False,
+) -> None:
+    """Guarantee Remotion renders a real 3D off-hand shield (Mob.tsx reads acts hold/block, NOT raw.held)."""
+    lst = acts.setdefault(actor, [])
+    if any(
+        isinstance(a, dict)
+        and (
+            a.get("kind") in ("block", "clank")
+            or (a.get("kind") == "hold" and "shield" in str(a.get("item") or "").lower())
+        )
+        for a in lst
+    ):
+        return
+    if isinstance(f, (int, float)) and isinstance(to, (int, float)):
+        span = max(4, int(to) - int(f))
+    else:
+        span = 9999
+    if block:
+        lst.append({"kind": "block", "side": "l", "f": f, "len": span})
+    else:
+        lst.append({"kind": "hold", "item": SHIELD_REMOTION_TEX, "side": "l", "f": f, "len": span})
+
 
 def hold_item(actor: str, item: str, *, f: int = 0, to: int | None = None,
               prop_id: str | None = None) -> dict:
     """One-line bone-locked hand item spec for `add_shot(props=[hold_item(...)])`.
-    Auto-syncs into `raw.held[actor]` so BOTH Tester HTML and Remotion lock it to the hand."""
+    Auto-syncs into `raw.held[actor]` so BOTH Tester HTML and Remotion lock it to the hand.
+    Special-renderer items like `shield` are automatically stripped from `props` and routed
+    into `raw.held` (+ Remotion off-hand shield act) so `mc-stage` never crashes with `PROP_NOT_DRAWABLE`."""
     safe_item = re.sub(r"[^a-z0-9]+", "-", str(item).strip().lower()).strip("-")
     safe_actor = re.sub(r"[^a-z0-9]+", "-", str(actor).strip().lower()).strip("-")
     d: dict = {
@@ -188,6 +252,160 @@ def hold_item(actor: str, item: str, *, f: int = 0, to: int | None = None,
     if to is not None:
         d["_hold_to"] = to
     return d
+
+
+def shield_equip(actor: str, f: int = 0, *, to: int | None = None, block: bool = False) -> dict:
+    """Equip a real 3D off-hand shield on `actor` safely (never crashes `mc-stage`!).
+    Pass inside `props=[shield_equip('leo')]`. `ShotBuilder.add_shot` auto-routes `'shield'`
+    into `raw.held[actor]` (for Tester HTML + `SHIELD_NOT_HELD`) AND adds the Remotion
+    `acts[actor]` `hold`/`block` entry for `entity/shield/shield_base_nopattern`."""
+    spec = hold_item(actor, "shield", f=f, to=to)
+    if block:
+        spec["_shield_block"] = True
+    return spec
+
+
+def dig_action(
+    actor: str,
+    at: tuple[float, float, float] | list[float],
+    f: int = 16,
+    item: str = "iron_shovel",
+    *,
+    n: int = 14,
+    length: int = 18,
+    colors: tuple[str, ...] | list[str] = ("#7c5536", "#5c3d24", "#4ade80"),
+    cause: str = "dig_dirt",
+) -> dict:
+    """One-line digging bundle (shovel/pickaxe in hand + `mine` swing + dirt `raw.bursts`).
+    Returns `{'props', 'acts', 'raw'}` ready to merge into `sb.add_shot(...)`."""
+    pt = [round(float(v), 3) for v in at]
+    f_i = max(0, int(f))
+    it = str(item).strip().lower()
+    return {
+        "props": [hold_item(actor, it)],
+        "acts": {actor: [{"kind": "mine", "f": max(0, f_i - 4), "len": int(length), "target": pt}]},
+        "raw": {
+            "held": {actor: [{"f": 0, "item": it}]},
+            "bursts": [{"f": f_i, "at": pt, "n": int(n), "colors": list(colors), "cause": str(cause)}],
+        },
+    }
+
+
+def pour_water_action(
+    actor: str,
+    from_pt: tuple[float, float, float] | list[float],
+    land_pt: tuple[float, float, float] | list[float],
+    f: int = 24,
+    *,
+    f1: int | None = None,
+    item: str = "water_bucket",
+    n: int = 18,
+    cells: list[list[int]] | None = None,
+    cause: str = "water_pour",
+) -> dict:
+    """One-line water-pour bundle (`water_bucket` + reach + `raw.pours` stream + splash `raw.bursts`).
+    Matches `src/minecraft/Build.tsx` `PourSpec` and Tester HTML splash particles."""
+    fp = [round(float(v), 3) for v in from_pt]
+    lp = [round(float(v), 3) for v in land_pt]
+    f0_i = max(0, int(f))
+    f1_i = int(f1) if f1 is not None else f0_i + 20
+    it = str(item).strip().lower()
+    pour_cells = (
+        [[int(c) for c in row] for row in cells]
+        if cells is not None
+        else [[math.floor(lp[0]), math.floor(lp[1]), math.floor(lp[2]), f0_i + 3]]
+    )
+    return {
+        "props": [hold_item(actor, it)],
+        "acts": {actor: [{"kind": "reach", "f": max(0, f0_i - 6), "len": 16, "target": lp}]},
+        "raw": {
+            "held": {actor: [{"f": 0, "item": it}]},
+            "pours": [{"from": fp, "to": lp, "f0": f0_i, "f1": f1_i, "cells": pour_cells, "kind": "water"}],
+            "bursts": [{"f": f0_i + 4, "at": lp, "n": int(n), "colors": ["#e0f2fe", "#7dd3fc", "#38bdf8"], "cause": str(cause)}],
+        },
+    }
+
+
+def blink_squint(mode: str = "squint_shut", *, f: int = 0, end_f: int = 74) -> list[list[float]]:
+    """Return feathered `raw.eyelids` `[frame, 0..1]` keys (0=open, 1=shut).
+    Modes: `'squint_shut'` (close tight for blast/sleep), `'blink_open'` (flutter awake),
+    `'full_blink'` (single natural blink starting at `f`)."""
+    f0 = max(0, int(f))
+    ef = max(f0 + 26, int(end_f))
+    if mode == "squint_shut":
+        if f0 == 0:
+            return [[0, 0.0], [min(18, ef - 12), 0.0], [min(32, ef - 4), 0.96], [ef, 0.98]]
+        return [[0, 0.0], [f0, 0.0], [min(f0 + 14, ef - 2), 0.96], [ef, 0.98]]
+    if mode == "blink_open":
+        if f0 == 0:
+            return [[0, 0.98], [min(14, ef - 30), 0.96], [min(28, ef - 18), 0.12], [min(38, ef - 10), 0.55], [min(50, ef - 2), 0.0], [ef, 0.0]]
+        return [[0, 0.98], [f0, 0.96], [min(f0 + 14, ef - 14), 0.12], [min(f0 + 24, ef - 8), 0.55], [min(f0 + 36, ef - 1), 0.0], [ef, 0.0]]
+    if mode == "full_blink":
+        return [[f0, 0.0], [f0 + 8, 0.96], [f0 + 16, 0.96], [f0 + 26, 0.0]]
+    raise ValueError(
+        f"Unknown blink_squint mode '{mode}'. Use 'squint_shut', 'blink_open', or 'full_blink'."
+    )
+
+
+def sleep_zzz(
+    actor: str,
+    at: tuple[float, float, float] | list[float],
+    f: int = 0,
+    *,
+    color: str = "#93c5fd",
+    scale: float = 0.82,
+    to: int | None = None,
+    pose: str = "headDrop",
+    y_off: float = 2.9,
+) -> dict:
+    """One-line sleeping gag bundle (drooping/resting pose + floating `'ZZZ'` `worldMarks`).
+    `at` is the actor's feet `[x, y, z]`; `'ZZZ'` floats at `y + y_off`."""
+    pt = [round(float(at[0]), 3), round(float(at[1]) + float(y_off), 3), round(float(at[2]), 3)]
+    f_i = max(0, int(f))
+    mark: dict = {"at": pt, "text": "ZZZ", "color": str(color), "scale": float(scale), "from": f_i}
+    if to is not None:
+        mark["to"] = int(to)
+    norm_pose = ACT_ALIASES.get(str(pose), str(pose))
+    return {
+        "acts": {actor: [{"kind": norm_pose, "f": f_i, "len": 9999}]},
+        "raw": {"worldMarks": [mark]},
+    }
+
+
+def creeper_wade(
+    points: list[list[float] | tuple[float, ...] | str],
+    speed: float = 0.055,
+    *,
+    start: int | str = 0,
+    water_y: float = -0.55,
+    facing: float | None = None,
+    look=None,
+    **extra,
+) -> dict:
+    """Build a wading creeper `figs[id]` entry (`y = -0.55` + `wading = True` on every waypoint).
+    Prevents `WATER_WALKING_ACTOR` Jesus-walking automatically."""
+    wy = round(float(water_y), 3)
+    via: list = []
+    for p in points:
+        if isinstance(p, str):
+            via.append(p)
+        else:
+            via.append([round(float(p[0]), 3), wy, round(float(p[2]), 3)])
+    if facing is None and len(via) >= 2 and isinstance(via[-1], list) and isinstance(via[-2], list):
+        dx = float(via[-1][0]) - float(via[-2][0])
+        dz = float(via[-1][2]) - float(via[-2][2])
+        if abs(dx) > 1e-4 or abs(dz) > 1e-4:
+            facing = round(-math.degrees(math.atan2(dx, dz)), 1)
+    out: dict = {
+        "walk": {"via": via, "start": start, "speed": float(speed)},
+        "wading": True,
+    }
+    if facing is not None:
+        out["facing"] = float(facing)
+    if look is not None:
+        out["look"] = look
+    out.update(extra)
+    return out
 
 
 def wear_accessory(kind_or_item: str, slot: str | None = None, *,
@@ -1500,17 +1718,25 @@ class ShotBuilder:
                 h_seq = []
             if h_seq:
                 held_map[h_actor] = h_seq
-                first_it = str(h_seq[0].get("item") or "")
-                if first_it and not first_it.startswith("fx:") and not any(
-                    isinstance(ep, dict) and ep.get("heldBy") == h_actor and ep.get("item") == first_it
-                    for ep in (props or [])
+                first_it = str(h_seq[0].get("item") or "").strip().lower()
+                if first_it == "shield":
+                    _ensure_shield_remotion_act(acts, h_actor, h_seq[0].get("f", 0), h_seq[1].get("f") if len(h_seq) > 1 and not h_seq[1].get("item") else None)
+                elif (
+                    first_it
+                    and not first_it.startswith("fx:")
+                    and first_it not in NON_DRAWABLE_ITEMS
+                    and not any(
+                        isinstance(ep, dict) and ep.get("heldBy") == h_actor and ep.get("item") == first_it
+                        for ep in (props or [])
+                    )
                 ):
                     clean_props.append({"id": f"held-{re.sub(r'[^a-z0-9]+', '-', h_actor.lower()).strip('-')}-{re.sub(r'[^a-z0-9]+', '-', first_it.lower()).strip('-')}", "item": first_it, "heldBy": h_actor})
         for p in (props or []):
             pd = dict(p)
             hold_f = pd.pop("_hold_f", 0)
             hold_to = pd.pop("_hold_to", None)
-            it = str(pd.get("item") or "")
+            shield_block = bool(pd.pop("_shield_block", False))
+            it = str(pd.get("item") or "").strip().lower()
             hb = pd.get("heldBy")
             if it.startswith("fx:"):
                 if not hb:
@@ -1523,10 +1749,30 @@ class ShotBuilder:
             else:
                 if it and not re.fullmatch(r"[a-z0-9_]+", it):
                     raise ValueError(f"Shot {sid}: prop item '{it}' must match ^[a-z0-9_]+$ for VoxelSet validation.")
-                if it in ("chest", "trapped_chest", "ender_chest", "shulker_box"):
+                if it in NON_DRAWABLE_ITEMS:
+                    if hb:
+                        # Auto-route special-renderer hand items (e.g. shield) into raw.held instead of crashing mc-stage!
+                        if hb not in held_map or not any(isinstance(e, dict) and e.get("item") == it for e in held_map.get(hb, [])):
+                            seq = [{"f": hold_f, "item": it}]
+                            if hold_to is not None:
+                                seq.append({"f": hold_to})
+                            held_map[hb] = seq
+                        if it == "shield":
+                            _ensure_shield_remotion_act(acts, hb, hold_f, hold_to, block=shield_block)
+                        continue
+                    if it in NON_DRAWABLE_CONTAINER_ITEMS:
+                        raise ValueError(
+                            f"Shot {sid}: item='{it}' has a special renderer and crashes mc-stage (PROP_NOT_DRAWABLE)! "
+                            "Use props=[{'id': 'box', 'chest': True, 'at': [x,y,z], 'open': [[0,0],[f,0.9]]}] or raw.chests=[...] (NEVER swap a chest for 'barrel'!)."
+                        )
+                    if it == "shield":
+                        raise ValueError(
+                            f"Shot {sid}: item='shield' cannot be placed in VoxelSet props (PROP_NOT_DRAWABLE)! "
+                            "Use props=[shield_equip('<actor>')] or raw.held={'<actor>': [{'f': 0, 'item': 'shield'}]}."
+                        )
                     raise ValueError(
                         f"Shot {sid}: item='{it}' has a special renderer and crashes mc-stage (PROP_NOT_DRAWABLE)! "
-                        "Use props=[{'id': 'box', 'chest': True, 'at': [x,y,z], 'open': [[0,0],[f,0.9]]}] or raw.chests=[...] (NEVER swap a chest for 'barrel'!)."
+                        "Use a blockProp helper (visible_bed/visible_chest/...) or pass heldBy via hold_item('<actor>', '<item>')."
                     )
                 clean_props.append(pd)
                 # Auto-sync every held prop into raw.held[hb] so Tester HTML & Remotion ALWAYS lock it to the hand!
@@ -1535,6 +1781,12 @@ class ShotBuilder:
                     if hold_to is not None:
                         seq.append({"f": hold_to})
                     held_map[hb] = seq
+        for h_actor, h_seq in list(held_map.items()):
+            for hi_idx, h_entry in enumerate(h_seq):
+                if isinstance(h_entry, dict) and str(h_entry.get("item") or "").strip().lower() == "shield":
+                    nxt_off = h_seq[hi_idx + 1].get("f") if hi_idx + 1 < len(h_seq) and isinstance(h_seq[hi_idx + 1], dict) and not h_seq[hi_idx + 1].get("item") else None
+                    _ensure_shield_remotion_act(acts, h_actor, h_entry.get("f", 0), nxt_off)
+                    break
         if held_map:
             raw["held"] = held_map
         props = clean_props
@@ -1610,6 +1862,9 @@ class ShotBuilder:
             mob_type = str((self.cast.get(afid) or {}).get("mob") or "player")
             for a in alist:
                 k = a.get("kind")
+                if k in ACT_ALIASES:
+                    k = ACT_ALIASES[k]
+                    a["kind"] = k
                 if k not in CANONICAL_ACTS:
                     raise ValueError(
                         f"Shot {sid}: unknown act kind '{k}' on '{afid}'. "
@@ -1858,6 +2113,56 @@ class ShotBuilder:
         ):
             if v_val is not None:
                 cam_obj[k_name] = v_val
+        # Guard 2d: prevent impossible >125° owl-neck facing vs look conflicts (fw >= 4)
+        if self._fw_ver() >= 4 and "allow_turn_back" not in _raw_tags:
+            for _af_id, _af_spec in figs.items():
+                _lk_v = _af_spec.get("look")
+                if _lk_v is None or _lk_v == "cam" or _lk_v == _af_id:
+                    continue
+                _via_a = (_af_spec.get("walk") or {}).get("via") or []
+                _pos_a = _af_spec.get("at") or (_via_a[0] if _via_a else None)
+                if not (isinstance(_pos_a, list) and len(_pos_a) >= 3):
+                    continue
+                _tgt_a = None
+                if isinstance(_lk_v, str) and _lk_v in figs:
+                    _tvia = (figs[_lk_v].get("walk") or {}).get("via") or []
+                    _tgt_a = figs[_lk_v].get("at") or (_tvia[0] if _tvia else None)
+                elif isinstance(_lk_v, (list, tuple)) and len(_lk_v) >= 3:
+                    _tgt_a = list(_lk_v)
+                if not (isinstance(_tgt_a, (list, tuple)) and len(_tgt_a) >= 3):
+                    continue
+                _dx_l = float(_tgt_a[0]) - float(_pos_a[0])
+                _dz_l = float(_tgt_a[2]) - float(_pos_a[2])
+                if math.hypot(_dx_l, _dz_l) < 0.8:
+                    continue
+                _want_yaw = round(-math.degrees(math.atan2(_dx_l, _dz_l)), 1)
+                _has_move = bool(_af_spec.get("walk")) or (isinstance(_af_spec.get("keys"), list) and len(_af_spec["keys"]) >= 2)
+                if _has_move and len(_via_a) >= 2 and isinstance(_via_a[0], list) and isinstance(_via_a[1], list):
+                    _mv_dx = float(_via_a[-1][0]) - float(_via_a[0][0])
+                    _mv_dz = float(_via_a[-1][2]) - float(_via_a[0][2])
+                    if math.hypot(_mv_dx, _mv_dz) >= 0.4:
+                        _body_yaw = float(_af_spec["facing"]) if isinstance(_af_spec.get("facing"), (int, float)) else -math.degrees(math.atan2(_mv_dx, _mv_dz))
+                        _diff_l = abs(((_want_yaw - _body_yaw + 180.0) % 360.0) - 180.0)
+                        if _diff_l > 125.0:
+                            _af_spec.pop("look", None)
+                            print(f"[safecraft] Shot {sid}: dropped owl-neck look='{_lk_v}' on moving '{_af_id}' ({_diff_l:.0f}° behind heading).")
+                elif not _has_move and isinstance(_af_spec.get("facing"), (int, float)):
+                    _body_yaw = float(_af_spec["facing"])
+                    _diff_l = abs(((_want_yaw - _body_yaw + 180.0) % 360.0) - 180.0)
+                    if _diff_l > 125.0:
+                        _reach_bad = any(
+                            isinstance(_a_r.get("target"), list) and len(_a_r["target"]) >= 3
+                            and (
+                                -math.sin(math.radians(_want_yaw)) * (float(_a_r["target"][0]) - float(_pos_a[0]))
+                                + math.cos(math.radians(_want_yaw)) * (float(_a_r["target"][2]) - float(_pos_a[2]))
+                            ) < -0.05
+                            for _a_r in (acts.get(_af_id) or [])
+                            if isinstance(_a_r, dict) and _a_r.get("kind") in ("reach", "point", "punch", "place", "knock", "press")
+                        )
+                        if not _reach_bad:
+                            _af_spec["facing"] = _want_yaw
+                            print(f"[safecraft] Shot {sid}: auto-turned '{_af_id}' facing {_body_yaw:.0f}° -> {_want_yaw:.0f}° to match look='{_lk_v}'.")
+
         # Auto-cinematic camera drift (matches 0/176 static holds across creeper-parents, enderman-parents, monster-village):
         _has_explicit_cam_move = bool(
             cam_overrides
@@ -1874,6 +2179,104 @@ class ShotBuilder:
             cam_obj["fovTo"] = round(max(35.0, _base_fov - 5.0), 1)
             cam_obj["azimuth"] = _base_az
             cam_obj["azimuthTo"] = round(_base_az + _sign * 10.0, 1)
+        # Guard 2e: auto-dodge non-subject actor cylinders along single-subject camera lens axis (CAM_INSIDE_ACTOR / CAM_OCCLUDED_BY_ACTOR)
+        if (
+            self._fw_ver() >= 4
+            and not cam_overrides
+            and not sub_shots
+            and not raw.get("cam")
+            and "static_cam" not in tags
+            and isinstance(subj, str)
+            and not subj.startswith(("two:", "group:"))
+        ):
+            _cs_id = subj.replace("face:", "").strip()
+            _cs_spec = figs.get(_cs_id) or {}
+            def _interp_fig_pos(_fs: dict, _u: float) -> list[float] | None:
+                _via = (_fs.get("walk") or {}).get("via") or []
+                _pts = [p for p in _via if isinstance(p, list) and len(p) >= 3]
+                if not _pts:
+                    _ks = [k.get("at") for k in (_fs.get("keys") or []) if isinstance(k, dict) and isinstance(k.get("at"), list) and len(k["at"]) >= 3]
+                    _pts = _ks
+                if not _pts:
+                    _at = _fs.get("at")
+                    return [float(_at[0]), float(_at[1]), float(_at[2])] if (isinstance(_at, list) and len(_at) >= 3) else None
+                if len(_pts) == 1:
+                    return [float(_pts[0][0]), float(_pts[0][1]), float(_pts[0][2])]
+                _segs = [math.dist(_pts[i], _pts[i + 1]) for i in range(len(_pts) - 1)]
+                _tot = sum(_segs)
+                if _tot <= 1e-6:
+                    return [float(_pts[0][0]), float(_pts[0][1]), float(_pts[0][2])]
+                _goal = max(0.0, min(1.0, _u)) * _tot
+                _acc = 0.0
+                for _i, _sl in enumerate(_segs):
+                    if _acc + _sl >= _goal or _i == len(_segs) - 1:
+                        _t = (_goal - _acc) / max(1e-6, _sl)
+                        _a, _b = _pts[_i], _pts[_i + 1]
+                        return [float(_a[j]) + (float(_b[j]) - float(_a[j])) * _t for j in range(3)]
+                    _acc += _sl
+                return [float(_pts[-1][0]), float(_pts[-1][1]), float(_pts[-1][2])]
+            _other_specs = [(_oid, _os, float((self.cast.get(_oid) or {}).get("h") or 1.8)) for _oid, _os in figs.items() if _oid != _cs_id]
+            if _other_specs and _interp_fig_pos(_cs_spec, 0.0) is not None:
+                _sh_c = float((self.cast.get(_cs_id) or {}).get("h") or 1.8)
+                _href_c = min(2.15, max(0.9, _sh_c))
+                _shot_mult = {
+                    "wide": 2.9, "establishing": 3.2, "macro_wide": 3.5, "two_shot": 2.4,
+                    "medium": 1.9, "three_quarter": 1.9, "closeup": 1.35, "face_closeup": 1.25,
+                    "reaction_closeup": 1.3, "ecu_eye": 0.95, "low_angle": 1.9, "high_angle": 2.5,
+                    "overhead": 3.2, "dutch": 1.9, "hero": 1.9, "pull_back": 2.4,
+                }.get(shot, 1.9)
+                _def_el_c = {"wide": 8, "establishing": 10, "high_angle": 26, "low_angle": -6, "hero": -4, "overhead": 52}.get(shot, 6)
+                _el_c = math.radians(float(cam_obj.get("elevation", _def_el_c)))
+                def _yaw_fig_at_u(_fs: dict, _u: float) -> float:
+                    if isinstance(_fs.get("facing"), (int, float)):
+                        return float(_fs["facing"])
+                    _p0 = _interp_fig_pos(_fs, max(0.0, _u - 0.05))
+                    _p1 = _interp_fig_pos(_fs, min(1.0, _u + 0.05))
+                    if _p0 is not None and _p1 is not None and math.hypot(_p1[0] - _p0[0], _p1[2] - _p0[2]) > 0.05:
+                        return -math.degrees(math.atan2(_p1[0] - _p0[0], _p1[2] - _p0[2]))
+                    return 0.0
+                _az0_c = float(cam_obj.get("azimuth", -16.0 if shot == "three_quarter" else 0.0))
+                _az1_c = float(cam_obj.get("azimuthTo", _az0_c))
+                def _cam_hits_other_at_u(_a0: float, _a1: float) -> bool:
+                    for _u in (0.15, 0.5, 0.85):
+                        _sp_u = _interp_fig_pos(_cs_spec, _u)
+                        if _sp_u is None:
+                            continue
+                        _syaw_u = -math.radians(_yaw_fig_at_u(_cs_spec, _u))
+                        _ly_c = _sp_u[1] + (_sh_c * 0.78 if ("closeup" in shot or shot == "ecu_eye") else _sh_c * 0.56)
+                        _azu = _a0 + (_a1 - _a0) * _u
+                        _th = _syaw_u + math.radians(_azu)
+                        for _d_c in {_shot_mult * _href_c * (1.0 - 0.06 * _u), max(float(min_d or 3.2), _shot_mult * _href_c)}:
+                            _cp = [
+                                _sp_u[0] + math.cos(_el_c) * math.sin(_th) * _d_c,
+                                max(0.45, _ly_c + math.sin(_el_c) * _d_c),
+                                _sp_u[2] + math.cos(_el_c) * math.cos(_th) * _d_c,
+                            ]
+                            _rx, _ry, _rz = _sp_u[0] - _cp[0], _ly_c - _cp[1], _sp_u[2] - _cp[2]
+                            _rl2 = _rx * _rx + _ry * _ry + _rz * _rz
+                            for _oid, _os, _oh in _other_specs:
+                                _op = _interp_fig_pos(_os, _u)
+                                if _op is None:
+                                    continue
+                                if math.hypot(_cp[0] - _op[0], _cp[2] - _op[2]) < 0.82 and _op[1] - 0.15 <= _cp[1] <= _op[1] + _oh + 0.4:
+                                    return True
+                                if _rl2 > 0.25:
+                                    _tt = ((_op[0] - _cp[0]) * _rx + (_op[1] + _oh * 0.55 - _cp[1]) * _ry + (_op[2] - _cp[2]) * _rz) / _rl2
+                                    if 0.12 < _tt < 0.88:
+                                        _qx, _qy, _qz = _cp[0] + _tt * _rx, _cp[1] + _tt * _ry, _cp[2] + _tt * _rz
+                                        if math.hypot(_qx - _op[0], _qz - _op[2]) < 0.55 and _op[1] - 0.05 <= _qy <= _op[1] + _oh + 0.25:
+                                            return True
+                    return False
+                if _cam_hits_other_at_u(_az0_c, _az1_c):
+                    _delta_az = _az1_c - _az0_c
+                    for _off in (28.0, -28.0, 44.0, -44.0, 62.0, -62.0, 72.0, -72.0):
+                        _na0 = max(-72.0, min(72.0, _az0_c + _off))
+                        _na1 = max(-78.0, min(78.0, _na0 + _delta_az))
+                        if not _cam_hits_other_at_u(_na0, _na1):
+                            cam_obj["azimuth"] = round(_na0, 1)
+                            cam_obj["azimuthTo"] = round(_na1, 1)
+                            print(f"[safecraft] Shot {sid}: auto-shifted camera azimuth {_az0_c:.0f}°->{_na0:.0f}° to clear non-subject actor cylinder.")
+                            break
         if min_d and float(min_d) > 2.4:
             cam_obj["min_d"] = float(min_d)
         if not is_cut and self.shots:

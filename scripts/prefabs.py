@@ -79,7 +79,12 @@ from reusable import (  # noqa: E402, F401
 )
 from reusable import __all__ as _reusable_all  # noqa: E402, F401
 from safecraft import (  # noqa: E402, F401
+    ACT_ALIASES,
+    NON_DRAWABLE_ITEMS,
     WEAR_DEFAULT_SLOTS,
+    blink_squint,
+    creeper_wade,
+    dig_action,
     glyph_line,
     hold_item,
     make_block_prop,
@@ -87,13 +92,21 @@ from safecraft import (  # noqa: E402, F401
     make_box,
     make_crown_prop,
     make_sign_board,
+    pour_water_action,
+    shield_equip,
+    sleep_zzz,
     sub_shot,
     wear_accessory,
 )
 
 __all__ = [
     *_reusable_all,
+    "ACT_ALIASES",
+    "NON_DRAWABLE_ITEMS",
     "WEAR_DEFAULT_SLOTS",
+    "blink_squint",
+    "creeper_wade",
+    "dig_action",
     "glyph_line",
     "hold_item",
     "make_block_prop",
@@ -101,6 +114,9 @@ __all__ = [
     "make_box",
     "make_crown_prop",
     "make_sign_board",
+    "pour_water_action",
+    "shield_equip",
+    "sleep_zzz",
     "sub_shot",
     "wear_accessory",
 ]

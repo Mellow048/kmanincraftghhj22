@@ -7,9 +7,102 @@ shot's live pose so there are 0 unintended cuts, and optional `@word` `reveal` s
 """
 from __future__ import annotations
 
+import json
 import math
 from mcshort import core
 from mcshort.core import EASE, F, N, cam
+
+EMISSIVE_BLOCKS = frozenset({
+    "lantern", "soul_lantern", "glowstone", "sea_lantern",
+    "jack_o_lantern", "shroomlight", "redstone_lamp", "end_rod",
+})
+_EMISSIVE_CACHE: dict[tuple[str, int], set[tuple[int, int, int]]] = {}
+
+
+def _load_emissive_cells(set_id: str | None) -> set[tuple[int, int, int]]:
+    """Load emissive block coordinates from sets/<set_id>.voxel.json (cached by path + mtime)."""
+    if not set_id or not getattr(core, "SETS", None):
+        return set()
+    vf = core.SETS / f"{set_id}.voxel.json"
+    if not vf.is_file():
+        return set()
+    try:
+        key = (str(vf), vf.stat().st_mtime_ns)
+        if key in _EMISSIVE_CACHE:
+            return _EMISSIVE_CACHE[key]
+        vd = json.loads(vf.read_text(encoding="utf-8"))
+        pal = vd.get("palette") or {}
+        out: set[tuple[int, int, int]] = set()
+        for op in vd.get("ops") or []:
+            blk = op.get("block")
+            if blk is None:
+                continue
+            name = str(pal.get(blk, blk)).split("[")[0].replace("minecraft:", "")
+            if name not in EMISSIVE_BLOCKS:
+                continue
+            if op.get("op") == "block":
+                at = op.get("at")
+                if isinstance(at, list) and len(at) >= 3:
+                    out.add((int(at[0]), int(at[1]), int(at[2])))
+            elif op.get("op") == "fill":
+                a, b = op.get("from") or [], op.get("to") or []
+                if len(a) >= 3 and len(b) >= 3:
+                    for y in range(min(int(a[1]), int(b[1])), max(int(a[1]), int(b[1])) + 1):
+                        for z in range(min(int(a[2]), int(b[2])), max(int(a[2]), int(b[2])) + 1):
+                            for x in range(min(int(a[0]), int(b[0])), max(int(a[0]), int(b[0])) + 1):
+                                out.add((x, y, z))
+        _EMISSIVE_CACHE[key] = out
+        return out
+    except Exception:
+        return set()
+
+
+def _near_emissive(pt, light_cells: set | None, min_dist: float = 0.80) -> bool:
+    """Return True when camera position sits <0.80m from an emissive lantern/glowstone block (prevents whiteout glare)."""
+    if not light_cells:
+        return False
+    px, py, pz = float(pt[0]), float(pt[1]), float(pt[2])
+    md2 = float(min_dist) * float(min_dist)
+    for lx, ly, lz in light_cells:
+        dx, dy, dz = px - (lx + 0.5), py - (ly + 0.5), pz - (lz + 0.5)
+        if dx * dx + dy * dy + dz * dz < md2:
+            return True
+    return False
+
+
+def _subject_actor_ids(subj) -> set[str]:
+    if isinstance(subj, str):
+        if subj.startswith("face:"):
+            return {subj[5:].strip()}
+        if subj.startswith(("two:", "group:")):
+            return {x.strip() for x in subj.split(":", 1)[1].split(",") if x.strip()}
+        return {subj.strip()}
+    if isinstance(subj, dict) and isinstance(subj.get("targets"), (list, tuple)):
+        return {str(it).strip() for it in subj["targets"] if isinstance(it, str) and it.strip()}
+    return set()
+
+
+def _sightline_actor_blocked(pos, target_pt, f: float, keys: dict, heights: dict, set_mobs: dict, exclude_ids: set[str] | None = None, radius: float = 0.54) -> bool:
+    """Return True if any non-subject actor cylinder sits between camera `pos` and `target_pt`."""
+    rx, ry, rz = float(target_pt[0]) - float(pos[0]), float(target_pt[1]) - float(pos[1]), float(target_pt[2]) - float(pos[2])
+    rlen2 = rx * rx + ry * ry + rz * rz
+    if rlen2 <= 0.25:
+        return False
+    excl = exclude_ids or set()
+    for fid in set(keys) | set(set_mobs):
+        if fid in excl:
+            continue
+        st = _actor_state(fid, f, keys, heights, set_mobs)
+        if not st or st.get("hidden"):
+            continue
+        ax, ay, az = st["at"]
+        h = st.get("h", 1.8)
+        tt = ((ax - pos[0]) * rx + ((ay + h * 0.55) - pos[1]) * ry + (az - pos[2]) * rz) / rlen2
+        if 0.12 < tt < 0.88:
+            qx, qy, qz = pos[0] + tt * rx, pos[1] + tt * ry, pos[2] + tt * rz
+            if (ay - 0.05) <= qy <= (ay + h + 0.25) and math.hypot(qx - ax, qz - az) < radius:
+                return True
+    return False
 
 DEG = math.pi / 180.0
 ASPECT = 9.0 / 16.0
@@ -599,14 +692,18 @@ def _actor_blocked(pt, f: float, keys: dict, heights: dict, set_mobs: dict, radi
     return False
 
 
-def _unstick_pos(pos, cells: set, f: float = 0.0, keys: dict | None = None, heights: dict | None = None, set_mobs: dict | None = None):
-    """Push camera point out of solid voxels and out of live actor bodies."""
+def _unstick_pos(pos, cells: set, f: float = 0.0, keys: dict | None = None, heights: dict | None = None, set_mobs: dict | None = None, light_cells: set | None = None):
+    """Push camera point out of solid voxels, <0.80m emissive lanterns, and live actor bodies."""
     p = list(pos)
     p[1] = max(0.35, p[1])
-    bad = lambda pt: (bool(cells) and _blocked_pt(pt, cells)) or (keys is not None and _actor_blocked(pt, f, keys, heights or {}, set_mobs or {}))
+    bad = lambda pt: (
+        (bool(cells) and _blocked_pt(pt, cells))
+        or _near_emissive(pt, light_cells)
+        or (keys is not None and _actor_blocked(pt, f, keys, heights or {}, set_mobs or {}))
+    )
     if not bad(p):
         return p
-    # Try small local radial offsets first (avoid stepping through actors/walls)
+    # Try small local radial offsets first (avoid stepping through actors/walls/lanterns)
     for dy in (0.0, 0.45, 0.9, 1.5, 2.4, 3.6):
         for dx, dz in ((0.0, 0.0), (0.7, 0.0), (-0.7, 0.0), (0.0, 0.7), (0.0, -0.7), (0.7, 0.7), (-0.7, -0.7)):
             c = [p[0] + dx, max(0.35, p[1] + dy), p[2] + dz]
@@ -633,10 +730,11 @@ def _clear_solid(pos, top, cells: set):
     return p
 
 
-def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, set_mobs: dict, cells: set):
+def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, set_mobs: dict, cells: set, light_cells: set | None = None):
     u = _clamp((f - f0) / max(1e-6, float(f1 - f0)), 0.0, 1.0)
     e = _ease_fn(s["ease"])(u)
     S = _subject_state(s["subject"], f, keys, heights, set_mobs)
+    subj_ids = _subject_actor_ids(s.get("subject"))
     az = _lerp(s["az0"], s["az1"], e)
     # Keep single-actor frontal shots out of back-of-head angles unless caller explicitly allows rear framing!
     _subj_s = str(s.get("subject") or "")
@@ -656,9 +754,12 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
         d = max(d, d_span)
     d = max(d, S.get("min_d", 2.0), float(s.get("min_d", 0.0)))
     fa = math.atan2(S["fwd"][0], S["fwd"][2])
-    # Bias opposing two:/group: shots onto a 3/4 diagonal so cameras don't spam flat 90-deg side profiles
-    if isinstance(s.get("subject"), str) and s["subject"].startswith(("two:", "group:")) and abs(S["fwd"][0]) > 0.85 and abs(az) < 22.0:
-        fa += math.copysign(28.0 * DEG, az if abs(az) > 1.0 else 1.0)
+    # Bias opposing two:/group: shots onto a 3/4 diagonal so neither E-W nor N-S pairs read as flat side profiles
+    if isinstance(s.get("subject"), str) and s["subject"].startswith(("two:", "group:")):
+        if abs(S["fwd"][0]) > 0.85 and abs(az) < 22.0:
+            fa += math.copysign(28.0 * DEG, az if abs(az) > 1.0 else 1.0)
+        elif abs(S["fwd"][2]) > 0.85 and abs(az) < 18.0:
+            fa += math.copysign(22.0 * DEG, az if abs(az) > 1.0 else 1.0)
     center = [S["pos"][0], S["pos"][1] + S["h"] * 0.5, S["pos"][2]]
     chest = [S["pos"][0], S["pos"][1] + S["h"] * 0.6, S["pos"][2]]
 
@@ -673,7 +774,12 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
         ]
 
     pos = cand_pos(az, el)
-    bad_pt = lambda pt: (bool(cells) and (_blocked_pt(pt, cells) or _los_blocked(pt, S["top"], cells) or _los_blocked(pt, chest, cells))) or _actor_blocked(pt, f, keys, heights, set_mobs)
+    bad_pt = lambda pt: (
+        (bool(cells) and (_blocked_pt(pt, cells) or _los_blocked(pt, S["top"], cells) or _los_blocked(pt, chest, cells)))
+        or _near_emissive(pt, light_cells)
+        or _actor_blocked(pt, f, keys, heights, set_mobs)
+        or _sightline_actor_blocked(pt, chest, f, keys, heights, set_mobs, exclude_ids=subj_ids)
+    )
     if not s.get("wipe") and not s.get("keepAngle") and bad_pt(pos):
         found = False
         # Exhaust front/side angles across heights and distances FIRST so obstacles never flip the camera behind an actor's back!
@@ -734,8 +840,11 @@ def is_director_cam(c: dict) -> bool:
     return bool(c.get("shot") or c.get("shots") or c.get("subject") or c.get("reveal"))
 
 
-def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose, set_mobs: dict, cells: set, continuous: bool, camera_style: str = "in-this-town", is_hook: bool = False):
+def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose, set_mobs: dict, cells: set, continuous: bool, camera_style: str = "in-this-town", is_hook: bool = False, light_cells: set | None = None):
     """Build dense continuous CamKey list for one shot in Sketch_Engine style, returning (cam_keys, end_pose, whips)."""
+    if light_cells is None:
+        _set_id = s_spec.get("set") or ((getattr(core, "A", None) or {}).get("shotSets") or {}).get(sid) or (getattr(core, "A", None) or {}).get("defaultSet")
+        light_cells = _load_emissive_cells(_set_id)
     c = dict(s_spec.get("cam") or {})
     if s_spec.get("reveal") and "reveal" not in c:
         c["reveal"] = s_spec["reveal"]
@@ -832,7 +941,7 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
 
     def eval_part(idx: int, f: float):
         p = parts[idx]
-        tgt = _shot_target(p, f, p["f0"], p["f1"], keys, heights, set_mobs, cells)
+        tgt = _shot_target(p, f, p["f0"], p["f1"], keys, heights, set_mobs, cells, light_cells=light_cells)
         if idx == 0:
             if prev_pose is None or c.get("cut") or p["move"] == "cut" or not continuous:
                 return tgt
@@ -867,7 +976,7 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
     for f in sample_fs:
         sf = float(min(f, n - 1))
         pose = eval_cam(sf)
-        new_pos = _unstick_pos(pose["pos"], cells, sf, keys, heights, set_mobs)
+        new_pos = _unstick_pos(pose["pos"], cells, sf, keys, heights, set_mobs, light_cells=light_cells)
         delta = _sub(new_pos, pose["pos"])
         if any(abs(v) > 1e-4 for v in delta):
             if "tgt" in pose:

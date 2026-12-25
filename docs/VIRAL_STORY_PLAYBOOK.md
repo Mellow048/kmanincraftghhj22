@@ -31,12 +31,16 @@
    - Last shot returns visually to **Shot `01`'s exact `set`, camera framing, hero position, and held item** so `"and that's how..."` loops seamlessly into frame `0`!
 
 ## 2. Common-Sense Continuity Laws (Zero Confusion!)
-- **NO same-set teleport resets:** Even with `cut=True`, if consecutive shots stay on the **same `set`** without a time jump, a chasing mob CANNOT snap backward `>2.5m` (`SAME_SET_CONTINUITY_RESET` fails `--strict`!).
-- **NO Jesus-walking on water:** Keep dry scenes on solid stone. Whenever mobs swim/step into a moat, **show the entry splash** and lower them to `y=-0.55` with `wading=True` (`WATER_WALKING_ACTOR`).
-- **Destruction MUST persist:** After blowing up a house with `make_boom(..., cells=[...])`, the next shot on that street must use a **damaged/ruins set variant** so blown-up houses stay blown up!
-- **Show every spoken prop & verb literally:**
-  - *Digging?* Hold `iron_shovel` + dirt `bursts` (or `waves`).
-  - *Shield?* Hold `shield` (3D vanilla wooden+iron shield).
-  - *Sleeping?* Resting pose (`headDrop`/`lying`/`sit`) + `"ZZZ"` `worldMarks`.
-  - *Squint / closed eyes / open eyes?* Key `raw.eyelids` (`[[0, 0], [10, 0.96], [28, 0.96], [48, 0.0]]` — renders soft feathered lids closing & blinking open!).
-  - *Hiss / swell / boom?* Use `make_boom(...)` (`raw.booms`) — NEVER `bounce` + confetti!
+- **NO same-set teleport resets:** Even with `cut=True`, if consecutive shots stay on the **same `set`** without a time jump (`days/weeks/months/years later`, `the next ...`), a chasing mob CANNOT snap backward `>2.5m` (`SAME_SET_CONTINUITY_RESET` fails `--strict`!).
+- **NO Jesus-walking on water:** Keep dry scenes on solid stone. Whenever mobs swim/step into a moat, **show the entry splash** (`WATER_NO_SPLASH_ENTRY`) and lower them with `creeper_wade(points, speed=0.055, *, water_y=-0.55)` (`y=-0.55` + `wading=True`, checked at any elevation by `WATER_WALKING_ACTOR`).
+- **Destruction MUST persist:** After blowing up a house with `make_boom(..., cells=[...])`, the next shot on that street must use a **damaged/ruins set variant** so blown-up houses stay blown up (`BOOM_WITHOUT_PERSISTENT_CRATER`).
+- **Wrap narration & keep Shorts moving:** Wrap `narration.md` lines in ```` ```narration ... ``` ```` with `[01]` headers (`NARRATION_MISSING_FENCE`, `NARRATION_MISSING_CLIP_HEADER`). Open on visible physical action (`HOOK_FIRST_FRAME_BORING`), keep effective median shot `<= 2.5s` (`MEDIAN_SHOT_SLOW` fails `> 3.0s`), vary consecutive acts (`CONSECUTIVE_IDENTICAL_ACTS`), escalate at the midpoint (`STALE_REBUILD_OR_NO_ESCALATION`), and end on Shot `01`'s exact set/framing/hero (`LOOP_VISUAL_MISMATCH`).
+- **Show every spoken prop & verb literally (1-line helpers in `scripts/safecraft.py` & `scripts/prefabs.py`):**
+  - *Digging?* `dig_action(actor, at, f=16, item="iron_shovel")` *(tool + dirt burst).*
+  - *Pouring water?* `pour_water_action(actor, from_pt, land_pt, f=24)` *(bucket + pour stream).*
+  - *Shield?* `shield_equip(actor, f=0, *, to=None, block=False)` *(auto-routes to `raw.held` + off-hand Remotion `hold`/`block` — NEVER put raw `shield` in `props`, caught by `UNSUPPORTED_PROP_IN_PROPS` / `SHIELD_NOT_HELD`).*
+  - *Sleeping?* `sleep_zzz(actor, at, f=0, *, pose="headDrop", y_off=2.9)` *(uses `bed`/`headDrop`/`sit`/`kneel` + `"ZZZ"` `worldMarks`; `ACT_ALIASES = {"lying": "bed"}` auto-aliases `"lying"` to `"bed"`).*
+  - *Squint / closed eyes / open eyes?* `blink_squint(mode="squint_shut"|"blink_open"|"full_blink", *, f=0, end_f=74)` *(writes feathered `raw.eyelids` keyframes).*
+  - *Wading creeper?* `creeper_wade(points, speed=0.055, *, water_y=-0.55)` *(sets `y=-0.55` + `wading=True`).*
+  - *Hiss / swell / boom?* `make_boom(at, f, mob="creeper1", fuse=45, size=1.25, smoke=42, flash=2, shake=[0.22, 14], water=True)` (`raw.booms`) — NEVER `bounce` + confetti!
+- **Preview in browser BEFORE GitHub Actions:** keep `tools/tester/tester.html` clean (`MASTER_BASE64=0`), run `python3 scripts/tester.py <slug> --copy --raw --build-only`, and scrub every shot (`raw.booms[].cells` hide + `raw.waves` preview work live!).

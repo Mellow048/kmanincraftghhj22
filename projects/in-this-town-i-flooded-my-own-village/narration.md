@@ -1,5 +1,6 @@
 # Narration — I Dug A Water Moat Around My House And Everyone Thought I Was Crazy
 
+```narration
 # clip 01-hook
 [01] Why did I flood my own front yard with water when everyone called me crazy?
 [02] Every morning I dug a deeper dirt trench all the way around my house.
@@ -35,3 +36,4 @@
 # clip 05-loop
 [29] The next morning, everyone was digging moats—and our golem was still sleeping!
 [30] I grinned beside my bright island yard—and that's...
+```

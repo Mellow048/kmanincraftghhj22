@@ -24,7 +24,9 @@ Vertical `9:16` Minecraft story & explainer shorts built with **Remotion + Three
    - [ENGINE.md](ENGINE.md) — Renderer, `src/minecraft/`, `mcq.py`, thumbnails, patch-and-glue
    - [productions/README.md](productions/README.md) — Episode workspace mapping onto `projects/<slug>/`
    - [topics/in-this-town/README.md](topics/in-this-town/README.md), [topics/explainer/README.md](topics/explainer/README.md), [topics/server-lore/README.md](topics/server-lore/README.md), [topics/story-time/README.md](topics/story-time/README.md)
-   - [docs/AUTONOMOUS-BASELINE-GUIDE.md](docs/AUTONOMOUS-BASELINE-GUIDE.md) — 4-reference floor, 6-point Go/No-Go scorecard, `CRITIC_OFFLINE` (exit 4) self-audit fallback
+   - [docs/REFERENCE_BASELINE_CARD.md](docs/REFERENCE_BASELINE_CARD.md) — 45s cheat-card distilling all 6 reference hits (`python3 scripts/reference_gate.py --digest`)
+   - [docs/VIRAL_STORY_PLAYBOOK.md](docs/VIRAL_STORY_PLAYBOOK.md) — 7-beat viral Shorts blueprint, MC-logic running gags, continuity laws & 1-line helpers
+   - [docs/AUTONOMOUS-BASELINE-GUIDE.md](docs/AUTONOMOUS-BASELINE-GUIDE.md) — 6-reference floor, 6-point Go/No-Go scorecard, `CRITIC_OFFLINE` (exit 4) self-audit fallback
    - [docs/retention/CAMERA-CHOREOGRAPHY.md](docs/retention/CAMERA-CHOREOGRAPHY.md), [docs/retention/WHOLESOME-STORY-CRAFT.md](docs/retention/WHOLESOME-STORY-CRAFT.md), [docs/retention/DIRECTOR-WORKER-WORKFLOW.md](docs/retention/DIRECTOR-WORKER-WORKFLOW.md)
    - [skills/minecraft-story/ENGINE_API.md](skills/minecraft-story/ENGINE_API.md) & [skills/mini-worker/SKILL.md](skills/mini-worker/SKILL.md) (`.claude/skills` and `.opencode/skills/mini-worker` symlink to `skills/` — single source of truth)
 
@@ -43,11 +45,13 @@ npm run check:itt -- projects/<slug>/narration.md
 # optional: node scripts/check_itt_script.mjs --seconds 90 --allow-final-cta projects/<slug>/narration.md
 
 # Static checks (no local render/TTS! Fast models: fix, then re-run once more after your last edit)
+python3 scripts/reference_gate.py --digest
 python3 scripts/test_direction.py
 npm run typecheck
 python3 scripts/preflight.py <slug> --strict
-npm run tester -- <slug> --copy --raw --build-only   # duplicate clean master tester.html -> gitignored tester-<slug>.html with short embedded (works via file://)
-npm run tester -- <slug> --copy                      # same, plus launch local HTTP server (auto-port, isolated localStorage, textures + mix.mp3)
+python3 scripts/reference_gate.py <slug> --strict
+python3 scripts/tester.py <slug> --copy --raw --build-only   # duplicate clean master tester.html (MASTER_BASE64=0) -> gitignored tester-<slug>.html; review in browser BEFORE CI!
+npm run tester -- <slug> --copy                              # same, plus launch local HTTP server (auto-port, isolated localStorage, textures + mix.mp3)
 npm run ship -- <CompId>   # once staged + smoke audit + review.md exist
 
 # Plan-first mini-worker (0-RPM status check + fallback exit 4 = do it yourself)
@@ -72,9 +76,9 @@ For rendering, push to `main` and dispatch `.github/workflows/render-chunked-tts
 | Narration-video mismatch / stiff acting / mob crouch | [NARRATION_VISUAL_ALIGNMENT.md](standards/NARRATION_VISUAL_ALIGNMENT.md), [CHARACTER_PERFORMANCE.md](standards/CHARACTER_PERFORMANCE.md) |
 | Camera clipping / framing / `9:16` eyelines | [CAMERA_DIRECTION.md](standards/CAMERA_DIRECTION.md), [CAMERA-CHOREOGRAPHY.md](docs/retention/CAMERA-CHOREOGRAPHY.md) |
 | TTS (`edge-tts` default), silence holds, `in_this_town_sad.m4a`, captions | [EDITING_AND_SOUND_DESIGN.md](standards/EDITING_AND_SOUND_DESIGN.md) |
-| Safe Python builders & prefabs (`Stage`, `SAFE_BLOCKS`) | [scripts/safecraft.py](scripts/safecraft.py), [templates/RECIPES.md](templates/RECIPES.md) |
+| Safe Python builders & prefabs (`Stage`, `SAFE_BLOCKS`, `make_boom`, `dig_action`, `pour_water_action`, `blink_squint`, `sleep_zzz`, `creeper_wade`, `shield_equip`) | [scripts/safecraft.py](scripts/safecraft.py), [scripts/prefabs.py](scripts/prefabs.py), [templates/RECIPES.md](templates/RECIPES.md) |
 | Valid `direction.json` FX, overlays & skins | [ENGINE_API.md](skills/minecraft-story/ENGINE_API.md), [topics/CHARACTERS.md](topics/CHARACTERS.md), [scripts/mcshort/GOTCHAS.md](scripts/mcshort/GOTCHAS.md) |
 | Pre-render Qwen critic / `CRITIC_OFFLINE` outage fallback | [docs/AUTONOMOUS-BASELINE-GUIDE.md](docs/AUTONOMOUS-BASELINE-GUIDE.md), `scripts/nim_critic.py` |
 | Mini-worker usage & RPM limits | [skills/mini-worker/SKILL.md](skills/mini-worker/SKILL.md), [DIRECTOR-WORKER-WORKFLOW.md](docs/retention/DIRECTOR-WORKER-WORKFLOW.md) |
 | Final QA before shipping | [FINAL_QUALITY_ASSURANCE.md](standards/FINAL_QUALITY_ASSURANCE.md) |
-| Instant 3D pre-flight tester & Mini Editor (2–4 parallel sessions) | Keep [tools/tester/tester.html](tools/tester/tester.html) clean; run `npm run tester -- <slug> --copy --raw --build-only` to generate standalone `tester-<slug>.html` with real rigs, bone posing (`P`), templates (`+`), revert-on-scrub keying (`K`), and `editor_patch.json` export (`E`) ([scripts/tester.py](scripts/tester.py); re-bundle rigs via `npm run tester:rigs`) |
+| Instant 3D pre-flight tester & Mini Editor (2–4 parallel sessions) | Keep [tools/tester/tester.html](tools/tester/tester.html) clean (`MASTER_BASE64=0`); run `python3 scripts/tester.py <slug> --copy --raw --build-only` and review in browser **before** GitHub Actions ([scripts/tester.py](scripts/tester.py); re-bundle rigs via `npm run tester:rigs`) |

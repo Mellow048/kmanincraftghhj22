@@ -2110,6 +2110,7 @@ def check_reference_compliance(
         polish_keys = (
             "blockProps", "worldMarks", "items", "shake", "rim", "glints",
             "mist", "atmo", "sky", "eyelids", "doors", "chests", "bells", "waves",
+            "booms", "bursts", "pours", "fires", "storm", "bolts", "mudTints", "fadeBlack",
         )
         used_polish = sorted({
             k for sp in shots.values() if isinstance(sp, dict)
@@ -2121,6 +2122,94 @@ def check_reference_compliance(
                 f"ZERO_CINEMATIC_POLISH: episode uses only {len(used_polish)} visual craft channel(s) {used_polish} across {len(shots)} shots (Film #4 = 5, Flower = 10)! "
                 "FIX: add physical diegetic props (`make_sign_board` + `glyph_line`, `make_crown_prop`, `blockProps`), `items`, `shake`, `glints`, `rim`, `doors`, or `worldMarks`."
             )
+
+        # 11d2. YouTube Shorts APV pacing & midpoint escalation curve (fw >= 4, >= 12 shots, non-storytime)
+        if topic != "story-time":
+            _fps_rg = 30.0
+            _durs_s_rg: list[float] = []
+            _sh_rg_p = proj / "anim" / "shots.json"
+            if _sh_rg_p.is_file():
+                _sh_rg_d = _read_json(_sh_rg_p)
+                try:
+                    _fps_rg = max(1.0, float(_sh_rg_d.get("fps") or 30.0))
+                except (TypeError, ValueError):
+                    _fps_rg = 30.0
+                for _sr in (_sh_rg_d.get("shots") or []):
+                    if isinstance(_sr, dict) and _sr.get("a") is not None and _sr.get("b") is not None:
+                        try:
+                            _s_dur = max(1, int(_sr["b"]) - int(_sr["a"]) + 1) / _fps_rg
+                            _sr_id = str(_sr.get("id") or "")
+                            _sr_subs = len((((shots.get(_sr_id) or {}).get("cam") or {}).get("shots") or [])) if isinstance(shots.get(_sr_id), dict) else 0
+                            _n_beats = max(1, _sr_subs)
+                            _durs_s_rg.extend([_s_dur / _n_beats] * _n_beats)
+                        except (TypeError, ValueError):
+                            pass
+            if not _durs_s_rg:
+                _tj_rg = _read_json(proj / "audio" / "timing.json")
+                for _ci in (_tj_rg.get("cues") or []):
+                    if isinstance(_ci, dict) and "start" in _ci and "end" in _ci:
+                        try:
+                            _c_dur = max(0.1, float(_ci["end"]) - float(_ci["start"]))
+                            _ci_id = str(_ci.get("id") or "")
+                            _ci_subs = len((((shots.get(_ci_id) or {}).get("cam") or {}).get("shots") or [])) if isinstance(shots.get(_ci_id), dict) else 0
+                            _n_beats = max(1, _ci_subs)
+                            _durs_s_rg.extend([_c_dur / _n_beats] * _n_beats)
+                        except (TypeError, ValueError):
+                            pass
+            if len(_durs_s_rg) >= 12:
+                _sd = sorted(_durs_s_rg)
+                _mid_i = len(_sd) // 2
+                _med_s = _sd[_mid_i] if (len(_sd) % 2 == 1) else 0.5 * (_sd[_mid_i - 1] + _sd[_mid_i])
+                if _med_s > 3.0:
+                    fail(
+                        f"MEDIAN_SHOT_SLOW: median visual beat is {_med_s:.2f}s (> 3.0s Shorts APV ceiling; viral hits = 1.78s-2.55s)! "
+                        "FIX: tighten narration lines to 6-12 words or add sub_shots so median visual cut lands <= 2.6s."
+                    )
+
+            _n_ord = len(ordered_shots)
+            _m0 = int(_n_ord * 0.35)
+            _m1 = max(_m0 + 1, int(_n_ord * 0.65))
+            _mid_slice = ordered_shots[_m0:_m1]
+            _early_sets = {str((sp or {}).get("set") or "") for _, sp in ordered_shots[:max(1, _m0)] if isinstance(sp, dict)}
+            _early_actors = {
+                aid for _, sp in ordered_shots[:max(1, min(3, _m0))] if isinstance(sp, dict)
+                for aid in ((sp.get("figs") or {}).keys())
+            }
+            _ESC_FX = {"booms", "waves", "fires", "storm", "bolts", "shatter", "shake", "pours", "eyelids", "fadeBlack", "doors", "chests", "items", "bells"}
+            _ESC_RE = re.compile(
+                r"\b(?:but|then|suddenly|until|ruin\w*|broke|cracked|blew|boom|charged|charging|sprinted|ran|"
+                r"pack|swarm|worse|twice|failed|caught|trap|attack\w*|danger|suspicious|accused|forgot|"
+                r"stolen|stole|missing|wrong|scream\w*|terrified|panic\w*|storm|flood\w*|fire|burst|shatter\w*|vanish\w*)\b",
+                re.I,
+            )
+            _has_mid_shift = False
+            _prev_mid_set = str((ordered_shots[max(0, _m0 - 1)][1] or {}).get("set") or "") if _m0 > 0 else ""
+            for _msid, _msp in _mid_slice:
+                if not isinstance(_msp, dict):
+                    continue
+                _mset = str(_msp.get("set") or "")
+                _mraw = _msp.get("raw") if isinstance(_msp.get("raw"), dict) else {}
+                _mfigs = set((_msp.get("figs") or {}).keys())
+                _mcue = str(cue_map.get(str(_msid)) or "")
+                if (_mset and (_mset != _prev_mid_set or _mset not in _early_sets)):
+                    _has_mid_shift = True
+                    break
+                if _mfigs - _early_actors:
+                    _has_mid_shift = True
+                    break
+                if any(bool(_mraw.get(k)) for k in _ESC_FX):
+                    _has_mid_shift = True
+                    break
+                if _mcue and _ESC_RE.search(_mcue):
+                    _has_mid_shift = True
+                    break
+                _prev_mid_set = _mset
+            if _mid_slice and not _has_mid_shift:
+                fail(
+                    f"STALE_REBUILD_OR_NO_ESCALATION: midpoint shots {_mid_slice[0][0]}..{_mid_slice[-1][0]} (35-65%) have zero set shift, "
+                    "zero new actors, zero escalating FX, and zero conflict/escalation cue! "
+                    f"FIX: introduce a bigger obstacle, new threat/zone, or turning-point action inside shots {_mid_slice[0][0]}..{_mid_slice[-1][0]}."
+                )
 
         # 11e. 25k-hit + Film #4 continuous motion & framing gates (fw >= 4, >= 12 shots)
         #   - ACT_DEAD_TAIL_FREEZE: actors finish moving and freeze >20f (0.67s) before the cut
@@ -2495,12 +2584,12 @@ def check_reference_compliance(
         if len(look_cam_hits) > max(2, int(len(shots) * 0.1)):
             fail(
                 f"EXCESSIVE_LOOK_CAM: {len(look_cam_hits)}/{len(shots)} shot(s) {look_cam_hits[:8]} stare straight into the camera (`look='cam'`)! "
-                "This is a story film, not a vlog — aim `look` at other actors, props, or doors (tag `allow_fourth_wall` only for intentional POV/hook moments)."
+                "FIX: aim `look` at other actors, props, or doors (tag `allow_fourth_wall` only for intentional POV/hook moments)."
             )
         if len(shots) >= 12 and moving_shots / max(1, len(shots)) < 0.35:
             fail(
                 f"STANDING_PAN_SPAM: only {moving_shots}/{len(shots)} shots ({int(100 * moving_shots / len(shots))}%) have actors physically moving (>=0.25m)! "
-                "Stop spamming stand-and-pan statues — add walk/run paths, chases, leans, crouches, handoffs, and cut variety."
+                "FIX: add walk/run paths, chases, leans, crouches, handoffs, and cut variety instead of stand-and-pan statues."
             )
         if phasing_hits:
             fail(

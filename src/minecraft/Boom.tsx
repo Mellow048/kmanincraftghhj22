@@ -6,7 +6,7 @@
 //     `src` (the set before the blast, when the shot plays on the crater)
 //   - grey smoke that hangs over the spot and clears over `smoke` frames
 //   - no `cells`: a blast that breaks nothing (obsidian): flash, puffs, shake, a few dust motes falling
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useMcFrame } from "./mcTime";
 import { Motes, SmokePuff, type Mote, type WorldMap } from "./Build";
@@ -71,6 +71,8 @@ const BoomOne: React.FC<{ lw: LoadedWorld; worlds: WorldMap; spec: BoomSpec; fx:
     };
   }), [spec, i, S]);
   const mats = useMemo(() => puffs.map(() => new THREE.SpriteMaterial({ transparent: true, alphaTest: 0.05, depthWrite: false, toneMapped: false, fog: false })), [puffs]);
+  useEffect(() => () => { mats.forEach((m) => m.dispose()); }, [mats]);
+  const waterCols = ["#e0f2fe", "#7dd3fc", "#38bdf8", "#bae6fd"];
   const nodes: React.ReactNode[] = [];
   puffs.forEach((p, j) => {
     const a = u - p.t0;
@@ -85,7 +87,12 @@ const BoomOne: React.FC<{ lw: LoadedWorld; worlds: WorldMap; spec: BoomSpec; fx:
       // the game's grey tint per puff (flat, full bright), warm on the first frames, darkening as it cools
       // (capped below white and darkening fast, so a late disc never reads as a flat pale plate)
       const g = Math.min(0.62, p.grey) * (1 - 0.5 * k);
-      m.color.setRGB(Math.min(1, g * (1 + 0.3 * (1 - k))), Math.min(1, g * (1 + 0.12 * (1 - k))), g * (1 - 0.1 * (1 - k)));
+      if (spec.water) {
+        // water-contained blast: cool cyan/white splash discs instead of fiery orange
+        m.color.setRGB(g * (0.65 + 0.25 * (1 - k)), Math.min(1, g * (0.95 + 0.32 * (1 - k))), Math.min(1, g * (1.15 + 0.35 * (1 - k))));
+      } else {
+        m.color.setRGB(Math.min(1, g * (1 + 0.3 * (1 - k))), Math.min(1, g * (1 + 0.12 * (1 - k))), g * (1 - 0.1 * (1 - k)));
+      }
       m.opacity = k < 0.45 ? 1 : 1 - 0.75 * ((k - 0.45) / 0.55);
       nodes.push(<sprite key={`p${j}`} material={m} position={[p.p[0], p.p[1] + a * 0.02, p.p[2]]} scale={[p.size, p.size, 1]} renderOrder={22} />);
     }
@@ -93,12 +100,11 @@ const BoomOne: React.FC<{ lw: LoadedWorld; worlds: WorldMap; spec: BoomSpec; fx:
     const sl = 14 + Math.round(rnd(i * 97 + j, 8) * 12);
     if (a >= pl - 4 && a < pl - 4 + sl) {
       nodes.push(<SmokePuff key={`h${j}`} fx={fx} at={[p.p[0], p.p[1] + pl * 0.02 - 0.15, p.p[2]]} u={a - (pl - 4) + 2} life={sl} rise={0.5 + rnd(i * 97 + j, 9) * 0.6}
-        size={p.size * 1.35} color={SMOKE[j % 3]} opacity={0.95} seed={i * 97 + j} />);
+        size={p.size * 1.35} color={spec.water ? waterCols[j % waterCols.length] : SMOKE[j % 3]} opacity={0.95} seed={i * 97 + j} />);
     }
   });
   // the smoke that hangs: grey puffs filling the spot over the first 10 f, rising slowly, clearing by `smoke` frames
   const smoke = spec.smoke ?? 40;
-  const waterCols = ["#e0f2fe", "#7dd3fc", "#38bdf8", "#bae6fd"];
   for (let j = 0; j < 22; j++) {
     const s0 = i * 131 + j, t0 = 2 + Math.floor(rnd(s0, 1) * 8), life = smoke * (0.75 + 0.25 * rnd(s0, 2));
     const a = rnd(s0, 3) * Math.PI * 2, r = (0.2 + rnd(s0, 4) * 1.8) * S;
@@ -121,7 +127,7 @@ const BoomOne: React.FC<{ lw: LoadedWorld; worlds: WorldMap; spec: BoomSpec; fx:
       {shatter && <Shatter lw={src} spec={shatter} />}
       {nodes}
       <Motes motes={motes} lit />
-      {hot > 0 && <pointLight position={[spec.at[0], spec.at[1] + 1, spec.at[2]]} color="#ffe2b8" intensity={40 * hot * S} distance={14 * S} decay={1.4} />}
+      {hot > 0 && <pointLight position={[spec.at[0], spec.at[1] + 1, spec.at[2]]} color={spec.water ? "#bae6fd" : "#ffe2b8"} intensity={40 * hot * S} distance={14 * S} decay={1.4} />}
     </>
   );
 };

@@ -127,7 +127,7 @@ A story is AT OR ABOVE the reference floor ONLY if ALL of these are true in the 
 6. REAL WORLD & STAGEABLE CRAFT (Film #4 handbook): >= 2 DISTINCT base zones (NOT `square-day/square-night/square-dawn` reskins!), real engine mobs only (NO fake box-prop hero mobs like `snow_golem`, NO creeper arms, NO unbuilt wearables like quilted/wool suits or measuring tape), NO Level-0 surreal/contradictory lines ("books screaming", "cat had opinions", "tripped" while standing upright), upright visible tinted hero props (never buried/edge-on), and zero random particle burst spam.
 Compare the submitted story to the 6-reference baseline honestly. If a viewer played it right next to Flower, Film #4, or the 20k+ hits, would it feel equal or better? If the premise, causal act, location variety, stageability, or payoff is weaker, vague, cliché, single-zone, unearned, or generic, verdict MUST be "FAIL".
 
-You must also inspect the visual frames for real blocking defects: narration/video mismatch (named object/person/action missing or unreadable at its word), empty/wrong/stale frames, characters missing/cut off, broken or backward framing, camera over-zoomed so tightly in the hook/first 3 seconds that the premise/hook is unreadable, unintentional stiff/frozen/statue acting, continuity/teleport/prop errors, unsafe or off-brand content, or code that clearly contradicts the visible frames.
+You must also inspect the visual frames for real blocking defects: narration/video mismatch (named object/person/action missing or unreadable at its word), empty/wrong/stale frames, characters missing/cut off, broken or backward framing, camera over-zoomed so tightly in the hook/first 3 seconds that the premise/hook is unreadable, boring static 0-3s first frame (two statues talking with no motion/prop/FX), Jesus-walking on open water instead of wading `y=-0.55` with splash entry, missing `raw.eyelids` on blink/squint lines, fake confetti/bounce explosions instead of real swell/white/flash/debris `make_boom` + persistent craters/ruins on the next shot, broken visual+audio loop seams when the ending loops, camera clipping inside heads/blocks/lantern glare, owl-neck stares, unintentional stiff/frozen/dead-tail acting, continuity/teleport/prop errors, unsafe or off-brand content, or code that clearly contradicts the visible frames.
 
 Return ONLY a JSON object, no markdown fences, matching exactly:
 {"verdict":"PASS"|"FAIL","reference_floor":{"studied_reference":true|false,"at_or_above_reference":true|false,"premise_specificity":"...","causal_act":"...","setup_payoff":"...","earned_payoff":"...","comparison":"..."},"devils_advocate":"...","evidence":[{"shot":"01","observation":"..."}],"blocking_defects":[{"shot":"01","issue":"...","fix":"..."}],"notes":["..."]}
@@ -151,8 +151,11 @@ You will receive a batch of at most four annotated 2x2 smoke sheets plus the spo
 Inspect EVERY tile on every attached sheet. Compare what is visibly on screen to the narration.
 Look for real blocking visual defects: wrong/empty/stale frames, a named person/object/action missing
 or unreadable at its word, characters or heads cut off/broken/backward framing, hook (first 3s)
-over-zoom making the premise unreadable, stiff/frozen/statue acting, teleport/continuity/prop errors,
-or unsafe/off-brand content. Do not invent praise or evidence you cannot see in a specific tile.
+over-zoom or boring static first frame making the premise unreadable, actors Jesus-walking on water
+instead of wading, missing eyelid blinks on squint/shut lines, fake confetti/bounce booms or vanished
+craters/ruins on the next shot, camera clipping inside heads/blocks/lantern glare, stiff/frozen/dead-tail
+acting, teleport/continuity/prop errors, or unsafe/off-brand content. Do not invent praise or evidence
+you cannot see in a specific tile.
 THINK FIRST, BRIEFLY (RPM DISCIPLINE):
 - Silently do ONE quick scan: for each attached sheet, note one concrete visible fact per shot and only clear narration mismatches. Then emit the JSON.
 - Hard internal-reasoning limit: about 60 words total. Do NOT enumerate every tile in prose, re-check frames, debate style, or draft alternatives. Once you see the defects, STOP thinking and output the strict JSON immediately.
@@ -358,6 +361,7 @@ def _camera_summary(proj: Path) -> str:
 
 REFERENCE_DOCS = [
     ROOT / "docs" / "REFERENCE_BASELINE_CARD.md",
+    ROOT / "docs" / "VIRAL_STORY_PLAYBOOK.md",
     ROOT / "docs" / "retention" / "WHOLESOME-STORY-CRAFT.md",
     ROOT / "topics" / "in-this-town" / "reference" / "how-to-make-a-perfect-short-by-the-owner" / "HOW-TO-MAKE-A-PERFECT-SHORT-BY-THE-OWNER.md",
     ROOT / "topics" / "in-this-town" / "reference" / "how-to-make-a-perfect-short-by-the-owner" / "source" / "narration.md",
@@ -366,7 +370,7 @@ REFERENCE_DOCS = [
 ]
 
 
-def _reference_context(limit: int = 52000) -> tuple[str, list[str]]:
+def _reference_context(limit: int = 64000) -> tuple[str, list[str]]:
     """Load all 6 owner reference standards + Film #4 handbook excerpt for the critic."""
     sections = []
     files = []
@@ -550,6 +554,7 @@ def build_final_payload(slug: str, proj: Path, model: str, batch_reports: list[d
     code_paths = [
         proj / "PLAN.md",
         proj / "narration.md",
+        proj / "story.py",
         proj / "anim" / "build_autokey.py",
         proj / "sets" / "build_sets.py",
         proj / "review.md",
@@ -895,16 +900,15 @@ def parse_critic_response(data: dict, valid_shots: set[str] | None = None) -> di
                 raise CriticError(
                     f"critic PASS evidence[{idx}] observation is too vague ({_word_count(e['observation'])} word(s), need >=4); failing closed"
                 )
-        distinct = {re.sub(r"[^0-9A-Za-z]+", "", e["shot"]).lower() for e in evidence}
+        distinct = {_norm_shot_key(e["shot"]) for e in evidence}
         distinct.discard("")
         if len(distinct) < 3:
             raise CriticError(
                 f"critic returned PASS but evidence cites only {len(distinct)} distinct shot(s) (need >=3); failing closed"
             )
         if valid_shots:
-            ok = set(valid_shots) | {s.lstrip("0") or "0" for s in valid_shots}
-            bad = [e["shot"] for e in evidence
-                   if e["shot"] not in ok and (e["shot"].lstrip("0") or "0") not in ok]
+            ok_keys = {_norm_shot_key(s) for s in valid_shots}
+            bad = [e["shot"] for e in evidence if _norm_shot_key(e["shot"]) not in ok_keys]
             if bad:
                 raise CriticError(
                     f"critic PASS evidence cites shot id(s) not in this project: {', '.join(bad)}; failing closed"
@@ -1058,6 +1062,12 @@ def parse_batch_response(data: dict, *, expected_shots: set[str] | None = None,
     }
 
 
+_DEFECT_STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "into", "onto", "over", "under",
+    "shot", "not", "but", "are", "was", "were", "has", "have", "had", "his", "her", "its",
+}
+
+
 def _merge_defects(*groups: list[dict]) -> list[dict]:
     """Merge batch + final defects, folding near-duplicate issues for the same shot."""
     merged: list[dict] = []
@@ -1069,13 +1079,13 @@ def _merge_defects(*groups: list[dict]) -> list[dict]:
             if not issue:
                 continue
             shot_key = _norm_shot_key(shot)
-            words = set(re.findall(r"[a-z0-9]+", issue.lower()))
+            words = {w for w in re.findall(r"[a-z0-9]+", issue.lower()) if len(w) >= 3 and w not in _DEFECT_STOPWORDS}
             matched = None
             for idx, existing in enumerate(merged):
                 if _norm_shot_key(existing["shot"]) != shot_key:
                     continue
-                other = set(re.findall(r"[a-z0-9]+", existing["issue"].lower()))
-                if words and other and len(words & other) / len(words | other) >= 0.2:
+                other = {w for w in re.findall(r"[a-z0-9]+", existing["issue"].lower()) if len(w) >= 3 and w not in _DEFECT_STOPWORDS}
+                if words and other and len(words & other) / len(words | other) >= 0.35:
                     matched = idx
                     break
             if matched is None:

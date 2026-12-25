@@ -135,11 +135,26 @@ EXTRA_BLOCK_TEX: dict[str, tuple[str, ...]] = {
     "grass_block": ("grass_block_top", "grass_block_side", "grass_block_side_overlay", "dirt"),
     "dirt_path": ("dirt_path_top", "dirt_path_side", "dirt"),
     "oak_log": ("oak_log", "oak_log_top"),
+    "spruce_log": ("spruce_log", "spruce_log_top"),
+    "birch_log": ("birch_log", "birch_log_top"),
+    "dark_oak_log": ("dark_oak_log", "dark_oak_log_top"),
+    "acacia_log": ("acacia_log", "acacia_log_top"),
+    "cherry_log": ("cherry_log", "cherry_log_top"),
     "deepslate": ("deepslate", "deepslate_top"),
+    "quartz_block": ("quartz_block_top", "quartz_block_side", "quartz_block_bottom"),
     "cake": ("cake_top", "cake_side", "cake_bottom"),
     "oak_door": ("oak_door_top", "oak_door_bottom"),
+    "spruce_door": ("spruce_door_top", "spruce_door_bottom"),
+    "birch_door": ("birch_door_top", "birch_door_bottom"),
     "campfire": ("campfire_log", "campfire_log_lit", "campfire_fire"),
+    "soul_campfire": ("campfire_log", "soul_campfire_log_lit", "soul_campfire_fire"),
     "water": ("water_still",),
+}
+
+ITEM_TEX_ALIASES: dict[str, str] = {
+    "compass": "compass_00",
+    "clock": "clock_00",
+    "recovery_compass": "recovery_compass_00",
 }
 
 # Block PNGs used by the Mini Editor's Prop & Structure Templates (embedded ONLY in gitignored --copy files)
@@ -208,19 +223,39 @@ def collect_embed_textures(files: list[list[str]]) -> tuple[dict[str, str], dict
         return {}, {}
     stems: set[str] = set(TEMPLATE_BLOCK_TEX)
     for key, text in files:
-        if not key.endswith(".voxel.json"):
-            continue
-        try:
-            vj = json.loads(text)
-        except Exception:
-            continue
-        for raw in (vj.get("palette") or {}).values():
-            base = str(raw).split(":", 1)[-1].split("[", 1)[0]
-            if base == "air":
+        if key.endswith(".voxel.json"):
+            try:
+                vj = json.loads(text)
+            except Exception:
                 continue
-            stems.add(base)
-            for extra in EXTRA_BLOCK_TEX.get(base, ()):
-                stems.add(extra)
+            for raw in (vj.get("palette") or {}).values():
+                base = str(raw).split(":", 1)[-1].split("[", 1)[0]
+                if base == "air":
+                    continue
+                stems.add(base)
+                for extra in EXTRA_BLOCK_TEX.get(base, ()):
+                    stems.add(extra)
+        elif key.endswith("autokey.json"):
+            try:
+                ak = json.loads(text)
+            except Exception:
+                continue
+            for sp in (ak.get("shots") or {}).values():
+                if not isinstance(sp, dict):
+                    continue
+                raw_s = sp.get("raw") if isinstance(sp.get("raw"), dict) else {}
+                for bp in raw_s.get("blockProps") or []:
+                    if not isinstance(bp, dict):
+                        continue
+                    for bx in bp.get("boxes") or []:
+                        if not isinstance(bx, dict) or not bx.get("tex"):
+                            continue
+                        t_clean = str(bx["tex"]).strip().removesuffix(".png").lstrip("/")
+                        if t_clean.startswith("block/") or "/" not in t_clean:
+                            stem = t_clean.removeprefix("block/")
+                            stems.add(stem)
+                            for extra in EXTRA_BLOCK_TEX.get(stem, ()):
+                                stems.add(extra)
     textures: dict[str, str] = {}
     tex_meta: dict[str, dict[str, int]] = {}
     for stem in sorted(stems):
@@ -370,6 +405,15 @@ def collect_embed_item_textures(files: list[list[str]]) -> dict[str, str]:
             for pr in sp.get("props") or []:
                 if isinstance(pr, dict) and pr.get("item"):
                     names.add(_clean_item_name(pr["item"]))
+            for bp in raw.get("blockProps") or []:
+                if not isinstance(bp, dict):
+                    continue
+                for bx in bp.get("boxes") or []:
+                    if not isinstance(bx, dict) or not bx.get("tex"):
+                        continue
+                    tx_raw = str(bx["tex"]).strip().removesuffix(".png").lstrip("/")
+                    if tx_raw.startswith("item/") or "/" not in tx_raw:
+                        names.add(_clean_item_name(tx_raw))
     out: dict[str, str] = {}
 
     def add_item_png(key: str, path: Path) -> None:
@@ -380,8 +424,12 @@ def collect_embed_item_textures(files: list[list[str]]) -> dict[str, str]:
     for nm in sorted(names):
         if not nm or not re.fullmatch(r"[a-z0-9_]+", nm):
             continue
+        resolved = ITEM_TEX_ALIASES.get(nm, nm)
         if (item_dir / f"{nm}.png").is_file():
             add_item_png(nm, item_dir / f"{nm}.png")
+        elif resolved != nm and (item_dir / f"{resolved}.png").is_file():
+            add_item_png(nm, item_dir / f"{resolved}.png")
+            add_item_png(resolved, item_dir / f"{resolved}.png")
         elif (block_dir / f"{nm}.png").is_file():
             add_item_png(nm, block_dir / f"{nm}.png")
         if nm in ("potion", "splash_potion", "lingering_potion"):

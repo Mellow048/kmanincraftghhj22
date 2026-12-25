@@ -1,4 +1,8 @@
-# Install (Windows)
+> **ACTIVE WORKFLOW (Start Here):** Ignore the legacy Indonesian Claude-hook storyboard installer below unless explicitly asked for `mc-builder`/`mc-keyer`. For current autonomous Shorts production, read [`../../AGENTS.md`](../../AGENTS.md), [`SKILL.md`](SKILL.md), [`RULES.md`](RULES.md), [`../../docs/VIRAL_STORY_PLAYBOOK.md`](../../docs/VIRAL_STORY_PLAYBOOK.md), and preview in browser via `python3 scripts/tester.py <slug> --copy --raw --build-only` (keep `tools/tester/tester.html` at `MASTER_BASE64=0`) before dispatching GitHub Actions.
+
+---
+
+# Legacy Install (Windows — Optional Storyboard Hook Pipeline)
 
 1. Folder skill: `~\.claude\skills\minecraft-story` (disebut `SKILL/` di dokumen lain). Skrip skill
    dipanggil dengan path absolut; skrip engine (`scripts/mcshort`, `scripts/mccheck`) ada di repo animated-shorts.

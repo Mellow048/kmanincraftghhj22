@@ -1,6 +1,6 @@
 # Autonomous Baseline & No-Babysitting Guide (`docs/AUTONOMOUS-BASELINE-GUIDE.md`)
 
-> **READ WITH [AGENTS.md](../AGENTS.md) & [REFERENCE_BASELINE_CARD.md](REFERENCE_BASELINE_CARD.md).** This is the single operating manual for making videos **at or above the 6-reference baseline** *autonomously* — without asking the user *"is this good?"*, without ignoring `topics/in-this-town/reference/` or `nim_worker.py`, and without stalling forever when Qwen is offline.
+> **READ WITH [AGENTS.md](../AGENTS.md), [REFERENCE_BASELINE_CARD.md](REFERENCE_BASELINE_CARD.md), & [VIRAL_STORY_PLAYBOOK.md](VIRAL_STORY_PLAYBOOK.md).** This is the single operating manual for making videos **at or above the 6-reference baseline** *autonomously* — without asking the user *"is this good?"*, without ignoring `topics/in-this-town/reference/` or `nim_worker.py`, and without stalling forever when Qwen is offline.
 
 ---
 
@@ -64,9 +64,9 @@ Because `nim_critic.py` (Qwen) shares the **exact same `NVIDIA_API_KEY` pool** a
 
 When `CRITIC_OFFLINE` occurs (exit `4`, report `"status": "OFFLINE"`):
 1. Record the exact timestamp + `CRITIC_OFFLINE` error in `projects/<slug>/review.md` under `## Offline Critic Self-Audit`.
-2. Verify ALL deterministic gates are clean: `python3 scripts/test_direction.py` (`0 FAIL`), `python3 scripts/preflight.py <slug> --strict` (`0 FAIL`), `gate.py` (`0 FAIL`, including `TEXT_CLIP`, `BELL_OFFSCREEN`, `DOOR_OFFSCREEN`), `npm run typecheck`, and fresh CI 2x2 smoke sheets exist (`audit_manifest.json` valid & full shot coverage). *(Optional fast pre-check before CI: keep `tools/tester/tester.html` clean and run `npm run tester -- <slug> --copy --raw --build-only` to leave a standalone gitignored `tools/tester/tester-<slug>.html` copy waiting for the owner.)*
+2. Verify ALL deterministic gates are clean: `python3 scripts/test_direction.py` (`0 FAIL`), `python3 scripts/preflight.py <slug> --strict` (`0 FAIL`), `python3 scripts/reference_gate.py <slug> --strict` (`0 FAIL`), `gate.py` (`0 FAIL`, including `TEXT_CLIP`, `BELL_OFFSCREEN`, `DOOR_OFFSCREEN`), `npm run typecheck`, and fresh CI 2x2 smoke sheets exist (`audit_manifest.json` valid & full shot coverage). *(Fast pre-check before CI: keep `tools/tester/tester.html` clean at `MASTER_BASE64=0` and run `python3 scripts/tester.py <slug> --copy --raw --build-only` to review standalone `tools/tester/tester-<slug>.html` in your browser.)*
 3. Personally inspect **every** fresh CI smoke sheet tile (muted test + word-sync check: named prop/mob/sign/door/action visible in frame, uncropped, right facing/pose, distinct hero silhouette, emotional read). Fix **every** defect you spot — do NOT pass a film you know has a broken tile!
-4. Run the 6-point 4-Reference Scorecard (§2) honestly in `review.md` and write real `- [NN] ...` observations for every shot.
+4. Run the 6-point 6-Reference Scorecard (§2) honestly in `review.md` and write real `- [NN] ...` observations for every shot.
 5. Only when every tile + static gate passes and the scorecard clears **`>= 5/6`**, record `OFFLINE_SELF_AUDIT: PASS` in `review.md` and note whether Qwen was offline or skipped to preserve worker RPM (using `skip_qwen=true` on final render `audit_only=false` for outage fallback or owner-approved self-audit; never spoof a Qwen PASS!).
 
 ---
@@ -78,7 +78,7 @@ When `CRITIC_OFFLINE` occurs (exit `4`, report `"status": "OFFLINE"`):
 | Writes 1,500 lines of raw `cam2`/`bkey`/`bx` math | Stubborn 200k models & weak models copying `gate` film | Use **`scripts/beatkit.py`** (`story.py`, ~60–120 lines). Reject raw coordinate rewrites unless extending engine features. |
 | Ignores `nim_worker.py` & burns main context | Stubborn 200k models | Secret-free usage log `out/nim-limits/worker-usage.jsonl` + prominent worker-first block in `AGENTS.md`. |
 | Reads 1 of 20 MDs, misses contradictions | Sub-30/40 models | `AGENTS.md` + `standards/` + `references/` + `docs/AUTONOMOUS-BASELINE-GUIDE.md` are self-contained; `HANDOFF-NEXT-AGENT.md` moved to `docs/archive/`; `docs/retention/CAMERA-CHOREOGRAPHY.md` `maxCuts: 1` contradiction fixed to `3`. |
-| Abstract unfilmable premise (`expected`/`truth`) | Both weak & 200k models | `beatkit.py` `ABSTRACT_HOOK` warning + 4-ref baseline scorecard requiring a concrete Minecraft mob/mechanic. |
+| Abstract unfilmable premise (`expected`/`truth`) | Both weak & 200k models | `beatkit.py` `ABSTRACT_HOOK` warning + 6-ref baseline scorecard requiring a concrete Minecraft mob/mechanic. |
 | Fake `tags=["bread"]` stick / missing dog/bell/door | Weak models | `beatkit.py` strict compile-time noun/mob lock (no `tags=` bypass) + `gate.py` `BELL_OFFSCREEN` & `DOOR_OFFSCREEN`. |
 | Cropped diegetic sign (`EXPECTED` -> `CTED`/`TED`) | Both (passed old `preflight --strict`!) | `gate.py` `TEXT_CLIP` quad projection matching `fxCommon.ts`. |
 | Pre-TTS false `HANDOFF_UNANIMATED` on `@word` | Caused needless edits/retries | Fixed `preflight.py` symbolic `@word` `held` preservation before alignment. |

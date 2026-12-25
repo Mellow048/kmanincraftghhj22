@@ -47,6 +47,11 @@ def walk_path(
     via = [p if isinstance(p, str) else _pt3(p) for p in points]
     if facing is None and len(via) >= 2 and isinstance(via[-1], list) and isinstance(via[-2], list):
         facing = face_yaw(via[-2], via[-1])
+    if look is not None and facing is not None and isinstance(look, (list, tuple)) and len(look) >= 3 and via and isinstance(via[0], list):
+        if math.hypot(float(look[0]) - float(via[0][0]), float(look[2]) - float(via[0][2])) >= 0.8:
+            want_yaw = face_yaw(via[0], list(look))
+            if abs(((want_yaw - float(facing) + 180.0) % 360.0) - 180.0) > 125.0:
+                look = None
     out: dict = {"walk": {"via": via, "start": start, "speed": float(speed)}}
     if facing is not None:
         out["facing"] = float(facing)
@@ -229,8 +234,8 @@ def villagers_dance_joy(
             lk = look_target
         else:
             fc = -16.0 if p[0] > 0 else (16.0 if p[0] < 0 else 0.0)
-            lk = "cam" if idx == 0 else items[0][0]
-        figs[aid] = {"at": p, "facing": fc, "look": lk}
+            lk = items[1][0] if (idx == 0 and len(items) > 1) else (items[0][0] if idx != 0 else None)
+        figs[aid] = {"at": p, "facing": fc, **({"look": lk} if lk is not None else {})}
         if is_golem:
             acts[aid] = [
                 {"kind": "wave", "f": f_a, "len": min(28, span)},
@@ -272,7 +277,7 @@ def crowd_gasp_and_scatter(
             round(s[2] + (nz / step_norm) * scatter_dist, 3),
         ]
         f_move = int(f_react) + 6 + (idx % 3) * 2
-        figs[aid] = run_path([s, dest], start=f_move, speed=speed, look=threat_pos if idx == 0 else None)
+        figs[aid] = run_path([s, dest], start=f_move, speed=speed)
         acts[aid] = [
             {"kind": "panicJump", "f": int(f_react) + (idx % 2) * 2, "len": 12},
             {"kind": "expr", "f": max(0, int(f_react) - 2), "expr": "shock"},

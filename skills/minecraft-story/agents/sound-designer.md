@@ -25,7 +25,7 @@ Before reading multiple files or drafting `SOUND_PLAN.md`/cues, check `python3 s
 
 ## BACA SAJA
 `SCRIPT.md`, `STORYBOARD.md` (sekuens + baris `Suara` tiap kartu), `SHOTLIST.md`, `audio/words.json`,
-`audio/TIMING.md`, `SKILL/RULES.md` (HARD LIMITS 16), `docs/music-refs.md` di repo kalau ada.
+`audio/TIMING.md`, `SKILL/RULES.md` (HARD LIMITS 12), referensi musik lokal kalau ada.
 
 ## DILARANG
 `audio/vo.wav`, `audio/words.json`, `audio/TIMING.md` (VO terkunci), mix, render, dan semua file di luar `audio/`.
@@ -37,8 +37,8 @@ bukan mengubah arah itu.
 
 1. **Peta musik per sekuens** (sekuens dari bagian atas STORYBOARD.md): untuk tiap sekuens kapan musik masuk, naik,
    turun, diam, dengan frame (`round(s*30)` dari words.json) dan alasan satu baris. Twist dan penutup diberi ruang.
-2. **Daftar sumber SFX**: tiap sumber = nama file | shot | sumber | lisensi. Sumber yang boleh (HARD LIMITS 16): sound
-   Minecraft dari install lokal user (`python scripts/mc_sounds.py projects/<slug>/audio/mc_sfx <pola>`), Kenney CC0 di
+2. **Daftar sumber SFX**: tiap sumber = nama file | shot | sumber | lisensi. Sumber yang boleh (HARD LIMITS 12): sound
+   Minecraft dari install lokal user (bila ada script ekstraktor lokal `mc_sounds.py`), Kenney CC0 di
    `<ASSETS_DIR>`, rekaman CC0 lain yang sudah ada di disk, sampel VSCO CC0 untuk musik. Tidak ada SFX sintetis.
 3. Salin sumber yang dipakai ke `audio/mc_sfx/` / `audio/sfx_raw/` / `audio/music/`, dengan `SOURCE.md` di tiap folder.
 4. Tulis semuanya ke `audio/SOUND_PLAN.md`: peta musik, daftar sumber, lalu **`## Cues`**: tabel yang dibaca mesin

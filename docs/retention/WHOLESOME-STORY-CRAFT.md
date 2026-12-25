@@ -5,15 +5,17 @@
 
 ---
 
-## 0. The 4-Reference Baseline Floor (Non-Negotiable — Never Go Below!)
+## 0. The 6-Reference Baseline Floor (Non-Negotiable — Never Go Below!)
 
-**The minimum baseline is ALL FOUR owner-approved references together:**
+**The minimum baseline is ALL SIX owner-approved references together:**
 1. **`Monster Village Part 1`** — owner-reported **20k–24k views** (`topics/in-this-town/reference/monster-village-part-1/source/`)
 2. **`Creeper Parents`** — owner-reported **20k–24k views** (`topics/in-this-town/reference/creeper-parents/source/`)
 3. **`Enderman Parents`** — owner-reported **20k–24k views** (`topics/in-this-town/reference/enderman-parents/source/`)
 4. **`Everyone Gets a Flower Except Me`** — owner-reported **71% stayed to watch, 2.5k views** (`topics/in-this-town/reference/how-to-make-a-perfect-short-by-the-owner/source/`)
+5. **`Gary overslept`** — **1.1M views** text study (`topics/in-this-town/reference/gary-overslept/ANALYSIS.md`, on `origin/main`)
+6. **`The Player Who Sold Everything For A Zombie`** — Film #4 full bundle + handbook (`topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/MAKING_A_VIDEO_THAT_IS_NOT_BORING.md`)
 
-**Every new story or idea must sit AT OR ABOVE all four — never below them:**
+**Every new story or idea must sit AT OR ABOVE all six — never below them:**
 - Match **Flower's** earned causal arc + word-level visual honesty (that drove **71% stayed to watch**).
 - Match the **3 hits'** iconic vanilla Minecraft mob/body paradox, physical gags, and bright legible Frame 0 (what separated **20k–24k views** from **2.5k** — never copy only *Flower*'s heavy outcast sadness without a fun, visual Minecraft mechanic!).
 - See **[docs/AUTONOMOUS-BASELINE-GUIDE.md](../AUTONOMOUS-BASELINE-GUIDE.md)** for the complete autonomous workflow, mini-worker rule, Qwen-offline self-audit fallback, and sub-30/40 + 200k-context failure checklist.
@@ -40,7 +42,7 @@ Before writing `narration.md`, sets, or keys, answer honestly:
 | 7. Witness + proof | Injured, cracked golem follows his tracks and sees him trap the swarm. | A witness we already care about *sees* what he did. The audience knows the golem knows. |
 | 8. Mask stripped, no leverage | Rain washes the mud off. His green skin is exposed. He has nowhere to hide, closes his eyes expecting to be smashed. | The disguise is gone; he is fully vulnerable. This is not an earned reward yet — it is the test. |
 | 9. Mercy + gift | Golem offers him a red flower. Hero takes it in both hands, happy tears. | The flower now means something: the golem accepts the **real** him because of what he *did*, not what he wore. The flower was planted in beat 3 and pays off here. |
-| 10. Public recognition | Sunrise: doors open, villagers stare down the street, see the small green zombie riding on the golem's shoulder. They understand, and cheer. | The community's change of heart has an on-screen cause: they witness the proof. Their reaction is the payoff of the whole town's earlier rejection. |
+| 10. Public recognition | Sunrise: doors open, villagers stare down the street, see the small green zombie riding on the golem's shoulder. They understand, and visibly react (witnessed consequence — never an unprompted `"everyone cheered"`). | The community's change of heart has an on-screen cause: they witness the proof. Their reaction is the payoff of the whole town's earlier rejection. |
 | 11. Landing line | *"This is the first time I felt loved without putting a mask on. I finally belong."* | The line states the change that the picture already earned. |
 
 **Pattern:** specific flaw → active trying → real cost → visible act that causes the resolution → witness/evidence → identity exposed at maximum vulnerability → freely given mercy → public community payoff that follows from proof. Every return, gift, and change is **set up earlier and caused by something visible**.
