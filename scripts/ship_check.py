@@ -394,7 +394,9 @@ def main() -> int:
     # 4c. Reference-study & anti-slop gate (hard FAIL on frameworkVersion >= 4).
     if ak_ver >= 4:
         import reference_gate
-        rg_fails, rg_warns = reference_gate.check_reference_compliance(proj, strict_flag=True, fw_ver=ak_ver)
+        rg_fails, rg_warns = reference_gate.check_reference_compliance(
+            proj, strict_flag=True, fw_ver=ak_ver, require_real_shots=True
+        )
         for _w in rg_warns:
             print(_w)
         if rg_fails:

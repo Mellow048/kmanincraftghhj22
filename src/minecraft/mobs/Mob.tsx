@@ -624,8 +624,8 @@ export type MobProps = {
   /** a held prop (origin = its grip), put in the hand / arms / mouth */
   held?: THREE.Object3D | null;
   /** how a humanoid holds it: "tool" (handle in the fist, head forward and up: pickaxe, sword), "item" (a flat item,
-   *  same hold, smaller), "block" (a small cube under the fist), "hang" (hangs from the fist by its handle, kept upright
-   *  in the world: a bucket; `tip` tips it forward) */
+   *  upright bottom-centre in front of the fist, facing forward), "block" (a small cube under the fist), "hang" (hangs
+   *  from the fist by its handle, kept upright in the world: a bucket; `tip` tips it forward) */
   grip?: HeldGrip;
   /** held item pop-in scale (1 = normal) and tip (degrees, + = top forward) */
   heldPop?: number; tip?: number;
@@ -949,7 +949,14 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
       held.position.set(-1, 10.15 - by, -1.2); held.rotation.set(0, 0.45, 0); held.scale.setScalar(1);
     } else if (model.rig === "humanoid" && g === "hang") {
       held.position.set(-1, 10.2 - by, -0.2); held.rotation.set(0, 0, 0); held.scale.setScalar(1);
+    } else if (model.rig === "humanoid" && g === "item") {
+      // upright flat item anchored at the fist; per-frame effect offsets it cleanly forward in mob/outer space
+      const x = new THREE.Vector3(1, 0, 0), y = new THREE.Vector3(0, -1, 0);
+      held.matrix.makeBasis(x, y, x.clone().cross(y)).setPosition(-1, 10 - by, 0);
+      held.matrix.decompose(held.position, held.quaternion, held.scale);
+      held.userData.itemFist = new THREE.Vector3(-1, 10 - by, 0);
     } else {
+      delete held.userData.itemFist;
       const x = new THREE.Vector3(...h.x), y = new THREE.Vector3(...h.y);
       held.matrix.makeBasis(x, y, x.clone().cross(y)).setPosition(h.at[0], h.at[1] - by, h.at[2]);
       held.matrix.decompose(held.position, held.quaternion, held.scale);
@@ -965,7 +972,7 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     if (held) held.visible = !rs.hands.r;
     if (held) held.scale.setScalar((held.userData.baseScale ?? 1) * (heldPop ?? 1));
     if (!held || model.rig !== "humanoid") return;
-    if (g !== "hang" || !held.parent) return;
+    if ((g !== "hang" && g !== "item") || !held.parent) return;
     // the forearm's rotation in the world: outer (yaw + twist) . tilt (pitch, roll) . root (180 about x) . parts
     let q = new THREE.Quaternion();
     for (let o: THREE.Object3D | null = held.parent; o && o !== built.root; o = o.parent) q = o.quaternion.clone().multiply(q);
@@ -974,12 +981,19 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     const world = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, root?.yaw ?? yawRad + body.yaw, 0))
       .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(tp, bank, tr)))
       .multiply(built.root.quaternion).multiply(q);
-    // wanted: upright, turned 35 deg off the mob's forward, tipped forward about the mob's side axis (uniform scales
-    // do not change the rotation)
-    const want = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, root?.yaw ?? yawRad, 0))
-      .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler((((tip ?? 0) + i2.swing) * Math.PI) / 180, 0, 0)))
-      .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.6, 0)));
+    // hang: upright, turned 35 deg off forward, tipped forward about the mob's side axis.
+    // item: upright, facing the mob's forward even when the arm is raised (lookHands, reach, patChest).
+    const want = g === "item"
+      ? new THREE.Quaternion().setFromEuler(new THREE.Euler(0, root?.yaw ?? (yawRad + body.yaw), 0))
+      : new THREE.Quaternion().setFromEuler(new THREE.Euler(0, root?.yaw ?? yawRad, 0))
+          .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler((((tip ?? 0) + i2.swing) * Math.PI) / 180, 0, 0)))
+          .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.6, 0)));
     held.quaternion.copy(world.invert().multiply(want));
+    if (g === "item") {
+      // world/outer-space forward offset so raised arms (patChest, lookHands, reach) never pull the item back into the chest
+      const fist = held.userData.itemFist as THREE.Vector3 | undefined;
+      if (fist) held.position.copy(fist).add(new THREE.Vector3(0, -0.4, 2.6).applyQuaternion(held.quaternion));
+    }
   });
   // the fuse flash: every material glows white (the game's white overlay), off again between flashes; the hurt
   // overlay pulls every skin toward red; a spawning mob fades in (transparent only while it fades)

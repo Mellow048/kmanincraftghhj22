@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
 """
-reference_gate.py — Executable Reference-Study & Anti-Slop Quality Gate.
+reference_gate.py — Executable Reference-Study, Anti-Clone, Honesty & Anti-Slop Quality Gate.
 
 Why this exists: 200k-context and sub-30/40 AA models skip passive markdown rules in
-`topics/in-this-town/reference/` and produce boring, single-zone reskin, Level-0 shorts
-with unfilled PLAN.md placeholders and fake box-prop mobs. This module turns the
-6-reference baseline (`docs/REFERENCE_BASELINE_CARD.md`) into deterministic checks called
-by `preflight.py`, `ship_check.py`, and `ci_gate.py`.
+`topics/in-this-town/reference/`, fabricate `PLAN.md` checkboxes, clone reference plots,
+and ship boring, mismatched, physically broken shorts with `0 FAIL` on pure schema checks.
+
+This module enforces the 6-reference baseline (`docs/REFERENCE_BASELINE_CARD.md`) directly
+on project data (`PLAN.md`, `narration.md`, `sets/*.voxel.json`, `anim/autokey.json`,
+`anim/shots.json`) — even BEFORE staging `direction.json`!
+
+CLI:
+  python3 scripts/reference_gate.py --digest [folder]     # compact real-data briefing (fits 200k ctx)
+  python3 scripts/reference_gate.py <slug> [--strict] [--require-real-shots]
 
 Pure Python stdlib — safe for laptop-idle checks and GitHub Actions.
 """
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -39,14 +46,15 @@ _PLACEHOLDER_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\(unique skins;\s*>=2 scenes", re.I), "Cast & scenes"),
     (re.compile(r"\(only real rigs from", re.I), "Cast & scenes"),
     (re.compile(r"<folder-[12]>", re.I), "Reference Study Ledger"),
+    (re.compile(r"<real-file-in-folder>", re.I), "Reference Study Ledger"),
     (re.compile(r"\(name 2\+ folders\b", re.I), "Reference Study Ledger"),
     (re.compile(r"\(second real folder\b", re.I), "Reference Study Ledger"),
     (re.compile(r"\(score 0/1\)", re.I), "6-Point Baseline Scorecard"),
     (re.compile(r"\(verb\s*->\s*prev state\b", re.I), "7-Step Key-Verb Action Plan"),
+    (re.compile(r"\(verb\s*\(NN\):", re.I), "7-Step Key-Verb Action Plan"),
 ]
 
 # Mobs NOT present in src/minecraft/mobs/models.ts (BUILT_MOBS).
-# Excludes items/blocks/fx that DO exist (sniffer egg, shulker box, happy ghast).
 _UNBUILT_MOBS: dict[str, str] = {
     "snow golem": "snow_golem",
     "ender dragon": "ender_dragon",
@@ -62,7 +70,6 @@ _UNBUILT_MOBS: dict[str, str] = {
     "armadillo": "armadillo",
 }
 
-# Built-in rigs from src/minecraft/mobs/models.ts (for helpful FIX hints).
 BUILT_MOBS_HINT = (
     "cow, pig, sheep, horse, creeper, zombie, skeleton, villager, player, witch, chicken, "
     "pillager, vindicator, evoker, ravager, vex, zombified_piglin, piglin, piglin_brute, "
@@ -100,8 +107,119 @@ _STOPWORDS = {
     "the", "and", "for", "with", "that", "this", "from", "into", "onto", "over", "under",
     "then", "than", "but", "not", "are", "was", "were", "has", "have", "had", "her", "his",
     "him", "she", "they", "them", "their", "our", "you", "your", "its", "will", "would",
-    "can", "could", "all", "one", "two", "more", "out", "off", "own",
+    "can", "could", "all", "one", "two", "more", "out", "off", "own", "who", "what", "when",
+    "where", "why", "how", "did", "does", "been", "being", "about", "just", "very", "also",
+    "only", "back", "down", "some", "even", "there", "here", "said", "says",
 }
+
+_GENERIC_LEDGER_WORDS = {
+    "borrowed", "applied", "used", "stuff", "things", "good", "better", "nice", "great",
+    "camera", "pacing", "hook", "payoff", "story", "craft", "lesson", "lessons", "style",
+    "rule", "rules", "short", "video", "original", "plot", "folder", "reference", "topic",
+    "topics", "town", "instead", "here", "made", "make", "real", "exact", "clear", "concrete",
+    "analysis", "readme", "shot-log", "beat", "beats", "step", "steps", "5-beat", "7-step",
+    "general", "ideas", "changes", "change", "location", "locations", "daylight", "mob", "mobs",
+    "bright", "opening", "open", "closed", "frame", "frames", "night", "day", "morning", "dusk",
+    "dawn", "shot", "shots", "time", "first", "second", "third", "last", "line", "lines",
+    "wide", "close", "medium", "player", "players", "hand", "hands", "view", "views", "new",
+    "old", "end", "ending", "scene", "scenes", "zone", "zones", "set", "sets", "prop", "props",
+    "item", "items", "block", "blocks", "villager", "villagers", "zombie", "creeper", "golem",
+    "wolf", "cat", "king", "witch", "actor", "actors", "visual", "visuals", "audio", "sound",
+    "music", "voice", "text", "caption", "captions", "narration", "script", "film", "episode",
+    "part", "one", "two", "three", "four", "five", "six", "seven", "zero", "big", "small",
+    "long", "fast", "slow", "hard", "soft", "warm", "cold", "full", "empty", "keep", "keeps",
+    "show", "shows", "walk", "run", "move", "moves", "turn", "look", "hold", "holds", "cut",
+    "cuts", "face", "faces", "body", "head", "arm", "arms", "left", "right", "front", "side",
+    "edge", "top", "bottom", "center", "centre", "high", "low", "angle", "distance", "zoom",
+    "phone", "screen", "pixel", "pixels", "action", "actions", "motion", "timing", "detail",
+    "details", "setup", "twist", "twists", "stakes", "tension", "reveal", "emotion", "emotional",
+    "physical", "visible", "staged", "staging", "framing", "lighting", "world", "place",
+    "places", "moment", "moments", "note", "notes", "log", "doc", "docs", "file", "files",
+    "card", "section", "table", "list", "check", "checks", "test", "tests", "fix", "fixes",
+    "bug", "bugs", "error", "fail", "pass", "warn", "audit", "review", "round", "source",
+    "project", "projects", "minecraft", "vanilla", "server", "lore", "summary", "format",
+    "level", "floor", "baseline", "metric", "metrics", "average", "total", "count",
+    "minutes", "seconds", "clean", "strong", "simple", "natural", "human", "character",
+    "characters", "reaction", "reactions", "build", "built", "use", "using", "give", "gives",
+    "take", "takes", "puts", "put", "gets", "get", "comes", "goes", "stays", "stay",
+    "needs", "must", "never", "always", "every", "same", "next", "back", "away", "into",
+}
+
+_NON_SOLID_BLOCKS = {
+    "air", "water", "lava", "short_grass", "grass", "fern", "dandelion", "poppy", "torch",
+    "wall_torch", "redstone_torch", "soul_torch", "lantern", "soul_lantern", "oak_sapling",
+    "soil", "farmland", "carpet", "red_carpet", "white_carpet", "brown_carpet",
+    "pressure_plate", "heavy_weighted_pressure_plate", "oak_pressure_plate", "tripwire_hook",
+    "flower_pot", "potted_poppy", "cake", "pointed_dripstone", "oak_slab", "spruce_slab",
+    "dark_oak_slab", "stone_brick_slab", "stone_slab", "cobblestone_slab", "oak_stairs",
+    "spruce_stairs", "stone_stairs", "oak_trapdoor", "spruce_trapdoor", "oak_door",
+    "campfire", "wheat", "barrel", "chest", "anvil", "water_cauldron", "cauldron",
+    "lectern", "stonecutter", "grindstone", "composter",
+}
+
+_PLACE_ITEM_RE = re.compile(
+    r"\b(?:set|placed|laid|put)\s+(?:down\s+)?(?:a|an|the|his|her|my|one|two)?\s*(?:\w+\s+){0,2}"
+    r"(poppy|flower|apple|golden_apple|emerald|diamond|iron_ingot|ingot|lantern|torch|sword|book|bread|key|pumpkin|potion|cake)\b",
+    re.I,
+)
+_KNOCKBACK_RE = re.compile(
+    r"\b(?:launched|knocked|blasted|flung|hurled|sent)\s+(?:\w+\s+){1,3}(?:back|away|flying)\b",
+    re.I,
+)
+_SMELT_RE = re.compile(r"\b(?:smelted|forged|baked)\b", re.I)
+_BLOCK_BREAK_RE = re.compile(
+    r"\b(?:(?:stone|rock|ore|wall|bricks?)\s+(?:cracked|broke|shattered|split)|cracked\s+(?:stone|rock|ore|wall)|mined\s+(?:through|open))\b",
+    re.I,
+)
+_BACK_REVEAL_RE = re.compile(r"\b(?:across|down|along|on)\s+(?:his|her|its|the\s+\w+'?s)\s+back\b", re.I)
+_SIGN_ACTION_RE = re.compile(
+    r"\b(?:slapped|hung|nailed|flipped|switched|turned|changed|painted|wrote)\s+(?:up\s+|over\s+|out\s+)?(?:a|an|the|his|her|that)?\s*sign\b",
+    re.I,
+)
+_EMOTIONAL_END_RE = re.compile(
+    r"\b(?:poppy|flower|safe|home|forgive|tears|sunrise|dawn|hug|belong|proud|mercy|sorry|saved|friend|family|together|mom|mum|dad)\b",
+    re.I,
+)
+_TENDER_CTA_RE = re.compile(
+    r"\b(?:poppy|flower|tears|hug|forgive|mercy|sorry|belong|mom|mum|dad|cry|crying|grave|died|gone|safe\s+home|funeral|buried|alone)\b",
+    re.I,
+)
+_TIME_SKIP_RE = re.compile(
+    r"\b(?:next\s+morning|days?\s+later|weeks?\s+later|months?\s+later|years?\s+later)\b",
+    re.I,
+)
+_HOOK_CONTRAST_RE = re.compile(
+    r"\b(?:but|except|only|until|never|every|banned|cursed|instead|nobody|yet|still|actually|wrong|missing|secret|trap|afraid|refused|couldn't|wouldn't|broke|cracked|stole|lied|hated|feared|ignored|shunned|outcast|alone|abandoned|locked|forgotten)\b|\?",
+    re.I,
+)
+_CONTRACTION_RE = re.compile(
+    r"\b(?:don't|doesn't|didn't|can't|couldn't|won't|wouldn't|shouldn't|isn't|aren't|wasn't|weren't|"
+    r"it's|that's|what's|who's|he's|she's|i'm|i'll|i've|i'd|we're|we'll|we've|they're|you're|you'd|you'll|ain't|there's|here's)\b",
+    re.I,
+)
+_COUNT_WORDS = {"two": 2, "three": 3, "four": 4}
+_COUNT_ITEM_RE = re.compile(
+    r"\b(two|three|four)\s+(?:\w+\s+){0,2}(ingots?|apples?|emeralds?|diamonds?|potions?|poppies|flowers?|books?|swords?|lanterns?|torches|bread|loaves|keys?|bones?)\b",
+    re.I,
+)
+_COUNT_NOUN_NORM = {
+    "ingot": "ingot", "ingots": "ingot", "apple": "apple", "apples": "apple",
+    "emerald": "emerald", "emeralds": "emerald", "diamond": "diamond", "diamonds": "diamond",
+    "potion": "potion", "potions": "potion", "poppy": "poppy", "poppies": "poppy",
+    "flower": "flower", "flowers": "flower", "book": "book", "books": "book",
+    "sword": "sword", "swords": "sword", "lantern": "lantern", "lanterns": "lantern",
+    "torch": "torch", "torches": "torch", "bread": "bread", "loaves": "bread",
+    "key": "key", "keys": "key", "bone": "bone", "bones": "bone",
+}
+
+_CRACK_LEVEL_RE = re.compile(r"crackiness_(high|medium|med|low)", re.I)
+_CRACK_MAP = {"high": 3, "medium": 2, "med": 2, "low": 1}
+_HEAL_WORD_RE = re.compile(r"\b(?:heal(?:ed|s|ing)?|repair(?:ed|s|ing)?|seal(?:ed|s)?|fix(?:ed|es)?|cur(?:ed|es|ing)?|mend(?:ed|s)?)\b", re.I)
+_HEAL_ITEMS = {"iron_ingot", "golden_apple", "enchanted_golden_apple", "potion", "splash_potion", "lingering_potion", "milk_bucket"}
+_REACH_ACTS = {"reach", "place", "knock", "press", "tap", "careTap"}
+_CLOSEUP_PRESETS = {"face_closeup", "reaction_closeup", "closeup", "ecu_eye", "detail"}
+_WIDE_PRESETS = {"wide", "establishing"}
+_REAR_PRESETS = {"over_shoulder", "follow_rear", "ots_left", "ots_right", "ots_dialogue"}
 
 
 def available_reference_folders(ref_dir: Path | None = None) -> set[str]:
@@ -123,6 +241,14 @@ def base_zone_name(set_name: str) -> str:
     return cur
 
 
+def _is_v3(x) -> bool:
+    return isinstance(x, (list, tuple)) and len(x) == 3 and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in x)
+
+
+def _dist3(a, b) -> float:
+    return math.sqrt((float(a[0]) - float(b[0])) ** 2 + (float(a[1]) - float(b[1])) ** 2 + (float(a[2]) - float(b[2])) ** 2)
+
+
 def _substantive_words(text: str) -> list[str]:
     return [
         w for w in re.findall(r"[A-Za-z0-9_'-]+", text)
@@ -130,8 +256,18 @@ def _substantive_words(text: str) -> list[str]:
     ]
 
 
+def _norm_tokens(text: str) -> list[str]:
+    return [
+        w for w in re.findall(r"[a-z0-9']+", text.lower())
+        if len(w) >= 2 and w not in _STOPWORDS
+    ]
+
+
+def _bigrams(tokens: list[str]) -> set[tuple[str, str]]:
+    return {(tokens[i], tokens[i + 1]) for i in range(len(tokens) - 1)}
+
+
 def _extract_section(md: str, heading_re: re.Pattern[str]) -> str:
-    """Extract markdown section body from matching `## ...` line until next `## ` heading."""
     lines = md.splitlines()
     start = None
     for i, ln in enumerate(lines):
@@ -159,6 +295,43 @@ def _parse_narration_cues(nar_path: Path) -> list[tuple[str, str]]:
     return out
 
 
+def _parse_clip_waits_indexed(nar_path: Path) -> list[tuple[int, float]]:
+    """Return (clip_index_0based, wait_seconds) for every `# clip ...` header in narration.md."""
+    if not nar_path.is_file():
+        return []
+    out: list[tuple[int, float]] = []
+    clip_idx = -1
+    for ln in nar_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if re.match(r"^\s*#\s*clip\b", ln, re.I):
+            clip_idx += 1
+            m = re.search(r"\bwait\s+(\d+(?:\.\d+)?)", ln, re.I)
+            if m:
+                out.append((clip_idx, float(m.group(1))))
+    return out
+
+
+def _parse_clip_waits(nar_path: Path) -> list[float]:
+    return [w for _, w in _parse_clip_waits_indexed(nar_path)]
+
+
+def _max_earned_silence(nar_path: Path) -> float:
+    """Max `# clip ... wait` on a NON-opening clip (leading silence before [01] doesn't count!)."""
+    waits = [w for idx, w in _parse_clip_waits_indexed(nar_path) if idx > 0]
+    return max(waits, default=0.0)
+
+
+def _parse_title(nar_path: Path, plan_txt: str, slug: str) -> str:
+    if nar_path.is_file():
+        for ln in nar_path.read_text(encoding="utf-8", errors="replace").splitlines():
+            m = re.match(r"^\s*#\s+(.+?)\s*$", ln)
+            if m and not m.group(1).lower().startswith("clip "):
+                return m.group(1).strip()
+    m2 = re.search(r"^\s*#\s*(?:Episode Plan\s*[—-]\s*)?(.+?)\s*$", plan_txt, re.M)
+    if m2:
+        return m2.group(1).strip()
+    return slug.replace("-", " ")
+
+
 def _read_json(path: Path) -> dict:
     if not path.is_file():
         return {}
@@ -169,6 +342,466 @@ def _read_json(path: Path) -> dict:
         return {}
 
 
+def _parse_ref_cues(nar_path: Path) -> list[tuple[str, str]]:
+    """Parse narration cues from reference scripts including dotted IDs like `[1.me]` or `[4.night]`."""
+    if not nar_path.is_file():
+        return []
+    out: list[tuple[str, str]] = []
+    for ln in nar_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = re.match(r"^\s*\[(\d{1,3}(?:[a-z]|\.[a-z0-9_]+)?)\]\s+(.+?)\s*$", ln, re.I)
+        if m:
+            out.append((m.group(1), m.group(2).strip()))
+    return out
+
+
+def _load_reference_corpus(ref_dir: Path) -> dict[str, dict]:
+    """Load real filenames, markdown text, narration cues, and title per reference bundle."""
+    corpus: dict[str, dict] = {}
+    if not ref_dir.is_dir():
+        return corpus
+    for d in sorted(ref_dir.iterdir()):
+        if not d.is_dir() or d.name.startswith("."):
+            continue
+        md_files = sorted(p for p in d.rglob("*.md") if p.is_file())
+        rel_names = {p.name.lower() for p in md_files}
+        rel_paths = {p.relative_to(d).as_posix().lower() for p in md_files}
+        # Only pull up to ~160KB per file for fast stdlib anchoring
+        text_parts = []
+        for p in md_files:
+            if p.stat().st_size <= 160_000:
+                text_parts.append(p.read_text(encoding="utf-8", errors="replace"))
+        joined_low = "\n".join(text_parts).lower()
+        nar_p = d / "source" / "narration.md"
+        cues = _parse_ref_cues(nar_p) if nar_p.is_file() else []
+        title = ""
+        if nar_p.is_file():
+            title = _parse_title(nar_p, "", d.name)
+        elif (d / "README.md").is_file():
+            title = _parse_title(d / "README.md", "", d.name)
+        corpus[d.name] = {
+            "dir": d,
+            "md_files": [p.relative_to(d).as_posix() for p in md_files],
+            "file_names": rel_names | rel_paths,
+            "text_low": joined_low,
+            "cues": cues,
+            "title": title,
+        }
+    return corpus
+
+
+def _line_verifies_reference(line: str, folder: str, ref_info: dict) -> bool:
+    """True when a PLAN.md ledger line cites a unique real file, real numeric metric, or >=2 folder-specific terms."""
+    low = line.lower()
+    text_low = ref_info["text_low"]
+    # 1) Unique real markdown file inside that folder (NOT generic readme.md / analysis.md / shot-log.md alone!)
+    generic_names = {"readme.md", "analysis.md", "shot-log.md"}
+    for fname in ref_info["file_names"]:
+        base = fname.split("/")[-1]
+        if len(fname) >= 5 and fname in low and base not in generic_names:
+            return True
+    # 2) Concrete numeric metric present in the folder's actual docs (e.g. 1.80s, 145.4, 2.03s, 71%, 1.1m).
+    # Generic buzzwords ("5-beat", "7-step") and trivial round percentages (0%, 50%, 100%) do NOT bypass!
+    metrics = re.findall(r"\b\d+\.\d+s\b|\b\d{2,3}\.\d\b|(?<!\d)(?!0%|50%|100%)\d{1,3}%(?!\w)|\b\d+\.\d+m\b", low)
+    if any(m in text_low for m in metrics):
+        return True
+    # 3) Remove boilerplate/folder path, require >= 2 non-generic substantive words present in the reference docs.
+    #    Bare `ANALYSIS.md` / `SHOT-LOG.md` does NOT reduce the threshold!
+    cleaned = re.sub(r"topics/in-this-town/reference/[^\s`:)]+", " ", low)
+    cleaned = cleaned.replace(folder.lower(), " ")
+    # Exclude words after "original plot:" so new-story nouns don't fake study
+    cleaned = re.split(r"\boriginal\s+(?:plot|story|idea)\s*:", cleaned, maxsplit=1)[0]
+    words = [
+        w for w in re.findall(r"[a-z0-9][a-z0-9-]{2,}", cleaned)
+        if w not in _STOPWORDS and w not in _GENERIC_LEDGER_WORDS
+    ]
+    unique_hits = {w for w in words if re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", text_low)}
+    return len(unique_hits) >= 2
+
+
+def _solid_voxel_set(voxel_path: Path) -> tuple[set[tuple[int, int, int]], set[tuple[int, int, int]]]:
+    """Return (opaque_full_cubes, furnace_cells) applying voxel ops in order so carved `air` removes solids."""
+    grid: dict[tuple[int, int, int], str] = {}
+    vd = _read_json(voxel_path)
+    if not vd:
+        return set(), set()
+    pal = vd.get("palette") or {}
+    for op in vd.get("ops") or []:
+        if not isinstance(op, dict):
+            continue
+        raw_blk = str(pal.get(op.get("block"), op.get("block") or ""))
+        base = raw_blk.split("[")[0].replace("minecraft:", "").strip().lower()
+        kind = op.get("op")
+        if kind == "block" and _is_v3(op.get("at")):
+            pts = [(int(op["at"][0]), int(op["at"][1]), int(op["at"][2]))]
+        elif kind == "fill" and _is_v3(op.get("from")) and _is_v3(op.get("to")):
+            a, b = op["from"], op["to"]
+            pts = [
+                (x, y, z)
+                for x in range(min(int(a[0]), int(b[0])), max(int(a[0]), int(b[0])) + 1)
+                for y in range(min(int(a[1]), int(b[1])), max(int(a[1]), int(b[1])) + 1)
+                for z in range(min(int(a[2]), int(b[2])), max(int(a[2]), int(b[2])) + 1)
+            ]
+        else:
+            continue
+        for pt in pts:
+            grid[pt] = base
+    solids: set[tuple[int, int, int]] = set()
+    furnaces: set[tuple[int, int, int]] = set()
+    for pt, base in grid.items():
+        if base in ("furnace", "blast_furnace", "smoker"):
+            furnaces.add(pt)
+        if base and base not in _NON_SOLID_BLOCKS and not any(
+            suf in base for suf in ("_slab", "_stairs", "_trapdoor", "_door", "_carpet", "_fence", "_pane", "_wall")
+        ):
+            solids.add(pt)
+    return solids, furnaces
+
+
+def _actor_hidden_at_f0(fv: dict) -> bool:
+    """True if actor starts hidden at frame 0 (so swapping in a healed variant at contact passes!)."""
+    if not isinstance(fv, dict):
+        return False
+    hid = bool(fv.get("hidden", False))
+    for k in fv.get("keys") or []:
+        if not isinstance(k, dict) or "hidden" not in k:
+            continue
+        kf = k.get("f", 0)
+        if isinstance(kf, (int, float)) and kf <= 0:
+            hid = bool(k["hidden"])
+    return hid
+
+
+def _norm_yaw_deg(yaw: float) -> float:
+    return ((float(yaw) + 180.0) % 360.0) - 180.0
+
+
+def _subject_actor_ids(subj, figs: dict) -> list[str]:
+    if isinstance(subj, str):
+        if subj in figs:
+            return [subj]
+        if subj.startswith("face:") and subj[5:] in figs:
+            return [subj[5:]]
+        if subj.startswith(("two:", "group:")):
+            ids = [x.strip() for x in subj.split(":", 1)[1].split(",") if x.strip() in figs]
+            if ids:
+                return ids
+    return list(figs.keys())[:1]
+
+
+def _text_buried_in_solid(at: list[float], face: str, solids: set[tuple[int, int, int]]) -> tuple[int, int, int] | None:
+    """Return the solid cell if a wall-sign text sits inside its depth instead of flush on its face."""
+    x, y, z = float(at[0]), float(at[1]), float(at[2])
+    cx, cy, cz = math.floor(x), math.floor(y), math.floor(z)
+    if (cx, cy, cz) not in solids:
+        return None
+    if face in ("+z", "-z"):
+        frac = z - cz
+        return (cx, cy, cz) if 0.08 < frac < 0.92 else None
+    if face in ("+x", "-x"):
+        frac = x - cx
+        return (cx, cy, cz) if 0.08 < frac < 0.92 else None
+    return (cx, cy, cz)
+
+
+def _actor_path_pts(fv: dict) -> list[list[float]]:
+    if not isinstance(fv, dict):
+        return []
+    via = ((fv.get("walk") or {}).get("via") or []) if isinstance(fv.get("walk"), dict) else []
+    pts = [list(p) for p in via if _is_v3(p)]
+    if pts:
+        return pts
+    for k in fv.get("keys") or []:
+        if isinstance(k, dict) and _is_v3(k.get("at")):
+            pts.append(list(k["at"]))
+    if pts:
+        return pts
+    if _is_v3(fv.get("at")):
+        return [list(fv["at"])]
+    return []
+
+
+def _min_dist_to_path(pts: list[list[float]], target: list[float]) -> float:
+    if not pts:
+        return float("inf")
+    if len(pts) == 1:
+        return _dist3(pts[0], target)
+    best = float("inf")
+    for a, b in zip(pts, pts[1:]):
+        dx, dy, dz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+        den = dx * dx + dy * dy + dz * dz
+        t = 0.0 if den <= 1e-9 else max(0.0, min(1.0, ((target[0] - a[0]) * dx + (target[1] - a[1]) * dy + (target[2] - a[2]) * dz) / den))
+        q = [a[0] + t * dx, a[1] + t * dy, a[2] + t * dz]
+        best = min(best, _dist3(q, target))
+    return best
+
+
+def _crack_level_for_actor(aid: str, cast: dict) -> tuple[str, int] | None:
+    """If actor belongs to a mob with vanilla crackiness variants, return (mob, crack_level 0..3)."""
+    cs = cast.get(aid)
+    if not isinstance(cs, dict):
+        return None
+    mob = str(cs.get("mob") or "").lower()
+    if mob not in ("iron_golem",):
+        return None
+    lvl = 0
+    for ov in cs.get("overlays") or []:
+        m = _CRACK_LEVEL_RE.search(str(ov))
+        if m:
+            lvl = max(lvl, _CRACK_MAP[m.group(1).lower()])
+    return mob, lvl
+
+
+def _shot_is_uniform_placeholder(shots_json: dict, *, min_shots: int = 12) -> tuple[bool, str]:
+    slist = shots_json.get("shots")
+    if not isinstance(slist, list) or len(slist) < min_shots:
+        return False, ""
+    durs = [int(s.get("b", 0)) - int(s.get("a", 0)) + 1 for s in slist if isinstance(s, dict)]
+    cams = [str(s.get("cam") or "") for s in slist if isinstance(s, dict)]
+    if not durs:
+        return False, ""
+    most_dur = max(set(durs), key=durs.count)
+    same_dur_frac = durs.count(most_dur) / len(durs)
+    wide_frac = sum(1 for c in cams if c in ("wide", "")) / max(1, len(cams))
+    if same_dur_frac >= 0.8 and wide_frac >= 0.8:
+        return True, f"{durs.count(most_dur)}/{len(durs)} shots identical ({most_dur}f) and {sum(1 for c in cams if c in ('wide',''))}/{len(cams)} cam='wide'"
+    return False, ""
+
+
+def _shot_has_real_handoff(sspec: dict) -> bool:
+    raw = sspec.get("raw") if isinstance(sspec.get("raw"), dict) else {}
+    acts = sspec.get("acts") if isinstance(sspec.get("acts"), dict) else {}
+    # 1) Held loss on giver + held gain on receiver in the same shot
+    held = raw.get("held") if isinstance(raw.get("held"), dict) else {}
+    losses: list[tuple[str, str]] = []
+    gains: list[tuple[str, str]] = []
+    for aid, seq in held.items():
+        if not isinstance(seq, list):
+            continue
+        prev = None
+        for idx, e in enumerate(seq):
+            if not isinstance(e, dict):
+                continue
+            item = e.get("item") or None
+            f = e.get("f", 0)
+            if idx == 0 and f == 0:
+                prev = item
+                continue
+            if item != prev:
+                if prev is not None:
+                    losses.append((aid, str(prev)))
+                if item is not None:
+                    gains.append((aid, str(item)))
+                prev = item
+    for ga, gi in losses:
+        for ra, ri in gains:
+            if ga != ra and (gi == ri or gi.endswith(ri) or ri.endswith(gi)):
+                return True
+    # 2) raw.items with explicit pickup by another actor OR present/patChest + reach + lookHands WITH an actual prop present
+    if any(isinstance(it, dict) and isinstance(it.get("pickup"), dict) and it["pickup"].get("by") for it in (raw.get("items") or [])):
+        return True
+    has_prop = any(
+        isinstance(seq, list) and any(isinstance(e, dict) and e.get("item") for e in seq)
+        for seq in held.values()
+    ) or bool(raw.get("items"))
+    all_kinds = {str(a.get("kind") or "") for lst in acts.values() if isinstance(lst, list) for a in lst if isinstance(a, dict)}
+    return bool(has_prop and {"present", "patChest"} & all_kinds and "reach" in all_kinds and "lookHands" in all_kinds)
+
+
+def _shot_pocket_anchor(sp: dict, fallback: tuple[float, float] | None) -> tuple[float, float] | None:
+    """Return a cheat-resistant (x, z) anchor for spatial-pocket streak checks."""
+    cam = sp.get("cam") if isinstance(sp.get("cam"), dict) else {}
+    subj = cam.get("subject")
+    figs = sp.get("figs") if isinstance(sp.get("figs"), dict) else {}
+    def _fig_xz(fv) -> tuple[float, float] | None:
+        if not isinstance(fv, dict):
+            return None
+        if _is_v3(fv.get("at")):
+            return (float(fv["at"][0]), float(fv["at"][2]))
+        via = ((fv.get("walk") or {}).get("via") or []) if isinstance(fv.get("walk"), dict) else []
+        for p in via:
+            if _is_v3(p):
+                return (float(p[0]), float(p[2]))
+        return None
+    all_pts = [p for fv in figs.values() if (p := _fig_xz(fv)) is not None]
+    if isinstance(subj, dict) and _is_v3(subj.get("at")):
+        cand = (float(subj["at"][0]), float(subj["at"][2]))
+        # Trust cam.subject.at only when no actors have concrete coords OR an actor is actually near it (blocks spoofed [999,0,0]).
+        if not all_pts or any(math.hypot(cand[0] - px, cand[1] - pz) <= 8.0 for px, pz in all_pts):
+            return cand
+    if isinstance(subj, str) and figs:
+        ids = _subject_actor_ids(subj, figs)
+        pts = [p for aid in ids if (p := _fig_xz(figs.get(aid))) is not None]
+        if pts:
+            return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+    if all_pts:
+        return (sum(p[0] for p in all_pts) / len(all_pts), sum(p[1] for p in all_pts) / len(all_pts))
+    return fallback
+
+
+def _is_continuous_camera_move(prev_cam: dict, cur_cam: dict) -> bool:
+    """True when consecutive shots genuinely continue a moving pan/pullback without cutting."""
+    if str(cur_cam.get("move") or "").lower() in ("cut", "static", "hold", "locked"):
+        return False
+    p_az0, p_az1 = prev_cam.get("azimuth"), prev_cam.get("azimuthTo")
+    c_az0, c_az1 = cur_cam.get("azimuth"), cur_cam.get("azimuthTo")
+    p_fv0, p_fv1 = prev_cam.get("fov"), prev_cam.get("fovTo")
+    c_fv0, c_fv1 = cur_cam.get("fov"), cur_cam.get("fovTo")
+    def _is_num(v) -> bool:
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+    if not all(_is_num(v) for v in (p_az0, p_az1, c_az0, p_fv0, p_fv1, c_fv0)):
+        return False
+    if abs(float(p_az1) - float(c_az0)) > 1e-3 or abs(float(p_fv1) - float(c_fv0)) > 1e-3:
+        return False
+    p_el1, c_el0 = prev_cam.get("elevationTo"), cur_cam.get("elevation")
+    if _is_num(p_el1) and _is_num(c_el0) and abs(float(p_el1) - float(c_el0)) > 1e-3:
+        return False
+    moved = (
+        abs(float(p_az1) - float(p_az0)) > 1.0
+        or abs(float(p_fv1) - float(p_fv0)) > 1.0
+        or (_is_num(c_az1) and abs(float(c_az1) - float(c_az0)) > 1.0)
+        or (_is_num(c_fv1) and abs(float(c_fv1) - float(c_fv0)) > 1.0)
+    )
+    return moved
+
+
+def _check_reference_clone(
+    title: str,
+    cue_items: list[tuple[str, str]],
+    corpus: dict[str, dict],
+    *,
+    proj_path: Path | None = None,
+) -> list[str]:
+    """Catch plots/titles/hooks/CTAs cloned from the reference library."""
+    hits: list[str] = []
+    if not cue_items:
+        return hits
+    proj_real = proj_path.resolve() if proj_path is not None else None
+    self_folders = {
+        folder for folder, info in corpus.items()
+        if proj_real is not None and proj_real == (info["dir"] / "source").resolve()
+    }
+    title_low = title.lower()
+    hook_low = cue_items[0][1].lower()
+    end_low = cue_items[-1][1].lower()
+    proj_toks = _norm_tokens(" ".join(t for _, t in cue_items))
+    proj_bg = _bigrams(proj_toks)
+    hook_toks = set(_norm_tokens(hook_low))
+    end_toks = set(_norm_tokens(end_low))
+
+    # Specific known clone skeletons from Film #4 (`the-player-who-sold-everything-for-a-zombie`)
+    if "the-player-who-sold-everything-for-a-zombie" not in self_folders:
+        if re.search(
+            r"\bthe\s+(?:player|kid|boy|girl|villager|noob)\s+who\s+(?:sold|bought|traded|spent|gave|kept)\b.*\bfor\s+(?:a|an|one)\b",
+            title_low,
+        ):
+            hits.append(
+                f"REFERENCE_PLOT_CLONE: title '{title}' clones Film #4's title template ('The Player Who Sold Everything For A Zombie')! "
+                "FIX: invent an original premise & title architecture instead of reskinning a reference episode."
+            )
+        if re.search(
+            r"\bthis\s+(?:player|kid|boy|girl|villager)\s+(?:sold|bought|traded|spent)\b.*\bfor\s+(?:a|an|one)\b",
+            hook_low,
+        ):
+            hits.append(
+                f"REFERENCE_PLOT_CLONE [01]: hook '{cue_items[0][1]}' clones Film #4's opening line ('This player sold everything, but for a zombie.')! "
+                "FIX: write a fresh curiosity-gap hook (question, paradox, or unexpected vanilla rule)."
+            )
+        if re.search(
+            r"\bsubscribe\s+if\s+you'?d\b.*\b(?:friend|golem|zombie|pet|wolf|cat|mob)\b",
+            end_low,
+        ):
+            hits.append(
+                f"REFERENCE_PLOT_CLONE [{cue_items[-1][0]}]: closing CTA '{cue_items[-1][1]}' clones Film #4's ending line ('Subscribe if you'd share everything for a friend.')! "
+                "FIX: end on a visual callback/breathing beat instead of copying Film #4's CTA template."
+            )
+
+    title_toks = set(_norm_tokens(title_low))
+    for folder, info in sorted(corpus.items()):
+        if folder in self_folders:
+            continue
+        rtitle_raw = re.sub(r"^narration\s*[—-]\s*", "", str(info.get("title") or ""), flags=re.I)
+        rtitle_toks = set(_norm_tokens(rtitle_raw))
+        if title_toks and rtitle_toks:
+            shared_t = title_toks & rtitle_toks
+            tj = len(shared_t) / max(1, len(title_toks | rtitle_toks))
+            if len(shared_t) >= 3 and tj >= 0.55:
+                hits.append(
+                    f"REFERENCE_PLOT_CLONE: title '{title}' overlaps `{folder}` title '{rtitle_raw}' (Jaccard={tj:.2f})! "
+                    "FIX: pick an original premise and title instead of reskinning a reference episode."
+                )
+        rcues = info.get("cues") or []
+        if not rcues:
+            continue
+        rhook_toks = set(_norm_tokens(rcues[0][1]))
+        rend_toks = set(_norm_tokens(rcues[-1][1]))
+        if hook_toks and rhook_toks:
+            hj = len(hook_toks & rhook_toks) / max(1, len(hook_toks | rhook_toks))
+            if hj >= 0.55:
+                hits.append(
+                    f"REFERENCE_PLOT_CLONE [01]: hook matches `{folder}` line [01] (Jaccard={hj:.2f}: '{rcues[0][1]}'). "
+                    "FIX: borrow craft rules (bright Frame 0, curiosity gap), NEVER paraphrase a reference's hook!"
+                )
+        if end_toks and rend_toks and len(end_toks & rend_toks) >= 3:
+            ej = len(end_toks & rend_toks) / max(1, len(end_toks | rend_toks))
+            if ej >= 0.50:
+                hits.append(
+                    f"REFERENCE_PLOT_CLONE [{cue_items[-1][0]}]: ending matches `{folder}` closing line (Jaccard={ej:.2f}: '{rcues[-1][1]}'). "
+                    "FIX: write an original payoff ending that fits THIS story."
+                )
+        rtoks = _norm_tokens(" ".join(t for _, t in rcues))
+        rbg = _bigrams(rtoks)
+        if len(proj_bg) >= 15 and len(rbg) >= 15:
+            ov = len(proj_bg & rbg) / max(1, min(len(proj_bg), len(rbg)))
+            if ov >= 0.14:
+                hits.append(
+                    f"REFERENCE_PLOT_CLONE: narration shares {ov:.0%} bigram overlap with `{folder}/source/narration.md`! "
+                    "FIX: redesign the story engine, obstacle, and ending instead of rewriting a reference script."
+                )
+    return list(dict.fromkeys(hits))
+
+
+def build_reference_digest(ref_dir: Path | None = None, only_folder: str | None = None) -> str:
+    """Emit a compact, single-screen real-data digest of the 6 reference bundles for 200k / sub-30-40 models."""
+    rdir = ref_dir or REF_DIR
+    corpus = _load_reference_corpus(rdir)
+    if only_folder:
+        if only_folder not in corpus:
+            raise SystemExit(f"Unknown reference folder '{only_folder}'. Available: {sorted(corpus)}")
+        targets = {only_folder: corpus[only_folder]}
+    else:
+        targets = corpus
+
+    lines = [
+        "=== KMANINCRAFT 6-REFERENCE BASELINE DIGEST (REAL FILES ON DISK) ===",
+        "Rule: Borrow CRAFT (pacing, hooks, vanilla mechanics, handoffs, silence, callbacks). NEVER clone a reference plot/title/hook/CTA!",
+        "",
+    ]
+    for name, info in sorted(targets.items()):
+        md_preview = ", ".join(info["md_files"][:4])
+        cues = info["cues"]
+        t = info["text_low"]
+        metrics = re.findall(r"\b\d+\.\d+s\b|\b145\.4\b|\b152\.5\b|\b121\.6\b|\b71%\b|\b1\.1m\b", t)
+        uniq_m = list(dict.fromkeys(metrics))[:5]
+        extra = ""
+        if cues:
+            extra = f" | hook='{cues[0][1]}' | end='{cues[-1][1]}' | {len(cues)} cues"
+        mstr = f" | metrics={uniq_m}" if uniq_m else ""
+        lines.append(f"- {name}/ [{md_preview}]{mstr}{extra}")
+    lines.extend([
+        "",
+        "HARD GATES ENFORCED BY reference_gate.py (fw >= 4):",
+        "  1. PLAN.md §§1-5 filled honestly; §2 cites >=2 folders + REAL file/metric/term inside each (verified on disk!).",
+        "  2. NO cloning reference titles/hooks/CTAs/scripts (e.g. 'The Player Who ... For A ...', 'Subscribe if you'd ... for a friend').",
+        "  3. >=2 distinct base zones (`market-day`/`market-dawn` = 1 zone!), <=6 consecutive shots per set variant.",
+        "  4. NO flat wide->wide cuts, NO duplicate same-subject closeups, NO identical consecutive (set, shot, subject).",
+        "  5. Frame-0 hook has paradox/question/contrast; >=1 earned silence `# clip ... wait 0.7..2.0`; NO Subscribe killing a tender ending; NO robotic 0-question/0-quote synopsis.",
+        "  6. Physical truth on raw autokey.json: NO reach>2.6m, NO crack-level heal without cause or swap before contact, NO held-item morph, NO item landed inside solid block, NO 'set poppy'/'launched back'/'smelted'/'stone cracked'/'across his back' lies!",
+        "  7. Burst allowlist in PLAN.md §5 must list EVERY shot with `raw.bursts` (consequence only).",
+        "  8. Use `python3 scripts/beatkit.py` (`story.py`) unless you need custom geometry — and verify real visuals in `npm run tester -- <slug> --copy --raw --build-only`.",
+    ])
+    return "\n".join(lines)
+
+
 def check_reference_compliance(
     proj: Path,
     *,
@@ -177,8 +810,9 @@ def check_reference_compliance(
     cues: dict[str, str] | None = None,
     ak: dict | None = None,
     ref_dir: Path | None = None,
+    require_real_shots: bool = False,
 ) -> tuple[list[str], list[str]]:
-    """Validate reference study, PLAN.md completeness, base zones, mob/prop stageability, and bursts.
+    """Validate reference study, honesty, anti-clone, pacing, framing, and raw physical integrity.
 
     Returns (fails, warns) with project-prefixed lines and actionable 1-line `FIX:` tips.
     """
@@ -186,7 +820,8 @@ def check_reference_compliance(
     fails: list[str] = []
     warns: list[str] = []
     rdir = ref_dir or REF_DIR
-    real_refs = available_reference_folders(rdir)
+    corpus = _load_reference_corpus(rdir)
+    real_refs = set(corpus.keys())
 
     if ak is None:
         ak = _read_json(proj / "anim" / "autokey.json")
@@ -210,28 +845,50 @@ def check_reference_compliance(
     shots = ak.get("shots") if isinstance(ak.get("shots"), dict) else {}
     cast = ak.get("cast") if isinstance(ak.get("cast"), dict) else {}
     cast_mobs = {str(v.get("mob") or "").lower() for v in cast.values() if isinstance(v, dict)}
+    nar_path = proj / "narration.md"
     cue_items: list[tuple[str, str]] = (
-        list(cues.items()) if cues is not None else _parse_narration_cues(proj / "narration.md")
+        list(cues.items()) if cues is not None else _parse_narration_cues(nar_path)
     )
+    cue_map = dict(cue_items)
     full_nar = " ".join(t for _, t in cue_items)
 
-    # ------------------------------------------------------------------ 1. PLAN.md + Reference Study
+    def _shot_sort_key(sid: str) -> tuple[int, str]:
+        m = re.fullmatch(r"(\d+)([A-Za-z_]*)", str(sid).strip())
+        return (int(m.group(1)), m.group(2) or "") if m else (10**9, str(sid))
+
+    ordered_shots = sorted(shots.items(), key=lambda kv: _shot_sort_key(kv[0]))
+
+    # ------------------------------------------------------------------ 1. PLAN.md + Grounded Reference Study + Honesty
     plan_p = proj / "PLAN.md"
     plan_txt = plan_p.read_text(encoding="utf-8", errors="replace") if plan_p.is_file() else ""
+    allow_single_zone = bool(
+        re.search(r"single[_ -]zone[_ -]ok", plan_txt, re.I)
+        or any("single_zone_ok" in ((sp.get("raw") or {}).get("tags") or []) for sp in shots.values() if isinstance(sp, dict))
+    )
+
+    used_sets: list[str] = []
+    for _, sp in ordered_shots:
+        if isinstance(sp, dict) and sp.get("set"):
+            used_sets.append(str(sp["set"]))
+    if not used_sets:
+        sets_dir = proj / "sets"
+        if sets_dir.is_dir():
+            used_sets = [p.stem.replace(".voxel", "") for p in sorted(sets_dir.glob("*.voxel.json"))]
+    unique_sets = sorted(set(used_sets))
+    base_zones = sorted({base_zone_name(s) for s in unique_sets if base_zone_name(s)})
 
     if not plan_p.is_file():
         if is_v4:
             fail(
                 "PLAN_MISSING: projects/" + slug + "/PLAN.md is required (frameworkVersion >= 4). "
-                f"FIX: copy templates/PLAN_TEMPLATE.md, read {CARD_REL}, and fill Story Snapshot + Reference Study Ledger."
+                f"FIX: run `python3 scripts/reference_gate.py --digest`, copy templates/PLAN_TEMPLATE.md, and fill §§1-5 honestly."
             )
         elif fw_ver >= 3 and len(shots) >= 12:
             warn(
                 "PLAN_MISSING: no projects/" + slug + "/PLAN.md found. "
-                f"FIX: copy templates/PLAN_TEMPLATE.md and cite >=2 folders from topics/in-this-town/reference/."
+                "FIX: copy templates/PLAN_TEMPLATE.md and cite >=2 folders from topics/in-this-town/reference/."
             )
     else:
-        # 1a. Unfilled template placeholders (catch projects like the-witchs-worst-apprentice!)
         found_ph: list[str] = []
         for pat, section in _PLACEHOLDER_PATTERNS:
             if pat.search(plan_txt) and section not in found_ph:
@@ -239,19 +896,18 @@ def check_reference_compliance(
         if found_ph:
             hard_v4_or_strict(
                 f"PLAN_UNFILLED_PLACEHOLDER: PLAN.md still contains unfilled template placeholder(s) in {found_ph}. "
-                f"FIX: read {CARD_REL} and replace every (...) placeholder with concrete details for this short."
+                f"FIX: run `python3 scripts/reference_gate.py --digest` and replace every (...) placeholder with concrete details."
             )
 
-        # 1b. Reference Study Ledger (must cite >=2 real existing folders in topics/in-this-town/reference/)
+        # 1b. Reference Study Ledger (real folders + grounded anchor verified on disk!)
         ref_sec = _extract_section(plan_txt, re.compile(r"^##\s+(?:\d+\.\s*)?reference\s+study\b", re.I))
         if not ref_sec:
             hard_v4(
                 "REFERENCE_STUDY_MISSING: PLAN.md lacks a `## 2. Reference Study Ledger` section citing "
                 "`topics/in-this-town/reference/`! "
-                f"FIX: read {CARD_REL} + at least 2 real folders ({sorted(real_refs)[:3]}...) and record exact craft lessons borrowed."
+                "FIX: run `python3 scripts/reference_gate.py --digest` and cite >=2 real folders + exact files/metrics borrowed."
             )
         else:
-            # Check for hallucinated/ghost folder paths cited in the ledger
             cited_paths = re.findall(r"topics/in-this-town/reference/([a-z0-9][a-z0-9-]*)", ref_sec, re.I)
             ghost_refs = sorted({c for c in cited_paths if c.lower() not in {r.lower() for r in real_refs}})
             if ghost_refs:
@@ -271,19 +927,27 @@ def check_reference_compliance(
                 hard_v4(
                     f"REFERENCE_STUDY_THIN: PLAN.md cites only {len(matched_real)} real reference folder(s) "
                     f"({sorted(matched_real)}) — need >= 2 from {sorted(real_refs)}! "
-                    f"FIX: study at least 2 folders (e.g. `the-player-who-sold-everything-for-a-zombie` + `creeper-parents`) and list concrete lessons."
+                    "FIX: run `python3 scripts/reference_gate.py --digest` and study at least 2 real folders."
                 )
             else:
                 thin = []
+                unverified = []
                 for rf, ln in sorted(matched_real.items()):
                     cleaned = re.sub(r"topics/in-this-town/reference/[^\s`:)]+", " ", ln, flags=re.I)
                     cleaned = cleaned.replace(rf, " ")
                     if len(_substantive_words(cleaned)) < 5:
                         thin.append(rf)
+                    elif not _line_verifies_reference(ln, rf, corpus[rf]):
+                        unverified.append(rf)
                 if thin:
                     hard_v4(
                         f"REFERENCE_STUDY_THIN: ledger line(s) for {thin} lack concrete craft lessons (<5 substantive words). "
-                        f"FIX: write the exact hook, pacing, prop, camera, or payoff lesson borrowed from each reference."
+                        "FIX: cite a real file/metric inside that folder and explain how your short applies it."
+                    )
+                if unverified:
+                    hard_v4(
+                        f"REFERENCE_STUDY_UNVERIFIED: ledger line(s) for {unverified} look generic — no cited file, metric, or specific craft term matches the actual markdown inside those folders! "
+                        "FIX: run `python3 scripts/reference_gate.py --digest` (or open those folders) and cite a real file/metric/rule from each."
                     )
 
         # 1c. 6-Point Baseline Scorecard (>= 5/6 for fw >= 4)
@@ -291,7 +955,7 @@ def check_reference_compliance(
         if is_v4 and not score_sec:
             fail(
                 "SCORECARD_MISSING: PLAN.md lacks `## 3. 6-Point Baseline Scorecard`. "
-                f"FIX: copy §3 from templates/PLAN_TEMPLATE.md and score each item 0 or 1 (>=5/6 required)."
+                "FIX: copy §3 from templates/PLAN_TEMPLATE.md and score each item 0 or 1 (>=5/6 required)."
             )
         elif score_sec and "(score 0/1)" not in score_sec.lower():
             ones = len(re.findall(r"(?::|\s)\s*(?:1\s*/\s*1|\b1\b)(?:\s|$|\))", score_sec))
@@ -304,7 +968,7 @@ def check_reference_compliance(
             elif is_v4 and not ratio_m and ones < 5:
                 fail(
                     f"BASELINE_SCORECARD_LOW: PLAN.md 6-point scorecard shows only {ones}/6 passing items (< 5/6 floor). "
-                    f"FIX: strengthen weak beats until >=5/6 score 1/1 (or write explicit `N/6` total)."
+                    "FIX: strengthen weak beats until >=5/6 score 1/1 (or write explicit `N/6` total)."
                 )
 
         # 1d. 7-Step Key-Verb Action Plan (fw >= 4)
@@ -313,25 +977,150 @@ def check_reference_compliance(
             if not verb_sec or len(_substantive_words(verb_sec)) < 10:
                 fail(
                     "ACTION_PLAN_MISSING: PLAN.md lacks a filled `## 4. 7-Step Key-Verb Action Plan`! "
-                    f"FIX: decompose key verbs (prev state -> stimulus -> anticipation -> motion -> contact -> consequence -> persistent state). See {HANDBOOK_REL} §4."
+                    f"FIX: decompose key verbs (prev -> stimulus -> anticipation -> motion -> contact -> consequence -> persistent). See {HANDBOOK_REL} §4."
+                )
+            else:
+                arrow_lines = [ln.strip() for ln in verb_sec.splitlines() if ln.count("->") >= 4]
+                if not arrow_lines:
+                    fail(
+                        "ACTION_PLAN_THIN: PLAN.md §4 has zero verb lines with >= 4 `->` steps! "
+                        "FIX: write `verb (NN): prev -> stimulus -> anticipation -> motion -> contact -> consequence -> persistent`."
+                    )
+                elif len(cue_items) >= 12:
+                    full_lines = [ln for ln in arrow_lines if ln.count("->") >= 5 and re.search(r"\b\d{1,2}\b", ln)]
+                    if len(full_lines) < 3:
+                        fail(
+                            f"ACTION_PLAN_THIN: {len(cue_items)}-cue film has only {len(full_lines)} shot-linked 6+-step verb row(s) in PLAN.md §4 (< 3 required)! "
+                            "FIX: decompose >= 3 key verbs with shot numbers `(NN)` and 5+ `->` steps matching `build_autokey.py`."
+                        )
+
+        # 1e. PLAN.md Honesty Reconciliation (catch lied-about zone counts, handoffs, silence, bursts!)
+        if base_zones:
+            for zm in re.finditer(r"\b(\d+)\s+distinct\s+base\s+zones?\b", plan_txt, re.I):
+                claimed = int(zm.group(1))
+                if claimed > len(base_zones):
+                    hard_v4(
+                        f"PLAN_ZONE_COUNT_LIE: PLAN.md claims `{zm.group(0)}` but project actually has only {len(base_zones)} base zone(s) {base_zones} (sets={unique_sets})! "
+                        "FIX: add the missing distinct zone OR correct PLAN.md to match reality (`-day/-night/-dawn` reskins = 1 zone)."
+                    )
+                    break
+
+        if is_v4 and ordered_shots and re.search(r"\b5-?beat\s+(?:prop\s+)?handoff\b|\b5-?beat\s+repair\b", plan_txt, re.I):
+            if not any(_shot_has_real_handoff(sp) for _, sp in ordered_shots if isinstance(sp, dict)):
+                fail(
+                    "PLAN_CLAIM_UNBACKED: PLAN.md claims a `5-beat handoff`, but NO shot in autokey.json performs a real transfer (`held` giver->receiver switch, `items.pickup`, or `present`/`patChest`+`reach`+`lookHands`)! "
+                    "FIX: actually stage the 5-beat handoff in `build_autokey.py` (or remove the false claim)."
                 )
 
-    # ------------------------------------------------------------------ 2. Single Base-Zone Reskin Gate
-    # Closes the loophole where `square-day`, `square-night`, `square-dawn` count as "3 sets"!
-    used_sets: list[str] = []
-    for sp in shots.values():
-        if isinstance(sp, dict) and sp.get("set"):
-            used_sets.append(str(sp["set"]))
-    if not used_sets:
-        sets_dir = proj / "sets"
-        if sets_dir.is_dir():
-            used_sets = [p.stem.replace(".voxel", "") for p in sorted(sets_dir.glob("*.voxel.json"))]
-    unique_sets = sorted(set(used_sets))
-    base_zones = sorted({base_zone_name(s) for s in unique_sets if base_zone_name(s)})
-    allow_single_zone = bool(
-        re.search(r"single[_ -]zone[_ -]ok", plan_txt, re.I)
-        or any("single_zone_ok" in ((sp.get("raw") or {}).get("tags") or []) for sp in shots.values() if isinstance(sp, dict))
-    )
+        if is_v4 and len(cue_items) >= 8 and re.search(r"\bearned\s+(?:sunrise\s+)?silence|\bsilent\s+beat\b", plan_txt, re.I):
+            max_sil = _max_earned_silence(nar_path)
+            if max_sil < 0.7:
+                fail(
+                    f"PLAN_CLAIM_UNBACKED: PLAN.md claims an earned silence / silent beat, but narration.md max non-opening `# clip ... wait` is {max_sil:.2f}s (< 0.70s)! "
+                    "FIX: add `# clip XX-turn wait 1.2` (0.7–2.0s) right before the reveal/climax turn (not on clip 01!)."
+                )
+
+        # 1f. Burst allowlist reconciliation (every burst shot in autokey.json must be listed in PLAN.md §5)
+        if is_v4:
+            burst_sec = _extract_section(plan_txt, re.compile(r"^##\s+(?:\d+\.\s*)?burst\s+allowlist\b", re.I))
+            burst_shots = [
+                sid for sid, sp in ordered_shots
+                if isinstance(sp, dict) and ((sp.get("raw") or {}).get("bursts") or [])
+            ]
+            if burst_shots:
+                sec_low = burst_sec.lower()
+                if not burst_sec or re.fullmatch(r"[\s*-]*none\b.*", sec_low):
+                    fail(
+                        f"BURST_ALLOWLIST_MISMATCH: autokey.json has raw.bursts on shot(s) {burst_shots}, but PLAN.md §5 Burst Allowlist is empty/`none`! "
+                        "FIX: delete decorative bursts OR log each shot's visible cause in PLAN.md §5."
+                    )
+                else:
+                    listed_ids = {
+                        m.zfill(2)
+                        for m in re.findall(
+                            r"(?:\bshot\s+[`*_]*|^\s*[-*]\s+[`*_]*(?:shot\s+)?)[`*_]*(\d{1,3})\b",
+                            burst_sec,
+                            re.I | re.M,
+                        )
+                    }
+                    unlisted = [sid for sid in burst_shots if sid.zfill(2) not in listed_ids and sid not in listed_ids]
+                    if unlisted:
+                        fail(
+                            f"BURST_ALLOWLIST_MISMATCH: shot(s) {unlisted} emit `raw.bursts` without being listed in PLAN.md §5 Burst Allowlist! "
+                            "FIX: remove random bursts or document each shot + visible cause in PLAN.md §5."
+                        )
+
+    # ------------------------------------------------------------------ 2. Anti-Clone Check (against ALL 6 references)
+    if is_v4 and cue_items:
+        title = _parse_title(nar_path, plan_txt, slug)
+        for msg in _check_reference_clone(title, cue_items, corpus, proj_path=proj):
+            fail(msg)
+
+    # ------------------------------------------------------------------ 3. Narration Craft, Hook, Silence & Ending
+    topic = str(pj.get("topic") or "").strip().lower()
+    if is_v4 and len(cue_items) >= 8:
+        max_sil = _max_earned_silence(nar_path)
+        if len(cue_items) >= 12 and max_sil < 0.7:
+            fail(
+                f"NO_EARNED_SILENCE: narration.md has {len(cue_items)} lines but NO non-opening earned silence beat (max non-opening `# clip ... wait` = {max_sil:.2f}s; need 0.7–2.0s)! "
+                f"FIX: add `# clip XX-turn wait 1.2` right before the big reveal/reaction. Ref: {CARD_REL} §2 #7."
+            )
+
+        # Hook flat-summary check (real 12+ cue Shorts)
+        hook_txt = cue_items[0][1]
+        if len(cue_items) >= 12 and not _HOOK_CONTRAST_RE.search(hook_txt) and not (len(cue_items) >= 2 and "?" in cue_items[1][1]):
+            fail(
+                f"HOOK_WEAK_SUMMARY [01]: '{hook_txt}' reads like a flat statement with no question, twist, or paradox! "
+                "FIX: rewrite line [01] around an unexpected contrast, burning question, or impossible vanilla rule."
+            )
+
+        # CTA killing an emotional/tender payoff (server-lore allows a story-locked CTA unless the ending itself is tender/grief)
+        tail_txt = " ".join(t for _, t in cue_items[-2:]).lower()
+        if re.search(r"\bsubscribe\b", tail_txt):
+            tail_3 = " ".join(t for _, t in cue_items[-3:]).lower()
+            kills_payoff = (
+                bool(_TENDER_CTA_RE.search(tail_3))
+                if topic == "server-lore"
+                else bool(_EMOTIONAL_END_RE.search(full_nar))
+            )
+            if kills_payoff:
+                fail(
+                    f"CTA_KILLS_PAYOFF [{cue_items[-1][0]}]: 'Subscribe' CTA is slapped over a tender/emotional ending ('{cue_items[-1][1]}')! "
+                    "FIX: let the emotional payoff breathe 1.5–2.5s and fade gently — delete the Subscribe CTA (Ref: HOW-TO-MAKE-A-PERFECT-SHORT-BY-THE-OWNER.md §1 #7)."
+                )
+
+        # Robotic synopsis check (0 questions, 0 spoken quotes, low contractions across 12+ lines)
+        if len(cue_items) >= 12:
+            n_q = sum(1 for _, t in cue_items if "?" in t)
+            n_quote = sum(1 for _, t in cue_items if '"' in t or "\u201c" in t)
+            n_contr = sum(len(_CONTRACTION_RE.findall(t)) for _, t in cue_items)
+            min_contr = max(3, len(cue_items) // 8)
+            if n_q == 0 and n_quote == 0 and n_contr < min_contr:
+                fail(
+                    f"FLAT_SYNOPSIS_NARRATION: {len(cue_items)} lines have 0 questions, 0 quoted lines, and only {n_contr} contraction(s) (< {min_contr}) — reads like a robotic TTS plot summary! "
+                    "FIX: add natural human voice, contractions, direct spoken dialogue (`\"...\"`), and at least one curiosity question (`?`)."
+                )
+
+    # Placeholder uniform shots.json check (or missing shots.json when require_real_shots=True)
+    shots_p = proj / "anim" / "shots.json"
+    if is_v4 and require_real_shots and not shots_p.is_file() and len(ordered_shots) >= 10:
+        fail(
+            "PLACEHOLDER_SHOTS_JSON: anim/shots.json is missing for a ship/CI check! "
+            "FIX: generate real TTS-aligned timings via CI / narration.py before shipping."
+        )
+    elif shots_p.is_file() and is_v4:
+        has_timing = (proj / "audio" / "timing.json").is_file() or (proj / "audio" / "words.json").is_file()
+        is_ph, ph_desc = _shot_is_uniform_placeholder(
+            _read_json(shots_p), min_shots=(10 if (require_real_shots or has_timing) else 12)
+        )
+        if is_ph:
+            msg = (
+                f"PLACEHOLDER_SHOTS_JSON: anim/shots.json is un-timed stub placeholders ({ph_desc})! "
+                "FIX: generate real TTS-aligned timings via CI / narration.py (or vary shot lengths 1.5–3.5s and real camera tags — never ship uniform 90f 'wide' stubs)."
+            )
+            (fail if (require_real_shots or has_timing) else warn)(msg)
+
+    # ------------------------------------------------------------------ 4. Base Zones, Streaks & Visual Variety
     if len(shots) >= 12 and len(base_zones) < 2 and not allow_single_zone:
         hard_v4_or_strict(
             f"SINGLE_BASE_ZONE: {len(shots)} shots camp in only 1 base zone {base_zones} "
@@ -339,18 +1128,102 @@ def check_reference_compliance(
             f"FIX: add a distinct 2nd zone (interior, cave, alley, well, tower, forest, market) and switch locations ~every 8s. Ref: {CARD_REL} §2 #4."
         )
 
-    # ------------------------------------------------------------------ 3. Fake Box-Prop Mobs & Missing Rigs
+    if is_v4 and len(ordered_shots) >= 12 and not allow_single_zone:
+        run_set = None
+        pocket_start: tuple[float, float] | None = None
+        last_anchor: tuple[float, float] | None = None
+        run_pockets: list[tuple[tuple[float, float], int]] = []
+        run_len = 0
+        max_run = ("", 0, "")
+        for sid, sp in ordered_shots:
+            sn = str((sp or {}).get("set") or "")
+            anchor = _shot_pocket_anchor(sp, last_anchor if sn == run_set else None) if isinstance(sp, dict) else None
+            if sn and sn == run_set:
+                moved_pocket = (
+                    pocket_start is not None
+                    and anchor is not None
+                    and math.hypot(anchor[0] - pocket_start[0], anchor[1] - pocket_start[1]) >= 10.0
+                )
+                if moved_pocket:
+                    pocket_start = anchor
+                    run_len = 1
+                else:
+                    run_len += 1
+                eff_len = run_len
+                if anchor is not None:
+                    best_i = None
+                    best_d = 10.0
+                    for idx_p, (pa, _) in enumerate(run_pockets):
+                        d = math.hypot(anchor[0] - pa[0], anchor[1] - pa[1])
+                        if d < best_d:
+                            best_d = d
+                            best_i = idx_p
+                    if best_i is not None:
+                        pa, cnt = run_pockets[best_i]
+                        run_pockets[best_i] = (pa, cnt + 1)
+                        eff_len = max(eff_len, cnt + 1)
+                    else:
+                        run_pockets.append((anchor, 1))
+                elif not run_pockets:
+                    pass
+            else:
+                run_set = sn
+                pocket_start = anchor
+                run_pockets = [(anchor, 1)] if anchor is not None else []
+                run_len = 1
+                eff_len = 1
+            last_anchor = anchor
+            if eff_len > max_run[1]:
+                max_run = (run_set, eff_len, sid)
+        if max_run[1] > 6:
+            fail(
+                f"ZONE_CAMP_STREAK: {max_run[1]} consecutive shots stay in set '{max_run[0]}' (ending at shot {max_run[2]}; max 6 without zone shift)! "
+                "FIX: break up long single-location stretches with a cutaway, B-location, or distinct visual pocket every ~8–15s."
+            )
+
+    if is_v4 and len(ordered_shots) >= 2:
+        last_sid = ordered_shots[-1][0]
+        prev_info: tuple[str, str, str, str, list[str], dict] | None = None
+        for sid, sp in ordered_shots:
+            if not isinstance(sp, dict):
+                continue
+            cam = sp.get("cam") if isinstance(sp.get("cam"), dict) else {}
+            c_shot = str(cam.get("shot") or "").lower()
+            c_subj = json.dumps(cam.get("subject"), sort_keys=True) if isinstance(cam.get("subject"), (dict, list)) else str(cam.get("subject") or "")
+            c_set = str(sp.get("set") or "")
+            tags = [str(t) for t in ((sp.get("raw") or {}).get("tags") or [])]
+            if prev_info and c_shot and "held_beat" not in tags and "montage" not in tags:
+                psid, pset, pshot, psubj, _, pcam = prev_info
+                if c_shot in _WIDE_PRESETS and pshot in _WIDE_PRESETS:
+                    is_payoff_wide_switch = (sid == last_sid and c_subj != psubj)
+                    if not is_payoff_wide_switch:
+                        fail(
+                            f"FLAT_WIDE_REPEAT: shots {psid} -> {sid} cut back-to-back wide shots ('{pshot}' -> '{c_shot}')! "
+                            f"FIX: change angle/distance (e.g. cut to three_quarter, low_angle, two_shot, or face_closeup). Ref: {CARD_REL} §2 #7."
+                        )
+                elif c_shot in _CLOSEUP_PRESETS and pshot in _CLOSEUP_PRESETS and c_subj and c_subj == psubj:
+                    fail(
+                        f"DUPLICATE_CLOSEUP: shots {psid} -> {sid} repeat closeup on identical subject ({c_subj})! "
+                        "FIX: switch side/height/subject or cut to a two_shot/over_shoulder between closeups."
+                    )
+                elif c_set == pset and c_shot == pshot and c_subj == psubj:
+                    if not _is_continuous_camera_move(pcam, cam):
+                        fail(
+                            f"SAME_FRAMING_REPEAT: shots {psid} -> {sid} repeat identical (set='{c_set}', cam='{c_shot}', subject='{c_subj}')! "
+                            "FIX: change shot preset, subject, or set on every cut."
+                        )
+            prev_info = (sid, c_set, c_shot, c_subj, tags, cam)
+
+    # ------------------------------------------------------------------ 5. Fake Box-Prop Mobs & Missing Rigs
     if re.search(r"\bstaged\s+box[- ]?prop\b|\bno\s+[a-z][a-z -]{1,24}\s+actor\b", plan_txt, re.I):
         hard_v4_or_strict(
             "BOX_PROP_FAKE_MOB: PLAN.md admits faking a character as a raw `blockProps` box instead of a real rigged mob! "
             f"FIX: pick a real engine mob ({BUILT_MOBS_HINT}) or implement a real model in src/minecraft/mobs/models.ts. Ref: {CARD_REL} §2 #2."
         )
     nar_low = full_nar.lower()
-    # Strip known built items/fx that share words with unbuilt mobs
     nar_scrub = re.sub(r"\bsniffer\s+eggs?\b|\bshulker\s+box(?:es)?\b|\bhappy\s+ghasts?\b", " ", nar_low)
     for phrase, mob_id in _UNBUILT_MOBS.items():
         if re.search(rf"\b{re.escape(phrase)}s?\b", nar_scrub) and mob_id not in cast_mobs:
-            # Avoid false-positive if only in a passing simile? Treat repeated/subject use as FAIL.
             cnt = len(re.findall(rf"\b{re.escape(phrase)}s?\b", nar_scrub))
             if cnt >= 1:
                 hard_v4_or_strict(
@@ -358,7 +1231,7 @@ def check_reference_compliance(
                     f"FIX: cast a real rigged mob ({BUILT_MOBS_HINT}) instead of faking '{phrase}' with box props. Ref: {CARD_REL} §2 #2."
                 )
 
-    # ------------------------------------------------------------------ 4. Unstageable Custom Props & Anatomy
+    # ------------------------------------------------------------------ 6. Unstageable Props, Prose & Anatomy
     for cid, ctxt in cue_items:
         m_prop = _UNSTAGEABLE_PROP_RE.search(ctxt)
         if m_prop:
@@ -379,7 +1252,6 @@ def check_reference_compliance(
                 f"FIX: show the concrete physical behavior (turns away, lowers shoulders, hands bread, walks closer). Ref: {HANDBOOK_REL} §2.3."
             )
 
-    # Creeper has NO arms in vanilla Minecraft (Creeper Parents literally jokes about it!)
     if "creeper" in cast_mobs:
         prev_was_creeper = False
         for cid, ctxt in cue_items:
@@ -391,59 +1263,367 @@ def check_reference_compliance(
             ):
                 hard_v4_or_strict(
                     f"ANATOMY_HALLUCINATION [{cid}]: creepers have NO arms in vanilla Minecraft ('{ctxt[:70]}')! "
-                    f"FIX: use vanilla creeper body language (walks closer, leans chest, hisses, flashes white, hops). Ref: topics/in-this-town/reference/creeper-parents/."
+                    "FIX: use vanilla creeper body language (walks closer, leans chest, hisses, flashes white, hops). Ref: topics/in-this-town/reference/creeper-parents/."
                 )
             prev_was_creeper = mentions_creeper
 
-    # ------------------------------------------------------------------ 5. Burst Allowlist Hygiene
+    # ------------------------------------------------------------------ 7. Raw Physical Continuity & Verb-to-Pixel Checks (fw >= 4!)
+    if is_v4 and ordered_shots:
+        voxel_cache: dict[str, tuple[set[tuple[int, int, int]], set[tuple[int, int, int]]]] = {}
+
+        def _get_voxel(set_name: str) -> tuple[set[tuple[int, int, int]], set[tuple[int, int, int]]]:
+            if set_name not in voxel_cache:
+                vp = proj / "sets" / f"{set_name}.voxel.json"
+                voxel_cache[set_name] = _solid_voxel_set(vp) if vp.is_file() else (set(), set())
+            return voxel_cache[set_name]
+
+        prev_crack_by_mob: dict[str, tuple[str, str, int, str]] = {}  # mob -> (prev_sid, prev_aid, lvl, prev_set)
+        prev_texts_by_set: dict[str, list[dict]] = {}  # set_name -> previous shot's raw.texts
+
+        for sid, sp in ordered_shots:
+            if not isinstance(sp, dict):
+                continue
+            figs = sp.get("figs") if isinstance(sp.get("figs"), dict) else {}
+            acts = sp.get("acts") if isinstance(sp.get("acts"), dict) else {}
+            raw = sp.get("raw") if isinstance(sp.get("raw"), dict) else {}
+            cam = sp.get("cam") if isinstance(sp.get("cam"), dict) else {}
+            c_shot = str(cam.get("shot") or "").lower()
+            s_set = str(sp.get("set") or "")
+            cue = cue_map.get(sid, "")
+            cue_l = cue.lower()
+            held = raw.get("held") if isinstance(raw.get("held"), dict) else {}
+            items = raw.get("items") if isinstance(raw.get("items"), list) else []
+            texts = raw.get("texts") if isinstance(raw.get("texts"), list) else []
+            bursts = raw.get("bursts") if isinstance(raw.get("bursts"), list) else []
+
+            # 7a. Crackiness/damage overlay continuity across actor-variant swaps (respecting `hidden: True` at f=0!)
+            cur_cracks: dict[str, tuple[str, int]] = {}
+            for fid, fv in figs.items():
+                if _actor_hidden_at_f0(fv):
+                    continue
+                ck = _crack_level_for_actor(fid, cast)
+                if ck:
+                    mob_n, lvl = ck
+                    if mob_n not in cur_cracks or lvl < cur_cracks[mob_n][1]:
+                        cur_cracks[mob_n] = (fid, lvl)
+            heal_ev_frames: list[int] = []
+            for seq in held.values():
+                if not isinstance(seq, list):
+                    continue
+                prev_it = None
+                for idx_h, he in enumerate(seq):
+                    if not isinstance(he, dict):
+                        continue
+                    it_n = str(he.get("item") or "").lower() or None
+                    f_h = int(he.get("f", 0)) if isinstance(he.get("f", 0), (int, float)) else 0
+                    if idx_h > 0 and prev_it in _HEAL_ITEMS and it_n is None:
+                        heal_ev_frames.append(f_h)
+                    prev_it = it_n
+            for br in bursts:
+                if isinstance(br, dict) and isinstance(br.get("f"), (int, float)):
+                    cause_s = str(br.get("cause") or br.get("tag") or "").lower()
+                    if any(w in cause_s for w in ("repair", "heal", "cure", "fix", "pop")):
+                        heal_ev_frames.append(int(br["f"]))
+
+            for mob_n, (cur_aid, cur_lvl) in cur_cracks.items():
+                if mob_n in prev_crack_by_mob:
+                    psid, paid, plvl, pset = prev_crack_by_mob[mob_n]
+                    if cur_lvl < plvl:
+                        has_heal_cue = bool(_HEAL_WORD_RE.search(cue_l))
+                        if not heal_ev_frames and not has_heal_cue:
+                            is_time_skip = bool(
+                                pset and s_set
+                                and base_zone_name(pset) != base_zone_name(s_set)
+                                and _TIME_SKIP_RE.search(cue_l)
+                            )
+                            (warn if is_time_skip else fail)(
+                                f"VARIANT_HEAL_NO_CAUSE [{psid}->{sid}]: '{paid}' (crack={plvl}) silently healed to '{cur_aid}' (crack={cur_lvl}) with NO repair/heal item or cue! "
+                                "FIX: keep the same damaged actor until the repair/heal contact actually happens."
+                            )
+                        elif heal_ev_frames and min(heal_ev_frames) >= 6:
+                            fail(
+                                f"VARIANT_SWAP_BEFORE_CONTACT [{sid}]: '{cur_aid}' (crack={cur_lvl}) appears already healed at f=0 BEFORE the repair/heal contact at f={min(heal_ev_frames)}! "
+                                "FIX: start the shot with the previous cracked variant and swap/cut at contact (not at f=0)."
+                            )
+                prev_crack_by_mob[mob_n] = (sid, cur_aid, cur_lvl, s_set)
+
+            # 7b. Held-item magical morphing (iron_pickaxe -> iron_ingot with no drop/clear/handoff/pickup)
+            has_pickup_act = any(
+                isinstance(a, dict) and a.get("kind") in ("pickup",)
+                for alist in acts.values() if isinstance(alist, list) for a in alist
+            ) or any(isinstance(it, dict) and it.get("pickup") for it in items)
+            has_handoff = _shot_has_real_handoff(sp)
+            for aid, seq in held.items():
+                if not isinstance(seq, list):
+                    continue
+                prev_it = None
+                for idx_h, he in enumerate(seq):
+                    if not isinstance(he, dict):
+                        continue
+                    it_n = str(he.get("item") or "").strip().lower() or None
+                    if idx_h > 0 and prev_it and it_n and it_n != prev_it and not has_pickup_act and not has_handoff:
+                        fail(
+                            f"HELD_ITEM_MORPH [{sid}]: '{aid}' magically morphs held '{prev_it}' directly into '{it_n}' without stowing/dropping, picking up, or smelting! "
+                            "FIX: clear/drop the first item (`{'f': f_drop}`) and show the new item being picked up or handed over."
+                        )
+                    prev_it = it_n
+
+            # 7c. Impossible arm reach distance (`reach`/`place`/`knock`/`press`/`tap`/`careTap`)
+            for aid, alist in acts.items():
+                if not isinstance(alist, list) or aid not in figs:
+                    continue
+                pts = _actor_path_pts(figs[aid])
+                if not pts:
+                    continue
+                for a in alist:
+                    if not isinstance(a, dict):
+                        continue
+                    akind = str(a.get("kind") or "")
+                    tgt = a.get("target")
+                    if akind in _REACH_ACTS and _is_v3(tgt):
+                        d = _min_dist_to_path(pts, list(tgt))
+                        if d > 2.6:
+                            fail(
+                                f"REACH_TOO_FAR [{sid}]: '{aid}' {akind}es target {[round(v,2) for v in tgt]} from {d:.2f}m away (>2.6m arm reach)! "
+                                "FIX: walk the actor within ~1.2–2.2m of the target before reaching/placing/tapping."
+                            )
+
+            # 7d. Item landed inside opaque solid block + wall sign text buried inside solid block
+            if s_set and (items or texts):
+                solids, _ = _get_voxel(s_set)
+                if solids:
+                    for i_idx, it in enumerate(items):
+                        if not isinstance(it, dict):
+                            continue
+                        land = it.get("land")
+                        if _is_v3(land) and not it.get("in_hand"):
+                            cell = (math.floor(float(land[0])), math.floor(float(land[1])), math.floor(float(land[2])))
+                            if cell in solids:
+                                fail(
+                                    f"ITEM_INSIDE_BLOCK [{sid}]: raw.items[{i_idx}] ('{it.get('item')}') lands at {[round(v,2) for v in land]} inside solid block {cell} in '{s_set}'! "
+                                    "FIX: land items on top of solid surfaces (block y + 1.0) or in open air beside the counter/wall."
+                                )
+                    for t_idx, tx in enumerate(texts):
+                        if not isinstance(tx, dict) or not _is_v3(tx.get("at")):
+                            continue
+                        buried = _text_buried_in_solid(tx["at"], str(tx.get("face") or "+z"), solids)
+                        if buried is not None:
+                            fail(
+                                f"TEXT_INSIDE_BLOCK [{sid}]: raw.texts[{t_idx}] ('{tx.get('text')}') at {[round(v,2) for v in tx['at']]} (face={tx.get('face')}) is buried inside solid block {buried} in '{s_set}'! "
+                                "FIX: place `at` flush on the outer block face (e.g. z = block_z + 1.0 for `+z`, x = block_x + 1.0 for `+x`)."
+                            )
+
+            # 7e. Narration verb-to-pixel integrity checks
+            if cue:
+                # "slapped up a sign" / "flipped the sign"
+                msig = _SIGN_ACTION_RE.search(cue_l)
+                if msig:
+                    sign_pts = [list(tx["at"]) for tx in texts if isinstance(tx, dict) and _is_v3(tx.get("at"))]
+                    for sg in (raw.get("signs") or []):
+                        if isinstance(sg, dict) and _is_v3(sg.get("at")):
+                            sign_pts.append(list(sg["at"]))
+                    if not sign_pts:
+                        fail(
+                            f"SLAP_SIGN_UNANIMATED [{sid}]: narration says '{msig.group(0)}' with NO sign (`raw.texts`/`raw.signs`) on screen! "
+                            "FIX: place the visible sign AND walk the actor within 2.6m to slap/flip it."
+                        )
+                    else:
+                        near = any(
+                            _min_dist_to_path(_actor_path_pts(fv), sp_pt) <= 2.6
+                            for fv in figs.values()
+                            for sp_pt in sign_pts
+                        )
+                        if not near:
+                            fail(
+                                f"SLAP_SIGN_UNANIMATED [{sid}]: narration says '{msig.group(0)}' while NO actor gets within 2.6m of the sign at {sign_pts[0]}! "
+                                "FIX: walk the actor right up to the sign board before reaching/slapping/flipping it."
+                            )
+                        if re.search(r"\b(?:flipped|switched|turned|changed|painted|wrote)\b", msig.group(0), re.I):
+                            zone_key = base_zone_name(s_set)
+                            prev_txs = prev_texts_by_set.get(zone_key) or []
+                            for cur_tx in texts:
+                                if not isinstance(cur_tx, dict) or not _is_v3(cur_tx.get("at")):
+                                    continue
+                                cur_lbl = str(cur_tx.get("text") or "").strip().upper()
+                                cur_f0 = cur_tx.get("appear", cur_tx.get("from", 0))
+                                cur_f0_num = float(cur_f0) if isinstance(cur_f0, (int, float)) else 0.0
+                                if cur_f0_num <= 0 and any(
+                                    isinstance(ptx, dict) and _is_v3(ptx.get("at"))
+                                    and _dist3(ptx["at"], cur_tx["at"]) < 0.5
+                                    and str(ptx.get("text") or "").strip().upper() != cur_lbl
+                                    for ptx in prev_txs
+                                ):
+                                    fail(
+                                        f"SIGN_FLIP_BEFORE_CONTACT [{sid}]: sign text flips to '{cur_lbl}' at f=0 BEFORE the actor touches it! "
+                                        "FIX: keep the old sign text until contact and reveal the new text via `appear`/`from` > 0."
+                                    )
+
+                # "set a red poppy" / "placed the apple" while actor keeps holding it forever
+                mp = _PLACE_ITEM_RE.search(cue_l)
+                if mp:
+                    noun = mp.group(1).lower()
+                    held_forever = False
+                    for aid, seq in held.items():
+                        if not isinstance(seq, list):
+                            continue
+                        matches = [e for e in seq if isinstance(e, dict) and noun in str(e.get("item") or "").lower()]
+                        if matches:
+                            last_non_empty = seq[-1].get("item") if seq and isinstance(seq[-1], dict) else None
+                            if last_non_empty and noun in str(last_non_empty).lower():
+                                held_forever = True
+                    world_placed = any(
+                        isinstance(it, dict) and noun in str(it.get("item") or "").lower()
+                        for it in items
+                    ) or any(
+                        isinstance(pr, dict) and not pr.get("heldBy") and noun in str(pr.get("item") or pr.get("id") or "").lower()
+                        for pr in (sp.get("props") or [])
+                    )
+                    if held_forever and not world_placed:
+                        fail(
+                            f"PLACE_UNANIMATED [{sid}]: narration says '{mp.group(0)}' but the actor holds '{noun}' the whole shot without setting/placing it in the world! "
+                            "FIX: drop/clear `raw.held` at contact and spawn the placed item in `raw.items` or world `props`."
+                        )
+
+                # "launched them back" / "knocked back" without throw/hurt/fallBack
+                mkb = _KNOCKBACK_RE.search(cue_l)
+                if mkb:
+                    all_act_items = [a for alist in acts.values() if isinstance(alist, list) for a in alist if isinstance(a, dict)]
+                    has_kb = any(
+                        a.get("kind") in ("fallBack", "hurt", "trip", "tumble")
+                        or (a.get("kind") == "throw" and _is_v3(a.get("from")) and _is_v3(a.get("to")))
+                        for a in all_act_items
+                    )
+                    if not has_kb:
+                        fail(
+                            f"KNOCKBACK_UNANIMATED [{sid}]: narration says '{mkb.group(0)}' while targets only walk/run away with zero knockback arc or impact reaction! "
+                            "FIX: animate `throw` (`from`/`to` ballistic arc) or `hurt` + `fallBack`/`tumble` on the knocked-back actor(s)."
+                        )
+
+                # "smelted" / "forged" / "baked"
+                msm = _SMELT_RE.search(cue_l)
+                if msm:
+                    _, furnaces = _get_voxel(s_set)
+                    near_f = any(
+                        _min_dist_to_path(_actor_path_pts(fv), [fx + 0.5, fy + 0.5, fz + 0.5]) <= 2.8
+                        for fv in figs.values()
+                        for (fx, fy, fz) in furnaces
+                    )
+                    has_int = any(
+                        isinstance(a, dict) and a.get("kind") in ("reach", "place", "tap", "mine", "careTap", "press")
+                        for alist in acts.values() if isinstance(alist, list) for a in alist
+                    )
+                    if not furnaces or not near_f or not has_int:
+                        fail(
+                            f"SMELT_UNANIMATED [{sid}]: narration says '{msm.group(0)}' without an actor interacting (`reach`/`place`/`tap`) within 2.8m of a furnace! "
+                            "FIX: walk to the furnace, animate placing ore/taking ingots (never swap pickaxe->ingot via `palms`!)."
+                        )
+
+                # "stone cracked" / "ore broke" (spark burst alone does NOT break blocks!)
+                mbb = _BLOCK_BREAK_RE.search(cue_l)
+                if mbb:
+                    has_blk = any(bool(raw.get(k)) for k in ("blockfx", "waves", "shatter", "cracks"))
+                    if not has_blk:
+                        fail(
+                            f"BLOCK_BREAK_UNANIMATED [{sid}]: narration says '{mbb.group(0)}' with ZERO `blockfx`/`waves`/`shatter`/`cracks` (spark bursts alone don't crack blocks)! "
+                            "FIX: add `raw.waves` (ore -> air) or `raw.blockfx` showing the block actually cracking/breaking."
+                        )
+
+                # "across his back" while actor faces straight/side toward +Z camera (normalize modulo 360 & parse two:/group:!)
+                mbr = _BACK_REVEAL_RE.search(cue_l)
+                if mbr and c_shot not in _REAR_PRESETS:
+                    check_ids = _subject_actor_ids(cam.get("subject"), figs)
+                    # On two:/group: shots, prioritize cracked/non-hero subjects since hero is usually inspecting the back
+                    if len(check_ids) > 1:
+                        non_hero = [cid_b for cid_b in check_ids if _crack_level_for_actor(cid_b, cast) is not None]
+                        if not non_hero:
+                            non_hero = [cid_b for cid_b in check_ids if cid_b != "hero"]
+                        if non_hero:
+                            check_ids = non_hero
+                    for cid_b in check_ids:
+                        fc = figs[cid_b].get("facing")
+                        if isinstance(fc, (int, float)) and abs(_norm_yaw_deg(fc)) <= 105.0:
+                            fail(
+                                f"BACK_REVEAL_FACING_FRONT [{sid}]: narration says '{mbr.group(0)}' but '{cid_b}' has facing={_norm_yaw_deg(fc):.0f}° (front/side facing camera corridor)! "
+                                "FIX: rotate the actor away (`facing=150..180`) or use `over_shoulder`/`follow_rear` so the viewer actually sees their back."
+                            )
+
+                # "two iron ingots" count sanity (WARN)
+                mcnt = _COUNT_ITEM_RE.search(cue_l)
+                if mcnt:
+                    want_n = _COUNT_WORDS.get(mcnt.group(1).lower(), 0)
+                    nn = _COUNT_NOUN_NORM.get(mcnt.group(2).lower(), "")
+                    if want_n >= 2 and nn:
+                        seen_n = sum(
+                            1 for it in items if isinstance(it, dict) and nn in str(it.get("item") or "").lower()
+                        ) + sum(
+                            1 for seq in held.values()
+                            if isinstance(seq, list) and any(isinstance(e, dict) and nn in str(e.get("item") or "").lower() for e in seq)
+                        )
+                        if 0 < seen_n < want_n:
+                            warn(
+                                f"ITEM_COUNT_MISMATCH [{sid}]: narration says '{mcnt.group(0)}' ({want_n}), but shot shows only {seen_n} '{nn}' prop/held entry! "
+                                "FIX: stage the extra item(s) visibly on the table/ground/other hand so count matches words."
+                            )
+
+            if s_set and texts:
+                prev_texts_by_set[base_zone_name(s_set)] = texts
+
+    # ------------------------------------------------------------------ 8. Burst Allowlist Hygiene
     total_bursts = 0
     untagged_heavy: list[str] = []
-    for sid, sp in sorted(shots.items()):
+    for sid, sp in ordered_shots:
         if not isinstance(sp, dict):
             continue
         raw = sp.get("raw") if isinstance(sp.get("raw"), dict) else {}
-        bursts = raw.get("bursts") or []
-        if not isinstance(bursts, list):
+        b_list = raw.get("bursts") or []
+        if not isinstance(b_list, list):
             continue
-        total_bursts += len(bursts)
-        if len(bursts) >= 3:
+        total_bursts += len(b_list)
+        if len(b_list) >= 3:
             has_cause = all(
                 isinstance(b, dict) and (b.get("cause") or b.get("tag") or b.get("consequence"))
-                for b in bursts
+                for b in b_list
             )
             if not has_cause:
-                untagged_heavy.append(f"{sid}({len(bursts)})")
+                untagged_heavy.append(f"{sid}({len(b_list)})")
     if total_bursts > 10 or untagged_heavy:
         hard_v4(
             f"BURST_SPAM: {total_bursts} total raw.bursts (heavy untagged shots: {untagged_heavy or 'none'}). "
             f"FIX: delete random decorative bursts — keep only bursts caused by a visible impact/payoff (and log them in PLAN.md §5). Ref: {HANDBOOK_REL} §1 #8."
         )
 
-    return fails, warns
+    return list(dict.fromkeys(fails)), list(dict.fromkeys(warns))
 
 
 def format_reference_banner(slug: str) -> str:
     """Short Step-0 banner printed by new_short.py and beatkit.py new."""
     return (
         f"STEP 0 — STUDY REFERENCES FIRST (enforced by scripts/reference_gate.py!):\n"
-        f"  * Read {CARD_REL} (45s)\n"
-        f"  * Open >= 2 folders in topics/in-this-town/reference/ (incl. MAKING_A_VIDEO_THAT_IS_NOT_BORING.md)\n"
-        f"  * Fill projects/{slug}/PLAN.md §§1-5 BEFORE editing story.py / narration.md\n"
-        f"  * >= 2 distinct base zones required (`square-day/-night/-dawn` = 1 zone!); real engine mobs only!"
+        f"  * Run: python3 scripts/reference_gate.py --digest   (compact 6-reference floor — fits 200k ctx!)\n"
+        f"  * Open >= 2 folders in topics/in-this-town/reference/ (cite real files/metrics in PLAN.md §2!)\n"
+        f"  * NEVER clone reference titles/hooks/CTAs/plots (anti-clone check fails copies!)\n"
+        f"  * Fill projects/{slug}/PLAN.md §§1-5 honestly BEFORE editing story.py / narration.md\n"
+        f"  * Prefer `story.py` (beatkit.py) unless custom sets/mechanics need safecraft.py!"
     )
 
 
 if __name__ == "__main__":
     import sys
 
+    if "--digest" in sys.argv[1:]:
+        rest = [a for a in sys.argv[1:] if a != "--digest" and not a.startswith("-")]
+        print(build_reference_digest(only_folder=rest[0] if rest else None))
+        raise SystemExit(0)
+
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
     strict = "--strict" in sys.argv[1:]
+    req_real = "--require-real-shots" in sys.argv[1:]
     if not args:
-        raise SystemExit("Usage: python3 scripts/reference_gate.py <slug> [--strict]")
+        raise SystemExit("Usage: python3 scripts/reference_gate.py <slug> [--strict] [--require-real-shots] | --digest [folder]")
     proj_path = ROOT / "projects" / args[0]
     if not proj_path.is_dir():
         raise SystemExit(f"Unknown project: {proj_path}")
-    f_out, w_out = check_reference_compliance(proj_path, strict_flag=strict)
+    f_out, w_out = check_reference_compliance(proj_path, strict_flag=strict, require_real_shots=req_real)
     for w in w_out:
         print(w)
     for f in f_out:

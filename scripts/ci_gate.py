@@ -52,7 +52,9 @@ def main() -> int:
         print(f"OK per-shot review: {len(shot_ids)} shot evidence line(s) in projects/{slug}/review.md")
     if fw >= 4:
         import reference_gate
-        rg_fails, rg_warns = reference_gate.check_reference_compliance(proj, strict_flag=True, fw_ver=fw)
+        rg_fails, rg_warns = reference_gate.check_reference_compliance(
+            proj, strict_flag=True, fw_ver=fw, require_real_shots=True
+        )
         for _w in rg_warns:
             print(_w, file=sys.stderr)
         if rg_fails:

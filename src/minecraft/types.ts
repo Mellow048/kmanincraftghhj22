@@ -73,7 +73,7 @@ export type CompiledWorld = {
   /** props: an item sprite (texture key, extruded) or a block model (positions empty: placed by the prop layer) */
   props: {
     id: string; item?: string; block?: string; at: [number, number, number] | null; heldBy: string | null; facing: number; scale?: number;
-    sprite?: string; model?: CBlock;
+    sprite?: string; spriteOverlay?: string; spriteOverlayTint?: string; model?: CBlock;
     /** draw the real chest model with a working lid (block: "chest" has no geometry of its own) */
     chest?: boolean; open?: number | [number, number][];
   }[];
@@ -236,6 +236,9 @@ export type ItemSpec = {
   spin?: number;
   /** yaw in radians when it does not spin (default 0 = the flat sprite faces the -z cameras) */
   yaw?: number;
+  /** optional overlay sprite key (e.g. "item/potion_overlay") and sRGB tint hex for layered items */
+  spriteOverlay?: string;
+  spriteOverlayTint?: string;
 };
 
 export type Facing = "north" | "south" | "east" | "west" | "up" | "down";

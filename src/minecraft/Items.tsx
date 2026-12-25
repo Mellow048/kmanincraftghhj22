@@ -12,7 +12,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { KEY_FPS, useMcFrame } from "./mcTime";
 import { blockObject } from "./Actors";
-import { itemMesh } from "./props/Item";
+import { DEFAULT_POTION_TINT, itemMesh } from "./props/Item";
 import { Motes, SmokePuff, protoOf, type Mote, type WorldMap } from "./Build";
 import { SmokeSq } from "./Fire";
 import { stepFx, type FxTex } from "./fxTextures";
@@ -182,13 +182,26 @@ const bannerItem = (lw: LoadedWorld, worlds: WorldMap, fx: FxTex, rt?: RaidTex):
 };
 /** the item's object centred on its origin (flat: 0.5 wide; block: a 0.25 cube), or null when nothing draws it.
  *  `ominous_banner` is the banner model (bannerItem) */
-export const itemObject = (id: string, lw: LoadedWorld, worlds: WorldMap, fx: FxTex, rt?: RaidTex): { obj: THREE.Object3D; flat: boolean } | null => {
+export const itemObject = (
+  id: string,
+  lw: LoadedWorld,
+  worlds: WorldMap,
+  fx: FxTex,
+  rt?: RaidTex,
+  opts?: { spriteOverlay?: string; spriteOverlayTint?: string },
+): { obj: THREE.Object3D; flat: boolean } | null => {
   if (id === "ominous_banner") { const b = bannerItem(lw, worlds, fx, rt); if (b) return { obj: b.clone(), flat: true }; }
+  const findTex = (k: string) => fx.tex[k] ?? lw.textures[k] ?? Object.values(worlds).map((w) => w.textures[k]).find(Boolean);
   const key = `item/${id}`;
-  const tex = fx.tex[key] ?? lw.textures[key] ?? Object.values(worlds).map((w) => w.textures[key]).find(Boolean);
+  const tex = findTex(key);
   if (tex) {
-    let g = flatCache.get(`${tex.uuid}`);
-    if (!g) { g = itemMesh(tex, 0.5, [0, 8]); flatCache.set(`${tex.uuid}`, g); }
+    const isPotion = /^(?:splash_|lingering_)?potion$/.test(id);
+    const ovKey = opts?.spriteOverlay ?? (isPotion ? "item/potion_overlay" : undefined);
+    const ovTex = ovKey ? findTex(ovKey) : undefined;
+    const tint = opts?.spriteOverlayTint ?? (isPotion ? DEFAULT_POTION_TINT : undefined);
+    const cacheKey = `${tex.uuid}|${ovTex?.uuid ?? ""}|${tint ?? ""}`;
+    let g = flatCache.get(cacheKey);
+    if (!g) { g = itemMesh(tex, 0.5, [0, 8], ovTex ? { overlay: ovTex, tint } : undefined); flatCache.set(cacheKey, g); }
     return { obj: g.clone(), flat: true };
   }
   for (const w of [lw, ...Object.values(worlds)]) {
@@ -261,8 +274,16 @@ export { haloTex };
 
 export type Made = { obj: THREE.Object3D; mats: THREE.MeshLambertMaterial[]; ghost: ReturnType<typeof ghostOf> | null };
 /** build an item's drawable once (own materials; a ghost copy for imagined items) */
-export const makeItem = (id: string, ghost: boolean, lw: LoadedWorld, worlds: WorldMap, fx: FxTex, rt?: RaidTex): Made | null => {
-  const r = itemObject(id, lw, worlds, fx, rt);
+export const makeItem = (
+  id: string,
+  ghost: boolean,
+  lw: LoadedWorld,
+  worlds: WorldMap,
+  fx: FxTex,
+  rt?: RaidTex,
+  opts?: { spriteOverlay?: string; spriteOverlayTint?: string },
+): Made | null => {
+  const r = itemObject(id, lw, worlds, fx, rt, opts);
   if (!r) return null;
   if (ghost) { const g = ghostOf(r.obj, { sat: 0.45 }); return { obj: g.obj, mats: [], ghost: g }; }
   return { obj: r.obj, mats: ownMaterials(r.obj), ghost: null };
@@ -291,7 +312,7 @@ const fizz = (key: string, at: V3, u: number, seed: number, fx: FxTex, motes: Mo
 /** every item entity of a shot. actorAt(id, f) = that actor's feet this frame (for pickups) */
 export const Items: React.FC<{ items: LiveItem[]; lw: LoadedWorld; worlds: WorldMap; fx: FxTex; actorAt: (id: string, f: number) => V3 | null; rt?: RaidTex }> = ({ items, lw, worlds, fx, actorAt, rt }) => {
   const frame = useMcFrame();
-  const made = useMemo(() => items.map((s) => makeItem(s.item, !!s.ghost, lw, worlds, fx, rt)), [items, lw, worlds, fx, rt]);
+  const made = useMemo(() => items.map((s) => makeItem(s.item, !!s.ghost, lw, worlds, fx, rt, { spriteOverlay: s.spriteOverlay, spriteOverlayTint: s.spriteOverlayTint })), [items, lw, worlds, fx, rt]);
   const nodes: React.ReactNode[] = [], motes: Mote[] = [];
   items.forEach((s, i) => {
     const m = made[i];

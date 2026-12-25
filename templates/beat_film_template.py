@@ -112,7 +112,7 @@ FILM = BeatFilm(
             action=run("hero", dst="right", src="prev", to="golem"),
             props=["lantern"],
             mood="reveal",
-            pause=0.30,
+            pause=1.20,
             silence=True,
         ),
         Beat(

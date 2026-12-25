@@ -2045,7 +2045,7 @@ def fixture_beatkit_and_gate_text_clip(tmp: Path) -> None:
         "  2. Golem watches the door alone -> kid returns to stand guard beside him.\n\n"
         "## 2. Reference Study Ledger\n"
         "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/`: Borrowed 5-beat handoff and upright bright hero props.\n"
-        "- `topics/in-this-town/reference/monster-village-part-1/`: Borrowed bright daylight opening hook and distinct village/porch zones.\n\n"
+        "- `topics/in-this-town/reference/monster-village-part-1/` (`ANALYSIS.md`): Borrowed 2.55s median shot cadence and dusk/storm lighting progression.\n\n"
         "## 3. 6-Point Baseline Scorecard\n"
         "Total: 6/6\n\n"
         "## 4. 7-Step Key-Verb Action Plan\n"
@@ -2859,7 +2859,7 @@ def fixture_round3_fixes(tmp: Path) -> None:
     (proj_r / "PLAN.md").write_text(
         "# Plan\n## 2. Reference Study Ledger\n"
         "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/`: Applied upright prop handoffs and framing variety.\n"
-        "- `topics/in-this-town/reference/monster-village-part-1/`: Applied daylight hook and clear location changes.\n"
+        "- `topics/in-this-town/reference/monster-village-part-1/` (`ANALYSIS.md`): Applied 2.55s median shot cadence and dusk/storm lighting progression.\n"
         "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
         "## 4. 7-Step Key-Verb Action Plan\n- handoff: hold prop -> look over -> reach -> contact -> switch -> react -> keep held.\n",
         encoding="utf-8",
@@ -3069,7 +3069,7 @@ def fixture_round4_review_fixes(tmp: Path) -> None:
     (proj_c / "PLAN.md").write_text(
         "# Plan\n## 2. Reference Study Ledger\n"
         "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/`: Applied open-air chest action and persistent open lid state.\n"
-        "- `topics/in-this-town/reference/creeper-parents/`: Applied physical motion and clear two-zone pacing.\n"
+        "- `topics/in-this-town/reference/creeper-parents/` (`ANALYSIS.md`): Applied 2.03s median shot pacing and physical action comedy.\n"
         "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
         "## 4. 7-Step Key-Verb Action Plan\n- open chest: approach -> crouch -> reach lid -> flip open -> peek inside -> react -> lid stays open.\n",
         encoding="utf-8",
@@ -3616,7 +3616,7 @@ def fixture_framework_anti_mismatch_upgrades(tmp: Path) -> None:
     (proj_tp / "PLAN.md").write_text(
         "# Plan\n## 2. Reference Study Ledger\n"
         "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/`: Applied upright props at table/door/bell stations.\n"
-        "- `topics/in-this-town/reference/gary-overslept/`: Applied crisp station-to-station prop readability.\n"
+        "- `topics/in-this-town/reference/gary-overslept/` (`ANALYSIS.md`): Applied crisp 1.80s prop readability.\n"
         "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
         "## 4. 7-Step Key-Verb Action Plan\n- wave friend: stand porch -> turn head -> raise arm -> swing wave -> friend smiles -> arm lowers.\n",
         encoding="utf-8",
@@ -4094,7 +4094,7 @@ def fixture_reference_gate_remaster(tmp: Path) -> None:
         "  2. Guard ignores hero -> guard drops shield and waves.\n\n"
         "## 2. Reference Study Ledger\n"
         "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/`: Applied 7-step verb decomposition and upright held prop readability.\n"
-        "- `topics/in-this-town/reference/creeper-parents/`: Applied real vanilla mob traits with bright daylight opening hook.\n\n"
+        "- `topics/in-this-town/reference/creeper-parents/` (`ANALYSIS.md`): Applied 2.03s median cuts and physical comedy from flashing/hissing traits.\n\n"
         "## 3. 6-Point Baseline Scorecard\n"
         "Score: 6/6\n\n"
         "## 4. 7-Step Key-Verb Action Plan\n"
@@ -4175,6 +4175,808 @@ def fixture_reference_gate_remaster(tmp: Path) -> None:
     )
 
 
+def fixture_remaster_v5_anti_slop_and_tester(tmp: Path) -> None:
+    """Verify v5 anti-slop, anti-clone, honesty, raw physical continuity, --digest, and tester.py asset embedding."""
+    import reference_gate as rg
+    import tester as tester_mod
+
+    # 1. --digest includes all 6 reference folders and real on-disk metrics
+    digest = rg.build_reference_digest()
+    real_folders = sorted(rg.available_reference_folders())
+    _report(
+        "reference_gate_digest_covers_all_six_real_bundles",
+        all(f in digest for f in real_folders) and "1.80s" in digest and "MAKING_A_VIDEO_THAT_IS_NOT_BORING.md" in digest,
+        f"len={len(digest)} folders={real_folders}",
+    )
+
+    # 2. Synthetic slop project hitting every loophole that previously passed 0 FAIL, 0 WARN
+    slop = tmp / "slop-golem-clone"
+    (slop / "anim").mkdir(parents=True, exist_ok=True)
+    (slop / "sets").mkdir(parents=True, exist_ok=True)
+    (slop / "sets" / "market-day.voxel.json").write_text(
+        json.dumps({"palette": {"sp": "spruce_planks"}, "ops": [{"op": "block", "at": [0, 1, -2], "block": "sp"}]}),
+        encoding="utf-8",
+    )
+    (slop / "sets" / "mine-tunnel.voxel.json").write_text(
+        json.dumps({"palette": {"fn": "furnace[facing=south,lit=true]"}, "ops": [{"op": "block", "at": [3, 0, -2], "block": "fn"}]}),
+        encoding="utf-8",
+    )
+    (slop / "sets" / "gate-night.voxel.json").write_text(
+        json.dumps({"palette": {"g": "grass_block"}, "ops": [{"op": "block", "at": [0, -1, 0], "block": "g"}]}),
+        encoding="utf-8",
+    )
+    (slop / "PLAN.md").write_text(
+        "# Episode Plan — The Player Who Bought A Broken Iron Golem\n\n"
+        "## 1. Story Snapshot\n"
+        "- **Cast & scenes (4 distinct base zones):** market, mine-tunnel, gate.\n\n"
+        "## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/`: borrowed general ideas and nice pacing style.\n"
+        "- `topics/in-this-town/reference/gary-overslept/`: borrowed 1.80s pacing and 145.4 brightness.\n\n"
+        "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
+        "- 5-beat handoff and earned silence included.\n\n"
+        "## 4. 7-Step Key-Verb Action Plan\n"
+        "- we will animate every single key moment cleanly with strong motion and clear dramatic timing across all shots.\n\n"
+        "## 5. Burst Allowlist\n- none\n",
+        encoding="utf-8",
+    )
+    nar_lines = [
+        "# The Player Who Bought A Broken Iron Golem",
+        "# clip 01-hook",
+        "[01] This player traded every emerald for a broken iron golem.",
+        "[02] The smith held out a sword and Leo dropped an emerald.",
+        "[03] The golem stood in the square.",
+        "[04] Leo slapped up a sign on the post.",
+        "[05] Leo walked into the tunnel.",
+        "[06] Stone cracked and iron fell.",
+        "[07] He smelted two iron ingots inside.",
+        "[08] Leo pressed the ingot to his chest.",
+        "[09] Cracks ran across his back.",
+        "[10] A zombie hit him hard.",
+        "[11] Leo slammed the final ingot in.",
+        "[12] He launched them back down the road.",
+        "[13] He set a red poppy right beside him.",
+        "[14] Subscribe if you'd fix a friend nobody else wanted.",
+    ]
+    (slop / "narration.md").write_text("\n".join(nar_lines) + "\n", encoding="utf-8")
+    (slop / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4}), encoding="utf-8")
+    (slop / "anim" / "shots.json").write_text(
+        json.dumps({"fps": 30, "shots": [{"id": f"{i:02d}", "a": (i - 1) * 90, "b": i * 90 - 1, "cam": "wide"} for i in range(1, 15)]}),
+        encoding="utf-8",
+    )
+    s_shots = {
+        "01": {"set": "market-day", "cam": {"shot": "wide", "subject": "hero"}, "figs": {"hero": {"at": [0, 0, 2], "facing": 0}}, "acts": {}, "raw": {}},
+        "02": {"set": "market-day", "cam": {"shot": "wide", "subject": "hero"}, "figs": {"hero": {"at": [0, 0, 2], "facing": 0}},
+               "acts": {"hero": [{"kind": "reach", "f": 4, "len": 12, "target": [4, 2, 2]}]},
+               "raw": {"items": [{"item": "emerald", "from": [0, 1, 2], "land": [0.2, 1.5, -1.6], "f": 10}]}},
+        "03": {"set": "market-day", "cam": {"shot": "face_closeup", "subject": "golem-high"}, "figs": {"golem-high": {"at": [0, 0, 2], "facing": 0}}, "acts": {}, "raw": {}},
+        "04": {"set": "market-day", "cam": {"shot": "face_closeup", "subject": "golem-high"}, "figs": {"hero": {"at": [0, 0, 3], "facing": 0}},
+               "acts": {}, "raw": {"texts": [{"at": [-4, 2.5, -1.4], "face": "+z", "text": "SCRAP"}]}},
+        "05": {"set": "mine-tunnel", "cam": {"shot": "three_quarter", "subject": "hero"}, "figs": {"hero": {"at": [0, 0, 2], "facing": 0}}, "acts": {}, "raw": {}},
+        "06": {"set": "mine-tunnel", "cam": {"shot": "low_angle", "subject": "hero"}, "figs": {"hero": {"at": [0, 0, 2], "facing": 0}},
+               "acts": {"hero": [{"kind": "mine", "f": 4, "len": 16}]},
+               "raw": {"bursts": [{"f": 10, "at": [0, 1, 0], "colors": ["#fff"], "cause": "ore"}]}},
+        "07": {"set": "mine-tunnel", "cam": {"shot": "two_shot", "subject": "hero"}, "figs": {"hero": {"at": [0, 0, 2], "facing": 0}},
+               "acts": {"hero": [{"kind": "palms", "f": 4, "len": 16}]},
+               "raw": {"held": {"hero": [{"f": 0, "item": "iron_pickaxe"}, {"f": 12, "item": "iron_ingot"}]}}},
+        "08": {"set": "gate-night", "cam": {"shot": "three_quarter", "subject": "golem-med"}, "figs": {"hero": {"at": [0, 0, 2]}, "golem-med": {"at": [1, 0, 2]}},
+               "acts": {}, "raw": {"held": {"hero": [{"f": 0, "item": "iron_ingot"}, {"f": 12}]}}},
+        "09": {"set": "gate-night", "cam": {"shot": "high_angle", "subject": "golem-med"}, "figs": {"golem-med": {"at": [0, 0, 2], "facing": 20}}, "acts": {}, "raw": {}},
+        "10": {"set": "gate-night", "cam": {"shot": "low_angle", "subject": "golem-low"}, "figs": {"golem-low": {"at": [0, 0, 2]}, "z1": {"at": [2, 0, 2]}}, "acts": {}, "raw": {}},
+        "11": {"set": "gate-night", "cam": {"shot": "hero", "subject": "golem"}, "figs": {"hero": {"at": [0, 0, 2]}, "golem": {"at": [1, 0, 2]}},
+               "acts": {}, "raw": {"held": {"hero": [{"f": 0, "item": "iron_ingot"}, {"f": 14}]}}},
+        "12": {"set": "gate-night", "cam": {"shot": "two_shot", "subject": "z1"}, "figs": {"golem": {"at": [0, 0, 2]}, "z1": {"walk": {"via": [[1, 0, 2], [6, 0, 2]], "speed": 0.15}}}, "acts": {}, "raw": {}},
+        "13": {"set": "gate-night", "cam": {"shot": "three_quarter", "subject": "hero"}, "figs": {"hero": {"at": [0, 0, 2]}},
+               "acts": {"hero": [{"kind": "palms", "f": 4, "len": 16}]},
+               "raw": {"held": {"hero": [{"f": 0, "item": "poppy"}]}}},
+        "14": {"set": "gate-night", "cam": {"shot": "medium", "subject": "hero"}, "figs": {"hero": {"at": [0, 0, 2]}}, "acts": {}, "raw": {}},
+    }
+    (slop / "anim" / "autokey.json").write_text(
+        json.dumps({
+            "frameworkVersion": 4,
+            "cast": {
+                "hero": {"mob": "player"},
+                "golem-high": {"mob": "iron_golem", "overlays": ["entity/iron_golem/iron_golem_crackiness_high"]},
+                "golem-med": {"mob": "iron_golem", "overlays": ["entity/iron_golem/iron_golem_crackiness_medium"]},
+                "golem-low": {"mob": "iron_golem", "overlays": ["entity/iron_golem/iron_golem_crackiness_low"]},
+                "golem": {"mob": "iron_golem"},
+                "z1": {"mob": "zombie"},
+            },
+            "shots": s_shots,
+        }),
+        encoding="utf-8",
+    )
+    sf, sw = rg.check_reference_compliance(slop, strict_flag=True, require_real_shots=True)
+    want_codes = (
+        "PLAN_ZONE_COUNT_LIE", "REFERENCE_STUDY_UNVERIFIED", "ACTION_PLAN_THIN",
+        "PLAN_CLAIM_UNBACKED", "BURST_ALLOWLIST_MISMATCH", "REFERENCE_PLOT_CLONE",
+        "NO_EARNED_SILENCE", "CTA_KILLS_PAYOFF", "FLAT_SYNOPSIS_NARRATION",
+        "PLACEHOLDER_SHOTS_JSON", "ZONE_CAMP_STREAK", "FLAT_WIDE_REPEAT",
+        "DUPLICATE_CLOSEUP", "REACH_TOO_FAR", "ITEM_INSIDE_BLOCK",
+        "SLAP_SIGN_UNANIMATED", "BLOCK_BREAK_UNANIMATED", "HELD_ITEM_MORPH",
+        "SMELT_UNANIMATED", "VARIANT_SWAP_BEFORE_CONTACT", "BACK_REVEAL_FACING_FRONT",
+        "VARIANT_HEAL_NO_CAUSE", "KNOCKBACK_UNANIMATED", "PLACE_UNANIMATED",
+    )
+    missing = [c for c in want_codes if not any(c in ln for ln in sf)]
+    _report("reference_gate_v5_catches_all_slop_and_physical_cheats", not missing, f"missing={missing} fails={len(sf)} warns={len(sw)}")
+
+    # 3. Genuine original fw4 12-cue short with earned silence, real files cited, real handoff, varied framing passes!
+    clean = tmp / "clean-original-fw4"
+    (clean / "anim").mkdir(parents=True, exist_ok=True)
+    (clean / "PLAN.md").write_text(
+        "# Episode Plan — One Pumpkin For Rain\n\n"
+        "## 1. Story Snapshot\n"
+        "- **Cast & scenes (2 distinct base zones):** alley, cottage.\n\n"
+        "## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/enderman-parents/` (`ANALYSIS.md`): borrowed vertical height framing and silent pumpkin clue.\n"
+        "- `topics/in-this-town/reference/how-to-make-a-perfect-short-by-the-owner/` (`HOW-TO-MAKE-A-PERFECT-SHORT-BY-THE-OWNER.md`): borrowed wait 2.0 earned silence and zero-CTA ending.\n\n"
+        "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n\n"
+        "## 4. 7-Step Key-Verb Action Plan\n"
+        "- drop crate (02): carries crate -> storm starts -> shoulders dip -> releases crate -> lands at f=10 -> cat jumps -> crate stays open.\n"
+        "- hand pumpkin (06): holds pumpkin -> hears thunder -> lifts chest-high -> extends forward -> switch at f=12 -> friend gasps -> friend keeps wearing.\n"
+        "- open door (10): waits outside -> knock heard -> leans back -> pulls latch -> swings open f=8 -> warm light spills -> door stays ajar.\n\n"
+        "## 5. Burst Allowlist\n- none\n",
+        encoding="utf-8",
+    )
+    (clean / "narration.md").write_text(
+        "# One Pumpkin For Rain\n\n"
+        "# clip 01-hook\n"
+        "[01] Why won't our tall baker step outside without a carved pumpkin?\n"
+        "[02] Rain hits the alley and he's already bolting for cover.\n"
+        "[03] \"Hold the door!\" he yelled over the thunder.\n"
+        "[04] I didn't understand until I spotted the tiny burn marks.\n"
+        "[05] So I grabbed the last pumpkin off the shelf.\n"
+        "[06] I handed it straight across the wet step.\n"
+        "[07] \"Wait... what about you?\" he whispered.\n"
+        "# clip 02-silence wait 1.2\n"
+        "[08] Nothing moved except the rain on my coat.\n"
+        "[09] He tilted the pumpkin right back over my head.\n"
+        "[10] Then he opened the cottage door and pulled me inside.\n"
+        "[11] Neither of us needed a umbrella ever again.\n"
+        "[12] Warm bread waited on the shelf while rain hammered the glass.\n",
+        encoding="utf-8",
+    )
+    c_shots = {}
+    presets = ["three_quarter", "two_shot", "low_angle", "over_shoulder", "medium", "two_shot", "face_closeup", "high_angle", "hero", "three_quarter", "medium", "two_shot"]
+    for i in range(1, 13):
+        sid = f"{i:02d}"
+        raw = {}
+        if i == 6:
+            raw = {"held": {"hero": [{"f": 0, "item": "carved_pumpkin"}, {"f": 12}], "baker": [{"f": 12, "item": "carved_pumpkin"}]}}
+        c_shots[sid] = {
+            "set": "alley-rain" if i <= 6 else "cottage-warm",
+            "cam": {"shot": presets[i - 1], "subject": "hero" if i % 2 else "two:hero,baker"},
+            "figs": {"hero": {"at": [0, 0, 2], "facing": 0}, "baker": {"at": [1.5, 0, 2], "facing": 90}},
+            "acts": {},
+            "raw": raw,
+        }
+    (clean / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4}), encoding="utf-8")
+    (clean / "anim" / "shots.json").write_text(
+        json.dumps({"fps": 30, "shots": [{"id": f"{i:02d}", "a": (i - 1) * 60, "b": i * 60 - 1, "cam": presets[i - 1]} for i in range(1, 13)]}),
+        encoding="utf-8",
+    )
+    (clean / "anim" / "autokey.json").write_text(
+        json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player"}, "baker": {"mob": "villager"}}, "shots": c_shots}),
+        encoding="utf-8",
+    )
+    cf, cw = rg.check_reference_compliance(clean, strict_flag=True, require_real_shots=True)
+    _report("reference_gate_v5_accepts_original_clean_fw4_short", not cf and not cw, f"fails={cf} warns={cw}")
+
+    # 4. tester.py embeds iron_golem crackiness overlays + item/block sprites cleanly without touching master tester.html
+    sample_files = [[
+        "anim/autokey.json",
+        json.dumps({
+            "cast": {"g": {"mob": "iron_golem", "overlays": ["entity/iron_golem/iron_golem_crackiness_high"]}},
+            "shots": {"01": {"raw": {"held": {"h": [{"f": 0, "item": "emerald"}, {"f": 5, "item": "poppy"}]}, "items": [{"item": "iron_ingot"}]}}},
+        }),
+    ]]
+    ent = tester_mod.collect_embed_entity_textures(sample_files)
+    itx = tester_mod.collect_embed_item_textures(sample_files)
+    master_html = (ROOT / "tools" / "tester" / "tester.html").read_text(encoding="utf-8")
+    _report(
+        "tester_embeds_golem_crackiness_and_item_sprites_master_clean",
+        "entity/iron_golem/iron_golem_crackiness_high" in ent
+        and "emerald" in itx and "iron_ingot" in itx and "poppy" in itx
+        and "data:image/png;base64" not in master_html
+        and "_loadItemSpriteMat" in master_html
+        and "fxState.texts" in master_html
+        and "_resolveGenSubject" in master_html,
+        f"ent_crack={'entity/iron_golem/iron_golem_crackiness_high' in ent} itx={sorted(itx.keys())}",
+    )
+
+
+def fixture_v6_review_regressions(tmp: Path) -> None:
+    """Verify every bug found in the v5 review pass is genuinely fixed (zero regressions, zero loopholes)."""
+    import re
+    import beatkit
+    import reference_gate as rg
+    import tester as tester_mod
+
+    # 1. Carved air interior in voxel.json must NOT false-flag ITEM_INSIDE_BLOCK (and removed furnace must NOT count as furnace!)
+    carve = tmp / "v6-carve"
+    (carve / "anim").mkdir(parents=True, exist_ok=True)
+    (carve / "sets").mkdir(parents=True, exist_ok=True)
+    (carve / "sets" / "cave-a.voxel.json").write_text(
+        json.dumps({
+            "palette": {"st": "stone", "air": "air", "fn": "furnace"},
+            "ops": [
+                {"op": "fill", "from": [-3, 0, -3], "to": [3, 4, 3], "block": "st"},
+                {"op": "block", "at": [1, 1, 1], "block": "fn"},
+                {"op": "fill", "from": [-2, 1, -2], "to": [2, 3, 2], "block": "air"},
+            ],
+        }),
+        encoding="utf-8",
+    )
+    solids, furnaces = rg._solid_voxel_set(carve / "sets" / "cave-a.voxel.json")
+    _report(
+        "v6_solid_voxel_set_respects_carved_air_overwrite",
+        (0, 1, 0) not in solids and (1, 1, 1) not in solids and (1, 1, 1) not in furnaces and (-3, 0, -3) in solids,
+        f"solids_has_010={(0,1,0) in solids} furnaces={furnaces}",
+    )
+
+    # 2. VARIANT_SWAP_BEFORE_CONTACT must ACCEPT the exact fix it recommends (`hidden: True` at f=0 -> reveal at contact)
+    swap_ok = tmp / "v6-swap-ok"
+    (swap_ok / "anim").mkdir(parents=True, exist_ok=True)
+    (swap_ok / "sets").mkdir(parents=True, exist_ok=True)
+    (swap_ok / "PLAN.md").write_text(
+        "# Plan\n## 1. Story Snapshot\n- Two zones: yard, shed.\n"
+        "## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/` (`MAKING_A_VIDEO_THAT_IS_NOT_BORING.md`): upright potion prop and burst allowlist.\n"
+        "- `topics/in-this-town/reference/gary-overslept/`: 1.80s median cuts and 145.4 bright opening.\n"
+        "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
+        "## 4. 7-Step Key-Verb Action Plan\n"
+        "- repair (02): cracked -> approaches -> lifts ingot -> presses chest -> contact f=12 -> sparks -> healed.\n"
+        "## 5. Burst Allowlist\n- **02:** partial repair spark\n",
+        encoding="utf-8",
+    )
+    (swap_ok / "narration.md").write_text(
+        "# Fix Test\n# clip 01-a\n[01] Why did the iron guard stand still?\n[02] I pressed one ingot in and a crack sealed.\n",
+        encoding="utf-8",
+    )
+    (swap_ok / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4}), encoding="utf-8")
+    (swap_ok / "anim" / "autokey.json").write_text(
+        json.dumps({
+            "frameworkVersion": 4,
+            "cast": {
+                "hero": {"mob": "player"},
+                "golem-high": {"mob": "iron_golem", "overlays": ["entity/iron_golem/iron_golem_crackiness_high"]},
+                "golem-med": {"mob": "iron_golem", "overlays": ["entity/iron_golem/iron_golem_crackiness_medium"]},
+            },
+            "shots": {
+                "01": {
+                    "set": "yard-day",
+                    "cam": {"shot": "three_quarter", "subject": "golem-high"},
+                    "figs": {"hero": {"at": [-1, 0, 2], "facing": 60}, "golem-high": {"at": [0, 0, 2], "facing": -60}},
+                    "acts": {},
+                    "raw": {},
+                },
+                "02": {
+                    "set": "shed-day",
+                    "cam": {"shot": "two_shot", "subject": "two:hero,golem-high"},
+                    "figs": {
+                        "hero": {"at": [-1, 0, 2], "facing": 90},
+                        "golem-high": {"at": [0.4, 0, 2], "facing": -90, "keys": [{"f": 0, "hidden": False}, {"f": 12, "hidden": True}]},
+                        "golem-med": {"at": [0.4, 0, 2], "facing": -90, "hidden": True, "keys": [{"f": 0, "hidden": True}, {"f": 12, "hidden": False}]},
+                    },
+                    "acts": {},
+                    "raw": {
+                        "held": {"hero": [{"f": 0, "item": "iron_ingot"}, {"f": 12}]},
+                        "bursts": [{"f": 12, "at": [0.4, 1.5, 2], "cause": "repair"}],
+                    },
+                },
+            },
+        }),
+        encoding="utf-8",
+    )
+    sf_ok, sw_ok = rg.check_reference_compliance(swap_ok, strict_flag=True)
+    _report(
+        "v6_hidden_variant_swap_and_bold_burst_allowlist_pass",
+        not sf_ok and not sw_ok,
+        f"fails={sf_ok} warns={sw_ok}",
+    )
+
+    # 3. Verify bypass closures: bare ANALYSIS.md / buzzword "5-beat" / prop-less handoff / leading silence /
+    #    title clone / near-miss CTA / 24-line 2-contraction synopsis / facing=360 & two: back-reveal /
+    #    TEXT_INSIDE_BLOCK / SIGN_FLIP_BEFORE_CONTACT / missing shots.json on require_real_shots
+    bad = tmp / "v6-bypasses"
+    (bad / "anim").mkdir(parents=True, exist_ok=True)
+    (bad / "sets").mkdir(parents=True, exist_ok=True)
+    (bad / "sets" / "market-day.voxel.json").write_text(
+        json.dumps({"palette": {"sb": "stone_bricks"}, "ops": [{"op": "block", "at": [-4, 2, -2], "block": "sb"}]}),
+        encoding="utf-8",
+    )
+    (bad / "sets" / "cave-night.voxel.json").write_text(
+        json.dumps({"palette": {"st": "stone"}, "ops": [{"op": "block", "at": [0, -1, 0], "block": "st"}]}),
+        encoding="utf-8",
+    )
+    (bad / "PLAN.md").write_text(
+        "# Episode Plan — The Boy Who Bought A Broken Golem\n\n"
+        "## 2. Reference Study Ledger\n"
+        "- `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/` (`ANALYSIS.md`): borrowed 5-beat and 7-step nice pacing.\n"
+        "- `topics/in-this-town/reference/creeper-parents/` (`ANALYSIS.md`): borrowed general ideas and good style.\n\n"
+        "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n- 5-beat handoff and earned silence\n\n"
+        "## 4. 7-Step Key-Verb Action Plan\n"
+        "- act (01): a -> b -> c -> d -> e -> f.\n"
+        "- act (02): a -> b -> c -> d -> e -> f.\n"
+        "- act (03): a -> b -> c -> d -> e -> f.\n\n"
+        "## 5. Burst Allowlist\n- none\n",
+        encoding="utf-8",
+    )
+    nar_lines = ["# The Boy Who Bought A Broken Golem", "# clip 01-lead wait 1.5"]
+    nar_lines.append("[01] This kid traded every emerald for a broken golem.")
+    for i in range(2, 12):
+        nar_lines.append(f"[{i:02d}] He walked down the lane and looked at the cracks.")
+    nar_lines[6] = "[05] Cracks ran across his back in the lantern glow."
+    nar_lines[7] = "[06] He flipped the sign at sunrise."
+    nar_lines.append("[12] Subscribe if you'd save a wolf in the rain.")
+    (bad / "narration.md").write_text("\n".join(nar_lines) + "\n", encoding="utf-8")
+    b_shots = {}
+    b_presets = ["three_quarter", "two_shot", "low_angle", "medium", "two_shot", "three_quarter", "high_angle", "hero", "medium", "two_shot", "face_closeup", "low_angle"]
+    for i in range(1, 13):
+        sid = f"{i:02d}"
+        figs = {"hero": {"at": [-3.0, 0.0, -1.0], "facing": 180}, "golem-med": {"at": [0.0, 0.0, 2.0], "facing": 360}}
+        acts = {}
+        raw = {}
+        if i == 2:
+            acts = {"hero": [{"kind": "present"}, {"kind": "lookHands"}], "golem-med": [{"kind": "reach"}]}
+        if i == 4:
+            raw = {"texts": [{"at": [-4.0, 2.5, -1.45], "face": "+z", "text": "SCRAP"}]}
+        if i == 5:
+            figs["golem-med"]["facing"] = 360
+        if i == 6:
+            raw = {"texts": [{"at": [-4.0, 2.5, -1.45], "face": "+z", "text": "SAFE"}]}
+        b_shots[sid] = {
+            "set": "market-day" if i <= 6 else "cave-night",
+            "cam": {"shot": b_presets[i - 1], "subject": "two:hero,golem-med" if i == 5 else "hero"},
+            "figs": figs,
+            "acts": acts,
+            "raw": raw,
+        }
+    (bad / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4}), encoding="utf-8")
+    (bad / "anim" / "autokey.json").write_text(
+        json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player"}, "golem-med": {"mob": "iron_golem"}}, "shots": b_shots}),
+        encoding="utf-8",
+    )
+    bf, _ = rg.check_reference_compliance(bad, strict_flag=True, require_real_shots=True)
+    b_txt = "\n".join(bf)
+    need = [
+        "REFERENCE_STUDY_UNVERIFIED",
+        "PLAN_CLAIM_UNBACKED",
+        "NO_EARNED_SILENCE",
+        "REFERENCE_PLOT_CLONE",
+        "FLAT_SYNOPSIS_NARRATION",
+        "BACK_REVEAL_FACING_FRONT",
+        "TEXT_INSIDE_BLOCK",
+        "SIGN_FLIP_BEFORE_CONTACT",
+        "PLACEHOLDER_SHOTS_JSON",
+    ]
+    miss = [k for k in need if k not in b_txt]
+    _report("v6_all_bypass_closures_caught", not miss, f"miss={miss} fails={len(bf)}")
+
+    # 4. ship_check.py passes require_real_shots=True, beatkit template uses pause>=0.7 on silence=True,
+    #    REFERENCE_BASELINE_CARD.md has no duplicate '## 2.' heading
+    ship_txt = (ROOT / "scripts" / "ship_check.py").read_text(encoding="utf-8")
+    card_txt = (ROOT / "docs" / "REFERENCE_BASELINE_CARD.md").read_text(encoding="utf-8")
+    tpl_txt = (ROOT / "templates" / "beat_film_template.py").read_text(encoding="utf-8")
+    h2_count = len(re.findall(r"^##\s+2\.", card_txt, re.M))
+    _report(
+        "v6_ship_check_card_and_beat_template_aligned",
+        "require_real_shots=True" in ship_txt
+        and h2_count == 1
+        and "pause=1.20" in tpl_txt,
+        f"ship_req={'require_real_shots=True' in ship_txt} h2={h2_count}",
+    )
+
+    # 5. beatkit warns when silence=True has pause < 0.7
+    short_sil = beatkit.BeatFilm(
+        title="Short Silence Test",
+        topic="in-this-town",
+        premise="x", hook_rule="x", cost_act="x", witness="x", payoff="x",
+        setup_payoff=[("a", "b"), ("c", "d")],
+        cast={"hero": "itt_hero"},
+        scenes={"lane": beatkit.SceneSpec("organic_village", sky="day")},
+        beats=[beatkit.Beat(say="Why did the cat stop?", scene="lane", action=beatkit.talk("hero"), silence=True, pause=0.25)],
+    )
+    _, bk_warns = beatkit.validate_film(short_sil)
+    _report("v6_beatkit_warns_short_silence", any("silence=True" in w and "0.70s" in w for w in bk_warns), f"warns={bk_warns}")
+
+    # 6. tester.py strips minecraft:/item//block/ prefixes AND master tester.html fixes disposal/HOLD/texts/block-fallback/camera
+    pref_files = [[
+        "anim/autokey.json",
+        json.dumps({"shots": {"01": {"raw": {"held": {"h": [{"f": 0, "item": "minecraft:emerald"}, {"f": 4, "item": "block/poppy"}, {"f": 8, "item": "item/iron_ingot"}]}}}}}),
+    ]]
+    pref_itx = tester_mod.collect_embed_item_textures(pref_files)
+    mhtml = (ROOT / "tools" / "tester" / "tester.html").read_text(encoding="utf-8")
+    _report(
+        "v6_tester_shared_mat_hold_texts_fallback_and_camera_fixes",
+        sorted(pref_itx.keys()) == ["emerald", "iron_ingot", "poppy"]
+        and "sharedItemMat" in mhtml
+        and "villager: ['arms', [0, 3.5, -6.2]]" in mhtml
+        and "fxState.texts" in mhtml and "tx.mesh.visible" in mhtml
+        and "_itemBlockTexUrl" in mhtml
+        and "oz * sn + ox * cs" in mhtml
+        and "data:image/png;base64" not in mhtml,
+        f"pref_itx={sorted(pref_itx.keys())}",
+    )
+
+
+def fixture_v7_engine_and_calibration_fixes(tmp: Path) -> None:
+    """Verify engine grip/upright/potion-overlay fixes, ANALYSIS.md generic-word bypass closure, and reference calibration."""
+    import reference_gate as rg
+
+    # 1. _line_verifies_reference closes bare ANALYSIS.md + generic single/paired words while keeping real grounded lines passing.
+    corpus = rg._load_reference_corpus(rg.REF_DIR)
+    z_key = "the-player-who-sold-everything-for-a-zombie"
+    c_key = "creeper-parents"
+    e_key = "enderman-parents"
+    bad_lines = [
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): daylight"),
+        (c_key, f"- `topics/in-this-town/reference/{c_key}/` (`ANALYSIS.md`): mob"),
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): daylight mob"),
+        (c_key, f"- `topics/in-this-town/reference/{c_key}/` (`ANALYSIS.md`): borrowed nice mobs and daylight style."),
+    ]
+    good_lines = [
+        (e_key, f"- `topics/in-this-town/reference/{e_key}/` (`ANALYSIS.md`): borrowed vertical height framing and silent pumpkin clue."),
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): upright potion readability and burst allowlist."),
+    ]
+    bad_ok = all(not rg._line_verifies_reference(ln, k, corpus[k]) for k, ln in bad_lines)
+    good_ok = all(rg._line_verifies_reference(ln, k, corpus[k]) for k, ln in good_lines)
+    _report("v7_analysis_md_generic_word_bypass_closed", bad_ok and good_ok, f"bad_ok={bad_ok} good_ok={good_ok}")
+
+    # 2. Calibration against real reference bundles (no self-match, no false CTA/hook/continuous-move/wide-payoff FAILs).
+    zf, _zw = rg.check_reference_compliance(rg.REF_DIR / z_key / "source", strict_flag=True, fw_ver=4)
+    of, ow = rg.check_reference_compliance(rg.REF_DIR / "how-to-make-a-perfect-short-by-the-owner" / "source", strict_flag=True, fw_ver=4)
+    z_txt = "\n".join(zf)
+    o_codes = [ln.split("FAIL: ", 1)[1].split(":", 1)[0].split(" ", 1)[0] for ln in of]
+    _report(
+        "v7_reference_bundle_calibration",
+        "REFERENCE_PLOT_CLONE" not in z_txt
+        and "CTA_KILLS_PAYOFF" not in z_txt
+        and "FLAT_WIDE_REPEAT" not in z_txt
+        and "NO_EARNED_SILENCE" in z_txt
+        and "SINGLE_BASE_ZONE" in z_txt
+        and o_codes == ["PLAN_MISSING"]
+        and any("VARIANT_HEAL_NO_CAUSE" in w for w in ow),
+        f"z_fails={len(zf)} o_codes={o_codes} ow={ow}",
+    )
+
+    # 3. Anti-bypass checks for every calibrated rule (ensure none opened a cheat hole).
+    def _mk_cal(name: str, topic: str, cues: list[str], shots: dict, cast: dict | None = None) -> tuple[list[str], list[str]]:
+        p = tmp / name
+        (p / "anim").mkdir(parents=True, exist_ok=True)
+        (p / "PLAN.md").write_text(
+            "# Plan\n## 1. Story Snapshot\n- Two zones: alley, hut.\n"
+            "## 2. Reference Study Ledger\n"
+            f"- `topics/in-this-town/reference/{e_key}/` (`ANALYSIS.md`): vertical height framing and silent pumpkin clue.\n"
+            f"- `topics/in-this-town/reference/{z_key}/` (`MAKING_A_VIDEO_THAT_IS_NOT_BORING.md`): upright potion prop and burst allowlist.\n"
+            "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
+            "## 4. 7-Step Key-Verb Action Plan\n"
+            "- a (01): s1 -> s2 -> s3 -> s4 -> s5 -> s6.\n"
+            "- b (02): s1 -> s2 -> s3 -> s4 -> s5 -> s6.\n"
+            "- c (03): s1 -> s2 -> s3 -> s4 -> s5 -> s6.\n"
+            "## 5. Burst Allowlist\n- none\n",
+            encoding="utf-8",
+        )
+        lines = ["# Fresh Original Tale", "# clip 01-a"] + cues
+        (p / "narration.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        (p / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4, "topic": topic}), encoding="utf-8")
+        (p / "anim" / "autokey.json").write_text(
+            json.dumps({"frameworkVersion": 4, "cast": cast or {"hero": {"mob": "player"}}, "shots": shots}),
+            encoding="utf-8",
+        )
+        return rg.check_reference_compliance(p, strict_flag=True, fw_ver=4)
+
+    # 3a. server-lore Subscribe over tender poppy ending MUST FAIL; over non-tender friend triumph ending MUST PASS CTA check.
+    base_12 = [f"[{i:02d}] \"Wait!\" he didn't move past the lantern?" if i == 1 else f"[{i:02d}] He crossed the alley toward the warm hut." for i in range(1, 12)]
+    base_12.append("# clip 02-silence wait 1.0")
+    base_shots_12 = {
+        f"{i:02d}": {
+            "set": "alley-day" if i <= 6 else "hut-dawn",
+            "cam": {"shot": ["three_quarter", "two_shot", "low_angle", "medium"][i % 4], "subject": "hero"},
+            "figs": {"hero": {"at": [0, 0, 2], "facing": 0}},
+            "acts": {}, "raw": {},
+        }
+        for i in range(1, 13)
+    }
+    sl_tender_f, _ = _mk_cal("cal-sl-tender", "server-lore", base_12[:-2] + ["[11] He set a poppy beside the grave.", "[12] Subscribe to cheer him up."], base_shots_12)
+    sl_ok_f, _ = _mk_cal("cal-sl-ok", "server-lore", base_12[:-1] + ["[12] Subscribe if you'd build a bridge too."], base_shots_12)
+    itt_f, _ = _mk_cal("cal-itt-cta", "in-this-town", base_12[:-2] + ["[11] He felt safe with his friend.", "[12] Subscribe to join the squad."], base_shots_12)
+
+    # 3b. Wide->wide mid-film (different subjects) & final-shot (same subject) FAIL; final-shot (diff subject) PASSES.
+    w_shots = json.loads(json.dumps(base_shots_12))
+    w_shots["03"]["cam"] = {"shot": "wide", "subject": "hero"}
+    w_shots["04"]["cam"] = {"shot": "wide", "subject": "other"}
+    w_shots["11"]["cam"] = {"shot": "wide", "subject": "hero"}
+    w_shots["12"]["cam"] = {"shot": "wide", "subject": "hero"}
+    wf_bad, _ = _mk_cal("cal-wide-bad", "server-lore", base_12[:-1] + ["[12] The gate stood open at dawn."], w_shots)
+    w_ok = json.loads(json.dumps(base_shots_12))
+    w_ok["11"]["cam"] = {"shot": "wide", "subject": "a"}
+    w_ok["12"]["cam"] = {"shot": "wide", "subject": "b"}
+    wf_ok, _ = _mk_cal("cal-wide-ok", "server-lore", base_12[:-1] + ["[12] The gate stood open at dawn."], w_ok)
+
+    # 3c. Continuous follow_rear passes ONLY when move != 'cut' and azimuthTo==azimuth & fovTo==fov.
+    fr_bad = json.loads(json.dumps(base_shots_12))
+    fr_bad["03"]["cam"] = {"shot": "follow_rear", "subject": "hero", "azimuth": 150, "azimuthTo": 160, "fov": 60, "fovTo": 64}
+    fr_bad["04"]["cam"] = {"shot": "follow_rear", "subject": "hero", "move": "cut", "azimuth": 160, "azimuthTo": 168, "fov": 64, "fovTo": 68}
+    fr_bad["08"]["cam"] = {"shot": "follow_rear", "subject": "hero", "azimuth": 150, "azimuthTo": 155, "fov": 60, "fovTo": 62}
+    fr_bad["09"]["cam"] = {"shot": "follow_rear", "subject": "hero", "azimuth": 160, "azimuthTo": 168, "fov": 62, "fovTo": 66}
+    frf_bad, _ = _mk_cal("cal-fr-bad", "in-this-town", base_12[:-1] + ["[12] The lantern shone outside."], fr_bad)
+    fr_ok = json.loads(json.dumps(base_shots_12))
+    fr_ok["03"]["cam"] = {"shot": "follow_rear", "subject": "hero", "azimuth": 150, "azimuthTo": 160, "fov": 60, "fovTo": 64}
+    fr_ok["04"]["cam"] = {"shot": "follow_rear", "subject": "hero", "azimuth": 160, "azimuthTo": 168, "fov": 64, "fovTo": 68}
+    frf_ok, _ = _mk_cal("cal-fr-ok", "in-this-town", base_12[:-1] + ["[12] The lantern shone outside."], fr_ok)
+
+    # 3d. Same-set silent heal with "next morning" still FAILS; cross-set with "next morning" WARNs only.
+    g_cast = {"hero": {"mob": "player"}, "golem-cracked": {"mob": "iron_golem", "overlays": ["entity/iron_golem/iron_golem_crackiness_high"]}, "golem": {"mob": "iron_golem"}}
+    h_same = json.loads(json.dumps(base_shots_12))
+    h_same["02"]["figs"] = {"golem-cracked": {"at": [0, 0, 2]}}
+    h_same["03"]["figs"] = {"golem": {"at": [0, 0, 2]}}
+    h_cross = json.loads(json.dumps(h_same))
+    h_cross["03"]["set"] = "hut-dawn"
+    cues_skip = list(base_12[:-1]) + ["[12] The lantern shone outside."]
+    cues_skip[2] = "[03] The next morning, we stepped outside."
+    hsf, _ = _mk_cal("cal-heal-same", "in-this-town", cues_skip, h_same, g_cast)
+    hcf, hcw = _mk_cal("cal-heal-cross", "in-this-town", cues_skip, h_cross, g_cast)
+
+    # 3e. Dict-order toggling between two actors 20m apart with same subject='hero' MUST still FAIL ZONE_CAMP_STREAK.
+    tgl = json.loads(json.dumps(base_shots_12))
+    for i in range(1, 8):
+        sid = f"{i:02d}"
+        tgl[sid]["set"] = "alley-day"
+        tgl[sid]["cam"] = {"shot": ["three_quarter", "two_shot", "low_angle", "medium"][i % 4], "subject": "hero"}
+        if i % 2:
+            tgl[sid]["figs"] = {"hero": {"at": [0, 0, 2]}, "far": {"at": [25, 0, 2]}}
+        else:
+            tgl[sid]["figs"] = {"far": {"at": [25, 0, 2]}, "hero": {"at": [0, 0, 2]}}
+    tgf, _ = _mk_cal("cal-toggle", "in-this-town", base_12[:-1] + ["[12] The lantern shone outside."], tgl)
+
+    # 3f. Flat summary hook still FAILS; conflict hook ("hated") PASSES.
+    hf_bad, _ = _mk_cal("cal-hook-bad", "in-this-town", ["[01] Leo walked down the lane today."] + base_12[1:-1] + ["[12] The lantern shone outside."], base_shots_12)
+    hf_ok, _ = _mk_cal("cal-hook-ok", "in-this-town", ["[01] In this town, I was hated by others."] + base_12[1:-1] + ["[12] The lantern shone outside."], base_shots_12)
+
+    anti_ok = (
+        any("CTA_KILLS_PAYOFF" in x for x in sl_tender_f)
+        and not any("CTA_KILLS_PAYOFF" in x for x in sl_ok_f)
+        and any("CTA_KILLS_PAYOFF" in x for x in itt_f)
+        and sum(1 for x in wf_bad if "FLAT_WIDE_REPEAT" in x) == 2
+        and not any("FLAT_WIDE_REPEAT" in x for x in wf_ok)
+        and sum(1 for x in frf_bad if "SAME_FRAMING_REPEAT" in x) == 2
+        and not any("SAME_FRAMING_REPEAT" in x for x in frf_ok)
+        and any("VARIANT_HEAL_NO_CAUSE" in x for x in hsf)
+        and not any("VARIANT_HEAL_NO_CAUSE" in x for x in hcf)
+        and any("VARIANT_HEAL_NO_CAUSE" in x for x in hcw)
+        and any("ZONE_CAMP_STREAK" in x for x in tgf)
+        and any("HOOK_WEAK_SUMMARY" in x for x in hf_bad)
+        and not any("HOOK_WEAK_SUMMARY" in x for x in hf_ok)
+    )
+    _report(
+        "v7_calibration_rules_block_all_bypasses",
+        anti_ok,
+        f"sl_t={sl_tender_f} sl_ok={sl_ok_f} wf_bad={wf_bad} frf_bad={frf_bad} hsf={hsf} hcf={hcf} tgf={tgf} hf_bad={hf_bad} hf_ok={hf_ok}",
+    )
+
+    # 4. Engine source contracts match ANALYSIS.md §4 & MAKING_A_VIDEO_THAT_IS_NOT_BORING.md §6.2 + synced tester hex.
+    actors_ts = (ROOT / "src/minecraft/Actors.tsx").read_text(encoding="utf-8")
+    mob_ts = (ROOT / "src/minecraft/mobs/Mob.tsx").read_text(encoding="utf-8")
+    item_ts = (ROOT / "src/minecraft/props/Item.tsx").read_text(encoding="utf-8")
+    items_ts = (ROOT / "src/minecraft/Items.tsx").read_text(encoding="utf-8")
+    types_ts = (ROOT / "src/minecraft/types.ts").read_text(encoding="utf-8")
+    compile_ts = (ROOT / "src/director/minecraft/compile.ts").read_text(encoding="utf-8")
+    tester_html = (ROOT / "tools/tester/tester.html").read_text(encoding="utf-8")
+    _report(
+        "v7_engine_held_item_upright_and_potion_overlay_tint",
+        '16 * s * 0.82, [0, 0]' in actors_ts
+        and 'emissive: 0.18' in actors_ts
+        and 'flatVillager' in actors_ts
+        and 'model.rig === "humanoid" && g === "item"' in mob_ts
+        and 'held.userData.itemFist = new THREE.Vector3(-1, 10 - by, 0)' in mob_ts
+        and 'new THREE.Vector3(0, -0.4, 2.6).applyQuaternion(held.quaternion)' in mob_ts
+        and '(g !== "hang" && g !== "item") || !held.parent' in mob_ts
+        and 'export const compositeItemTexture' in item_ts
+        and 'mat.userData.item = true' in item_ts
+        and 'spriteOverlayTint' in items_ts
+        and 'spriteOverlayTint?: string' in types_ts
+        and 'it.layers[0] === "item/potion_overlay"' in compile_ts
+        and '"#b784ff"' in compile_ts
+        and "'#b784ff'" in tester_html
+        and "data:image/png;base64" not in tester_html,
+    )
+
+
+def fixture_v8_review_fixes(tmp: Path) -> None:
+    """Verify deep review fixes: generic-pair ledger bypasses, static azimuthTo bypass, pocket spoofing/ping-pong, same-zone heal skip, server-lore tender CTA, and Mob.tsx forward item anchor."""
+    import reference_gate as rg
+    import shutil as _shutil
+    import subprocess as _subprocess
+
+    corpus = rg._load_reference_corpus(rg.REF_DIR)
+    z_key = "the-player-who-sold-everything-for-a-zombie"
+    g_key = "gary-overslept"
+    m_key = "monster-village-part-1"
+    c_key = "creeper-parents"
+
+    # 1. Generic 2-word pairs + trivial round percentages MUST fail _line_verifies_reference()
+    bad_pairs = [
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): borrowed bright opening."),
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): borrowed frame night."),
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): borrowed shot time."),
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): borrowed first line."),
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): borrowed wide close."),
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): borrowed player hand."),
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): borrowed new view."),
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): borrowed camera angle."),
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): borrowed zombie villager."),
+        (z_key, f"- `topics/in-this-town/reference/{z_key}/` (`ANALYSIS.md`): borrowed 100% pacing."),
+        (g_key, f"- `topics/in-this-town/reference/{g_key}/` (`ANALYSIS.md`): borrowed bright opening."),
+        (m_key, f"- `topics/in-this-town/reference/{m_key}/` (`ANALYSIS.md`): borrowed bright opening."),
+        (c_key, f"- `topics/in-this-town/reference/{c_key}/` (`ANALYSIS.md`): borrowed first line."),
+        (c_key, f"- `topics/in-this-town/reference/{c_key}/` (`ANALYSIS.md`): borrowed wide close."),
+    ]
+    leaked = [(f, ln) for f, ln in bad_pairs if rg._line_verifies_reference(ln, f, corpus[f])]
+    _report("v8_reference_ledger_blocks_generic_pairs", not leaked, f"leaked={leaked}")
+
+    def _mk_v8(name: str, topic: str, cues: list[str], shots: dict, cast: dict | None = None) -> tuple[list[str], list[str]]:
+        p = tmp / name
+        (p / "anim").mkdir(parents=True, exist_ok=True)
+        (p / "PLAN.md").write_text(
+            "# Plan\n## 1. Story Snapshot\n- Two zones: alley, hut.\n"
+            "## 2. Reference Study Ledger\n"
+            f"- `topics/in-this-town/reference/enderman-parents/` (`ANALYSIS.md`): vertical height framing and silent pumpkin clue.\n"
+            f"- `topics/in-this-town/reference/{z_key}/` (`MAKING_A_VIDEO_THAT_IS_NOT_BORING.md`): upright potion prop and burst allowlist.\n"
+            "## 3. 6-Point Baseline Scorecard\nScore: 6/6\n"
+            "## 4. 7-Step Key-Verb Action Plan\n"
+            "- a (01): s1 -> s2 -> s3 -> s4 -> s5 -> s6.\n"
+            "- b (02): s1 -> s2 -> s3 -> s4 -> s5 -> s6.\n"
+            "- c (03): s1 -> s2 -> s3 -> s4 -> s5 -> s6.\n"
+            "## 5. Burst Allowlist\n- none\n",
+            encoding="utf-8",
+        )
+        (p / "narration.md").write_text("\n".join(["# Fresh Original Tale", "# clip 01-a"] + cues) + "\n", encoding="utf-8")
+        (p / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4, "topic": topic}), encoding="utf-8")
+        (p / "anim" / "autokey.json").write_text(
+            json.dumps({"frameworkVersion": 4, "cast": cast or {"hero": {"mob": "player"}}, "shots": shots}),
+            encoding="utf-8",
+        )
+        return rg.check_reference_compliance(p, strict_flag=True, fw_ver=4)
+
+    base_cues = [f"[{i:02d}] \"Wait!\" he didn't move past the lantern?" if i == 1 else f"[{i:02d}] He crossed the alley toward the warm hut." for i in range(1, 12)] + ["# clip 02-silence wait 1.0", "[12] The lantern shone outside."]
+    base_shots = {
+        f"{i:02d}": {
+            "set": "alley-day" if i <= 6 else "hut-dawn",
+            "cam": {"shot": ["three_quarter", "two_shot", "low_angle", "medium"][i % 4], "subject": "hero"},
+            "figs": {"hero": {"at": [0, 0, 2], "facing": 0}},
+            "acts": {}, "raw": {},
+        }
+        for i in range(1, 13)
+    }
+
+    # 2. Static azimuth==azimuthTo & fov==fovTo MUST still FAIL SAME_FRAMING_REPEAT; elevation jump MUST FAIL; real pullback PASSES.
+    st_shots = json.loads(json.dumps(base_shots))
+    st_shots["03"]["cam"] = {"shot": "follow_rear", "subject": "hero", "azimuth": 18, "azimuthTo": 18, "fov": 50, "fovTo": 50}
+    st_shots["04"]["cam"] = {"shot": "follow_rear", "subject": "hero", "azimuth": 18, "azimuthTo": 18, "fov": 50, "fovTo": 50}
+    el_shots = json.loads(json.dumps(base_shots))
+    el_shots["03"]["cam"] = {"shot": "follow_rear", "subject": "hero", "azimuth": 150, "azimuthTo": 160, "elevation": 10, "elevationTo": 12, "fov": 60, "fovTo": 64}
+    el_shots["04"]["cam"] = {"shot": "follow_rear", "subject": "hero", "azimuth": 160, "azimuthTo": 168, "elevation": 28, "elevationTo": 30, "fov": 64, "fovTo": 68}
+    mv_shots = json.loads(json.dumps(base_shots))
+    mv_shots["03"]["cam"] = {"shot": "follow_rear", "subject": "hero", "azimuth": 150, "azimuthTo": 160, "elevation": 16, "elevationTo": 18, "fov": 60, "fovTo": 64}
+    mv_shots["04"]["cam"] = {"shot": "follow_rear", "subject": "hero", "azimuth": 160, "azimuthTo": 168, "elevation": 18, "elevationTo": 20, "fov": 64, "fovTo": 68}
+    stf, _ = _mk_v8("v8-fr-static", "in-this-town", base_cues, st_shots)
+    elf, _ = _mk_v8("v8-fr-elev", "in-this-town", base_cues, el_shots)
+    mvf, _ = _mk_v8("v8-fr-move", "in-this-town", base_cues, mv_shots)
+    _report(
+        "v8_same_framing_blocks_static_azimuth_to",
+        any("SAME_FRAMING_REPEAT" in x for x in stf)
+        and any("SAME_FRAMING_REPEAT" in x for x in elf)
+        and not any("SAME_FRAMING_REPEAT" in x for x in mvf),
+        f"st={stf} el={elf} mv={mvf}",
+    )
+
+    # 3. Spoofed cam.subject.at far from actors + A(6)->B(6)->A(6) ping-pong MUST FAIL ZONE_CAMP_STREAK.
+    spoof_shots = {
+        f"{i:02d}": {
+            "set": "alley-day" if i <= 10 else "hut-dawn",
+            "cam": {"shot": ["three_quarter", "two_shot", "low_angle", "medium"][i % 4], "subject": {"at": [0.0 if i <= 5 else 25.0, 0.0, 2.0]}},
+            "figs": {"hero": {"at": [0, 0, 2], "facing": 0}},
+            "acts": {}, "raw": {},
+        }
+        for i in range(1, 13)
+    }
+    pp_shots = {
+        f"{i:02d}": {
+            "set": "alley-day" if i <= 18 else "hut-dawn",
+            "cam": {"shot": ["three_quarter", "two_shot", "low_angle", "medium"][i % 4], "subject": "hero"},
+            "figs": {"hero": {"at": [0.0 if (i <= 6 or 13 <= i <= 18) else 25.0, 0.0, 2.0], "facing": 0}},
+            "acts": {}, "raw": {},
+        }
+        for i in range(1, 20)
+    }
+    pp_cues = base_cues[:-1] + [f"[{i:02d}] He crossed the alley." for i in range(12, 19)] + ["[19] The lantern shone outside."]
+    spf, _ = _mk_v8("v8-zone-spoof", "in-this-town", base_cues, spoof_shots)
+    ppf, _ = _mk_v8("v8-zone-pingpong", "in-this-town", pp_cues, pp_shots)
+    _report(
+        "v8_zone_camp_blocks_spoofed_subject_and_pingpong",
+        any("ZONE_CAMP_STREAK" in x for x in spf) and any("ZONE_CAMP_STREAK" in x for x in ppf),
+        f"spf={spf} ppf={ppf}",
+    )
+
+    # 4. Same base-zone suffix tweak (alley-day -> alley-dawn) with "next morning" MUST still FAIL VARIANT_HEAL_NO_CAUSE.
+    g_cast = {"hero": {"mob": "player"}, "golem-cracked": {"mob": "iron_golem", "overlays": ["entity/iron_golem/iron_golem_crackiness_high"]}, "golem": {"mob": "iron_golem"}}
+    hs_zone = json.loads(json.dumps(base_shots))
+    hs_zone["02"]["set"] = "alley-day"
+    hs_zone["02"]["figs"] = {"golem-cracked": {"at": [0, 0, 2]}}
+    hs_zone["03"]["set"] = "alley-dawn"
+    hs_zone["03"]["figs"] = {"golem": {"at": [0, 0, 2]}}
+    cues_skip = list(base_cues)
+    cues_skip[2] = "[03] The next morning, we stepped outside."
+    hzf, _ = _mk_v8("v8-heal-same-base", "in-this-town", cues_skip, hs_zone, g_cast)
+    _report("v8_variant_heal_same_base_zone_still_fails", any("VARIANT_HEAL_NO_CAUSE" in x for x in hzf), f"hzf={hzf}")
+
+    # 5. server-lore Subscribe over "safe home" ending MUST FAIL CTA_KILLS_PAYOFF.
+    sh_cues = base_cues[:-2] + ["[11] They were finally safe home.", "[12] Subscribe to join them."]
+    shf, _ = _mk_v8("v8-sl-safe-home", "server-lore", sh_cues, base_shots)
+    _report("v8_server_lore_safe_home_cta_fails", any("CTA_KILLS_PAYOFF" in x for x in shf), f"shf={shf}")
+
+    # 6. Three.js simulation of Mob.tsx g==="item" forward offset across all raised-arm poses + body pitch/yaw/tilt.
+    node_bin = _shutil.which("node")
+    three_js = ROOT / "node_modules/three/build/three.module.js"
+    if node_bin and three_js.is_file():
+        js = f"""
+import * as THREE from {json.dumps(str(three_js))};
+const by = 4;
+const builtRootQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI, 0, 0));
+const bx = new THREE.Vector3(1, 0, 0), byv = new THREE.Vector3(0, -1, 0);
+const fistLocal = new THREE.Vector3(-1, 10 - by, 0);
+const m = new THREE.Matrix4().makeBasis(bx, byv, bx.clone().cross(byv)).setPosition(fistLocal.x, fistLocal.y, fistLocal.z);
+const basePos = new THREE.Vector3(), baseQ = new THREE.Quaternion(), baseS = new THREE.Vector3();
+m.decompose(basePos, baseQ, baseS);
+const cases = [
+  ["idle", 0, 0, 0, 0, 0, 0],
+  ["reach_90", -Math.PI/2, 0, 0, 0, 0, 0],
+  ["lookHands", -0.78, -1.3, 0, 0, 0, 0],
+  ["patChest", -0.52, -1.57, 0, 0, 0, 0],
+  ["arm_up_120", -2.1, -0.2, 0, 0, 0, 0],
+  ["walk_back_35", 0.61, 0, 0, 0, 0, 0],
+  ["tilted_yaw", -0.78, -1.1, 35, 0.22, -0.15, 0.12],
+];
+for (const [name, armP, elbP, yawDeg, bodyYaw, tp, tr] of cases) {{
+  const yawRad = (-yawDeg * Math.PI) / 180;
+  const shoulder = new THREE.Group(); shoulder.position.set(-5, 2, 0); shoulder.rotation.x = armP;
+  const mid = new THREE.Group(); mid.position.set(0, by, 0); mid.rotation.x = elbP / 2;
+  const low = new THREE.Group(); low.rotation.x = elbP;
+  shoulder.add(mid); mid.add(low);
+  const root = new THREE.Group(); root.quaternion.copy(builtRootQ); root.add(shoulder);
+  const tiltG = new THREE.Group(); tiltG.quaternion.setFromEuler(new THREE.Euler(tp, 0, tr)); tiltG.add(root);
+  const yawOut = yawRad + bodyYaw;
+  const outer = new THREE.Group(); outer.rotation.y = yawOut; outer.add(tiltG);
+  const held = new THREE.Group(); held.position.copy(basePos); held.quaternion.copy(baseQ); low.add(held);
+  const fistG = new THREE.Object3D(); fistG.position.copy(fistLocal); low.add(fistG);
+  let q = new THREE.Quaternion();
+  for (let o = held.parent; o && o !== root; o = o.parent) q = o.quaternion.clone().multiply(q);
+  const world = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yawOut, 0))
+    .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(tp, 0, tr)))
+    .multiply(builtRootQ).multiply(q);
+  const want = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yawOut, 0));
+  held.quaternion.copy(world.invert().multiply(want));
+  held.position.copy(fistLocal).add(new THREE.Vector3(0, -0.4, 2.6).applyQuaternion(held.quaternion));
+  outer.updateMatrixWorld(true);
+  const fp = new THREE.Vector3(), hp = new THREE.Vector3();
+  fistG.getWorldPosition(fp); held.getWorldPosition(hp);
+  const relOuter = hp.clone().sub(fp).applyAxisAngle(new THREE.Vector3(0, 1, 0), -yawOut);
+  const hq = new THREE.Quaternion(); held.getWorldQuaternion(hq);
+  const upW = new THREE.Vector3(0, 1, 0).applyQuaternion(hq);
+  const fwdW = new THREE.Vector3(0, 0, 1).applyQuaternion(hq);
+  const wantFwd = new THREE.Vector3(Math.sin(yawOut), 0, Math.cos(yawOut));
+  if (upW.distanceTo(new THREE.Vector3(0, 1, 0)) > 1e-4) throw new Error(name + " not upright: " + upW.toArray());
+  if (fwdW.distanceTo(wantFwd) > 1e-4) throw new Error(name + " bad facing: " + fwdW.toArray());
+  if (relOuter.distanceTo(new THREE.Vector3(0, -0.4, 2.6)) > 1e-4) throw new Error(name + " bad offset: " + relOuter.toArray());
+}}
+console.log("OK");
+"""
+        proc = _subprocess.run([node_bin, "--input-type=module", "-e", js], capture_output=True, text=True, check=False)
+        _report("v8_mob_item_forward_offset_all_poses", proc.returncode == 0 and proc.stdout.strip() == "OK", proc.stderr or proc.stdout)
+    else:
+        _report("v8_mob_item_forward_offset_all_poses", False, "node or three.module.js missing")
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -4213,7 +5015,11 @@ def main() -> int:
                    fixture_round4_review_fixes,
                    fixture_framework_anti_mismatch_upgrades,
                    fixture_round3_setup_payoff_and_pickup,
-                   fixture_reference_gate_remaster):
+                   fixture_reference_gate_remaster,
+                   fixture_remaster_v5_anti_slop_and_tester,
+                   fixture_v6_review_regressions,
+                   fixture_v7_engine_and_calibration_fixes,
+                   fixture_v8_review_fixes):
             try:
                 fn(tmp)
             except Exception:

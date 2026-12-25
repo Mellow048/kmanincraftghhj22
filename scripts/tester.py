@@ -294,7 +294,7 @@ def collect_embed_entity_textures(files: list[list[str]]) -> dict[str, str]:
     for sk in ("wide/server_hero", "wide/itt_girl", "wide/itt_kid", "wide/server_friend_a", "wide/server_bully"):
         add_png(f"entity/player/{sk}", skin_dir / f"{sk}.png")
 
-    # Also pick up any extra villager overlays or custom skins referenced by this project's cast
+    # Also pick up ANY cast overlays (villager professions, iron_golem crackiness, etc.) + custom skins
     for key, text in files:
         if not key.endswith("autokey.json"):
             continue
@@ -306,13 +306,80 @@ def collect_embed_entity_textures(files: list[list[str]]) -> dict[str, str]:
             if not isinstance(c, dict):
                 continue
             mob = str(c.get("mob") or "").lower()
-            if mob == "villager":
-                for ov in c.get("overlays") or []:
-                    ov_s = str(ov).removesuffix(".png")
+            for ov in c.get("overlays") or []:
+                ov_s = str(ov).removesuffix(".png").lstrip("/")
+                if ov_s.startswith("entity/"):
+                    add_png(ov_s, ent_dir / (ov_s.removeprefix("entity/") + ".png"))
+                elif mob == "villager":
                     add_png(f"entity/villager/{ov_s}", ent_dir / "villager" / f"{ov_s}.png")
+                elif mob:
+                    add_png(f"entity/{mob}/{ov_s}", ent_dir / mob / f"{ov_s}.png")
+                    add_png(f"entity/{ov_s}", ent_dir / f"{ov_s}.png")
             if mob == "player" and c.get("skin"):
                 sk = str(c["skin"]).removesuffix(".png")
                 add_png(f"entity/player/{sk}", skin_dir / f"{sk}.png")
+    return out
+
+
+def collect_embed_item_textures(files: list[list[str]]) -> dict[str, str]:
+    """Embed referenced vanilla item/block sprites into a GITIGNORED standalone copy only.
+
+    Fixes the solid-yellow-cube fallback in tester.html for held/dropped items like emerald,
+    diamond_sword, iron_pickaxe, iron_ingot, poppy (block/poppy.png), golden_apple, and potion.
+    Never called on the tracked master tools/tester/tester.html.
+    """
+    tex_root = ROOT / "mc-assets" / "vanilla" / "1.21.10" / "textures"
+    item_dir = tex_root / "item"
+    block_dir = tex_root / "block"
+    if not item_dir.is_dir() and not block_dir.is_dir():
+        return {}
+    names: set[str] = set()
+    def _clean_item_name(raw_name: object) -> str:
+        s = str(raw_name or "").strip().lower()
+        for pref in ("fx:", "minecraft:", "item/", "block/"):
+            if s.startswith(pref):
+                s = s[len(pref):]
+        return s.removesuffix(".png")
+
+    for key, text in files:
+        if not key.endswith("autokey.json"):
+            continue
+        try:
+            ak = json.loads(text)
+        except Exception:
+            continue
+        for sp in (ak.get("shots") or {}).values():
+            if not isinstance(sp, dict):
+                continue
+            raw = sp.get("raw") if isinstance(sp.get("raw"), dict) else {}
+            for seq in (raw.get("held") or {}).values():
+                if not isinstance(seq, list):
+                    continue
+                for e in seq:
+                    if isinstance(e, dict) and e.get("item"):
+                        names.add(_clean_item_name(e["item"]))
+            for it in raw.get("items") or []:
+                if isinstance(it, dict) and it.get("item"):
+                    names.add(_clean_item_name(it["item"]))
+            for pr in sp.get("props") or []:
+                if isinstance(pr, dict) and pr.get("item"):
+                    names.add(_clean_item_name(pr["item"]))
+    out: dict[str, str] = {}
+
+    def add_item_png(key: str, path: Path) -> None:
+        if key in out or not path.is_file():
+            return
+        out[key] = "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+
+    for nm in sorted(names):
+        if not nm or not re.fullmatch(r"[a-z0-9_]+", nm):
+            continue
+        if (item_dir / f"{nm}.png").is_file():
+            add_item_png(nm, item_dir / f"{nm}.png")
+        elif (block_dir / f"{nm}.png").is_file():
+            add_item_png(nm, block_dir / f"{nm}.png")
+        if nm in ("potion", "splash_potion", "lingering_potion"):
+            add_item_png("potion_overlay", item_dir / "potion_overlay.png")
     return out
 
 
@@ -324,6 +391,7 @@ def write_duplicated_copy(
     textures: dict[str, str] | None = None,
     tex_meta: dict[str, dict[str, int]] | None = None,
     entity_textures: dict[str, str] | None = None,
+    item_textures: dict[str, str] | None = None,
 ) -> int:
     html = base_html.read_text(encoding="utf-8")
     obj: dict[str, object] = {"slug": slug, "files": files}
@@ -333,6 +401,8 @@ def write_duplicated_copy(
         obj["texMeta"] = tex_meta
     if entity_textures:
         obj["entityTextures"] = entity_textures
+    if item_textures:
+        obj["itemTextures"] = item_textures
     payload = json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
     # Prevent closing </script> tags inside embedded text from breaking HTML parsing
     payload = payload.replace("</script", "<\\/script").replace("</SCRIPT", "<\\/SCRIPT")
@@ -389,12 +459,27 @@ def main() -> int:
         embed_files = collect_embed_files(slug_name, raw_rel, http_rel)
         embed_tex, embed_meta = collect_embed_textures(embed_files)
         embed_ent = collect_embed_entity_textures(embed_files)
-        size_bytes = write_duplicated_copy(base_html, served_html, session, embed_files, embed_tex, embed_meta, embed_ent)
+        embed_items = collect_embed_item_textures(embed_files)
+        size_bytes = write_duplicated_copy(
+            base_html, served_html, session, embed_files, embed_tex, embed_meta, embed_ent, embed_items
+        )
         print(
             f"Created standalone copy: tools/tester/{dup_name} "
-            f"({len(embed_files)} embedded files, {len(embed_tex)} block tex, {len(embed_ent)} entity/skin tex, {size_bytes/1024:.1f} KB)",
+            f"({len(embed_files)} embedded files, {len(embed_tex)} block tex, {len(embed_ent)} entity/skin tex, "
+            f"{len(embed_items)} item tex, {size_bytes/1024:.1f} KB)",
             flush=True,
         )
+        try:
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import reference_gate as _rg
+            for fk, ftxt in embed_files:
+                if fk == "anim/shots.json":
+                    is_ph, ph_desc = _rg._shot_is_uniform_placeholder(json.loads(ftxt))
+                    has_w = any(k.endswith("words.json") for k, _ in embed_files)
+                    if is_ph and not has_w:
+                        print(f"  WARNING: STUB shots.json ({ph_desc}) — preview timings & framing are approximate until CI TTS runs!", file=sys.stderr)
+        except Exception:
+            pass
         print(f"  Direct file URL: file://{served_html}", flush=True)
         if args.build_only:
             return 0

@@ -12,6 +12,7 @@
 
 ## 2. Mandatory Reading Map (Step 0 — Do NOT Skip!)
 0. **BEFORE writing ANY script or blocking ANY shot (enforced by `scripts/reference_gate.py` in `preflight.py` / `ship_check.py` / `ci_gate.py`):**
+   - Run **`python3 scripts/reference_gate.py --digest`** first *(single-screen real-data briefing from all 6 reference bundles — built for 200k-context & sub-30/40 AA models!)*
    - [docs/REFERENCE_BASELINE_CARD.md](docs/REFERENCE_BASELINE_CARD.md) *(45-second cheat-card distilling ALL 6 reference hits — treat as minimum floor!)*
    - [topics/in-this-town/reference/](topics/in-this-town/reference/README.md) *(MUST cite >= 2 real folders + borrowed craft lessons in `PLAN.md` -> `## 2. Reference Study Ledger`!)*
    - [MAKING_A_VIDEO_THAT_IS_NOT_BORING.md](topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/MAKING_A_VIDEO_THAT_IS_NOT_BORING.md) *(Film #4 handbook: 7-step verb plan, Level 3–4 acting, phone test, 5-beat handoffs, burst allowlist, 21 bug logs)*

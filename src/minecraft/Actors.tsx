@@ -39,32 +39,46 @@ export const blockObject = (b: CBlock, textures: LoadedWorld["textures"]): THREE
 
 type Prop = CompiledWorld["props"][number];
 const NONE: Prop[] = [];
+const propItemOpts = (p: Prop, lw: LoadedWorld) =>
+  p.spriteOverlay ? { overlay: lw.textures[p.spriteOverlay], tint: p.spriteOverlayTint } : undefined;
 /** a prop's object; items have their grip at the origin, blocks their bottom centre. unit = world units per block */
-const propObject = (p: Prop, lw: LoadedWorld, unit: number, held: boolean, hand = 0.85): THREE.Object3D | null => {
+const propObject = (
+  p: Prop,
+  lw: LoadedWorld,
+  unit: number,
+  held: boolean,
+  hand = 0.85,
+  grip?: [number, number],
+  emissive?: number,
+): THREE.Object3D | null => {
   const s = p.scale ?? 1;
-  if (p.sprite) return itemMesh(lw.textures[p.sprite], unit * s * (held ? hand : 0.5), held ? [-6, 2] : [0, 8]);
+  if (p.sprite) {
+    const base = propItemOpts(p, lw);
+    const opts = emissive ? { ...base, emissive } : base;
+    return itemMesh(lw.textures[p.sprite], unit * s * (held ? hand : 0.5), grip ?? (held ? [-6, 2] : [0, 8]), opts);
+  }
   if (p.model) { const g = blockObject(p.model, lw.textures); g.scale.setScalar(unit * s * (held ? 0.4 : 1)); return g; }
   return null;
 };
 
 /** tools held by the handle (blade forward and up), at the game's third-person size */
 const TOOL = /(pickaxe|_axe|sword|shovel|_hoe|stick|rod|bow|trident|mace)$/;
-/** a prop in a humanoid mob's right hand, sized like the game's third-person hold: tools 0.85 of a block, flat items
- *  0.55, a bucket 0.55 hanging from its handle, a torch 0.85 standing up, blocks 0.3 (the game: 0.375, read too big
- *  at eye level) */
+/** a prop in a humanoid mob's right hand: tools 0.85 of a block, flat items 0.82 upright bottom-centre with a
+ *  slight emissive lift, a bucket 0.55 hanging from its handle, a torch 0.85 standing up, blocks 0.3 */
 const heldObject = (p: Prop, lw: LoadedWorld): { obj: THREE.Object3D | null; grip: HeldGrip } => {
   const s = p.scale ?? 1, name = p.item ?? p.sprite ?? "";
   if (p.sprite) {
-    if (/(bucket|lantern)$/.test(name)) return { obj: itemMesh(lw.textures[p.sprite], 16 * s * 0.55, [0, 14]), grip: "hang" };
+    const opts = propItemOpts(p, lw);
+    if (/(bucket|lantern)$/.test(name)) return { obj: itemMesh(lw.textures[p.sprite], 16 * s * 0.55, [0, 14], opts), grip: "hang" };
     if (/torch$/.test(name)) {
       // a torch stands UP in the fist, flame on top, kept upright in the world (the "hang" grip), held by the lower
       // stick just in front of the forearm so it never cuts through the arm
-      const o = itemMesh(lw.textures[p.sprite], 16 * s * 0.85, [0, 3]);
+      const o = itemMesh(lw.textures[p.sprite], 16 * s * 0.85, [0, 3], opts);
       o.children[0].position.z = 3.2;
       return { obj: o, grip: "hang" };
     }
-    if (TOOL.test(name)) return { obj: itemMesh(lw.textures[p.sprite], 16 * s * 0.85, [-6, 2]), grip: "tool" };
-    return { obj: itemMesh(lw.textures[p.sprite], 16 * s * 0.55, [-6, 2]), grip: "item" };
+    if (TOOL.test(name)) return { obj: itemMesh(lw.textures[p.sprite], 16 * s * 0.85, [-6, 2], opts), grip: "tool" };
+    return { obj: itemMesh(lw.textures[p.sprite], 16 * s * 0.82, [0, 0], { ...opts, emissive: 0.18 }), grip: "item" };
   }
   if (p.model) {
     // bottom centre at the origin -> centred on the grip point below the fist
@@ -256,7 +270,14 @@ const MobActor: React.FC<{ m: CompiledWorld["mobs"][number]; lw: LoadedWorld; ag
   // humanoids: every prop the mob holds over the shot, built once (switched by the cue); villagers hold things
   // smaller, tucked in their crossed arms
   const humanoid = model?.rig === "humanoid";
-  const heldObjs = useMemo(() => new Map(held.map((p) => [p.id, humanoid ? heldObject(p, lw) : { obj: propObject(p, lw, 16, true, m.mob === "villager" ? 0.55 : 0.85), grip: "tool" as HeldGrip }])), [held, lw, m.mob, humanoid]);
+  const villagerRig = model?.rig === "villager";
+  const heldObjs = useMemo(() => new Map(held.map((p) => {
+    if (humanoid) return [p.id, heldObject(p, lw)] as const;
+    const name = p.item ?? p.sprite ?? "";
+    const flatVillager = villagerRig && !!p.sprite && !TOOL.test(name);
+    const scale = m.mob === "villager" ? 0.55 : flatVillager ? 0.82 : 0.85;
+    return [p.id, { obj: propObject(p, lw, 16, true, scale, flatVillager ? [0, 0] : undefined, flatVillager ? 0.18 : undefined), grip: "tool" as HeldGrip }] as const;
+  })), [held, lw, m.mob, humanoid, villagerRig]);
   const heldId = cue?.held !== undefined ? cue.held : held[0]?.id ?? null;
   const cur0 = heldId ? heldObjs.get(heldId) : undefined;
   // itw-02: a place act's block in the hand (from the wind-up to the contact)

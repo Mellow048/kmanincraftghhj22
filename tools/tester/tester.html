@@ -1668,9 +1668,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             items: resolveFX(r.items),
             tethers: resolveFX(r.tethers),
             worldMarks: resolveFX(r.worldMarks),
+            texts: resolveFX(r.texts),
             bursts: resolveFX(r.bursts),
             glints: resolveFX(r.glints),
             pov: resolveFX(r.pov),
+            chatHud: r.chatHud || null,
+            endToast: r.endToast || null,
           };
           let c = env.cameras[0],
             gen = !rawCam.length && (!c || q.cam?.subject),
@@ -2470,9 +2473,90 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         let p = vec(a);
         return column(e, p.x, p.z).some((b) => b.containsPoint(p));
       }
+      // Real Minecraft item/block sprite loader (embedded data URI -> HTTP /mc-assets item->block fallback -> null)
+      const _itemMatCache = new Map();
+      function _cleanItemKey(name) {
+        return String(name || '')
+          .trim()
+          .toLowerCase()
+          .replace(/^(?:fx:|minecraft:|item\/|block\/)+/, '')
+          .replace(/\.png$/, '');
+      }
+      function _itemTexUrl(name) {
+        const clean = _cleanItemKey(name);
+        if (!clean || !/^[a-z0-9_]+$/.test(clean)) return null;
+        const pre = window.__PRELOADED_PROJECT__?.itemTextures || {};
+        if (pre[clean]) return pre[clean];
+        if (!/^https?:/.test(location.protocol)) return null;
+        return '/mc-assets/vanilla/1.21.10/textures/item/' + clean + '.png';
+      }
+      function _itemBlockTexUrl(name) {
+        const clean = _cleanItemKey(name);
+        if (!clean || !/^[a-z0-9_]+$/.test(clean) || !/^https?:/.test(location.protocol)) return null;
+        return '/mc-assets/vanilla/1.21.10/textures/block/' + clean + '.png';
+      }
+      function _loadItemSpriteMat(name) {
+        const clean = _cleanItemKey(name);
+        if (_itemMatCache.has(clean)) return _itemMatCache.get(clean);
+        const url = _itemTexUrl(clean);
+        if (!url) return null;
+        const isPotion = /^(?:splash_|lingering_)?potion$/.test(clean);
+        const ovUrl = isPotion ? _itemTexUrl('potion_overlay') : null;
+        if (isPotion && ovUrl) {
+          const cv = document.createElement('canvas');
+          cv.width = 16; cv.height = 16;
+          const tex = new T.CanvasTexture(cv);
+          tex.magFilter = tex.minFilter = T.NearestFilter;
+          tex.generateMipmaps = false;
+          tex.colorSpace = T.SRGBColorSpace;
+          const mat = new T.SpriteMaterial({ map: tex, transparent: true, alphaTest: 0.1 });
+          _itemMatCache.set(clean, mat);
+          const loadImg = (u) => new Promise((res) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
+          Promise.all([loadImg(ovUrl), loadImg(url)]).then(([ovIm, baseIm]) => {
+            const g = cv.getContext('2d');
+            g.imageSmoothingEnabled = false;
+            g.clearRect(0, 0, 16, 16);
+            if (ovIm) {
+              const tmp = document.createElement('canvas');
+              tmp.width = 16; tmp.height = 16;
+              const tg = tmp.getContext('2d');
+              tg.imageSmoothingEnabled = false;
+              tg.drawImage(ovIm, 0, 0, 16, 16);
+              tg.globalCompositeOperation = 'multiply';
+              tg.fillStyle = '#b784ff';
+              tg.fillRect(0, 0, 16, 16);
+              tg.globalCompositeOperation = 'destination-in';
+              tg.drawImage(ovIm, 0, 0, 16, 16);
+              g.drawImage(tmp, 0, 0);
+            }
+            if (baseIm) g.drawImage(baseIm, 0, 0, 16, 16);
+            tex.needsUpdate = true;
+            dirty = true;
+          });
+          return mat;
+        }
+        const mat = new T.SpriteMaterial({ transparent: true, alphaTest: 0.1 });
+        const tl = new T.TextureLoader();
+        const applyTex = (u, onFail) => {
+          tl.load(
+            u,
+            (t) => {
+              mat.map = crisp(t);
+              mat.needsUpdate = true;
+              dirty = true;
+            },
+            undefined,
+            onFail || (() => {}),
+          );
+        };
+        const blkUrl = /^https?:/.test(url) ? _itemBlockTexUrl(clean) : null;
+        applyTex(url, blkUrl ? () => applyTex(blkUrl) : undefined);
+        _itemMatCache.set(clean, mat);
+        return mat;
+      }
       // Procedural rigs: local +Z is forward; pivot at feet
       function propModel(g, d) {
-        let k = String(d.kind || 'box').toLowerCase(),
+        let k = String(d.kind || 'box').toLowerCase().replace(/^fx:/, ''),
           b = (...a) => box(g, ...a),
           dark = '#392937',
           gold = '#ffb732',
@@ -2509,7 +2593,19 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           b(0, 0.17, 0, 0.75, 0.34, 0.75, '#b46c41');
           b(0, 0.39, 0, 0.77, 0.11, 0.77, '#fff6e0');
           for (let x of [-0.22, 0, 0.22]) b(x, 0.47, 0, 0.09, 0.05, 0.1, '#d22b39');
-        } else b(0, 0.5, 0, 1, 1, 1, c || gold);
+        } else {
+          const spMat = _loadItemSpriteMat(k);
+          if (spMat) {
+            const sp = new T.Sprite(spMat);
+            // Shared across shots in _itemMatCache — NEVER dispose inside buildShotFX!
+            sp.userData.sharedItemMat = true;
+            sp.center.set(0.5, d.held ? 0.14 : 0.0);
+            sp.scale.set(1, 1, 1);
+            g.add(sp);
+          } else {
+            b(0, 0.5, 0, 1, 1, 1, c || gold);
+          }
+        }
         if (valid(d.size)) g.scale.fromArray(d.size);
         else if (Number.isFinite(d.size)) g.scale.setScalar(d.size);
       }
@@ -2593,16 +2689,23 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           const sk = String(d.skin).replace(/\.png$/i, '');
           return { keys: ['entity/player/' + sk], collar: null };
         }
+        const ov = Array.isArray(d.overlays)
+          ? d.overlays.map((o) => {
+              const s = String(o).replace(/\.png$/i, '').replace(/^\/+/, '');
+              if (s.startsWith('entity/')) return s;
+              if (mob === 'villager') return 'entity/villager/' + s;
+              return mob ? 'entity/' + mob + '/' + s : 'entity/' + s;
+            })
+          : [];
         if (mob === 'villager') {
-          const ov = Array.isArray(d.overlays) ? d.overlays.map((o) => 'entity/villager/' + String(o).replace(/\.png$/i, '')) : [];
           return { keys: ['entity/villager/villager', ...ov], collar: null };
         }
         if (mob === 'wolf' || mob === 'dog') {
           // Use wolf_tame directly (WOLF model has no separate mane box for wolf_collar UV 21..50,0..7)
-          return { keys: ['entity/wolf/wolf_tame'], collar: null };
+          return { keys: ['entity/wolf/wolf_tame', ...ov], collar: null };
         }
         const mapped = window.__MC_RIGS__?.MOB_TEX_MAP?.[mob];
-        return { keys: [mapped || model.defaultTexture], collar: null };
+        return { keys: [mapped || model.defaultTexture, ...ov], collar: null };
       }
       function rig(d) {
         const MR = window.__MC_RIGS__;
@@ -2617,14 +2720,30 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               const skinTex = _loadStackedEntityTex(keys, collar, model.tex[0], model.tex[1]);
               if (skinTex) {
                 const mc = MR.buildMcMob(model, [skinTex], []);
-                const ra = mc.parts.get('right_arm');
                 const nodes = Object.fromEntries(mc.parts.entries());
-                if (ra && !nodes.itemAnchor) {
-                  const anc = group(ra, -1, 10, 0);
-                  anc.name = 'itemAnchor';
-                  anc.scale.setScalar(16);
-                  anc.rotation.x = Math.PI;
-                  nodes.itemAnchor = anc;
+                if (!nodes.itemAnchor) {
+                  // Match HOLD table in src/minecraft/mobs/Mob.tsx (villager/witch arms, iron_golem hand, quadruped mouth, etc.)
+                  const isGolem = mobName === 'iron_golem' || String(model.defaultTexture || '').startsWith('entity/iron_golem');
+                  const holdMap = {
+                    humanoid: ['right_arm', isGolem ? [0, 26.5, -3.6] : [-1, 10, -2.5]],
+                    villager: ['arms', [0, 3.5, -6.2]],
+                    illager: ['right_arm', [-1, 10, -2.5]],
+                    quadruped: ['head', [0, 3, -7]],
+                    horse: ['head_parts', [0, -2, -10]],
+                    creeper: ['head', [0, -1.5, -5.8]],
+                    ravager: ['mouth', [0, 1, -15]],
+                    vex: ['right_arm', [0, 3.5, 0]],
+                    bat: ['body', [0, 5.2, -1.2]],
+                  };
+                  const spec = holdMap[model.rig] || (mc.parts.has('right_arm') ? ['right_arm', [-1, 10, -2.5]] : null);
+                  const host = spec ? mc.parts.get(spec[0]) : null;
+                  if (host) {
+                    const anc = group(host, spec[1][0], spec[1][1], spec[1][2]);
+                    anc.name = 'itemAnchor';
+                    anc.scale.setScalar(16);
+                    anc.rotation.x = Math.PI;
+                    nodes.itemAnchor = anc;
+                  }
                 }
                 return {
                   root: mc.root,
@@ -2821,7 +2940,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           const item = s.held[d.id]?.filter((a) => a.f <= f).at(-1)?.item;
           if (j.itemAnchor && item !== r.item) {
             j.itemAnchor.clear();
-            if (item) propModel(j.itemAnchor, { kind: item, size: 0.65 });
+            if (item) propModel(j.itemAnchor, { kind: item, size: 0.62, held: true });
             r.item = item;
           }
           return;
@@ -3054,39 +3173,97 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         let item = s.held[d.id]?.filter((a) => a.f <= f).at(-1)?.item;
         if (j.itemAnchor && item !== r.item) {
           j.itemAnchor.clear();
-          if (item) propModel(j.itemAnchor, { kind: item, size: 0.74 });
+          if (item) propModel(j.itemAnchor, { kind: item, size: 0.68, held: true });
           r.item = item;
         }
       }
-      function cameraState(s, f, states) {
-        let o = sample(s.cam, f),
-          a = states[s.subject] || vals(states)[0],
-          d = s.actors[s.subject] || vals(s.actors)[0];
-        if (s.gen && !a) {
-          let c = s.env.build.center;
-          return {
-            pos: arr(c.clone().addScaledVector(new T.Vector3(0.33, 0.54, 1), s.env.build.radius * 3.65)),
-            look: arr(c),
-            fov: 50,
-          };
+      function _resolveGenSubject(s, states) {
+        const subj = s.subject;
+        if (subj && typeof subj === 'object' && valid(subj.at)) {
+          return { p: subj.at, h: 1.8, span: 1.0, facing: 0 };
         }
+        if (typeof subj === 'string') {
+          if (states[subj]) {
+            return { p: states[subj].at, h: s.actors[subj]?.h || 1.8, span: 0, facing: states[subj].facing || 0 };
+          }
+          if (subj.startsWith('face:') && states[subj.slice(5)]) {
+            const id = subj.slice(5);
+            return { p: states[id].at, h: s.actors[id]?.h || 1.8, span: 0, facing: states[id].facing || 0 };
+          }
+          if (subj.startsWith('two:') || subj.startsWith('group:')) {
+            const ids = subj.split(':', 2)[1].split(',').map((x) => x.trim()).filter((id) => states[id]);
+            if (ids.length) {
+              let sx = 0, sy = 0, sz = 0, maxH = 1.8;
+              let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+              for (const id of ids) {
+                const pt = states[id].at || zero;
+                sx += pt[0]; sy += pt[1]; sz += pt[2];
+                minX = Math.min(minX, pt[0]); maxX = Math.max(maxX, pt[0]);
+                minZ = Math.min(minZ, pt[2]); maxZ = Math.max(maxZ, pt[2]);
+                maxH = Math.max(maxH, s.actors[id]?.h || 1.8);
+              }
+              const n = ids.length;
+              return { p: [sx / n, sy / n, sz / n], h: maxH, span: Math.hypot(maxX - minX, maxZ - minZ), facing: states[ids[0]].facing || 0 };
+            }
+          }
+        }
+        const firstId = Object.keys(states)[0];
+        if (!firstId) return null;
+        return { p: states[firstId].at, h: s.actors[firstId]?.h || 1.8, span: 0, facing: states[firstId].facing || 0 };
+      }
+      function cameraState(s, f, states) {
+        let o = sample(s.cam, f);
         if (s.gen) {
-          let p = a?.at || arr(s.env.build.center),
-            h = d?.h || s.env.build.radius,
-            off = {
-              wide: [1, 1, 3.3],
-              medium: [0.4, 0.8, 1.9],
-              closeup: [0.12, 0.87, 0.84],
-              three_quarter: [1.2, 0.9, 1.55],
-              over_shoulder: [0.32, 0.92, -0.52],
-              pov: [0, 0.85, 0.15],
-            }[s.type] || [0.4, 0.85, 2],
-            z = ['pov', 'over_shoulder'].includes(s.type) ? 2 : 0;
-          o = {
-            pos: p.map((v, i) => v + off[i] * h),
-            look: [p[0], p[1] + h * (s.type === 'wide' ? 0.5 : 0.78), p[2] + z],
-            fov: 50,
+          const rs = _resolveGenSubject(s, states);
+          if (!rs) {
+            let c = s.env.build.center;
+            return {
+              pos: arr(c.clone().addScaledVector(new T.Vector3(0.33, 0.54, 1), s.env.build.radius * 3.65)),
+              look: arr(c),
+              fov: 50,
+            };
+          }
+          const p = rs.p || arr(s.env.build.center),
+            h = rs.h || 1.8,
+            hRef = Math.min(2.15, Math.max(1.2, h)),
+            sp = Math.min(4.5, rs.span || 0),
+            // Add span cleanly in meters instead of double-multiplying by tall-mob height
+            distBoost = 1 + sp * 0.24;
+          const presets = {
+            wide: { off: [0.85, 0.92, 2.75], lookY: 0.52, fov: 56 },
+            establishing: { off: [0.95, 1.05, 3.05], lookY: 0.5, fov: 58 },
+            medium: { off: [0.42, 0.8, 1.85], lookY: 0.72, fov: 50 },
+            two_shot: { off: [0.22, 0.78, 2.15], lookY: 0.65, fov: 52 },
+            closeup: { off: [0.16, 0.88, 1.15], lookY: 0.82, fov: 44 },
+            face_closeup: { off: [0.14, 0.9, 1.05], lookY: 0.84, fov: 42 },
+            reaction_closeup: { off: [-0.22, 0.88, 1.12], lookY: 0.82, fov: 44 },
+            ecu_eye: { off: [0.06, 0.9, 0.72], lookY: 0.87, fov: 38 },
+            three_quarter: { off: [1.05, 0.82, 1.65], lookY: 0.66, fov: 52 },
+            low_angle: { off: [0.5, 0.25, 1.75], lookY: 0.72, fov: 54 },
+            hero: { off: [-0.6, 0.34, 1.8], lookY: 0.7, fov: 52 },
+            high_angle: { off: [0.65, 1.55, 1.9], lookY: 0.45, fov: 54 },
+            over_shoulder: { off: [0.48, 0.94, -1.1], lookY: 0.72, lookZ: 1.6, fov: 52, actorSpace: true },
+            follow_rear: { off: [0.35, 1.02, -1.9], lookY: 0.68, lookZ: 1.5, fov: 54, actorSpace: true },
+            pov: { off: [0, 0.86, 0.12], lookY: 0.84, lookZ: 2.2, fov: 58, actorSpace: true },
           };
+          const pr = presets[s.type] || presets.medium;
+          if (pr.actorSpace) {
+            const yaw = (rs.facing || 0) * rad;
+            const sn = Math.sin(yaw), cs = Math.cos(yaw);
+            const ox = pr.off[0] * hRef, oy = pr.off[1] * h, oz = pr.off[2] * hRef;
+            const lz = pr.lookZ || 0;
+            o = {
+              pos: [p[0] + oz * sn + ox * cs, p[1] + oy, p[2] + oz * cs - ox * sn],
+              look: [p[0] + lz * sn, p[1] + h * pr.lookY, p[2] + lz * cs],
+              fov: pr.fov,
+            };
+          } else {
+            o = {
+              pos: [p[0] + pr.off[0] * hRef * distBoost, p[1] + pr.off[1] * h, p[2] + pr.off[2] * hRef * distBoost],
+              look: [p[0], p[1] + h * pr.lookY, p[2] + (pr.lookZ || 0)],
+              fov: pr.fov,
+            };
+          }
         }
         for (let x of s.shake)
           if (f >= x.f && f < x.f + x.len) {
@@ -4130,10 +4307,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             if (lidPivot) lidPivot.rotation.x = -clamp(rec.open ?? 0, 0, 1) * Math.PI * 0.44;
           }
         }
-        // Update 2D overlays inside 9:16 Film frame (cached so images never flicker at 60fps!)
+        // Update 2D overlays + chatHud + endToast inside 9:16 Film frame (cached so images never flicker at 60fps!)
         const ovBox = $('overlay2d');
         if (ovBox) {
-          const nextHtml = edState.overlays2D
+          const customHtml = edState.overlays2D
             .filter((o) => !hidden.has(o.id) && frame >= (o.startFrame ?? 0) && frame <= (o.endFrame ?? 999999))
             .map((o) => {
               const sel = o.id === selected ? 'outline:2px solid #ffb342;' : '';
@@ -4143,6 +4320,15 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               return `<div style="position:absolute;left:${o.x}%;top:${o.y}%;font-size:${(o.size || 22) * (filmRect.h / 640)}px;color:${esc(o.color || '#fff')};background:${esc(o.bg || 'transparent')};opacity:${o.opacity ?? 1};padding:2px 8px;border-radius:4px;font-weight:800;text-shadow:0 2px 4px #000;transform:translate(-50%,-50%) rotate(${o.rot || 0}deg);white-space:pre;${sel}">${esc(o.text || '')}</div>`;
             })
             .join('');
+          const chatLines = (S?.fx?.chatHud?.lines || []).filter((ln) => ln && L >= Number(ln.f ?? 0) && L <= Number(ln.until ?? ln.to ?? 99999));
+          const chatHtml = chatLines.length
+            ? `<div style="position:absolute;left:4%;right:4%;bottom:23%;display:flex;flex-direction:column;gap:2px;pointer-events:none">${chatLines.map((ln) => `<div style="background:rgba(0,0,0,0.58);color:#fff;font-family:monospace;font-size:${Math.max(10, Math.round(13 * (filmRect.h / 640)))}px;padding:3px 6px;border-radius:2px;text-shadow:1px 1px 0 #000"><b style="color:${esc(ln.senderColor || '#fde047')}">&lt;${esc(ln.sender || 'Chat')}&gt;</b> ${esc(ln.text || '')}</div>`).join('')}</div>`
+            : '';
+          const toast = S?.fx?.endToast;
+          const toastHtml = toast && L >= Number(toast.f ?? 0) && L <= Number(toast.until ?? toast.to ?? 99999)
+            ? `<div style="position:absolute;left:50%;top:11%;transform:translateX(-50%);background:#202026;border:2px solid #facc15;color:#facc15;font-family:monospace;font-weight:800;font-size:${Math.max(12, Math.round(16 * (filmRect.h / 640)))}px;padding:5px 14px;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.6);white-space:nowrap;pointer-events:none">${esc(toast.text || 'Subscribe!')}</div>`
+            : '';
+          const nextHtml = customHtml + chatHtml + toastHtml;
           if (nextHtml !== _lastOv2DHtml) {
             ovBox.innerHTML = nextHtml;
             _lastOv2DHtml = nextHtml;
@@ -4194,7 +4380,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       let shadowMat = new T.MeshBasicMaterial({ color: 0x170f28, transparent: true, opacity: 0.36, depthWrite: false }),
         shadowGeo = new T.CircleGeometry(1, 12),
         fxGroup = new T.Group(),
-        fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], bursts: [], glints: [] };
+        fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], texts: [], bursts: [], glints: [] };
       sceneRoot.parent?.add?.(fxGroup);
       function chestModel() {
         const MR = window.__MC_RIGS__;
@@ -4280,14 +4466,15 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       }
       function buildShotFX(s) {
         fxGroup.traverse((obj) => {
-          if (obj.isSprite && obj.material) {
+          if (obj.userData?.sharedItemMat) return;
+          if ((obj.isSprite || obj.userData?.isSignText) && obj.material) {
             obj.material.map?.dispose?.();
             obj.material.dispose?.();
           }
         });
         fxGroup.clear();
         sceneRoot.add(fxGroup);
-        fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], bursts: [], glints: [] };
+        fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], texts: [], bursts: [], glints: [] };
         const fx = s.fx || {};
         const CHEST_ROT = window.__MC_RIGS__?.CHEST_ROT || { south: 0, north: 180, east: 270, west: 90 };
         for (const c of fx.chests || []) {
@@ -4328,6 +4515,48 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           sp.renderOrder = 20;
           fxGroup.add(sp);
           fxState.marks.push({ spec: mk, sprite: sp, baseScale: sc });
+        }
+        for (const tx of fx.texts || []) {
+          const label = String(tx.text || '').trim();
+          if (!label) continue;
+          const lines = label.split(/\r?\n/);
+          const cv = document.createElement('canvas');
+          cv.width = 512; cv.height = Math.max(160, 88 * lines.length + 56);
+          const p = cv.getContext('2d');
+          p.fillStyle = 'rgba(18, 18, 24, 0.72)';
+          p.fillRect(0, 12, cv.width, cv.height - 24);
+          p.strokeStyle = tx.color || '#ffffff';
+          p.lineWidth = 6;
+          p.strokeRect(4, 16, cv.width - 8, cv.height - 32);
+          const fontPx = lines.length > 1 ? 64 : 92;
+          p.font = `bold ${fontPx}px monospace`;
+          p.textAlign = 'center';
+          p.textBaseline = 'middle';
+          p.lineWidth = lines.length > 1 ? 8 : 10;
+          p.strokeStyle = '#111116';
+          p.fillStyle = tx.color || '#ffffff';
+          lines.forEach((lnText, li) => {
+            const cy = (cv.height / 2) + (li - (lines.length - 1) / 2) * (fontPx * 1.15);
+            p.strokeText(lnText, cv.width / 2, cy);
+            p.fillText(lnText, cv.width / 2, cy);
+          });
+          const tex = new T.CanvasTexture(cv);
+          tex.colorSpace = T.SRGBColorSpace;
+          const sc = Number(tx.scale ?? 1);
+          const mat = new T.MeshBasicMaterial({ map: tex, transparent: true, side: T.DoubleSide });
+          const mesh = new T.Mesh(new T.PlaneGeometry(1.9 * sc, 0.6 * (cv.height / 160) * sc), mat);
+          mesh.userData.isSignText = true;
+          const at = tx.at || [0, 2, 0];
+          const face = tx.face || '+z';
+          const eps = 0.04;
+          mesh.position.set(
+            at[0] + (face === '+x' ? eps : face === '-x' ? -eps : 0),
+            at[1],
+            at[2] + (face === '+z' ? eps : face === '-z' ? -eps : 0),
+          );
+          mesh.rotation.y = face === '-z' ? Math.PI : face === '+x' ? Math.PI / 2 : face === '-x' ? -Math.PI / 2 : 0;
+          fxGroup.add(mesh);
+          fxState.texts.push({ spec: tx, mesh });
         }
         for (const br of fx.bursts || []) {
           const n = Math.min(24, br.n || 12);
@@ -4381,15 +4610,16 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               mix(land[1], target.y + 1.0, u) + (pk.height || 0.7) * 4 * u * (1 - u),
               mix(land[2], target.z, u),
             );
-          } else if (sp.toss && f >= f0 && f < f0 + 12) {
-            const u = clamp((f - f0) / 12, 0, 1);
+          } else if ((sp.toss || sp.dur) && f >= f0 && f < f0 + Math.max(1, Number(sp.dur ?? 12))) {
+            const dur = Math.max(1, Number(sp.dur ?? 12)),
+              u = clamp((f - f0) / dur, 0, 1);
             it.root.visible = true;
             it.root.position.set(
               mix(from[0], land[0], u),
               mix(from[1], land[1], u) + 0.65 * 4 * u * (1 - u),
               mix(from[2], land[2], u),
             );
-          } else if (sp.toss && f < f0) {
+          } else if ((sp.toss || sp.dur) && f < f0) {
             it.root.visible = false;
           } else {
             it.root.visible = true;
@@ -4427,6 +4657,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             mk.sprite.position.y = (mk.spec.at?.[1] ?? 2) + bob;
             mk.sprite.scale.setScalar(mk.baseScale * (0.4 + 0.6 * pop));
           }
+        }
+        for (const tx of fxState.texts) {
+          const f0 = Number(tx.spec.appear ?? tx.spec.from ?? 0),
+            f1 = Number(tx.spec.until ?? tx.spec.to ?? 99999);
+          tx.mesh.visible = f >= f0 && f <= f1;
         }
         for (const br of fxState.bursts) {
           const age = (f - Number(br.spec.f ?? 0)) / P.fps;

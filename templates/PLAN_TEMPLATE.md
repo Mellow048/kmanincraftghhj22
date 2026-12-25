@@ -1,38 +1,38 @@
 # Episode Plan — {{TITLE}}
 
-> **Keep this file open & filled BEFORE coding.** `scripts/reference_gate.py` (inside `preflight.py`, `ship_check.py`, `ci_gate.py`) **blocks** unfilled placeholders, missing reference study, fake box-prop mobs, creeper arms, unbuilt wearables, single-zone reskins (`square-day/night/dawn`), and Level-0 prose.
-> Read [`docs/REFERENCE_BASELINE_CARD.md`](../../docs/REFERENCE_BASELINE_CARD.md) first (45s).
+> **Keep this file open & filled BEFORE coding.** `scripts/reference_gate.py` (inside `preflight.py`, `ship_check.py`, `ci_gate.py`) **blocks** unfilled placeholders, unverified reference citations, cloned reference plots/hooks/CTAs, lied-about zone counts/handoffs/silence/bursts, fake box-prop mobs, creeper arms, unbuilt wearables, single-zone reskins (`square-day/night/dawn`), zone camping (>6 shots), wide->wide cuts, reach>2.6m, crack-level cheats, held-item morphs, items inside solid blocks, un-animated verbs, and Level-0 prose.
+> **FIRST COMMAND (45s, fits 200k ctx):** `python3 scripts/reference_gate.py --digest` (and open [`docs/REFERENCE_BASELINE_CARD.md`](../../docs/REFERENCE_BASELINE_CARD.md)).
 
 ## 1. Story Snapshot (fill BEFORE coding!)
 - **Slug / Topic:** `{{SLUG}}` / `{{TOPIC}}`
-- **One-line premise:** (concrete character + visible Minecraft obstacle — readable on mute!)
-- **Frame-0 hook (0-3s):** (what a 9-year-old can draw with zero text)
+- **One-line premise:** (concrete character + visible Minecraft obstacle — readable on mute; original, NOT a reskin of a reference!)
+- **Frame-0 hook (0-3s):** (what a 9-year-old can draw with zero text; contrast/question/paradox in line 1!)
 - **Costly causal act:** (what the hero risks on screen)
 - **Witness:** (who sees it on screen)
 - **Setup -> Payoff (2+):**
   1. Early plant -> ending payoff
   2. Early plant -> ending payoff
-- **Cast & scenes (>= 2 DISTINCT base zones — `-day/-night/-dawn` reskins = 1 zone!):** (only real rigs from `src/minecraft/mobs/models.ts`; unique skins; new zone/place ~every 8s)
+- **Cast & scenes (>= 2 DISTINCT base zones — `-day/-night/-dawn` reskins = 1 zone! Count honestly!):** (only real rigs from `src/minecraft/mobs/models.ts`; unique skins; <= 6 consecutive shots per set variant)
 
-## 2. Reference Study Ledger (MANDATORY — read `topics/in-this-town/reference/`!)
-Cite **>= 2 real folders** from `topics/in-this-town/reference/` + concrete craft lesson borrowed (never copy plot!):
-- [ ] `topics/in-this-town/reference/<folder-1>/`: (name 2+ folders and state the exact pacing, hook, prop, camera, or payoff craft borrowed + how your short is original)
-- [ ] `topics/in-this-town/reference/<folder-2>/`: (second real folder + exact craft mechanic applied here)
+## 2. Reference Study Ledger (MANDATORY — verified against real files on disk!)
+Run `python3 scripts/reference_gate.py --digest` and cite **>= 2 real folders** with a **real file name or measured metric** from inside each folder + how your ORIGINAL beat uses the craft (NEVER clone plot/title/hook/CTA!):
+- [ ] `topics/in-this-town/reference/<folder-1>/` (`<real-file-in-folder>`): (name 2+ folders, cite real file/metric/rule from inside the folder, and state how your original beat uses it)
+- [ ] `topics/in-this-town/reference/<folder-2>/` (`<real-file-in-folder>`): (second real folder + real file/metric/rule + original beat where it applies)
 
-## 3. 6-Point Baseline Scorecard (>= 5/6 or rewrite yourself!)
+## 3. 6-Point Baseline Scorecard (>= 5/6 or rewrite yourself — MUST match actual files!)
 - [ ] Frame-0 mute-readable concrete paradox (0/1): `(score 0/1)`
 - [ ] Real vanilla Minecraft mechanic drives joke + climax (0/1): `(score 0/1)`
 - [ ] 3 physical escalating tries (no talking-head filler) (0/1): `(score 0/1)`
 - [ ] Bright opening + 1.5–3.5s beat pace + >= 2 distinct base zones (0/1): `(score 0/1)`
 - [ ] Costly causal act + visible witness on screen (0/1): `(score 0/1)`
-- [ ] Reframed callback + earned silence + 1.5–2.5s breathing end (0/1): `(score 0/1)`
+- [ ] Reframed callback + earned silence (`wait 0.7–2.0`) + 1.5–2.5s breathing end (0/1): `(score 0/1)`
 
-## 4. 7-Step Key-Verb Action Plan (Level 3–4 Only — No Level 0–2!)
-Decompose key verbs (`run`, `throw`, `handoff`, `hide`, `drop`, `trip`, `pour`) before coding (`MAKING_A_VIDEO_THAT_IS_NOT_BORING.md §4`):
-- `(verb -> prev state -> stimulus -> anticipation -> motion -> contact on word -> consequence -> persistent state)`
+## 4. 7-Step Key-Verb Action Plan (Level 3–4 Only — >= 3 shot-linked rows for 12+ cues!)
+Decompose every key verb (`run`, `throw`, `handoff`, `hide`, `drop`, `smelt`, `mine`, `place`, `flip`) with shot numbers matching `build_autokey.py` (`MAKING_A_VIDEO_THAT_IS_NOT_BORING.md §4`):
+- `(verb (NN): prev state -> stimulus -> anticipation -> motion -> contact on word -> consequence -> persistent state)`
 
-## 5. Burst Allowlist (Consequence Only — Zero Random Dust/Confetti!)
-- `none` *(or list `shot NN: <cause>` for every `raw.bursts` entry)*
+## 5. Burst Allowlist (Consequence Only — MUST match EVERY `raw.bursts` shot in autokey.json!)
+- `none` *(or list `- shot NN: <visible cause>` for every `raw.bursts` entry)*
 
 ## 6. Worker Queue (Use When Available — Never Stall!)
 First check (0 RPM): `export NIM_WORKER_SLOT=1` then `python3 scripts/nim_worker.py --status`

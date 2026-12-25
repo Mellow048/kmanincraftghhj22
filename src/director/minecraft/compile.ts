@@ -166,7 +166,18 @@ export const compileSet = (setRaw: unknown, m: McManifest, cfg: McConfig = loadM
       const it = items[p.item];
       if (!it) throw new Error(`prop "${p.id}": unknown item ${p.item}`);
       if (it.blockModel) out.model = blockModel(p.item, it.blockModel, 0, 0, `prop "${p.id}"`);
-      else if (it.layers?.length) { out.sprite = it.layers[0]; texKeys.add(it.layers[0]); }
+      else if (it.layers?.length) {
+        if (it.layers.length >= 2 && it.layers[0] === "item/potion_overlay") {
+          out.sprite = it.layers[1];
+          out.spriteOverlay = it.layers[0];
+          out.spriteOverlayTint = "#b784ff";
+          texKeys.add(it.layers[1]);
+          texKeys.add(it.layers[0]);
+        } else {
+          out.sprite = it.layers[0];
+          texKeys.add(it.layers[0]);
+        }
+      }
       else throw new Error(`prop "${p.id}": item ${p.item} has no sprite or block model (special renderer: not drawable)`);
     }
     return out;

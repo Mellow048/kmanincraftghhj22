@@ -39,13 +39,89 @@ export const itemGeometry = (img: HTMLImageElement | ImageBitmap): THREE.BufferG
   return geo;
 };
 
+/** default sRGB tint for layered weakness/splash potion liquid overlays */
+export const DEFAULT_POTION_TINT = "#b784ff";
+
+const compositeCache = new Map<string, THREE.Texture>();
+/** Composite a grayscale overlay mask (e.g. item/potion_overlay) tinted by `tint` beneath `baseTex`. */
+export const compositeItemTexture = (
+  baseTex: THREE.Texture,
+  overlayTex?: THREE.Texture | null,
+  tint?: string,
+): THREE.Texture => {
+  if (!overlayTex) return baseTex;
+  const baseImg = baseTex.image as CanvasImageSource | undefined;
+  const ovImg = overlayTex.image as CanvasImageSource | undefined;
+  const bw = (baseImg as { width?: number } | undefined)?.width ?? 0;
+  const bh = (baseImg as { height?: number } | undefined)?.height ?? 0;
+  const ow = (ovImg as { width?: number } | undefined)?.width ?? 0;
+  const oh = (ovImg as { height?: number } | undefined)?.height ?? 0;
+  if (!baseImg || !ovImg || bw <= 0 || bh <= 0 || ow <= 0 || oh <= 0) return baseTex;
+  const key = `${baseTex.uuid}|${overlayTex.uuid}|${tint ?? ""}`;
+  const hit = compositeCache.get(key);
+  if (hit) return hit;
+  const cv = document.createElement("canvas");
+  cv.width = bw; cv.height = bh;
+  const g = cv.getContext("2d");
+  if (!g) return baseTex;
+  g.imageSmoothingEnabled = false;
+  if (tint) {
+    const tmp = document.createElement("canvas");
+    tmp.width = bw; tmp.height = bh;
+    const tg = tmp.getContext("2d");
+    if (!tg) return baseTex;
+    tg.imageSmoothingEnabled = false;
+    tg.drawImage(ovImg, 0, 0, bw, bh);
+    tg.globalCompositeOperation = "multiply";
+    tg.fillStyle = tint;
+    tg.fillRect(0, 0, bw, bh);
+    tg.globalCompositeOperation = "destination-in";
+    tg.drawImage(ovImg, 0, 0, bw, bh);
+    g.drawImage(tmp, 0, 0);
+  } else {
+    g.drawImage(ovImg, 0, 0, bw, bh);
+  }
+  g.globalCompositeOperation = "source-over";
+  g.drawImage(baseImg, 0, 0, bw, bh);
+  const out = new THREE.CanvasTexture(cv);
+  out.magFilter = THREE.NearestFilter;
+  out.minFilter = THREE.NearestFilter;
+  out.generateMipmaps = false;
+  out.colorSpace = THREE.SRGBColorSpace;
+  compositeCache.set(key, out);
+  return out;
+};
+
+export type ItemMeshOptions = {
+  /** optional overlay mask texture (e.g. item/potion_overlay) composited under the sprite */
+  overlay?: THREE.Texture | null;
+  /** sRGB hex tint multiplied across `overlay` */
+  tint?: string;
+  /** optional emissive self-illumination lift (0..1) so hero items stay readable in night/fog shots */
+  emissive?: number;
+};
+
 /** the item as a group whose origin is `grip` (item pixel units: x from the centre, y up from the bottom), size in
  *  the parent's units per 16 px (1 = one block in the world; 16 inside a mob part, which is in pixels) */
-export const itemMesh = (tex: THREE.Texture, sizeBlocks: number, grip: [number, number] = [0, 0]): THREE.Group => {
-  const geo = itemGeometry(tex.image as HTMLImageElement).translate(-grip[0], -grip[1], 0);
-  const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide }));
+export const itemMesh = (
+  tex: THREE.Texture,
+  sizeBlocks: number,
+  grip: [number, number] = [0, 0],
+  opts?: ItemMeshOptions,
+): THREE.Group => {
+  const effTex = compositeItemTexture(tex, opts?.overlay, opts?.tint);
+  const geo = itemGeometry(effTex.image as HTMLImageElement).translate(-grip[0], -grip[1], 0);
+  const lift = opts?.emissive ?? 0;
+  const mat = new THREE.MeshLambertMaterial({
+    map: effTex,
+    alphaTest: 0.5,
+    side: THREE.DoubleSide,
+    ...(lift > 0 ? { emissive: new THREE.Color("#ffffff"), emissiveMap: effTex, emissiveIntensity: lift } : {}),
+  });
+  if (lift > 0) mat.userData.item = true;
+  const mesh = new THREE.Mesh(geo, mat);
   mesh.castShadow = true; mesh.receiveShadow = true;
-  mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+  mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: effTex, alphaTest: 0.5 });
   mesh.scale.setScalar(sizeBlocks / 16);
   const g = new THREE.Group();
   g.add(mesh);

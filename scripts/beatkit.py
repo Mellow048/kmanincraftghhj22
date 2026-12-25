@@ -864,6 +864,11 @@ def validate_film(film: BeatFilm) -> tuple[list[str], list[str]]:
                 errors.append(f"[01] HOOK_PRESET: '{beat.shot}' is not front-facing hook-safe ({sorted(HOOK_PRESETS)}).")
         if beat.pause > 0.43 and not beat.silence:
             warnings.append(f"[{bid}] pause={beat.pause:.2f}s > 0.43s without silence=True.")
+        if beat.silence and beat.pause < 0.7:
+            warnings.append(
+                f"[{bid}] silence=True has pause={beat.pause:.2f}s (< 0.70s). "
+                "Use pause=0.7–2.0 so earned silence matches reference_gate.py!"
+            )
         if kind == "react":
             rk = act.get("kind", "wave")
             if rk not in REACT_TO_ACT:
