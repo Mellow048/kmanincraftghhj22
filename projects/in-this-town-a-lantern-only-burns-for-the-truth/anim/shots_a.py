@@ -306,28 +306,31 @@ def add(sb):
         },
     )
 
-    # 08 — the hero catches the falling point
+    # 08 — the hero catches the falling point in his left hand (clear of his face)
     sb.add_shot(
         "08", set_name="home-dusk", cut=True, subject="hero", shot="medium", fov=46,
         figs={"hero": {
-            "at": [4.02, 0.0, 3.50], "facing": -22, "look": [4.1, 1.58, 6.0],
+            "at": [4.02, 0.0, 3.50], "facing": -22, "look": [4.4, 1.6, 6.0],
             "keys": [
-                {"f": 0, "at": [4.02, 0.0, 3.50], "facing": -22, "look": [3.86, 1.86, 4.50]},
-                {"f": "@caught", "at": [4.02, 0.0, 3.50], "facing": -22, "look": [3.84, 1.64, 4.36]},
-                {"f": "@caught+8", "at": [4.02, 0.0, 3.50], "facing": -22, "look": [3.82, 1.58, 4.28]},
-                {"f": "@caught+16", "at": [4.02, 0.0, 3.50], "facing": -22, "look": [3.92, 1.60, 4.45]},
-                {"f": "@caught+28", "at": [4.02, 0.0, 3.50], "facing": -22, "look": [4.12, 1.62, 5.3]},
-                {"f": "end", "at": [4.02, 0.0, 3.50], "facing": -22, "look": [4.15, 1.62, 6.0]},
+                {"f": 0, "at": [4.02, 0.0, 3.50], "facing": -22, "look": [4.30, 1.92, 4.35]},
+                {"f": "@caught-2", "at": [4.02, 0.0, 3.50], "facing": -22, "look": [4.48, 1.74, 4.32]},
+                {"f": "@caught", "at": [4.02, 0.0, 3.50], "facing": -22, "look": [4.66, 1.50, 4.45]},
+                {"f": "@caught+8", "at": [4.02, 0.0, 3.50], "facing": -22, "look": [4.66, 1.45, 4.40]},
+                {"f": "@caught+16", "at": [4.02, 0.0, 3.50], "facing": -22, "look": [4.40, 1.60, 5.0]},
+                {"f": "@caught+28", "at": [4.02, 0.0, 3.50], "facing": -22, "look": [4.42, 1.66, 5.6]},
+                {"f": "end", "at": [4.02, 0.0, 3.50], "facing": -22, "look": [4.40, 1.62, 6.0]},
             ],
         }},
         acts={
             "hero": [
                 {"kind": "talk", "f": 0, "len": 9999, "amt": 0},
                 {"kind": "kneel", "f": 0, "len": 9999},
-                {"kind": "pose", "f": 0, "len": 9999, "eout": 4,
-                 "joints": {"r_arm": [0.0, 0.0, 0.0], "r_elbow": -1.5}},
+                {"kind": "pose", "f": 0, "len": "@caught", "eout": 7,
+                 "joints": {"r_arm": [0.0, 0.0, 0.0], "r_elbow": -1.5,
+                            "l_arm": [0.0, 0.0, 0.0], "l_elbow": -1.5}},
                 {"kind": "pose", "f": "@caught+1", "len": 9999, "ein": 7,
-                 "joints": {"r_arm": [0.0, 0.0, 0.0], "r_elbow": -2.2}},
+                 "joints": {"r_arm": [0.0, 0.0, 0.0], "r_elbow": -1.5,
+                            "l_arm": [0.0, -0.9, 0.0], "l_elbow": -1.9}},
                 {"kind": "nod", "f": "@caught+34", "n": 2},
             ],
         },
@@ -341,18 +344,18 @@ def add(sb):
                 star_torn(),
                 lantern_static(LANTERN_STAND, lit=False),
                 cord_prop(),
-                star_point_big(path=[bkey(0, [3.84, 2.10, 4.02]),
-                                     bkey("@caught-2", [3.83, 1.70, 4.00], ease="linear"),
-                                     bkey("@caught", [3.79, 0.97, 3.96]),
-                                     bkey("@caught+8", [3.79, 1.23, 3.93], ease="inOut"),
-                                     bkey("end", [3.79, 1.23, 3.93])], k=1.5),
+                star_point_big(path=[bkey(0, [4.30, 2.15, 4.05]),
+                                     bkey("@caught-2", [4.55, 1.78, 3.85], ease="linear"),
+                                     bkey("@caught", [4.68, 0.99, 3.48]),
+                                     bkey("@caught+8", [4.67, 1.14, 3.42], ease="inOut"),
+                                     bkey("end", [4.67, 1.14, 3.42])], k=1.5),
             ],
             "rims": [
                 rim_fixed("hero", [4.1, 1.58, 5.4], color="#ffe0b0", i=1.05, reach=5.2, flicker=0.05),
                 rim_fixed("hero", [3.6, 1.62, 5.4], color="#cfe0ff", i=0.45, reach=5.2, flicker=0.03),
                 rim_fixed("hero", [3.55, 1.55, 4.75], color="#ffe9b0", i=0.6, reach=3.0, flicker=0.04),
             ],
-            "bursts": [dust("@caught", [3.78, 0.98, 3.96], colors=WARM, n=10, speed=1.2)],
+            "bursts": [dust("@caught", [4.67, 1.00, 3.46], colors=WARM, n=10, speed=1.2)],
         },
     )
 
@@ -510,10 +513,10 @@ def add(sb):
                 lantern_static(LANTERN_STAND, lit=False),
                 star_torn(),
                 cord_prop(),
-                smoke_prop([bkey(0, [4.52, 1.70, 2.58], hidden=True),
-                            bkey(2, [4.52, 1.70, 2.58], hidden=False),
-                            bkey("@curled", [4.50, 2.18, 2.56], ease="cubicOut"),
-                            bkey("end", [4.46, 2.62, 2.52])], scale=1.05),
+                smoke_prop([bkey(0, [4.52, 1.62, 2.58], hidden=True),
+                            bkey(2, [4.52, 1.62, 2.58], hidden=False),
+                            bkey("@curled", [4.50, 1.90, 2.56], ease="cubicOut"),
+                            bkey("end", [4.46, 2.12, 2.52])], scale=1.05),
             ],
             "rims": [
                 rim_fixed("hero", [4.25, 1.7, 4.6], color="#ffe0b0", i=1.05, reach=5.0, flicker=0.05),
