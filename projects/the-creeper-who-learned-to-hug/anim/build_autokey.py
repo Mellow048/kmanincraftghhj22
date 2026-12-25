@@ -588,8 +588,8 @@ def build_autokey(proj_dir=None):
     )
 
     # ======================================================================= 02 scarecrow
-    cam2 = [-0.42, 1.28, -6.35]
-    look2 = [7.381, 0.415, -7.15]
+    cam2 = [-0.4, 1.27, -5.25]
+    look2 = [5.5, 0.86, -7.15]
     sc2 = [4.5, 0.0, -7.5]
     cr2a, cr2b, cr2c = [5.8, 0.0, -6.62], [5.25, 0.0, -6.7], [5.0, 0.0, -6.72]
     f2a, f2b, f2c = VF(cr2a, cam2, sc2, 32), VF(cr2b, cam2, sc2, 32), VF(cr2c, cam2, sc2, 32)
@@ -609,9 +609,9 @@ def build_autokey(proj_dir=None):
                         act("bounce", 67, len=12), act("expr", 47, expr="sad", len=20)],
         },
         raw=raws(DAY_L, ["lead:creeper"], [
-                ck(0, [-0.47, 1.28, -6.35], look2, 38, "linear"),
-                ck(47, [-0.32, 1.28, -6.35], look2, 38, "linear"),
-                ck("end", [-0.24, 1.27, -6.35], look2, 38, "linear"),
+                ck(0, [-0.4, 1.27, -5.25], look2, 46, "linear"),
+                ck(47, [-0.3, 1.27, -5.2], look2, 46, "linear"),
+                ck("end", [-0.24, 1.26, -5.18], look2, 46, "linear"),
             ],
             blockProps=[
                 arms_rows("green", "reach", [(0, cr2a, f2a, False), (47, cr2b, f2b, False),
@@ -789,14 +789,14 @@ def build_autokey(proj_dir=None):
     hero7, cr7 = [-3.65, 0.0, -2.35], [-2.85, 0.0, -2.3]
     cf7 = VF(cr7, cam7, hero7, 26)
     add("07", D,
-        "the kid stitches a thick white quilted wool suit together on a wool counter, pulling the thread tight; the creeper watches",
+        "the kid stitches the thick white quilted wool suit on the creeper, pulling the thread tight as it settles onto him; the creeper watches, delighted",
         "two:hero,creeper", "two_shot",
         figs={
-            "hero": fig(hero7, cam7, [-3.05, 1.0, -1.55], max_az=28),
+            "hero": fig(hero7, cam7, [cr7[0], 1.05, cr7[2]], max_az=44),
             "creeper": fig(cr7, cam7, [hero7[0], 1.15, hero7[2]], facing=cf7),
         },
         acts={
-            "hero": [act("tap", "@sewed", target=[-3.05, 0.98, -1.55], len=14),
+            "hero": [act("tap", "@sewed", target=[cr7[0] - 0.15, 1.02, cr7[2] + 0.22], len=14),
                      act("palms", 28, len=14), act("expr", 41, expr="happy", len=12),
                      act("nod", "@tight", len=12)],
             "creeper": [act("nod", "@quilted", len=10), act("bounce", "@tight", len=10),
@@ -808,16 +808,23 @@ def build_autokey(proj_dir=None):
                 ck("end", [-3.25, 1.45, 1.86], look7, 45.5, "linear"),
             ],
             blockProps=[
+                suit_on_bp(cr7, cf7),
                 bp_arms("green", "down", cr7, cf7),
-                fuse_bp("dark", [(0, cr7, False), ("end", cr7, False)], suited=False, cf=cf7),
-                suit_counter_bp(at=(-3.05, 0.0, -1.55)),
+                fuse_bp("dark", [(0, cr7, False), ("end", cr7, False)], suited=True, cf=cf7),
+                prop([
+                    bx([0.42, 0.26, 0.34], [0, 0, 0], tex="block/white_wool", color=WOOL_WHITE),
+                    bx([0.44, 0.04, 0.36], [0, 0.26, 0], color=RED),
+                    bx([0.12, 0.12, 0.12], [-0.08, 0.30, 0.02], color=YELLOW),
+                    bx([0.10, 0.10, 0.10], [0.12, 0.30, -0.02], color="#7ec8e3"),
+                ], [pk(0, [-3.98, 0.0, -1.65], 12.0)], tags=["sewing-basket", "wool"]),
             ],
             bursts=[
-                burst("@sewed", [-3.05, 1.15, -1.55], ["#ffffff", "#c84b4b"], 10, 0.8, 0.06),
+                burst("@sewed", [-2.98, 1.12, -2.09], ["#ffffff", "#c84b4b"], 12, 0.8, 0.06),
+                burst("@tight", [-2.98, 1.12, -2.09], ["#ffffff", "#c84b4b", "#ffd84d"], 8, 0.7, 0.06),
             ],
         ),
         compose={"see": [see_id("hero"), see_id("creeper"),
-                         see_pt([-3.05, 0.9, -1.5], "suit")]},
+                         see_pt([-2.98, 1.0, -2.09], "suit")]},
     )
 
     # ======================================================================= 08 held breath
@@ -926,7 +933,7 @@ def build_autokey(proj_dir=None):
             "creeper": fig(cr11, cam11, [may11[0], 1.25, may11[2]], facing=cf11),
         },
         acts={
-            "mayor": [act("expr", 39, expr="happy", len=26), act("nod", 53, len=14)],
+            "mayor": [act("expr", 39, expr="happy", len=70), act("nod", 53, len=14)],
             "creeper": [act("nod", 39, len=10), act("bounce", 53, len=10),
                         act("expr", 53, expr="happy", len=9)],
         },
@@ -1036,10 +1043,10 @@ def build_autokey(proj_dir=None):
     )
 
     # ======================================================================= 14 hissing standoff
-    cam14 = [-15.4, 1.25, 1.1]
-    look14 = [-15.307, 0.617, -3.55]
-    hero14, cr14, wolf14 = [-14.98, 0.0, -4.0], [-15.5, 0.0, -3.55], [-16.02, 0.0, -2.95]
-    fh14, fcr14, fw14 = 34.7, 28.8, -38.7
+    cam14 = [-15.5, 1.18, 1.15]
+    look14 = [-15.28, 0.72, -3.6]
+    hero14, cr14, wolf14 = [-15.04, 0.0, -2.45], [-15.64, 0.0, -4.0], [-16.08, 0.0, -2.95]
+    fh14, fcr14, fw14 = 41.3, -21.2, -38.1
     add("14", N,
         "low in the alley: the kid drops into a crouch; the suited creeper hisses with its arms out; behind it the grey wolf stalks in and growls",
         "hero", "medium",
@@ -1058,8 +1065,8 @@ def build_autokey(proj_dir=None):
                      act("headShake", 54, len=10)],
         },
         raw=raws(NIGHT_L, ["lead:hero"], [
-                ck(0, cam14, look14, 54, "linear"),
-                ck("end", [-15.4, 1.25, 1.17], look14, 54, "linear"),
+                ck(0, cam14, look14, 56, "linear"),
+                ck("end", [-15.49, 1.18, 1.05], look14, 56, "linear"),
             ],
             blockProps=[
                 suit_on_bp(cr14, fcr14),
