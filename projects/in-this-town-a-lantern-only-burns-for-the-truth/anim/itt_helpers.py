@@ -245,8 +245,9 @@ def cord_prop(at=None, h=0.32, color="#3b2a1a"):
     return bprop([bx([0.03, h, 0.03], [0, 0, 0], color=color)], [bkey(0, at)], tags=["cord"], shadow=False)
 
 
-def shutter_prop():
-    return bprop(SHUTTER_BOXES, [
+def shutter_prop(scale=1.0):
+    boxes = scale_boxes(SHUTTER_BOXES, scale) if scale != 1.0 else SHUTTER_BOXES
+    return bprop(boxes, [
         bkey(0, SHUTTER_HINGE, facing=-22),
         bkey("@banged-4", SHUTTER_HINGE, facing=-22),
         bkey("@banged+2", SHUTTER_HINGE, facing=-74, ease="expoOut"),
