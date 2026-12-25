@@ -3,7 +3,7 @@
 ## 1. Premise, Hook & Loop
 - **Premise:** Leo digs a 2-block-wide water moat around his house while villagers laugh and assume he's just crazy fast at rebuilding — until a pack of creepers sneaks past the blind sleeping Iron Golem and blows up the whole street!
 - **MC-Logic Running Gag:** Vanilla Iron Golems ignore Creepers (literally sleeping `ZZZ` while creepers walk past!) + water cancels Creeper explosion block damage.
-- **Seamless Loop:** Shot `30` returns visually to `hero-house-day` Shot `01` exact framing, positions, and held `iron_shovel` (`"and that's why..."` → `"Why did I flood my own front yard..."`).
+- **Seamless Loop:** Shot `30` returns visually to `hero-house-day` Shot `01` exact framing, positions, and held `iron_shovel` (`"and that's..."` → `"Why did I flood my own front yard..."`).
 
 ## 2. Reference Study Ledger
 - `topics/in-this-town/reference/the-player-who-sold-everything-for-a-zombie/` (`MAKING_A_VIDEO_THAT_IS_NOT_BORING.md`): Applied 7-step verb choreography, upright props, `server-shaders`, vanilla NameTags, and 3/4 diagonal staging.
