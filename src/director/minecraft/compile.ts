@@ -126,12 +126,20 @@ export const compileSet = (setRaw: unknown, m: McManifest, cfg: McConfig = loadM
     if (c) return [c.at[0], c.at[1] + 1.8, c.at[2]];
     return null;
   };
+  const items = m.items as unknown as Record<string, { kind: string; layers?: string[]; blockModel?: string }>;
   const mobs: CompiledWorld["mobs"] = set.mobs.map((mob) => {
     const known = m.mobs[mob.mob]?.textures ?? [];
     const textures = mobTextureStack(mob.mob, mob.variant, mob.overlays, known);
     const slots = (MOB_MODELS[mob.mob]?.slots ?? []).map((s) => s.tex);
     for (const t of [...textures, ...slots]) texKeys.add(t);
     for (const t of slots) slotKeys.add(t);
+    for (const w of mob.wear ?? []) {
+      if (w.item) {
+        const it = items[w.item];
+        const l0 = it?.layers?.[0];
+        if (l0) texKeys.add(l0);
+      }
+    }
     const look = mob.lookAt === undefined ? null : typeof mob.lookAt === "string" ? eyeOf(mob.lookAt) : (mob.lookAt as [number, number, number]);
     const { overlays: _o, lookAt: _l, action, ...rest } = mob;
     return { ...rest, action: action ?? "idle", look, textures, slots } as CompiledWorld["mobs"][number];
@@ -149,7 +157,6 @@ export const compileSet = (setRaw: unknown, m: McManifest, cfg: McConfig = loadM
       rotX, rotY, elements, light: LIGHT[id] ?? 0, positions: [],
     };
   };
-  const items = m.items as unknown as Record<string, { kind: string; layers?: string[]; blockModel?: string }>;
   const props: CompiledWorld["props"] = set.props.map((p) => {
     const out: CompiledWorld["props"][number] = { ...(p as CompiledWorld["props"][number]) };
     if ((p as { chest?: boolean }).chest) {

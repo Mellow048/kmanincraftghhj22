@@ -348,6 +348,12 @@ def collect_embed_item_textures(files: list[list[str]]) -> dict[str, str]:
             ak = json.loads(text)
         except Exception:
             continue
+        for cf in (ak.get("cast") or {}).values():
+            if not isinstance(cf, dict):
+                continue
+            for w in cf.get("wear") or []:
+                if isinstance(w, dict) and w.get("item"):
+                    names.add(_clean_item_name(w["item"]))
         for sp in (ak.get("shots") or {}).values():
             if not isinstance(sp, dict):
                 continue

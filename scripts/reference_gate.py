@@ -2255,6 +2255,84 @@ def check_reference_compliance(
                 "FIX: add `fov_to`/`azimuth_to` drift, `sub_shots`, or `raw.cam`."
             )
 
+        # 11f. Held-item & sign-prop narration/render parity (fw >= 4)
+        #   - HELD_PROP_NOT_RENDERED: props=[{heldBy, item}] missing raw.held[heldBy] (causes invisible poppy in tester/preview!)
+        #   - SIGN_UNFRAMED_OR_EMPTY: narration mentions a sign/board without visible text/sign prop or without framing it
+        _SIGN_MENTION_RE = re.compile(
+            r"\b(?:sign|signboard|chalkboard|notice\s+board|wanted\s+poster)\b",
+            re.I,
+        )
+        missing_held_hits: list[str] = []
+        unframed_sign_hits: list[str] = []
+        for sid, sp in sorted(shots.items()):
+            if not isinstance(sp, dict):
+                continue
+            raw = sp.get("raw") if isinstance(sp.get("raw"), dict) else {}
+            cam = sp.get("cam") if isinstance(sp.get("cam"), dict) else {}
+            held_map = raw.get("held") if isinstance(raw.get("held"), dict) else {}
+            props_list = sp.get("props") if isinstance(sp.get("props"), list) else []
+            for p_it in props_list:
+                if not isinstance(p_it, dict):
+                    continue
+                hb = p_it.get("heldBy")
+                it_name = str(p_it.get("item") or "").strip()
+                if hb and it_name:
+                    seq = held_map.get(hb)
+                    ok_held = isinstance(seq, list) and any(
+                        isinstance(e, dict) and str(e.get("item") or "").strip() == it_name
+                        for e in seq
+                    )
+                    if not ok_held:
+                        missing_held_hits.append(f"{sid}({hb}:{it_name})")
+
+            cue_txt = str(cue_map.get(str(sid)) or "")
+            if cue_txt and _SIGN_MENTION_RE.search(cue_txt):
+                texts_s = [t for t in (raw.get("texts") or []) if isinstance(t, dict) and str(t.get("text") or "").strip()]
+                signs_s = [sg for sg in (raw.get("signs") or []) if isinstance(sg, dict)]
+                marks_s = [wm for wm in (raw.get("worldMarks") or []) if isinstance(wm, dict) and str(wm.get("text") or "").strip()]
+                sign_pts = [list(t["at"]) for t in texts_s if _is_v3(t.get("at"))] + [
+                    list(sg["at"]) for sg in signs_s if _is_v3(sg.get("at"))
+                ]
+                if not texts_s and not signs_s and not marks_s:
+                    unframed_sign_hits.append(f"{sid}(no_sign)")
+                elif sign_pts:
+                    subj_list = [cam.get("subject")] + [
+                        ss.get("subject") for ss in (cam.get("shots") or []) if isinstance(ss, dict)
+                    ]
+                    framed_sign = False
+                    for sj in subj_list:
+                        if isinstance(sj, dict) and _is_v3(sj.get("at")):
+                            if any(math.dist(sj["at"], pt) <= 2.6 for pt in sign_pts):
+                                framed_sign = True
+                                break
+                        elif isinstance(sj, str) and sj.startswith(("two:", "group:")):
+                            ids_s = [x.strip() for x in sj.split(":", 1)[1].split(",") if x.strip()]
+                            for aid_s in ids_s:
+                                f_s = (sp.get("figs") or {}).get(aid_s)
+                                if isinstance(f_s, dict) and any(_min_dist_to_path(_actor_path_pts(f_s), pt) <= 2.4 for pt in sign_pts):
+                                    framed_sign = True
+                                    break
+                            if framed_sign:
+                                break
+                        elif isinstance(sj, str) and sj in (sp.get("figs") or {}):
+                            pts_a = _actor_path_pts(sp["figs"][sj])
+                            if any(_min_dist_to_path(pts_a, pt) <= 2.2 for pt in sign_pts):
+                                framed_sign = True
+                                break
+                    if not framed_sign and not raw.get("cam"):
+                        unframed_sign_hits.append(f"{sid}(off_frame)")
+
+        if missing_held_hits:
+            fail(
+                f"HELD_PROP_NOT_RENDERED: shot(s) {missing_held_hits[:8]} list `props=[{{heldBy, item}}]` with NO matching `raw.held[actor]` entry (renders invisible in preview/tester!). "
+                "FIX: use `hold_item(actor, item)` inside `props=[...]` or pass `held={{actor: item}}` / `raw={{'held': ...}}`."
+            )
+        if unframed_sign_hits:
+            fail(
+                f"SIGN_UNFRAMED_OR_EMPTY: shot(s) {unframed_sign_hits[:8]} narrate a sign/board that is missing text or unframed! "
+                "FIX: place `make_sign_board(...)` + `raw.texts=[{{'at': ..., 'text': ..., 'scale': 0.5}}]` AND add a `sub_shot('prop_closeup', {{'at': sign_pos, 'h': 1.2}}, ...)` or point `subject` at the sign."
+            )
+
     return list(dict.fromkeys(fails)), list(dict.fromkeys(warns))
 
 

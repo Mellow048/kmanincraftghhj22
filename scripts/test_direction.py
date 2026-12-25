@@ -4650,7 +4650,7 @@ def fixture_v7_engine_and_calibration_fixes(tmp: Path) -> None:
         and "FLAT_WIDE_REPEAT" not in z_txt
         and "NO_EARNED_SILENCE" in z_txt
         and "SINGLE_BASE_ZONE" in z_txt
-        and (set(o_codes) - {"ACT_DEAD_TAIL_FREEZE", "SINGLE_ACTOR_REAR_ANGLE"}) == {"PLAN_MISSING"}
+        and (set(o_codes) - {"ACT_DEAD_TAIL_FREEZE", "SINGLE_ACTOR_REAR_ANGLE", "HELD_PROP_NOT_RENDERED"}) == {"PLAN_MISSING"}
         and any("VARIANT_HEAL_NO_CAUSE" in w for w in ow),
         f"z_fails={len(zf)} o_codes={o_codes} ow={ow}",
     )
@@ -5643,6 +5643,94 @@ def fixture_v11_continuous_motion_and_front_angles(tmp: Path) -> None:
     _report("v11_reference_gate_catches_dead_tail_rear_wide_and_static_cam", not missing_v11, f"missing={missing_v11}")
 
 
+def fixture_v12_hand_head_accessories_and_fullscreen(tmp: Path) -> None:
+    """Ensure bone-locked hand items, universal head/body accessories, sign framing, and tester fullscreen stay wired."""
+    import safecraft
+    import prefabs
+
+    # 1. hold_item + ShotBuilder auto-sync props.heldBy -> raw.held
+    hi = safecraft.hold_item("golem", "poppy", f=4, to=48, prop_id="p-poppy")
+    assert hi["heldBy"] == "golem" and hi["item"] == "poppy" and hi["id"] == "p-poppy"
+    sb = safecraft.ShotBuilder("in-this-town", cast={"golem": {"mob": "iron_golem", "wear": [safecraft.wear_accessory("sunglasses", color="#111111")]}})
+    sb.add_shot("01", set_name="main", subject="golem", figs={"golem": {"at": [0, 0, 0], "facing": 0}},
+                props=[hi], acts={"golem": [{"kind": "reach", "f": 4, "len": 16, "target": [0, 1, 1]}]})
+    assert sb.shots["01"]["raw"]["held"]["golem"] == [{"f": 4, "item": "poppy"}, {"f": 48}]
+    assert "_hold_f" not in sb.shots["01"]["props"][0] and "_hold_to" not in sb.shots["01"]["props"][0]
+    sb.add_shot("02", set_name="main", subject="golem", figs={"golem": {"at": [0, 0, 0], "facing": 0}},
+                held={"golem": "emerald"}, acts={"golem": [{"kind": "nod", "f": 0, "n": 2}]})
+    assert sb.shots["02"]["raw"]["held"]["golem"] == [{"f": 0, "item": "emerald"}]
+    _report("v12_hold_item_and_autosync", True, "")
+
+    # 2. wear_accessory helper + prefabs exports + autokey forwarding
+    w_sg = prefabs.wear_accessory("sunglasses")
+    w_it = prefabs.wear_accessory("poppy", "ear_r", scale=0.8)
+    assert w_sg == {"kind": "sunglasses", "slot": "eyes"}
+    assert w_it == {"item": "poppy", "slot": "ear_r", "scale": 0.8}
+    ak_txt = (ROOT / "scripts/mcshort/autokey.py").read_text(encoding="utf-8")
+    assert 'cf.get("wear")' in ak_txt and 'm["wear"]' in ak_txt
+    _report("v12_wear_accessory_helper_and_autokey", True, "")
+
+    # 3. Remotion accessories module, Mob.tsx cracked-golem fist fix, Actors.tsx, schema, compile.ts
+    acc_p = ROOT / "src/minecraft/mobs/accessories.ts"
+    mob_txt = (ROOT / "src/minecraft/mobs/Mob.tsx").read_text(encoding="utf-8")
+    act_txt = (ROOT / "src/minecraft/Actors.tsx").read_text(encoding="utf-8")
+    sch_txt = (ROOT / "src/director/schema/minecraft.ts").read_text(encoding="utf-8")
+    cmp_txt = (ROOT / "src/director/minecraft/compile.ts").read_text(encoding="utf-8")
+    ok_ts = (
+        acc_p.is_file()
+        and "export const slotAnchor" in acc_p.read_text(encoding="utf-8")
+        and "export const attachWear" in acc_p.read_text(encoding="utf-8")
+        and 'model.defaultTexture.startsWith("entity/iron_golem")' in mob_txt
+        and 'model.defaultTexture === "entity/iron_golem/iron_golem"' not in mob_txt
+        and "attachWear(" in mob_txt
+        and "wear?: import(\"./types\").WearItem[]" in act_txt
+        and "WearItemSchema" in sch_txt
+        and "for (const w of mob.wear ?? [])" in cmp_txt
+    )
+    _report("v12_remotion_accessories_and_golem_fist", ok_ts, "")
+
+    # 4. Tester HTML fullscreen fix, held auto-sync, api.hold/api.wear, tx.size, zero base64
+    th_txt = (ROOT / "tools/tester/tester.html").read_text(encoding="utf-8")
+    ok_th = (
+        "grid-template-rows: minmax(0, 1fr) 158px;" in th_txt
+        and "grid-template-rows: 0 minmax(0, 1fr) 158px 0;" not in th_txt
+        and "Auto-sync props=[{heldBy, item}] into held[who]" in th_txt
+        and "function _slotAnchor(" in th_txt
+        and "function _attachWear(" in th_txt
+        and "hold: (id, item, f = 0, to = null)" in th_txt
+        and "wear: (id, specOrList)" in th_txt
+        and "tx.size != null" in th_txt
+        and "data:image/png;base64" not in th_txt
+    )
+    _report("v12_tester_fullscreen_hold_wear_and_signs", ok_th, "")
+
+    # 5. Reference gate catches HELD_PROP_NOT_RENDERED and SIGN_UNFRAMED_OR_EMPTY
+    pdir = tmp / "v12_gate_proj"
+    (pdir / "anim").mkdir(parents=True, exist_ok=True)
+    shots_map = {}
+    nar_lines = []
+    for i in range(1, 13):
+        sid = f"{i:02d}"
+        shots_map[sid] = {
+            "set": "main",
+            "cam": {"shot": "medium", "subject": "hero", "fov": 44, "fovTo": 40, "azimuth": 10, "azimuthTo": 2},
+            "figs": {"hero": {"at": [0, 0, 0], "facing": 0}},
+            "acts": {"hero": [{"kind": "nod", "f": 4, "len": 48}]},
+            "props": [{"id": "p1", "item": "poppy", "heldBy": "hero"}] if i == 2 else [],
+            "raw": {},
+        }
+        nar_lines.append(f"[{sid}] He slapped a sign on the wall." if i == 3 else f"[{sid}] Line {sid} moved fast.")
+    (pdir / "anim/autokey.json").write_text(json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player"}}, "shots": shots_map}), encoding="utf-8")
+    (pdir / "anim/project.json").write_text(json.dumps({"frameworkVersion": 4, "topic": "in-this-town", "title": "Test"}), encoding="utf-8")
+    (pdir / "anim/shots.json").write_text(json.dumps({"fps": 30, "shots": [{"id": f"{i:02d}", "a": (i - 1) * 60, "b": i * 60 - 1} for i in range(1, 13)]}), encoding="utf-8")
+    (pdir / "narration.md").write_text("\n".join(nar_lines) + "\n", encoding="utf-8")
+    import reference_gate
+    fails, _ = reference_gate.check_reference_compliance(pdir, strict_flag=True, fw_ver=4)
+    ftxt = "\n".join(fails)
+    ok_rg = "HELD_PROP_NOT_RENDERED" in ftxt and "SIGN_UNFRAMED_OR_EMPTY" in ftxt
+    _report("v12_reference_gate_held_and_sign_parity", ok_rg, f"found={[x.split(':')[0] for x in fails if 'HELD_PROP' in x or 'SIGN_UNFRAMED' in x]}")
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -5690,7 +5778,8 @@ def main() -> int:
                    fixture_v10_prior_attempt_bypasses_closed,
                    fixture_saboteur_audit_fixes,
                    fixture_last_pass_saboteur_fixes,
-                   fixture_v11_continuous_motion_and_front_angles):
+                   fixture_v11_continuous_motion_and_front_angles,
+                   fixture_v12_hand_head_accessories_and_fullscreen):
             try:
                 fn(tmp)
             except Exception:

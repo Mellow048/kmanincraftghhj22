@@ -56,6 +56,21 @@ export type CTexture = {
   frametime: number;
 };
 
+export type WearSlot = "hat" | "eyes" | "chin" | "neck" | "back" | "ear_r" | "ear_l" | "hand_r" | "hand_l";
+export type WearKind =
+  | "glasses" | "sunglasses" | "crown" | "beard" | "mustache"
+  | "sun_hat" | "cap" | "beanie" | "top_hat" | "headphones"
+  | "necklace" | "bow" | "scarf";
+export type WearItem = {
+  kind?: WearKind;
+  item?: string;
+  slot?: WearSlot;
+  color?: string;
+  scale?: number;
+  offset?: [number, number, number];
+  rot?: [number, number, number];
+};
+
 export type CompiledWorld = {
   kind: "CompiledWorld";
   id: string;
@@ -67,7 +82,9 @@ export type CompiledWorld = {
   /** mobs with their skins resolved: textures = the stack drawn into one skin (bottom first), slots = the model's
    *  extra texture slots (sheep wool); all are keys in `textures`. look = the head's target point, if any */
   mobs: {
-    id: string; mob: string; variant?: string; baby?: boolean; beard?: boolean; vampire?: boolean; sunHat?: boolean; at: [number, number, number]; facing: number;
+    id: string; mob: string; variant?: string; baby?: boolean; beard?: boolean; vampire?: boolean; sunHat?: boolean;
+    wear?: WearItem[];
+    at: [number, number, number]; facing: number;
     action: "idle" | "walk"; look: [number, number, number] | null; textures: string[]; slots: string[];
   }[];
   /** props: an item sprite (texture key, extruded) or a block model (positions empty: placed by the prop layer) */

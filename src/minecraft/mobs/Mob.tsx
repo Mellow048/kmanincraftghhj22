@@ -21,7 +21,8 @@ import { useThree } from "@react-three/fiber";
 import { chickState, ghostLook } from "./chick";
 import { buildThunder, piglinIdle, syncThunder } from "./thunder";
 import { BLOCK_DISPLAY, blockItem, isBlockItem } from "../props/BlockItem";
-import { activeBadge, badgeTexture, buildBeardMesh, buildCrownMesh, buildExprPlane, buildGlassesMesh, buildSunHatMesh, getExprTexture, mobExprState, sampleSkinHex } from "./expr";
+import { activeBadge, badgeTexture, buildExprPlane, getExprTexture, mobExprState, sampleSkinHex } from "./expr";
+import { attachWear, type WearItem } from "./accessories";
 
 /** the joint of a bending part: mid turns half, low the full angle (about the part's x axis) */
 export type Bend = { mid: THREE.Bone; low: THREE.Bone; at: number };
@@ -292,7 +293,10 @@ export type MobPose = { age: number; action: MobAction; /** the cat sits (the `s
   /** baby mob scale awareness (accurate headAngles eye height) */ baby?: boolean;
   /** inverted water-reflection styling */ mirror?: { alpha?: number; tint?: string };
   /** hide default thunder sword/weapon when unarmed or holding an explicit item */
-  glasses?: boolean; crown?: boolean; beard?: boolean; sunHat?: boolean; vampire?: boolean; unarmed?: boolean };
+  glasses?: boolean; crown?: boolean; beard?: boolean; sunHat?: boolean; vampire?: boolean; unarmed?: boolean;
+  /** universal bone-locked accessories (glasses, sunglasses, crown, beard, hats, necklace, or any MC item) */
+  wear?: WearItem[];
+  itemTex?: (name: string) => THREE.Texture | null };
 
 const clamp = (v: number, a: number) => Math.max(-a, Math.min(a, v));
 const isZombie = (model: MobModel) => model.rig === "humanoid" && model.defaultTexture.startsWith("entity/zombie");
@@ -736,11 +740,12 @@ const ownFrame = (root: RootPose, scale: number, yaw: number, roll: number, bank
 };
 /** the eye point (world) the raid looks aim from */
 const eyeOf = (model: MobModel, at: THREE.Vector3, yawRad: number, s: number) => {
-  const [h, f] = model.defaultTexture === "entity/iron_golem/iron_golem" ? [2.3, 0] : model.rig === "ravager" ? [1.6, 1.1] : model.rig === "vex" ? [0.6, 0] : model.idle === "chicken" ? [0.62, 0.25] : [1.75, 0];
+  const [h, f] = model.defaultTexture.startsWith("entity/iron_golem") ? [2.3, 0] : model.rig === "ravager" ? [1.6, 1.1] : model.rig === "vex" ? [0.6, 0] : model.idle === "chicken" ? [0.62, 0.25] : [1.75, 0];
   return new THREE.Vector3(Math.sin(yawRad) * f * s, h * s, Math.cos(yawRad) * f * s).add(at);
 };
 
 export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, pose, onParts, held, grip, heldPop, tip, tilt, swell, white, raid }) => {
+  const wearKey = JSON.stringify(pose.wear ?? []);
   const built = useMemo(() => {
     const base = stackSkins(skin);
     const tex = [model.noRed ? recolourRed(base, model.noRed) : base, ...slots];
@@ -767,12 +772,15 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     const thunder = buildThunder(model, b.parts, slots);
     const exprOverlay = buildExprPlane(model, tex[0]);
     if (exprOverlay) b.parts.get(model.head)?.add(exprOverlay.mesh);
-    if (pose.glasses && model.rig === "humanoid") b.parts.get(model.head)?.add(buildGlassesMesh());
-    if (pose.crown && model.rig === "humanoid") b.parts.get(model.head)?.add(buildCrownMesh());
-    if (pose.beard) b.parts.get(model.head)?.add(buildBeardMesh());
-    if (pose.sunHat) b.parts.get(model.head)?.add(buildSunHatMesh(model.rig === "villager" || model.rig === "illager"));
+    const wearList: WearItem[] = [...(pose.wear ?? [])];
+    const hasKind = (k: string) => wearList.some((w) => w.kind === k);
+    if (pose.glasses && !hasKind("glasses") && !hasKind("sunglasses")) wearList.push({ kind: "glasses", slot: "eyes" });
+    if (pose.crown && !hasKind("crown")) wearList.push({ kind: "crown", slot: "hat" });
+    if (pose.beard && !hasKind("beard")) wearList.push({ kind: "beard", slot: "chin" });
+    if (pose.sunHat && !hasKind("sun_hat")) wearList.push({ kind: "sun_hat", slot: "hat" });
+    attachWear(b.parts, model, wearList, pose.itemTex);
     return { ...b, digits, size, hands, thunder, exprOverlay, tex0: tex[0] };
-  }, [model, skin, slots, !!pose.glasses, !!pose.crown, !!pose.beard, !!pose.sunHat]);
+  }, [model, skin, slots, !!pose.glasses, !!pose.crown, !!pose.beard, !!pose.sunHat, wearKey]);
   const yawRad = (-facing * Math.PI) / 180;
   const atV = useMemo(() => new THREE.Vector3(...at), [at]);
   const outer = useRef<THREE.Group>(null);
@@ -931,7 +939,7 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     // a bending arm: the prop rides the forearm (the lower bone sits at the elbow)
     const b = arm.userData.bend as Bend | undefined, part: THREE.Object3D = b?.low ?? arm;
     const by = b?.at ?? 0;
-    const isGolem = model.defaultTexture === "entity/iron_golem/iron_golem";
+    const isGolem = model.defaultTexture.startsWith("entity/iron_golem");
     if (isGolem) {
       if (g === "block") {
         held.position.set(0, 26.5 - by, -4.5); held.rotation.set(0, 0.45, 0); held.scale.setScalar(1.45);

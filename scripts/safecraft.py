@@ -123,6 +123,63 @@ def sub_shot(shot: str, subject, start: int | str, end: int | str | None = None,
     return d
 
 
+WEAR_DEFAULT_SLOTS: dict[str, str] = {
+    "glasses": "eyes",
+    "sunglasses": "eyes",
+    "crown": "hat",
+    "sun_hat": "hat",
+    "cap": "hat",
+    "beanie": "hat",
+    "top_hat": "hat",
+    "headphones": "hat",
+    "beard": "chin",
+    "mustache": "chin",
+    "necklace": "neck",
+    "bow": "neck",
+    "scarf": "neck",
+}
+
+
+def hold_item(actor: str, item: str, *, f: int = 0, to: int | None = None,
+              prop_id: str | None = None) -> dict:
+    """One-line bone-locked hand item spec for `add_shot(props=[hold_item(...)])`.
+    Auto-syncs into `raw.held[actor]` so BOTH Tester HTML and Remotion lock it to the hand."""
+    safe_item = re.sub(r"[^a-z0-9_]", "_", str(item).strip().lower())
+    safe_actor = re.sub(r"[^a-z0-9_]", "_", str(actor).strip().lower())
+    d: dict = {
+        "id": prop_id or f"held-{safe_actor}-{safe_item}",
+        "item": str(item).strip().lower(),
+        "heldBy": actor,
+        "_hold_f": f,
+    }
+    if to is not None:
+        d["_hold_to"] = to
+    return d
+
+
+def wear_accessory(kind_or_item: str, slot: str | None = None, *,
+                   color: str | None = None, scale: float | None = None,
+                   offset: tuple[float, float, float] | list[float] | None = None,
+                   rot: tuple[float, float, float] | list[float] | None = None) -> dict:
+    """One-line bone-locked accessory spec (goes inside `cast[id]['wear']`).
+    Built-in kinds: glasses, sunglasses, crown, beard, mustache, sun_hat, cap, beanie,
+    top_hat, headphones, necklace, bow, scarf. Any other string attaches a Minecraft item sprite."""
+    key = str(kind_or_item).strip().lower()
+    if key in WEAR_DEFAULT_SLOTS:
+        spec: dict = {"kind": key, "slot": slot or WEAR_DEFAULT_SLOTS[key]}
+    else:
+        spec = {"item": key, "slot": slot or "hat"}
+    if color:
+        spec["color"] = str(color)
+    if scale is not None:
+        spec["scale"] = float(scale)
+    if offset is not None:
+        spec["offset"] = [round(float(v), 3) for v in offset]
+    if rot is not None:
+        spec["rot"] = [round(float(v), 3) for v in rot]
+    return spec
+
+
 SAFE_BLOCKS: dict[str, str] = {
     "air": "air",
     "grass_block": "grass_block",
@@ -1355,7 +1412,7 @@ class ShotBuilder:
                  roll: float | None = None, roll_to: float | None = None,
                  min_d: float = 3.2, headroom: float | None = None,
                  figs: dict | None = None, acts: dict | None = None,
-                 props: list | None = None, raw: dict | None = None,
+                 props: list | None = None, held: dict | None = None, raw: dict | None = None,
                  compose: dict | None = None, shake: list | None = None,
                  speedlines: dict | None = None, cut: bool = False,
                  wipe_out: bool = False, wipe_in: bool = False,
@@ -1391,17 +1448,38 @@ class ShotBuilder:
                         pass
             raw["media"] = media_list
         clean_props: list[dict] = []
+        held_map = {k: list(v) for k, v in (raw.get("held") or {}).items()}
+        for h_actor, h_spec in (held or {}).items():
+            if isinstance(h_spec, str):
+                h_seq = [{"f": 0, "item": h_spec}]
+            elif isinstance(h_spec, dict):
+                h_seq = [dict(h_spec)]
+            elif isinstance(h_spec, list):
+                h_seq = [dict(x) for x in h_spec if isinstance(x, dict)]
+            else:
+                h_seq = []
+            if h_seq:
+                held_map[h_actor] = h_seq
+                first_it = str(h_seq[0].get("item") or "")
+                if first_it and not first_it.startswith("fx:") and not any(
+                    isinstance(ep, dict) and ep.get("heldBy") == h_actor and ep.get("item") == first_it
+                    for ep in (props or [])
+                ):
+                    clean_props.append({"id": f"held-{h_actor}-{first_it}", "item": first_it, "heldBy": h_actor})
         for p in (props or []):
             pd = dict(p)
+            hold_f = pd.pop("_hold_f", 0)
+            hold_to = pd.pop("_hold_to", None)
             it = str(pd.get("item") or "")
+            hb = pd.get("heldBy")
             if it.startswith("fx:"):
-                hb = pd.get("heldBy")
                 if not hb:
                     raise ValueError(f"Shot {sid}: fx item '{it}' cannot be in VoxelSet props without 'heldBy'; use raw.fxProps instead.")
-                held_map = {k: list(v) for k, v in (raw.get("held") or {}).items()}
                 if hb not in held_map:
-                    held_map[hb] = [{"f": 0, "item": it}]
-                raw["held"] = held_map
+                    seq = [{"f": hold_f, "item": it}]
+                    if hold_to is not None:
+                        seq.append({"f": hold_to})
+                    held_map[hb] = seq
             else:
                 if it and not re.fullmatch(r"[a-z0-9_]+", it):
                     raise ValueError(f"Shot {sid}: prop item '{it}' must match ^[a-z0-9_]+$ for VoxelSet validation.")
@@ -1411,6 +1489,14 @@ class ShotBuilder:
                         "Use props=[{'id': 'box', 'chest': True, 'at': [x,y,z], 'open': [[0,0],[f,0.9]]}] or raw.chests=[...] (NEVER swap a chest for 'barrel'!)."
                     )
                 clean_props.append(pd)
+                # Auto-sync every held prop into raw.held[hb] so Tester HTML & Remotion ALWAYS lock it to the hand!
+                if hb and it and hb not in held_map:
+                    seq = [{"f": hold_f, "item": it}]
+                    if hold_to is not None:
+                        seq.append({"f": hold_to})
+                    held_map[hb] = seq
+        if held_map:
+            raw["held"] = held_map
         props = clean_props
         for idx_it, raw_it in enumerate(raw.get("items") or []):
             if isinstance(raw_it, dict) and raw_it.get("item") in ("chest", "trapped_chest", "ender_chest", "shulker_box"):

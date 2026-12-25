@@ -55,6 +55,22 @@ export const Sky = z.strictObject({
 /** facing in degrees about y: 0 = toward +z (south, Minecraft's yaw 0), 90 = toward -x (west) */
 const Facing = z.number().min(-360).max(360);
 
+export const WearSlotSchema = z.enum(["hat", "eyes", "chin", "neck", "back", "ear_r", "ear_l", "hand_r", "hand_l"]);
+export const WearKindSchema = z.enum([
+  "glasses", "sunglasses", "crown", "beard", "mustache",
+  "sun_hat", "cap", "beanie", "top_hat", "headphones",
+  "necklace", "bow", "scarf",
+]);
+export const WearItemSchema = z.strictObject({
+  kind: WearKindSchema.optional(),
+  item: z.string().regex(/^[a-z0-9_]+$/).optional(),
+  slot: WearSlotSchema.optional(),
+  color: Hex.optional(),
+  scale: z.number().positive().optional(),
+  offset: Vec3.optional(),
+  rot: Vec3.optional(),
+});
+
 export const MobPlacement = z.strictObject({
   /** instance id, unique in the set ("gerald") */
   id: Slug,
@@ -69,6 +85,8 @@ export const MobPlacement = z.strictObject({
   vampire: z.boolean().optional(),
   /** 3D woven wide-brim straw sun hat worn on the head */
   sunHat: z.boolean().optional(),
+  /** Universal bone-locked head/body/hand accessories (glasses, sunglasses, crown, hat, beard, necklace, or any MC item) */
+  wear: z.array(WearItemSchema).optional(),
   /** textures drawn over the base, bottom first (villager clothes and job): "type/plains", "profession/farmer" */
   overlays: z.array(z.string().regex(/^[a-z0-9_/]+$/)).optional(),
   /** feet position (blocks); x/z are usually a block centre (n + 0.5) */

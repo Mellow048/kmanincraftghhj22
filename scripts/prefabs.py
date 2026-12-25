@@ -79,20 +79,26 @@ from reusable import (  # noqa: E402, F401
 )
 from reusable import __all__ as _reusable_all  # noqa: E402, F401
 from safecraft import (  # noqa: E402, F401
+    WEAR_DEFAULT_SLOTS,
     glyph_line,
+    hold_item,
     make_block_prop,
     make_box,
     make_crown_prop,
     make_sign_board,
     sub_shot,
+    wear_accessory,
 )
 
 __all__ = [
     *_reusable_all,
+    "WEAR_DEFAULT_SLOTS",
     "glyph_line",
+    "hold_item",
     "make_block_prop",
     "make_box",
     "make_crown_prop",
     "make_sign_board",
     "sub_shot",
+    "wear_accessory",
 ]

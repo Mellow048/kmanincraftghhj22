@@ -337,6 +337,8 @@ def _figs(sid, s, base=None):
                 m["vampire"] = True
             if cf.get("sunHat"):
                 m["sunHat"] = True
+            if cf.get("wear"):
+                m["wear"] = [dict(w) for w in cf["wear"]]
             if cf.get("overlays"):
                 m["overlays"] = cf["overlays"]
         else:
@@ -347,6 +349,8 @@ def _figs(sid, s, base=None):
                 m["vampire"] = True
             if cf.get("sunHat"):
                 m["sunHat"] = True
+            if cf.get("wear"):
+                m["wear"] = [dict(w) for w in cf["wear"]]
         mobs.append(m)
     return keys, heights, mobs
 
