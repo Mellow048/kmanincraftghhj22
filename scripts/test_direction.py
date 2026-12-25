@@ -4106,6 +4106,7 @@ def fixture_reference_gate_remaster(tmp: Path) -> None:
         f"{i:02d}": {
             "set": "cave-night" if i <= 6 else "village-dawn",
             "cam": {"shot": rg_presets[(i - 1) % len(rg_presets)], "subject": "hero", "fov": 46, "fovTo": 42, "azimuth": 0, "azimuthTo": 5},
+            "figs": {"hero": {"walk": {"via": [[0, 0, 0], [1.2, 0, 0]], "start": 0, "speed": 0.08}}} if i % 2 == 0 else {"hero": {"at": [0, 0, 0], "facing": 0}},
             "acts": {"hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": "nod", "f": 12, "n": 2}, {"kind": "reach", "f": 24, "len": 12}]},
             "raw": (
                 {"worldMarks": [{"at": [0, 2.2, 2], "text": "CLANG", "color": "#ffd84d", "from": 4}]} if i == 1
@@ -4357,7 +4358,10 @@ def fixture_remaster_v5_anti_slop_and_tester(tmp: Path) -> None:
         c_shots[sid] = {
             "set": "alley-rain" if i <= 6 else "cottage-warm",
             "cam": {"shot": presets[i - 1], "subject": "hero" if i % 2 else "two:hero,baker", "fov": 46, "fovTo": 42, "azimuth": 0, "azimuthTo": 5},
-            "figs": {"hero": {"at": [0, 0, 2], "facing": 0}, "baker": {"at": [1.5, 0, 2], "facing": 90}},
+            "figs": (
+                {"hero": {"walk": {"via": [[0, 0, 2], [-1.0, 0, 2]], "start": 0, "speed": 0.05}}, "baker": {"at": [1.5, 0, 2], "facing": 90}}
+                if (i % 2 == 0 and i != 6) else {"hero": {"at": [0, 0, 2], "facing": 0}, "baker": {"at": [1.5, 0, 2], "facing": 90}}
+            ),
             "acts": {
                 "hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": "nod", "f": 14, "n": 2}, {"kind": "lookHands", "f": 44, "len": 16}],
                 "baker": [{"kind": "reach", "f": 4, "len": 12}, {"kind": "headShake", "f": 20}, {"kind": "nod", "f": 44, "len": 16, "n": 2}],
@@ -4650,7 +4654,7 @@ def fixture_v7_engine_and_calibration_fixes(tmp: Path) -> None:
         and "FLAT_WIDE_REPEAT" not in z_txt
         and "NO_EARNED_SILENCE" in z_txt
         and "SINGLE_BASE_ZONE" in z_txt
-        and (set(o_codes) - {"ACT_DEAD_TAIL_FREEZE", "SINGLE_ACTOR_REAR_ANGLE", "HELD_PROP_NOT_RENDERED"}) == {"PLAN_MISSING"}
+        and (set(o_codes) - {"ACT_DEAD_TAIL_FREEZE", "SINGLE_ACTOR_REAR_ANGLE", "HELD_PROP_NOT_RENDERED", "EXCESSIVE_LOOK_CAM", "ACTOR_PHASING"}) == {"PLAN_MISSING"}
         and any("VARIANT_HEAL_NO_CAUSE" in w for w in ow),
         f"z_fails={len(zf)} o_codes={o_codes} ow={ow}",
     )
@@ -5192,6 +5196,10 @@ def fixture_v9_skeleton_well_slop_regressions(tmp: Path) -> None:
             figs = {"bones": {"walk": {"via": [[2.2, 0, 2.0], [0.0, 0, 4.0]], "speed": 0.1}}, "hero": {"at": [-1.2, 0, 3.0]}}
             acts = {}
             raw = {}
+        elif i >= 9:
+            figs = {"bones": {"walk": {"via": [[2.2, 0, 2.0], [1.2, 0, 2.6]], "speed": 0.06}}, "hero": {"at": [-1.2, 0, 3.0]}}
+            acts = {}
+            raw = {}
         else:
             figs = {"hero": {"at": [0.5, 0, 2.5]}, "bones": {"at": [2.2, 0, 2.0]}}
             acts = {}
@@ -5731,6 +5739,80 @@ def fixture_v12_hand_head_accessories_and_fullscreen(tmp: Path) -> None:
     _report("v12_reference_gate_held_and_sign_parity", ok_rg, f"found={[x.split(':')[0] for x in fails if 'HELD_PROP' in x or 'SIGN_UNFRAMED' in x]}")
 
 
+def fixture_v13_shader_nametags_skin_phasing_and_look_cam(tmp: Path) -> None:
+    """Verify server-shaders default, official InThisTown skin, vanilla oak sign, bigger held items, NameTags, 9:16 sign fit, and anti-phasing/look-cam/mismatch gates."""
+    import safecraft
+    import reference_gate
+
+    # 1. Default shader = server-shaders + official InThisTown skin auto-default + vanilla oak sign + sign span auto-fit
+    assert safecraft.TOPIC_CONFIGS["in-this-town"]["shader"] == "server-shaders"
+    sb = safecraft.ShotBuilder("in-this-town", cast={"hero": {"mob": "player"}, "friend": {"mob": "player"}})
+    assert sb.cast["hero"]["skin"] == "wide/itt_red" and sb.cast["friend"]["skin"] == "wide/itt_girl"
+    sign = safecraft.make_sign_board([4.5, 1.15, -0.92], standing=True)
+    assert sign["boxes"][0]["tex"] == "block/oak_planks" and sign["boxes"][1]["tex"] == "block/oak_log"
+    sb.add_shot("01", set_name="main", subject="face:hero", shot="face_closeup",
+                figs={"hero": {"at": [0, 0, 0], "facing": 0}},
+                acts={"hero": [{"kind": "nod", "f": 4, "len": 40}]})
+    assert sb.shots["01"]["figs"]["hero"].get("look") != "cam", "Guard 2b must not auto-inject look='cam'"
+    sb.add_shot("02", set_name="main", subject="hero", shot="three_quarter", cut=True,
+                sub_shots=[safecraft.sub_shot("prop_closeup", {"at": [4.5, 1.5, -0.9], "h": 1.2}, 0, 40)],
+                figs={"hero": {"at": [2.0, 0, 0], "facing": -90}},
+                acts={"hero": [{"kind": "nod", "f": 4, "len": 40}]},
+                raw={"texts": [{"at": [4.5, 1.5, -0.9], "face": "+z", "text": "OPEN"}]})
+    assert sb.shots["02"]["cam"]["shots"][0]["subject"].get("span") == 2.0
+    _report("v13_safecraft_shader_skin_sign_and_no_auto_look_cam", True, "")
+
+    # 2. Tester HTML shader parity, ACESFilmic, PCF shadows, NameTags, larger held items, clean sign ink, 9:16 fit, wall push-out
+    th_txt = (ROOT / "tools/tester/tester.html").read_text(encoding="utf-8")
+    ok_th = (
+        "const _MC_SHADER_RIG =" in th_txt
+        and "T.ACESFilmicToneMapping" in th_txt
+        and "R.shadowMap.enabled = true;" in th_txt
+        and "function _makeNameTagSprite(" in th_txt
+        and "const holdSz = isGolemH ? 1.18" in th_txt
+        and "Clean vanilla Minecraft sign ink directly on the oak_planks board" in th_txt
+        and "const dFitW = (spanEff * 0.68)" in th_txt
+        and "Anti-clipping: nudge camera out of solid voxel blocks" in th_txt
+        and "data:image/png;base64" not in th_txt
+    )
+    _report("v13_tester_shader_nametag_prop_sign_and_anticlip", ok_th, "")
+
+    # 3. Reference gate catches EXCESSIVE_LOOK_CAM, STANDING_PAN_SPAM, ACTOR_PHASING, SMOKE_BURST_MISSING, SIGN_UNFRAMED_OR_EMPTY(town board)
+    pdir = tmp / "v13_gate_proj"
+    (pdir / "anim").mkdir(parents=True, exist_ok=True)
+    shots_map = {}
+    nar_lines = []
+    for i in range(1, 13):
+        sid = f"{i:02d}"
+        figs = {"hero": {"at": [0.0, 0.0, 0.0], "facing": 0, "look": "cam"}}
+        if i == 2:
+            figs["cat"] = {"at": [0.1, 0.0, 0.0], "facing": 0}
+        shots_map[sid] = {
+            "set": "main",
+            "cam": {"shot": "medium", "subject": "hero", "fov": 44, "fovTo": 40, "azimuth": 10, "azimuthTo": 2},
+            "figs": figs,
+            "acts": {"hero": [{"kind": "nod", "f": 4, "len": 48}]},
+            "raw": {},
+        }
+        if i == 3:
+            nar_lines.append(f"[{sid}] Black smoke puffed up from the pan.")
+        elif i == 4:
+            nar_lines.append(f"[{sid}] He asked him to read the town board.")
+        elif i == 5:
+            nar_lines.append(f"[{sid}] He offered a flower to his friend.")
+        else:
+            nar_lines.append(f"[{sid}] Line {sid} runs along.")
+    (pdir / "anim/autokey.json").write_text(json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player", "skin": "wide/itt_red"}, "cat": {"mob": "cat"}}, "shots": shots_map}), encoding="utf-8")
+    (pdir / "anim/project.json").write_text(json.dumps({"frameworkVersion": 4, "topic": "in-this-town", "title": "Test V13"}), encoding="utf-8")
+    (pdir / "anim/shots.json").write_text(json.dumps({"fps": 30, "shots": [{"id": f"{i:02d}", "a": (i - 1) * 60, "b": i * 60 - 1} for i in range(1, 13)]}), encoding="utf-8")
+    (pdir / "narration.md").write_text("\n".join(nar_lines) + "\n", encoding="utf-8")
+    fails, _ = reference_gate.check_reference_compliance(pdir, strict_flag=True, fw_ver=4)
+    ftxt = "\n".join(fails)
+    need = ["EXCESSIVE_LOOK_CAM", "STANDING_PAN_SPAM", "ACTOR_PHASING", "SMOKE_BURST_MISSING", "SIGN_UNFRAMED_OR_EMPTY", "OFFER_HANDOFF_NO_ARC"]
+    miss = [k for k in need if k not in ftxt]
+    _report("v13_reference_gate_catches_look_cam_pan_phase_and_mismatch", not miss, f"missing={miss}")
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -5779,7 +5861,8 @@ def main() -> int:
                    fixture_saboteur_audit_fixes,
                    fixture_last_pass_saboteur_fixes,
                    fixture_v11_continuous_motion_and_front_angles,
-                   fixture_v12_hand_head_accessories_and_fullscreen):
+                   fixture_v12_hand_head_accessories_and_fullscreen,
+                   fixture_v13_shader_nametags_skin_phasing_and_look_cam):
             try:
                 fn(tmp)
             except Exception:

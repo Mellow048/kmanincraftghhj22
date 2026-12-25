@@ -1770,6 +1770,20 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         if ak.get("shader") and ak["shader"] not in VALID_SHADERS:
             fail(f"autokey.json invalid shader '{ak['shader']}' (valid: {sorted(VALID_SHADERS)})")
 
+        # Enforce official channel skins on in-this-town / server-lore (ban lazy 'steve'/'alex' defaults)
+        _proj_topic = str(proj_cfg.get("topic") or ak.get("cameraStyle") or "")
+        _fw_check = int(max(proj_cfg.get("frameworkVersion") or 0, ak.get("frameworkVersion") or 0) or 1)
+        if _fw_check >= 4 and _proj_topic in ("in-this-town", "server-lore"):
+            for _cid, _cdef in (ak.get("cast") or {}).items():
+                if not isinstance(_cdef, dict) or _cdef.get("mob", "player") != "player" or _cdef.get("allow_default_skin"):
+                    continue
+                _sk = str(_cdef.get("skin") or "").strip().lower()
+                if _sk in ("", "steve", "wide/steve", "alex", "slim/alex"):
+                    fail(
+                        f"DEFAULT_STEVE_ALEX_SKIN: cast '{_cid}' uses generic skin '{_sk or '(empty)'}' on topic '{_proj_topic}'! "
+                        "Use the official channel skins from templates/reusable/cast_skins.py (e.g. 'wide/itt_red', 'wide/itt_girl', 'wide/itt_kid', 'wide/server_owner', 'wide/mv_hero')."
+                    )
+
         if shots and proj_cfg.get("sections"):
             sec1 = proj_cfg["sections"].get("1")
             sids = sorted(shots.keys())

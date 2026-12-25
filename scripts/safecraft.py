@@ -55,18 +55,20 @@ def make_block_prop(boxes: list[dict], at: tuple[float, float, float] | list[flo
 
 
 def make_sign_board(at: tuple[float, float, float] | list[float], facing: float = 0.0,
+                    standing: bool = False,
+                    width: float = 1.0, height: float = 0.5,
                     tags: tuple[str, ...] | list[str] = ("sign_board",)) -> dict:
-    """Film #4 framed wooden sign board (pair with `glyph_line(...)` placed slightly in front along +Z)."""
+    """Vanilla-style Minecraft oak sign board (uses real `block/oak_planks` texture — no dark AI bezel!).
+    Pass `standing=True` to include a grounded oak post, or keep `standing=False` for a wall-mounted sign."""
+    w = max(0.9, float(width))
+    h = max(0.45, float(height))
     boxes = [
-        make_box(0, 0.0, 0.0, 2.2, 1.05, 0.06, "#6b4a2f"),
-        make_box(0, 0.10, 0.04, 1.94, 0.85, 0.02, "#241a12"),
-        make_box(0, 0.95, 0.03, 2.30, 0.12, 0.10, "#4b3220"),
-        make_box(0, -0.02, 0.03, 2.30, 0.12, 0.10, "#4b3220"),
-        make_box(-1.10, 0.0, 0.03, 0.12, 1.05, 0.10, "#4b3220"),
-        make_box(1.10, 0.0, 0.03, 0.12, 1.05, 0.10, "#4b3220"),
+        {"size": [round(w, 3), round(h, 3), 0.08], "off": [0.0, round(0.0, 3), 0.0], "tex": "block/oak_planks"},
     ]
+    if standing:
+        boxes.append({"size": [0.12, 0.72, 0.12], "off": [0.0, -0.72, -0.01], "tex": "block/oak_log"})
     keys = [{"f": 0, "at": [round(float(v), 3) for v in at], "facing": float(facing), "rot": [0, 0, 0]}]
-    return make_block_prop(boxes, keys=keys, shadow=False, tags=list(tags))
+    return make_block_prop(boxes, keys=keys, shadow=True, tags=list(tags))
 
 
 def make_crown_prop(at: tuple[float, float, float] | list[float] = (0.0, 0.0, 0.0),
@@ -331,7 +333,7 @@ EXPR_ALIASES: dict[str, str] = {
 
 TOPIC_CONFIGS: dict[str, dict] = {
     "in-this-town": {
-        "shader": "default",
+        "shader": "server-shaders",
         "cameraStyle": "in-this-town",
         "captions": {"style": "mc-pixel", "y": 0.715, "size": 1.05, "letterCase": "upper", "motion": "on-beat", "autoColor": True},
         "maxCuts": 3,
@@ -1017,9 +1019,16 @@ class ShotBuilder:
         self.slug = slug
         self.cfg = TOPIC_CONFIGS[topic]
         self.cast = cast if cast is not None else dict(self.cfg["cast"])
-        for cid in self.cast:
+        _itt_player_idx = 0
+        for cid, cval in list(self.cast.items()):
             if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(cid)):
                 raise ValueError(f"Cast id '{cid}' must be a kebab-case slug (^[a-z0-9]+(-[a-z0-9]+)*$, no underscores).")
+            if isinstance(cval, dict) and cval.get("mob", "player") == "player" and self.topic == "in-this-town":
+                if not cval.get("skin"):
+                    cval = dict(cval)
+                    cval["skin"] = "wide/itt_red" if _itt_player_idx == 0 else "wide/itt_girl"
+                    self.cast[cid] = cval
+                _itt_player_idx += 1
         self.default_set = default_set
         self.shots: dict[str, dict] = {}
         self._last_x: float | None = None
@@ -1508,7 +1517,10 @@ class ShotBuilder:
 
         # Auto-resolve "prev" coordinates/facing, tag/unarmed shorthands, walk["frames"] = [f0, f1], and "keys" start pos
         for fid, fspec in figs.items():
+            _cf_tag = (self.cast.get(fid) or {}).get("tag")
             _tag_val = fspec.pop("tag", None)
+            if _tag_val is None and _cf_tag and _cf_tag is not False:
+                _tag_val = _cf_tag
             if _tag_val:
                 acts.setdefault(fid, [])
                 if not any(a.get("kind") == "tag" for a in acts[fid]):
@@ -1631,7 +1643,8 @@ class ShotBuilder:
             ):
                 subj = {"at": self._midpoint(figs, subj), "facing": 0, "h": 2.2, "min_d": max(min_d, 4.2)}
 
-        # Guard 2b: prevent side-look on tight face reaction closeups without locking normal 3/4, hero, or action shots to "look: cam"
+        # Guard 2b: in a narrative film, actors look at OTHER actors/props (NOT dead-eyed into the camera lens!).
+        # Only leave `look="cam"` when explicitly requested with `allow_fourth_wall` / `pov`.
         _cam_closeups = {"face_closeup", "reaction_closeup", "ecu_eye", "closeup"}
         _raw_tags = list(raw.get("tags") or [])
         _allow_sidelook = any(isinstance(t, str) and t == "allow_sidelook" for t in _raw_tags)
@@ -1639,9 +1652,7 @@ class ShotBuilder:
             _sfid = orig_subject.replace("face:", "").strip()
             if _sfid in figs and not figs[_sfid].get("keys") and not figs[_sfid].get("walk"):
                 _lk = figs[_sfid].get("look")
-                if _lk is None and orig_subject.startswith("face:"):
-                    figs[_sfid]["look"] = "cam"
-                elif isinstance(_lk, str) and _lk != "cam" and _lk in figs:
+                if isinstance(_lk, str) and _lk != "cam" and _lk in figs:
                     _p_self = figs[_sfid].get("at") or [0.0, 0.0, 0.0]
                     _p_other = figs[_lk].get("at") or (figs[_lk].get("walk", {}).get("via") or [None])[0]
                     if isinstance(_p_self, list) and isinstance(_p_other, list) and len(_p_self) >= 3 and len(_p_other) >= 3:
@@ -1651,8 +1662,21 @@ class ShotBuilder:
                             raise ValueError(
                                 f"Shot {sid}: tight face closeup '{shot}' has '{_sfid}' looking away at off-screen '{_lk}' "
                                 f"({_dist:.1f}m away). Switch to 'two_shot'/'over_shoulder' to show both, "
-                                "or bring them closer / use a natural forward/cam look."
+                                "or bring them closer / aim naturally at a visible prop/actor."
                             )
+
+        # Guard 2b-sign: ensure sign/board `prop_closeup` sub-shots include `span` so 9:16 vertical phones never crop edges.
+        _sign_pts_sb = [
+            tx["at"] for tx in (raw.get("texts") or [])
+            if isinstance(tx, dict) and isinstance(tx.get("at"), list) and len(tx["at"]) >= 3
+        ]
+        if _sign_pts_sb and sub_shots:
+            for _ss in sub_shots:
+                _sj = _ss.get("subject")
+                if isinstance(_sj, dict) and isinstance(_sj.get("at"), list) and "span" not in _sj:
+                    if any(math.dist(_sj["at"], sp) <= 1.8 for sp in _sign_pts_sb):
+                        _sj["span"] = 2.0
+                        _sj["h"] = max(float(_sj.get("h") or 1.2), 1.4)
 
         # Guard 2b-bis: ban back-of-head rear angles on single actors unless tagged 'allow_rear' (fw >= 4).
         _is_single_subj = isinstance(orig_subject, str) and not orig_subject.startswith(("two:", "group:"))

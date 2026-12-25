@@ -277,7 +277,7 @@ const MobActor: React.FC<{ m: CompiledWorld["mobs"][number]; lw: LoadedWorld; ag
     if (humanoid) return [p.id, heldObject(p, lw)] as const;
     const name = p.item ?? p.sprite ?? "";
     const flatVillager = villagerRig && !!p.sprite && !TOOL.test(name);
-    const scale = m.mob === "villager" ? 0.55 : flatVillager ? 0.82 : 0.85;
+    const scale = m.mob === "iron_golem" ? 1.28 : m.mob === "villager" ? 0.72 : flatVillager ? 0.92 : 0.98;
     return [p.id, { obj: propObject(p, lw, 16, true, scale, flatVillager ? [0, 0] : undefined, flatVillager ? 0.18 : undefined), grip: "tool" as HeldGrip }] as const;
   })), [held, lw, m.mob, humanoid, villagerRig]);
   const heldId = cue?.held !== undefined ? cue.held : held[0]?.id ?? null;

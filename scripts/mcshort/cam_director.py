@@ -149,7 +149,7 @@ SHOT_PRESETS = {
     "reaction_closeup": {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -10, "azimuthTo": 6,   "elevation": 2,  "elevationTo": 0,  "fov": 40, "fovTo": 36, "headroom": 0.19},
     "ecu_eye":          {"move": "hold",         "size": "close",  "sizeTo": "ecu",    "azimuth": 5,   "azimuthTo": -5,  "elevation": 1,  "elevationTo": 1,  "fov": 35, "fovTo": 30, "headroom": 0.16},
     "two_shot":         {"move": "orbit",        "size": "full",   "sizeTo": "full",   "azimuth": -16, "azimuthTo": 12,  "elevation": 5,  "elevationTo": 4,  "fov": 46, "fovTo": 42, "headroom": 0.26},
-    "prop_closeup":     {"move": "push",         "size": "full",   "sizeTo": "close",  "azimuth": 14,  "azimuthTo": -6,  "elevation": 14, "elevationTo": 10, "fov": 42, "fovTo": 36, "headroom": 0.24},
+    "prop_closeup":     {"move": "push",         "size": "full",   "sizeTo": "medium", "azimuth": 12,  "azimuthTo": -4,  "elevation": 8,  "elevationTo": 5,  "fov": 44, "fovTo": 40, "headroom": 0.20},
     "over_shoulder":    {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 132, "azimuthTo": 122, "elevation": 5,  "elevationTo": 4,  "fov": 44, "fovTo": 40, "headroom": 0.18},
     "ots_left":         {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 134, "azimuthTo": 124, "elevation": 5,  "elevationTo": 4,  "fov": 44, "fovTo": 40, "headroom": 0.18},
     "ots_right":        {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": -134,"azimuthTo": -124,"elevation": 5,  "elevationTo": 4,  "fov": 44, "fovTo": 40, "headroom": 0.18},
@@ -651,7 +651,8 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
     tan_h = math.tan(fov * DEG * 0.5)
     d = S["h"] / max(0.15, frac * 2.0 * tan_h)
     if "span" in S:
-        d_span = S["span"] / max(0.2, 1.22 * tan_h * _aspect())
+        # Leave comfortable horizontal margin on 9:16 vertical phone frames so signs/boards/two-shots never crop edges
+        d_span = S["span"] / max(0.18, 1.05 * tan_h * _aspect())
         d = max(d, d_span)
     d = max(d, S.get("min_d", 2.0), float(s.get("min_d", 0.0)))
     fa = math.atan2(S["fwd"][0], S["fwd"][2])

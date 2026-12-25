@@ -1776,7 +1776,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         }).filter((w) => w.text && Number.isFinite(w.a) && Number.isFinite(w.b));
         if (words.length && ((d.words?.words || d.words)?.[0]?.start != null || (d.words?.words || d.words)?.[0]?.s != null))
           warn('Caption start/end interpreted as seconds', '', '', '', 'INFO');
-        return { id: d.id || first, worlds, shots, fps, n: Math.max(...shots.map((s) => s.b)), warnings, words, inclusive, an };
+        const projShader = String(d.raw?.shader || an?.shader || 'server-shaders');
+        return { id: d.id || first, worlds, shots, fps, n: Math.max(...shots.map((s) => s.b)), warnings, words, inclusive, an, shader: projShader };
       }
       // World builder and renderer
       let R;
@@ -1790,13 +1791,23 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         orbit = new T.PerspectiveCamera(44, 1, 0.035, 1600),
         film = new T.PerspectiveCamera(45, 9 / 16, 0.035, 400),
         controls = new OrbitControls(orbit, R.domElement),
-        sun = new T.DirectionalLight(0xffdfbb, 2),
-        fill = new T.HemisphereLight(0xe1ecff, 0xb7a1c6, 1.9),
+        sun = new T.DirectionalLight(0xffe2a8, 3.15),
+        fill = new T.HemisphereLight(0x7eb8ff, 0x665536, 1.18),
+        glowLights = new T.Group(),
         debug = new T.Group(),
         cube = new T.BoxGeometry(),
         mats = new Map();
-      sun.position.set(-6, 10, 5);
-      scene.add(fill, sun, debug);
+      // Match Remotion / R3F ACESFilmic + crisp soft shadows from src/minecraft/VoxelWorld.tsx
+      R.toneMapping = T.ACESFilmicToneMapping;
+      R.toneMappingExposure = 1.0;
+      R.shadowMap.enabled = true;
+      R.shadowMap.type = T.PCFSoftShadowMap;
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048);
+      sun.shadow.bias = -0.0005;
+      sun.shadow.normalBias = 0.02;
+      sun.position.set(-14, 18, -11);
+      scene.add(fill, sun, sun.target, glowLights, debug);
       view.prepend(R.domElement);
       R.autoClear = false;
       R.setClearColor(0x101217);
@@ -1957,19 +1968,69 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       );
       sky.renderOrder = -100;
       scene.add(sky);
+      // Exact lighting & shader presets mirrored from src/minecraft/VoxelWorld.tsx (default: server-shaders)
+      const _MC_SKY = {
+        day: { sky: '#86b5ff', fog: '#bcd6ff', fogNear: 40, fogFar: 140, hemiSky: '#eef4ff', hemiGround: '#b0a080', hemi: 2.2, sun: '#fff4dc', sunI: 2.0, sunDir: [-0.45, 1, -0.6], blockLight: 0 },
+        sunset: { sky: '#f39a63', fog: '#f6b98a', fogNear: 30, fogFar: 120, hemiSky: '#ffcfa8', hemiGround: '#5a3d36', hemi: 1.1, sun: '#ffb070', sunI: 2.4, sunDir: [-1, 0.35, -0.3], blockLight: 4 },
+        night: { sky: '#1a2654', fog: '#22305e', fogNear: 40, fogFar: 140, hemiSky: '#9aaef0', hemiGround: '#2c2a48', hemi: 1.25, sun: '#d4e0ff', sunI: 1.35, sunDir: [0.7, 1, 0.55], blockLight: 10 },
+        nether: { sky: '#3a0c0c', fog: '#4a1410', fogNear: 10, fogFar: 60, hemiSky: '#ff8a5c', hemiGround: '#3a0806', hemi: 0.9, sun: '#ff9a6a', sunI: 0.3, sunDir: [0.2, 1, 0.3], blockLight: 10 },
+        cave: { sky: '#07080b', fog: '#0b0d12', fogNear: 8, fogFar: 45, hemiSky: '#6d7a96', hemiGround: '#141414', hemi: 0.35, sun: '#a0b0d0', sunI: 0, sunDir: [0, 1, 0], blockLight: 12 },
+        end: { sky: '#16101f', fog: '#1d1528', fogNear: 25, fogFar: 110, hemiSky: '#c6b6e8', hemiGround: '#2a2338', hemi: 0.9, sun: '#e8dcff', sunI: 0.4, sunDir: [0.3, 1, 0.2], blockLight: 8 },
+      };
+      const _MC_SHADER_RIG = {
+        'explainer-clean': { sky: '#7ab5ff', fog: '#b9dcff', fogNear: 55, fogFar: 195, hemiSky: '#f2f7ff', hemiGround: '#9e9888', hemi: 2.05, sun: '#fff8eb', sunI: 2.15, sunDir: [-0.45, 1, -0.6], blockLight: 0 },
+        'server-shaders': { sky: '#4798ff', fog: '#c4e2ff', fogNear: 68, fogFar: 220, hemiSky: '#7eb8ff', hemiGround: '#665536', hemi: 1.18, sun: '#ffe2a8', sunI: 3.15, sunDir: [-0.72, 0.85, -0.58], blockLight: 8 },
+        'server-shaders-night': { sky: '#14234e', fog: '#1d3266', fogNear: 42, fogFar: 150, hemiSky: '#8ca6ec', hemiGround: '#282848', hemi: 1.15, sun: '#cfe0ff', sunI: 1.55, sunDir: [0.68, 0.95, 0.55], blockLight: 11 },
+      };
       function lighting() {
         let o = E.w.sky || {},
-          s = prefs.sky === 'Auto' ? o.preset || o || 'Day' : prefs.sky,
-          [hi, lo, b] = skies[Object.keys(skies).find((k) => k.toLowerCase() === String(s).toLowerCase())] || skies.Day;
-        if (prefs.sky === 'Auto' && o.skyColor) {
+          rawP = prefs.sky === 'Auto' ? String(o.preset || o || 'day').toLowerCase() : String(prefs.sky).toLowerCase(),
+          baseLook = _MC_SKY[rawP] || _MC_SKY.day,
+          shMode = String(P?.shader || 'server-shaders');
+        if (shMode === 'server-shaders' && rawP === 'night') shMode = 'server-shaders-night';
+        const shRig = shMode !== 'default' && (rawP === 'day' || rawP === 'night' || rawP === 'sunset') ? _MC_SHADER_RIG[shMode] : null;
+        const look = shRig ? { ...baseLook, ...shRig } : baseLook;
+        let hi = look.sky, lo = look.fog;
+        if (prefs.sky === 'Auto' && o.skyColor && shMode === 'default') {
           hi = o.skyColor;
           lo = o.fogColor || o.skyColor;
         }
         sky.material.uniforms.hi.value.set(hi);
         sky.material.uniforms.lo.value.set(lo);
-        scene.fog = flags.Fog ? new T.Fog(o.fogColor || lo, o.fogNear ?? 14, o.fogFar ?? 80) : null;
-        fill.intensity = 2.05 * b * prefs.brightness;
-        sun.intensity = 1.9 * b * prefs.brightness;
+        const fogN = shMode === 'default' ? (o.fogNear ?? look.fogNear) : look.fogNear;
+        const fogF = shMode === 'default' ? (o.fogFar ?? look.fogFar) : look.fogFar;
+        scene.fog = flags.Fog ? new T.Fog(shMode === 'default' ? (o.fogColor || lo) : lo, fogN, fogF) : null;
+        fill.color.set(look.hemiSky);
+        fill.groundColor.set(look.hemiGround);
+        fill.intensity = look.hemi * prefs.brightness;
+        sun.color.set(look.sun);
+        sun.intensity = look.sunI * prefs.brightness;
+        const c = E.build.center || new T.Vector3(0, 1, 0);
+        const r = Math.max(12, Math.min(48, (E.build.radius || 18) * 1.1));
+        const sd = new T.Vector3(...look.sunDir).normalize();
+        sun.target.position.copy(c);
+        sun.position.copy(c).addScaledVector(sd, r * 2.1);
+        sun.shadow.camera.left = -r;
+        sun.shadow.camera.right = r;
+        sun.shadow.camera.top = r;
+        sun.shadow.camera.bottom = -r;
+        sun.shadow.camera.near = 0.5;
+        sun.shadow.camera.far = r * 4.5;
+        sun.shadow.camera.updateProjectionMatrix();
+        glowLights.clear();
+        if (look.blockLight > 0 && E.w?.ops) {
+          const glows = [];
+          for (const op of E.w.ops) {
+            if (!op?.at || !/lantern|torch|campfire|glowstone|shroomlight|lamp_on|furnace/.test(String(op.block || ''))) continue;
+            glows.push([op.at[0] + 0.5, op.at[1] + 0.5, op.at[2] + 0.5]);
+            if (glows.length >= 12) break;
+          }
+          for (const [gx, gy, gz] of glows) {
+            const pl = new T.PointLight(0xffd9a0, look.blockLight * 0.72 * prefs.brightness, 11, 1.6);
+            pl.position.set(gx, gy, gz);
+            glowLights.add(pl);
+          }
+        }
         for (let m of [...E.build.materials, ...mats.values()]) {
           let map = prefs.style === 'Textured' ? m.userData.tex || null : null;
           if (m.map !== map || m.wireframe !== (prefs.style === 'Wireframe')) {
@@ -2983,7 +3044,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                   // Match HOLD table in src/minecraft/mobs/Mob.tsx (villager/witch arms, iron_golem hand, quadruped mouth, etc.)
                   const isGolem = mobName === 'iron_golem' || String(model.defaultTexture || '').startsWith('entity/iron_golem');
                   const holdMap = {
-                    humanoid: ['right_arm', isGolem ? [0, 26.5, -3.6] : [-1, 10, -2.5]],
+                    humanoid: ['right_arm', isGolem ? [0, 26.5, -4.4] : [-1, 10, -2.5]],
                     villager: ['arms', [0, 3.5, -6.2]],
                     illager: ['right_arm', [-1, 10, -2.5]],
                     quadruped: ['head', [0, 3, -7]],
@@ -3198,7 +3259,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           const item = s.held[d.id]?.filter((a) => a.f <= f).at(-1)?.item;
           if (j.itemAnchor && item !== r.item) {
             j.itemAnchor.clear();
-            if (item) propModel(j.itemAnchor, { kind: item, size: 0.62, held: true });
+            const isGolemH = String(d.mob || '').toLowerCase() === 'iron_golem' || String(model.defaultTexture || '').startsWith('entity/iron_golem');
+            const holdSz = isGolemH ? 1.18 : model.rig === 'villager' || model.rig === 'illager' ? 0.72 : model.rig === 'quadruped' || model.rig === 'cat' ? 0.68 : 0.88;
+            if (item) propModel(j.itemAnchor, { kind: item, size: holdSz, held: true });
             r.item = item;
           }
           // Preview raw.armor (vanilla humanoid tiers: helmet/chest/legs/boots in px Y-down part space)
@@ -3486,7 +3549,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         let item = s.held[d.id]?.filter((a) => a.f <= f).at(-1)?.item;
         if (j.itemAnchor && item !== r.item) {
           j.itemAnchor.clear();
-          if (item) propModel(j.itemAnchor, { kind: item, size: 0.68, held: true });
+          if (item) propModel(j.itemAnchor, { kind: item, size: 0.88, held: true });
           r.item = item;
         }
       }
@@ -3590,18 +3653,37 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           const el = el0 + (el1 - el0) * u;
           const fov = fov0 + (fov1 - fov0) * u;
           // Continuous slight dolly-in push (matching 0/176 static holds in 25k-view hits!)
-          const baseDist = (sizeDist[activeType] ?? 1.9) * hRef * distBoost * (1 - 0.06 * u);
+          const signNear = rs.isPoint && (s.fx?.texts || []).some((tx) => tx?.at && Math.hypot(tx.at[0] - p[0], tx.at[1] - p[1], tx.at[2] - p[2]) <= 1.8);
+          const spanEff = signNear ? Math.max(sp, 2.0) : sp;
+          let baseDist = (sizeDist[activeType] ?? 1.9) * hRef * distBoost * (1 - 0.06 * u);
+          if (spanEff > 0) {
+            // Fit horizontal width on 9:16 vertical phone screens so signs/boards/two-shots never crop edges!
+            const hfov = 2 * Math.atan(Math.tan((fov * rad) * 0.5) * (9 / 16));
+            const dFitW = (spanEff * 0.68) / Math.max(0.08, Math.tan(hfov * 0.5));
+            baseDist = Math.max(baseDist, dFitW);
+          }
           const lookY = rs.isPoint ? p[1] + h * 0.45 : (activeType.includes('closeup') || activeType === 'ecu_eye' ? p[1] + h * 0.78 : p[1] + h * 0.56);
           const isWorldSpace = rs.isPoint || typeof (active.subject ?? s.subject) === 'string' && (String(active.subject ?? s.subject).startsWith('two:') || String(active.subject ?? s.subject).startsWith('group:'));
           const baseYaw = isWorldSpace ? 0 : -(rs.facing || 0) * rad;
           const th = baseYaw + az * rad;
           const elr = el * rad;
+          let camPos = [
+            p[0] + Math.cos(elr) * Math.sin(th) * baseDist,
+            Math.max(0.45, lookY + Math.sin(elr) * baseDist),
+            p[2] + Math.cos(elr) * Math.cos(th) * baseDist,
+          ];
+          // Anti-clipping: nudge camera out of solid voxel blocks so it never phases inside walls
+          const cellSet = s.env?.build?.cells;
+          if (cellSet && cellSet.size) {
+            const isSolidAt = (pt) => cellSet.has(Math.floor(pt[0]) + ',' + Math.floor(pt[1]) + ',' + Math.floor(pt[2]));
+            for (let step = 0; step < 8 && isSolidAt(camPos); step++) {
+              camPos[1] += 0.45;
+              camPos[0] += (p[0] - camPos[0]) * 0.08;
+              camPos[2] += (p[2] - camPos[2]) * 0.08;
+            }
+          }
           o = {
-            pos: [
-              p[0] + Math.cos(elr) * Math.sin(th) * baseDist,
-              Math.max(0.45, lookY + Math.sin(elr) * baseDist),
-              p[2] + Math.cos(elr) * Math.cos(th) * baseDist,
-            ],
+            pos: camPos,
             look: [p[0], lookY, p[2]],
             fov,
           };
@@ -4896,21 +4978,17 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           const cv = document.createElement('canvas');
           cv.width = 512; cv.height = Math.max(160, 88 * lines.length + 56);
           const p = cv.getContext('2d');
-          p.fillStyle = 'rgba(18, 18, 24, 0.72)';
-          p.fillRect(0, 12, cv.width, cv.height - 24);
-          p.strokeStyle = tx.color || '#ffffff';
-          p.lineWidth = 6;
-          p.strokeRect(4, 16, cv.width - 8, cv.height - 32);
-          const fontPx = lines.length > 1 ? 64 : 92;
+          // Clean vanilla Minecraft sign ink directly on the oak_planks board (no dark AI HUD border!)
+          p.clearRect(0, 0, cv.width, cv.height);
+          const fontPx = lines.length > 1 ? 68 : 96;
           p.font = `bold ${fontPx}px monospace`;
           p.textAlign = 'center';
           p.textBaseline = 'middle';
-          p.lineWidth = lines.length > 1 ? 8 : 10;
-          p.strokeStyle = '#111116';
-          p.fillStyle = tx.color || '#ffffff';
           lines.forEach((lnText, li) => {
             const cy = (cv.height / 2) + (li - (lines.length - 1) / 2) * (fontPx * 1.15);
-            p.strokeText(lnText, cv.width / 2, cy);
+            p.fillStyle = 'rgba(28, 18, 10, 0.85)';
+            p.fillText(lnText, cv.width / 2 + 5, cy + 5);
+            p.fillStyle = tx.color || '#1c120a';
             p.fillText(lnText, cv.width / 2, cy);
           });
           const tex = new T.CanvasTexture(cv);
@@ -5167,6 +5245,41 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         );
         if (change && P.worlds[E.id] && P.shots[0] !== S && !edCamLock) orient();
       }
+      // Authentic vanilla Minecraft NameTag (matches src/minecraft/NameTag.tsx: white pixel text on black@25%, always facing camera)
+      const _nameTagTexCache = new Map();
+      function _makeNameTagSprite(text) {
+        const clean = String(text || '').trim();
+        if (!clean) return null;
+        let tex = _nameTagTexCache.get(clean);
+        if (!tex) {
+          const cv = document.createElement('canvas');
+          const S = 4, H = 12 * S;
+          const probe = cv.getContext('2d');
+          probe.font = `bold ${8 * S}px monospace`;
+          const W = Math.max(24 * S, Math.ceil(probe.measureText(clean).width) + 8 * S);
+          cv.width = W; cv.height = H;
+          const g = cv.getContext('2d');
+          g.fillStyle = 'rgba(0,0,0,0.28)';
+          g.fillRect(0, 0, W, H);
+          g.font = `bold ${8 * S}px monospace`;
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.fillStyle = '#ffffff';
+          g.fillText(clean, W / 2, H / 2 + 1);
+          tex = new T.CanvasTexture(cv);
+          tex.magFilter = T.NearestFilter;
+          tex.minFilter = T.LinearFilter;
+          tex.colorSpace = T.SRGBColorSpace;
+          _nameTagTexCache.set(clean, { tex, aspect: W / H });
+          tex = _nameTagTexCache.get(clean);
+        }
+        const sp = new T.Sprite(new T.SpriteMaterial({ map: tex.tex, transparent: true, depthTest: false, fog: false, toneMapped: false }));
+        sp.center.set(0.5, 0);
+        sp.renderOrder = 1100;
+        const hW = 0.28;
+        sp.scale.set(hW * tex.aspect, hW, 1);
+        return sp;
+      }
       function fx(keys, f) {
         if (!Array.isArray(keys) || !keys.length) return 0;
         let k = keys.findIndex((x) => x[0] >= f);
@@ -5195,6 +5308,24 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               h = support(E, r.o.at);
             r.shadow.visible = r.root.visible && isFinite(h) && y - h < 2;
             r.shadow.position.set(x, h + 0.026, z);
+          }
+          // Render vanilla Minecraft NameTag above actor when `tag` act or cast `tag` is set
+          const tagAct = (s.acts?.[id] || []).find((ac) => ac && ac.kind === 'tag' && L >= (ac.f || 0) && L < (ac.f || 0) + (ac.len || 9999) && ac.text);
+          const tagLabel = tagAct?.text || r.d?.tag || '';
+          if (tagLabel && !r.d?.prop) {
+            if (!r.nameTag || r.nameTagLabel !== tagLabel) {
+              if (r.nameTag) r.nameTag.removeFromParent();
+              r.nameTag = _makeNameTagSprite(tagLabel);
+              r.nameTagLabel = tagLabel;
+              if (r.nameTag) sceneRoot.add(r.nameTag);
+            }
+            if (r.nameTag) {
+              const ah = (r.d?.h || 1.8) * (r.o.scale ?? r.d?.scale ?? 1);
+              r.nameTag.visible = r.root.visible;
+              r.nameTag.position.set(r.o.at[0], r.o.at[1] + ah + 0.32, r.o.at[2]);
+            }
+          } else if (r.nameTag) {
+            r.nameTag.visible = false;
           }
         }
         updateShotFX(s, L);

@@ -95,6 +95,7 @@ def load(path=None):
         d.setdefault("maxCuts", SPEC.get("maxCuts", defs.get("maxCuts", 3)))
     topic = core.CFG.get("topic")
     topic_defaults = {
+        "in-this-town": {"shader": "server-shaders", "cameraStyle": "in-this-town"},
         "explainer": {"shader": "explainer-clean", "cameraStyle": "explainer", "captions": {"style": "clean-sans", "y": 0.59, "size": 1.0, "letterCase": "keep", "motion": "on-beat"}},
         "server-lore": {"shader": "server-shaders", "cameraStyle": "server-lore", "captions": {"style": "smp-pixel", "y": 0.575, "size": 0.88, "letterCase": "upper", "accentColor": "#ffd84d", "motion": "on-beat"}},
         "story-time": {"shader": "explainer-clean", "cameraStyle": "story-time", "captions": {"style": "clean-sans", "y": 0.87, "size": 0.68, "letterCase": "keep", "motion": "on-beat"}},

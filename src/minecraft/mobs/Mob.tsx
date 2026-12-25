@@ -942,15 +942,15 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     const isGolem = model.defaultTexture.startsWith("entity/iron_golem");
     if (isGolem) {
       if (g === "block") {
-        held.position.set(0, 26.5 - by, -4.5); held.rotation.set(0, 0.45, 0); held.scale.setScalar(1.45);
+        held.position.set(0, 26.5 - by, -4.8); held.rotation.set(0, 0.45, 0); held.scale.setScalar(1.62);
       } else if (g === "hang") {
         // Iron Golem arm spans y=-2.5..27.5, z=-3..3; hang clearly from front-bottom of fist instead of inside upper arm
-        held.position.set(0, 27.2 - by, -3.8); held.rotation.set(0, 0, 0); held.scale.setScalar(1.45);
+        held.position.set(0, 27.2 - by, -4.4); held.rotation.set(0, 0, 0); held.scale.setScalar(1.62);
       } else {
         const x = new THREE.Vector3(...h.x), y = new THREE.Vector3(...h.y);
-        held.matrix.makeBasis(x, y, x.clone().cross(y)).setPosition(0, 26.5 - by, -3.6);
+        held.matrix.makeBasis(x, y, x.clone().cross(y)).setPosition(0, 26.5 - by, -4.4);
         held.matrix.decompose(held.position, held.quaternion, held.scale);
-        held.scale.multiplyScalar(1.35);
+        held.scale.multiplyScalar(1.58);
       }
     } else if (model.rig === "humanoid" && g === "block") {
       // a small cube just past the fist (its base against the fist's end), a little forward, turned to read as a cube

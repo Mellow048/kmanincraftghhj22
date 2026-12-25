@@ -2259,7 +2259,7 @@ def check_reference_compliance(
         #   - HELD_PROP_NOT_RENDERED: props=[{heldBy, item}] missing raw.held[heldBy] (causes invisible poppy in tester/preview!)
         #   - SIGN_UNFRAMED_OR_EMPTY: narration mentions a sign/board without visible text/sign prop or without framing it
         _SIGN_MENTION_RE = re.compile(
-            r"\b(?:sign|signboard|chalkboard|notice\s+board|wanted\s+poster)\b",
+            r"\b(?:sign|signboard|chalkboard|notice\s+board|town\s+board|wanted\s+poster|read\s+the\s+board|the\s+board\s+read|flipped\s+(?:the|his|her|my)\s+board)\b",
             re.I,
         )
         missing_held_hits: list[str] = []
@@ -2331,6 +2331,196 @@ def check_reference_compliance(
             fail(
                 f"SIGN_UNFRAMED_OR_EMPTY: shot(s) {unframed_sign_hits[:8]} narrate a sign/board that is missing text or unframed! "
                 "FIX: place `make_sign_board(...)` + `raw.texts=[{{'at': ..., 'text': ..., 'scale': 0.5}}]` AND add a `sub_shot('prop_closeup', {{'at': sign_pos, 'h': 1.2}}, ...)` or point `subject` at the sign."
+            )
+
+        # 11g. Cinema quality, anti-phasing, anti-fourth-wall, and strict narration-pixel parity (fw >= 4)
+        _SMOKE_RE = re.compile(r"\b(?:black\s+smoke|smoke\s+puff(?:ed|s)?|puff\s+of\s+smoke|ash\s+puff(?:ed|s)?)\b", re.I)
+        _FIRE_WORD_RE = re.compile(r"\b(?:through\s+the\s+fire|flames?\s+(?:leaped|rose|roared)|caught\s+fire|roaring\s+furnace)\b", re.I)
+        _OFFER_HANDOFF_RE = re.compile(r"\b(?:offered|handed|passed)\s+(?:a|an|the|his|her|my)?\s*(?:\w+\s+){0,2}(?:to|into)\b", re.I)
+        _SMALL_MOBS = {"cat", "chicken", "wolf", "dog", "rabbit", "fox", "bat", "bee", "parrot", "silverfish"}
+
+        def _num_f(val: object, default: float = 0.0) -> float:
+            if isinstance(val, (int, float)):
+                return float(val)
+            s = str(val or "").strip().lower()
+            if s == "mid":
+                return 30.0
+            if s == "end":
+                return 60.0
+            try:
+                return float(s)
+            except (TypeError, ValueError):
+                return default
+
+        def _pos_at_f(fv: dict, f_q: float) -> tuple[float, float] | None:
+            wk = fv.get("walk")
+            if isinstance(wk, dict) and isinstance(wk.get("via"), list) and len(wk["via"]) >= 2:
+                pts = [p for p in wk["via"] if _is_v3(p)]
+                if len(pts) >= 2:
+                    st_f = _num_f(wk.get("start"), 0.0)
+                    spd = max(0.01, _num_f(wk.get("speed"), 0.1))
+                    elapsed = max(0.0, f_q - st_f)
+                    dist_left = elapsed * spd
+                    for i in range(1, len(pts)):
+                        seg = math.dist((pts[i - 1][0], pts[i - 1][2]), (pts[i][0], pts[i][2]))
+                        if dist_left <= seg or i == len(pts) - 1:
+                            t = 1.0 if seg < 1e-4 else min(1.0, dist_left / seg)
+                            return (
+                                float(pts[i - 1][0]) + (float(pts[i][0]) - float(pts[i - 1][0])) * t,
+                                float(pts[i - 1][2]) + (float(pts[i][2]) - float(pts[i - 1][2])) * t,
+                            )
+                        dist_left -= seg
+            ks = fv.get("keys")
+            if isinstance(ks, list) and ks:
+                valid_ks = [k for k in ks if isinstance(k, dict) and _is_v3(k.get("at"))]
+                if valid_ks:
+                    if f_q <= _num_f(valid_ks[0].get("f"), 0.0):
+                        return (float(valid_ks[0]["at"][0]), float(valid_ks[0]["at"][2]))
+                    for i in range(1, len(valid_ks)):
+                        f0k = _num_f(valid_ks[i - 1].get("f"), float((i - 1) * 15))
+                        f1k = _num_f(valid_ks[i].get("f"), f0k + 15.0)
+                        if f_q <= f1k or i == len(valid_ks) - 1:
+                            t = 1.0 if f1k <= f0k else max(0.0, min(1.0, (f_q - f0k) / (f1k - f0k)))
+                            a0, a1 = valid_ks[i - 1]["at"], valid_ks[i]["at"]
+                            return (float(a0[0]) + (float(a1[0]) - float(a0[0])) * t, float(a0[2]) + (float(a1[2]) - float(a0[2])) * t)
+            at_p = fv.get("at")
+            if _is_v3(at_p):
+                return (float(at_p[0]), float(at_p[2]))
+            return None
+
+        look_cam_hits: list[str] = []
+        moving_shots = 0
+        phasing_hits: list[str] = []
+        smoke_hits: list[str] = []
+        fire_hits: list[str] = []
+        offer_hits: list[str] = []
+        cast_map = ak.get("cast") if isinstance(ak.get("cast"), dict) else {}
+
+        for sid, sp in sorted(shots.items()):
+            if not isinstance(sp, dict):
+                continue
+            raw = sp.get("raw") if isinstance(sp.get("raw"), dict) else {}
+            figs_s = sp.get("figs") if isinstance(sp.get("figs"), dict) else {}
+            acts_s = sp.get("acts") if isinstance(sp.get("acts"), dict) else {}
+            tags_s = {str(t) for t in (raw.get("tags") or []) if isinstance(t, str)}
+            cue_txt = str(cue_map.get(str(sid)) or "")
+            dur_s = shot_durs.get(str(sid), 60)
+
+            # Fourth-wall look="cam" audit (skip intentional POV / allow_fourth_wall)
+            if not raw.get("pov") and "allow_fourth_wall" not in tags_s:
+                if any(
+                    isinstance(fv, dict) and str(fv.get("look") or "").lower() in ("cam", "camera")
+                    for fv in figs_s.values()
+                ):
+                    look_cam_hits.append(str(sid))
+
+            # Track whether ANY actor actually translates across frame (blocks standing + panning spam!)
+            moved = False
+            for fv in figs_s.values():
+                if not isinstance(fv, dict):
+                    continue
+                pts_mv = _actor_path_pts(fv)
+                if len(pts_mv) >= 2 and math.dist((pts_mv[0][0], pts_mv[0][2]), (pts_mv[-1][0], pts_mv[-1][2])) >= 0.25:
+                    moved = True
+                    break
+            if moved:
+                moving_shots += 1
+
+            # Actor-through-actor phasing check across sampled frames
+            skip_ov = any(t in tags_s for t in ("allow_overlap", "hug", "carry")) or any(
+                isinstance(a, dict) and a.get("kind") in ("ride", "bed", "carry")
+                for al in acts_s.values() if isinstance(al, list) for a in al
+            )
+            if not skip_ov and len(figs_s) >= 2:
+                fids_s = sorted(figs_s.keys())
+                hit_pair = None
+                for fq in range(0, max(1, dur_s), 10):
+                    pos_now = {fid: _pos_at_f(figs_s[fid], float(fq)) for fid in fids_s if isinstance(figs_s[fid], dict)}
+                    for ia in range(len(fids_s)):
+                        pa = pos_now.get(fids_s[ia])
+                        if pa is None:
+                            continue
+                        mob_a = str((cast_map.get(fids_s[ia]) or {}).get("mob") or "").lower()
+                        for ib in range(ia + 1, len(fids_s)):
+                            pb = pos_now.get(fids_s[ib])
+                            if pb is None:
+                                continue
+                            mob_b = str((cast_map.get(fids_s[ib]) or {}).get("mob") or "").lower()
+                            min_sep = 0.40 if (mob_a in _SMALL_MOBS or mob_b in _SMALL_MOBS) else 0.55
+                            d_ab = math.dist(pa, pb)
+                            if d_ab < min_sep:
+                                hit_pair = f"{sid}({fids_s[ia]}<->{fids_s[ib]}@{fq}f={d_ab:.2f}m)"
+                                break
+                        if hit_pair:
+                            break
+                    if hit_pair:
+                        break
+                if hit_pair:
+                    phasing_hits.append(hit_pair)
+
+            # Narration-to-pixel smoke / fire / offer-handoff checks
+            if cue_txt and _SMOKE_RE.search(cue_txt):
+                has_smoke = any(bool(raw.get(k)) for k in ("bursts", "smoke", "fires", "steam"))
+                if not has_smoke:
+                    smoke_hits.append(str(sid))
+
+            if cue_txt and _FIRE_WORD_RE.search(cue_txt):
+                s_nm = str(sp.get("set") or "")
+                has_fire = bool(raw.get("fires"))
+                if not has_fire and s_nm:
+                    vf_p = proj / "sets" / f"{s_nm}.voxel.json"
+                    if vf_p.is_file():
+                        vd_f = _read_json(vf_p)
+                        has_fire = any(
+                            any(k in str(op.get("block") or "") for k in ("fire", "campfire", "furnace", "torch", "lava", "magma"))
+                            for op in (vd_f.get("ops") or [])
+                        )
+                if not has_fire:
+                    fire_hits.append(str(sid))
+
+            if cue_txt and _OFFER_HANDOFF_RE.search(cue_txt):
+                held_s = raw.get("held") if isinstance(raw.get("held"), dict) else {}
+                items_s = raw.get("items") if isinstance(raw.get("items"), list) else []
+                has_gain = any(
+                    isinstance(seq, list) and any(isinstance(e, dict) and e.get("item") and float(e.get("f") or 0) > 0 for e in seq)
+                    for seq in held_s.values()
+                )
+                has_loss = any(
+                    isinstance(seq, list) and any(isinstance(e, dict) and not e.get("item") and float(e.get("f") or 0) > 0 for e in seq)
+                    for seq in held_s.values()
+                )
+                if not items_s and not (has_gain and has_loss):
+                    offer_hits.append(str(sid))
+
+        if len(look_cam_hits) > max(2, int(len(shots) * 0.1)):
+            fail(
+                f"EXCESSIVE_LOOK_CAM: {len(look_cam_hits)}/{len(shots)} shot(s) {look_cam_hits[:8]} stare straight into the camera (`look='cam'`)! "
+                "This is a story film, not a vlog — aim `look` at other actors, props, or doors (tag `allow_fourth_wall` only for intentional POV/hook moments)."
+            )
+        if len(shots) >= 12 and moving_shots / max(1, len(shots)) < 0.35:
+            fail(
+                f"STANDING_PAN_SPAM: only {moving_shots}/{len(shots)} shots ({int(100 * moving_shots / len(shots))}%) have actors physically moving (>=0.25m)! "
+                "Stop spamming stand-and-pan statues — add walk/run paths, chases, leans, crouches, handoffs, and cut variety."
+            )
+        if phasing_hits:
+            fail(
+                f"ACTOR_PHASING: actors clip right through each other in {phasing_hits[:8]}! "
+                "FIX: route walk paths around other actors (>=0.55m humanoid, >=0.40m small mobs) or tag intentional `hug`/`carry`/`allow_overlap`."
+            )
+        if smoke_hits:
+            fail(
+                f"SMOKE_BURST_MISSING: shot(s) {smoke_hits[:8]} narrate smoke/ash puffing with ZERO `raw.bursts`/`raw.smoke`/`raw.fires`! "
+                "FIX: spawn a dark grey/white smoke burst at the furnace/source."
+            )
+        if fire_hits:
+            fail(
+                f"FIRE_OR_FLAME_UNANIMATED: shot(s) {fire_hits[:8]} narrate fire/flames/roaring furnace with NO fire/campfire/furnace block or `raw.fires` in the set! "
+                "FIX: add a visible furnace/campfire/fire block or `raw.fires`."
+            )
+        if offer_hits:
+            fail(
+                f"OFFER_HANDOFF_NO_ARC: shot(s) {offer_hits[:8]} narrate offering/handing/passing something with NO giver->receiver held transition or `raw.items` arc! "
+                "FIX: animate the 5-beat handoff (`patChest` -> `reach` -> `raw.items` arc + giver loss / receiver gain)."
             )
 
     return list(dict.fromkeys(fails)), list(dict.fromkeys(warns))
