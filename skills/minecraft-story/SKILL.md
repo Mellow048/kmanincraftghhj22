@@ -7,9 +7,9 @@ description: Build, visually self-audit, and ship vertical 9:16 Minecraft shorts
 
 Every decision obeys [`RULES.md`](RULES.md) first, then the active topic guide (`topics/<topic>/README.md`), [`CINEMATOGRAPHY.md`](CINEMATOGRAPHY.md), and [`ENGINE_API.md`](ENGINE_API.md).
 
-## Reference Quality Bar (2026-12-17 — read before any story/keying)
+## Reference Quality Bar (Mandatory Baseline — Read First!)
 
-Two new owner references set the floor: `topics/in-this-town/WHY-IT-WORKED.md` (rule + personal stake in first 4s, physical scale, wound→mirror, ticking-clock escalation, hard choice ending) and `topics/server-lore/` (`He Kept Digging STRAIGHT DOWN..`: third-person hook with goal, one repeated visual gag montage, ritual phone calls, unbreakable dead-end, parent reversal, warm payoff). Study the structure, never copy the plot.
+Before writing any story or shot, run `python3 scripts/reference_gate.py --digest` and read [`docs/REFERENCE_BASELINE_CARD.md`](../../docs/REFERENCE_BASELINE_CARD.md) plus at least 2 real bundles under [`topics/in-this-town/reference/`](../../topics/in-this-town/reference/) (`the-player-who-sold-everything-for-a-zombie` + `MAKING_A_VIDEO_THAT_IS_NOT_BORING.md` for visual/staging craft; `creeper-parents` / `enderman-parents` for script & idea quality; `topics/server-lore/` for server-lore). Study the structure, never copy the plot.
 
 - **Hook in first 4s:** weird rule/forbidden action AND personal stakes/goal, shown on Frame 0. No logo/establishing pan/background lecture.
 - **Zero narration-video mismatch:** every noun/verb at `@word` is physically on screen AT or BEFORE it is spoken (object, place, body action, held prop, FX). If the frame does not show it, rewrite/restage — never render "believe me bro".
@@ -41,10 +41,10 @@ render). The single-pass pipeline below is the fast path; both obey the same Ref
    - Frame size, subject focus (`subject={"at": ...}` / `two:a,b` / `wide`), and eyelines match spoken nouns/verbs on every cue.
    - **Natural Eyelines:** Look at partners (`"look": "girl"`), interactive props (`"look": [x,y,z]`), or travel heading. Do **NOT** force `"look": "cam"` across walking, two-shot, or dialogue scenes (`preflight --strict` rejects >50% `look: "cam"` stalker spam!). Also avoid `BACK_TO_CAMERA`.
    - **Purposeful 2–4s Pacing:** Keep shots readable (`2.0–3.8s`), split >4.0s cues via `sub_shots`, keep camera level (`roll=0`) on `explainer` & `server-lore`, and only use gentle purposeful moves (`three_quarter`, `over_shoulder`, `hero`, `low_angle`, `high_angle`, `reaction_closeup`, `wide`) on `in-this-town`.
-   - Use `"cat"` for cats, `"unarmed": True` in `figs` to hide forced default Piglin swords, `"tag": "Name"` for floating nametags, and `raw.sunDisc` for sunlight stories.
+   - Use `"cat"` for cats, `"unarmed": True` in `figs` to hide forced default Piglin swords, `"tag": "Name"` for floating nametags, and `raw.sunDisc` (`size: 12-20`) **paired with `raw.cycle`** for sunlight stories (without `raw.cycle`, `sunDisc` renders nothing!).
 5. **Fast Static Checks + Double-Check Loop (CI Does Heavy TTS/Smoke/Render!):**
-   - Run locally (and **re-run once after your final edit** if you're a fast model like Flash!): `python3 scripts/preflight.py <slug> --strict && python3 scripts/test_direction.py && npm run typecheck`.
-   - Push to `main` and dispatch `.github/workflows/render-chunked-tts.yml` (`engine=edge`, `audit_only=true`, `skip_qwen=true` to save NIM RPM while doing **agent self-critique** first!).
+   - Run locally (and **re-run once after your final edit** if you're a fast model like Flash!): `python3 scripts/preflight.py <slug> --strict && python3 scripts/reference_gate.py <slug> --strict && python3 scripts/test_direction.py && npm run typecheck`.
+   - Push to `main` and dispatch `.github/workflows/render-chunked-tts.yml` (`engine=edge`, `audit_only=true`; skips Qwen automatically unless `run_qwen=true`, `skip_qwen=true` also accepted for zero-NIM-RPM **agent self-critique** first!).
    - Download `audit-<CompId>` and **inspect EVERY `sheet*.png` with `read_file`** — never skip this step, never ship stale sheets, never ask the user whether it looks good! Fix every missing prop, bad eyeline, tiny item, or wrong framing and re-audit.
 6. **Review, Final Cloud Render & Ship:**
    - Fill `projects/<slug>/review.md` with concrete per-shot observations from real smoke pixels + `4 self-review answers`, update `PLAN.md`.

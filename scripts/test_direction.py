@@ -4101,8 +4101,18 @@ def fixture_reference_gate_remaster(tmp: Path) -> None:
         "- ring bell: holding mallet -> hears alarm -> windup shoulder -> swing forward -> clang on word -> guards turn -> bell keeps swaying.\n\n"
         "## 5. Burst Allowlist\n- shot 12: bell chime gold spark\n"
     )
+    rg_presets = ["three_quarter", "two_shot", "low_angle", "medium", "over_shoulder", "hero"]
     two_zone_shots = {
-        f"{i:02d}": {"set": "cave-night" if i <= 6 else "village-dawn", "raw": {}}
+        f"{i:02d}": {
+            "set": "cave-night" if i <= 6 else "village-dawn",
+            "cam": {"shot": rg_presets[(i - 1) % len(rg_presets)], "subject": "hero", "fov": 46, "fovTo": 42, "azimuth": 0, "azimuthTo": 5},
+            "acts": {"hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": "nod", "f": 12, "n": 2}, {"kind": "reach", "f": 24, "len": 12}]},
+            "raw": (
+                {"worldMarks": [{"at": [0, 2.2, 2], "text": "CLANG", "color": "#ffd84d", "from": 4}]} if i == 1
+                else {"shake": [{"f": 6, "len": 8, "amp": 0.04}]} if i == 12
+                else {}
+            ),
+        }
         for i in range(1, 13)
     }
     good_proj = tmp / "rg-good"
@@ -4341,12 +4351,17 @@ def fixture_remaster_v5_anti_slop_and_tester(tmp: Path) -> None:
         sid = f"{i:02d}"
         raw = {}
         if i == 6:
-            raw = {"held": {"hero": [{"f": 0, "item": "carved_pumpkin"}, {"f": 12}], "baker": [{"f": 12, "item": "carved_pumpkin"}]}}
+            raw = {"held": {"hero": [{"f": 0, "item": "carved_pumpkin"}, {"f": 12}], "baker": [{"f": 12, "item": "carved_pumpkin"}]}, "shake": [{"f": 12, "len": 6, "amp": 0.03}]}
+        elif i == 1:
+            raw = {"worldMarks": [{"at": [0, 2.2, 2], "text": "RAIN", "color": "#93c5fd", "from": 4}]}
         c_shots[sid] = {
             "set": "alley-rain" if i <= 6 else "cottage-warm",
-            "cam": {"shot": presets[i - 1], "subject": "hero" if i % 2 else "two:hero,baker"},
+            "cam": {"shot": presets[i - 1], "subject": "hero" if i % 2 else "two:hero,baker", "fov": 46, "fovTo": 42, "azimuth": 0, "azimuthTo": 5},
             "figs": {"hero": {"at": [0, 0, 2], "facing": 0}, "baker": {"at": [1.5, 0, 2], "facing": 90}},
-            "acts": {},
+            "acts": {
+                "hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": "nod", "f": 14, "n": 2}],
+                "baker": [{"kind": "reach", "f": 4, "len": 12}, {"kind": "headShake", "f": 20}],
+            },
             "raw": raw,
         }
     (clean / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4}), encoding="utf-8")
@@ -5108,6 +5123,7 @@ def fixture_v9_skeleton_well_slop_regressions(tmp: Path) -> None:
     st.set(-1, 0, 0, "cobblestone"); st.set(1, 0, 0, "cobblestone")
     st.set(-1, 0, 1, "cobblestone"); st.set(1, 0, 1, "cobblestone")
     st.add_shade_tree(4, 2, h=4, overhang_dx=-2, overhang_dz=0, radius=1)
+    st.add_tree_ring(x0=-20, x1=22, z_back=-13, z_front=18)
     st.set(0, 1, -1, "lantern")
     sc.Stage.write_variant(good / "sets", "well-yard", st.build_voxel("well-yard"), backdrop_seed=7)
     (good / "sets" / "forge-room.voxel.json").write_text(json.dumps({
@@ -5179,7 +5195,17 @@ def fixture_v9_skeleton_well_slop_regressions(tmp: Path) -> None:
             figs = {"hero": {"at": [0.5, 0, 2.5]}, "bones": {"at": [2.2, 0, 2.0]}}
             acts = {}
             raw = {}
-        g_shots[sid] = {"set": sn, "cam": {"shot": g_presets[i - 1], "subject": "bones" if i in (1, 8) else "hero"}, "figs": figs, "acts": acts, "raw": raw}
+        if not acts:
+            acts = {"hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": "nod", "f": 12, "n": 2}, {"kind": "reach", "f": 24, "len": 12}]}
+        else:
+            acts = {k: list(v) for k, v in acts.items()}
+            _first_k = next(iter(acts))
+            acts[_first_k].extend([{"kind": "lookHands", "f": 16, "len": 10}, {"kind": "nod", "f": 26, "n": 2}])
+        if i == 2:
+            raw = {**raw, "shake": [{"f": 4, "len": 8, "amp": 0.04}]}
+        elif i == 12:
+            raw = {**raw, "worldMarks": [{"at": [0.5, 2.2, 2.5], "text": "DAWN", "color": "#ffd84d", "from": 4}]}
+        g_shots[sid] = {"set": sn, "cam": {"shot": g_presets[i - 1], "subject": "bones" if i in (1, 8) else "hero", "fov": 46, "fovTo": 42, "azimuth": 0, "azimuthTo": 5}, "figs": figs, "acts": acts, "raw": raw}
     (good / "anim" / "autokey.json").write_text(
         json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player"}, "bones": {"mob": "skeleton"}, "smith": {"mob": "villager"}, "z1": {"mob": "zombie"}}, "shots": g_shots}),
         encoding="utf-8",
@@ -5420,6 +5446,85 @@ def fixture_v10_prior_attempt_bypasses_closed(tmp: Path) -> None:
         _report("v10_tester_fx_runtime_no_warn_crash_and_midnight_sun_hidden", False, "node missing")
 
 
+def fixture_saboteur_audit_fixes(tmp: Path) -> None:
+    """Verify hidden script/skill saboteurs stay fixed: linear cam ease, maxCuts=3, tight fog, real shots.json cam, palms handoff, clean skill docs."""
+    from mcshort import autokey as mc_ak, cam_director, core as mc_core, motion as mc_motion
+    import beatkit
+    import narration
+    import reference_gate as rg
+    import safecraft as sc
+    from prefabs import (
+        build_cavern_village,
+        build_house_interior,
+        build_organic_village,
+        build_storytime_bedroom,
+        build_town_porch_and_doors,
+    )
+
+    # 1. Linear camera ease defaults (no slow->FAST->slow speed-bumps)
+    mv_ok = all(cam_director.MOVES[m]["ease"] == "linear" for m in ("track", "orbit", "low_hero", "crane", "hold"))
+    st_ok = all(
+        cam_director._expand_spec({"shot": "wide", "subject": "hero"}, "hero", camera_style=st)["ease"] == "linear"
+        for st in ("explainer", "server-lore", "story-time", "in-this-town")
+    )
+    core_ok = cam_director._ease_fn("unknown") is cam_director.EASE["linear"] and mc_core.cam(0, [0, 0, 0], [0, 0, 1], 45)["ease"] == "linear"
+    mot_ok = mc_motion.ease_keys([{"f": 0, "at": [0, 0, 0]}])[0]["ease"] == "linear" and mc_motion.gait_keys([0, 0, 0], 0, 20)[0]["ease"] == "linear"
+    ak_src = (ROOT / "scripts" / "mcshort" / "autokey.py").read_text(encoding="utf-8")
+    ak_ok = 'defs.get("maxCuts", 3)' in ak_src and 'else "inOut"' not in ak_src and 'fov, "inOut"' not in ak_src
+    _report("saboteur_linear_cam_and_maxcuts_defaults", mv_ok and st_ok and core_ok and mot_ok and ak_ok,
+            f"mv={mv_ok} st={st_ok} core={core_ok} mot={mot_ok} ak={ak_ok}")
+
+    # 2. Atmospheric Film #4 fog defaults + cavern_village accepts sky/fog kwargs
+    st_def = sc.Stage()
+    spec_def = beatkit.SceneSpec("organic_village")
+    builders = [
+        build_organic_village()[0],
+        build_house_interior()[0],
+        build_cavern_village(sky="night", fog_near=14, fog_far=40)[0],
+        build_storytime_bedroom()[0],
+        build_town_porch_and_doors()[0],
+    ]
+    fog_ok = (
+        st_def.fog_far <= 52
+        and spec_def.fog_far <= 52
+        and all(b.fog_far <= 52 for b in builders)
+        and "fog_far=110" not in (ROOT / "templates" / "explainer_template.py").read_text(encoding="utf-8")
+        and "fog_far=120" not in (ROOT / "templates" / "story_time_template.py").read_text(encoding="utf-8")
+    )
+    _report("saboteur_tight_fog_defaults_and_cavern_kwargs", fog_ok,
+            f"stage={st_def.fog_far} spec={spec_def.fog_far} builders={[b.fog_far for b in builders]}")
+
+    # 3. narration.py source preserves real cam.shot from autokey.json (not hardcoded "wide")
+    nar_src = (ROOT / "scripts" / "narration.py").read_text(encoding="utf-8")
+    nar_ok = 'cam_by_shot.get(sid_s, "wide")' in nar_src and '"cam": "wide"' not in nar_src
+    _report("saboteur_narration_preserves_autokey_cam_preset", nar_ok)
+
+    # 4. reference_gate._shot_has_real_handoff accepts 3rd-person 'palms' alongside patChest/present
+    ho_ok = rg._shot_has_real_handoff({
+        "acts": {"hero": [{"kind": "palms"}, {"kind": "reach"}, {"kind": "lookHands"}]},
+        "raw": {"held": {"hero": [{"f": 0, "item": "bread"}]}},
+    })
+    _report("saboteur_reference_gate_accepts_palms_handoff", ho_ok)
+
+    # 5. Skill docs & templates drop dead 3rd-person present, require raw.cycle with sunDisc, drop ghost ~/.claude paths
+    rules_txt = (ROOT / "skills" / "minecraft-story" / "RULES.md").read_text(encoding="utf-8")
+    skill_txt = (ROOT / "skills" / "minecraft-story" / "SKILL.md").read_text(encoding="utf-8")
+    cine_txt = (ROOT / "skills" / "minecraft-story" / "CINEMATOGRAPHY.md").read_text(encoding="utf-8")
+    recipes_txt = (ROOT / "templates" / "RECIPES.md").read_text(encoding="utf-8")
+    agent_docs = [(p.name, p.read_text(encoding="utf-8")) for p in sorted((ROOT / "skills" / "minecraft-story" / "agents").glob("*.md"))]
+    bad_agents = [nm for nm, txt in agent_docs if "~/.claude/skills/minecraft-story/" in txt and "guard_paths.mjs" not in txt.split("~/.claude/skills/minecraft-story/", 1)[1][:30]]
+    # Check strictly that no doc prose still cites ~/.claude/skills/minecraft-story/{RULES,ENGINE_API,FX_BACKLOG,VOICE,SERIES_LOG}
+    prose_ghost = [nm for nm, txt in agent_docs if any(f"~/.claude/skills/minecraft-story/{fn}" in txt for fn in ("RULES.md", "ENGINE_API.md", "FX_BACKLOG.md", "VOICE.md", "SERIES_LOG.md")) or "`SKILL` = `~/.claude/skills/minecraft-story`" in txt]
+    docs_ok = (
+        "palms" in rules_txt and "raw.cycle" in rules_txt and "REFERENCE_BASELINE_CARD.md" in rules_txt
+        and "raw.cycle" in skill_txt and "REFERENCE_BASELINE_CARD.md" in skill_txt and "reference_gate.py" in skill_txt
+        and "gerak linear terasa seperti mesin" not in cine_txt
+        and "heldBy` + `present`" not in recipes_txt
+        and not prose_ghost
+    )
+    _report("saboteur_skill_docs_and_templates_cleaned", docs_ok, f"prose_ghost={prose_ghost}")
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -5464,7 +5569,8 @@ def main() -> int:
                    fixture_v7_engine_and_calibration_fixes,
                    fixture_v8_review_fixes,
                    fixture_v9_skeleton_well_slop_regressions,
-                   fixture_v10_prior_attempt_bypasses_closed):
+                   fixture_v10_prior_attempt_bypasses_closed,
+                   fixture_saboteur_audit_fixes):
             try:
                 fn(tmp)
             except Exception:

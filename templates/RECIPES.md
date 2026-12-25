@@ -63,7 +63,7 @@ Stage.write_variant(sets_dir, "town", st.build_voxel("town"), backdrop_seed=19)
 | **Kick Door Open (No Air)** | `d = door_kick_open(door_at, actor_pos)` | Pairs `raw["doors"]` swing with `kick` + `reach` acts (blocks `DOOR_MISMATCH`) |
 | **Prop on Table / Porch** | `p = prop_on_table("loaf", "bread", table_top)` | Places visible `bread`/`bundle`/`book`/`poppy` + item drop (blocks `MISSING_NARRATED_PROP`) |
 | **Flashback Other Kid** | `fb = flashback_distinct_kid("other-kid", [p0, p1])` | Distinct kid character for *"the last kid"* flashbacks (blocks `HERO_PLAYS_OTHER_KID`) |
-| **Torch / Lantern Rescue** | `tr = town_torch_rescue("girl", [p0, p1])` | Sprint rescue holding glowing `redstone_torch` / `lantern` (`heldBy` + `present`) |
+| **Torch / Lantern Rescue** | `tr = town_torch_rescue("girl", [p0, p1])` | Sprint rescue holding glowing `redstone_torch` / `lantern` (`heldBy` + `reach`) |
 | **Walk / Run cleanly** | `walk_path([pos0, pos1], speed=0.075)` / `run_path(...)` | Auto-computes heading `facing` along path (never left at `0` sideways!) |
 | **Vault / Leap arc** | `jump_arc(frm, to, peak_h=1.25, f0=0, f1=22)` | Smooth 5-point parabolic `keys` with airborne lift |
 | **Jump into Open Chest** | `c = chest_open_jump(chest_at, start, land)` | Opens `raw["chests"]` lid AND climbs OUTSIDE `±0.55m` wood rim (**zero `CHEST_PHASE`!**) |

@@ -38,11 +38,11 @@ def build_sets(proj_dir: Path) -> None:
     Stage.write_variant(sets_dir, "bedroom", st_bed.build_voxel("bedroom"), backdrop_seed=12)
 
     # Set 2: Organic Daytime Neighborhood (Friends & Doubters)
-    st_st, s_spots = build_organic_village(fog_near=32, fog_far=120, sky="day", campfire=False)
+    st_st, s_spots = build_organic_village(fog_near=20, fog_far=52, sky="day", campfire=False)
     Stage.write_variant(sets_dir, "street", st_st.build_voxel("street"), backdrop_seed=34)
 
     # Set 3: Grand Emerald & Gold Milestone Arena
-    st_ar = Stage(sky="day", fog_near=32, fog_far=120)
+    st_ar = Stage(sky="day", fog_near=20, fog_far=52)
     st_ar.set_ground(x0=60, x1=100, z0=-14, z1=26, path_z=(1, 7), path_block="quartz_block")
     st_ar.fill(74, 0, -5, 86, 6, -4, "white_concrete")
     st_ar.fill(77, 0, -1, 83, 0, 1, "emerald_block")

@@ -8,7 +8,7 @@ Spec: projects/<slug>/anim/autokey.json (skeleton: `autokey.py <slug> --skeleton
       "set": "<stage set id>",                      optional; default anchors.json shotSets[sid] / defaultSet
       "cam": {"from": "T1-row" | "02" | {"pos": [..], "look": [..], "fov": 50},
               "move": <one of MOVES>,  "amt": <see MOVES>,   or "moves": [{move, amt, start, end, ease}, ...],
-              "start": 0, "end": "end", "ease": "inOut", "fov": 50, "fov2": 45, "eye": "<fig id>",
+              "start": 0, "end": "end", "ease": "linear", "fov": 50, "fov2": 45, "eye": "<fig id>",
               "shake": [{"f": "@BOOM", "amp": 0.3, "len": 12}]},   impact shakes (direction `shake`)
       "figs": {"ruby": {"at": "T1.m0" | [x, y, z], "facing": "cam" | <deg> | "<fig id>",
                         "look": "cam" | "<fig id>" | null,
@@ -92,7 +92,7 @@ def load(path=None):
     if cont:
         SPEC["continuous"] = True
         d.setdefault("continuous", True)
-        d.setdefault("maxCuts", SPEC.get("maxCuts", defs.get("maxCuts", 1)))
+        d.setdefault("maxCuts", SPEC.get("maxCuts", defs.get("maxCuts", 3)))
     topic = core.CFG.get("topic")
     topic_defaults = {
         "explainer": {"shader": "explainer-clean", "cameraStyle": "explainer", "captions": {"style": "clean-sans", "y": 0.59, "size": 1.0, "letterCase": "keep", "motion": "on-beat"}},
@@ -439,7 +439,7 @@ def _move(sid, c, pos, look, fov, keys, heights):
         f0 = max(F(sid, sg.get("start", 0)), ks[-1]["f"])
         f1 = F(sid, sg["end"], N(sid) - 1) if "end" in sg else (f0 + LEN[mv] if mv in LEN else N(sid) - 1)
         f1 = max(f1, f0 + 1)
-        ease = sg.get("ease", "linear" if mv in ("drift", "hold", "handheld") else "expoOut" if mv == "crash" else "inOut")
+        ease = sg.get("ease", "expoOut" if mv == "crash" else "linear")
         if f0 > ks[-1]["f"]:
             ks.append(cam(f0, pos, look, fov))
         if mv == "punch":                               # fov snaps in, holds, springs back past its start and settles
@@ -454,8 +454,8 @@ def _move(sid, c, pos, look, fov, keys, heights):
             for i, f in enumerate(range(f0 + 6, f1 + 1, 6)):
                 w = [math.sin(i * 1.9 + 0.3), math.sin(i * 1.3 + 2.1) * 0.7, math.sin(i * 2.3 + 1.1)]
                 ks.append(cam(f, [p + v * amt for p, v in zip(pos, w)],
-                              [l + v * amt * 1.6 for l, v in zip(look, w[::-1])], fov, "inOut"))
-            ks.append(cam(f1, pos, look, fov, "inOut"))
+                              [l + v * amt * 1.6 for l, v in zip(look, w[::-1])], fov, "linear"))
+            ks.append(cam(f1, pos, look, fov, "linear"))
             continue
         if mv in SAMPLED:
             for f in range(f0 + 3, f1, 3):

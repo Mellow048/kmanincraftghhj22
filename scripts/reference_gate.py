@@ -760,7 +760,7 @@ def _shot_has_real_handoff(sspec: dict) -> bool:
         for seq in held.values()
     ) or bool(raw.get("items"))
     all_kinds = {str(a.get("kind") or "") for lst in acts.values() if isinstance(lst, list) for a in lst if isinstance(a, dict)}
-    return bool(has_prop and {"present", "patChest"} & all_kinds and "reach" in all_kinds and "lookHands" in all_kinds)
+    return bool(has_prop and {"palms", "present", "patChest"} & all_kinds and "reach" in all_kinds and "lookHands" in all_kinds)
 
 
 def _shot_pocket_anchor(sp: dict, fallback: tuple[float, float] | None) -> tuple[float, float] | None:
@@ -1168,7 +1168,7 @@ def check_reference_compliance(
         if is_v4 and ordered_shots and re.search(r"\b5-?beat\s+(?:prop\s+)?handoff\b|\b5-?beat\s+repair\b", plan_txt, re.I):
             if not any(_shot_has_real_handoff(sp) for _, sp in ordered_shots if isinstance(sp, dict)):
                 fail(
-                    "PLAN_CLAIM_UNBACKED: PLAN.md claims a `5-beat handoff`, but NO shot in autokey.json performs a real transfer (`held` giver->receiver switch, `items.pickup`, or `present`/`patChest`+`reach`+`lookHands`)! "
+                    "PLAN_CLAIM_UNBACKED: PLAN.md claims a `5-beat handoff`, but NO shot in autokey.json performs a real transfer (`held` giver->receiver switch, `items.pickup`, or `palms`/`patChest`/`present`+`reach`+`lookHands`)! "
                     "FIX: actually stage the 5-beat handoff in `build_autokey.py` (or remove the false claim)."
                 )
 

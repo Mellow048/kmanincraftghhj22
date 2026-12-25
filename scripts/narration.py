@@ -667,17 +667,35 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
         with open(os.path.join(adir, "words.json"), "w", encoding="utf8") as f:
             json.dump(timing["words"], f, indent=1, ensure_ascii=False)
             f.write("\n")
-        # Also write frame-aligned anim/shots.json for mcshort
+        # Also write frame-aligned anim/shots.json for mcshort (preserving autokey camera presets when available)
         anim_dir = os.path.join(ROOT, "projects", slug, "anim")
         os.makedirs(anim_dir, exist_ok=True)
+        cam_by_shot: dict[str, str] = {}
+        ak_path = os.path.join(anim_dir, "autokey.json")
+        if os.path.isfile(ak_path):
+            try:
+                ak_shots = (json.load(open(ak_path, encoding="utf8")).get("shots") or {})
+                for sid_k, sp_k in ak_shots.items():
+                    if not isinstance(sp_k, dict):
+                        continue
+                    c_obj = sp_k.get("cam")
+                    if isinstance(c_obj, dict):
+                        preset = c_obj.get("shot")
+                        if not preset and isinstance(c_obj.get("shots"), list) and c_obj["shots"] and isinstance(c_obj["shots"][0], dict):
+                            preset = c_obj["shots"][0].get("shot")
+                        if preset:
+                            cam_by_shot[str(sid_k)] = str(preset)
+            except Exception:
+                pass
         shots_out = []
         for idx, c in enumerate(cues):
+            sid_s = f"{idx + 1:02d}"
             a_f = 0 if idx == 0 else int(round(c["start"] * fps))
             b_f = int(round(c["end"] * fps)) - 1
             if shots_out and a_f <= shots_out[-1]["b"]:
                 a_f = shots_out[-1]["b"] + 1
             b_f = max(a_f + 1, b_f)
-            shots_out.append({"id": f"{idx + 1:02d}", "a": a_f, "b": b_f, "trans": "cut", "cam": "wide", "cues": []})
+            shots_out.append({"id": sid_s, "a": a_f, "b": b_f, "trans": "cut", "cam": cam_by_shot.get(sid_s, "wide"), "cues": []})
         with open(os.path.join(anim_dir, "shots.json"), "w", encoding="utf8") as f:
             json.dump({"fps": fps, "shots": shots_out}, f, indent=1)
             f.write("\n")

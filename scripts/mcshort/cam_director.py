@@ -126,14 +126,14 @@ def zoom_audit(raw_cam: dict, is_hook: bool = True) -> list[str]:
     return out
 
 MOVES = {
-    "track":        {"size0": "full",   "size1": "full",   "az0": 6,   "az1": 18,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.42, "ease": "inOut",    "arc": 0.0},
-    "orbit":        {"size0": "full",   "size1": "full",   "az0": -18, "az1": 18,  "el0": 6,  "el1": 8,  "fov0": 45, "fov1": 43, "blend": 0.45, "ease": "inOut",    "arc": 0.05},
+    "track":        {"size0": "full",   "size1": "full",   "az0": 6,   "az1": 18,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.42, "ease": "linear",   "arc": 0.0},
+    "orbit":        {"size0": "full",   "size1": "full",   "az0": -18, "az1": 18,  "el0": 6,  "el1": 8,  "fov0": 45, "fov1": 43, "blend": 0.45, "ease": "linear",   "arc": 0.05},
     "push":         {"size0": "full",   "size1": "medium", "az0": 16,  "az1": 6,   "el0": 5,  "el1": 4,  "fov0": 46, "fov1": 40, "blend": 0.42, "ease": "cubicOut", "arc": 0.08},
-    "low_hero":     {"size0": "full",   "size1": "full",   "az0": 18,  "az1": 8,   "el0": 2,  "el1": -5, "fov0": 42, "fov1": 38, "blend": 0.45, "ease": "inOut",    "arc": 0.08},
+    "low_hero":     {"size0": "full",   "size1": "full",   "az0": 18,  "az1": 8,   "el0": 2,  "el1": -5, "fov0": 42, "fov1": 38, "blend": 0.45, "ease": "linear",   "arc": 0.08},
     "snap_zoom":    {"size0": "full",   "size1": "medium", "az0": 14,  "az1": 6,   "el0": 4,  "el1": 2,  "fov0": 44, "fov1": 36, "blend": 0.28, "ease": "expoOut",  "arc": 0.0},
-    "crane":        {"size0": "wide",   "size1": "full",   "az0": 14,  "az1": -8,  "el0": 20, "el1": 9,  "fov0": 48, "fov1": 44, "blend": 0.50, "ease": "inOut",    "arc": 0.06},
+    "crane":        {"size0": "wide",   "size1": "full",   "az0": 14,  "az1": -8,  "el0": 20, "el1": 9,  "fov0": 48, "fov1": 44, "blend": 0.50, "ease": "linear",   "arc": 0.06},
     "whip":         {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 22,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.26, "ease": "expoOut",  "arc": 0.0},
-    "hold":         {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 18,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.38, "ease": "inOut",    "arc": 0.0},
+    "hold":         {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 18,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.38, "ease": "linear",   "arc": 0.0},
     "pull_back":    {"size0": "medium", "size1": "wide",   "az0": 10,  "az1": -8,  "el0": 5,  "el1": 8,  "fov0": 42, "fov1": 50, "blend": 0.45, "ease": "cubicOut", "arc": 0.05},
     "face_closeup": {"size0": "medium", "size1": "close",  "az0": 8,   "az1": -6,  "el0": 1,  "el1": 0,  "fov0": 42, "fov1": 38, "blend": 0.32, "ease": "cubicOut", "arc": 0.02, "headroom": 0.19},
     "cut":          {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 14,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.0,  "ease": "linear",   "arc": 0.0},
@@ -307,7 +307,7 @@ def _mix_pose(a, b, w: float, arc: float = 0.0, cells: set | None = None):
 
 
 def _ease_fn(name: str):
-    return EASE.get(name, EASE["inOut"])
+    return EASE.get(name, EASE["linear"])
 
 
 def _actor_state(fid: str, f: float, keys: dict, heights: dict, set_mobs: dict):
@@ -488,7 +488,7 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
         s["roll"] = 0.0
         s["rollTo"] = 0.0
         if "ease" not in spec:
-            s["ease"] = "inOut"
+            s["ease"] = "linear"
         if "blend" not in spec:
             s["blend"] = min(0.22, float(s.get("blend", 0.22)))
         if "headroom" not in spec:
@@ -500,7 +500,7 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
         s["roll"] = 0.0
         s["rollTo"] = 0.0
         if "ease" not in spec:
-            s["ease"] = "inOut"
+            s["ease"] = "linear"
         if "blend" not in spec:
             s["blend"] = max(0.32, float(s.get("blend", 0.32)))
         if "headroom" not in spec:
@@ -510,7 +510,7 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
         s["roll"] = 0.0
         s["rollTo"] = 0.0
         if "ease" not in spec and mv not in ("snap_zoom", "whip"):
-            s["ease"] = "inOut"
+            s["ease"] = "linear"
         if "blend" not in spec:
             s["blend"] = min(0.28, float(s.get("blend", 0.28)))
         if "headroom" not in spec:
@@ -518,9 +518,9 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
         if "arc" not in spec:
             s["arc"] = float(s.get("arc", 0.03)) * 0.40
     elif camera_style == "in-this-town":
-        # Story-driven Town drama: continuous smooth camera glide throughout each cue (no early cubicOut freeze)
+        # Story-driven Town drama: linear camera glide avoids slow->FAST->slow speed bumps (Film #4 parity)
         if "ease" not in spec and mv not in ("snap_zoom", "whip"):
-            s["ease"] = "inOut"
+            s["ease"] = "linear"
     if has_az:
         s["az0"] = float(spec["azimuth"])
         s["az1"] = float(spec["azimuthTo"]) if has_az_to else s["az0"]

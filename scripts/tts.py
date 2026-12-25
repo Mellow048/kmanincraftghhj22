@@ -2,13 +2,12 @@
 """
 tts.py — synthesize raw narration clips for a story film from narration.md.
 
-Primary engine (`clone`, default — owner-approved cloned Chatterbox voice):
+Default engine (`edge`, Microsoft Edge-TTS — fast & crisp for CI/drafts):
   python3 scripts/tts.py <slug>
-  -> writes public/audio/<slug>/raw/<clip>.mp3
-  -> reference assets/voice/clone-this-ref.mp3, 1.15x, 0.2s sentence pause, 0.35 exaggeration
+  -> writes projects/<slug>/audio/raw/<clip>.mp3 (voice: en-US-GuyNeural, rate=+10%)
 
-Legacy fallbacks (explicit --engine only; do NOT use for new films):
-  python3 scripts/tts.py <slug> --engine edge --voice en-US-GuyNeural --rate=+10%
+Optional alternative engines (explicit --engine only):
+  python3 scripts/tts.py <slug> --engine clone   # Chatterbox cloned voice (assets/voice/clone-this-ref.mp3, 1.15x)
   python3 scripts/tts.py <slug> --engine kokoro --voice am_puck
 
 Heavy synthesis belongs on GitHub Actions (`.github/workflows/render-chunked-tts.yml`);

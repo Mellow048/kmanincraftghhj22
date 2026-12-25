@@ -77,7 +77,7 @@ from reusable import (  # noqa: E402, F401
     visible_plate,
     visible_swing,
 )
-from reusable import __all__  # noqa: E402, F401
+from reusable import __all__ as _reusable_all  # noqa: E402, F401
 from safecraft import (  # noqa: E402, F401
     glyph_line,
     make_block_prop,
@@ -86,3 +86,13 @@ from safecraft import (  # noqa: E402, F401
     make_sign_board,
     sub_shot,
 )
+
+__all__ = [
+    *_reusable_all,
+    "glyph_line",
+    "make_block_prop",
+    "make_box",
+    "make_crown_prop",
+    "make_sign_board",
+    "sub_shot",
+]

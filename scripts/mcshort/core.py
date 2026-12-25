@@ -211,7 +211,7 @@ def cue_check(verbose=False):
 
 
 # ------------------------------------------------------------------ camera / figure keys
-def cam(f, pos, look, fov, ease="inOut", focus=None, cut=False, up=None):
+def cam(f, pos, look, fov, ease="linear", focus=None, cut=False, up=None):
     k = {"f": f, "pos": [round(v, 3) for v in pos], "look": [round(v, 3) for v in look], "fov": fov, "ease": ease}
     if focus:
         k["focus"] = focus
@@ -418,7 +418,7 @@ def seg(keys, f):
     for i in range(1, len(keys)):
         if f < keys[i]["f"]:
             raw = (f - keys[i - 1]["f"]) / (keys[i]["f"] - keys[i - 1]["f"])
-            return keys[i - 1], keys[i], EASE.get(keys[i].get("ease", "inOut"), EASE["inOut"])(raw)
+            return keys[i - 1], keys[i], EASE.get(keys[i].get("ease", "linear"), EASE["linear"])(raw)
     return keys[-1], keys[-1], 1.0
 
 

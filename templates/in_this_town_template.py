@@ -3,7 +3,7 @@
 Copy-paste runnable template for an `in-this-town` story built cleanly with `prefabs`:
   - Curving organic neighborhood (`build_organic_village`, zero straight-line walls)
   - Separate dark gate & icy blue-glass overlook sets (`cut=True` on zone transitions)
-  - Physical acting on every emotional beat (`talk`, `present`, `kneel`, `happy_tears`, `floor_crack`)
+  - Physical acting on every emotional beat (`talk`, `palms`, `kneel`, `happy_tears`, `floor_crack`)
   - Guaranteed zero chest-phasing, zero sideways sliding, zero statue shots
 
 Usage:

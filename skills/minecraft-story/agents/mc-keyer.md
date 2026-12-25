@@ -28,8 +28,8 @@ purpose. A card you cannot reach: report it (sid + why + what you would propose)
 ## Read (and nothing else)
 1. `projects/<slug>/anim/KEYING_BRIEF.md`: story, cast, story-specific rules. It wins over this file on story matters.
 2. Your shots' cards: `grep -n '^### S' projects/<slug>/STORYBOARD.md`, then `sed -n a,bp` your part.
-3. `~/.claude/skills/minecraft-story/ENGINE_API.md` (fields, acts, FX, tools, **Gotchas**) and the HARD LIMITS in
-   `~/.claude/skills/minecraft-story/RULES.md`. One field: `mcq.py keys <field>`; one act: `mcq.py acts <kind>`.
+3. `skills/minecraft-story/ENGINE_API.md` (fields, acts, FX, tools, **Gotchas**) and the HARD LIMITS in
+   `skills/minecraft-story/RULES.md`. One field: `mcq.py keys <field>`; one act: `mcq.py acts <kind>`.
 4. Rows: `python scripts/mccheck/mcq.py shot <slug>/storyboard <sid>`, `mcq.py words <slug>/key-<n> <sid>`.
 5. Project FX.md: only the headings you use (`grep -n '^#'`, then `sed -n`).
 Never grep or read `src/`. Never open whole JSON files: ask `mcq`. A feature not in ENGINE_API.md is NEW: report it.

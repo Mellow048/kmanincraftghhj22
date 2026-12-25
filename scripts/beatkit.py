@@ -594,8 +594,8 @@ class SceneSpec:
     kind: str
     sky: str = "day"
     mud_pen: bool = False
-    fog_near: int = 24
-    fog_far: int = 96
+    fog_near: int = 20
+    fog_far: int = 52
     backdrop_seed: int = 19
 
 
@@ -1142,10 +1142,8 @@ def _generate_sets_py(slug: str, film: BeatFilm) -> str:
         sid = _kebab(sname)
         fn = SCENE_BUILDERS[spec.kind]
         kwargs = [f'sky="{spec.sky}"']
-        if spec.kind in ("organic_village", "town_porch", "smp_spawn"):
+        if spec.kind in ("organic_village", "town_porch", "smp_spawn", "cavern_village"):
             kwargs.extend([f"fog_near={spec.fog_near}", f"fog_far={spec.fog_far}"])
-        if spec.kind == "cavern_village":
-            kwargs = []
         if spec.kind == "organic_village" and spec.mud_pen:
             kwargs.append("mud_pen=True")
         lines.append(f"    st_{sid.replace('-', '_')}, sp_{sid.replace('-', '_')} = {fn}({', '.join(kwargs)})")
@@ -1898,9 +1896,9 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             # dot_to_cam=-0.33 (safe above -0.50 BACK_TO_CAMERA threshold).
             raw_parts.append(
                 f'"cam": [{{"f": 0, "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 6.2, 2.1, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 2.2], '
-                f'"look": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] - 0.1, 1.15, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] - 0.7], "fov": 56, "ease": "inOut"}}, '
+                f'"look": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] - 0.1, 1.15, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] - 0.7], "fov": 56, "ease": "linear"}}, '
                 f'{{"f": "end", "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 5.0, 1.95, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 1.8], '
-                f'"look": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] - 0.1, 1.15, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] - 0.7], "fov": 54, "ease": "inOut"}}]'
+                f'"look": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] - 0.1, 1.15, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] - 0.7], "fov": 54, "ease": "linear"}}]'
             )
             prev_custom_cam = True
             subject_expr = repr(who)

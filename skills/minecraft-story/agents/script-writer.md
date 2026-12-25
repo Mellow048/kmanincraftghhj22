@@ -14,7 +14,7 @@ hooks:
 Before drafting the script or reading multiple reference files, check `python3 scripts/nim_worker.py --status` and call the session mini-worker with `--plan projects/<slug>/PLAN.md` + the relevant context, then verify its answer against the files:
 `python3 scripts/nim_worker.py --plan projects/<slug>/PLAN.md --context <file> --task "<scoped task>"`
 `NIM_WORKER_SLOT` is inherited (1 or 2) — never pass another slot or run parallel calls. `--profile fast` only for trivial mechanical extraction; `--dry-run` spends no RPM. If the worker returns exit `4` (`NIM_WORKER_OFFLINE`) / no key / cooldown, **don't stall — just do it yourself.**
-`SKILL` = `~/.claude/skills/minecraft-story`.
+`SKILL` = `skills/minecraft-story`.
 
 ## MILIKKU
 `projects/<slug>/SCRIPT.md`, `REQUESTS/script-writer__<topik>.md`

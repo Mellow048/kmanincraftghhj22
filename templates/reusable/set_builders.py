@@ -24,8 +24,8 @@ from safecraft import Stage  # noqa: E402
 
 def build_organic_village(
     *,
-    fog_near: int = 24,
-    fog_far: int = 96,
+    fog_near: int = 20,
+    fog_far: int = 52,
     sky: str = "day",
     mud_pen: bool = False,
     campfire: bool = True,
@@ -95,7 +95,7 @@ def build_house_interior(
 ) -> tuple[Stage, dict[str, list[float]]]:
     """Enclosed wooden house interior (`bed` + `kitchen` dining table & stove) with subfloor protection."""
     x0 = cx - w // 2
-    st = Stage(sky=sky, fog_near=24, fog_far=88)
+    st = Stage(sky=sky, fog_near=18, fog_far=52)
     st.add_interior_subfloor(x0 - 6, z0 - 6, x0 + w + 8, z0 + d + 8)
     spots = st.add_house_interior(cx=cx, z0=z0, w=w, d=d)
     # Extra homey accents safely kept clear of walkable lanes & plates
@@ -114,9 +114,12 @@ def build_cavern_village(
     z1: int = 6,
     ceil_y: int = 11,
     with_village: bool = True,
+    sky: str = "night",
+    fog_near: int = 14,
+    fog_far: int = 40,
 ) -> tuple[Stage, dict[str, list[float]]]:
     """Multi-tier arched underground cavern with waterfall, lavafall, ore veins & recessed dwellings."""
-    st = Stage(sky="night", fog_near=18, fog_far=72)
+    st = Stage(sky=sky, fog_near=fog_near, fog_far=fog_far)
     spots = st.add_cavern(x0=x0, x1=x1, z0=z0, z1=z1, ceil_y=ceil_y, with_village=with_village)
     return st, spots
 
@@ -133,7 +136,7 @@ def build_storytime_bedroom(
 ) -> tuple[Stage, dict[str, list[float]]]:
     """Cozy 16:9 creator bedroom for StoryTime computer/night-grind scenes (side desk + open +Z camera lane)."""
     x0 = cx - w // 2
-    st = Stage(sky=sky, fog_near=28, fog_far=110)
+    st = Stage(sky=sky, fog_near=18, fog_far=52)
     st.add_interior_subfloor(x0 - 8, z0 - 6, x0 + w + 8, z0 + d + 20)
     spots = st.add_house_interior(cx=cx, z0=z0, w=w, d=d)
     dx, dz = int(round(desk_x)), int(round(desk_z))
@@ -187,8 +190,8 @@ def build_smp_spawn_plaza(
 def build_town_porch_and_doors(
     *,
     sky: str = "night",
-    fog_near: int = 20,
-    fog_far: int = 84,
+    fog_near: int = 16,
+    fog_far: int = 48,
 ) -> tuple[Stage, dict[str, list[float]]]:
     """Hero porch house + neighbor post door + table/porch rail + square lantern with open +Z camera lane.
 

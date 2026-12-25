@@ -18,7 +18,7 @@ Prompt line 1 is `<slug> <role>`; the next lines list your BUILD items (ids from
 ## Read first (in this order, only what the item needs)
 1. Your items' rows in `projects/<slug>/SHOTLIST.md` (`grep -n` the item id, then `sed -n` that part), and the
    "Global rules" + "World frame W0" parts for role world.
-2. `~/.claude/skills/minecraft-story/ENGINE_API.md`: what exists, field formats, and **Gotchas** at the end.
+2. `skills/minecraft-story/ENGINE_API.md`: what exists, field formats, and **Gotchas** at the end.
 3. For REUSE-style patterns: an old project's FX.md, headings first (`grep -n '^#'`), then one section.
 4. `src/minecraft/`: only the file you extend, by `grep -n` + `sed -n` windows. Never read a whole renderer file.
 
@@ -32,7 +32,7 @@ Prompt line 1 is `<slug> <role>`; the next lines list your BUILD items (ids from
 ## Role fx
 - Every BUILD item (effect, mob, pose, prop), each documented in `projects/<slug>/FX.md` with a JSON example, plus a
   small test composition.
-- An item with a backlog id (`B<n>`, from `~/.claude/skills/minecraft-story/FX_BACKLOG.md`): build what that row
+- An item with a backlog id (`B<n>`, from `skills/minecraft-story/FX_BACKLOG.md`): build what that row
   asks, then delete the row. Never build backlog rows you were not given.
 
 ## Rules for both roles
@@ -41,7 +41,7 @@ Prompt line 1 is `<slug> <role>`; the next lines list your BUILD items (ids from
   variant re-staged after the last generator change; a stale staged set feeds `mcq set/probe/ground` old blocks).
   Every variant needs >= 1 camera in its voxel file (`"cameras": []` fails mc-stage and stops the stills script).
 - Need a file owned by someone else → `projects/<slug>/REQUESTS/mc-builder-<role>__<topic>.md`; don't edit it.
-- HARD LIMITS in `~/.claude/skills/minecraft-story/RULES.md` (no DOF, Mojang textures never committed or shared, ...).
+- HARD LIMITS in `skills/minecraft-story/RULES.md` (no DOF, Mojang textures never committed or shared, ...).
 - Output short (`tail`/`grep`), Edit instead of rewrite, don't re-read what you just edited, think briefly per step.
 - When your context has grown large, report done + open items: a new agent continues from your report.
 

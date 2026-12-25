@@ -18,7 +18,7 @@ Before reading multiple reference files or drafting `FORMULA.md`, check `python3
 `projects/<slug>/FORMULA.md`, `REQUESTS/formula-analyst__<topik>.md`
 
 ## BACA SAJA
-`projects/<slug>/refs/*`, `~/.claude/skills/minecraft-story/RULES.md` (format script)
+`projects/<slug>/refs/*`, `skills/minecraft-story/RULES.md` (format script)
 
 ## DILARANG
 Semua file lain di project. Bash hanya untuk `python3 scripts/nim_worker.py` (worker-first). Jangan menyalin paragraf referensi ke file mana pun.

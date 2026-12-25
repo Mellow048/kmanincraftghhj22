@@ -15,14 +15,14 @@ def still(at, facing, n, look=None, **kw):
     return hold(at, facing, n=n + T, look=look, **kw)
 
 
-def ease_keys(keys, ease="inOut"):
+def ease_keys(keys, ease="linear"):
     for k in keys:
         k.setdefault("ease", ease)
     return keys
 
 
 def gait_keys(at, facing, n, walk_in=8, walk_out=8, dist=0.62, look=None,
-              ease="inOut", tail=0):
+              ease="linear", tail=0):
     """A REAL small action move instead of a snap: step forward on `walk_in`, hold, step back on
     `walk_out`. Use it for "he stepped closer", "she backed away", "it flinched" beats, where keying
     two points 3-6 cm apart (the old habit) eased to nothing on screen.

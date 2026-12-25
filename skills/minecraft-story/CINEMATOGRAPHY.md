@@ -7,8 +7,7 @@ Dibaca sutradara sebelum S3 dan S5. Batas yang tidak boleh dilanggar ada di `RUL
   tanpa alasan terbaca sebagai pengisi dan melemahkan gerak yang berarti. Kalau tidak ada alasan: `hold` atau `drift`.
 - **Kecepatan mengikuti energi VO.** Kalimat cepat dan panik → push, whip, crash pendek. Kalimat pelan dan sedih →
   drift, rise, pull panjang. Kamera yang lebih tenang dari suaranya terasa mati; yang lebih ribut terasa murahan.
-- **Cepat tapi halus**: ease in/out di setiap gerak, antisipasi kecil sebelum gerak besar, overshoot lalu menetap.
-  Mata membaca gerak yang punya awal dan akhir; gerak linear terasa seperti mesin.
+- **Halus tanpa speed-bump (`linear` default):** Gunakan `linear` untuk `track`, `orbit`, `drift`, `crane`, dan `hold` agar kamera tidak mengalami *lambat → CEPAT → lambat* yang bikin pusing (sesuai Film #4). Simpan `cubicOut` / `expoOut` hanya untuk pukulan aksen (`push`, `snap_zoom`, `whip`, `punch`).
 - **Gerak mulai di kata.** Push yang mulai tepat di kata kunci membuat kata itu terasa ditekan.
 - **Kamera bebas**: tinggi dan sudut dipilih per beat (top-down untuk peta dan rencana, rendah untuk kuasa atau
   ancaman, tinggi untuk kecil dan sendirian). Tidak ada default setinggi mata.

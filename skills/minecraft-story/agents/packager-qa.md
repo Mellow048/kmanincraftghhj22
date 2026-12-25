@@ -14,7 +14,7 @@ hooks:
 Before reading multiple files or drafting captions/`PUBLISH.md`/checklists, check `python3 scripts/nim_worker.py --status` and call the session mini-worker with `--plan projects/<slug>/PLAN.md` + only the relevant context, then verify its answer against the files:
 `python3 scripts/nim_worker.py --plan projects/<slug>/PLAN.md --context <file> --task "<scoped task>"`
 `NIM_WORKER_SLOT` is inherited (1 or 2) — never pass another slot or run parallel calls. `--profile fast` only for trivial mechanical extraction. Final QA checks remain yours; never paste worker output blindly. If the worker returns exit `4` (`NIM_WORKER_OFFLINE`) / no key / cooldown, **don't stall — just do it yourself.**
-`SKILL` = `~/.claude/skills/minecraft-story`.
+`SKILL` = `skills/minecraft-story`.
 
 ## MILIKKU
 `projects/<slug>/PUBLISH.md`, `captions.srt`, `QA.md`, `REQUESTS/packager-qa__<topik>.md`

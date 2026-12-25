@@ -3565,7 +3565,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         api.prop('Tether', { kind: 'lead', from: 'Traveler', to: 'Scout', at: [0, 0, 0] });
         api.shot('01', 0, 105, { name: 'Establishing', subject: 'Traveler' });
         api.cam([3, 3.1, 11], [0.15, 1.45, -0.4], 53);
-        api.cameraKey(104, { pos: [1.4, 2.44, 8.8], look: [0, 1.36, 0.1], ease: 'inOut' });
+        api.cameraKey(104, { pos: [1.4, 2.44, 8.8], look: [0, 1.36, 0.1], ease: 'linear' });
         api.keyframe('Traveler', 0, { at: [-0.84, 0, -1.2], facing: 18, gait: 'walk' });
         api.keyframe('Traveler', 82, { at: [-0.95, 0, 0.35], facing: -22, gait: 'idle' });
         api.act('Scout', { kind: 'lookAround', f: 2, len: 86 });
@@ -3604,7 +3604,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           'Basic scene': basic,
           'Actor walking':
             basic + '\napi.keyframe("hero",0,{at:[-2,0,0],gait:"walk"});\napi.keyframe("hero",90,{at:[2,0,0],gait:"idle"});',
-          'Camera animation': basic + '\napi.cameraKey(140,{pos:[-2,2,4],look:[0,1,0],ease:"inOut"});',
+          'Camera animation': basic + '\napi.cameraKey(140,{pos:[-2,2,4],look:[0,1,0],ease:"linear"});',
           'Action poses': basic + '\napi.act("hero",{kind:"wave",f:10,len:50});\napi.act("hero",{kind:"jump",f:70,len:42});',
           'Full cinematic demo': demoCode,
         };

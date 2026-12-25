@@ -27,7 +27,7 @@ def build_sets(proj_dir: Path) -> None:
     sets_dir = proj_dir / "sets"
 
     # Scene A: Bright Village Market Stall (isolated street for Paul's bread/emerald shop)
-    st_a = Stage(sky="day", fog_near=32, fog_far=110)
+    st_a = Stage(sky="day", fog_near=20, fog_far=52)
     st_a.set_ground(x0=-20, x1=20, z0=-10, z1=26, path_z=(2, 7), path_block="dirt_path")
     st_a.add_trees([-12, -8, 10], z=-8, h=5)
     h1 = st_a.add_house(-4, z0=-4, w=7, d=5, wall="oak_planks", roof="spruce_planks", door="open")
@@ -36,7 +36,7 @@ def build_sets(proj_dir: Path) -> None:
     Stage.write_variant(sets_dir, "market", st_a.build_voxel("market"), backdrop_seed=24)
 
     # Scene B: Capitol Treasury & Command Wall (isolated grand hall for MOD emerald printing)
-    st_b = Stage(sky="day", fog_near=32, fog_far=110)
+    st_b = Stage(sky="day", fog_near=20, fog_far=52)
     st_b.set_ground(x0=10, x1=38, z0=-10, z1=26, path_z=(2, 7), path_block="quartz_block")
     st_b.fill(15, 0, -4, 29, 5, -3, "white_concrete")
     st_b.fill(18, 0, 0, 26, 0, 1, "gold_block")

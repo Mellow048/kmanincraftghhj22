@@ -340,7 +340,7 @@ class Stage:
 
     VALID_SKY_PRESETS = ("day", "sunset", "night", "nether", "cave", "end")
 
-    def __init__(self, sky: str = "day", fog_near: int = 26, fog_far: int = 92,
+    def __init__(self, sky: str = "day", fog_near: int = 20, fog_far: int = 52,
                  sky_color: str | None = None, fog_color: str | None = None) -> None:
         if sky not in self.VALID_SKY_PRESETS:
             raise ValueError(
