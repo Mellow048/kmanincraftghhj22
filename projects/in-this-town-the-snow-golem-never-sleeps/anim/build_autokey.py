@@ -72,13 +72,13 @@ def vf(actor, cam, target, max_az=78.0):
 
 def vfc(actor, cam, target, max_az=28.0):
     """Body facing: start from straight-at-camera yaw and rotate toward `target` by at most max_az.
-    (Correct on both sides of the camera axis, unlike the legacy vf() mirror.)"""
-    th_cam = math.degrees(math.atan2(cam[0] - actor[0], cam[2] - actor[2]))
-    if target == "cam":
-        return round((th_cam + 180.0) % 360.0 - 180.0, 1)
-    th_look = math.degrees(math.atan2(target[0] - actor[0], target[2] - actor[2]))
-    delta = (th_look - th_cam + 180.0) % 360.0 - 180.0
-    facing = th_cam + max(-max_az, min(max_az, delta))
+    forward = (-sin facing, cos facing), so the straight-at-camera yaw is -atan2(dx_cam, dz_cam)."""
+    f_cam = -math.degrees(math.atan2(cam[0] - actor[0], cam[2] - actor[2]))
+    if isinstance(target, str) and target == "cam":
+        return round((f_cam + 180.0) % 360.0 - 180.0, 1)
+    f_look = -math.degrees(math.atan2(target[0] - actor[0], target[2] - actor[2]))
+    delta = (f_look - f_cam + 180.0) % 360.0 - 180.0
+    facing = f_cam + max(-max_az, min(max_az, delta))
     return round((facing + 180.0) % 360.0 - 180.0, 1)
 
 
