@@ -23,21 +23,36 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import ShotBuilder, Stage
-from prefabs import build_cast, build_smp_spawn_plaza, walk_path
-
+from prefabs import (
+    build_cast,
+    glyph_line,
+    make_crown_prop,
+    make_sign_board,
+    sub_shot,
+    walk_path,
+)
 
 
 def build_sets(proj_dir: Path) -> None:
+    """Film #4-density enclosed village sets (deep ground, 360° tree ring, market stall, library, glass cage)."""
     TOWER = (3, 1)  # 1x1 dirt/plank tower in the plaza; actor spots stay clear of this column
     sets_dir = proj_dir / "sets"
     spots_map = {}
     for set_id, sky, seed in (("spawn", "day", 77), ("spawn-night", "night", 78)):
-        st, spots = build_smp_spawn_plaza(sky=sky)
+        st = Stage(sky=sky)
+        plaza = st.add_dressed_plaza(sky=sky)
+        stall = st.add_market_stall(x0=6, z0=-2, display_block="diamond_block")
+        lib = st.add_library(x0=-12, z0=-5, w=9, d=6)
         # visible block tower the hero keeps building (0..7 high) so "built straight up" is on screen
         for y in range(0, 8):
             st.set(TOWER[0], y, TOWER[1], "dirt" if y % 3 else "oak_planks")
         Stage.write_variant(sets_dir, set_id, st.build_voxel(set_id), backdrop_seed=seed)
-        spots_map = spots
+        spots_map = {
+            "spawn_center": plaza["plaza_front"],
+            "stall_counter": stall["counter"],
+            "library_door": lib["door_front"],
+            "sign_board": lib["sign_board"],
+        }
     shot_sets = {"01": "spawn", "02": "spawn", "03": "spawn", "04": "spawn-night", "05": "spawn-night", "06": "spawn", "07": "spawn"}
     Stage.write_anchors(
         sets_dir,
@@ -51,7 +66,7 @@ def build_sets(proj_dir: Path) -> None:
         },
         shot_sets=shot_sets,
     )
-    (sets_dir / "spots.json").write_text(json.dumps(spots, indent=2) + "\n", encoding="utf-8")
+    (sets_dir / "spots.json").write_text(json.dumps(spots_map, indent=2) + "\n", encoding="utf-8")
 
 
 def build_autokey(proj_dir: Path) -> None:
@@ -65,26 +80,32 @@ def build_autokey(proj_dir: Path) -> None:
     sb = ShotBuilder("server-lore", cast=cast, slug=proj_dir.name)
     TOP = [TOWER[0], 6.0, TOWER[1]]
 
-    # 01 HOOK: forbidden build + goal right on Frame 0 (tower behind, hero pointing up)
+    # 01 HOOK: forbidden build + goal right on Frame 0 (Film #4 sign board, glyph_line, multi-act life)
     sb.add_shot(
         "01",
         set_name="spawn",
         subject="two:hero,friend",
         shot="three_quarter",
         elevation=6,
+        fov=48,
+        fov_to=44,
         figs={
             "hero": {"at": [-0.5, 0.0, 4.8], "facing": -137, "tag": "Leo", "look": TOP},
             "friend": {"at": [1.5, 0.0, 5.0], "facing": 95, "tag": "Mia", "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "point", "f": 8, "len": 28, "target": TOP}, {"kind": "expr", "f": 6, "expr": "excited"}],
-            "friend": [{"kind": "wave", "f": 12, "len": 22}, {"kind": "expr", "f": 10, "expr": "worried"}],
+            "hero": [{"kind": "point", "f": 8, "len": 28, "target": TOP}, {"kind": "nod", "f": 38, "n": 2}, {"kind": "expr", "f": 6, "expr": "excited"}],
+            "friend": [{"kind": "doubleTake", "f": 6, "len": 16}, {"kind": "wave", "f": 20, "len": 22}, {"kind": "expr", "f": 10, "expr": "worried"}],
         },
         actions=[{"do": "pickup", "who": "hero", "item": "dirt", "from": [0.6, 0.0, 4.4], "f": 8}],
-        raw={"chatHud": {"lines": [
-            {"f": 4, "text": "Leo joined the game"},
-            {"f": 20, "sender": "Mia", "senderColor": "#fde047", "text": "you built straight up again?!"},
-        ]}},
+        raw={
+            "blockProps": [make_sign_board([-8.5, 2.125, 1.03])],
+            "worldMarks": glyph_line("OPEN", -8.5, 2.62, 1.12, 0.34, "#facc15"),
+            "chatHud": {"lines": [
+                {"f": 4, "text": "Leo joined the game"},
+                {"f": 20, "sender": "Mia", "senderColor": "#fde047", "text": "you built straight up again?!"},
+            ]},
+        },
     )
 
     # 02 RULE: friend points at the tower; hero looks up at the sky where Mom is
@@ -154,8 +175,8 @@ def build_autokey(proj_dir: Path) -> None:
         shot="over_shoulder",
         elevation=6,
         sub_shots=[
-            {"shot": "over_shoulder", "subject": "hero", "start": 0},
-            {"shot": "three_quarter", "subject": {"at": TOP, "h": 7}, "start": "mid", "move": "cut"},
+            sub_shot("over_shoulder", "hero", 0, "mid", azimuth=14, elevation=6, fov=46),
+            sub_shot("three_quarter", {"at": TOP, "h": 7}, "mid", azimuth=-16, elevation=8, fov=50),
         ],
         figs={
             "hero": {"at": "prev", "facing": -137, "tag": "Leo", "look": TOP},

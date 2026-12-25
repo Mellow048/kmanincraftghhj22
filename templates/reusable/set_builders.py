@@ -153,21 +153,27 @@ def build_storytime_bedroom(
 def build_smp_spawn_plaza(
     *,
     sky: str = "day",
-    fog_near: int = 28,
-    fog_far: int = 96,
+    fog_near: int = 20,
+    fog_far: int = 52,
 ) -> tuple[Stage, dict[str, list[float]]]:
-    """Bright SMP spawn crossroads with staggered colorful builds + clue cabin down the trail."""
+    """Bright Film #4-density SMP spawn crossroads: deep ground, stone plaza, houses, lamps, flowers & 360° tree ring."""
     st = Stage(sky=sky, fog_near=fog_near, fog_far=fog_far)
-    st.set_ground(x0=-24, x1=28, z0=-14, z1=26, path_z=(2, 7), path_block="cobblestone")
-    # Plaza circle paving
-    st.fill(-5, -1, 0, 5, -1, 7, "stone_bricks")
-    st.add_trees([-18, -11, 16, 22], z=-10, h=5)
+    st.set_ground(x0=-40, x1=44, z0=-32, z1=36, path_z=(2, 7), path_block="cobblestone")
+    # Plaza circle paving with mossy accents
+    st.fill(-6, -1, 0, 6, -1, 8, "stone_bricks")
+    for x in range(-6, 7, 3):
+        for z in range(0, 9, 3):
+            st.set(x, -1, z, "mossy_cobblestone")
     h1 = st.add_house(-8, z0=-5, w=6, d=5, wall="oak_planks", roof="bricks", door=True)
     h2 = st.add_house(0, z0=-8, w=6, d=5, wall="spruce_planks", roof="cobblestone", door="open")
     cabin = st.add_house(11, z0=-4, w=6, d=5, wall="birch_planks", roof="spruce_planks", door=True)
-    st.add_lamp(-3, 2, lit=True)
-    st.add_lamp(5, 2, lit=True)
-    st.add_lamp(10, 2, lit=True)
+    lit = sky != "day"
+    st.add_lamp(-3, 2, lit=lit)
+    st.add_lamp(5, 2, lit=lit)
+    st.add_lamp(10, 2, lit=lit)
+    for fx, fz, flw in ((-5, 1, "potted_poppy"), (6, 1, "poppy"), (-4, 8, "dandelion"), (7, 8, "poppy")):
+        st.set(fx, 0, fz, flw)
+    st.add_tree_ring(x0=-20, x1=22, z_back=-13, z_front=18)
     return st, {
         "spawn_center": [0.5, 0.0, 4.8],
         "h1_front": h1["front"],

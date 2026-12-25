@@ -2049,6 +2049,79 @@ def check_reference_compliance(
             f"FIX: delete random decorative bursts — keep only bursts caused by a visible impact/payoff (and log them in PLAN.md §5). Ref: {HANDBOOK_REL} §1 #8."
         )
 
+    # ------------------------------------------------------------------ 11. Quantitative Film #4 / Flower Visual Craft Floor (fw >= 4, >= 12 shots)
+    # Derived directly from `the-player-who-sold-everything-for-a-zombie` (22,794 ops, 9.2 acts/shot, 29/29 cam, 5 FX channels)
+    # and `how-to-make-a-perfect-short-by-the-owner` (3.8k-10.5k ops, 4.3 acts/shot, 25/36 sub_shots, 10 FX channels).
+    if is_v4 and len(shots) >= 12:
+        # 11a. Outdoor set density (block empty bare-grass void boxes!)
+        sets_dir = proj / "sets"
+        sparse_sets: list[str] = []
+        if sets_dir.is_dir():
+            for vf in sorted(sets_dir.glob("*.voxel.json")):
+                sname = vf.stem.replace(".voxel", "")
+                if sname not in unique_sets:
+                    continue
+                vd = _read_json(vf)
+                sky_p = str((vd.get("sky") or {}).get("preset") or "").lower()
+                if sky_p == "cave" or any(tok in sname.lower() for tok in ("cave", "mine", "room", "int", "shop", "house", "lab", "inside", "tunnel", "hall", "chamber")):
+                    continue
+                op_cnt = len(vd.get("ops") or [])
+                if op_cnt < 3500:
+                    sparse_sets.append(f"{sname}({op_cnt})")
+        if sparse_sets:
+            fail(
+                f"EMPTY_SET_VOID: outdoor set(s) {sparse_sets} have <3,500 voxel ops (Film #4 = 22,794 ops, Flower = 3,848–10,491!). "
+                "FIX: dress outdoor sets with `st.add_dressed_plaza()`, `st.add_tree_ring()`, `st.add_library()`, and `st.add_market_stall()`."
+            )
+
+        # 11b. Living performance density (block stiff 1-act statue shots!)
+        act_counts = [
+            sum(len(v) for v in (sp.get("acts") or {}).values() if isinstance(v, list))
+            for sp in shots.values() if isinstance(sp, dict)
+        ]
+        avg_acts = (sum(act_counts) / len(act_counts)) if act_counts else 0.0
+        if avg_acts < 2.8:
+            fail(
+                f"STATUE_ACT_DENSITY_LOW: mean acts/shot is {avg_acts:.1f} (< 2.8 floor; Film #4 = 9.2, Flower = 4.3)! "
+                "FIX: layer anticipation, look, reach, nod, doubleTake, sigh, and reaction acts onto every visible actor."
+            )
+
+        # 11c. Directed camera dynamism (block 100% blind static auto-camera!)
+        dyn_cam = 0
+        for sp in shots.values():
+            if not isinstance(sp, dict):
+                continue
+            cam = sp.get("cam") if isinstance(sp.get("cam"), dict) else {}
+            raw = sp.get("raw") if isinstance(sp.get("raw"), dict) else {}
+            if (
+                raw.get("cam")
+                or cam.get("shots")
+                or cam.get("move")
+                or any(cam.get(k) is not None for k in ("fovTo", "azimuthTo", "elevationTo", "sizeTo", "rollTo"))
+            ):
+                dyn_cam += 1
+        if dyn_cam * 10 < len(shots) * 3:
+            fail(
+                f"FLAT_DEAD_CAMERA: only {dyn_cam}/{len(shots)} shots have camera moves, `sub_shots`, or `raw.cam` (< 30% floor; Flower = 25/36 sub_shots, Film #4 = 29/29 raw.cam)! "
+                "FIX: add `sub_shot(...)`, `fov_to`/`azimuth_to` drift, or explicit `raw.cam` choreography."
+            )
+
+        # 11d. Cinematic FX / diegetic polish channels (block bare prop-less episodes!)
+        polish_keys = (
+            "blockProps", "worldMarks", "items", "shake", "rim", "glints",
+            "mist", "atmo", "sky", "eyelids", "doors", "chests", "bells", "waves",
+        )
+        used_polish = sorted({
+            k for sp in shots.values() if isinstance(sp, dict)
+            for k in polish_keys
+            if (sp.get("raw") or {}).get(k)
+        })
+        if len(used_polish) < 2:
+            fail(
+                f"ZERO_CINEMATIC_POLISH: episode uses only {len(used_polish)} visual craft channel(s) {used_polish} across {len(shots)} shots (Film #4 = 5, Flower = 10)! "
+                "FIX: add physical diegetic props (`make_sign_board` + `glyph_line`, `make_crown_prop`, `blockProps`), `items`, `shake`, `glints`, `rim`, `doors`, or `worldMarks`."
+            )
+
     return list(dict.fromkeys(fails)), list(dict.fromkeys(warns))
 
 

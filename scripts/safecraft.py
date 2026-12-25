@@ -25,6 +25,104 @@ def _shot_sort_key(sid: str) -> tuple[int, str]:
     return (int(m.group(1)), m.group(2) or "") if m else (10**9, str(sid))
 
 
+# --------------------------------------------------------------------------- Film #4 core prop & cinema helpers
+def make_box(cx: float, ybot: float, cz: float, w: float, h: float, d: float,
+             color: str | None = None, tex: str | None = None) -> dict:
+    """One blockProp box. `ybot` is the BOTTOM of the box; `cx`/`cz` offset from prop root."""
+    out: dict = {
+        "size": [round(float(w), 3), round(float(h), 3), round(float(d), 3)],
+        "off": [round(float(cx), 3), round(float(ybot), 3), round(float(cz), 3)],
+    }
+    if tex:
+        out["tex"] = tex
+    else:
+        out["color"] = color or "#cccccc"
+    return out
+
+
+def make_block_prop(boxes: list[dict], at: tuple[float, float, float] | list[float] = (0.0, 0.0, 0.0),
+                    keys: list[dict] | None = None, shadow: bool = False,
+                    tags: list[str] | None = None) -> dict:
+    """Build a raw.blockProps entry (physical board, crown, stall pile, sign frame)."""
+    d: dict = {
+        "path": keys or [{"f": 0, "at": [round(float(v), 3) for v in at]}],
+        "boxes": boxes,
+        "shadow": shadow,
+    }
+    if tags:
+        d["tags"] = list(tags)
+    return d
+
+
+def make_sign_board(at: tuple[float, float, float] | list[float], facing: float = 0.0,
+                    tags: tuple[str, ...] | list[str] = ("sign_board",)) -> dict:
+    """Film #4 framed wooden sign board (pair with `glyph_line(...)` placed slightly in front along +Z)."""
+    boxes = [
+        make_box(0, 0.0, 0.0, 2.2, 1.05, 0.06, "#6b4a2f"),
+        make_box(0, 0.10, 0.04, 1.94, 0.85, 0.02, "#241a12"),
+        make_box(0, 0.95, 0.03, 2.30, 0.12, 0.10, "#4b3220"),
+        make_box(0, -0.02, 0.03, 2.30, 0.12, 0.10, "#4b3220"),
+        make_box(-1.10, 0.0, 0.03, 0.12, 1.05, 0.10, "#4b3220"),
+        make_box(1.10, 0.0, 0.03, 0.12, 1.05, 0.10, "#4b3220"),
+    ]
+    keys = [{"f": 0, "at": [round(float(v), 3) for v in at], "facing": float(facing), "rot": [0, 0, 0]}]
+    return make_block_prop(boxes, keys=keys, shadow=False, tags=list(tags))
+
+
+def make_crown_prop(at: tuple[float, float, float] | list[float] = (0.0, 0.0, 0.0),
+                    keys: list[dict] | None = None,
+                    tags: tuple[str, ...] | list[str] = ("crown",)) -> dict:
+    """Film #4 3D golden crown prop (attach/key above a villager/player head)."""
+    gold = "#facc15"
+    trim = "#d97706"
+    gem = "#ef4444"
+    boxes = [
+        make_box(0.0, 0.0, 0.0, 0.56, 0.12, 0.56, trim),
+        make_box(0.0, 0.12, 0.0, 0.54, 0.08, 0.54, gold),
+        make_box(-0.20, 0.20, 0.20, 0.12, 0.18, 0.10, gold),
+        make_box(0.0, 0.20, 0.20, 0.12, 0.24, 0.10, gold),
+        make_box(0.20, 0.20, 0.20, 0.12, 0.18, 0.10, gold),
+        make_box(0.0, 0.12, 0.28, 0.10, 0.10, 0.04, gem),
+    ]
+    return make_block_prop(boxes, at=at, keys=keys, shadow=False, tags=list(tags))
+
+
+def glyph_line(text: str, cx: float, y: float, z: float, scale: float, color: str,
+               *, f: int = 0, to: int | None = None, gap: float | None = None) -> list[dict]:
+    """Single-character `worldMarks` sprites so the square text canvas never clips (Film #4 craft)."""
+    n = len(text)
+    g = gap if gap is not None else round(scale * 1.12, 3)
+    out: list[dict] = []
+    for i, ch in enumerate(text):
+        if ch == " ":
+            continue
+        x = cx + (i - (n - 1) / 2.0) * g
+        m: dict = {"at": [round(x, 3), round(y, 3), round(z, 3)], "text": ch, "color": color, "scale": scale, "from": f}
+        if to is not None:
+            m["to"] = to
+        out.append(m)
+    return out
+
+
+def sub_shot(shot: str, subject, start: int | str, end: int | str | None = None,
+             azimuth: float = 0.0, elevation: float = 6.0, fov: float = 46.0,
+             azimuth_to: float | None = None, fov_to: float | None = None,
+             cut: bool = True) -> dict:
+    """One-line multi-beat sub-shot definition matching Film #4 & Flower `cam.shots`."""
+    d: dict = {"shot": shot, "subject": subject, "start": start, "azimuth": azimuth, "elevation": elevation, "fov": fov}
+    if end is not None:
+        d["end"] = end
+    if azimuth_to is not None:
+        d["azimuthTo"] = azimuth_to
+    if fov_to is not None:
+        d["fovTo"] = fov_to
+    if cut:
+        d["move"] = "cut"
+    else:
+        d["blend"] = 0
+    return d
+
+
 SAFE_BLOCKS: dict[str, str] = {
     "air": "air",
     "grass_block": "grass_block",
@@ -648,6 +746,161 @@ class Stage:
             "window": [float(cx + 0.5), 1.0, float(z0 + 1.0)],
         }
 
+    # ----------------------------------------------------------------------- Film #4 core world-building builders
+    def add_tree_ring(self, x0: int = -24, x1: int = 24, z_back: int = -13, z_front: int = 21,
+                      spacing: int = 4, wood: str = "oak_log", leaves: str = "oak_leaves") -> "Stage":
+        """Dense 360-degree horizon tree ring (straight from Film #4) so no camera ever sees an empty void."""
+        def _tree(tx: int, tz: int, th: int) -> None:
+            for ty in range(0, th):
+                self.set(tx, ty, tz, wood)
+            self.fill(tx - 2, th - 1, tz - 2, tx + 2, th, tz + 2, leaves)
+            self.fill(tx - 1, th + 1, tz - 1, tx + 1, th + 1, tz + 1, leaves)
+
+        for tx in range(x0, x1 + 1, spacing):
+            _tree(tx, z_back, 7)
+            _tree(tx, z_back - 8, 8)
+            _tree(tx, z_front, 6)
+            _tree(tx, z_front + 8, 7)
+        for tz in range(z_back + 4, z_front, spacing):
+            _tree(x0, tz, 6)
+            _tree(x1 + 6, tz, 6)
+        for tz in range(z_back - 4, z_front + 4, 8):
+            _tree(x0 - 12, tz, 7)
+            _tree(x1 + 16, tz, 7)
+        return self
+
+    def add_dressed_plaza(self, *, sky: str | None = None, plaza_box: tuple[int, int, int, int] = (-6, 3, 11, 12),
+                          with_tree_ring: bool = True) -> dict[str, list[float]]:
+        """One-line Film #4 base outdoor world (~18k-22k ops): deep ground, stone plaza, lamps, flowers, 360° forest."""
+        if sky:
+            self.sky = sky
+        if self.sky == "night":
+            self.fog_near, self.fog_far = min(self.fog_near, 12), min(self.fog_far, 36)
+        elif self.sky == "sunset":
+            self.fog_near, self.fog_far = min(self.fog_near, 16), min(self.fog_far, 44)
+        else:
+            self.fog_near, self.fog_far = min(self.fog_near, 20), min(self.fog_far, 52)
+        self.set_ground(x0=-48, x1=52, z0=-40, z1=44, top="grass_block", path_z=None)
+        px0, pz0, px1, pz1 = plaza_box
+        self.fill(px0, -1, pz0, px1, -1, pz1, "stone_bricks")
+        for x in range(px0, px1 + 1, 3):
+            for z in range(pz0, pz1 + 1, 3):
+                self.set(x, -1, z, "mossy_cobblestone")
+        self.fill(-10, -1, 1, -6, -1, 3, "stone_bricks")
+        self.fill(5, -1, 1, 10, -1, 3, "stone_bricks")
+        lit = self.sky != "day"
+        self.add_lamp(-14, 2, lit=lit)
+        self.add_lamp(12, 2, lit=lit)
+        self.add_lamp(-15, 7, lit=lit)
+        self.add_lamp(13, 7, lit=lit)
+        for fx, fz, blk in ((-4, 4, "poppy"), (-3, 5, "dandelion"), (4, 5, "poppy"), (10, 4, "poppy")):
+            self.set(fx, 0, fz, blk)
+        if with_tree_ring:
+            self.add_tree_ring()
+        return {
+            "plaza_center": [round((px0 + px1) / 2.0, 2), 0.0, round((pz0 + pz1) / 2.0, 2)],
+            "plaza_front": [0.5, 0.0, 4.2],
+            "plaza_east": [3.5, 0.0, 2.0],
+        }
+
+    def add_market_stall(self, x0: int = 6, z0: int = -2, w: int = 4, d: int = 3,
+                         stripe_a: str = "red_wool", stripe_b: str = "white_wool",
+                         display_block: str = "diamond_block") -> dict[str, list[float]]:
+        """Film #4 striped market stall with oak posts, wool awning, barrel counters, lantern, & hero block stack."""
+        x1, z1 = x0 + w - 1, z0 + d - 1
+        for px, pz in ((x0, z0), (x1, z0), (x0, z1 - 1), (x1, z1 - 1)):
+            self.fill(px, 0, pz, px, 2, pz, "oak_log")
+        for x in range(x0, x1 + 1):
+            for z in range(z0, z1 + 1):
+                self.set(x, 3, z, stripe_a if (x + z) % 2 == 0 else stripe_b)
+        for x in range(x0, x1 + 1):
+            self.set(x, 0, z0 + 1, "barrel")
+        if display_block in SAFE_BLOCKS:
+            self.set(x1 + 2, 0, z0 + 1, display_block)
+            self.set(x1 + 2, 1, z0 + 1, display_block)
+        self.set(x0, 3, z1, "lantern_hang")
+        cx = round((x0 + x1) / 2.0, 2)
+        return {
+            "counter": [cx, 0.0, float(z0 + 1.4)],
+            "vendor": [cx, 0.0, float(z0 - 1.1)],
+            "buyer": [cx, 0.0, float(z1 + 0.8)],
+            "display": [float(x1 + 2), 1.0, float(z0 + 1)],
+        }
+
+    def add_library(self, x0: int = -12, z0: int = -5, w: int = 9, d: int = 6,
+                    door_dx: int = 2) -> dict[str, list[float]]:
+        """Film #4 multi-layer library: stone base, bookshelves, upper windows, gable roof, hanging lanterns & sign spot."""
+        x1, z1 = x0 + w - 1, z0 + d - 1
+        self.fill(x0, -1, z0, x1, -1, z1, "stone_bricks")
+        self.fill(x0 + 1, -1, z0 + 1, x1 - 1, -1, z1 - 1, "oak_planks")
+        self.fill(x0, 0, z0, x1, 5, z0, "oak_planks")
+        self.fill(x0, 0, z0, x0, 5, z1, "oak_planks")
+        self.fill(x1, 0, z0, x1, 5, z1, "oak_planks")
+        self.fill(x0, 0, z1, x1, 5, z1, "oak_planks")
+        for px in (x0, x1):
+            for pz in (z0, z1):
+                self.fill(px, 0, pz, px, 5, pz, "oak_log")
+        # Doorway opening on front (+Z) face
+        door_x = x0 + door_dx
+        for dx in range(door_x, min(x1, door_x + 3)):
+            self.fill(dx, 0, z1, dx, 1, z1, "air")
+        # Bookshelves & upper windows flanking the door
+        for fx in range(x0 + 1, x1):
+            if door_x <= fx < door_x + 3:
+                continue
+            self.fill(fx, 1, z1, fx, 2, z1, "bookshelf")
+            self.fill(fx, 3, z1, fx, 4, z1, "glass")
+        self.fill(x0 + 1, 0, z0 + 1, x1 - 1, 2, z0 + 1, "bookshelf")
+        self.fill(x0, 6, z0, x1, 6, z1, "oak_planks")
+        self.fill(x0, 7, z0, x1, 7, z1, "oak_slab_bot")
+        # Interior barrel pedestals + ceiling-hung lanterns
+        self.set(door_x + 1, 0, z0 + 2, "barrel")
+        self.set(door_x + 2, 0, z0 + 2, "barrel")
+        for lx in (x0 + 3, x1 - 2):
+            for lz in (z0 + 3, z1 - 1):
+                self.set(lx, 4, lz, "lantern_hang")
+        # Grounded exterior post lanterns + potted poppies
+        self.set(x0, 0, z1 + 1, "oak_log")
+        self.set(x0, 1, z1 + 1, "lantern")
+        self.set(x1, 0, z1 + 1, "oak_log")
+        self.set(x1, 1, z1 + 1, "lantern")
+        self.set(x0 + 1, 0, z1 + 1, "potted_poppy")
+        self.set(x1 - 1, 0, z1 + 1, "potted_poppy")
+        return {
+            "door_front": [float(door_x + 1.5), 0.0, float(z1 + 1.5)],
+            "inside": [float(door_x + 1.5), 0.0, float(z0 + 3.0)],
+            "sign_board": [float(door_x + 1.5), 2.125, float(z1 + 1.03)],
+        }
+
+    def add_glass_cage(self, cx: int = 0, cz: int = 1, radius: int = 2,
+                       with_hatch: bool = True) -> dict[str, list[float]]:
+        """Film #4 clear 3-high glass enclosure with mossy stone base, feeding hatch, open top, & corner lanterns."""
+        x0, x1, z0, z1 = cx - radius, cx + radius, cz - radius, cz + radius
+        for x in range(x0, x1 + 1):
+            for z in range(z0, z1 + 1):
+                edge = x in (x0, x1) or z in (z0, z1)
+                corner = x in (x0, x1) and z in (z0, z1)
+                if not edge:
+                    continue
+                self.set(x, 0, z, "mossy_cobblestone" if (x + z) % 3 == 0 else "stone_bricks")
+                self.fill(x, 1, z, x, 3, z, "glass")
+                if with_hatch and x == cx + 1 and z == z1:
+                    self.set(x, 1, z, "air")
+                if corner:
+                    self.set(x, 4, z, "lantern")
+        for x in range(x0, x1 + 1):
+            for z in (z0, z1):
+                self.set(x, 4, z, "smooth_stone")
+        for z in range(z0 + 1, z1):
+            for x in (x0, x1):
+                self.set(x, 4, z, "smooth_stone")
+        self.fill(x0 + 1, -1, z0 + 1, x1 - 1, -1, z1 - 1, "stone_bricks")
+        return {
+            "center": [float(cx + 0.5), 0.0, float(cz + 0.5)],
+            "front": [float(cx + 0.5), 0.0, float(z1 + 1.2)],
+            "east": [float(x1 + 1.45), 0.0, float(cz + 0.6)],
+        }
+
     def build_voxel(self, set_id: str, cameras: list[dict] | None = None) -> dict:
         if "_" in set_id or any(c.isupper() for c in set_id):
             raise ValueError(f"VoxelSet id '{set_id}' must be kebab-case (e.g. 'scene-a', never underscores!).")
@@ -733,6 +986,17 @@ class ShotBuilder:
                 if nar.is_file():
                     self._cues = dc.parse_narration(nar)
                     break
+
+    def _fw_ver(self) -> int:
+        if self.slug:
+            for base in (Path(__file__).resolve().parents[1] / "projects", Path.cwd() / "projects"):
+                pj = base / self.slug / "anim" / "project.json"
+                if pj.is_file():
+                    try:
+                        return int(json.loads(pj.read_text(encoding="utf-8")).get("frameworkVersion") or 4)
+                    except Exception:
+                        return 4
+        return 4
 
     def _framed_actor(self, subject, figs: dict) -> str | None:
         """The person id a shot is framed on, for auto-talk / auto-expression."""
@@ -1414,6 +1678,22 @@ class ShotBuilder:
         ):
             if v_val is not None:
                 cam_obj[k_name] = v_val
+        # Auto-cinematic camera drift: prevent dead frozen CCTV shots when author omits explicit move/sub_shots/raw.cam!
+        _has_explicit_cam_move = bool(
+            cam_overrides
+            or sub_shots
+            or raw.get("cam")
+            or any(v is not None for v in (azimuth_to, elevation_to, fov_to, roll_to))
+            or "static_cam" in tags
+        )
+        if not _has_explicit_cam_move and self._fw_ver() >= 4:
+            _base_fov = float(fov) if fov is not None else (50.0 if shot in ("wide", "establishing") else 46.0)
+            _base_az = float(azimuth) if azimuth is not None else 0.0
+            _sign = 1.0 if (len(self.shots) % 2 == 0) else -1.0
+            cam_obj["fov"] = _base_fov
+            cam_obj["fovTo"] = round(max(36.0, _base_fov - 3.5), 1)
+            cam_obj["azimuth"] = _base_az
+            cam_obj["azimuthTo"] = round(_base_az + _sign * 4.5, 1)
         if min_d and float(min_d) > 2.4:
             cam_obj["min_d"] = float(min_d)
         if not is_cut and self.shots:

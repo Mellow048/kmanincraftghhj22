@@ -27,7 +27,12 @@
 8. **Burst Allowlist:** Zero random dust/confetti bursts. Only consequence bursts tied to a visible cause (apple payoff, potion splash, impact).
 9. **Earned Ending:** Costly visible act → witness sees it → vulnerability/reveal → callback payoff (2+ early plants paid off) → **1.5–2.5s breathing beat**. No abrupt cutoff, no `"everyone cheered"`, no mid-story CTA.
 
-## 3. Before Writing Code, Fill in `projects/<slug>/PLAN.md`
+## 3. Core Film #4 Builders (Use Instead of Empty Grass Boxes!)
+- **Sets (`scripts/safecraft.py`):** `st.add_dressed_plaza()`, `st.add_tree_ring()`, `st.add_library()`, `st.add_market_stall()`, `st.add_glass_cage()` *(instant `18k–22k` op enclosed worlds matching Film #4!)*
+- **Props & Cinema (`scripts/prefabs.py` / `scripts/safecraft.py`):** `make_sign_board()`, `make_crown_prop()`, `make_block_prop()`, `glyph_line()` (single-char `worldMarks`!), `sub_shot()` *(multi-beat cuts!)*.
+- **Quantitative Floor (`fw >= 4`, `>= 12` shots):** outdoor sets `>= 3,500` voxel ops (`EMPTY_SET_VOID`), mean `>= 2.8` acts/shot (`STATUE_ACT_DENSITY_LOW`), `>= 30%` shots with `raw.cam`/`sub_shots`/camera drift (`FLAT_DEAD_CAMERA`), `>= 2` polish channels (`ZERO_CINEMATIC_POLISH`).
+
+## 4. Before Writing Code, Fill in `projects/<slug>/PLAN.md`
 - **Reference Study Ledger:** cite **>= 2** real folders above + exact craft lessons borrowed (not plots!).
 - **6-Point Baseline Scorecard:** score `0/1` honestly; **< 5/6 = rewrite the idea yourself**.
 - **7-Step Action Plan:** decompose every key verb (`run`, `throw`, `hand`, `hide`, `pour`, `trip`, `drop`).
