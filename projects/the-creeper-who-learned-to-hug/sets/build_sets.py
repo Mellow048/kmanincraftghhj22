@@ -511,7 +511,7 @@ def build_all() -> None:
     (sets_dir / "spots.json").write_text(json.dumps(spots, indent=2) + "\n", encoding="utf-8")
 
     shot_sets: dict[str, str] = {}
-    for i in range(1, 26):
+    for i in range(1, 27):
         sid = f"{i:02d}"
         if i <= 11:
             shot_sets[sid] = "square-day"

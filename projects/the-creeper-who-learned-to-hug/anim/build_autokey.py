@@ -45,8 +45,8 @@ D, N, DA = "square-day", "square-night", "square-dawn"
 
 DAY_L = {"hemi": 2.0, "hemiSky": "#fff4d6", "hemiGround": "#6b6a55", "sunI": 2.0,
          "sun": "#fff1d0", "sky": "#63a8ff", "fog": "#cfe6ff", "fogNear": 26, "fogFar": 96, "blockLight": 15}
-NIGHT_L = {"hemi": 1.2, "hemiSky": "#9fb0e0", "hemiGround": "#26304a", "sunI": 0.4,
-           "sun": "#c8d4ff", "sky": "#0e1526", "fog": "#18203a", "fogNear": 18, "fogFar": 68, "blockLight": 14}
+NIGHT_L = {"hemi": 1.85, "hemiSky": "#b7c6f5", "hemiGround": "#3c3850", "sunI": 0.68,
+           "sun": "#ffe2b8", "sky": "#16203c", "fog": "#2a3558", "fogNear": 20, "fogFar": 76, "blockLight": 15}
 DAWN_L = {"hemi": 1.85, "hemiSky": "#fff0cc", "hemiGround": "#6b5a44", "sunI": 1.6,
           "sun": "#ffd08a", "sky": "#ffbe7a", "fog": "#f5d9bd", "fogNear": 24, "fogFar": 94, "blockLight": 15}
 
@@ -68,7 +68,7 @@ def face(a, b):
     return round(-math.degrees(math.atan2(b[0] - a[0], b[2] - a[2])), 1)
 
 
-def VF(actor, cam, target, max_az=85.0):
+def VF(actor, cam, target, max_az=30.0):
     """Body facing keeping `cam` within +-max_az of the front while the head aims at `target`."""
     th_cam = math.degrees(math.atan2(cam[0] - actor[0], cam[2] - actor[2]))
     if isinstance(target, str) and target == "cam":
@@ -95,9 +95,9 @@ def see_pt(at, name, a=0, b=999):
     return {"at": at3(at), "name": name, "f": [a, b]}
 
 
-def fig(at, cam, look, facing=None, **kw):
+def fig(at, cam, look, facing=None, max_az=30.0, **kw):
     d = {"at": at3(at),
-         "facing": VF(at, cam, look) if facing is None else round(float(facing), 1),
+         "facing": VF(at, cam, look, max_az) if facing is None else round(float(facing), 1),
          "look": at3(look) if isinstance(look, (list, tuple)) else look}
     d.update(kw)
     return d
@@ -194,34 +194,52 @@ def arms_boxes(kind, pose):
                         bx([0.16, 0.06, 0.185], [s * 0.34, 0.92, 0.01], color=RED),
                         bx([0.13, 0.15, 0.17], [s * 0.34, 0.45, 0.01], color=GREEN_D)]
             else:
-                out.append(bx([0.11, 0.46, 0.13], [s * 0.305, 0.62, 0.01], color=sleeve))
+                out.append(bx([0.12, 0.46, 0.14], [s * 0.31, 0.62, 0.01], color=sleeve))
                 if cuff:
-                    out.append(bx([0.12, 0.06, 0.14], [s * 0.305, 0.60, 0.01], color=RED))
-                out.append(bx([0.13, 0.15, 0.17], [s * 0.305, 0.45, 0.01], color=GREEN_D))
+                    out.append(bx([0.13, 0.06, 0.15], [s * 0.31, 0.60, 0.01], color=RED))
+                out.append(bx([0.13, 0.15, 0.17], [s * 0.31, 0.45, 0.01], color=GREEN_D))
+        elif pose == "measure":
+            if s == -1:
+                out += [bx([0.42, 0.13, 0.15], [-0.50, 0.90, 0.05], color=sleeve),
+                        bx([0.07, 0.15, 0.16], [-0.715, 0.885, 0.05], color=RED if cuff else sleeve),
+                        bx([0.14, 0.16, 0.18], [-0.80, 0.87, 0.05], color=GREEN_D)]
+            else:
+                out.append(bx([0.12, 0.46, 0.14], [s * 0.31, 0.62, 0.01], color=sleeve))
+                if cuff:
+                    out.append(bx([0.13, 0.06, 0.15], [s * 0.31, 0.60, 0.01], color=RED))
+                out.append(bx([0.13, 0.15, 0.17], [s * 0.31, 0.45, 0.01], color=GREEN_D))
+        elif pose == "reach":
+            if wide:
+                out += [bx([0.15, 0.15, 0.44], [s * 0.33, 0.86, 0.24], color=sleeve),
+                        bx([0.16, 0.16, 0.07], [s * 0.33, 0.845, 0.43], color=RED),
+                        bx([0.14, 0.16, 0.18], [s * 0.32, 0.84, 0.52], color=GREEN_D)]
+            else:
+                out.append(bx([0.115, 0.12, 0.42], [s * 0.30, 0.86, 0.23], color=sleeve))
+                if cuff:
+                    out.append(bx([0.13, 0.14, 0.07], [s * 0.30, 0.85, 0.40], color=RED))
+                out.append(bx([0.13, 0.15, 0.17], [s * 0.29, 0.845, 0.48], color=GREEN_D))
         elif pose == "out":
             if wide:
                 out += [bx([0.52, 0.155, 0.18], [s * 0.53, 0.90, 0.0], color=sleeve),
                         bx([0.07, 0.17, 0.19], [s * 0.70, 0.89, 0.0], color=RED),
                         bx([0.13, 0.16, 0.17], [s * 0.78, 0.89, 0.0], color=GREEN_D)]
             else:
-                out.append(bx([0.46, 0.11, 0.13], [s * 0.49, 0.92, 0.0], color=sleeve))
+                out.append(bx([0.46, 0.12, 0.14], [s * 0.49, 0.91, 0.0], color=sleeve))
                 if cuff:
-                    out.append(bx([0.07, 0.14, 0.15], [s * 0.665, 0.905, 0.0], color=RED))
-                out.append(bx([0.13, 0.15, 0.17], [s * 0.74, 0.89, 0.0], color=GREEN_D))
+                    out.append(bx([0.07, 0.14, 0.15], [s * 0.665, 0.90, 0.0], color=RED))
+                out.append(bx([0.13, 0.15, 0.17], [s * 0.74, 0.885, 0.0], color=GREEN_D))
         else:  # hug
             if wide:
                 out += [bx([0.155, 0.16, 0.46], [s * 0.34, 0.85, 0.23], color=sleeve),
-                        bx([0.34, 0.15, 0.16], [s * 0.18, 0.86, 0.46], color=sleeve),
-                        bx([0.17, 0.16, 0.07], [s * 0.34, 0.85, 0.42], color=RED),
-                        bx([0.13, 0.15, 0.17], [s * 0.02, 0.86, 0.49], color=GREEN_D)]
+                        bx([0.34, 0.15, 0.16], [s * 0.18, 0.855, 0.46], color=sleeve),
+                        bx([0.17, 0.16, 0.07], [s * 0.34, 0.845, 0.42], color=RED),
+                        bx([0.13, 0.15, 0.17], [s * 0.02, 0.86, 0.51], color=GREEN_D)]
             else:
-                out.append(bx([0.11, 0.12, 0.44], [s * 0.325, 0.88, 0.22], color=sleeve))
-                out.append(bx([0.32, 0.11, 0.12], [s * 0.17, 0.89, 0.44], color=sleeve))
+                out.append(bx([0.115, 0.13, 0.44], [s * 0.31, 0.87, 0.22], color=sleeve))
+                out.append(bx([0.32, 0.12, 0.13], [s * 0.17, 0.88, 0.44], color=sleeve))
                 if cuff:
-                    out.append(bx([0.13, 0.14, 0.07], [s * 0.325, 0.86, 0.40], color=RED))
-                out.append(bx([0.13, 0.15, 0.17], [s * 0.02, 0.87, 0.47], color=GREEN_D))
-    if kind == "split" and pose in ("down", "out"):
-        out.append(bx([0.12, 0.16, 0.07], [0.335, 0.95, 0.065], color=GREEN))
+                    out.append(bx([0.13, 0.145, 0.07], [s * 0.31, 0.86, 0.40], color=RED))
+                out.append(bx([0.13, 0.15, 0.17], [s * 0.02, 0.865, 0.48], color=GREEN_D))
     return out
 
 
@@ -239,19 +257,16 @@ def _suit_body(back="full"):
         b.append(bx([0.60, 0.82, 0.07], [0, 0.32, -0.155], **wool))
     b += [bx([0.07, 0.82, 0.38], [0.30, 0.32, 0], **wool),
           bx([0.07, 0.82, 0.38], [-0.30, 0.32, 0], **wool)]
-    # red collar
     b.append(bx([0.56, 0.09, 0.05], [0, 1.03, 0.19], color=RED))
     if back == "full":
         b.append(bx([0.56, 0.09, 0.05], [0, 1.03, -0.19], color=RED))
     b += [bx([0.05, 0.09, 0.34], [0.30, 1.03, 0], color=RED),
           bx([0.05, 0.09, 0.34], [-0.30, 1.03, 0], color=RED)]
-    # red hem band
     b.append(bx([0.62, 0.07, 0.065], [0, 0.325, 0.16], color=RED))
     if back == "full":
         b.append(bx([0.62, 0.07, 0.065], [0, 0.325, -0.16], color=RED))
     b += [bx([0.065, 0.07, 0.40], [0.305, 0.325, 0], color=RED),
           bx([0.065, 0.07, 0.40], [-0.305, 0.325, 0], color=RED)]
-    # quilt stitch lines + seams
     for y in (0.52, 0.72, 0.92):
         b.append(bx([0.56, 0.028, 0.02], [0, y, 0.20], color=RED))
         if back == "full":
@@ -261,7 +276,6 @@ def _suit_body(back="full"):
         b.append(bx([0.028, 0.76, 0.02], [0, 0.34, -0.20], color="#e07a7a"))
     for y in (0.60, 0.80, 1.00):
         b.append(bx([0.055, 0.055, 0.03], [0, y, 0.205], color="#9e3434"))
-    # leg cuffs
     for sx in (1, -1):
         for sz in (1, -1):
             b.append(bx([0.22, 0.21, 0.20], [sx * 0.13, 0.03, sz * 0.125], **wool))
@@ -274,16 +288,26 @@ def suit_on_boxes():
 
 
 def suit_split_boxes():
-    b = _suit_body("none")
+    """Wool suit torn open: front panels peeled apart showing the green chest, torn back flaps, red trim."""
+    b = []
     wool = dict(tex="block/white_wool", color=WOOL_WHITE)
-    b += [bx([0.26, 0.82, 0.06], [0.165, 0.32, -0.17], **wool),
-          bx([0.26, 0.82, 0.06], [-0.165, 0.32, -0.17], **wool),
-          bx([0.045, 0.78, 0.03], [0.045, 0.34, -0.205], color=RED),
-          bx([0.045, 0.78, 0.03], [-0.045, 0.34, -0.205], color=RED),
-          bx([0.11, 0.28, 0.045], [0.12, 0.05, -0.20], **wool),
-          bx([0.09, 0.22, 0.045], [-0.05, 0.10, -0.205], color=RED),
-          bx([0.08, 0.30, 0.045], [-0.18, 0.03, -0.195], **wool),
-          bx([0.055, 0.30, 0.11], [0.35, 0.52, 0.02], **wool)]
+    b.append(bx([0.46, 0.80, 0.30], [0, 0.34, 0.0], color=GREEN))
+    b.append(bx([0.14, 0.20, 0.035], [0, 0.42, 0.155], color=GREEN_D))
+    for sx in (1, -1):
+        b += [bx([0.19, 0.84, 0.065], [sx * 0.225, 0.32, 0.17], **wool),
+              bx([0.035, 0.86, 0.075], [sx * 0.125, 0.31, 0.172], color=RED),
+              bx([0.19, 0.07, 0.07], [sx * 0.225, 0.325, 0.168], color=RED),
+              bx([0.075, 0.82, 0.38], [sx * 0.30, 0.32, 0], **wool),
+              bx([0.08, 0.07, 0.40], [sx * 0.305, 0.325, 0], color=RED),
+              bx([0.20, 0.09, 0.05], [sx * 0.21, 1.03, 0.185], color=RED),
+              bx([0.25, 0.78, 0.06], [sx * 0.17, 0.34, -0.175], **wool),
+              bx([0.04, 0.80, 0.03], [sx * 0.045, 0.33, -0.21], color=RED),
+              bx([0.24, 0.26, 0.05], [sx * 0.21, 1.10, -0.21], **wool),
+              bx([0.05, 0.26, 0.055], [sx * 0.24, 1.10, -0.215], color=RED)]
+    for sx in (1, -1):
+        for sz in (1, -1):
+            b.append(bx([0.22, 0.21, 0.20], [sx * 0.13, 0.03, sz * 0.125], **wool))
+            b.append(bx([0.23, 0.045, 0.21], [sx * 0.13, 0.02, sz * 0.125], color=RED))
     return b
 
 
@@ -296,7 +320,6 @@ def suit_split_bp(cr, cf):
 
 
 def suit_switch_bp(cr, cf, f_split):
-    wool = dict(tex="block/white_wool", color=WOOL_WHITE)
     a = prop(suit_on_boxes(), [pk(0, cr, -float(cf)),
                                pk(f_split, cr, -float(cf), hidden=True),
                                pk("end", cr, -float(cf), hidden=True)], tags=["suit", "wool"])
@@ -313,17 +336,14 @@ def big_coat_boxes():
           bx([0.74, 0.94, 0.08], [0, 0.22, -0.20], **wool),
           bx([0.08, 0.94, 0.44], [0.37, 0.22, 0], **wool),
           bx([0.08, 0.94, 0.44], [-0.37, 0.22, 0], **wool)]
-    # red hem
     b += [bx([0.76, 0.08, 0.09], [0, 0.22, 0.205], color=RED),
           bx([0.76, 0.08, 0.09], [0, 0.22, -0.205], color=RED),
           bx([0.09, 0.08, 0.46], [0.375, 0.22, 0], color=RED),
           bx([0.09, 0.08, 0.46], [-0.375, 0.22, 0], color=RED)]
-    # collar
     b += [bx([0.66, 0.10, 0.06], [0, 1.08, 0.225], color=RED),
           bx([0.66, 0.10, 0.06], [0, 1.08, -0.225], color=RED),
           bx([0.06, 0.10, 0.44], [0.365, 1.08, 0], color=RED),
           bx([0.06, 0.10, 0.44], [-0.365, 1.08, 0], color=RED)]
-    # patches
     dark = "#4a4a55"
     b += [bx([0.20, 0.20, 0.02], [-0.18, 0.72, 0.245], color=YELLOW),
           bx([0.16, 0.16, 0.02], [0.20, 0.42, 0.245], color=BLUE_PATCH),
@@ -347,52 +367,71 @@ def big_coat_bp(cr, cf, keys=None):
 
 
 def fuse_boxes(variant, suited=False):
-    z = 0.225 if suited else 0.13
-    cord, tip = ("#ff8c1a", YELLOW) if variant == "glow" else ("#2a2a2a", "#4a4a4a")
-    return [bx([0.06, 0.30, 0.06], [0, 0.78, z], color=cord),
-            bx([0.10, 0.10, 0.10], [0, 1.06, z], color=tip)]
+    z = 0.225 if suited else 0.16
+    if variant == "glow":
+        return [bx([0.10, 0.36, 0.10], [0, 0.64, z], color="#ff7a12"),
+                bx([0.065, 0.26, 0.05], [0, 0.69, z + 0.045], color="#fff1a8"),
+                bx([0.16, 0.16, 0.16], [0, 0.98, z], color=YELLOW),
+                bx([0.09, 0.09, 0.09], [0, 1.015, z + 0.015], color="#ffffff"),
+                bx([0.12, 0.05, 0.12], [0, 0.85, z], color="#b3541e")]
+    return [bx([0.09, 0.36, 0.09], [0, 0.64, z], color="#262626"),
+            bx([0.12, 0.05, 0.12], [0, 0.85, z], color="#6b4a2a"),
+            bx([0.15, 0.15, 0.15], [0, 0.98, z], color="#4a4a4a")]
 
 
 def fuse_bp(variant, keys, suited=False, cf=0.0, tags=("fuse",)):
-    # keys: (f, at, hidden?)
     return prop(fuse_boxes(variant, suited), bp_path(keys, cf), tags=tags)
 
 
 def tape_arm_bp(cr, cf):
-    boxes = [bx([1.60, 0.035, 0.05], [0, 1.02, 0.08], color=YELLOW),
-             bx([0.04, 0.05, 0.06], [0.72, 1.015, 0.08], color="#2a2a2a"),
-             bx([0.04, 0.05, 0.06], [-0.72, 1.015, 0.08], color="#2a2a2a")]
+    boxes = [bx([0.86, 0.055, 0.06], [-0.42, 1.045, 0.09], color=YELLOW),
+             bx([0.05, 0.085, 0.075], [-0.83, 1.03, 0.09], color="#2a2a2a"),
+             bx([0.05, 0.085, 0.075], [-0.03, 1.03, 0.09], color="#2a2a2a"),
+             bx([0.04, 0.07, 0.065], [-0.43, 1.04, 0.095], color=RED)]
     return prop(boxes, bp_path([(0, cr, None), ("end", cr, None)], cf), tags=["tape"])
 
 
 def tape_leg_bp(cr, cf, f_from):
-    boxes = [bx([0.05, 0.36, 0.03], [0.13, 0.01, 0.18], color=YELLOW),
-             bx([0.07, 0.04, 0.035], [0.13, 0.19, 0.18], color="#2a2a2a")]
+    boxes = [bx([0.065, 0.36, 0.045], [0.13, 0.02, 0.20], color=YELLOW),
+             bx([0.09, 0.055, 0.055], [0.13, 0.36, 0.20], color="#2a2a2a"),
+             bx([0.04, 0.07, 0.05], [0.13, 0.19, 0.205], color=RED)]
     return prop(boxes, bp_path([(0, cr, True), (f_from, cr, False), ("end", cr, False)], cf), tags=["tape"])
 
 
-def suit_counter_bp():
-    boxes = [bx([0.46, 0.10, 0.34], [0, 0, 0], tex="block/white_wool", color=WOOL_WHITE),
-             bx([0.40, 0.08, 0.30], [0, 0.10, 0], tex="block/white_wool", color="#f4f4f4"),
-             bx([0.48, 0.03, 0.36], [0, 0.075, 0], color=RED),
-             bx([0.06, 0.03, 0.06], [0, 0.18, 0.02], color="#9e3434")]
-    path = [pk(0, [-3.05, 1.0, -3.45], 0.0),
-            pk("@sewed", [-3.05, 1.07, -3.45], 0.0, ease="inOut"),
-            pk("@tight", [-3.05, 1.0, -3.45], 0.0, ease="inOut"),
-            pk("end", [-3.05, 1.0, -3.45], 0.0)]
+def suit_counter_bp(at=(-3.05, 1.0, -3.45), facing=0.0):
+    wool = dict(tex="block/white_wool", color=WOOL_WHITE)
+    boxes = [bx([0.86, 0.10, 0.42], [0, 0.0, 0], **wool),
+             bx([0.88, 0.035, 0.44], [0, 0.075, 0], color=RED),
+             bx([0.56, 0.62, 0.20], [0, 0.10, 0], **wool),
+             bx([0.15, 0.44, 0.16], [0.36, 0.22, 0], **wool),
+             bx([0.15, 0.44, 0.16], [-0.36, 0.22, 0], **wool),
+             bx([0.16, 0.06, 0.17], [0.36, 0.20, 0], color=RED),
+             bx([0.16, 0.06, 0.17], [-0.36, 0.20, 0], color=RED),
+             bx([0.60, 0.08, 0.22], [0, 0.72, 0], color=RED),
+             bx([0.035, 0.58, 0.03], [0, 0.12, 0.105], color="#e07a7a"),
+             bx([0.16, 0.16, 0.03], [-0.16, 0.44, 0.11], color=YELLOW),
+             bx([0.06, 0.06, 0.03], [0.14, 0.30, 0.11], color="#9e3434"),
+             bx([0.06, 0.06, 0.03], [0.14, 0.46, 0.11], color="#9e3434"),
+             bx([0.06, 0.06, 0.03], [0.14, 0.62, 0.11], color="#9e3434")]
+    for y in (0.26, 0.42, 0.58):
+        boxes.append(bx([0.56, 0.035, 0.03], [0, y, 0.105], color=RED))
+    path = [pk(0, at, facing),
+            pk("@sewed", [at[0], at[1] + 0.08, at[2]], facing, ease="inOut"),
+            pk("@tight", [at[0], at[1] + 0.08, at[2]], facing, ease="inOut"),
+            pk("end", at, facing)]
     return prop(boxes, path, tags=["suit", "wool"])
 
 
 def scrap_prop(idx, start, end, rot_end):
     wool = dict(tex="block/white_wool", color=WOOL_WHITE)
     if idx == 0:
-        boxes = [bx([0.18, 0.12, 0.05], [0, 0, 0], **wool),
-                 bx([0.18, 0.035, 0.055], [0, 0.09, 0], color=RED)]
+        boxes = [bx([0.20, 0.13, 0.05], [0, 0, 0], **wool),
+                 bx([0.20, 0.04, 0.055], [0, 0.10, 0], color=RED)]
     elif idx == 1:
-        boxes = [bx([0.14, 0.16, 0.05], [0, 0, 0], color=RED),
-                 bx([0.05, 0.16, 0.055], [0.06, 0, 0], **wool)]
+        boxes = [bx([0.15, 0.17, 0.05], [0, 0, 0], color=RED),
+                 bx([0.055, 0.17, 0.055], [0.06, 0, 0], **wool)]
     else:
-        boxes = [bx([0.13, 0.20, 0.05], [0, 0, 0], **wool)]
+        boxes = [bx([0.14, 0.22, 0.05], [0, 0, 0], **wool)]
     path = [pk(0, start, 20.0, hidden=True),
             pk("@split", start, 20.0, hidden=False),
             pk("end", end, 75.0, rot=rot_end, ease="expoOut")]
@@ -416,8 +455,8 @@ SCARECROW_BOXES = [
 ]
 
 
-def scarecrow_bp():
-    return prop(SCARECROW_BOXES, [pk(0, [4.5, 0.0, -7.5], 69.0)], tags=["scarecrow"], shadow=True)
+def scarecrow_bp(at=(4.5, 0.0, -7.5), facing=69.0):
+    return prop(SCARECROW_BOXES, [pk(0, list(at), facing)], tags=["scarecrow"], shadow=True)
 
 
 MANNEQUIN_BOXES = [
@@ -431,8 +470,8 @@ MANNEQUIN_BOXES = [
 ]
 
 
-def mannequin_bp():
-    return prop(MANNEQUIN_BOXES, [pk(0, [-6.55, 0.0, -2.7], 0.0)], tags=["mannequin"], shadow=True)
+def mannequin_bp(at=(-6.55, 0.0, -2.7), facing=0.0):
+    return prop(MANNEQUIN_BOXES, [pk(0, list(at), facing)], tags=["mannequin"], shadow=True)
 
 
 # --------------------------------------------------------------------------- core builders
@@ -461,10 +500,28 @@ def add(sid, set_name, card, subject, shot_type, figs=None, acts=None, props=Non
                 compose=compose, shake=shake, sub_shots=sub_shots)
 
 
+def scaled_target(at, target, scale=0.75):
+    return [round(at[0] + (target[0] - at[0]) / scale, 3),
+            round(target[1] / scale, 3),
+            round(at[2] + (target[2] - at[2]) / scale, 3)]
+
+
 def arms_rows(kind, pose, rows, tags=("arms",)):
     """rows: [(f, at, facing, hidden)] -> arms BlockProp with per-key facing."""
     return prop(arms_boxes(kind, pose),
                 [pk(f, at_, -float(cf), hidden=h) for (f, at_, cf, h) in rows], tags=tags)
+
+
+
+
+def back_targets(cr, cf, y=1.04, z=-0.12, x=0.24):
+    th = math.radians(cf)
+    fwd = (-math.sin(th), math.cos(th))
+    side = (math.cos(th), math.sin(th))
+    out = []
+    for s in (-1, 1):
+        out.append([cr[0] + fwd[0] * z + side[0] * s * x, y, cr[2] + fwd[1] * z + side[1] * s * x])
+    return out
 
 
 def build_autokey(proj_dir=None):
@@ -473,104 +530,104 @@ def build_autokey(proj_dir=None):
     SB.cfg = {**SB.cfg, "maxCuts": 40}
 
     # ======================================================================= 01 hook
-    cam0 = [0.8, 1.55, 5.6]
-    hero1 = [0.3, 0.0, 1.45]
-    cr1a, cr1b, cr1c = [-1.05, 0.0, 0.75], [-0.45, 0.0, 1.05], [-0.12, 0.0, 1.28]
-    f1a = VF(cr1a, cam0, hero1)
-    f1b = VF(cr1b, cam0, hero1)
-    f1c = VF(cr1c, cam0, hero1)
+    cam0 = [0.75, 1.28, 6.35]
+    look0 = [0.079, 0.691, 2.28]
+    hero1 = [0.30, 0.0, 2.05]
+    cr1a, cr1b, cr1c = [-0.44, 0.0, 2.32], [-0.25, 0.0, 2.26], [-0.05, 0.0, 2.20]
+    f1a, f1b, f1c = VF(cr1a, cam0, hero1, 24), VF(cr1b, cam0, hero1, 24), VF(cr1c, cam0, hero1, 24)
     add("01", D,
-        "town square, bright day: the creeper shuffles toward the tailor kid with its arms out for a hug; it gets close, starts to swell, and BOOMS - the street cracks open behind them",
+        "town square, bright day: the creeper shuffles toward the tailor kid with its arms out for a hug; it gets close, swells, and BOOMS - the street cracks open behind them",
         "creeper", "wide",
         figs={
             "creeper": kfig([
-                K(0, cr1a, f1a, look=[hero1[0], 0.95, hero1[2]]),
-                K(51, cr1b, f1b, look=[hero1[0], 0.95, hero1[2]]),
-                K(68, cr1c, f1c, look=[hero1[0], 0.95, hero1[2]]),
-                K("end", cr1c, f1c, look=[hero1[0], 0.95, hero1[2]]),
+                K(0, cr1a, f1a, look=[hero1[0], 1.0, hero1[2]]),
+                K(34, cr1b, f1b, look=[hero1[0], 1.0, hero1[2]]),
+                K(51, cr1c, f1c, look=[hero1[0], 1.0, hero1[2]], gait="walk"),
+                K(68, cr1c, f1c, look=[hero1[0], 1.0, hero1[2]]),
+                K("end", cr1c, f1c, look=[hero1[0], 1.0, hero1[2]]),
             ]),
-            "hero": fig(hero1, cam0, [-0.8, 1.05, 0.95],
-                        facing=VF(hero1, cam0, [-0.8, 0, 0.95])),
+            "hero": fig(hero1, cam0, [cr1c[0], 1.05, cr1c[2]], max_az=24),
         },
         acts={
-            "creeper": [act("lift", 51, len=14), act("bounce", 68, len=12),
-                        act("twitch", 0, len=24)],
-            "hero": [act("lift", 63, len=14), act("bounce", 68, len=10),
-                     act("crouch", 88, len=16), act("headGrab", 88, len=16),
-                     act("expr", 88, expr="shock"), act("expr", 94, expr="worried")],
+            "creeper": [act("bounce", 68, len=12), act("headDrop", 96, len=12),
+                        act("expr", 18, expr="happy", len=50)],
+            "hero": [act("expr", 18, expr="worried", len=44), act("lift", 63, len=14),
+                     act("expr", 88, expr="shock", len=9), act("headGrab", 88, len=14),
+                     act("expr", 97, expr="worried", len=5)],
         },
         raw=raws(DAY_L, ["lead:creeper"], [
-                ck(0, [0.8, 1.55, 5.6], [-0.05, 0.90, 1.05], 60, "linear"),
-                ck(51, [0.60, 1.42, 5.0], [-0.08, 0.80, 1.0], 56),
-                ck(63, [0.65, 1.40, 4.7], [-0.05, 0.78, 1.0], 55),
-                ck(88, [1.05, 1.90, 6.3], [-0.05, 0.72, 0.85], 60),
-                ck("end", [1.08, 1.92, 6.42], [-0.05, 0.72, 0.85], 58),
+                ck(0, cam0, look0, 46, "linear"),
+                ck(51, [0.73, 1.28, 6.35], look0, 46, "linear"),
+                ck(88, [0.80, 1.33, 6.56], look0, 47, "linear"),
+                ck("end", [0.82, 1.34, 6.64], look0, 47, "linear"),
             ],
             blockProps=[
-                arms_rows("green", "out", [(0, cr1a, f1a, False), (51, cr1b, f1b, True),
-                                           ("end", cr1c, f1c, True)]),
-                arms_rows("green", "hug", [(0, cr1a, f1a, True), (51, cr1b, f1b, False),
+                arms_rows("green", "reach", [(0, cr1a, f1a, False), (34, cr1b, f1b, False),
+                                             (51, cr1c, f1c, True), ("end", cr1c, f1c, True)]),
+                arms_rows("green", "hug", [(0, cr1a, f1a, True), (51, cr1c, f1c, True),
                                            (68, cr1c, f1c, False), (88, cr1c, f1c, True),
                                            ("end", cr1c, f1c, True)]),
             ],
             bursts=[
-                burst(88, [-1.0, 0.8, 1.0], ["#ffffff", "#fff1b8", "#b8b8b8"], 20, 1.3, 0.11),
-                burst(88, [-1.0, 1.3, 1.0], ["#ff8c1a", "#c84b4b", "#8e8e8a"], 12, 1.0, 0.09),
+                burst(88, [-1.15, 0.8, 1.15], ["#ffffff", "#fff1b8", "#b8b8b8"], 20, 1.3, 0.11),
+                burst(88, [-1.15, 1.3, 1.15], ["#ff8c1a", "#c84b4b", "#8e8e8a"], 12, 1.0, 0.09),
             ],
-            booms=[{"f": 88, "at": [-1.0, 0.8, 1.0], "mob": "creeper", "fuse": 16,
+            booms=[{"f": 88, "at": [-1.15, 0.8, 1.15], "mob": "creeper", "fuse": 16,
                     "cells": [[x, -1, z] for x in (-3, -2, -1) for z in (-1, 0, 1)],
-                    "shake": False}],
+                    "flash": 1, "smoke": 4, "size": 0.6, "power": 8, "shake": False}],
         ),
         shake=[{"f": 88, "amp": 0.28, "len": 12}],
         sub_shots=[
-            {"shot": "wide", "subject": "creeper", "start": 0, "end": 51,
-             "azimuth": -16, "elevation": 8, "fov": 58},
-            {"shot": "three_quarter", "subject": "two:creeper,hero", "start": 51, "end": "end",
-             "azimuth": 18, "elevation": 6, "fov": 54},
+            {"shot": "wide", "subject": "creeper", "start": 0, "end": 63,
+             "azimuth": -14, "elevation": 8, "fov": 58},
+            {"shot": "three_quarter", "subject": "two:creeper,hero", "start": 63, "end": "end",
+             "azimuth": 16, "elevation": 6, "fov": 56},
         ],
-        compose={"see": [see_id("creeper", 0, 85),
-                         see_pt([-1.0, 0.8, 1.0], "blast", 88, 999),
-                         see_id("hero")], "open": True},
+        compose={"see": [see_id("creeper", 0, 85), see_id("hero"),
+                         see_pt([-1.15, 0.8, 1.15], "blast", 88, 999)], "open": True},
     )
 
     # ======================================================================= 02 scarecrow
-    cam2 = [8.2, 1.48, -5.35]
-    cr2a, cr2b, cr2c = [2.75, 0.0, -6.45], [3.15, 0.0, -6.6], [3.35, 0.0, -6.65]
+    cam2 = [-0.42, 1.28, -6.35]
+    look2 = [7.381, 0.415, -7.15]
     sc2 = [4.5, 0.0, -7.5]
-    f2a, f2b, f2c = VF(cr2a, cam2, sc2), VF(cr2b, cam2, sc2), VF(cr2c, cam2, sc2)
+    cr2a, cr2b, cr2c = [5.8, 0.0, -6.62], [5.25, 0.0, -6.7], [5.0, 0.0, -6.72]
+    f2a, f2b, f2c = VF(cr2a, cam2, sc2, 32), VF(cr2b, cam2, sc2, 32), VF(cr2c, cam2, sc2, 32)
     add("02", D,
         "behind the bakery: the creeper holds its arms out to a scarecrow in a red shirt, shuffling in and stopping short, desperate for a hug",
         "creeper", "three_quarter",
         figs={
             "creeper": kfig([
-                K(0, cr2a, f2a, look=[4.5, 1.2, -7.5]),
-                K(47, cr2b, f2b, look=[4.5, 1.2, -7.5]),
+                K(0, cr2a, f2a, look=[4.5, 1.2, -7.5], gait="walk", ease="linear"),
+                K(47, cr2b, f2b, look=[4.5, 1.2, -7.5], gait="walk", ease="linear"),
                 K(67, cr2c, f2c, look=[4.5, 1.2, -7.5]),
                 K("end", cr2c, f2c, look=[4.5, 1.2, -7.5]),
             ]),
         },
         acts={
-            "creeper": [act("lift", 47, len=26), act("bounce", 67, len=12),
-                        act("twitch", 0, len=22)],
+            "creeper": [act("sniff", 50, target=[4.5, 1.4, -7.5], len=12),
+                        act("bounce", 67, len=12), act("expr", 47, expr="sad", len=20)],
         },
         raw=raws(DAY_L, ["lead:creeper"], [
-                ck(0, [8.2, 1.48, -5.35], [4.33, 0.98, -7.0], 58, "linear"),
-                ck("end", [7.9, 1.45, -5.42], [4.35, 0.98, -7.0], 59),
+                ck(0, [-0.47, 1.28, -6.35], look2, 38, "linear"),
+                ck(47, [-0.32, 1.28, -6.35], look2, 38, "linear"),
+                ck("end", [-0.24, 1.27, -6.35], look2, 38, "linear"),
             ],
             blockProps=[
-                arms_rows("green", "out", [(0, cr2a, f2a, False), (47, cr2b, f2b, False),
-                                           (67, cr2c, f2c, False), ("end", cr2c, f2c, False)]),
-                scarecrow_bp(),
+                arms_rows("green", "reach", [(0, cr2a, f2a, False), (47, cr2b, f2b, False),
+                                             (67, cr2c, f2c, False), ("end", cr2c, f2c, False)]),
+                scarecrow_bp(sc2, 69.0),
             ],
         ),
         compose={"see": [see_id("creeper"),
-                         see_pt([4.5, 1.15, -7.5], "scarecrow")]},
+                         see_pt([4.5, 1.15, -6.88], "scarecrow")]},
     )
 
     # ======================================================================= 03 boom fence
-    cam3 = [9.7, 1.6, -5.2]
-    cr3a, cr3b, cr3c = [2.6, 0.0, -6.6], [3.8, 0.0, -6.9], [4.0, 0.0, -6.95]
-    f3a, f3b, f3c = VF(cr3a, cam3, sc2), VF(cr3b, cam3, sc2), VF(cr3c, cam3, sc2)
+    cam3 = [-0.34, 1.30, -6.40]
+    look3 = [7.381, 0.415, -7.15]
+    cr3a, cr3b, cr3c, cr3d = [5.15, 0.0, -6.75], [4.85, 0.0, -6.85], [4.85, 0.0, -6.85], [5.2, 0.0, -6.6]
+    f3a, f3b, f3c, f3d = VF(cr3a, cam3, sc2, 32), VF(cr3b, cam3, sc2, 32), VF(cr3c, cam3, sc2, 32), VF(cr3d, cam3, sc2, 32)
     add("03", D,
         "the creeper gets close to the scarecrow, swells, and BOOMS: the wooden fence beside the bakery bursts apart, another fence gone",
         "creeper", "medium",
@@ -579,120 +636,138 @@ def build_autokey(proj_dir=None):
                 K(0, cr3a, f3a, look=[4.5, 1.2, -7.5]),
                 K(30, cr3b, f3b, look=[4.5, 1.2, -7.5]),
                 K(37, cr3c, f3c, look=[4.5, 1.2, -7.5]),
-                K("end", cr3c, f3c, look=[4.5, 1.2, -7.5]),
+                K(49, cr3d, f3d, look=[4.5, 1.2, -7.5]),
+                K("end", cr3d, f3d, look=[4.5, 1.2, -7.5]),
             ]),
         },
         acts={
-            "creeper": [act("lift", 30, len=14), act("bounce", 37, len=12),
-                        act("twitch", 0, len=16), act("headDrop", 49, len=12)],
+            "creeper": [act("bounce", 37, len=12), act("expr", 37, expr="shock", len=12),
+                        act("headDrop", 49, len=12), act("expr", 49, expr="sad", len=14)],
         },
         raw=raws(DAY_L, ["lead:creeper"], [
-                ck(0, [9.7, 1.6, -5.2], [5.0, 0.95, -7.2], 54, "linear"),
-                ck(30, [9.62, 1.59, -5.22], [5.0, 0.95, -7.2], 52.5),
-                ck(37, [9.56, 1.58, -5.24], [5.02, 0.95, -7.21], 51.5),
-                ck(49, [9.50, 1.57, -5.26], [5.06, 0.95, -7.22], 50.5),
-                ck(61, [9.44, 1.56, -5.28], [5.12, 0.95, -7.23], 49.5),
-                ck(67, [9.40, 1.55, -5.29], [5.14, 0.95, -7.24], 49.0),
-                ck("end", [9.36, 1.54, -5.30], [5.16, 0.95, -7.25], 48.5),
+                ck(0, [-0.42, 1.28, -6.35], look3, 38, "linear"),
+                ck(30, [-0.36, 1.28, -6.35], look3, 38, "linear"),
+                ck(37, cam3, look3, 38, "linear"),
+                ck(49, [-0.25, 1.29, -6.36], look3, 38, "linear"),
+                ck("end", [-0.2, 1.29, -6.36], look3, 38, "linear"),
             ],
             blockProps=[
-                arms_rows("green", "out", [(0, cr3a, f3a, False), (30, cr3b, f3b, False),
-                                           (37, cr3c, f3c, False), ("end", cr3c, f3c, False)]),
-                scarecrow_bp(),
+                arms_rows("green", "reach", [(0, cr3a, f3a, False), (30, cr3b, f3b, False),
+                                             (37, cr3c, f3c, False), (49, cr3d, f3d, True),
+                                             ("end", cr3d, f3d, True)]),
+                arms_rows("green", "hug", [(0, cr3a, f3a, True), (30, cr3b, f3b, True),
+                                           (37, cr3c, f3c, False), (49, cr3d, f3d, True),
+                                           ("end", cr3d, f3d, True)]),
+                scarecrow_bp(sc2, 69.0),
                 prop([
                     bx([0.80, 0.09, 0.12], [0.0, 0.0, 0.0], color="#8a5a2b"),
                     bx([0.62, 0.09, 0.11], [0.30, 0.09, 0.16], color="#7a5a36"),
                     bx([0.52, 0.08, 0.10], [-0.24, 0.16, 0.22], color="#9a6a3b"),
                 ], [
-                    pk(0, [6.7, 1.3, -7.0], 15.0, hidden=True),
-                    pk(60, [6.7, 1.3, -7.0], 15.0, hidden=False, ease="linear"),
-                    pk(70, [6.6, 0.06, -6.95], 35.0, hidden=False, ease="cubicOut"),
+                    pk(0, [6.9, 1.3, -7.5], 15.0, hidden=True),
+                    pk(37, [6.9, 1.3, -7.5], 15.0, hidden=False, ease="linear"),
+                    pk(56, [6.75, 0.06, -7.1], 35.0, hidden=False, ease="cubicOut"),
+                    pk(67, [8.4, 0.05, -7.7], 35.0, hidden=True),
+                    pk("end", [8.4, 0.05, -7.7], 35.0, hidden=True),
                 ], tags=["debris"], shadow=False),
             ],
             bursts=[
-                burst(37, [7.0, 1.2, -7.4], ["#8e8e8a", "#ff8c1a", "#c84b4b"], 20, 1.4, 0.12),
-                burst(37, [4.0, 1.0, -7.0], ["#fff1b8", "#ffd84d", "#b8b8b8"], 10, 0.9, 0.08),
+                burst(37, [6.9, 1.15, -7.5], ["#8e8e8a", "#ff8c1a", "#c84b4b"], 20, 1.4, 0.12),
+                burst(37, [4.9, 1.1, -6.9], ["#fff1b8", "#ffd84d", "#b8b8b8"], 10, 0.9, 0.08),
             ],
-            booms=[{"f": 37, "at": [7.0, 1.0, -7.3],
-                    "cells": [[6, 0, -8], [6, 1, -8], [7, 0, -8], [7, 1, -8]],
-                    "shake": False}],
+            booms=[{"f": 37, "at": [6.9, 1.0, -7.55],
+                    "fuse": 14, "cells": [[6, 0, -8], [6, 1, -8], [7, 0, -8], [7, 1, -8]],
+                    "flash": 1, "smoke": 3, "size": 0.55, "power": 8, "shake": False}],
         ),
         shake=[{"f": 37, "amp": 0.22, "len": 10}],
         compose={"see": [see_id("creeper"),
-                         see_pt([4.5, 1.15, -7.5], "scarecrow"),
-                         see_pt([6.9, 1.0, -6.8], "fence_gap")]},
+                         see_pt([4.5, 1.2, -6.88], "scarecrow"),
+                         see_pt([6.9, 2.3, -6.9], "fence_gap")]},
     )
 
     # ======================================================================= 04 tailor kid
-    cam4 = [-3.7, 1.35, 1.8]
-    hero4 = [-4.6, 0.0, -2.5]
+    cam4 = [-4.3, 1.2, 1.15]
+    look4 = [-4.402, 0.587, -2.45]
+    hero4 = [-4.55, 0.0, -2.45]
     add("04", D,
         "the tailor kid stands in the square holding up a paper pattern - I know how to fix a fit",
         "hero", "medium",
         figs={
-            "hero": fig(hero4, cam4, cam4, facing=VF(hero4, cam4, "cam")),
+            "hero": fig(hero4, cam4, cam4, max_az=20),
         },
         acts={
-            "hero": [act("wave", 8, side="l", len=16), act("palms", 12, len=18),
-                     act("nod", 53, len=12), act("expr", 63, expr="happy")],
+            "hero": [act("wave", 4, side="l", len=14), act("palms", 37, len=18),
+                     act("nod", 48, len=12), act("expr", 58, expr="happy", len=14)],
         },
         props=[held("paper", "hero", "paper-hero")],
         raw=raws(DAY_L, ["lead:hero"], [
-                ck(0, [-3.7, 1.35, 1.8], [-4.5, 0.95, -2.8], 54, "linear"),
-                ck("end", [-3.72, 1.35, 1.68], [-4.5, 0.95, -2.8], 52),
+                ck(0, cam4, look4, 40, "linear"),
+                ck("end", [-4.31, 1.19, 1.02], look4, 39.5, "linear"),
             ],
         ),
         compose={"see": [see_id("hero")]},
     )
 
     # ======================================================================= 05 measure
-    cam5 = [-4.15, 1.45, 2.25]
-    hero5, cr5 = [-5.05, 0.0, -2.5], [-3.6, 0.0, -2.35]
-    cf5 = VF(cr5, cam5, hero5)
+    cam5 = [-3.94, 1.26, 1.95]
+    look5 = [-3.866, 0.724, -2.45]
+    hero5, cr5 = [-4.34, 0.0, -2.5], [-3.56, 0.0, -2.45]
+    cf5 = VF(cr5, cam5, hero5, 24)
+    arm_tip5 = lp(cr5, cf5, -0.50, 0.95, 0.12)
     add("05", D,
         "the kid stretches a yellow measuring tape from the creeper's shoulder to its wrist and down to its short legs: long arms, short legs",
         "two:hero,creeper", "two_shot",
         figs={
-            "hero": fig(hero5, cam5, [cr5[0], 1.1, cr5[2]]),
-            "creeper": fig(cr5, cam5, [hero5[0], 1.0, hero5[2]]),
+            "hero": fig(hero5, cam5, [cr5[0], 1.1, cr5[2]], max_az=28),
+            "creeper": fig(cr5, cam5, [hero5[0], 1.0, hero5[2]], facing=cf5),
         },
         acts={
-            "hero": [act("reach", "@measured", target=[-3.6, 1.0, -2.35], len=18),
-                     act("point", "@Long", target=[-3.6, 1.42, -2.35], len=14),
-                     act("headShake", "@Short", len=14), act("nod", 53, len=10)],
-            "creeper": [act("lift", "@Long", len=16), act("bounce", "@Short", len=12),
-                        act("twitch", 0, len=20)],
+            "hero": [act("reach", "@measured", target=arm_tip5, len=18),
+                     act("point", "@long", target=[cr5[0], 1.58, cr5[2]], len=14),
+                     act("point", "@short", target=[cr5[0], 0.34, cr5[2]], len=14),
+                     act("nod", 54, len=10)],
+            "creeper": [act("nod", "@long", len=10), act("bounce", "@short", len=10)],
         },
         props=[held("lead", "hero", "lead-hero")],
         raw=raws(DAY_L, ["lead:hero"], [
-                ck(0, [-4.15, 1.45, 2.25], [-4.2, 1.02, -2.45], 58, "linear"),
-                ck("end", [-4.15, 1.43, 2.12], [-4.12, 1.02, -2.45], 58),
+                ck(0, cam5, look5, 46, "linear"),
+                ck("end", [-3.94, 1.25, 1.82], look5, 45.5, "linear"),
             ],
             blockProps=[
-                bp_arms("green", "out", cr5, cf5),
+                bp_arms("green", "measure", cr5, cf5),
                 tape_arm_bp(cr5, cf5),
-                tape_leg_bp(cr5, cf5, 48),
+                tape_leg_bp(cr5, cf5, "@short"),
+            ],
+            bursts=[
+                burst("@measured", arm_tip5, ["#ffd84d", "#ffffff"], 8, 0.7, 0.06),
             ],
         ),
         compose={"see": [see_id("hero"), see_id("creeper")]},
     )
 
     # ======================================================================= 06 fuse heart
-    cam6 = [-3.6, 1.52, 2.2]
-    cr6 = [-4.0, 0.0, -2.5]
-    cf6 = VF(cr6, cam6, "cam")
+    cam6 = [-4.47, 1.34, 1.95]
+    look6 = [-4.398, 0.728, -2.35]
+    hero6, cr6 = [-4.88, 0.0, -2.35], [-4.08, 0.0, -2.4]
+    cf6 = VF(cr6, cam6, hero6, 20)
+    tip6 = lp(cr6, cf6, 0.0, 1.06, 0.18)
     add("06", D,
-        "close on the creeper's chest: the kid's finger points out the dark fuse cord sticking out where a heart should be",
+        "close on the creeper's chest: the kid's finger points out the dark fuse cord sticking out where a heart should be - it sparks alight",
         "creeper", "medium",
         figs={
-            "creeper": fig(cr6, cam6, cam6, facing=cf6),
+            "hero": fig(hero6, cam6, [cr6[0], 1.05, cr6[2]], max_az=24),
+            "creeper": fig(cr6, cam6, [hero6[0], 1.1, hero6[2]], facing=cf6),
         },
         acts={
-            "creeper": [act("twitch", 0, len=24), act("headDrop", 27, len=14)],
+            "hero": [act("point", "@fuse", target=tip6, len=16),
+                     act("expr", 17, expr="worried", len=20),
+                     act("headGrab", 33, len=10)],
+            "creeper": [act("fists", 12, len=16), act("headDrop", 27, len=14),
+                        act("expr", 27, expr="sad", len=19)],
         },
         raw=raws(DAY_L, ["lead:creeper"], [
-                ck(0, [-3.6, 1.52, 2.2], [-3.7, 0.98, -2.5], 46, "linear"),
-                ck("end", [-3.58, 1.50, 2.08], [-3.7, 0.98, -2.5], 45),
+                ck(0, cam6, look6, 46, "linear"),
+                ck("end", [-4.47, 1.33, 1.83], look6, 45.5, "linear"),
             ],
             blockProps=[
                 bp_arms("green", "down", cr6, cf6),
@@ -700,67 +775,71 @@ def build_autokey(proj_dir=None):
                 fuse_bp("glow", [(0, cr6, True), (12, cr6, False), ("end", cr6, False)], suited=False, cf=cf6),
             ],
             bursts=[
-                burst(12, [-4.0, 0.98, -2.36], ["#ff8c1a", "#ffd84d", "#ffffff"], 12, 0.8, 0.07),
+                burst(12, tip6, ["#ff8c1a", "#ffd84d", "#ffffff"], 12, 0.8, 0.07),
+                burst(30, tip6, ["#ff8c1a", "#ffd84d"], 8, 0.7, 0.06),
             ],
         ),
-        compose={"see": [see_id("creeper"),
-                         see_pt([-4.0, 0.95, -2.36], "fuse")]},
+        compose={"see": [see_id("creeper"), see_id("hero"),
+                         see_pt(tip6, "fuse", 12, 999)]},
     )
 
     # ======================================================================= 07 wool suit
-    cam7 = [-3.45, 1.5, 2.15]
-    hero7, cr7 = [-2.65, 0.0, -2.65], [-4.2, 0.0, -2.5]
-    cf7 = VF(cr7, cam7, hero7)
-    suit7 = [-3.05, 0.0, -3.45]
+    cam7 = [-3.25, 1.46, 1.98]
+    look7 = [-3.167, 0.755, -2.35]
+    hero7, cr7 = [-3.65, 0.0, -2.35], [-2.85, 0.0, -2.3]
+    cf7 = VF(cr7, cam7, hero7, 26)
     add("07", D,
-        "the kid stitches a thick white quilted wool suit together on a little wool counter, pulling the thread tight; the creeper watches",
+        "the kid stitches a thick white quilted wool suit together on a wool counter, pulling the thread tight; the creeper watches",
         "two:hero,creeper", "two_shot",
         figs={
-            "hero": fig(hero7, cam7, [suit7[0], 1.05, suit7[2]],
-                        facing=VF(hero7, cam7, suit7, max_az=80)),
-            "creeper": fig(cr7, cam7, [hero7[0], 1.0, hero7[2]]),
+            "hero": fig(hero7, cam7, [-3.05, 1.0, -1.55], max_az=28),
+            "creeper": fig(cr7, cam7, [hero7[0], 1.15, hero7[2]], facing=cf7),
         },
         acts={
-            "hero": [act("tap", "@sewed", target=[-3.05, 1.05, -3.45], len=16),
-                     act("palms", 28, len=16), act("expr", 41, expr="happy"),
-                     act("nod", 51, len=12)],
-            "creeper": [act("lift", 12, len=16), act("twitch", 0, len=16)],
+            "hero": [act("tap", "@sewed", target=[-3.05, 0.98, -1.55], len=14),
+                     act("palms", 28, len=14), act("expr", 41, expr="happy", len=12),
+                     act("nod", "@tight", len=12)],
+            "creeper": [act("nod", "@quilted", len=10), act("bounce", "@tight", len=10),
+                        act("expr", 28, expr="happy", len=10)],
         },
         props=[held("string", "hero", "string-hero")],
         raw=raws(DAY_L, ["lead:hero"], [
-                ck(0, [-3.45, 1.50, 2.15], [-3.32, 1.02, -2.75], 58.5, "linear"),
-                ck("end", [-3.45, 1.48, 2.05], [-3.30, 1.02, -2.78], 58.5),
+                ck(0, cam7, look7, 46, "linear"),
+                ck("end", [-3.25, 1.45, 1.86], look7, 45.5, "linear"),
             ],
             blockProps=[
                 bp_arms("green", "down", cr7, cf7),
-                suit_counter_bp(),
+                fuse_bp("dark", [(0, cr7, False), ("end", cr7, False)], suited=False, cf=cf7),
+                suit_counter_bp(at=(-3.05, 0.0, -1.55)),
             ],
             bursts=[
-                burst("@sewed", [-3.05, 1.2, -3.4], ["#ffffff", "#c84b4b"], 10, 0.8, 0.06),
+                burst("@sewed", [-3.05, 1.15, -1.55], ["#ffffff", "#c84b4b"], 10, 0.8, 0.06),
             ],
         ),
         compose={"see": [see_id("hero"), see_id("creeper"),
-                         see_pt([-3.05, 1.15, -3.45], "suit")]},
+                         see_pt([-3.05, 0.9, -1.5], "suit")]},
     )
 
     # ======================================================================= 08 held breath
-    cam8 = [-4.8, 1.35, 3.0]
-    cr8, hero8 = [-2.4, 0.0, 0.6], [-1.5, 0.0, 0.9]
-    cf8 = VF(cr8, cam8, hero8)
+    cam8 = [-1.8, 1.3, 7.0]
+    look8 = [-1.719, 0.702, 2.78]
+    cr8, hero8 = [-2.21, 0.0, 2.7], [-1.39, 0.0, 2.85]
+    cf8 = VF(cr8, cam8, hero8, 24)
     add("08", D,
         "the creeper now wears the white quilted suit with red stitching; it holds its breath and squeezes its fists while the kid holds theirs",
         "two:creeper,hero", "two_shot",
         figs={
-            "creeper": fig(cr8, cam8, [hero8[0], 1.0, hero8[2]]),
-            "hero": fig(hero8, cam8, [cr8[0], 1.05, cr8[2]]),
+            "creeper": fig(cr8, cam8, [hero8[0], 1.1, hero8[2]], facing=cf8),
+            "hero": fig(hero8, cam8, [cr8[0], 1.15, cr8[2]], max_az=24),
         },
         acts={
-            "hero": [act("fists", 7, len=30), act("expr", 18, expr="worried")],
-            "creeper": [act("lift", 7, len=16), act("twitch", 0, len=20)],
+            "hero": [act("fists", 7, len=28), act("expr", 18, expr="worried", len=30)],
+            "creeper": [act("fists", 7, len=28), act("expr", 18, expr="worried", len=30),
+                        act("bounce", 30, len=10)],
         },
         raw=raws(DAY_L, ["lead:hero"], [
-                ck(0, [-4.8, 1.35, 3.0], [-2.05, 0.90, 0.72], 58, "linear"),
-                ck("end", [-4.8, 1.35, 3.05], [-2.05, 0.88, 0.72], 58),
+                ck(0, cam8, look8, 46, "linear"),
+                ck("end", [-1.8, 1.3, 6.88], look8, 45.5, "linear"),
             ],
             blockProps=[
                 suit_on_bp(cr8, cf8),
@@ -772,59 +851,58 @@ def build_autokey(proj_dir=None):
     )
 
     # ======================================================================= 09 scarecrow test
-    cam9 = [9.8, 1.65, -5.6]
-    cr9, hero9 = [4.5, 0.0, -6.8], [5.05, 0.0, -6.15]
+    cam9 = [7.6, 1.32, -5.15]
+    look9 = [4.519, 0.826, -7.25]
+    cr9 = [3.9, 0.0, -7.2]
+    sc9 = [4.55, 0.0, -7.35]
+    cf9 = VF(cr9, cam9, [sc9[0], 1.2, sc9[2]], 30)
     add("09", D,
-        "the suited creeper wraps its wool arms around the scarecrow; nothing blows - the fence behind stays in one piece, and the kid nods, relieved",
-        "hero", "three_quarter",
+        "the suited creeper wraps its wool arms around the scarecrow; nothing blows - the fence behind stays in one piece, and the creeper bounces with relief",
+        "creeper", "three_quarter",
         figs={
-            "creeper": fig(cr9, cam9, [4.5, 1.2, -7.5], facing=180.0),
-            "hero": fig(hero9, cam9, [cr9[0], 1.05, cr9[2]]),
+            "creeper": fig(cr9, cam9, [sc9[0], 1.25, sc9[2]], facing=cf9),
         },
         acts={
-            "creeper": [act("lift", 7, len=12), act("bounce", 36, len=10),
-                        act("twitch", 0, len=20)],
-            "hero": [act("nod", 45, len=14), act("expr", 36, expr="happy")],
+            "creeper": [act("nod", 7, len=10), act("bounce", 36, len=12),
+                        act("expr", 36, expr="happy", len=10)],
         },
         raw=raws(DAY_L, ["lead:creeper"], [
-                ck(0, [9.8, 1.65, -5.6], [3.8, 1.02, -7.15], 58, "linear"),
-                ck("end", [9.55, 1.62, -5.62], [3.82, 0.99, -7.15], 57),
+                ck(0, cam9, look9, 46, "linear"),
+                ck("end", [7.5, 1.32, -5.15], look9, 45.5, "linear"),
             ],
             blockProps=[
-                scarecrow_bp(),
-                suit_on_bp(cr9, 180.0),
-                bp_arms("white", "hug", cr9, 180.0),
-                fuse_bp("dark", [(0, cr9, False), ("end", cr9, False)], suited=True, cf=180.0),
+                scarecrow_bp(sc9, 54.0),
+                suit_on_bp(cr9, cf9),
+                bp_arms("white", "hug", cr9, cf9),
+                fuse_bp("dark", [(0, cr9, False), ("end", cr9, False)], suited=True, cf=cf9),
             ],
-            booms=[{"f": -999, "at": [7.0, 1.0, -7.3],
-                    "cells": [[6, 0, -8], [6, 1, -8], [7, 0, -8], [7, 1, -8]],
-                    "flash": 0, "smoke": 1, "shake": False}],
         ),
-        compose={"see": [see_id("creeper"), see_id("hero"),
-                         see_pt([4.5, 1.2, -7.5], "scarecrow")]},
+        compose={"see": [see_id("creeper"),
+                         see_pt([4.55, 1.15, -7.35], "scarecrow")]},
     )
 
     # ======================================================================= 10 golem test
-    cam10 = [0.6, 1.5, 5.9]
-    go10, cr10, hero10 = [-2.4, 0.0, 1.2], [-1.2, 0.0, 1.55], [-0.55, 0.0, 1.95]
-    cf10 = VF(cr10, cam10, go10)
+    cam10 = [-1.55, 1.42, 7.35]
+    look10 = [-1.264, 0.632, 1.75]
+    go10, cr10, hero10 = [-2.25, 0.0, 1.6], [-1.58, 0.0, 1.8], [-0.9, 0.0, 2.72]
+    cf10 = VF(cr10, cam10, go10, 24)
     add("10", D,
         "the wool-suited creeper hugs the big iron golem; the golem nods - nothing blew; the kid pumps both arms in relief",
         "two:creeper,golem", "two_shot",
         figs={
-            "golem": fig(go10, cam10, [cr10[0], 1.25, cr10[2]]),
-            "creeper": fig(cr10, cam10, [go10[0], 1.35, go10[2]]),
-            "hero": fig(hero10, cam10, [cr10[0], 1.05, cr10[2]]),
+            "golem": fig(go10, cam10, [cr10[0], 1.25, cr10[2]], max_az=26),
+            "creeper": fig(cr10, cam10, [go10[0], 1.35, go10[2]], facing=cf10),
+            "hero": fig(hero10, cam10, [cr10[0], 1.1, cr10[2]], max_az=24),
         },
         acts={
-            "golem": [act("nod", 52, len=14)],
-            "hero": [act("armsUp", 43, len=16), act("expr", 43, expr="excited")],
-            "creeper": [act("lift", 7, len=18), act("bounce", 43, len=10),
-                        act("twitch", 0, len=16)],
+            "golem": [act("nod", 28, len=14)],
+            "hero": [act("armsUp", 43, len=16), act("expr", 43, expr="excited", len=17)],
+            "creeper": [act("nod", 28, len=10), act("bounce", 43, len=10),
+                        act("expr", 43, expr="happy", len=10)],
         },
         raw=raws(DAY_L, ["lead:creeper"], [
-                ck(0, [0.6, 1.50, 5.9], [-1.4, 1.08, 1.2], 60, "linear"),
-                ck("end", [0.63, 1.49, 5.76], [-1.42, 1.07, 1.2], 59.5),
+                ck(0, cam10, look10, 50, "linear"),
+                ck("end", [-1.53, 1.41, 7.2], look10, 49.5, "linear"),
             ],
             blockProps=[
                 suit_on_bp(cr10, cf10),
@@ -836,24 +914,25 @@ def build_autokey(proj_dir=None):
     )
 
     # ======================================================================= 11 mayor test
-    cam11 = [0.6, 1.55, 6.0]
-    may11, cr11 = [3.0, 0.0, 1.2], [1.85, 0.0, 1.65]
-    cf11 = VF(cr11, cam11, may11)
+    cam11 = [2.59, 1.32, 6.55]
+    look11 = [2.669, 0.767, 2.42]
+    may11, cr11 = [2.2, 0.0, 2.4], [2.98, 0.0, 2.45]
+    cf11 = VF(cr11, cam11, may11, 22)
     add("11", D,
         "the creeper hugs the mayor in the wool suit; nothing blew, and the mayor smiles with a happy nod",
         "two:creeper,mayor", "two_shot",
         figs={
-            "mayor": fig(may11, cam11, [cr11[0], 1.1, cr11[2]]),
-            "creeper": fig(cr11, cam11, [may11[0], 1.0, may11[2]]),
+            "mayor": fig(may11, cam11, cam11, max_az=22),
+            "creeper": fig(cr11, cam11, [may11[0], 1.25, may11[2]], facing=cf11),
         },
         acts={
-            "mayor": [act("nod", 53, len=14), act("expr", 53, expr="happy")],
-            "creeper": [act("lift", 7, len=20), act("bounce", 53, len=10),
-                        act("twitch", 0, len=16)],
+            "mayor": [act("expr", 39, expr="happy", len=26), act("nod", 53, len=14)],
+            "creeper": [act("nod", 39, len=10), act("bounce", 53, len=10),
+                        act("expr", 53, expr="happy", len=9)],
         },
         raw=raws(DAY_L, ["lead:creeper"], [
-                ck(0, [0.6, 1.55, 6.0], [2.2, 1.05, 1.4], 60, "linear"),
-                ck("end", [0.8, 1.55, 6.2], [2.25, 1.05, 1.4], 60),
+                ck(0, cam11, look11, 46, "linear"),
+                ck("end", [2.6, 1.31, 6.4], look11, 45.5, "linear"),
             ],
             blockProps=[
                 suit_on_bp(cr11, cf11),
@@ -865,200 +944,206 @@ def build_autokey(proj_dir=None):
     )
 
     # ======================================================================= 12 wolf alley
-    # dead-end SW corner looking NE: the wolf's face is on camera as it stalks the kid backward
-    # along the east house wall until the wall pins them
+    cam12 = [[-15.55, 1.3, 1.7], [-15.56, 1.3, 1.05], [-15.57, 1.3, 0.3], [-15.58, 1.3, -0.5]]
+    look12 = [-15.476, 0.481, -2.75]
+    hero12 = [[-15.84, 0.0, -2.3], [-15.85, 0.0, -2.95], [-15.86, 0.0, -3.65], [-15.86, 0.0, -4.2]]
+    wolf12 = [[-15.31, 0.0, -1.5], [-15.33, 0.0, -2.0], [-15.35, 0.0, -2.55], [-15.36, 0.0, -3.05]]
+    f12h = [-32.1, -28.7, -24.9, -23.5]
+    f12w = [34.3, 34.3, 34.4, 34.9]
     add("12", N,
-        "night alley: a grey wolf slips in and stalks forward; the kid backs away step by step until the wall pins them",
+        "night alley: a grey wolf slips out of the dark and stalks the kid step by step; the kid backs away down the alley, hands up, until the creeper blocks the way",
         "hero", "medium",
         figs={
             "hero": kfig([
-                K(0, [-15.0, 0.0, 0.15], 76.8, look=[-15.85, 1.0, 0.35]),
-                K(30, [-14.829, 0.0, -0.749], 71.0, look=[-15.637, 1.0, -0.47]),
-                K(63, [-14.643, 0.0, -1.735], 64.4, look=[-15.404, 1.0, -1.37]),
-                K(90, [-14.489, 0.0, -2.543], 59.0, look=[-15.213, 1.0, -2.108]),
-                K("end", [-14.45, 0.0, -2.75], 57.5, look=[-15.164, 1.0, -2.296]),
+                K(0, hero12[0], f12h[0], look=[wolf12[0][0], 0.65, wolf12[0][2]], gait="backWalk"),
+                K(34, hero12[1], f12h[1], look=[wolf12[1][0], 0.65, wolf12[1][2]], gait="backWalk"),
+                K(68, hero12[2], f12h[2], look=[wolf12[2][0], 0.65, wolf12[2][2]], gait="backWalk"),
+                K("end", hero12[3], f12h[3], look=[wolf12[3][0], 0.65, wolf12[3][2]]),
             ]),
             "wolf": kfig([
-                K(0, [-15.85, 0.0, 0.35], -165.5, look=[-15.0, 1.0, 0.15], gait="walk"),
-                K(30, [-15.637, 0.0, -0.47], -165.5, look=[-14.829, 1.0, -0.749], gait="walk"),
-                K(63, [-15.404, 0.0, -1.37], -165.5, look=[-14.643, 1.0, -1.735], gait="walk"),
-                K(90, [-15.213, 0.0, -2.108], -165.5, look=[-14.489, 1.0, -2.543], gait="walk"),
-                K("end", [-15.164, 0.0, -2.296], -165.5, look=[-14.45, 1.0, -2.75], gait="walk"),
+                K(0, wolf12[0], f12w[0], look=[hero12[0][0], 1.0, hero12[0][2]], gait="walk"),
+                K(34, wolf12[1], f12w[1], look=[hero12[1][0], 1.0, hero12[1][2]], gait="walk"),
+                K(68, wolf12[2], f12w[2], look=[hero12[2][0], 1.0, hero12[2][2]], gait="walk"),
+                K("end", wolf12[3], f12w[3], look=[hero12[3][0], 1.0, hero12[3][2]], gait="walk"),
             ]),
         },
         acts={
-            "hero": [act("expr", 22, expr="worried"), act("headGrab", 64, len=24),
-                     act("expr", 64, expr="shock")],
-            "wolf": [act("headShake", 58, len=12),
-                     act("sniff", 84, target=[-14.45, 1.0, -2.75], len=16)],
+            "hero": [act("expr", 22, expr="worried", len=47), act("expr", 69, expr="shock", len=33),
+                     act("headGrab", 69, len=16)],
+            "wolf": [act("headShake", 64, len=12),
+                     act("sniff", 84, target=[hero12[3][0], 1.0, hero12[3][2]], len=14)],
         },
         raw=raws(NIGHT_L, ["lead:hero", "backstep:hero"], [
-                ck(0, [-16.35, 1.65, -3.7], [-15.789, 0.55, -0.753], 66, "linear"),
-                ck(30, [-16.35, 1.6, -4.0], [-15.531, 0.55, -1.114], 68, "linear"),
-                ck(63, [-16.35, 1.55, -4.3], [-15.16, 0.55, -1.546], 71, "linear"),
-                ck(94, [-16.35, 1.5, -4.47], [-14.657, 0.55, -1.994], 72, "linear"),
-                ck("end", [-16.35, 1.5, -4.5], [-14.611, 0.55, -2.055], 72, "linear"),
+                ck(0, cam12[0], look12, 50, "linear"),
+                ck(34, cam12[1], look12, 50, "linear"),
+                ck(68, cam12[2], look12, 50, "linear"),
+                ck("end", cam12[3], look12, 50, "linear"),
             ],
         ),
         sub_shots=[
-            {"shot": "medium", "subject": "hero", "start": 0, "end": 49,
-             "azimuth": -24, "elevation": 9, "fov": 66},
-            {"shot": "three_quarter", "subject": "two:hero,wolf", "start": 49, "end": "end",
-             "azimuth": -32, "elevation": 7, "fov": 71},
+            {"shot": "medium", "subject": "hero", "start": 0, "end": 51,
+             "azimuth": -22, "elevation": 8, "fov": 50},
+            {"shot": "three_quarter", "subject": "two:hero,wolf", "start": 51, "end": "end",
+             "azimuth": 18, "elevation": 7, "fov": 50},
         ],
         compose={"see": [see_id("hero"), see_id("wolf")], "open": True},
     )
 
     # ======================================================================= 13 creeper runs
-    cam13 = [-6.8, 1.65, 3.25]
-    cr13 = [
-        (0, [-10.2, 0.0, 2.9], 90.0),
-        (16, [-13.0, 0.0, 2.75], 90.0),
-        (30, [-15.25, 0.0, 1.25], 130.0),
-        (37, [-15.45, 0.0, 0.55], 166.0),
-        (58, [-15.5, 0.0, -0.15], 180.0),
-        ("end", [-15.5, 0.0, -0.95], 180.0),
-    ]
+    cr13k = [(0, [-15.45, 0.0, 2.55]), (16, [-15.45, 0.0, 1.45]), (30, [-15.45, 0.0, 0.25]),
+             (37, [-15.45, 0.0, -0.4]), (50, [-15.45, 0.0, -0.7]), ("end", [-15.45, 0.0, -0.8])]
+    cam13k = [(0, [-15.45, 1.38, -1.0]), (16, [-15.45, 1.38, -2.1]), (30, [-15.45, 1.38, -3.3]),
+              (37, [-15.45, 1.38, -3.95]), (50, [-15.45, 1.38, -4.25]), ("end", [-15.45, 1.38, -4.35])]
     add("13", N,
-        "the creeper sprints across the night square toward the alley, arms out, heading straight for the wolf",
-        "creeper", "follow_rear",
+        "the suited creeper sprints flat out across the night square, arms out, straight down the alley toward the wolf",
+        "creeper", "follow",
         figs={
-            "creeper": kfig([K(f, p, fc, gait="run") for (f, p, fc) in cr13]),
+            "creeper": kfig([
+                K(0, cr13k[0][1], 180.0, look=[-15.45, 1.25, -1.0], gait="run", ease="linear"),
+                K(16, cr13k[1][1], 180.0, look=[-15.45, 1.25, -2.1], gait="run", ease="linear"),
+                K(30, cr13k[2][1], 180.0, look=[-15.45, 1.25, -3.3], gait="run", ease="linear"),
+                K(37, cr13k[3][1], 180.0, look=[-15.45, 1.25, -3.95], gait="run", ease="linear"),
+                K(50, cr13k[4][1], 180.0, look=[-15.45, 1.25, -4.25], ease="linear"),
+                K("end", cr13k[5][1], 180.0, look=[-15.45, 1.25, -4.35], ease="linear"),
+            ]),
         },
         acts={
-            "creeper": [act("twitch", 58, len=12)],
+            "creeper": [act("panicJump", 44, len=10), act("headShake", 53, len=10),
+                        act("bounce", 58, len=10), act("fists", 62, len=16),
+                        act("expr", 44, expr="worried", len=36)],
         },
         raw=raws(NIGHT_L, ["lead:creeper"], [
-                ck(0, [-6.8, 1.65, 3.25], [-10.4, 0.82, 2.85], 56, "linear"),
-                ck(16, [-9.6, 1.55, 2.95], [-13.4, 0.78, 2.55], 56),
-                ck(30, [-11.4, 1.53, 2.75], [-15.25, 0.84, 1.25], 54),
-                ck(37, [-12.1, 1.51, 2.65], [-15.45, 0.86, 0.55], 54),
-                ck(58, [-12.8, 1.50, 2.50], [-15.5, 0.84, -0.15], 53),
-                ck("end", [-13.0, 1.50, 2.45], [-15.5, 0.80, -0.95], 52),
+                ck(0, cam13k[0][1], [-15.45, 0.62, 2.55], 48, "linear"),
+                ck(16, cam13k[1][1], [-15.45, 0.62, 1.45], 48, "linear"),
+                ck(30, cam13k[2][1], [-15.45, 0.62, 0.25], 48, "linear"),
+                ck(37, cam13k[3][1], [-15.45, 0.62, -0.4], 48, "linear"),
+                ck(50, cam13k[4][1], [-15.45, 0.62, -0.7], 48, "linear"),
+                ck("end", cam13k[5][1], [-15.45, 0.62, -0.8], 48, "linear"),
             ],
             blockProps=[
-                arms_rows("green", "out", [(f, p, fc, False) for (f, p, fc) in cr13]),
+                prop(suit_on_boxes(), [pk(f, at, -180.0) for (f, at) in cr13k], tags=["suit", "wool"]),
+                arms_rows("white", "reach", [(0, cr13k[0][1], 180.0, False), (16, cr13k[1][1], 180.0, False),
+                                             (30, cr13k[2][1], 180.0, False), (37, cr13k[3][1], 180.0, False),
+                                             (50, cr13k[4][1], 180.0, True), ("end", cr13k[5][1], 180.0, True)]),
+                arms_rows("white", "hug", [(0, cr13k[0][1], 180.0, True), (37, cr13k[3][1], 180.0, True),
+                                           (50, cr13k[4][1], 180.0, False), ("end", cr13k[5][1], 180.0, False)]),
+                fuse_bp("dark", [(0, cr13k[0][1], False), (16, cr13k[1][1], False), (30, cr13k[2][1], False),
+                                 (37, cr13k[3][1], False), (50, cr13k[4][1], False), ("end", cr13k[5][1], False)],
+                        suited=True, cf=180.0),
             ],
         ),
         compose={"see": [see_id("creeper")], "open": True},
     )
 
     # ======================================================================= 14 hissing standoff
-    cam14 = [-15.42, 1.0, 1.0]
-    hero14, cr14, wolf14 = [-15.9, 0.0, -4.45], [-14.88, 0.0, -3.9], [-15.55, 0.0, -2.95]
-    cf14 = VF(cr14, cam14, hero14)
+    cam14 = [-15.4, 1.25, 1.1]
+    look14 = [-15.307, 0.617, -3.55]
+    hero14, cr14, wolf14 = [-14.98, 0.0, -4.0], [-15.5, 0.0, -3.55], [-16.02, 0.0, -2.95]
+    fh14, fcr14, fw14 = 34.7, 28.8, -38.7
     add("14", N,
-        "low in the alley: the creeper stands over the crouched kid, hissing, while the wolf stalks behind it and growls",
+        "low in the alley: the kid drops into a crouch; the suited creeper hisses with its arms out; behind it the grey wolf stalks in and growls",
         "hero", "medium",
         figs={
-            "hero": fig(hero14, cam14, [cr14[0], 1.05, cr14[2]], facing=0.0),
-            "creeper": fig(cr14, cam14, [hero14[0], 1.0, hero14[2]]),
-            "wolf": fig(wolf14, cam14, [hero14[0], 0.9, hero14[2]], facing=180.0),
+            "hero": fig(hero14, cam14, [cr14[0], 1.0, cr14[2]], facing=fh14),
+            "creeper": fig(cr14, cam14, [wolf14[0], 1.0, wolf14[2]], facing=fcr14),
+            "wolf": fig(wolf14, cam14, [hero14[0], 0.9, hero14[2]], facing=fw14),
         },
         acts={
-            "hero": [act("crouch", 0, len=999, ein=10), act("expr", 0, expr="worried"),
+            "hero": [act("crouch", 0, len=999, ein=10),
+                     act("expr", 0, expr="worried", len=64), act("expr", 65, expr="shock", len=19),
                      act("headGrab", 75, len=14)],
-            "creeper": [act("lift", 28, len=18), act("twitch", 0, len=20)],
-            "wolf": [act("sniff", 54, target=[hero14[0], 1.0, hero14[2]], len=14),
-                     act("headShake", 54, len=12)],
+            "creeper": [act("headShake", 10, len=12), act("bounce", 28, len=10),
+                        act("fists", 40, len=18), act("expr", 40, expr="worried", len=24)],
+            "wolf": [act("sniff", 28, target=[hero14[0], 1.0, hero14[2]], len=12),
+                     act("headShake", 54, len=10)],
         },
         raw=raws(NIGHT_L, ["lead:hero"], [
-                ck(0, [-15.42, 1.0, 1.0], [-15.4, 0.90, -3.9], 52, "linear"),
-                ck("end", [-15.4, 1.02, 1.1], [-15.38, 0.90, -3.9], 50),
+                ck(0, cam14, look14, 54, "linear"),
+                ck("end", [-15.4, 1.25, 1.17], look14, 54, "linear"),
             ],
             blockProps=[
-                bp_arms("green", "out", cr14, cf14),
+                suit_on_bp(cr14, fcr14),
+                bp_arms("white", "reach", cr14, fcr14),
+                fuse_bp("dark", [(0, cr14, False), ("end", cr14, False)], suited=True, cf=fcr14),
             ],
         ),
         compose={"see": [see_id("hero"), see_id("creeper"), see_id("wolf")]},
     )
 
     # ======================================================================= 15 hold it in
-    cam15 = [-15.45, 1.3, 0.9]
-    hero15, cr15 = [-15.46, 0.0, -4.34], [-14.98, 0.0, -4.15]
-    # both hands stay on the creeper's cheeks for the whole line: side-by-side at face height.
-    # The creeper face front centre sits 0.25 in from its head centre; cheeks are +-0.13 across it.
-    _u15 = [cr15[0] - hero15[0], cr15[2] - hero15[2]]
-    _l15 = math.hypot(*_u15)
-    _u15 = [_u15[0] / _l15, _u15[1] / _l15]
-    _perp15 = [_u15[1], -_u15[0]]
-    _F15 = [cr15[0] - _u15[0] * 0.25, 1.34, cr15[2] - _u15[1] * 0.25]
-    def _reach15(sign):
-        # hero is scaled 0.75 about its feet: target T lands the fingertip at at + 0.75*(T - at)
-        px, pz = _F15[0] + sign * _perp15[0] * 0.13, _F15[2] + sign * _perp15[1] * 0.13
-        return [round(hero15[0] + (px - hero15[0]) / 0.75, 3),
-                round(_F15[1] / 0.75, 3),
-                round(hero15[2] + (pz - hero15[2]) / 0.75, 3)]
-    T15_l, T15_r = _reach15(1), _reach15(-1)
+    cam15 = [-15.5, 1.34, 0.15]
+    look15 = [-15.427, 0.774, -3.85]
+    hero15, cr15 = [-15.18, 0.0, -3.8], [-15.82, 0.0, -3.88]
+    cf15 = VF(cr15, cam15, hero15, 24)
+    fh15 = VF(hero15, cam15, cr15, 24)
+    _th15 = math.radians(cf15)
+    _fwd15 = (-math.sin(_th15), math.cos(_th15))
+    _side15 = (math.cos(_th15), math.sin(_th15))
+    _F15 = [cr15[0] + _fwd15[0] * 0.27, 1.36, cr15[2] + _fwd15[1] * 0.27]
+    T15_l = scaled_target(hero15, [_F15[0] + _side15[0] * 0.14, _F15[1], _F15[2] + _side15[1] * 0.14])
+    T15_r = scaled_target(hero15, [_F15[0] - _side15[0] * 0.14, _F15[1], _F15[2] - _side15[1] * 0.14])
     add("15", N,
-        "the kid reaches up and cups the creeper's face in both hands, talking it down: hold it in, hold it in",
+        "the kid takes the creeper's big green face in both hands and talks it down: hold it in, hold it in - the creeper nods, shaking",
         "hero", "two_shot",
         figs={
-            "hero": fig(hero15, cam15, [cr15[0], 1.15, cr15[2]],
-                        facing=face(hero15, cr15)),
-            "creeper": fig(cr15, cam15, [hero15[0], 1.0, hero15[2]],
-                           facing=face(cr15, hero15)),
+            "hero": fig(hero15, cam15, [cr15[0], 1.15, cr15[2]], facing=fh15),
+            "creeper": fig(cr15, cam15, [hero15[0], 1.0, hero15[2]], facing=cf15),
         },
         acts={
             "hero": [act("reach", 10, side="l", target=T15_l, len=120),
                      act("reach", 10, side="r", target=T15_r, len=120),
                      act("talk", 8, len=66, amt=0.06),
                      act("nod", 45, len=12, n=2, every=20),
-                     act("expr", 0, expr="worried")],
-            "creeper": [act("twitch", 0, len=20),
-                        act("nod", 48, len=10, n=2, every=16)],
+                     act("expr", 0, expr="worried", len=81)],
+            "creeper": [act("nod", 48, len=10, n=2, every=16),
+                        act("expr", 0, expr="worried", len=81)],
         },
         raw=raws(NIGHT_L, ["lead:hero"], [
-                ck(0, [-15.45, 1.30, 0.9], [-15.45, 1.02, -3.9], 50, "linear"),
-                ck("end", [-15.45, 1.30, 0.82], [-15.45, 1.02, -3.95], 49.5),
+                ck(0, cam15, look15, 44, "linear"),
+                ck("end", [-15.5, 1.34, 0.08], look15, 44, "linear"),
             ],
             blockProps=[
-                bp_arms("green", "out", cr15, face(cr15, hero15)),
+                suit_on_bp(cr15, cf15),
+                bp_arms("white", "down", cr15, cf15),
+                fuse_bp("dark", [(0, cr15, False), ("end", cr15, False)], suited=True, cf=cf15),
             ],
         ),
         compose={"see": [see_id("hero"), see_id("creeper")]},
     )
 
     # ======================================================================= 16 hug the wolf
-    cam16 = [-14.35, 1.3, 1.9]
-    cr16, hero16 = [-15.15, 0.0, -3.0], [-16.15, 0.0, -4.5]
-    w16a = [-15.3, 0.0, -2.1]
-    cf16 = VF(cr16, cam16, w16a)
+    cam16 = [-15.5, 1.3, 0.7]
+    look16 = [-15.438, 0.61, -3.2]
+    cr16, hero16 = [-15.86, 0.0, -3.5], [-15.12, 0.0, -4.15]
+    w16a = [-15.22, 0.0, -2.95]
+    cf16 = VF(cr16, cam16, w16a, 26)
+    fw16a = VF(w16a, cam16, cr16, 30)
+    fh16 = VF(hero16, cam16, cr16, 24)
     add("16", N,
-        "the suited creeper lunges and hugs the wolf; the wolf yelps, wrenches free and bolts out of the alley into the square",
+        "the suited creeper lunges and wraps the wolf in a wool hug; the wolf yelps, wrenches free and bolts past the camera out into the square",
         "creeper", "two_shot",
         figs={
-            "creeper": fig(cr16, cam16, [w16a[0], 1.0, w16a[2]]),
+            "creeper": fig(cr16, cam16, [w16a[0], 1.0, w16a[2]], facing=cf16),
             "wolf": kfig([
-                K(0, w16a, 180.0, look=[cr16[0], 1.0, cr16[2]]),
-                K(7, [-15.45, 0.0, -2.55], 180.0, gait="run", ease="linear",
-                  look=[cr16[0], 1.0, cr16[2]]),
-                K(10, [-15.72, 0.0, -2.95], 143.0, gait="run", ease="linear",
-                  look=[-15.0, 0.8, -3.5]),
-                K(12, [-15.75, 0.0, -2.97], 24.0, gait="run", ease="linear",
-                  look=[-16.1, 0.8, -1.9]),
-                K(16, [-16.15, 0.0, -1.9], 22.0, gait="run", ease="linear",
-                  look=[-16.6, 0.8, -0.8]),
-                K(20, [-16.45, 0.0, -0.7], 12.0, gait="run", ease="linear",
-                  look=[-16.7, 0.8, 0.4]),
-                K(24, [-16.58, 0.0, 0.5], 8.0, gait="run", ease="linear",
-                  look=[-16.7, 0.8, 1.4]),
-                K(28, [-16.62, 0.0, 1.5], 6.0, gait="run", ease="linear",
-                  look=[-16.5, 0.8, 2.3]),
-                K("end", [-16.62, 0.0, 1.58], 6.0, gait="run", ease="linear",
-                  look=[-16.5, 0.8, 2.3]),
+                K(0, w16a, fw16a, look=[cr16[0], 1.0, cr16[2]]),
+                K(7, [-15.24, 0.0, -2.9], fw16a, look=[cr16[0], 1.0, cr16[2]]),
+                K(11, [-15.2, 0.0, -2.7], -14.0, gait="run", ease="linear", look=[-14.9, 0.8, -1.0]),
+                K(17, [-15.0, 0.0, -1.7], -8.0, gait="run", ease="linear", look=[-14.8, 0.8, 0.5]),
+                K(25, [-14.82, 0.0, -0.3], -4.0, gait="run", ease="linear", look=[-14.72, 0.8, 1.4]),
+                K(33, [-14.68, 0.0, 1.15], 0.0, gait="run", ease="linear", look=[-14.65, 0.8, 2.3]),
+                K("end", [-14.64, 0.0, 1.5], 0.0, gait="run", ease="linear", look=[-14.64, 0.8, 2.6]),
             ]),
-            "hero": fig(hero16, cam16, [cr16[0], 1.0, cr16[2]]),
+            "hero": fig(hero16, cam16, [cr16[0], 1.0, cr16[2]], facing=fh16),
         },
         acts={
-            "creeper": [act("lift", 7, len=20), act("bounce", 44, len=10),
-                        act("twitch", 0, len=16)],
-            "wolf": [act("headShake", 11, len=8)],
-            "hero": [act("nod", 44, len=14), act("expr", 34, expr="happy")],
+            "creeper": [act("nod", 7, len=10), act("bounce", 44, len=10),
+                        act("expr", 7, expr="happy", len=14)],
+            "wolf": [act("headShake", 9, len=8), act("panicJump", 11, len=10)],
+            "hero": [act("nod", 44, len=14), act("expr", 34, expr="happy", len=19)],
         },
         raw=raws(NIGHT_L, ["lead:creeper", "ignore:wolf@16-53"], [
-                ck(0, [-14.35, 1.30, 1.9], [-15.3, 0.95, -2.8], 58, "linear"),
-                ck("end", [-14.3, 1.32, 1.95], [-15.28, 0.97, -2.82], 57),
+                ck(0, cam16, look16, 46, "linear"),
+                ck("end", [-15.49, 1.3, 0.72], look16, 46, "linear"),
             ],
             blockProps=[
                 suit_on_bp(cr16, cf16),
@@ -1066,73 +1151,73 @@ def build_autokey(proj_dir=None):
                 fuse_bp("dark", [(0, cr16, False), ("end", cr16, False)], suited=True, cf=cf16),
             ],
         ),
-        compose={"see": [see_id("hero"), see_id("creeper"),
-                         see_id("wolf", 0, 15)], "open": True},
+        compose={"see": [see_id("creeper"), see_id("wolf", 0, 15), see_id("hero")], "open": True},
     )
 
     # ======================================================================= 17 suit splits
-    cam17 = [-14.3, 1.5, 1.6]
-    cr17, hero17 = [-15.0, 0.0, -2.75], [-16.0, 0.0, -4.55]
-    cf17 = face(cr17, hero17)
+    cam17 = [-15.5, 1.33, 0.3]
+    look17 = [-15.419, 0.761, -3.95]
+    hero17, cr17 = [-15.18, 0.0, -3.85], [-15.75, 0.0, -3.95]
+    cf17 = VF(cr17, cam17, hero17, 24)
+    fh17 = VF(hero17, cam17, cr17, 24)
     add("17", N,
-        "the creeper turns from the fleeing wolf and the wool suit splits straight down the back - seams pop, red and white scraps fly",
-        "two:creeper,hero", "over_shoulder",
+        "the suit rips apart down the back - the white wool panels peel open, scraps and stitches flying off the creeper as it stares in shock",
+        "creeper", "three_quarter",
         figs={
-            "creeper": fig(cr17, cam17, [hero17[0], 1.05, hero17[2]],
-                           facing=cf17),
-            "hero": fig(hero17, cam17, [cr17[0], 1.05, cr17[2]],
-                        facing=face(hero17, cr17)),
+            "hero": fig(hero17, cam17, [cr17[0], 1.15, cr17[2]], facing=fh17),
+            "creeper": fig(cr17, cam17, [hero17[0], 1.0, hero17[2]], facing=cf17),
         },
         acts={
-            "creeper": [act("twitch", 17, len=14), act("headDrop", 33, len=8)],
-            "hero": [act("headGrab", 2, len=14), act("expr", 17, expr="shock")],
+            "creeper": [act("expr", 17, expr="shock", len=16), act("bounce", 17, len=10),
+                        act("headDrop", 33, len=12), act("expr", 33, expr="sad", len=8)],
+            "hero": [act("headGrab", 2, len=14), act("expr", 17, expr="shock", len=24)],
         },
         raw=raws(NIGHT_L, ["lead:creeper"], [
-                ck(0, [-14.3, 1.50, 1.6], [-15.95, 1.0, -4.0], 56, "linear"),
-                ck("end", [-14.32, 1.50, 1.55], [-15.96, 1.0, -4.02], 55.5),
+                ck(0, cam17, look17, 46, "linear"),
+                ck("end", [-15.5, 1.33, 0.2], look17, 46, "linear"),
             ],
             blockProps=[
                 *suit_switch_bp(cr17, cf17, 17),
-                arms_rows("white", "out", [(0, cr17, cf17, True), (17, cr17, cf17, False),
-                                           ("end", cr17, cf17, False)]),
-                arms_rows("split", "out", [(0, cr17, cf17, True), (17, cr17, cf17, False),
-                                           ("end", cr17, cf17, False)]),
+                arms_rows("white", "down", [(0, cr17, cf17, False), (17, cr17, cf17, True), ("end", cr17, cf17, True)]),
+                arms_rows("split", "out", [(0, cr17, cf17, True), (17, cr17, cf17, False), ("end", cr17, cf17, False)]),
                 fuse_bp("dark", [(0, cr17, False), ("end", cr17, False)], suited=True, cf=cf17),
-                scrap_prop(0, [-14.9, 0.95, -2.6], [-14.2, 0.2, -1.4], [40, 0, 70]),
-                scrap_prop(1, [-14.85, 1.0, -2.55], [-14.5, 0.2, -1.0], [-30, 20, -55]),
-                scrap_prop(2, [-14.9, 0.9, -2.65], [-13.9, 0.2, -2.0], [15, 35, 95]),
+                scrap_prop(0, [cr17[0] + 0.16, 1.12, cr17[2] + 0.16], [-14.95, 1.42, -3.5], [40, 0, 70]),
+                scrap_prop(1, [cr17[0] - 0.18, 1.28, cr17[2] + 0.08], [-16.3, 1.62, -4.3], [-30, 20, -55]),
+                scrap_prop(2, [cr17[0] + 0.02, 0.86, cr17[2] + 0.2], [-16.45, 1.05, -3.55], [15, 35, 95]),
             ],
             bursts=[
-                burst(17, [-14.85, 1.0, -2.5], ["#ffffff", "#c84b4b", "#55b055"], 18, 1.3, 0.11),
+                burst("@split", [cr17[0], 1.08, cr17[2] + 0.2], ["#ffffff", "#c84b4b", "#ffe9c9"], 18, 1.2, 0.09),
             ],
         ),
-        compose={"see": [see_id("creeper"), see_id("hero")], "open": True},
+        compose={"see": [see_id("hero"), see_id("creeper"),
+                         see_pt([cr17[0], 1.1, cr17[2] + 0.2], "suit_split", 17, 999)], "open": True},
     )
 
     # ======================================================================= 18 looked at me
-    cam18 = [-15.65, 1.3, 0.7]
-    hero18, cr18 = [-15.95, 0.0, -4.2], [-14.85, 0.0, -3.95]
-    cf18 = VF(cr18, cam18, hero18)
+    cam18 = [-15.5, 1.32, 0.35]
+    look18 = [-15.419, 0.761, -3.9]
+    hero18, cr18 = [-15.18, 0.0, -3.85], [-15.78, 0.0, -3.9]
+    cf18 = VF(cr18, cam18, hero18, 22)
+    fh18 = VF(hero18, cam18, cr18, 22)
     add("18", N,
-        "in the split suit, the creeper looks at the kid with wide eyes; the kid looks back, worried, one hand to their head",
-        "two:hero,creeper", "two_shot",
+        "silence in the alley: the kid looks up at the creeper; the bare green creeper looks back at the kid, then nods",
+        "hero", "medium",
         figs={
-            "hero": fig(hero18, cam18, [cr18[0], 1.0, cr18[2]]),
-            "creeper": fig(cr18, cam18, [hero18[0], 1.0, hero18[2]]),
+            "hero": fig(hero18, cam18, [cr18[0], 1.32, cr18[2]], facing=fh18),
+            "creeper": fig(cr18, cam18, [hero18[0], 1.18, hero18[2]], facing=cf18),
         },
         acts={
-            "hero": [act("nod", 7, len=14), act("expr", 17, expr="worried"),
-                     act("headGrab", 44, len=10)],
-            "creeper": [act("headDrop", 17, len=14), act("lift", 44, len=10),
-                        act("twitch", 0, len=20)],
+            "hero": [act("expr", 17, expr="worried", len=27), act("headGrab", 44, len=8)],
+            "creeper": [act("headDrop", 17, len=27), act("nod", 44, len=8),
+                        act("expr", 17, expr="sad", len=27), act("expr", 44, expr="worried", len=8)],
         },
         raw=raws(NIGHT_L, ["lead:hero"], [
-                ck(0, [-15.65, 1.30, 0.7], [-15.3, 1.0, -4.0], 52, "linear"),
-                ck("end", [-15.64, 1.30, 0.68], [-15.3, 1.0, -4.0], 51.5),
+                ck(0, cam18, look18, 46, "linear"),
+                ck("end", [-15.5, 1.32, 0.28], look18, 46, "linear"),
             ],
             blockProps=[
                 suit_split_bp(cr18, cf18),
-                bp_arms("split", "out", cr18, cf18),
+                bp_arms("split", "down", cr18, cf18),
                 fuse_bp("dark", [(0, cr18, False), ("end", cr18, False)], suited=True, cf=cf18),
             ],
         ),
@@ -1140,97 +1225,113 @@ def build_autokey(proj_dir=None):
     )
 
     # ======================================================================= 19 fuse glowing
-    cam19 = [-15.44, 1.35, 1.08]
-    cr19, hero19 = [-15.0, 0.0, -3.85], [-15.95, 0.0, -4.35]
-    cf19 = VF(cr19, cam19, hero19, max_az=30)
-    glow19 = lp(cr19, cf19, 0.0, 0.98, 0.225)
+    cam19 = [-15.48, 1.38, 0.0]
+    look19 = [-15.427, 0.787, -3.82]
+    cr19, hero19 = [-15.78, 0.0, -3.88], [-15.15, 0.0, -3.8]
+    cf19 = VF(cr19, cam19, hero19, 22)
+    fh19 = VF(hero19, cam19, cr19, 22)
+    tip19 = lp(cr19, cf19, 0.0, 1.06, 0.25)
     add("19", N,
-        "the suit hangs open on the creeper's chest: the fuse pokes out already glowing hot orange, sparking - the kid stares in shock",
-        "creeper", "medium",
+        "close on the creeper's bare chest: the fuse cord sparks, flickers orange, and burns bright - the kid's hands fly to their mouth",
+        "creeper", "three_quarter",
         figs={
-            "creeper": fig(cr19, cam19, [hero19[0], 1.05, hero19[2]]),
-            "hero": fig(hero19, cam19, [cr19[0], 1.0, cr19[2]]),
+            "creeper": fig(cr19, cam19, [hero19[0], 1.05, hero19[2]], facing=cf19),
+            "hero": fig(hero19, cam19, [cr19[0], 1.2, cr19[2]], facing=fh19),
         },
         acts={
-            "creeper": [act("twitch", 0, len=18), act("lift", 30, len=16)],
-            "hero": [act("headGrab", 30, len=14), act("expr", 30, expr="shock")],
+            "creeper": [act("panicJump", 10, len=10), act("headShake", 24, len=10),
+                        act("fists", 30, len=13), act("expr", 0, expr="worried", len=43)],
+            "hero": [act("expr", 0, expr="worried", len=30), act("headGrab", 30, len=13),
+                     act("expr", 30, expr="shock", len=13)],
         },
         raw=raws(NIGHT_L, ["lead:creeper"], [
-                ck(0, [-15.44, 1.35, 1.08], [-15.41, 1.05, -3.85], 46, "linear"),
-                ck("end", [-15.42, 1.35, 1.2], [-15.42, 1.05, -3.85], 46),
+                ck(0, cam19, look19, 46, "linear"),
+                ck("end", [-15.48, 1.38, 0.08], look19, 46, "linear"),
             ],
             blockProps=[
                 suit_split_bp(cr19, cf19),
-                bp_arms("split", "out", cr19, cf19),
-                fuse_bp("dark", [(0, cr19, False), (18, cr19, True), ("end", cr19, True)],
-                        suited=True, cf=cf19),
-                fuse_bp("glow", [(0, cr19, True), (18, cr19, False), ("end", cr19, False)],
-                        suited=True, cf=cf19),
+                bp_arms("split", "down", cr19, cf19),
+                fuse_bp("dark", [(0, cr19, False), (7, cr19, True), ("end", cr19, True)], suited=True, cf=cf19),
+                fuse_bp("glow", [(0, cr19, True), (7, cr19, False), ("end", cr19, False)], suited=True, cf=cf19),
             ],
             bursts=[
-                burst(30, glow19, ["#ff8c1a", "#ffd84d", "#ffffff"], 14, 0.9, 0.08),
+                burst(7, tip19, ["#ff8c1a", "#ffd84d", "#ffffff"], 14, 0.9, 0.08),
+                burst(30, tip19, ["#ff8c1a", "#ffd84d"], 10, 0.8, 0.07),
             ],
         ),
         compose={"see": [see_id("creeper"), see_id("hero"),
-                         see_pt(glow19, "fuse_glow", 18, 999)]},
+                         see_pt(tip19, "fuse_glow", 7, 999)]},
     )
 
     # ======================================================================= 20 I hugged him
-    cam20 = [-15.4, 1.3, 0.6]
-    cr20, hero20 = [-15.0, 0.0, -3.9], [-15.85, 0.0, -3.55]
-    cf20 = VF(cr20, cam20, hero20)
-    h20k = [
-        (0, [-15.85, 0.0, -3.55]),
-        (22, [-15.8, 0.0, -3.75]),
-        (58, [-15.62, 0.0, -3.95]),
-        ("end", [-15.62, 0.0, -3.95]),
-    ]
+    cam20 = [-15.48, 1.32, 0.52]
+    look20 = [-15.48, 0.78, -3.85]
+    cr20 = [-15.82, 0.0, -3.85]
+    hero20k = [[-15.26, 0.0, -4.16], [-15.17, 0.0, -3.82]]
+    cf20 = VF(cr20, cam20, hero20k[1], 26)
+    fh20a = VF(hero20k[0], cam20, cr20, 26)
+    fh20b = VF(hero20k[1], cam20, cr20, 26)
+    _bt20 = back_targets(cr20, cf20, 1.04, -0.12, 0.24)
+    T20_l = scaled_target(hero20k[1], _bt20[0])
+    T20_r = scaled_target(hero20k[1], _bt20[1])
     add("20", N,
-        "the kid steps in and wraps both arms around the glowing, split-suited creeper; the creeper freezes, then slowly folds its arms back around them",
-        "two:creeper,hero", "two_shot",
+        "the kid steps in, throws both arms around the creeper's back and hugs him tight; the creeper shakes, drops its head, then hugs back as the fuse sputters out",
+        "hero", "two_shot",
         figs={
-            "creeper": fig(cr20, cam20, [hero20[0], 1.0, hero20[2]]),
-            "hero": kfig([K(f, p, VF(p, cam20, cr20), look=[cr20[0], 1.0, cr20[2]], ease="linear")
-                          for (f, p) in h20k]),
+            "hero": kfig([
+                K(0, hero20k[0], fh20a, look=[cr20[0], 1.15, cr20[2]]),
+                K(40, hero20k[0], fh20a, look=[cr20[0], 1.15, cr20[2]]),
+                K(58, hero20k[1], fh20b, look=[cr20[0], 1.15, cr20[2]]),
+                K("end", hero20k[1], fh20b, look=[cr20[0], 1.15, cr20[2]]),
+            ]),
+            "creeper": fig(cr20, cam20, [hero20k[1][0], 1.05, hero20k[1][2]], facing=cf20),
         },
         acts={
-            "hero": [act("armsUp", 58, len=30), act("headDrop", 41, len=20)],
-            "creeper": [act("lift", 58, len=26), act("twitch", 0, len=20)],
+            "hero": [act("expr", 0, expr="worried", len=58),
+                     act("reach", 52, side="l", target=T20_l, len=100),
+                     act("reach", 52, side="r", target=T20_r, len=100)],
+            "creeper": [act("headShake", 0, len=16), act("headDrop", 34, len=16),
+                        act("bounce", 58, len=12), act("expr", 58, expr="happy", len=13)],
         },
         raw=raws(NIGHT_L, ["lead:hero", "allow_overlap"], [
-                ck(0, [-15.4, 1.30, 0.6], [-15.4, 0.94, -3.9], 50, "linear"),
-                ck("end", [-15.4, 1.30, 0.54], [-15.4, 0.94, -3.9], 49.5),
+                ck(0, cam20, look20, 44, "linear"),
+                ck("end", [-15.48, 1.32, 0.58], look20, 44, "linear"),
             ],
             blockProps=[
                 suit_split_bp(cr20, cf20),
-                bp_arms("split", "hug", cr20, cf20),
-                fuse_bp("glow", [(0, cr20, False), (58, cr20, True), ("end", cr20, True)],
-                        suited=True, cf=cf20),
+                arms_rows("split", "down", [(0, cr20, cf20, False), (58, cr20, cf20, True), ("end", cr20, cf20, True)]),
+                arms_rows("split", "hug", [(0, cr20, cf20, True), (58, cr20, cf20, False), ("end", cr20, cf20, False)]),
+                fuse_bp("glow", [(0, cr20, False), (62, cr20, True), ("end", cr20, True)], suited=True, cf=cf20),
             ],
         ),
         compose={"see": [see_id("creeper"), see_id("hero")]},
     )
 
     # ======================================================================= 21 nothing
-    cam21 = [-14.7, 1.35, 1.2]
-    cr21, hero21 = [-15.0, 0.0, -3.9], [-15.62, 0.0, -3.95]
-    cf21 = 90.1
+    cam21 = [-15.48, 1.32, 0.38]
+    look21 = [-15.407, 0.799, -3.84]
+    cr21, hero21 = [-15.82, 0.0, -3.85], [-15.17, 0.0, -3.82]
+    cf21 = VF(cr21, cam21, hero21, 26)
+    fh21 = VF(hero21, cam21, cr21, 26)
+    _bt21 = back_targets(cr21, cf21, 1.04, -0.12, 0.24)
+    T21_l = scaled_target(hero21, _bt21[0])
+    T21_r = scaled_target(hero21, _bt21[1])
     add("21", N,
-        "held beat: they stay locked in the hug - nothing. Nobody moves. No boom.",
-        "two:creeper,hero", "medium",
+        "dead silence - the kid holds on, eyes squeezed shut, waiting for the blast",
+        "hero", "medium",
         figs={
-            "creeper": fig(cr21, cam21, [hero21[0], 1.05, hero21[2]],
-                           facing=cf21),
-            "hero": fig(hero21, cam21, [cr21[0], 1.05, cr21[2]],
-                        facing=-85.4),
+            "hero": fig(hero21, cam21, [cr21[0], 1.1, cr21[2]], facing=fh21),
+            "creeper": fig(cr21, cam21, [hero21[0], 1.1, hero21[2]], facing=cf21),
         },
         acts={
-            "creeper": [act("twitch", 0, len=10)],
-            "hero": [act("armsUp", 0, len=15), act("headDrop", 0, len=8)],
+            "hero": [act("reach", 0, side="l", target=T21_l, len=15),
+                     act("reach", 0, side="r", target=T21_r, len=15),
+                     act("expr", 0, expr="worried", len=14)],
+            "creeper": [act("expr", 0, expr="worried", len=14)],
         },
         raw=raws(NIGHT_L, ["lead:hero", "held_beat", "allow_overlap"], [
-                ck(0, [-14.7, 1.35, 1.2], [-15.35, 1.05, -3.9], 48, "linear"),
-                ck("end", [-14.7, 1.35, 1.2], [-15.35, 1.05, -3.9], 48, "linear"),
+                ck(0, cam21, look21, 42, "linear"),
+                ck("end", cam21, look21, 42, "linear"),
             ],
             blockProps=[
                 suit_split_bp(cr21, cf21),
@@ -1241,24 +1342,34 @@ def build_autokey(proj_dir=None):
     )
 
     # ======================================================================= 22 held on
-    cam22 = [-16.1, 1.35, 1.1]
-    cr22, hero22 = [-15.0, 0.0, -3.9], [-15.62, 0.0, -3.95]
-    cf22 = VF(cr22, cam22, hero22)
+    cam22 = [-15.48, 1.32, 0.5]
+    look22 = [-15.44, 0.78, -3.85]
+    cr22, hero22 = [-15.82, 0.0, -3.85], [-15.17, 0.0, -3.82]
+    cf22 = VF(cr22, cam22, hero22, 26)
+    fh22 = VF(hero22, cam22, cr22, 26)
+    _bt22 = back_targets(cr22, cf22, 1.04, -0.12, 0.24)
+    T22_l = scaled_target(hero22, _bt22[0])
+    T22_r = scaled_target(hero22, _bt22[1])
     add("22", N,
-        "the kid relaxes in the hug, smiling and nodding - the creeper didn't blow, it just held on",
-        "two:creeper,hero", "two_shot",
+        "the creeper didn't blow - it just held on; the kid opens one eye, grins, and the creeper nods and hugs back",
+        "hero", "three_quarter",
         figs={
-            "creeper": fig(cr22, cam22, [hero22[0], 1.05, hero22[2]]),
-            "hero": fig(hero22, cam22, [cr22[0], 1.05, cr22[2]]),
+            "hero": fig(hero22, cam22, [cr22[0], 1.1, cr22[2]], facing=fh22),
+            "creeper": fig(cr22, cam22, [hero22[0], 1.1, hero22[2]], facing=cf22),
         },
         acts={
-            "creeper": [act("lift", 34, len=14)],
-            "hero": [act("armsUp", 0, len=49), act("nod", 29, len=12),
-                     act("expr", 29, expr="happy")],
+            "hero": [act("reach", 0, side="l", target=T22_l, len=49),
+                     act("reach", 0, side="r", target=T22_r, len=49),
+                     act("expr", 0, expr="worried", len=29),
+                     act("expr", 29, expr="happy", len=19),
+                     act("nod", 30, len=12)],
+            "creeper": [act("expr", 0, expr="worried", len=34),
+                        act("expr", 34, expr="happy", len=14),
+                        act("nod", 34, len=12), act("bounce", 34, len=10)],
         },
         raw=raws(NIGHT_L, ["lead:hero", "allow_overlap"], [
-                ck(0, [-16.1, 1.35, 1.1], [-15.45, 1.05, -3.9], 46, "linear"),
-                ck("end", [-16.08, 1.35, 1.06], [-15.45, 1.05, -3.9], 45.5),
+                ck(0, cam22, look22, 44, "linear"),
+                ck("end", [-15.48, 1.32, 0.44], look22, 43.5, "linear"),
             ],
             blockProps=[
                 suit_split_bp(cr22, cf22),
@@ -1269,99 +1380,98 @@ def build_autokey(proj_dir=None):
     )
 
     # ======================================================================= 23 big wool coat
-    cam23 = [-0.1, 2.15, 9.2]
-    cr23 = [-1.7, 0.0, 0.2]
+    cam23 = [-1.3, 1.36, 7.3]
+    look23 = [-1.301, 0.875, 2.4]
+    cr23 = [-1.45, 0.0, 2.6]
+    hero23, dad23 = [-1.96, 0.0, 2.6], [-0.93, 0.0, 2.6]
+    go23 = [-2.07, 0.0, 1.8]
     cf23 = VF(cr23, cam23, "cam")
-    dad23, hero23 = [-0.7, 0.0, -0.4], [-2.6, 0.0, 1.2]
-    may23, go23, na23 = [0.1, 0.0, 0.8], [0.8, 0.0, 0.0], [-2.9, 0.0, -0.3]
-    add("23", N,
-        "the whole square turns out under the stars: the creeper stands proud in a big patched white wool coat with red trim, the kid, dad and neighbours cheering around it",
-        "creeper", "establishing",
+    add("23", DA,
+        "dawn: the whole square turns out to see the creeper in its brand-new giant quilted wool coat - red trim, patches, buttons - the tailor kid waves, dad throws his arms up, the golem nods behind them",
+        "creeper", "wide",
         figs={
-            "creeper": fig(cr23, cam23, cam23, facing=cf23),
-            "hero": fig(hero23, cam23, [cr23[0], 1.15, cr23[2]]),
-            "dad": fig(dad23, cam23, [cr23[0], 1.15, cr23[2]]),
-            "mayor": fig(may23, cam23, [cr23[0], 1.15, cr23[2]]),
-            "golem": fig(go23, cam23, [cr23[0], 1.15, cr23[2]]),
-            "neighbor-a": fig(na23, cam23, [cr23[0], 1.15, cr23[2]]),
+            "creeper": fig(cr23, cam23, [cam23[0], 1.4, cam23[2]], facing=cf23),
+            "hero": fig(hero23, cam23, [cr23[0], 1.2, cr23[2]], max_az=24),
+            "dad": fig(dad23, cam23, [cr23[0], 1.2, cr23[2]], max_az=24),
+            "golem": fig(go23, cam23, [cr23[0], 1.2, cr23[2]], max_az=24),
         },
         acts={
-            "creeper": [act("bounce", 72, len=24)],
-            "hero": [act("wave", 7, side="l", len=18), act("expr", 7, expr="happy")],
-            "dad": [act("armsUp", 7, len=22)],
-            "mayor": [act("wave", 43, len=18), act("expr", 43, expr="happy")],
+            "creeper": [act("bounce", 60, len=20), act("nod", 72, len=9),
+                        act("expr", 0, expr="happy", len=81)],
+            "hero": [act("wave", 7, side="l", len=16), act("expr", 7, expr="excited", len=40)],
+            "dad": [act("armsUp", 7, len=22), act("expr", 7, expr="happy", len=40)],
             "golem": [act("nod", 62, len=16)],
-            "neighbor-a": [act("bounce", 67, len=12)],
         },
         props=[held("lantern", "dad", "lantern-dad")],
-        raw=raws(NIGHT_L, ["lead:creeper"], [
-                ck(0, [-0.1, 2.15, 9.2], [-1.1, 1.35, -0.8], 72, "linear"),
-                ck("end", [-0.05, 2.1, 8.9], [-1.1, 1.35, -0.8], 70),
+        raw=raws(DAWN_L, ["lead:creeper"], [
+                ck(0, cam23, look23, 46, "linear"),
+                ck("end", [-1.3, 1.35, 7.27], look23, 46, "linear"),
             ],
             blockProps=[
                 big_coat_bp(cr23, cf23),
                 bp_arms("coat", "down", cr23, cf23),
             ],
         ),
-        compose={"see": [see_id("creeper"), see_id("dad"), see_id("hero")], "open": True},
+        compose={"see": [see_id("creeper"), see_id("hero"), see_id("dad"),
+                         see_id("golem")], "open": True},
     )
 
     # ======================================================================= 24 mannequin
-    cam24 = [-3.2, 1.52, 3.5]
-    cr24 = [-5.5, 0.0, -2.55]
+    cam24 = [-4.85, 1.36, 2.5]
+    look24 = [-4.7, 0.72, -2.5]
+    man24, cr24, dad24 = [-5.5, 0.0, -2.85], [-4.9, 0.0, -2.55], [-4.3, 0.0, -2.2]
     cf24 = VF(cr24, cam24, "cam")
-    dad24, hero24 = [-4.65, 0.0, -1.95], [-4.15, 0.0, -1.95]
-    man24 = [-6.55, 0.0, -2.7]
     add("24", DA,
-        "dawn on the tailor's porch: dad gestures proudly at the creeper standing beside the tailor's mannequin in the big coat; the kid gives a thumbs up - best mannequin in town",
-        "two:dad,creeper", "medium",
+        "dawn on the tailor porch: dad poses the big-coated creeper beside the tailor's mannequin like a store dummy; the creeper holds stiff and proud, dad gives a thumbs-up",
+        "creeper", "two_shot",
         figs={
-            "creeper": fig(cr24, cam24, cam24, facing=cf24),
-            "dad": fig(dad24, cam24, [cr24[0], 1.15, cr24[2]]),
-            "hero": fig(hero24, cam24, [cr24[0], 1.15, cr24[2]]),
+            "creeper": fig(cr24, cam24, [cam24[0], 1.4, cam24[2]], facing=cf24),
+            "dad": fig(dad24, cam24, [cr24[0], 1.2, cr24[2]], max_az=24),
         },
         acts={
-            "creeper": [act("twitch", 49, len=12)],
-            "dad": [act("nod", 22, len=16), act("palms", 49, len=18)],
-            "hero": [act("thumbsUp", 43, len=14), act("expr", 67, expr="happy")],
+            "creeper": [act("nod", 6, len=10), act("bounce", 49, len=12),
+                        act("expr", 22, expr="happy", len=24)],
+            "dad": [act("palms", 6, len=16), act("nod", 22, len=14),
+                    act("thumbsUp", 49, len=14), act("expr", 49, expr="happy", len=14)],
         },
         raw=raws(DAWN_L, ["lead:creeper"], [
-                ck(0, [-3.2, 1.52, 3.5], [-5.15, 1.0, -2.65], 55, "linear"),
-                ck("end", [-3.25, 1.50, 3.38], [-5.15, 1.0, -2.65], 55.5),
+                ck(0, cam24, look24, 46, "linear"),
+                ck("end", [-4.85, 1.35, 2.43], look24, 46, "linear"),
             ],
             blockProps=[
                 big_coat_bp(cr24, cf24),
                 bp_arms("coat", "down", cr24, cf24),
-                mannequin_bp(),
+                mannequin_bp(man24, 7.5),
             ],
         ),
-        compose={"see": [see_id("creeper"), see_id("dad"), see_id("hero"),
-                         see_pt([-6.55, 1.1, -2.7], "mannequin")]},
+        compose={"see": [see_id("creeper"), see_id("dad"),
+                         see_pt([man24[0], 1.3, man24[2]], "mannequin")], "open": True},
     )
 
     # ======================================================================= 25 hugs carefully
-    cam25 = [1.9, 1.9, 5.85]
-    cr25, na25 = [-1.95, 0.0, 1.0], [-2.42, 0.0, 1.35]
-    cf25 = VF(cr25, cam25, na25)
-    may25, hero25 = [-0.55, 0.0, 0.95], [-0.35, 0.0, 1.82]
+    cam25 = [0.0, 1.32, 6.0]
+    look25 = [0.13, 0.646, 1.3]
+    na25, cr25, may25, hero25 = [-0.36, 0.0, 1.25], [0.02, 0.0, 1.35], [0.62, 0.0, 0.95], [-0.64, 0.0, 1.6]
+    cf25 = VF(cr25, cam25, na25, 24)
     add("25", DA,
-        "morning in the square: the creeper in its big coat bends carefully into a gentle hug with a neighbour; the mayor and the kid beam and wave",
-        "two:creeper,neighbor-a", "two_shot",
+        "dawn: the big-coated creeper bends in and hugs the baker carefully, gently, arms wrapped round; the baker throws both arms up in delight, the mayor and the tailor kid cheer",
+        "creeper", "two_shot",
         figs={
-            "creeper": fig(cr25, cam25, [na25[0], 1.2, na25[2]]),
-            "neighbor-a": fig(na25, cam25, [cr25[0], 1.2, cr25[2]]),
-            "mayor": fig(may25, cam25, [cr25[0], 1.2, cr25[2]]),
-            "hero": fig(hero25, cam25, [cr25[0], 1.2, cr25[2]]),
+            "neighbor-a": fig(na25, cam25, [cr25[0], 1.2, cr25[2]], max_az=24),
+            "creeper": fig(cr25, cam25, [na25[0], 1.2, na25[2]], facing=cf25),
+            "mayor": fig(may25, cam25, [cr25[0], 1.2, cr25[2]], max_az=24),
+            "hero": fig(hero25, cam25, [cr25[0], 1.2, cr25[2]], max_az=24),
         },
         acts={
-            "creeper": [act("lift", 12, len=22), act("twitch", 0, len=20)],
-            "neighbor-a": [act("armsUp", 12, len=45), act("expr", 12, expr="happy")],
-            "mayor": [act("bounce", 36, len=10), act("expr", 36, expr="happy")],
-            "hero": [act("wave", 36, side="l", len=16), act("expr", 36, expr="happy")],
+            "creeper": [act("nod", 12, len=10), act("bounce", 36, len=12),
+                        act("expr", 17, expr="happy", len=39)],
+            "neighbor-a": [act("armsUp", 12, len=44), act("expr", 12, expr="happy", len=44)],
+            "mayor": [act("bounce", 36, len=10), act("expr", 36, expr="happy", len=20)],
+            "hero": [act("wave", 36, side="l", len=16), act("expr", 36, expr="happy", len=20)],
         },
         raw=raws(DAWN_L, ["lead:creeper"], [
-                ck(0, [1.9, 1.9, 5.85], [-1.2, 1.25, 0.75], 62, "linear"),
-                ck("end", [1.84, 1.88, 5.76], [-1.19, 1.18, 0.75], 61),
+                ck(0, cam25, look25, 54, "linear"),
+                ck("end", [0.0, 1.31, 5.95], look25, 54, "linear"),
             ],
             blockProps=[
                 big_coat_bp(cr25, cf25),
@@ -1373,36 +1483,42 @@ def build_autokey(proj_dir=None):
     )
 
     # ======================================================================= 26 town hugs back
-    cam26 = [0.15, 1.9, 8.6]
-    cr26 = [-1.35, 0.0, 0.95]
-    cf26 = VF(cr26, cam26, "cam")
-    hero26, dad26 = [-0.65, 0.0, 1.0], [-1.98, 0.0, 0.5]
-    may26, go26 = [-1.2, 0.0, 0.0], [-2.95, 0.0, -0.55]
-    na26, nb26 = [-2.72, 0.0, 1.45], [0.28, 0.0, 0.9]
+    cam26 = [0.0, 1.38, 7.6]
+    look26 = [-0.25, 0.773, 1.55]
+    cr26, hero26 = [-0.7, 0.0, 1.65], [-0.15, 0.0, 1.8]
+    dad26, may26, go26 = [-1.35, 0.0, 1.65], [-0.25, 0.0, 0.95], [-1.55, 0.0, 0.6]
+    nb26 = [0.36, 0.0, 1.85]
+    cf26 = VF(cr26, cam26, hero26, 22)
+    fh26 = VF(hero26, cam26, cr26, 22)
+    T26_l = scaled_target(hero26, lp(cr26, cf26, -0.30, 1.05, 0.10))
+    T26_r = scaled_target(hero26, lp(cr26, cf26, 0.10, 1.05, 0.26))
     add("26", DA,
-        "dawn, wide: the creeper in the big wool coat hugs the tailor kid while the whole town - dad, mayor, golem, neighbours - crowds in to hug it back",
-        "two:creeper,hero", "establishing",
+        "dawn in the square: the tailor kid wraps both arms around the big-coated creeper, and the whole town piles in around them - dad, the mayor, the golem and the butcher - hugging him back",
+        "hero", "wide",
         figs={
-            "creeper": fig(cr26, cam26, cam26, facing=cf26),
-            "hero": fig(hero26, cam26, [cr26[0], 1.15, cr26[2]]),
-            "dad": fig(dad26, cam26, [cr26[0], 1.15, cr26[2]]),
-            "mayor": fig(may26, cam26, [cr26[0], 1.15, cr26[2]]),
-            "golem": fig(go26, cam26, [cr26[0], 1.3, cr26[2]]),
-            "neighbor-a": fig(na26, cam26, [cr26[0], 1.15, cr26[2]]),
-            "neighbor-b": fig(nb26, cam26, [cr26[0], 1.15, cr26[2]]),
+            "creeper": fig(cr26, cam26, [hero26[0], 1.2, hero26[2]], facing=cf26),
+            "hero": fig(hero26, cam26, [cr26[0], 1.2, cr26[2]], facing=fh26),
+            "dad": fig(dad26, cam26, [cr26[0], 1.2, cr26[2]], max_az=24),
+            "mayor": fig(may26, cam26, [cr26[0], 1.2, cr26[2]], max_az=24),
+            "golem": fig(go26, cam26, [cr26[0], 1.2, cr26[2]], max_az=24),
+            "neighbor-b": fig(nb26, cam26, [cr26[0], 1.2, cr26[2]], max_az=24),
         },
         acts={
-            "creeper": [act("bounce", 22, len=24), act("twitch", 0, len=16)],
-            "hero": [act("wave", 17, side="l", len=20), act("expr", 33, expr="happy")],
-            "dad": [act("armsUp", 7, len=20)],
-            "mayor": [act("wave", 22, len=18), act("expr", 22, expr="happy")],
+            "hero": [act("reach", 4, side="l", target=T26_l, len=60),
+                     act("reach", 4, side="r", target=T26_r, len=60),
+                     act("expr", 0, expr="happy", len=33),
+                     act("expr", 33, expr="happy", len=19),
+                     act("nod", 33, len=14)],
+            "creeper": [act("bounce", "@hugs", len=20), act("nod", "@back", len=14),
+                        act("expr", "@hugs", expr="happy", len=34)],
+            "dad": [act("armsUp", 7, len=20), act("expr", 7, expr="happy", len=34)],
+            "mayor": [act("wave", 22, len=18), act("expr", 22, expr="happy", len=30)],
             "golem": [act("nod", 17, len=16)],
-            "neighbor-a": [act("bounce", 22, len=12)],
-            "neighbor-b": [act("bounce", 22, len=12)],
+            "neighbor-b": [act("bounce", 22, len=12), act("expr", 22, expr="happy", len=30)],
         },
         raw=raws(DAWN_L, ["lead:creeper"], [
-                ck(0, [0.15, 1.90, 8.6], [-1.05, 1.25, 0.45], 60, "linear"),
-                ck("end", [0.12, 1.90, 8.5], [-1.05, 1.18, 0.45], 59.5),
+                ck(0, cam26, look26, 50, "linear"),
+                ck("end", [0.0, 1.37, 7.6], look26, 50, "linear"),
             ],
             blockProps=[
                 big_coat_bp(cr26, cf26),
