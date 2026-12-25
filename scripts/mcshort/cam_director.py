@@ -656,6 +656,9 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
         d = max(d, d_span)
     d = max(d, S.get("min_d", 2.0), float(s.get("min_d", 0.0)))
     fa = math.atan2(S["fwd"][0], S["fwd"][2])
+    # Bias opposing two:/group: shots onto a 3/4 diagonal so cameras don't spam flat 90-deg side profiles
+    if isinstance(s.get("subject"), str) and s["subject"].startswith(("two:", "group:")) and abs(S["fwd"][0]) > 0.85 and abs(az) < 22.0:
+        fa += math.copysign(28.0 * DEG, az if abs(az) > 1.0 else 1.0)
     center = [S["pos"][0], S["pos"][1] + S["h"] * 0.5, S["pos"][2]]
     chest = [S["pos"][0], S["pos"][1] + S["h"] * 0.6, S["pos"][2]]
 

@@ -1979,8 +1979,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       };
       const _MC_SHADER_RIG = {
         'explainer-clean': { sky: '#7ab5ff', fog: '#b9dcff', fogNear: 55, fogFar: 195, hemiSky: '#f2f7ff', hemiGround: '#9e9888', hemi: 2.05, sun: '#fff8eb', sunI: 2.15, sunDir: [-0.45, 1, -0.6], blockLight: 0 },
-        'server-shaders': { sky: '#4798ff', fog: '#c4e2ff', fogNear: 68, fogFar: 220, hemiSky: '#7eb8ff', hemiGround: '#665536', hemi: 1.18, sun: '#ffe2a8', sunI: 3.15, sunDir: [-0.72, 0.85, -0.58], blockLight: 8 },
-        'server-shaders-night': { sky: '#14234e', fog: '#1d3266', fogNear: 42, fogFar: 150, hemiSky: '#8ca6ec', hemiGround: '#282848', hemi: 1.15, sun: '#cfe0ff', sunI: 1.55, sunDir: [0.68, 0.95, 0.55], blockLight: 11 },
+        // Matched to the warm, crisp, readable look in tester-the-player-who-sold-everything-for-a-zombie.html
+        'server-shaders': { sky: '#4e9eff', fog: '#c8e4ff', fogNear: 56, fogFar: 185, hemiSky: '#e1ecff', hemiGround: '#b7a1c6', hemi: 1.35, sun: '#ffdfbb', sunI: 2.45, sunDir: [-0.72, 0.85, -0.58], blockLight: 8 },
+        'server-shaders-night': { sky: '#14234e', fog: '#1d3266', fogNear: 42, fogFar: 150, hemiSky: '#9ab4f5', hemiGround: '#323052', hemi: 1.25, sun: '#cfe0ff', sunI: 1.65, sunDir: [0.68, 0.95, 0.55], blockLight: 12 },
       };
       function lighting() {
         let o = E.w.sky || {},
@@ -3569,17 +3570,27 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           if (subj.startsWith('two:') || subj.startsWith('group:')) {
             const ids = subj.split(':', 2)[1].split(',').map((x) => x.trim()).filter((id) => states[id]);
             if (ids.length) {
-              let sx = 0, sy = 0, sz = 0, maxH = 1.8;
+              let sx = 0, sy = 0, sz = 0, maxH = 1.8, fxSum = 0, fzSum = 0;
               let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
               for (const id of ids) {
                 const pt = states[id].at || zero;
                 sx += pt[0]; sy += pt[1]; sz += pt[2];
+                const fy = -(states[id].facing || 0) * rad;
+                fxSum += Math.sin(fy); fzSum += Math.cos(fy);
                 minX = Math.min(minX, pt[0]); maxX = Math.max(maxX, pt[0]);
                 minZ = Math.min(minZ, pt[2]); maxZ = Math.max(maxZ, pt[2]);
                 maxH = Math.max(maxH, s.actors[id]?.h || 1.8);
               }
               const n = ids.length;
-              return { p: [sx / n, sy / n, sz / n], h: maxH, span: Math.hypot(maxX - minX, maxZ - minZ), facing: 0 };
+              // Bias two-shot camera toward a 3/4 diagonal off the actors' facing vector instead of flat 90-deg side profiles
+              let grpYaw = 0;
+              if (Math.hypot(fxSum, fzSum) > 0.25) {
+                grpYaw = Math.max(-0.72, Math.min(0.72, Math.atan2(fxSum, fzSum)));
+              } else {
+                // Directly opposing actors (dot ~ -1): swing 28 deg off flat side axis so faces read in 3/4 depth!
+                grpYaw = 0.48 * (ids.join('').length % 2 === 0 ? 1 : -1);
+              }
+              return { p: [sx / n, sy / n, sz / n], h: maxH, span: Math.hypot(maxX - minX, maxZ - minZ), facing: 0, grpYaw };
             }
           }
         }
@@ -3664,7 +3675,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           }
           const lookY = rs.isPoint ? p[1] + h * 0.45 : (activeType.includes('closeup') || activeType === 'ecu_eye' ? p[1] + h * 0.78 : p[1] + h * 0.56);
           const isWorldSpace = rs.isPoint || typeof (active.subject ?? s.subject) === 'string' && (String(active.subject ?? s.subject).startsWith('two:') || String(active.subject ?? s.subject).startsWith('group:'));
-          const baseYaw = isWorldSpace ? 0 : -(rs.facing || 0) * rad;
+          const baseYaw = rs.isPoint ? 0 : isWorldSpace ? (rs.grpYaw || 0) : -(rs.facing || 0) * rad;
           const th = baseYaw + az * rad;
           const elr = el * rad;
           let camPos = [

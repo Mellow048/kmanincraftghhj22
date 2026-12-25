@@ -2523,6 +2523,79 @@ def check_reference_compliance(
                 "FIX: animate the 5-beat handoff (`patChest` -> `reach` -> `raw.items` arc + giver loss / receiver gain)."
             )
 
+        # 11h. Anti-blandness / reference-feel parity (fw >= 4, >= 12 shots)
+        #   Measured vs the-player-who-sold-everything-for-a-zombie:
+        #     nod_shots=44% (flooded=96%!), side_facing=53% (flooded=95%!), wide=11 + closeup=6 (flooded=0+0!), distinct_acts=30 (flooded=21)
+        if len(shots) >= 12:
+            from collections import Counter
+            nod_shot_cnt = 0
+            all_act_kinds: Counter = Counter()
+            side_face_cnt = 0
+            total_face_cnt = 0
+            has_wide_shot = False
+            has_close_shot = False
+            raw_cam_cnt = 0
+            for sid, sp in sorted(shots.items()):
+                if not isinstance(sp, dict):
+                    continue
+                cam = sp.get("cam") if isinstance(sp.get("cam"), dict) else {}
+                raw = sp.get("raw") if isinstance(sp.get("raw"), dict) else {}
+                if raw.get("cam"):
+                    raw_cam_cnt += 1
+                sh_names = [str(cam.get("shot") or "")] + [
+                    str(ss.get("shot") or "") for ss in (cam.get("shots") or []) if isinstance(ss, dict)
+                ]
+                if any(sn in ("wide", "establishing", "high_angle", "macro_wide", "overhead") for sn in sh_names):
+                    has_wide_shot = True
+                if any(sn in ("closeup", "face_closeup", "reaction_closeup", "prop_closeup", "ecu_eye") for sn in sh_names):
+                    has_close_shot = True
+                shot_has_nod = False
+                for al in (sp.get("acts") or {}).values():
+                    if not isinstance(al, list):
+                        continue
+                    for a in al:
+                        if not isinstance(a, dict):
+                            continue
+                        ak_nm = str(a.get("kind") or "")
+                        if not ak_nm or ak_nm in ("tag", "expr", "badge", "pose"):
+                            continue
+                        all_act_kinds[ak_nm] += 1
+                        if ak_nm == "nod":
+                            shot_has_nod = True
+                if shot_has_nod:
+                    nod_shot_cnt += 1
+                for fv in (sp.get("figs") or {}).values():
+                    if not isinstance(fv, dict) or fv.get("walk"):
+                        continue
+                    fc = fv.get("facing")
+                    if isinstance(fc, (int, float)):
+                        total_face_cnt += 1
+                        nf = abs(_norm_yaw_deg(fc))
+                        if 45.0 <= nf <= 135.0:
+                            side_face_cnt += 1
+            total_active_acts = sum(all_act_kinds.values())
+            nod_ratio = all_act_kinds["nod"] / max(1, total_active_acts)
+            if nod_shot_cnt > len(shots) * 0.55 or (total_active_acts >= 12 and nod_ratio > 0.22):
+                fail(
+                    f"NOD_SPAM: `nod` appears in {nod_shot_cnt}/{len(shots)} shots ({int(100 * nod_ratio)}% of acts; zombie ref = 44% shots / ~12% acts)! "
+                    "FIX: stop spamming head bobbing up-and-down — vary physical acting (`sigh`, `headDrop`, `shrug`, `hipsHands`, `lookHands`, `lookUp`, `wipeBrow`, `armsCrossed`, `lean`, `point`, `doubleTake`)."
+                )
+            if total_face_cnt >= 10 and (side_face_cnt / total_face_cnt) > 0.68:
+                fail(
+                    f"SIDE_PROFILE_SPAM: {side_face_cnt}/{total_face_cnt} ({int(100 * side_face_cnt / total_face_cnt)}%) stationary actors face sideways (45..135 deg; zombie ref = 53%)! "
+                    "FIX: stage conversations diagonally in 3/4 depth (facing ±15..40 deg) instead of flat left-right lines."
+                )
+            if raw_cam_cnt < len(shots) * 0.5 and (not has_wide_shot or not has_close_shot):
+                fail(
+                    f"FLAT_CAMERA_RANGE: shot mix lacks depth contrast (has_wide={has_wide_shot}, has_closeup={has_close_shot}; zombie ref has 11 wide + 6 closeup!). "
+                    "FIX: mix establishing/wide/high_angle shots with punchy closeup/face_closeup/prop_closeup beats."
+                )
+            if total_active_acts >= 20 and len(all_act_kinds) < 10:
+                fail(
+                    f"ACT_MONOTONY: only {len(all_act_kinds)} distinct act kinds across {len(shots)} shots (zombie ref = 30!) — {all_act_kinds.most_common(6)}. "
+                    "FIX: diversify acting beyond nod/wave/bounce."
+                )
+
     return list(dict.fromkeys(fails)), list(dict.fromkeys(warns))
 
 

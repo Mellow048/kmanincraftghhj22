@@ -4101,13 +4101,14 @@ def fixture_reference_gate_remaster(tmp: Path) -> None:
         "- ring bell: holding mallet -> hears alarm -> windup shoulder -> swing forward -> clang on word -> guards turn -> bell keeps swaying.\n\n"
         "## 5. Burst Allowlist\n- shot 12: bell chime gold spark\n"
     )
-    rg_presets = ["three_quarter", "two_shot", "low_angle", "medium", "over_shoulder", "hero"]
+    rg_presets = ["three_quarter", "two_shot", "low_angle", "face_closeup", "over_shoulder", "wide"]
+    rg_pool = ["lookHands", "sigh", "hipsHands", "shrug", "patChest", "wipeBrow", "lookUp", "armsCrossed", "doubleTake", "headDrop", "point", "wave"]
     two_zone_shots = {
         f"{i:02d}": {
             "set": "cave-night" if i <= 6 else "village-dawn",
             "cam": {"shot": rg_presets[(i - 1) % len(rg_presets)], "subject": "hero", "fov": 46, "fovTo": 42, "azimuth": 0, "azimuthTo": 5},
             "figs": {"hero": {"walk": {"via": [[0, 0, 0], [1.2, 0, 0]], "start": 0, "speed": 0.08}}} if i % 2 == 0 else {"hero": {"at": [0, 0, 0], "facing": 0}},
-            "acts": {"hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": "nod", "f": 12, "n": 2}, {"kind": "reach", "f": 24, "len": 12}]},
+            "acts": {"hero": [{"kind": rg_pool[(i - 1) % len(rg_pool)], "f": 0, "len": 12}, {"kind": "reach", "f": 14, "len": 12}, {"kind": rg_pool[(i + 3) % len(rg_pool)], "f": 26, "len": 12}]},
             "raw": (
                 {"worldMarks": [{"at": [0, 2.2, 2], "text": "CLANG", "color": "#ffd84d", "from": 4}]} if i == 1
                 else {"shake": [{"f": 6, "len": 8, "amp": 0.04}]} if i == 12
@@ -4348,6 +4349,7 @@ def fixture_remaster_v5_anti_slop_and_tester(tmp: Path) -> None:
     )
     c_shots = {}
     presets = ["three_quarter", "two_shot", "low_angle", "over_shoulder", "medium", "two_shot", "face_closeup", "high_angle", "hero", "three_quarter", "medium", "two_shot"]
+    c_pool = ["sigh", "hipsHands", "shrug", "patChest", "wipeBrow", "lookUp", "armsCrossed", "doubleTake", "headDrop", "point", "wave", "lean"]
     for i in range(1, 13):
         sid = f"{i:02d}"
         raw = {}
@@ -4363,8 +4365,8 @@ def fixture_remaster_v5_anti_slop_and_tester(tmp: Path) -> None:
                 if (i % 2 == 0 and i != 6) else {"hero": {"at": [0, 0, 2], "facing": 0}, "baker": {"at": [1.5, 0, 2], "facing": 90}}
             ),
             "acts": {
-                "hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": "nod", "f": 14, "n": 2}, {"kind": "lookHands", "f": 44, "len": 16}],
-                "baker": [{"kind": "reach", "f": 4, "len": 12}, {"kind": "headShake", "f": 20}, {"kind": "nod", "f": 44, "len": 16, "n": 2}],
+                "hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": c_pool[(i - 1) % len(c_pool)], "f": 14, "len": 14}, {"kind": c_pool[(i + 2) % len(c_pool)], "f": 44, "len": 16}],
+                "baker": [{"kind": "reach", "f": 4, "len": 12}, {"kind": "headShake", "f": 20}, {"kind": c_pool[(i + 5) % len(c_pool)], "f": 44, "len": 16}],
             },
             "raw": raw,
         }
@@ -4654,7 +4656,7 @@ def fixture_v7_engine_and_calibration_fixes(tmp: Path) -> None:
         and "FLAT_WIDE_REPEAT" not in z_txt
         and "NO_EARNED_SILENCE" in z_txt
         and "SINGLE_BASE_ZONE" in z_txt
-        and (set(o_codes) - {"ACT_DEAD_TAIL_FREEZE", "SINGLE_ACTOR_REAR_ANGLE", "HELD_PROP_NOT_RENDERED", "EXCESSIVE_LOOK_CAM", "ACTOR_PHASING"}) == {"PLAN_MISSING"}
+        and (set(o_codes) - {"ACT_DEAD_TAIL_FREEZE", "SINGLE_ACTOR_REAR_ANGLE", "HELD_PROP_NOT_RENDERED", "EXCESSIVE_LOOK_CAM", "ACTOR_PHASING", "SIDE_PROFILE_SPAM"}) == {"PLAN_MISSING"}
         and any("VARIANT_HEAL_NO_CAUSE" in w for w in ow),
         f"z_fails={len(zf)} o_codes={o_codes} ow={ow}",
     )
@@ -5204,17 +5206,19 @@ def fixture_v9_skeleton_well_slop_regressions(tmp: Path) -> None:
             figs = {"hero": {"at": [0.5, 0, 2.5]}, "bones": {"at": [2.2, 0, 2.0]}}
             acts = {}
             raw = {}
+        _v9_pool = ["sigh", "hipsHands", "shrug", "patChest", "wipeBrow", "lookUp", "armsCrossed", "doubleTake", "headDrop", "point", "wave", "lean"]
         if not acts:
-            acts = {"hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": "nod", "f": 12, "n": 2}, {"kind": "reach", "f": 24, "len": 12}]}
+            acts = {"hero": [{"kind": _v9_pool[(i - 1) % len(_v9_pool)], "f": 0, "len": 12}, {"kind": _v9_pool[(i + 3) % len(_v9_pool)], "f": 12, "len": 12}, {"kind": "reach", "f": 24, "len": 12}]}
         else:
             acts = {k: list(v) for k, v in acts.items()}
             _first_k = next(iter(acts))
-            acts[_first_k].extend([{"kind": "lookHands", "f": 16, "len": 10}, {"kind": "nod", "f": 26, "n": 2}])
+            acts[_first_k].extend([{"kind": "lookHands", "f": 16, "len": 10}, {"kind": _v9_pool[i % len(_v9_pool)], "f": 26, "len": 12}])
         if i == 2:
             raw = {**raw, "shake": [{"f": 4, "len": 8, "amp": 0.04}]}
         elif i == 12:
             raw = {**raw, "worldMarks": [{"at": [0.5, 2.2, 2.5], "text": "DAWN", "color": "#ffd84d", "from": 4}]}
-        g_shots[sid] = {"set": sn, "cam": {"shot": g_presets[i - 1], "subject": "bones" if i in (1, 8) else "hero", "fov": 46, "fovTo": 42, "azimuth": 0, "azimuthTo": 5}, "figs": figs, "acts": acts, "raw": raw}
+        _v9_shot_nm = "high_angle" if i == 9 else g_presets[i - 1]
+        g_shots[sid] = {"set": sn, "cam": {"shot": _v9_shot_nm, "subject": "bones" if i in (1, 8) else "hero", "fov": 46, "fovTo": 42, "azimuth": 0, "azimuthTo": 5}, "figs": figs, "acts": acts, "raw": raw}
     (good / "anim" / "autokey.json").write_text(
         json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player"}, "bones": {"mob": "skeleton"}, "smith": {"mob": "villager"}, "z1": {"mob": "zombie"}}, "shots": g_shots}),
         encoding="utf-8",
@@ -5749,7 +5753,7 @@ def fixture_v13_shader_nametags_skin_phasing_and_look_cam(tmp: Path) -> None:
     sb = safecraft.ShotBuilder("in-this-town", cast={"hero": {"mob": "player"}, "friend": {"mob": "player"}})
     assert sb.cast["hero"]["skin"] == "wide/itt_red" and sb.cast["friend"]["skin"] == "wide/itt_girl"
     sign = safecraft.make_sign_board([4.5, 1.15, -0.92], standing=True)
-    assert sign["boxes"][0]["tex"] == "block/oak_planks" and sign["boxes"][1]["tex"] == "block/oak_log"
+    assert sign["boxes"][0]["tex"] == "block/oak_planks" and sign["boxes"][1]["tex"] == "block/spruce_planks"
     sb.add_shot("01", set_name="main", subject="face:hero", shot="face_closeup",
                 figs={"hero": {"at": [0, 0, 0], "facing": 0}},
                 acts={"hero": [{"kind": "nod", "f": 4, "len": 40}]})
@@ -5813,6 +5817,58 @@ def fixture_v13_shader_nametags_skin_phasing_and_look_cam(tmp: Path) -> None:
     _report("v13_reference_gate_catches_look_cam_pan_phase_and_mismatch", not miss, f"missing={miss}")
 
 
+def fixture_v14_anti_blandness_and_zombie_lighting(tmp: Path) -> None:
+    """Verify nod-spam removal, 3/4 two-shot bias, zombie-matched tester shading, and anti-blandness gates."""
+    import safecraft
+    import reference_gate
+
+    # 1. safecraft auto-life & keep-alive tail diversify instead of spamming `nod`
+    sb = safecraft.ShotBuilder("in-this-town", cast={"hero": {"mob": "player"}, "pal": {"mob": "player"}})
+    _v14_shots = ["two_shot", "three_quarter", "medium", "low_angle"]
+    for i in range(1, 5):
+        sb.add_shot(f"{i:02d}", set_name="main", subject="two:hero,pal", shot=_v14_shots[i - 1],
+                    figs={"hero": {"at": [-1.0, 0, 2.0], "facing": 0}, "pal": {"at": [1.0, 0, 2.0], "facing": 0}},
+                    acts={"hero": [{"kind": "shrug", "f": 4, "len": 12}]})
+    kinds = {a["kind"] for sp in sb.shots.values() for al in (sp.get("acts") or {}).values() for a in al if isinstance(a, dict)}
+    _report("v14_safecraft_no_nod_spam_autolife", "nod" not in kinds and len(kinds) >= 3, f"kinds={sorted(kinds)}")
+
+    # 2. Tester HTML uses warm lavender-bounce zombie lighting + 3/4 grpYaw two-shot bias
+    th_txt = (ROOT / "tools/tester/tester.html").read_text(encoding="utf-8")
+    ok_th = (
+        "hemiSky: '#e1ecff', hemiGround: '#b7a1c6', hemi: 1.35, sun: '#ffdfbb', sunI: 2.45" in th_txt
+        and "let grpYaw = 0;" in th_txt
+        and "const baseYaw = rs.isPoint ? 0 : isWorldSpace ? (rs.grpYaw || 0)" in th_txt
+        and "data:image/png;base64" not in th_txt
+    )
+    _report("v14_tester_zombie_lighting_and_3q_twoshot", ok_th, "")
+
+    # 3. cam_director shifts opposing two-shots off flat 90-deg side profile
+    cd_txt = (ROOT / "scripts/mcshort/cam_director.py").read_text(encoding="utf-8")
+    _report("v14_cam_director_3q_twoshot_bias", 'abs(S["fwd"][0]) > 0.85' in cd_txt, "")
+
+    # 4. Reference gate catches NOD_SPAM, SIDE_PROFILE_SPAM, FLAT_CAMERA_RANGE, ACT_MONOTONY
+    pdir = tmp / "v14_bland"
+    (pdir / "anim").mkdir(parents=True, exist_ok=True)
+    shots_map = {}
+    for i in range(1, 13):
+        shots_map[f"{i:02d}"] = {
+            "set": "main",
+            "cam": {"shot": "two_shot", "subject": "two:hero,pal", "fov": 45, "fovTo": 41, "azimuth": 14, "azimuthTo": 4},
+            "figs": {"hero": {"at": [-1, 0, 2], "facing": -90}, "pal": {"at": [1, 0, 2], "facing": 90}},
+            "acts": {"hero": [{"kind": "nod", "f": 4, "len": 40}], "pal": [{"kind": "wave", "f": 4, "len": 40}]},
+            "raw": {},
+        }
+    (pdir / "anim/autokey.json").write_text(json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player", "skin": "wide/itt_red"}, "pal": {"mob": "player", "skin": "wide/itt_girl"}}, "shots": shots_map}), encoding="utf-8")
+    (pdir / "anim/project.json").write_text(json.dumps({"frameworkVersion": 4, "topic": "in-this-town", "title": "Bland Test"}), encoding="utf-8")
+    (pdir / "anim/shots.json").write_text(json.dumps({"fps": 30, "shots": [{"id": f"{i:02d}", "a": (i - 1) * 60, "b": i * 60 - 1} for i in range(1, 13)]}), encoding="utf-8")
+    (pdir / "narration.md").write_text("\n".join(f"[{i:02d}] Line {i:02d} plays." for i in range(1, 13)) + "\n", encoding="utf-8")
+    fails, _ = reference_gate.check_reference_compliance(pdir, strict_flag=True, fw_ver=4)
+    ftxt = "\n".join(fails)
+    need = ["NOD_SPAM", "SIDE_PROFILE_SPAM", "FLAT_CAMERA_RANGE", "ACT_MONOTONY"]
+    miss = [k for k in need if k not in ftxt]
+    _report("v14_reference_gate_catches_blandness", not miss, f"missing={miss}")
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -5862,7 +5918,8 @@ def main() -> int:
                    fixture_last_pass_saboteur_fixes,
                    fixture_v11_continuous_motion_and_front_angles,
                    fixture_v12_hand_head_accessories_and_fullscreen,
-                   fixture_v13_shader_nametags_skin_phasing_and_look_cam):
+                   fixture_v13_shader_nametags_skin_phasing_and_look_cam,
+                   fixture_v14_anti_blandness_and_zombie_lighting):
             try:
                 fn(tmp)
             except Exception:

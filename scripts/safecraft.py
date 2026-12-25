@@ -66,7 +66,7 @@ def make_sign_board(at: tuple[float, float, float] | list[float], facing: float 
         {"size": [round(w, 3), round(h, 3), 0.08], "off": [0.0, round(0.0, 3), 0.0], "tex": "block/oak_planks"},
     ]
     if standing:
-        boxes.append({"size": [0.12, 0.72, 0.12], "off": [0.0, -0.72, -0.01], "tex": "block/oak_log"})
+        boxes.append({"size": [0.12, 0.72, 0.12], "off": [0.0, -0.72, -0.01], "tex": "block/spruce_planks"})
     keys = [{"f": 0, "at": [round(float(v), 3) for v in at], "facing": float(facing), "rot": [0, 0, 0]}]
     return make_block_prop(boxes, keys=keys, shadow=True, tags=list(tags))
 
@@ -146,8 +146,8 @@ def hold_item(actor: str, item: str, *, f: int = 0, to: int | None = None,
               prop_id: str | None = None) -> dict:
     """One-line bone-locked hand item spec for `add_shot(props=[hold_item(...)])`.
     Auto-syncs into `raw.held[actor]` so BOTH Tester HTML and Remotion lock it to the hand."""
-    safe_item = re.sub(r"[^a-z0-9_]", "_", str(item).strip().lower())
-    safe_actor = re.sub(r"[^a-z0-9_]", "_", str(actor).strip().lower())
+    safe_item = re.sub(r"[^a-z0-9]+", "-", str(item).strip().lower()).strip("-")
+    safe_actor = re.sub(r"[^a-z0-9]+", "-", str(actor).strip().lower()).strip("-")
     d: dict = {
         "id": prop_id or f"held-{safe_actor}-{safe_item}",
         "item": str(item).strip().lower(),
@@ -1474,7 +1474,7 @@ class ShotBuilder:
                     isinstance(ep, dict) and ep.get("heldBy") == h_actor and ep.get("item") == first_it
                     for ep in (props or [])
                 ):
-                    clean_props.append({"id": f"held-{h_actor}-{first_it}", "item": first_it, "heldBy": h_actor})
+                    clean_props.append({"id": f"held-{re.sub(r'[^a-z0-9]+', '-', h_actor.lower()).strip('-')}-{re.sub(r'[^a-z0-9]+', '-', first_it.lower()).strip('-')}", "item": first_it, "heldBy": h_actor})
         for p in (props or []):
             pd = dict(p)
             hold_f = pd.pop("_hold_f", 0)
@@ -1747,10 +1747,13 @@ class ShotBuilder:
                 if not _cur_acts:
                     acts.setdefault(_al_fid, [])
                     _al_f = 8 + (_al_i * 7) % 18
+                    _sid_num = sum(ord(ch) for ch in str(sid))
+                    _idle_pool = ("lookHands", "sigh", "hipsHands", "shrug", "patChest", "wipeBrow", "lookUp", "armsCrossed")
                     if _al_fid in _held_map_al:
-                        acts[_al_fid].append({"kind": "lookHands", "f": _al_f, "len": 16})
+                        acts[_al_fid].append({"kind": "lookHands" if (_sid_num + _al_i) % 2 == 0 else "patChest", "f": _al_f, "len": 16})
                     else:
-                        acts[_al_fid].append({"kind": "nod", "f": _al_f, "n": 1})
+                        _pick = _idle_pool[(_sid_num + _al_i * 3) % len(_idle_pool)]
+                        acts[_al_fid].append({"kind": _pick, "f": _al_f, "len": 18})
 
         # Guard 3: auto-adjust SoulFlames & Tethers lower when actors are sitting
         sitting = {fid for fid, lst in acts.items() if any(a.get("kind") in ("sit", "fallBack") for a in lst)}
@@ -2009,10 +2012,10 @@ class ShotBuilder:
                         _max_e = max(_max_e, float(_ws) + _wd / _wsp)
                 if _alst and _max_e < 56.0:
                     _ft = 48 + (_ak_idx * 4) % 10
-                    _tail_kind = "nod" if _ak_idx % 2 == 0 else "lookHands"
+                    _sid_num_t = sum(ord(ch) for ch in str(sid))
+                    _tail_pool = ("sigh", "lookHands", "hipsHands", "shrug", "patChest", "lookUp", "armsCrossed", "lean")
+                    _tail_kind = _tail_pool[(_sid_num_t + _ak_idx * 3) % len(_tail_pool)]
                     _tail_act = {"kind": _tail_kind, "f": _ft, "len": 22}
-                    if _tail_kind == "nod":
-                        _tail_act["n"] = 2
                     acts.setdefault(_ak_id, []).append(_tail_act)
         if acts:
             entry["acts"] = acts
