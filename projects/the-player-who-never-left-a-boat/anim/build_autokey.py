@@ -129,7 +129,10 @@ def main() -> None:
 
     add("05", "two_shot", 36, set_name="ice-canal-day", subject="two:dana,sheep",
         azimuth=-22, azimuth_to=18, elevation=10, elevation_to=18, fov=48, fov_to=40,
-        figs={"dana": walk_path([[-2.2, 0.0, 2.8], [-1.8, 0.0, 2.6]], start=0, speed=0.03, look="sam")},
+        figs={
+            "dana": {"at": [-2.0, 0.0, 2.8], "facing": -35.0, "look": "sam"},
+            "sheep": {"at": [0.4, 0.0, 3.4], "facing": -70.0},
+        },
         acts={"dana": [{"kind": "shrug", "f": 10, "len": 26}]})
 
     add("06", "closeup", 68, set_name="ice-canal-day", subject="sam",
@@ -142,11 +145,12 @@ def main() -> None:
     add("07", "high_angle", 52, set_name="flood-dock-night", cut=True, subject="two:sam,cole",
         azimuth=-26, azimuth_to=16, elevation=26, elevation_to=12, fov=54, fov_to=44,
         figs={
-            "sam": walk_path([[-2.2, 0.0, 2.2], [-1.2, 0.0, 2.0]], start=0, speed=0.05, look="cole"),
+            "sam": {"at": [-1.6, 0.0, 2.2], "facing": -35.0, "look": "cole"},
             "cole": {"at": [2.2, 0.0, 2.0], "facing": -145.0, "look": "sam"},
             "dana": {"at": [-3.2, 0.0, 3.0], "facing": 35.0, "look": "sam"},
             "sheep": {"at": [0.4, 0.0, 3.2], "facing": 20.0},
         },
+        acts={"sam": [{"kind": "nod", "f": 8, "len": 26}]},
         raw={"whip": [{"f": 0, "dir": 1, "dur": 7}]})
 
     add("08", "birds_eye", 36, set_name="flood-dock-night", subject="two:cole,dana",
@@ -181,8 +185,8 @@ def main() -> None:
     add("13", "high_angle", 64, set_name="ice-canal-day", cut=True, subject="two:sam,dana",
         azimuth=-26, azimuth_to=16, elevation=22, elevation_to=10, fov=56, fov_to=44,
         figs={
-            "sam": walk_path([[-2.4, 0.0, 2.2], [-1.0, 0.0, 2.0]], start=0, speed=0.06, look="dana"),
-            "dana": {"at": [1.8, 0.0, 2.6], "facing": -145.0, "look": "sam"},
+            "sam": {"at": [-1.6, 0.0, 2.2], "facing": -35.0, "look": "dana"},
+            "dana": {"at": [1.8, 0.0, 2.6], "facing": -35.0, "look": "sam"},
             "cole": {"at": [3.2, 0.0, 1.8], "facing": -140.0, "look": "sam"},
             "sheep": {"at": [0.4, 0.0, 3.2], "facing": 20.0},
         },
@@ -232,7 +236,10 @@ def main() -> None:
 
     add("20", "birds_eye", 66, set_name="lantern-harbor-day", subject="two:owner,dana",
         azimuth=-22, azimuth_to=18, elevation=38, elevation_to=16, fov=56, fov_to=44,
-        figs={"dana": walk_path([[-3.2, 0.0, 3.0], [-2.6, 0.0, 2.6]], start=0, speed=0.04, look="sam")},
+        figs={
+            "dana": walk_path([[-3.2, 0.0, 3.0], [-2.6, 0.0, 2.6]], start=0, speed=0.04, look="sam"),
+            "owner": {"at": [1.0, 0.0, 2.0], "facing": 120.0, "look": "sam"},
+        },
         acts={"dana": [{"kind": "thumbsUp", "f": 10, "len": 26}]})
 
     add("21", "two_shot", 50, set_name="lantern-harbor-day", subject="two:cole,sam",
@@ -254,8 +261,8 @@ def main() -> None:
             sub_shot("pull_back", "two:sam,owner", 28, "end", azimuth=16, azimuth_to=-20, elevation=18, elevation_to=32, fov=44, fov_to=56),
         ],
         figs={
-            "sam": walk_path([[-2.0, 0.0, 2.2], [-1.2, 0.0, 2.0]], start=0, speed=0.04, look="owner"),
-            "owner": {"at": [1.8, 0.0, 2.2], "facing": -145.0, "look": "sam"},
+            "sam": {"at": [-1.6, 0.0, 2.2], "facing": -35.0, "look": "owner"},
+            "owner": {"at": [1.8, 0.0, 2.2], "facing": -35.0, "look": "sam"},
             "cole": {"at": [3.2, 0.0, 1.8], "facing": -140.0, "look": "sam"},
         },
         acts={"sam": [{"kind": "wave", "f": 8, "len": 28}], "owner": [{"kind": "thumbsUp", "f": 12, "len": 28}]},
