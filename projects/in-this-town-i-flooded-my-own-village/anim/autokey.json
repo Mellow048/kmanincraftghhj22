@@ -1037,7 +1037,33 @@
        "item": "poppy"
       }
      ]
-    }
+    },
+    "subShots": [
+     {
+      "preset": "wide",
+      "subject": "leo",
+      "f0": 0,
+      "f1": 30,
+      "azimuth": -22,
+      "azimuthTo": 14,
+      "elevation": 14,
+      "elevationTo": 20,
+      "fov": 48,
+      "fovTo": 40
+     },
+     {
+      "preset": "birds_eye",
+      "subject": "leo",
+      "f0": 30,
+      "f1": "end",
+      "azimuth": 22,
+      "azimuthTo": -16,
+      "elevation": 36,
+      "elevationTo": 16,
+      "fov": 42,
+      "fovTo": 36
+     }
+    ]
    },
    "compose": {
     "see": [
@@ -1168,6 +1194,32 @@
     "tags": [
      "exit:golem@0-18",
      "exit:creeper1@0-18"
+    ],
+    "subShots": [
+     {
+      "preset": "two_shot",
+      "subject": "leo",
+      "f0": 0,
+      "f1": 27,
+      "azimuth": -22,
+      "azimuthTo": 14,
+      "elevation": 14,
+      "elevationTo": 20,
+      "fov": 48,
+      "fovTo": 40
+     },
+     {
+      "preset": "low_angle",
+      "subject": "leo",
+      "f0": 27,
+      "f1": "end",
+      "azimuth": 22,
+      "azimuthTo": -16,
+      "elevation": 4,
+      "elevationTo": 16,
+      "fov": 42,
+      "fovTo": 36
+     }
     ]
    },
    "compose": {
@@ -1297,6 +1349,32 @@
       "len": 8,
       "dir": "h",
       "amt": 1.0
+     }
+    ],
+    "subShots": [
+     {
+      "preset": "whip_pan",
+      "subject": "leo",
+      "f0": 0,
+      "f1": 25,
+      "azimuth": -22,
+      "azimuthTo": 14,
+      "elevation": 14,
+      "elevationTo": 20,
+      "fov": 48,
+      "fovTo": 40
+     },
+     {
+      "preset": "birds_eye",
+      "subject": "leo",
+      "f0": 25,
+      "f1": "end",
+      "azimuth": 22,
+      "azimuthTo": -16,
+      "elevation": 36,
+      "elevationTo": 16,
+      "fov": 42,
+      "fovTo": 36
      }
     ]
    },
@@ -1822,7 +1900,33 @@
        "item": "water_bucket"
       }
      ]
-    }
+    },
+    "subShots": [
+     {
+      "preset": "two_shot",
+      "subject": "leo",
+      "f0": 0,
+      "f1": 25,
+      "azimuth": -22,
+      "azimuthTo": 14,
+      "elevation": 14,
+      "elevationTo": 20,
+      "fov": 48,
+      "fovTo": 40
+     },
+     {
+      "preset": "birds_eye",
+      "subject": "leo",
+      "f0": 25,
+      "f1": "end",
+      "azimuth": 22,
+      "azimuthTo": -16,
+      "elevation": 36,
+      "elevationTo": 16,
+      "fov": 42,
+      "fovTo": 36
+     }
+    ]
    },
    "compose": {
     "see": [
@@ -1974,6 +2078,32 @@
      "exit:mayor@0-18",
      "exit:leo@0-18",
      "exit:farmer@0-18"
+    ],
+    "subShots": [
+     {
+      "preset": "quote_punch",
+      "subject": "leo",
+      "f0": 0,
+      "f1": 24,
+      "azimuth": -22,
+      "azimuthTo": 14,
+      "elevation": 14,
+      "elevationTo": 20,
+      "fov": 48,
+      "fovTo": 40
+     },
+     {
+      "preset": "low_angle",
+      "subject": "leo",
+      "f0": 24,
+      "f1": "end",
+      "azimuth": 22,
+      "azimuthTo": -16,
+      "elevation": 4,
+      "elevationTo": 16,
+      "fov": 42,
+      "fovTo": 36
+     }
     ]
    },
    "compose": {
@@ -2408,6 +2538,32 @@
      "exit:creeper1@0-18",
      "exit:creeper2@0-18",
      "exit:creeper3@0-18"
+    ],
+    "subShots": [
+     {
+      "preset": "two_shot",
+      "subject": "leo",
+      "f0": 0,
+      "f1": 22,
+      "azimuth": -22,
+      "azimuthTo": 14,
+      "elevation": 14,
+      "elevationTo": 20,
+      "fov": 48,
+      "fovTo": 40
+     },
+     {
+      "preset": "birds_eye",
+      "subject": "leo",
+      "f0": 22,
+      "f1": "end",
+      "azimuth": 22,
+      "azimuthTo": -16,
+      "elevation": 36,
+      "elevationTo": 16,
+      "fov": 42,
+      "fovTo": 36
+     }
     ]
    },
    "compose": {
@@ -3918,6 +4074,32 @@
      "exit:farmer@0-18",
      "airborne:creeper1@0-end",
      "airborne:creeper2@0-end"
+    ],
+    "subShots": [
+     {
+      "preset": "crane_dive",
+      "subject": "leo",
+      "f0": 0,
+      "f1": 28,
+      "azimuth": -22,
+      "azimuthTo": 14,
+      "elevation": 14,
+      "elevationTo": 20,
+      "fov": 48,
+      "fovTo": 40
+     },
+     {
+      "preset": "low_angle",
+      "subject": "leo",
+      "f0": 28,
+      "f1": "end",
+      "azimuth": 22,
+      "azimuthTo": -16,
+      "elevation": 4,
+      "elevationTo": 16,
+      "fov": 42,
+      "fovTo": 36
+     }
     ]
    },
    "compose": {
@@ -4275,6 +4457,32 @@
       "color": "#93c5fd",
       "scale": 0.85,
       "from": 4
+     }
+    ],
+    "subShots": [
+     {
+      "preset": "quote_punch",
+      "subject": "leo",
+      "f0": 0,
+      "f1": 24,
+      "azimuth": -22,
+      "azimuthTo": 14,
+      "elevation": 14,
+      "elevationTo": 20,
+      "fov": 48,
+      "fovTo": 40
+     },
+     {
+      "preset": "birds_eye",
+      "subject": "leo",
+      "f0": 24,
+      "f1": "end",
+      "azimuth": 22,
+      "azimuthTo": -16,
+      "elevation": 36,
+      "elevationTo": 16,
+      "fov": 42,
+      "fovTo": 36
      }
     ]
    },
@@ -5158,6 +5366,32 @@
      "exit:mom@0-end",
      "exit:mayor@0-end",
      "exit:farmer@0-end"
+    ],
+    "subShots": [
+     {
+      "preset": "face_closeup",
+      "subject": "leo",
+      "f0": 0,
+      "f1": 37,
+      "azimuth": -22,
+      "azimuthTo": 14,
+      "elevation": 14,
+      "elevationTo": 20,
+      "fov": 48,
+      "fovTo": 40
+     },
+     {
+      "preset": "low_angle",
+      "subject": "leo",
+      "f0": 37,
+      "f1": "end",
+      "azimuth": 22,
+      "azimuthTo": -16,
+      "elevation": 4,
+      "elevationTo": 16,
+      "fov": 42,
+      "fovTo": 36
+     }
     ]
    },
    "compose": {

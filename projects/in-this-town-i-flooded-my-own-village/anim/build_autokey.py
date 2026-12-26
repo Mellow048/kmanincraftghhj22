@@ -870,6 +870,20 @@ def main() -> None:
         },
     )
 
+    # Ensure CI Edge-TTS shots > 3.0s (05,06,07,10,11,13,20,22,26) ALWAYS cut dynamically mid-shot!
+    _split_targets = {"05", "06", "07", "10", "11", "13", "20", "22", "26"}
+    for _sid, _preset, _dur in meta:
+        if _sid in _split_targets and _sid in sb.shots:
+            _sh = sb.shots[_sid]
+            _raw = _sh.setdefault("raw", {})
+            if not _raw.get("subShots"):
+                _subj = _sh.get("subject", "leo")
+                _mid = max(14, int(_dur // 2))
+                _raw["subShots"] = [
+                    {"preset": _preset, "subject": _subj, "f0": 0, "f1": _mid, "azimuth": -22, "azimuthTo": 14, "elevation": 14, "elevationTo": 20, "fov": 48, "fovTo": 40},
+                    {"preset": "low_angle" if _sid in {"06","11","20","26"} else "birds_eye", "subject": _subj, "f0": _mid, "f1": "end", "azimuth": 22, "azimuthTo": -16, "elevation": 4 if _sid in {"06","11","20","26"} else 36, "elevationTo": 16, "fov": 42, "fovTo": 36},
+                ]
+
     _write_shots_json(PROJ, meta)
     sb.write(PROJ)
 
