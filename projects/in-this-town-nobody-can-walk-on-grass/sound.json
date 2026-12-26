@@ -1,0 +1,28 @@
+{
+  "film": "in-this-town-nobody-can-walk-on-grass",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -13,
+    "sections": [
+      { "from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0 },
+      { "from": "07", "mood": "tense", "gain": 0.9 },
+      { "from": "16", "mood": "none" },
+      { "from": "18", "mood": "hope", "track": "assets/music/InThisTownMusic.aac", "gain": 0.8 },
+      { "from": "19", "mood": "curious", "gain": -0.3 },
+      { "from": "23", "mood": "hope", "track": "assets/music/InThisTownMusic.aac", "gain": 1.0 }
+    ]
+  },
+  "beds": [
+    { "from": "01", "to": "06", "bed": "village", "gain": -25 },
+    { "from": "07", "to": "15", "bed": "night", "gain": -24 },
+    { "from": "16", "to": "26", "bed": "village", "gain": -25 }
+  ],
+  "sfx": [
+    { "cue": "03", "sfx": "pop", "word": "fine" },
+    { "cue": "08", "sfx": "whoosh", "word": "slipped" },
+    { "cue": "10", "sfx": "crack", "word": "bounced" },
+    { "cue": "16", "sfx": "place", "word": "landed" },
+    { "cue": "18", "sfx": "pop", "word": "grinned" },
+    { "cue": "23", "sfx": "sparkle", "word": "burst" }
+  ]
+}

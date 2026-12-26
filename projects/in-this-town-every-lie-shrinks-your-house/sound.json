@@ -1,0 +1,28 @@
+{
+  "film": "in-this-town-every-lie-shrinks-your-house",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -13,
+    "sections": [
+      { "from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0 },
+      { "from": "07", "mood": "tense", "gain": 0.9 },
+      { "from": "13", "mood": "curious", "gain": -0.3 },
+      { "from": "16", "mood": "none" },
+      { "from": "19", "mood": "hope", "track": "assets/music/InThisTownMusic.aac", "gain": 0.8 }
+    ]
+  },
+  "beds": [
+    { "from": "01", "to": "06", "bed": "village", "gain": -25 },
+    { "from": "07", "to": "12", "bed": "night", "gain": -24 },
+    { "from": "13", "to": "24", "bed": "village", "gain": -25 }
+  ],
+  "sfx": [
+    { "cue": "02", "sfx": "pop", "word": "lies" },
+    { "cue": "04", "sfx": "crack", "word": "crunched" },
+    { "cue": "10", "sfx": "bell", "word": "bell" },
+    { "cue": "11", "sfx": "coins", "word": "dropped" },
+    { "cue": "14", "sfx": "hit", "word": "slammed" },
+    { "cue": "17", "sfx": "pop", "word": "shouted" },
+    { "cue": "19", "sfx": "sparkle", "word": "snapped" }
+  ]
+}

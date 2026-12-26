@@ -1,0 +1,5159 @@
+{
+ "frameworkVersion": 4,
+ "continuous": true,
+ "maxCuts": 3,
+ "shader": "server-shaders",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.6,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat",
+  "autoColor": true
+ },
+ "cast": {
+  "ben": {
+   "mob": "player",
+   "skin": "wide/itt_red",
+   "h": 1.8,
+   "tag": "Ben"
+  },
+  "tessa": {
+   "mob": "player",
+   "skin": "wide/itt_girl",
+   "h": 1.8,
+   "tag": "Tessa"
+  },
+  "bruno": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "armorer",
+   "h": 1.95
+  },
+  "golem": {
+   "mob": "iron_golem",
+   "h": 2.7
+  },
+  "wolf": {
+   "mob": "wolf",
+   "h": 0.85
+  },
+  "c1": {
+   "mob": "chicken",
+   "h": 0.7
+  },
+  "c2": {
+   "mob": "chicken",
+   "h": 0.7
+  },
+  "c3": {
+   "mob": "chicken",
+   "h": 0.7
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "chicken-bazaar-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:ben,bruno",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "crane_dive",
+      "subject": "two:ben,bruno",
+      "start": 0,
+      "azimuth": -24,
+      "elevation": 54,
+      "fov": 56,
+      "end": 30,
+      "azimuthTo": 14,
+      "elevationTo": 13,
+      "fovTo": 46,
+      "move": "cut",
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:ben,bruno",
+      "start": 30,
+      "azimuth": 16,
+      "elevation": 9,
+      "fov": 48,
+      "end": "end",
+      "azimuthTo": -14,
+      "fovTo": 40,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "ben": {
+     "walk": {
+      "via": [
+       [
+        -2.4,
+        0.0,
+        2.2
+       ],
+       [
+        -1.6,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -90.0,
+     "look": "bruno",
+     "at": [
+      -2.4,
+      0.0,
+      2.2
+     ]
+    },
+    "bruno": {
+     "at": [
+      2.2,
+      0.0,
+      2.0
+     ],
+     "facing": 87.5,
+     "look": "ben"
+    },
+    "tessa": {
+     "at": [
+      -3.0,
+      0.0,
+      3.2
+     ],
+     "facing": -103.0,
+     "look": "bruno"
+    },
+    "c1": {
+     "at": [
+      0.2,
+      0.0,
+      1.4
+     ],
+     "facing": 15.0
+    },
+    "c2": {
+     "at": [
+      0.8,
+      0.0,
+      3.2
+     ],
+     "facing": -20.0
+    },
+    "c3": {
+     "at": [
+      -0.4,
+      0.0,
+      3.4
+     ],
+     "facing": 25.0
+    }
+   },
+   "props": [
+    {
+     "id": "held-ben-emerald",
+     "item": "emerald",
+     "heldBy": "ben"
+    },
+    {
+     "id": "held-bruno-iron-sword",
+     "item": "iron_sword",
+     "heldBy": "bruno"
+    }
+   ],
+   "acts": {
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "shrug",
+      "f": 14,
+      "len": 26
+     },
+     {
+      "kind": "patChest",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "c1": [
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "wipeBrow",
+      "f": 18,
+      "len": 18
+     }
+    ],
+    "c3": [
+     {
+      "kind": "lookHands",
+      "f": 25,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "12 CHICKENS",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "held": {
+     "ben": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ],
+     "bruno": [
+      {
+       "f": 0,
+       "item": "iron_sword"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ben",
+      "f": [
+       0,
+       30
+      ]
+     },
+     {
+      "id": "bruno",
+      "f": [
+       0,
+       30
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "ben",
+    "bruno"
+   ],
+   "fit": false
+  },
+  "02": {
+   "set": "chicken-bazaar-day",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:ben,c1",
+    "headroom": 0.28,
+    "azimuth": 24,
+    "azimuthTo": -20,
+    "elevation": 42,
+    "elevationTo": 16,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "c1": {
+     "walk": {
+      "via": [
+       [
+        0.2,
+        0.0,
+        1.4
+       ],
+       [
+        0.6,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": -45.0,
+     "at": [
+      0.2,
+      0.0,
+      1.4
+     ]
+    },
+    "ben": {
+     "at": [
+      -1.6,
+      0.0,
+      2.2
+     ]
+    },
+    "bruno": {
+     "at": [
+      2.2,
+      0.0,
+      2.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.0,
+      0.0,
+      3.2
+     ]
+    },
+    "c2": {
+     "at": [
+      0.8,
+      0.0,
+      3.2
+     ]
+    },
+    "c3": {
+     "at": [
+      -0.4,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "acts": {
+    "bruno": [
+     {
+      "kind": "point",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "sigh",
+      "f": 56,
+      "len": 22
+     }
+    ],
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "lookUp",
+      "f": 18,
+      "len": 18
+     }
+    ],
+    "c3": [
+     {
+      "kind": "sigh",
+      "f": 25,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "12 CHICKENS",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "tags": [
+     "exit:c1@0-18",
+     "exit:ben@0-18",
+     "exit:bruno@0-18",
+     "exit:tessa@0-18",
+     "exit:c2@0-18",
+     "exit:c3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ben",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "c1",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "ben",
+    "c1"
+   ]
+  },
+  "03": {
+   "set": "chicken-bazaar-day",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "two:bruno,ben",
+    "headroom": 0.19,
+    "azimuth": -26,
+    "azimuthTo": 14,
+    "elevation": 2,
+    "elevationTo": 14,
+    "fov": 48,
+    "fovTo": 39,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "ben": {
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        2.2
+       ],
+       [
+        -0.8,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -104.0,
+     "look": "bruno",
+     "at": [
+      -1.6,
+      0.0,
+      2.2
+     ]
+    },
+    "c1": {
+     "at": [
+      0.6,
+      0.0,
+      1.8
+     ]
+    },
+    "bruno": {
+     "at": [
+      2.2,
+      0.0,
+      2.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.0,
+      0.0,
+      3.2
+     ]
+    },
+    "c2": {
+     "at": [
+      0.8,
+      0.0,
+      3.2
+     ]
+    },
+    "c3": {
+     "at": [
+      -0.4,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-bruno-iron-sword",
+     "item": "iron_sword",
+     "heldBy": "bruno"
+    }
+   ],
+   "acts": {
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 8,
+      "len": 16
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "c1": [
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "patChest",
+      "f": 22,
+      "len": 16
+     },
+     {
+      "kind": "lookHands",
+      "f": 56,
+      "len": 22
+     }
+    ],
+    "c2": [
+     {
+      "kind": "armsCrossed",
+      "f": 18,
+      "len": 18
+     }
+    ],
+    "c3": [
+     {
+      "kind": "hipsHands",
+      "f": 25,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "12 CHICKENS",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "bursts": [
+     {
+      "f": 14,
+      "kind": "sparkle",
+      "at": [
+       -0.4,
+       1.2,
+       2.0
+      ],
+      "n": 14,
+      "colors": [
+       "#2ECC71"
+      ]
+     }
+    ],
+    "held": {
+     "bruno": [
+      {
+       "f": 0,
+       "item": "iron_sword"
+      }
+     ]
+    },
+    "tags": [
+     "exit:ben@0-18",
+     "exit:c1@0-18",
+     "exit:bruno@0-18",
+     "exit:tessa@0-18",
+     "exit:c2@0-18",
+     "exit:c3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "bruno",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "ben",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "bruno",
+    "ben"
+   ]
+  },
+  "04": {
+   "set": "chicken-bazaar-day",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "ben",
+    "headroom": 0.19,
+    "azimuth": 26,
+    "azimuthTo": -8,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "ben": {
+     "at": [
+      -0.8,
+      0.0,
+      2.0
+     ],
+     "look": "bruno"
+    },
+    "c1": {
+     "at": [
+      0.6,
+      0.0,
+      1.8
+     ]
+    },
+    "bruno": {
+     "at": [
+      2.2,
+      0.0,
+      2.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.0,
+      0.0,
+      3.2
+     ]
+    },
+    "c2": {
+     "at": [
+      0.8,
+      0.0,
+      3.2
+     ]
+    },
+    "c3": {
+     "at": [
+      -0.4,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "acts": {
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "doubleTake",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "c1": [
+     {
+      "kind": "armsCrossed",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "hipsHands",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "hipsHands",
+      "f": 56,
+      "len": 22
+     }
+    ],
+    "c2": [
+     {
+      "kind": "lookHands",
+      "f": 18,
+      "len": 18
+     }
+    ],
+    "c3": [
+     {
+      "kind": "shrug",
+      "f": 25,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -0.8,
+       2.55,
+       2.0
+      ],
+      "text": "12 BIRDS?!",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 6
+     }
+    ],
+    "tags": [
+     "exit:ben@0-18",
+     "exit:c1@0-18",
+     "exit:bruno@0-18",
+     "exit:tessa@0-18",
+     "exit:c2@0-18",
+     "exit:c3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ben",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "ben"
+   ]
+  },
+  "05": {
+   "set": "chicken-bazaar-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:bruno,ben",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 10,
+    "elevationTo": 18,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "bruno": {
+     "walk": {
+      "via": [
+       [
+        2.2,
+        0.0,
+        2.0
+       ],
+       [
+        1.6,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": 71.6,
+     "look": "ben",
+     "at": [
+      2.2,
+      0.0,
+      2.0
+     ]
+    },
+    "ben": {
+     "at": [
+      -0.8,
+      0.0,
+      2.0
+     ]
+    },
+    "c1": {
+     "at": [
+      0.6,
+      0.0,
+      1.8
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.0,
+      0.0,
+      3.2
+     ]
+    },
+    "c2": {
+     "at": [
+      0.8,
+      0.0,
+      3.2
+     ]
+    },
+    "c3": {
+     "at": [
+      -0.4,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "acts": {
+    "bruno": [
+     {
+      "kind": "shrug",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "lookUp",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "c1": [
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "sigh",
+      "f": 18,
+      "len": 18
+     }
+    ],
+    "c3": [
+     {
+      "kind": "patChest",
+      "f": 25,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:bruno@0-18",
+     "exit:ben@0-18",
+     "exit:c1@0-18",
+     "exit:tessa@0-18",
+     "exit:c2@0-18",
+     "exit:c3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "bruno",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "ben",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "bruno",
+    "ben"
+   ]
+  },
+  "06": {
+   "set": "chicken-bazaar-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": "two:tessa,c2",
+    "headroom": 0.19,
+    "azimuth": 20,
+    "azimuthTo": -14,
+    "elevation": 8,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "tessa": {
+     "walk": {
+      "via": [
+       [
+        -3.0,
+        0.0,
+        3.2
+       ],
+       [
+        -2.0,
+        0.0,
+        3.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -101.3,
+     "look": "bruno",
+     "at": [
+      -3.0,
+      0.0,
+      3.2
+     ]
+    },
+    "bruno": {
+     "at": [
+      1.6,
+      0.0,
+      2.2
+     ]
+    },
+    "ben": {
+     "at": [
+      -0.8,
+      0.0,
+      2.0
+     ]
+    },
+    "c1": {
+     "at": [
+      0.6,
+      0.0,
+      1.8
+     ]
+    },
+    "c2": {
+     "at": [
+      0.8,
+      0.0,
+      3.2
+     ]
+    },
+    "c3": {
+     "at": [
+      -0.4,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-tessa-bread",
+     "item": "bread",
+     "heldBy": "tessa"
+    }
+   ],
+   "acts": {
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "sigh",
+      "f": 15,
+      "len": 18
+     },
+     {
+      "kind": "lookHands",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "armsCrossed",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "hipsHands",
+      "f": 18,
+      "len": 18
+     }
+    ],
+    "c3": [
+     {
+      "kind": "wipeBrow",
+      "f": 25,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "tessa": [
+      {
+       "f": 0,
+       "item": "bread"
+      }
+     ]
+    },
+    "tags": [
+     "exit:tessa@0-18",
+     "exit:bruno@0-18",
+     "exit:ben@0-18",
+     "exit:c1@0-18",
+     "exit:c2@0-18",
+     "exit:c3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "tessa",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "c2",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "tessa",
+    "c2"
+   ]
+  },
+  "07": {
+   "set": "coop-yard-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:wolf,c1",
+    "headroom": 0.19,
+    "azimuth": -26,
+    "azimuthTo": 16,
+    "elevation": 26,
+    "elevationTo": 12,
+    "fov": 54,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "wolf": {
+     "walk": {
+      "via": [
+       [
+        -3.4,
+        0.0,
+        1.8
+       ],
+       [
+        -1.6,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": -90.0,
+     "look": "c1",
+     "at": [
+      -3.4,
+      0.0,
+      1.8
+     ]
+    },
+    "bruno": {
+     "at": [
+      2.4,
+      0.0,
+      2.0
+     ],
+     "facing": -145.0,
+     "look": "wolf"
+    },
+    "golem": {
+     "at": [
+      3.6,
+      0.0,
+      3.0
+     ],
+     "facing": -140.0,
+     "look": "wolf"
+    },
+    "c1": {
+     "at": [
+      0.2,
+      0.0,
+      1.8
+     ],
+     "facing": -145.0
+    },
+    "c2": {
+     "at": [
+      1.0,
+      0.0,
+      3.2
+     ],
+     "facing": -145.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "bruno": [
+     {
+      "kind": "hipsHands",
+      "f": 15,
+      "len": 18
+     },
+     {
+      "kind": "hipsHands",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "golem": [
+     {
+      "kind": "wipeBrow",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 56,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "lookHands",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "shrug",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 7
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "wolf"
+     },
+     {
+      "id": "c1"
+     }
+    ]
+   },
+   "frame": [
+    "wolf",
+    "c1"
+   ]
+  },
+  "08": {
+   "set": "coop-yard-night",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:bruno,wolf",
+    "headroom": 0.28,
+    "azimuth": 22,
+    "azimuthTo": -18,
+    "elevation": 38,
+    "elevationTo": 16,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "bruno": {
+     "walk": {
+      "via": [
+       [
+        2.4,
+        0.0,
+        2.0
+       ],
+       [
+        1.8,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 56.3,
+     "look": "wolf",
+     "at": [
+      2.4,
+      0.0,
+      2.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      1.8
+     ]
+    },
+    "golem": {
+     "at": [
+      3.6,
+      0.0,
+      3.0
+     ]
+    },
+    "c1": {
+     "at": [
+      0.2,
+      0.0,
+      1.8
+     ]
+    },
+    "c2": {
+     "at": [
+      1.0,
+      0.0,
+      3.2
+     ]
+    }
+   },
+   "acts": {
+    "bruno": [
+     {
+      "kind": "doubleTake",
+      "f": 6,
+      "len": 22
+     },
+     {
+      "kind": "sigh",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "shrug",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "lookUp",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 56,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "sigh",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "patChest",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:bruno@0-18",
+     "exit:wolf@0-18",
+     "exit:golem@0-18",
+     "exit:c1@0-18",
+     "exit:c2@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "bruno",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "wolf",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "bruno",
+    "wolf"
+   ]
+  },
+  "09": {
+   "set": "coop-yard-night",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "bruno",
+    "headroom": 0.19,
+    "azimuth": 24,
+    "azimuthTo": -8,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "bruno": {
+     "at": [
+      1.8,
+      0.0,
+      2.4
+     ],
+     "look": "wolf"
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      1.8
+     ]
+    },
+    "golem": {
+     "at": [
+      3.6,
+      0.0,
+      3.0
+     ]
+    },
+    "c1": {
+     "at": [
+      0.2,
+      0.0,
+      1.8
+     ]
+    },
+    "c2": {
+     "at": [
+      1.0,
+      0.0,
+      3.2
+     ]
+    }
+   },
+   "acts": {
+    "bruno": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 26
+     },
+     {
+      "kind": "lookHands",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "patChest",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "lean",
+      "f": 56,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "wipeBrow",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.8,
+       2.55,
+       2.4
+      ],
+      "text": "MY COINS!",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "tags": [
+     "exit:bruno@0-18",
+     "exit:wolf@0-18",
+     "exit:golem@0-18",
+     "exit:c1@0-18",
+     "exit:c2@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "bruno",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "bruno"
+   ]
+  },
+  "10": {
+   "set": "coop-yard-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:golem,wolf",
+    "headroom": 0.28,
+    "azimuth": -20,
+    "azimuthTo": 18,
+    "elevation": 10,
+    "elevationTo": 16,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        3.6,
+        0.0,
+        3.0
+       ],
+       [
+        2.4,
+        0.0,
+        0.4
+       ],
+       [
+        0.2,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": 65.6,
+     "look": "wolf",
+     "at": [
+      3.6,
+      0.0,
+      3.0
+     ]
+    },
+    "wolf": {
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        1.8
+       ],
+       [
+        -3.8,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 12,
+      "speed": 0.1
+     },
+     "facing": 95.2,
+     "gait": "run",
+     "at": [
+      -1.6,
+      0.0,
+      1.8
+     ]
+    },
+    "bruno": {
+     "at": [
+      1.8,
+      0.0,
+      2.4
+     ]
+    },
+    "c1": {
+     "at": [
+      0.2,
+      0.0,
+      1.8
+     ]
+    },
+    "c2": {
+     "at": [
+      1.0,
+      0.0,
+      3.2
+     ]
+    }
+   },
+   "acts": {
+    "bruno": [
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "lean",
+      "f": 56,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "wipeBrow",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:golem@0-18",
+     "exit:wolf@0-18",
+     "exit:bruno@0-18",
+     "exit:c1@0-18",
+     "exit:c2@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "wolf",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "golem",
+    "wolf"
+   ]
+  },
+  "11": {
+   "set": "coop-yard-night",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "two:c1,bruno",
+    "headroom": 0.19,
+    "azimuth": -24,
+    "azimuthTo": 18,
+    "elevation": 2,
+    "elevationTo": 16,
+    "fov": 54,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "c1": {
+     "walk": {
+      "via": [
+       [
+        0.2,
+        0.0,
+        1.8
+       ],
+       [
+        -2.2,
+        0.0,
+        3.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": 59.7,
+     "gait": "run",
+     "at": [
+      0.2,
+      0.0,
+      1.8
+     ]
+    },
+    "c2": {
+     "walk": {
+      "via": [
+       [
+        1.0,
+        0.0,
+        3.2
+       ],
+       [
+        3.2,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": -79.7,
+     "gait": "run",
+     "at": [
+      1.0,
+      0.0,
+      3.2
+     ]
+    },
+    "golem": {
+     "at": [
+      0.2,
+      0.0,
+      1.4
+     ]
+    },
+    "wolf": {
+     "at": [
+      -3.8,
+      0.0,
+      1.6
+     ]
+    },
+    "bruno": {
+     "at": [
+      1.8,
+      0.0,
+      2.4
+     ]
+    }
+   },
+   "acts": {
+    "golem": [
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "sigh",
+      "f": 56,
+      "len": 22
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "lookUp",
+      "f": 18,
+      "len": 18
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 54,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 10,
+      "kind": "dust",
+      "at": [
+       0.4,
+       0.6,
+       2.2
+      ],
+      "n": 20,
+      "colors": [
+       "#FFFFFF"
+      ]
+     }
+    ],
+    "tags": [
+     "exit:c1@0-18",
+     "exit:c2@0-18",
+     "exit:golem@0-18",
+     "exit:wolf@0-18",
+     "exit:bruno@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "c1",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "bruno",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "c1",
+    "bruno"
+   ]
+  },
+  "12": {
+   "set": "coop-yard-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "bruno",
+    "headroom": 0.28,
+    "azimuth": 20,
+    "azimuthTo": -16,
+    "elevation": 10,
+    "elevationTo": 16,
+    "fov": 46,
+    "fovTo": 38,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "bruno": {
+     "at": [
+      1.8,
+      0.0,
+      2.4
+     ]
+    },
+    "c1": {
+     "at": [
+      -2.2,
+      0.0,
+      3.2
+     ]
+    },
+    "c2": {
+     "at": [
+      3.2,
+      0.0,
+      3.6
+     ]
+    },
+    "golem": {
+     "at": [
+      0.2,
+      0.0,
+      1.4
+     ]
+    },
+    "wolf": {
+     "at": [
+      -3.8,
+      0.0,
+      1.6
+     ]
+    }
+   },
+   "acts": {
+    "bruno": [
+     {
+      "kind": "headDrop",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "shrug",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "sigh",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "patChest",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "patChest",
+      "f": 50,
+      "len": 22
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "armsCrossed",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:bruno@0-18",
+     "exit:c1@0-18",
+     "exit:c2@0-18",
+     "exit:golem@0-18",
+     "exit:wolf@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "bruno",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "bruno"
+   ]
+  },
+  "13": {
+   "set": "hay-feast-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:ben,c1",
+    "headroom": 0.19,
+    "azimuth": -26,
+    "azimuthTo": 16,
+    "elevation": 26,
+    "elevationTo": 12,
+    "fov": 56,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "ben": {
+     "walk": {
+      "via": [
+       [
+        -2.4,
+        0.0,
+        2.2
+       ],
+       [
+        -1.0,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": -98.1,
+     "look": "bruno",
+     "at": [
+      -2.4,
+      0.0,
+      2.2
+     ]
+    },
+    "bruno": {
+     "at": [
+      2.2,
+      0.0,
+      2.0
+     ],
+     "facing": 87.5,
+     "look": "ben"
+    },
+    "tessa": {
+     "at": [
+      -3.2,
+      0.0,
+      3.0
+     ],
+     "facing": -135.0,
+     "look": "ben"
+    },
+    "golem": {
+     "at": [
+      3.4,
+      0.0,
+      2.8
+     ],
+     "facing": -140.0,
+     "look": "ben"
+    },
+    "c1": {
+     "at": [
+      0.4,
+      0.0,
+      3.0
+     ],
+     "facing": -140.0
+    },
+    "c2": {
+     "at": [
+      -0.2,
+      0.0,
+      3.4
+     ],
+     "facing": 20.0
+    },
+    "c3": {
+     "at": [
+      1.0,
+      0.0,
+      3.2
+     ],
+     "facing": -140.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-ben-bread",
+     "item": "bread",
+     "heldBy": "ben"
+    }
+   ],
+   "acts": {
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "armsCrossed",
+      "f": 15,
+      "len": 18
+     },
+     {
+      "kind": "lean",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "golem": [
+     {
+      "kind": "wipeBrow",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 50,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "lookHands",
+      "f": 18,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "shrug",
+      "f": 25,
+      "len": 18
+     }
+    ],
+    "c3": [
+     {
+      "kind": "lookUp",
+      "f": 14,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 7
+     }
+    ],
+    "held": {
+     "ben": [
+      {
+       "f": 0,
+       "item": "bread"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ben"
+     },
+     {
+      "id": "c1"
+     }
+    ]
+   },
+   "frame": [
+    "ben",
+    "c1"
+   ]
+  },
+  "14": {
+   "set": "hay-feast-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": "two:c1,ben",
+    "headroom": 0.19,
+    "azimuth": 20,
+    "azimuthTo": -14,
+    "elevation": 8,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "c1": {
+     "walk": {
+      "via": [
+       [
+        0.4,
+        0.0,
+        3.0
+       ],
+       [
+        -0.4,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 126.9,
+     "at": [
+      0.4,
+      0.0,
+      3.0
+     ]
+    },
+    "ben": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    },
+    "bruno": {
+     "at": [
+      2.2,
+      0.0,
+      2.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.2,
+      0.0,
+      3.0
+     ]
+    },
+    "golem": {
+     "at": [
+      3.4,
+      0.0,
+      2.8
+     ]
+    },
+    "c2": {
+     "at": [
+      -0.2,
+      0.0,
+      3.4
+     ]
+    },
+    "c3": {
+     "at": [
+      1.0,
+      0.0,
+      3.2
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-ben-bread",
+     "item": "bread",
+     "heldBy": "ben"
+    }
+   ],
+   "acts": {
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 15,
+      "len": 16
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "shrug",
+      "f": 56,
+      "len": 22
+     }
+    ],
+    "golem": [
+     {
+      "kind": "sigh",
+      "f": 18,
+      "len": 18
+     },
+     {
+      "kind": "lookHands",
+      "f": 54,
+      "len": 22
+     }
+    ],
+    "c2": [
+     {
+      "kind": "patChest",
+      "f": 25,
+      "len": 18
+     }
+    ],
+    "c3": [
+     {
+      "kind": "armsCrossed",
+      "f": 14,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "ben": [
+      {
+       "f": 0,
+       "item": "bread"
+      }
+     ]
+    },
+    "tags": [
+     "exit:c1@0-18",
+     "exit:ben@0-18",
+     "exit:bruno@0-18",
+     "exit:tessa@0-18",
+     "exit:golem@0-18",
+     "exit:c2@0-18",
+     "exit:c3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "c1",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "ben",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "c1",
+    "ben"
+   ]
+  },
+  "15": {
+   "set": "hay-feast-day",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:ben,c2",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 38,
+    "elevationTo": 16,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "c2": {
+     "walk": {
+      "via": [
+       [
+        -0.2,
+        0.0,
+        3.4
+       ],
+       [
+        -1.2,
+        0.0,
+        2.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 128.7,
+     "at": [
+      -0.2,
+      0.0,
+      3.4
+     ]
+    },
+    "c3": {
+     "walk": {
+      "via": [
+       [
+        1.0,
+        0.0,
+        3.2
+       ],
+       [
+        0.6,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 164.1,
+     "at": [
+      1.0,
+      0.0,
+      3.2
+     ]
+    },
+    "c1": {
+     "at": [
+      -0.4,
+      0.0,
+      2.4
+     ]
+    },
+    "ben": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    },
+    "bruno": {
+     "at": [
+      2.2,
+      0.0,
+      2.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.2,
+      0.0,
+      3.0
+     ]
+    },
+    "golem": {
+     "at": [
+      3.4,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "acts": {
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "len": 26
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 25,
+      "len": 18
+     }
+    ],
+    "c1": [
+     {
+      "kind": "patChest",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "hipsHands",
+      "f": 18,
+      "len": 18
+     },
+     {
+      "kind": "hipsHands",
+      "f": 54,
+      "len": 22
+     }
+    ],
+    "golem": [
+     {
+      "kind": "lookHands",
+      "f": 14,
+      "len": 18
+     },
+     {
+      "kind": "sigh",
+      "f": 52,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:c2@0-18",
+     "exit:c3@0-18",
+     "exit:c1@0-18",
+     "exit:ben@0-18",
+     "exit:bruno@0-18",
+     "exit:tessa@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ben",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "c2",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "ben",
+    "c2"
+   ]
+  },
+  "16": {
+   "set": "hay-feast-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "bruno",
+    "headroom": 0.19,
+    "azimuth": 8.0,
+    "azimuthTo": 42.0,
+    "elevation": 10,
+    "elevationTo": 4,
+    "fov": 44,
+    "fovTo": 36,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "bruno": {
+     "walk": {
+      "via": [
+       [
+        2.2,
+        0.0,
+        2.0
+       ],
+       [
+        1.6,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": 71.6,
+     "look": "ben",
+     "at": [
+      2.2,
+      0.0,
+      2.0
+     ]
+    },
+    "c2": {
+     "at": [
+      -1.2,
+      0.0,
+      2.6
+     ]
+    },
+    "c3": {
+     "at": [
+      0.6,
+      0.0,
+      1.8
+     ]
+    },
+    "c1": {
+     "at": [
+      -0.4,
+      0.0,
+      2.4
+     ]
+    },
+    "ben": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.2,
+      0.0,
+      3.0
+     ]
+    },
+    "golem": {
+     "at": [
+      3.4,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "acts": {
+    "bruno": [
+     {
+      "kind": "nod",
+      "f": 18,
+      "len": 30
+     },
+     {
+      "kind": "lean",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 18,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 25,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "hipsHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "c3": [
+     {
+      "kind": "wipeBrow",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "c1": [
+     {
+      "kind": "lookHands",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "sigh",
+      "f": 14,
+      "len": 18
+     },
+     {
+      "kind": "lookHands",
+      "f": 52,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:c2@0-end",
+     "exit:c3@0-end",
+     "exit:c1@0-end",
+     "exit:ben@0-end",
+     "exit:tessa@0-end",
+     "exit:golem@0-end",
+     "exit:bruno@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "bruno",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "bruno"
+   ]
+  },
+  "17": {
+   "set": "hay-feast-day",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "two:c1,c2",
+    "headroom": 0.19,
+    "azimuth": 22,
+    "azimuthTo": -16,
+    "elevation": 2,
+    "elevationTo": 14,
+    "fov": 48,
+    "fovTo": 38,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "c1": {
+     "walk": {
+      "via": [
+       [
+        -0.4,
+        0.0,
+        2.4
+       ],
+       [
+        0.0,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": -116.6,
+     "at": [
+      -0.4,
+      0.0,
+      2.4
+     ]
+    },
+    "bruno": {
+     "at": [
+      1.6,
+      0.0,
+      2.2
+     ]
+    },
+    "c2": {
+     "at": [
+      -1.2,
+      0.0,
+      2.6
+     ]
+    },
+    "c3": {
+     "at": [
+      0.6,
+      0.0,
+      1.8
+     ]
+    },
+    "ben": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.2,
+      0.0,
+      3.0
+     ]
+    },
+    "golem": {
+     "at": [
+      3.4,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "acts": {
+    "bruno": [
+     {
+      "kind": "thumbsUp",
+      "f": 10,
+      "len": 22
+     },
+     {
+      "kind": "shrug",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 18,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 25,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "lookUp",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "c3": [
+     {
+      "kind": "sigh",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "hipsHands",
+      "f": 14,
+      "len": 18
+     },
+     {
+      "kind": "hipsHands",
+      "f": 52,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:c1@0-18",
+     "exit:bruno@0-18",
+     "exit:c2@0-18",
+     "exit:c3@0-18",
+     "exit:ben@0-18",
+     "exit:tessa@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "c1",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "c2",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "c1",
+    "c2"
+   ]
+  },
+  "18": {
+   "set": "hay-feast-day",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "bruno",
+    "headroom": 0.19,
+    "azimuth": 26,
+    "azimuthTo": -8,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "bruno": {
+     "at": [
+      1.6,
+      0.0,
+      2.2
+     ],
+     "look": "ben"
+    },
+    "c1": {
+     "at": [
+      0.0,
+      0.0,
+      2.2
+     ]
+    },
+    "c2": {
+     "at": [
+      -1.2,
+      0.0,
+      2.6
+     ]
+    },
+    "c3": {
+     "at": [
+      0.6,
+      0.0,
+      1.8
+     ]
+    },
+    "ben": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.2,
+      0.0,
+      3.0
+     ]
+    },
+    "golem": {
+     "at": [
+      3.4,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-bruno-iron-sword",
+     "item": "iron_sword",
+     "heldBy": "bruno"
+    }
+   ],
+   "acts": {
+    "bruno": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 12,
+      "len": 26
+     },
+     {
+      "kind": "lookHands",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 18,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 25,
+      "len": 18
+     }
+    ],
+    "c1": [
+     {
+      "kind": "patChest",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "c2": [
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "c3": [
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "shrug",
+      "f": 14,
+      "len": 18
+     },
+     {
+      "kind": "shrug",
+      "f": 52,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.6,
+       2.55,
+       2.2
+      ],
+      "text": "KEEP IT!",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "dir": -1,
+      "dur": 6
+     }
+    ],
+    "held": {
+     "bruno": [
+      {
+       "f": 0,
+       "item": "iron_sword"
+      }
+     ]
+    },
+    "tags": [
+     "exit:bruno@0-18",
+     "exit:c1@0-18",
+     "exit:c2@0-18",
+     "exit:c3@0-18",
+     "exit:ben@0-18",
+     "exit:tessa@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "bruno",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "bruno"
+   ]
+  },
+  "19": {
+   "set": "chicken-bazaar-day",
+   "cam": {
+    "shot": "crane_dive",
+    "subject": "bruno",
+    "headroom": 0.28,
+    "azimuth": -28,
+    "azimuthTo": 18,
+    "elevation": 46,
+    "elevationTo": 14,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "cubicOut",
+    "min_d": 3.2
+   },
+   "figs": {
+    "bruno": {
+     "at": [
+      2.0,
+      0.0,
+      2.0
+     ],
+     "facing": 87.1,
+     "look": "ben"
+    },
+    "ben": {
+     "at": [
+      -2.0,
+      0.0,
+      2.2
+     ],
+     "facing": -92.9,
+     "look": "bruno"
+    },
+    "tessa": {
+     "at": [
+      -3.2,
+      0.0,
+      3.0
+     ],
+     "facing": -100.9,
+     "look": "bruno"
+    },
+    "golem": {
+     "at": [
+      3.4,
+      0.0,
+      2.8
+     ],
+     "facing": -140.0,
+     "look": "bruno"
+    },
+    "c1": {
+     "at": [
+      0.2,
+      0.0,
+      1.4
+     ],
+     "facing": 15.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "bruno": [
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 28
+     },
+     {
+      "kind": "hipsHands",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "shrug",
+      "f": 50,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "lookUp",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "flashback": [
+     [
+      0,
+      0.0
+     ],
+     [
+      4,
+      0.85
+     ],
+     [
+      52,
+      0.85
+     ],
+     [
+      56,
+      0.0
+     ]
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "bruno"
+     }
+    ]
+   },
+   "frame": [
+    "bruno"
+   ]
+  },
+  "20": {
+   "set": "chicken-bazaar-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:ben,bruno",
+    "headroom": 0.28,
+    "azimuth": 20,
+    "azimuthTo": -18,
+    "elevation": 12,
+    "elevationTo": 20,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "ben": {
+     "walk": {
+      "via": [
+       [
+        -2.0,
+        0.0,
+        2.2
+       ],
+       [
+        -1.4,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": -90.0,
+     "look": "bruno",
+     "at": [
+      -2.0,
+      0.0,
+      2.2
+     ]
+    },
+    "bruno": {
+     "at": [
+      2.0,
+      0.0,
+      2.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.2,
+      0.0,
+      3.0
+     ]
+    },
+    "golem": {
+     "at": [
+      3.4,
+      0.0,
+      2.8
+     ]
+    },
+    "c1": {
+     "at": [
+      0.2,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "acts": {
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 8,
+      "len": 22
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "wipeBrow",
+      "f": 15,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "golem": [
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "shrug",
+      "f": 50,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "lookUp",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "flashback": [
+     [
+      0,
+      0.0
+     ],
+     [
+      4,
+      0.78
+     ],
+     [
+      32,
+      0.78
+     ],
+     [
+      36,
+      0.0
+     ]
+    ],
+    "tags": [
+     "exit:ben@0-18",
+     "exit:bruno@0-18",
+     "exit:tessa@0-18",
+     "exit:golem@0-18",
+     "exit:c1@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ben",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "bruno",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "ben",
+    "bruno"
+   ]
+  },
+  "21": {
+   "set": "chicken-bazaar-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:tessa,ben",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 10,
+    "elevationTo": 16,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "tessa": {
+     "walk": {
+      "via": [
+       [
+        -3.2,
+        0.0,
+        3.0
+       ],
+       [
+        -2.4,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -104.0,
+     "look": "ben",
+     "at": [
+      -3.2,
+      0.0,
+      3.0
+     ]
+    },
+    "ben": {
+     "at": [
+      -1.4,
+      0.0,
+      2.2
+     ]
+    },
+    "bruno": {
+     "at": [
+      2.0,
+      0.0,
+      2.0
+     ]
+    },
+    "golem": {
+     "at": [
+      3.4,
+      0.0,
+      2.8
+     ]
+    },
+    "c1": {
+     "at": [
+      0.2,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "acts": {
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "len": 26
+     }
+    ],
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 12,
+      "len": 26
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "sigh",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "lookHands",
+      "f": 56,
+      "len": 22
+     }
+    ],
+    "golem": [
+     {
+      "kind": "patChest",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "patChest",
+      "f": 50,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "armsCrossed",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:tessa@0-18",
+     "exit:ben@0-18",
+     "exit:bruno@0-18",
+     "exit:golem@0-18",
+     "exit:c1@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "tessa",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "ben",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "tessa",
+    "ben"
+   ]
+  },
+  "22": {
+   "set": "chicken-bazaar-day",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:golem,bruno",
+    "headroom": 0.28,
+    "azimuth": 24,
+    "azimuthTo": -18,
+    "elevation": 36,
+    "elevationTo": 14,
+    "fov": 54,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        3.4,
+        0.0,
+        2.8
+       ],
+       [
+        2.8,
+        0.0,
+        2.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": 108.4,
+     "look": "bruno",
+     "at": [
+      3.4,
+      0.0,
+      2.8
+     ]
+    },
+    "tessa": {
+     "at": [
+      -2.4,
+      0.0,
+      2.8
+     ]
+    },
+    "ben": {
+     "at": [
+      -1.4,
+      0.0,
+      2.2
+     ]
+    },
+    "bruno": {
+     "at": [
+      2.0,
+      0.0,
+      2.0
+     ]
+    },
+    "c1": {
+     "at": [
+      0.2,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "acts": {
+    "golem": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "patChest",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "wipeBrow",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 50,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "lookHands",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:golem@0-18",
+     "exit:tessa@0-18",
+     "exit:ben@0-18",
+     "exit:bruno@0-18",
+     "exit:c1@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "bruno",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "golem",
+    "bruno"
+   ]
+  },
+  "23": {
+   "set": "chicken-bazaar-day",
+   "cam": {
+    "shot": "pull_back",
+    "subject": "two:ben,bruno",
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": -18.0,
+    "elevation": 4.0,
+    "elevationTo": 14.0,
+    "fov": 40.0,
+    "fovTo": 52.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:ben,bruno",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 10,
+      "fov": 48,
+      "end": 28,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "two:ben,bruno",
+      "start": 28,
+      "azimuth": 16,
+      "elevation": 18,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": -20,
+      "elevationTo": 32,
+      "fovTo": 56,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "ben": {
+     "walk": {
+      "via": [
+       [
+        -1.4,
+        0.0,
+        2.2
+       ],
+       [
+        -1.0,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": -116.6,
+     "look": "bruno",
+     "at": [
+      -1.4,
+      0.0,
+      2.2
+     ]
+    },
+    "golem": {
+     "at": [
+      2.8,
+      0.0,
+      2.6
+     ]
+    },
+    "tessa": {
+     "at": [
+      -2.4,
+      0.0,
+      2.8
+     ]
+    },
+    "bruno": {
+     "at": [
+      2.0,
+      0.0,
+      2.0
+     ]
+    },
+    "c1": {
+     "at": [
+      0.2,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-ben-iron-sword",
+     "item": "iron_sword",
+     "heldBy": "ben"
+    }
+   ],
+   "acts": {
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 8,
+      "len": 28
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "wave",
+      "f": 12,
+      "len": 28
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 50,
+      "len": 22
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "lookHands",
+      "f": 15,
+      "len": 18
+     },
+     {
+      "kind": "sigh",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "sigh",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "FREE!",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       0.77,
+       5.2,
+       2.6
+      ],
+      "land": [
+       0.77,
+       0.2,
+       2.6
+      ],
+      "f": 6,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       1.2,
+       5.65,
+       3.47
+      ],
+      "land": [
+       1.2,
+       0.2,
+       3.47
+      ],
+      "f": 8,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       0.68,
+       6.1,
+       4.69
+      ],
+      "land": [
+       0.68,
+       0.2,
+       4.69
+      ],
+      "f": 10,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.24,
+       6.55,
+       3.33
+      ],
+      "land": [
+       -0.24,
+       0.2,
+       3.33
+      ],
+      "f": 12,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -1.2,
+       5.2,
+       3.47
+      ],
+      "land": [
+       -1.2,
+       0.2,
+       3.47
+      ],
+      "f": 14,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -2.2,
+       5.65,
+       2.6
+      ],
+      "land": [
+       -2.2,
+       0.2,
+       2.6
+      ],
+      "f": 16,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.62,
+       6.1,
+       2.15
+      ],
+      "land": [
+       -0.62,
+       0.2,
+       2.15
+      ],
+      "f": 18,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.46,
+       6.55,
+       1.19
+      ],
+      "land": [
+       -0.46,
+       0.2,
+       1.19
+      ],
+      "f": 20,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       0.68,
+       5.2,
+       0.51
+      ],
+      "land": [
+       0.68,
+       0.2,
+       0.51
+      ],
+      "f": 22,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       0.62,
+       5.65,
+       2.15
+      ],
+      "land": [
+       0.62,
+       0.2,
+       2.15
+      ],
+      "f": 24,
+      "toss": 1
+     }
+    ],
+    "bursts": [
+     {
+      "f": 10,
+      "kind": "sparkle",
+      "at": [
+       0.0,
+       3.0,
+       2.4
+      ],
+      "n": 24,
+      "colors": [
+       "#FDE047"
+      ]
+     }
+    ],
+    "held": {
+     "ben": [
+      {
+       "f": 0,
+       "item": "iron_sword"
+      }
+     ]
+    },
+    "tags": [
+     "exit:ben@0-18",
+     "exit:golem@0-18",
+     "exit:tessa@0-18",
+     "exit:bruno@0-18",
+     "exit:c1@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ben",
+      "f": [
+       0,
+       28
+      ]
+     },
+     {
+      "id": "bruno",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "ben",
+    "bruno"
+   ],
+   "fit": false
+  },
+  "24": {
+   "set": "chicken-bazaar-day",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "bruno",
+    "headroom": 0.19,
+    "azimuth": -14.0,
+    "azimuthTo": 2.0,
+    "elevation": 12,
+    "elevationTo": 22,
+    "fov": 52,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "bruno": {
+     "at": [
+      2.0,
+      0.0,
+      2.0
+     ],
+     "look": "ben"
+    },
+    "ben": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    },
+    "golem": {
+     "at": [
+      2.8,
+      0.0,
+      2.6
+     ]
+    },
+    "tessa": {
+     "at": [
+      -2.4,
+      0.0,
+      2.8
+     ]
+    },
+    "c1": {
+     "at": [
+      0.2,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-bruno-bread",
+     "item": "bread",
+     "heldBy": "bruno"
+    }
+   ],
+   "acts": {
+    "bruno": [
+     {
+      "kind": "wave",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "patChest",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "patChest",
+      "f": 56,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "hipsHands",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "FREE!",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "held": {
+     "bruno": [
+      {
+       "f": 0,
+       "item": "bread"
+      }
+     ]
+    },
+    "tags": [
+     "exit:bruno@0-18",
+     "exit:ben@0-18",
+     "exit:golem@0-18",
+     "exit:tessa@0-18",
+     "exit:c1@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "bruno",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "bruno"
+   ]
+  },
+  "25": {
+   "set": "hay-feast-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:ben,c1",
+    "headroom": 0.19,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 24,
+    "elevationTo": 12,
+    "fov": 54,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "ben": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        2.2
+       ],
+       [
+        -1.0,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -104.0,
+     "look": "bruno",
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "bruno": {
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ],
+     "facing": -145.0,
+     "look": "ben"
+    },
+    "c1": {
+     "at": [
+      0.4,
+      0.0,
+      2.8
+     ],
+     "facing": 20.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "len": 26
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "thumbsUp",
+      "f": 10,
+      "len": 26
+     },
+     {
+      "kind": "hipsHands",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "wipeBrow",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ben"
+     },
+     {
+      "id": "c1"
+     }
+    ]
+   },
+   "frame": [
+    "ben",
+    "c1"
+   ]
+  },
+  "26": {
+   "set": "hay-feast-day",
+   "cam": {
+    "shot": "sky_jump",
+    "subject": "two:ben,bruno",
+    "headroom": 0.28,
+    "azimuth": -20.0,
+    "azimuthTo": 16.0,
+    "elevation": -14.0,
+    "elevationTo": -6.0,
+    "fov": 50.0,
+    "fovTo": 42.0,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:ben,bruno",
+      "start": 0,
+      "azimuth": 16,
+      "elevation": 9,
+      "fov": 48,
+      "end": 30,
+      "azimuthTo": -14,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "two:ben,bruno",
+      "start": 30,
+      "azimuth": -16,
+      "elevation": 12,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": 12,
+      "elevationTo": 28,
+      "fovTo": 56,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "bruno": {
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        2.2
+       ],
+       [
+        1.2,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": 71.6,
+     "look": "ben",
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "ben": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    },
+    "c1": {
+     "at": [
+      0.4,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-ben-bread",
+     "item": "bread",
+     "heldBy": "ben"
+    }
+   ],
+   "acts": {
+    "ben": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ben",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 22,
+      "len": 28
+     }
+    ],
+    "bruno": [
+     {
+      "kind": "wave",
+      "f": 24,
+      "len": 28
+     },
+     {
+      "kind": "sigh",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "c1": [
+     {
+      "kind": "lookUp",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "FREE!",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 6
+     }
+    ],
+    "held": {
+     "ben": [
+      {
+       "f": 0,
+       "item": "bread"
+      }
+     ]
+    },
+    "tags": [
+     "exit:bruno@0-18",
+     "exit:ben@0-18",
+     "exit:c1@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ben",
+      "f": [
+       0,
+       30
+      ]
+     },
+     {
+      "id": "bruno",
+      "f": [
+       0,
+       30
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "ben",
+    "bruno"
+   ],
+   "fit": false
+  }
+ }
+}

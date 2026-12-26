@@ -1,0 +1,29 @@
+{
+  "slug": "the-player-who-planted-a-thousand-signs",
+  "title": "The Player Who Planted 1,000 Signs",
+  "topic": "server-lore",
+  "frameworkVersion": 4,
+  "stage": "public/mc-preview/the-player-who-planted-a-thousand-signs",
+  "voice": "audio/vo.wav",
+  "comp": "ThePlayerWhoPlantedAThousandSigns",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "sections": {
+    "1": [
+      "01",
+      "26"
+    ]
+  },
+  "direction": {
+    "shader": "server-shaders",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.6,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat",
+      "autoColor": true
+    }
+  }
+}

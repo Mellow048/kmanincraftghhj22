@@ -1,0 +1,4536 @@
+{
+ "frameworkVersion": 4,
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "milo": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8,
+   "tag": "Milo"
+  },
+  "jade": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.8,
+   "tag": "Jade"
+  },
+  "kyle": {
+   "mob": "player",
+   "skin": "wide/server_griefer",
+   "h": 1.8,
+   "tag": "Kyle"
+  },
+  "owner": {
+   "mob": "player",
+   "skin": "wide/server_owner",
+   "h": 1.8,
+   "tag": "Owner",
+   "wear": [
+    {
+     "kind": "crown",
+     "slot": "hat"
+    }
+   ]
+  },
+  "golem": {
+   "mob": "iron_golem",
+   "h": 2.7
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:milo,jade",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "crane_dive",
+      "subject": "two:milo,jade",
+      "start": 0,
+      "azimuth": -24,
+      "elevation": 54,
+      "fov": 56,
+      "end": 30,
+      "azimuthTo": 14,
+      "elevationTo": 13,
+      "fovTo": 46,
+      "move": "cut",
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:milo,jade",
+      "start": 30,
+      "azimuth": 16,
+      "elevation": 9,
+      "fov": 48,
+      "end": "end",
+      "azimuthTo": -14,
+      "fovTo": 40,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "milo": {
+     "walk": {
+      "via": [
+       [
+        -2.2,
+        0.0,
+        2.0
+       ],
+       [
+        -1.4,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -76.0,
+     "look": "jade",
+     "at": [
+      -2.2,
+      0.0,
+      2.0
+     ]
+    },
+    "jade": {
+     "walk": {
+      "via": [
+       [
+        2.4,
+        0.0,
+        2.0
+       ],
+       [
+        1.8,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 71.6,
+     "look": "milo",
+     "at": [
+      2.4,
+      0.0,
+      2.0
+     ]
+    },
+    "kyle": {
+     "at": [
+      3.2,
+      0.0,
+      3.0
+     ],
+     "facing": -145.0,
+     "look": "milo"
+    },
+    "golem": {
+     "at": [
+      -3.4,
+      0.0,
+      2.8
+     ],
+     "facing": -123.7,
+     "look": "milo"
+    }
+   },
+   "props": [
+    {
+     "id": "held-milo-cobblestone",
+     "item": "cobblestone",
+     "heldBy": "milo"
+    }
+   ],
+   "acts": {
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 14,
+      "len": 26
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "hipsHands",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "500 BLOCKS!",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "chatHud": [
+     {
+      "f": 4,
+      "text": "<Jade> 500 blocks for 1 flower??",
+      "color": "#fca5a5"
+     }
+    ],
+    "held": {
+     "milo": [
+      {
+       "f": 0,
+       "item": "cobblestone"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "milo",
+      "f": [
+       0,
+       30
+      ]
+     },
+     {
+      "id": "jade",
+      "f": [
+       0,
+       30
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "milo",
+    "jade"
+   ],
+   "fit": false
+  },
+  "02": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:milo,golem",
+    "headroom": 0.28,
+    "azimuth": 24,
+    "azimuthTo": -20,
+    "elevation": 42,
+    "elevationTo": 16,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "milo": {
+     "at": [
+      -1.4,
+      0.0,
+      2.2
+     ],
+     "look": "jade"
+    },
+    "jade": {
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "kyle": {
+     "at": [
+      3.2,
+      0.0,
+      3.0
+     ]
+    },
+    "golem": {
+     "at": [
+      -3.4,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-milo-poppy",
+     "item": "poppy",
+     "heldBy": "milo"
+    }
+   ],
+   "acts": {
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 8,
+      "len": 22
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "shrug",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "500 BLOCKS!",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "held": {
+     "milo": [
+      {
+       "f": 0,
+       "item": "poppy"
+      }
+     ]
+    },
+    "tags": [
+     "exit:milo@0-18",
+     "exit:jade@0-18",
+     "exit:kyle@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "milo",
+    "golem"
+   ]
+  },
+  "03": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "milo",
+    "headroom": 0.19,
+    "azimuth": 2.0,
+    "azimuthTo": 42.0,
+    "elevation": 2,
+    "elevationTo": 14,
+    "fov": 48,
+    "fovTo": 39,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "milo": {
+     "walk": {
+      "via": [
+       [
+        -1.4,
+        0.0,
+        2.2
+       ],
+       [
+        -0.8,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -108.4,
+     "look": "jade",
+     "at": [
+      -1.4,
+      0.0,
+      2.2
+     ]
+    },
+    "jade": {
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "kyle": {
+     "at": [
+      3.2,
+      0.0,
+      3.0
+     ]
+    },
+    "golem": {
+     "at": [
+      -3.4,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-milo-cobblestone",
+     "item": "cobblestone",
+     "heldBy": "milo"
+    }
+   ],
+   "acts": {
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 10,
+      "len": 16
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "patChest",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "patChest",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 16,
+      "kind": "dust",
+      "at": [
+       -0.4,
+       0.6,
+       2.0
+      ],
+      "n": 14,
+      "colors": [
+       "#9ca3af"
+      ]
+     }
+    ],
+    "held": {
+     "milo": [
+      {
+       "f": 0,
+       "item": "cobblestone"
+      }
+     ]
+    },
+    "tags": [
+     "exit:milo@0-18",
+     "exit:jade@0-18",
+     "exit:kyle@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "milo"
+   ]
+  },
+  "04": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "jade",
+    "headroom": 0.19,
+    "azimuth": 26,
+    "azimuthTo": -8,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "jade": {
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ],
+     "look": "milo"
+    },
+    "milo": {
+     "at": [
+      -0.8,
+      0.0,
+      2.0
+     ]
+    },
+    "kyle": {
+     "at": [
+      3.2,
+      0.0,
+      3.0
+     ]
+    },
+    "golem": {
+     "at": [
+      -3.4,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "acts": {
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "point",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "wipeBrow",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.8,
+       2.55,
+       2.2
+      ],
+      "text": "500 BLOCKS?!",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 6
+     }
+    ],
+    "tags": [
+     "exit:jade@0-18",
+     "exit:milo@0-18",
+     "exit:kyle@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "jade",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "jade"
+   ]
+  },
+  "05": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:kyle,milo",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 10,
+    "elevationTo": 18,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "kyle": {
+     "walk": {
+      "via": [
+       [
+        3.2,
+        0.0,
+        3.0
+       ],
+       [
+        2.4,
+        0.0,
+        2.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 116.6,
+     "look": "milo",
+     "at": [
+      3.2,
+      0.0,
+      3.0
+     ]
+    },
+    "jade": {
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "milo": {
+     "at": [
+      -0.8,
+      0.0,
+      2.0
+     ]
+    },
+    "golem": {
+     "at": [
+      -3.4,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-kyle-iron-axe",
+     "item": "iron_axe",
+     "heldBy": "kyle"
+    }
+   ],
+   "acts": {
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 8,
+      "len": 16
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "lookUp",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "kyle": [
+      {
+       "f": 0,
+       "item": "iron_axe"
+      }
+     ]
+    },
+    "tags": [
+     "exit:kyle@0-18",
+     "exit:jade@0-18",
+     "exit:milo@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kyle",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "kyle",
+    "milo"
+   ]
+  },
+  "06": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": "two:golem,milo",
+    "headroom": 0.19,
+    "azimuth": 20,
+    "azimuthTo": -14,
+    "elevation": 8,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -3.4,
+        0.0,
+        2.8
+       ],
+       [
+        -2.6,
+        0.0,
+        2.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": -104.0,
+     "look": "milo",
+     "at": [
+      -3.4,
+      0.0,
+      2.8
+     ]
+    },
+    "kyle": {
+     "at": [
+      2.4,
+      0.0,
+      2.6
+     ]
+    },
+    "jade": {
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "milo": {
+     "at": [
+      -0.8,
+      0.0,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "golem": [
+     {
+      "kind": "nod",
+      "f": 10,
+      "len": 26
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:golem@0-18",
+     "exit:kyle@0-18",
+     "exit:jade@0-18",
+     "exit:milo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "golem",
+    "milo"
+   ]
+  },
+  "07": {
+   "set": "breach-wall-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "kyle",
+    "headroom": 0.19,
+    "azimuth": 12,
+    "azimuthTo": 26,
+    "elevation": 26,
+    "elevationTo": 12,
+    "fov": 54,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "kyle": {
+     "walk": {
+      "via": [
+       [
+        3.4,
+        0.0,
+        2.6
+       ],
+       [
+        1.8,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": 104.0,
+     "sneak": true,
+     "at": [
+      3.4,
+      0.0,
+      2.6
+     ]
+    },
+    "milo": {
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ],
+     "facing": 35.0,
+     "look": "kyle"
+    },
+    "golem": {
+     "at": [
+      -3.4,
+      0.0,
+      2.8
+     ],
+     "facing": 30.0,
+     "look": "kyle"
+    },
+    "jade": {
+     "at": [
+      3.2,
+      0.0,
+      1.4
+     ],
+     "facing": -9.5,
+     "look": "kyle"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "wipeBrow",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 56,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 7
+     }
+    ],
+    "tags": [
+     "exit:milo@0-end",
+     "exit:golem@0-end",
+     "exit:jade@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kyle"
+     }
+    ]
+   },
+   "frame": [
+    "kyle"
+   ]
+  },
+  "08": {
+   "set": "breach-wall-night",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "milo",
+    "headroom": 0.28,
+    "azimuth": 56,
+    "azimuthTo": 20,
+    "elevation": 38,
+    "elevationTo": 16,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "milo": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        2.2
+       ],
+       [
+        -1.2,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -108.4,
+     "look": "kyle",
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "kyle": {
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "golem": {
+     "at": [
+      -3.4,
+      0.0,
+      2.8
+     ]
+    },
+    "jade": {
+     "at": [
+      3.2,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "acts": {
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 8,
+      "len": 22
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "lookUp",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 56,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:milo@0-18",
+     "exit:kyle@0-18",
+     "exit:golem@0-18",
+     "exit:jade@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "milo"
+   ]
+  },
+  "09": {
+   "set": "breach-wall-night",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "kyle",
+    "headroom": 0.19,
+    "azimuth": 24,
+    "azimuthTo": -8,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "kyle": {
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ],
+     "look": "milo"
+    },
+    "milo": {
+     "at": [
+      -1.2,
+      0.0,
+      2.0
+     ]
+    },
+    "golem": {
+     "at": [
+      -3.4,
+      0.0,
+      2.8
+     ]
+    },
+    "jade": {
+     "at": [
+      3.2,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-kyle-iron-axe",
+     "item": "iron_axe",
+     "heldBy": "kyle"
+    }
+   ],
+   "acts": {
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "swing",
+      "f": 10,
+      "len": 16
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "lean",
+      "f": 56,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.8,
+       2.55,
+       2.2
+      ],
+      "text": "TEAR IT DOWN!",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "held": {
+     "kyle": [
+      {
+       "f": 0,
+       "item": "iron_axe"
+      }
+     ]
+    },
+    "tags": [
+     "exit:kyle@0-18",
+     "exit:milo@0-18",
+     "exit:golem@0-18",
+     "exit:jade@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kyle",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "kyle"
+   ]
+  },
+  "10": {
+   "set": "breach-wall-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:golem,kyle",
+    "headroom": 0.28,
+    "azimuth": -20,
+    "azimuthTo": 18,
+    "elevation": 10,
+    "elevationTo": 16,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -3.4,
+        0.0,
+        2.8
+       ],
+       [
+        -2.8,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": -149.0,
+     "look": "kyle",
+     "at": [
+      -3.4,
+      0.0,
+      2.8
+     ]
+    },
+    "kyle": {
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "milo": {
+     "at": [
+      -1.2,
+      0.0,
+      2.0
+     ]
+    },
+    "jade": {
+     "at": [
+      3.2,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "acts": {
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:golem@0-18",
+     "exit:kyle@0-18",
+     "exit:milo@0-18",
+     "exit:jade@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "kyle",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "golem",
+    "kyle"
+   ]
+  },
+  "11": {
+   "set": "breach-wall-night",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "kyle",
+    "headroom": 0.19,
+    "azimuth": -52.0,
+    "azimuthTo": -10.0,
+    "elevation": 2,
+    "elevationTo": 16,
+    "fov": 54,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "kyle": {
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        2.2
+       ],
+       [
+        1.2,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.05
+     },
+     "facing": 108.4,
+     "look": "milo",
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "golem": {
+     "at": [
+      -2.8,
+      0.0,
+      1.8
+     ]
+    },
+    "milo": {
+     "at": [
+      -1.2,
+      0.0,
+      2.0
+     ]
+    },
+    "jade": {
+     "at": [
+      3.2,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "acts": {
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 8,
+      "len": 16
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "wipeBrow",
+      "f": 15,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 52,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "shake": [
+     [
+      12,
+      0.3
+     ],
+     [
+      24,
+      0.0
+     ]
+    ],
+    "bursts": [
+     {
+      "f": 12,
+      "kind": "dust",
+      "at": [
+       0.8,
+       1.2,
+       1.6
+      ],
+      "n": 24,
+      "colors": [
+       "#9ca3af"
+      ]
+     }
+    ],
+    "tags": [
+     "exit:kyle@0-18",
+     "exit:golem@0-18",
+     "exit:milo@0-18",
+     "exit:jade@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kyle",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "kyle"
+   ]
+  },
+  "12": {
+   "set": "breach-wall-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:milo,kyle",
+    "headroom": 0.28,
+    "azimuth": 20,
+    "azimuthTo": -16,
+    "elevation": 10,
+    "elevationTo": 16,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "milo": {
+     "walk": {
+      "via": [
+       [
+        -1.2,
+        0.0,
+        2.0
+       ],
+       [
+        -0.6,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -71.6,
+     "look": "kyle",
+     "at": [
+      -1.2,
+      0.0,
+      2.0
+     ]
+    },
+    "kyle": {
+     "at": [
+      1.2,
+      0.0,
+      2.0
+     ]
+    },
+    "golem": {
+     "at": [
+      -2.8,
+      0.0,
+      1.8
+     ]
+    },
+    "jade": {
+     "at": [
+      3.2,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "acts": {
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 8,
+      "len": 22
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "sigh",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "lookHands",
+      "f": 56,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:milo@0-18",
+     "exit:kyle@0-18",
+     "exit:golem@0-18",
+     "exit:jade@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "kyle",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "milo",
+    "kyle"
+   ]
+  },
+  "13": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "jade",
+    "headroom": 0.19,
+    "azimuth": -26,
+    "azimuthTo": 16,
+    "elevation": 26,
+    "elevationTo": 12,
+    "fov": 54,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "jade": {
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        2.8
+       ],
+       [
+        1.2,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": 113.2,
+     "look": "milo",
+     "at": [
+      2.6,
+      0.0,
+      2.8
+     ]
+    },
+    "milo": {
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ],
+     "facing": 30.0,
+     "look": "jade"
+    },
+    "owner": {
+     "at": [
+      3.0,
+      0.0,
+      1.4
+     ],
+     "facing": 80.5,
+     "look": "milo"
+    },
+    "kyle": {
+     "at": [
+      -3.4,
+      0.0,
+      2.6
+     ],
+     "facing": -104.0,
+     "look": "milo"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-jade-lantern",
+     "item": "lantern",
+     "heldBy": "jade"
+    }
+   ],
+   "acts": {
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 7
+     }
+    ],
+    "held": {
+     "jade": [
+      {
+       "f": 0,
+       "item": "lantern"
+      }
+     ]
+    },
+    "tags": [
+     "exit:milo@0-end",
+     "exit:owner@0-end",
+     "exit:kyle@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "jade"
+     }
+    ]
+   },
+   "frame": [
+    "jade"
+   ]
+  },
+  "14": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:jade,milo",
+    "headroom": 0.28,
+    "azimuth": 20,
+    "azimuthTo": -16,
+    "elevation": 10,
+    "elevationTo": 18,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "jade": {
+     "at": [
+      1.2,
+      0.0,
+      2.2
+     ],
+     "look": "milo"
+    },
+    "milo": {
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "owner": {
+     "at": [
+      3.0,
+      0.0,
+      1.4
+     ]
+    },
+    "kyle": {
+     "at": [
+      -3.4,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "acts": {
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 8,
+      "len": 22
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:jade@0-18",
+     "exit:milo@0-18",
+     "exit:owner@0-18",
+     "exit:kyle@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "jade",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "jade",
+    "milo"
+   ]
+  },
+  "15": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:milo,jade",
+    "headroom": 0.28,
+    "azimuth": -20,
+    "azimuthTo": 14,
+    "elevation": 8,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "milo": {
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ],
+     "look": "jade"
+    },
+    "jade": {
+     "at": [
+      1.2,
+      0.0,
+      2.2
+     ]
+    },
+    "owner": {
+     "at": [
+      3.0,
+      0.0,
+      1.4
+     ]
+    },
+    "kyle": {
+     "at": [
+      -3.4,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "acts": {
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 28
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -1.8,
+       2.55,
+       2.2
+      ],
+      "text": "MOM'S FLOWER",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 8
+     }
+    ],
+    "tags": [
+     "exit:milo@0-18",
+     "exit:jade@0-18",
+     "exit:owner@0-18",
+     "exit:kyle@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "jade",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "milo",
+    "jade"
+   ]
+  },
+  "16": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": 54.0,
+    "azimuthTo": 20.0,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "walk": {
+      "via": [
+       [
+        3.0,
+        0.0,
+        1.4
+       ],
+       [
+        2.2,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 63.4,
+     "look": "milo",
+     "at": [
+      3.0,
+      0.0,
+      1.4
+     ]
+    },
+    "milo": {
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "jade": {
+     "at": [
+      1.2,
+      0.0,
+      2.2
+     ]
+    },
+    "kyle": {
+     "at": [
+      -3.4,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "point",
+      "f": 14,
+      "len": 26
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       2.2,
+       2.55,
+       1.8
+      ],
+      "text": "READ SIGN!",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "tags": [
+     "exit:owner@0-18",
+     "exit:milo@0-18",
+     "exit:jade@0-18",
+     "exit:kyle@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "owner"
+   ]
+  },
+  "17": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:owner,milo",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 38,
+    "elevationTo": 16,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "milo": {
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "owner": {
+     "at": [
+      2.2,
+      0.0,
+      1.8
+     ]
+    },
+    "jade": {
+     "at": [
+      1.2,
+      0.0,
+      2.2
+     ]
+    },
+    "kyle": {
+     "at": [
+      -3.4,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 8,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "MOM'S FLOWER",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "tags": [
+     "exit:milo@0-18",
+     "exit:owner@0-18",
+     "exit:jade@0-18",
+     "exit:kyle@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "owner",
+    "milo"
+   ]
+  },
+  "18": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "crane_dive",
+    "subject": "milo",
+    "headroom": 0.28,
+    "azimuth": -28,
+    "azimuthTo": 18,
+    "elevation": 46,
+    "elevationTo": 14,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "milo": {
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "owner": {
+     "at": [
+      2.2,
+      0.0,
+      1.8
+     ]
+    },
+    "jade": {
+     "at": [
+      1.2,
+      0.0,
+      2.2
+     ]
+    },
+    "kyle": {
+     "at": [
+      -3.4,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "acts": {
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "flashback": [
+     [
+      0,
+      0.0
+     ],
+     [
+      4,
+      0.85
+     ],
+     [
+      48,
+      0.85
+     ],
+     [
+      52,
+      0.0
+     ]
+    ],
+    "tags": [
+     "exit:milo@0-18",
+     "exit:owner@0-18",
+     "exit:jade@0-18",
+     "exit:kyle@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "milo"
+   ]
+  },
+  "19": {
+   "set": "glass-garden-day",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": 46.0,
+    "azimuthTo": 12.0,
+    "elevation": 2,
+    "elevationTo": 14,
+    "fov": 48,
+    "fovTo": 38,
+    "min_d": 3.2
+   },
+   "figs": {
+    "owner": {
+     "walk": {
+      "via": [
+       [
+        2.2,
+        0.0,
+        2.0
+       ],
+       [
+        1.4,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 76.0,
+     "look": "milo",
+     "at": [
+      2.2,
+      0.0,
+      2.0
+     ]
+    },
+    "milo": {
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ],
+     "facing": 30.0,
+     "look": "owner"
+    },
+    "jade": {
+     "at": [
+      -3.0,
+      0.0,
+      1.6
+     ],
+     "facing": 30.0,
+     "look": "owner"
+    },
+    "kyle": {
+     "at": [
+      3.2,
+      0.0,
+      2.8
+     ],
+     "facing": -145.0,
+     "look": "milo"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-owner-glass",
+     "item": "glass",
+     "heldBy": "owner"
+    }
+   ],
+   "acts": {
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": 0,
+      "dir": -1,
+      "dur": 6
+     }
+    ],
+    "held": {
+     "owner": [
+      {
+       "f": 0,
+       "item": "glass"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner"
+     }
+    ]
+   },
+   "frame": [
+    "owner"
+   ]
+  },
+  "20": {
+   "set": "glass-garden-day",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:jade,milo",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 38,
+    "elevationTo": 16,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "jade": {
+     "walk": {
+      "via": [
+       [
+        -3.0,
+        0.0,
+        1.6
+       ],
+       [
+        -2.4,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -56.3,
+     "look": "milo",
+     "at": [
+      -3.0,
+      0.0,
+      1.6
+     ]
+    },
+    "owner": {
+     "at": [
+      1.4,
+      0.0,
+      2.2
+     ]
+    },
+    "milo": {
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "kyle": {
+     "at": [
+      3.2,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-jade-poppy",
+     "item": "poppy",
+     "heldBy": "jade"
+    }
+   ],
+   "acts": {
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 8,
+      "len": 24
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "jade": [
+      {
+       "f": 0,
+       "item": "poppy"
+      }
+     ]
+    },
+    "tags": [
+     "exit:jade@0-18",
+     "exit:owner@0-18",
+     "exit:milo@0-18",
+     "exit:kyle@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "jade",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "jade",
+    "milo"
+   ]
+  },
+  "21": {
+   "set": "glass-garden-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:kyle,milo",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 10,
+    "elevationTo": 16,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "kyle": {
+     "walk": {
+      "via": [
+       [
+        3.2,
+        0.0,
+        2.8
+       ],
+       [
+        2.2,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 111.8,
+     "look": "milo",
+     "at": [
+      3.2,
+      0.0,
+      2.8
+     ]
+    },
+    "jade": {
+     "at": [
+      -2.4,
+      0.0,
+      2.0
+     ]
+    },
+    "owner": {
+     "at": [
+      1.4,
+      0.0,
+      2.2
+     ]
+    },
+    "milo": {
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-kyle-iron-axe",
+     "item": "iron_axe",
+     "heldBy": "kyle"
+    }
+   ],
+   "acts": {
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 28
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": [
+     {
+      "f": 6,
+      "text": "<Kyle> sorry Milo...",
+      "color": "#fef08a"
+     }
+    ],
+    "held": {
+     "kyle": [
+      {
+       "f": 0,
+       "item": "iron_axe"
+      }
+     ]
+    },
+    "tags": [
+     "exit:kyle@0-18",
+     "exit:jade@0-18",
+     "exit:owner@0-18",
+     "exit:milo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kyle",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "kyle",
+    "milo"
+   ]
+  },
+  "22": {
+   "set": "glass-garden-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:owner,milo",
+    "headroom": 0.28,
+    "azimuth": 20,
+    "azimuthTo": -16,
+    "elevation": 10,
+    "elevationTo": 18,
+    "fov": 50,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      1.4,
+      0.0,
+      2.2
+     ],
+     "look": "milo"
+    },
+    "kyle": {
+     "at": [
+      2.2,
+      0.0,
+      2.4
+     ]
+    },
+    "jade": {
+     "at": [
+      -2.4,
+      0.0,
+      2.0
+     ]
+    },
+    "milo": {
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-owner-glass",
+     "item": "glass",
+     "heldBy": "owner"
+    }
+   ],
+   "acts": {
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 8,
+      "len": 16
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "owner": [
+      {
+       "f": 0,
+       "item": "glass"
+      }
+     ]
+    },
+    "tags": [
+     "exit:owner@0-18",
+     "exit:kyle@0-18",
+     "exit:jade@0-18",
+     "exit:milo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "owner",
+    "milo"
+   ]
+  },
+  "23": {
+   "set": "glass-garden-day",
+   "cam": {
+    "shot": "pull_back",
+    "subject": "two:milo,owner",
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": -18.0,
+    "elevation": 4.0,
+    "elevationTo": 14.0,
+    "fov": 40.0,
+    "fovTo": 52.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:milo,owner",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 10,
+      "fov": 48,
+      "end": 28,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "two:milo,owner",
+      "start": 28,
+      "azimuth": 16,
+      "elevation": 18,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": -20,
+      "elevationTo": 32,
+      "fovTo": 56,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "milo": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        2.2
+       ],
+       [
+        -1.0,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -104.0,
+     "look": "owner",
+     "at": [
+      -1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "owner": {
+     "at": [
+      1.4,
+      0.0,
+      2.2
+     ]
+    },
+    "kyle": {
+     "at": [
+      2.2,
+      0.0,
+      2.4
+     ]
+    },
+    "jade": {
+     "at": [
+      -2.4,
+      0.0,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "len": 28
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 12,
+      "len": 28
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "MOM'S FLOWER",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "items": [
+     {
+      "item": "poppy",
+      "from": [
+       0.77,
+       5.2,
+       2.6
+      ],
+      "land": [
+       0.77,
+       0.2,
+       2.6
+      ],
+      "f": 6,
+      "toss": 1
+     },
+     {
+      "item": "poppy",
+      "from": [
+       1.2,
+       5.65,
+       3.47
+      ],
+      "land": [
+       1.2,
+       0.2,
+       3.47
+      ],
+      "f": 8,
+      "toss": 1
+     },
+     {
+      "item": "poppy",
+      "from": [
+       0.68,
+       6.1,
+       4.69
+      ],
+      "land": [
+       0.68,
+       0.2,
+       4.69
+      ],
+      "f": 10,
+      "toss": 1
+     },
+     {
+      "item": "poppy",
+      "from": [
+       -0.24,
+       6.55,
+       3.33
+      ],
+      "land": [
+       -0.24,
+       0.2,
+       3.33
+      ],
+      "f": 12,
+      "toss": 1
+     },
+     {
+      "item": "poppy",
+      "from": [
+       -1.2,
+       5.2,
+       3.47
+      ],
+      "land": [
+       -1.2,
+       0.2,
+       3.47
+      ],
+      "f": 14,
+      "toss": 1
+     },
+     {
+      "item": "poppy",
+      "from": [
+       -2.2,
+       5.65,
+       2.6
+      ],
+      "land": [
+       -2.2,
+       0.2,
+       2.6
+      ],
+      "f": 16,
+      "toss": 1
+     },
+     {
+      "item": "poppy",
+      "from": [
+       -0.62,
+       6.1,
+       2.15
+      ],
+      "land": [
+       -0.62,
+       0.2,
+       2.15
+      ],
+      "f": 18,
+      "toss": 1
+     },
+     {
+      "item": "poppy",
+      "from": [
+       -0.46,
+       6.55,
+       1.19
+      ],
+      "land": [
+       -0.46,
+       0.2,
+       1.19
+      ],
+      "f": 20,
+      "toss": 1
+     },
+     {
+      "item": "poppy",
+      "from": [
+       0.68,
+       5.2,
+       0.51
+      ],
+      "land": [
+       0.68,
+       0.2,
+       0.51
+      ],
+      "f": 22,
+      "toss": 1
+     },
+     {
+      "item": "poppy",
+      "from": [
+       0.62,
+       5.65,
+       2.15
+      ],
+      "land": [
+       0.62,
+       0.2,
+       2.15
+      ],
+      "f": 24,
+      "toss": 1
+     }
+    ],
+    "bursts": [
+     {
+      "f": 10,
+      "kind": "sparkle",
+      "at": [
+       0.0,
+       3.0,
+       2.4
+      ],
+      "n": 24,
+      "colors": [
+       "#FDE047"
+      ]
+     }
+    ],
+    "tags": [
+     "exit:milo@0-18",
+     "exit:owner@0-18",
+     "exit:kyle@0-18",
+     "exit:jade@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "milo",
+      "f": [
+       0,
+       28
+      ]
+     },
+     {
+      "id": "owner",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "milo",
+    "owner"
+   ],
+   "fit": false
+  },
+  "24": {
+   "set": "glass-garden-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": "two:jade,milo",
+    "headroom": 0.19,
+    "azimuth": 18,
+    "azimuthTo": -14,
+    "elevation": 8,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "jade": {
+     "at": [
+      -2.4,
+      0.0,
+      2.0
+     ],
+     "look": "milo"
+    },
+    "milo": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    },
+    "owner": {
+     "at": [
+      1.4,
+      0.0,
+      2.2
+     ]
+    },
+    "kyle": {
+     "at": [
+      2.2,
+      0.0,
+      2.4
+     ]
+    }
+   },
+   "acts": {
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 8,
+      "len": 24
+     }
+    ],
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "kyle": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kyle",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:jade@0-18",
+     "exit:milo@0-18",
+     "exit:owner@0-18",
+     "exit:kyle@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "jade",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "milo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "jade",
+    "milo"
+   ]
+  },
+  "25": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:milo,jade",
+    "headroom": 0.19,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 24,
+    "elevationTo": 12,
+    "fov": 54,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "milo": {
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        2.2
+       ],
+       [
+        -1.0,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -108.4,
+     "look": "jade",
+     "at": [
+      -1.6,
+      0.0,
+      2.2
+     ]
+    },
+    "jade": {
+     "at": [
+      1.8,
+      0.0,
+      2.4
+     ],
+     "facing": -145.0,
+     "look": "milo"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "len": 26
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 26
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "milo"
+     },
+     {
+      "id": "jade"
+     }
+    ]
+   },
+   "frame": [
+    "milo",
+    "jade"
+   ]
+  },
+  "26": {
+   "set": "poppy-fort-day",
+   "cam": {
+    "shot": "sky_jump",
+    "subject": "two:milo,jade",
+    "headroom": 0.28,
+    "azimuth": -20.0,
+    "azimuthTo": 16.0,
+    "elevation": -14.0,
+    "elevationTo": -6.0,
+    "fov": 50.0,
+    "fovTo": 42.0,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:milo,jade",
+      "start": 0,
+      "azimuth": 16,
+      "elevation": 9,
+      "fov": 48,
+      "end": 30,
+      "azimuthTo": -14,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "two:milo,jade",
+      "start": 30,
+      "azimuth": -16,
+      "elevation": 12,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": 12,
+      "elevationTo": 28,
+      "fovTo": 56,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "jade": {
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        2.4
+       ],
+       [
+        1.2,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": 108.4,
+     "look": "milo",
+     "at": [
+      1.8,
+      0.0,
+      2.4
+     ]
+    },
+    "milo": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "milo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Milo",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 22,
+      "len": 28
+     }
+    ],
+    "jade": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Jade",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 24,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "MOM'S FLOWER",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "tags": [
+     "exit:jade@0-18",
+     "exit:milo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "milo",
+      "f": [
+       0,
+       30
+      ]
+     },
+     {
+      "id": "jade",
+      "f": [
+       0,
+       30
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "milo",
+    "jade"
+   ],
+   "fit": false
+  }
+ }
+}

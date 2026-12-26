@@ -1,0 +1,65 @@
+{
+  "spawn-meadow-day": {
+    "ring_center": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "bridge_front": [
+      0.0,
+      0.0,
+      -4.0
+    ],
+    "billboard_at": [
+      0.0,
+      5.2,
+      -9.0
+    ]
+  },
+  "crater-night": {
+    "crater_rim": [
+      0.0,
+      0.0,
+      1.6
+    ],
+    "crater_center": [
+      0.0,
+      0.0,
+      -3.0
+    ]
+  },
+  "pier-day": {
+    "pier_center": [
+      0.0,
+      0.0,
+      2.5
+    ],
+    "cabin_front": [
+      0.0,
+      0.0,
+      -2.5
+    ],
+    "billboard_at": [
+      0.0,
+      5.4,
+      -3.0
+    ]
+  },
+  "spawn-dawn-circle": {
+    "ring_center": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "bridge_front": [
+      0.0,
+      0.0,
+      -4.0
+    ],
+    "billboard_at": [
+      0.0,
+      5.2,
+      -9.0
+    ]
+  }
+}

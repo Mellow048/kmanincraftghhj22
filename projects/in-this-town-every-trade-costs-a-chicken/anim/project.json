@@ -1,0 +1,29 @@
+{
+  "slug": "in-this-town-every-trade-costs-a-chicken",
+  "title": "In This Town, Every Trade Costs A Chicken",
+  "topic": "in-this-town",
+  "frameworkVersion": 4,
+  "stage": "public/mc-preview/in-this-town-every-trade-costs-a-chicken",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownEveryTradeCostsAChicken",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "sections": {
+    "1": [
+      "01",
+      "26"
+    ]
+  },
+  "direction": {
+    "shader": "server-shaders",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.6,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat",
+      "autoColor": true
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "defaultSet": "ice-canal-day",
+  "shots": {
+    "01": "ice-canal-day",
+    "02": "ice-canal-day",
+    "03": "ice-canal-day",
+    "04": "ice-canal-day",
+    "05": "ice-canal-day",
+    "06": "ice-canal-day",
+    "07": "flood-dock-night",
+    "08": "flood-dock-night",
+    "09": "flood-dock-night",
+    "10": "flood-dock-night",
+    "11": "flood-dock-night",
+    "12": "flood-dock-night",
+    "13": "ice-canal-day",
+    "14": "ice-canal-day",
+    "15": "ice-canal-day",
+    "16": "ice-canal-day",
+    "17": "lantern-harbor-day",
+    "18": "lantern-harbor-day",
+    "19": "lantern-harbor-day",
+    "20": "lantern-harbor-day",
+    "21": "lantern-harbor-day",
+    "22": "lantern-harbor-day",
+    "23": "ice-canal-day",
+    "24": "ice-canal-day",
+    "25": "ice-canal-day",
+    "26": "ice-canal-day"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "defaultSet": "skybridge-market-day",
+  "shots": {
+    "01": "skybridge-market-day",
+    "02": "skybridge-market-day",
+    "03": "skybridge-market-day",
+    "04": "skybridge-market-day",
+    "05": "skybridge-market-day",
+    "06": "skybridge-market-day",
+    "07": "meadow-valley-night",
+    "08": "meadow-valley-night",
+    "09": "meadow-valley-night",
+    "10": "meadow-valley-night",
+    "11": "meadow-valley-night",
+    "12": "meadow-valley-night",
+    "13": "flower-park-day",
+    "14": "flower-park-day",
+    "15": "flower-park-day",
+    "16": "flower-park-day",
+    "17": "flower-park-day",
+    "18": "flower-park-day",
+    "19": "skybridge-market-day",
+    "20": "skybridge-market-day",
+    "21": "skybridge-market-day",
+    "22": "skybridge-market-day",
+    "23": "skybridge-market-day",
+    "24": "skybridge-market-day",
+    "25": "flower-park-day",
+    "26": "flower-park-day"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "defaultSet": "chicken-bazaar-day",
+  "shots": {
+    "01": "chicken-bazaar-day",
+    "02": "chicken-bazaar-day",
+    "03": "chicken-bazaar-day",
+    "04": "chicken-bazaar-day",
+    "05": "chicken-bazaar-day",
+    "06": "chicken-bazaar-day",
+    "07": "coop-yard-night",
+    "08": "coop-yard-night",
+    "09": "coop-yard-night",
+    "10": "coop-yard-night",
+    "11": "coop-yard-night",
+    "12": "coop-yard-night",
+    "13": "hay-feast-day",
+    "14": "hay-feast-day",
+    "15": "hay-feast-day",
+    "16": "hay-feast-day",
+    "17": "hay-feast-day",
+    "18": "hay-feast-day",
+    "19": "chicken-bazaar-day",
+    "20": "chicken-bazaar-day",
+    "21": "chicken-bazaar-day",
+    "22": "chicken-bazaar-day",
+    "23": "chicken-bazaar-day",
+    "24": "chicken-bazaar-day",
+    "25": "hay-feast-day",
+    "26": "hay-feast-day"
+  }
+}

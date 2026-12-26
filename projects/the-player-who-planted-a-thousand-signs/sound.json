@@ -1,0 +1,30 @@
+{
+  "film": "the-player-who-planted-a-thousand-signs",
+  "music": {
+    "track": "assets/music/up_happy.m4a",
+    "trackFrom": 2.5,
+    "gain": -14,
+    "sections": [
+      { "from": "01", "mood": "hope", "track": "assets/music/up_happy.m4a", "gain": 0 },
+      { "from": "11", "mood": "sad", "track": "assets/music/up_sad.m4a", "gain": 0.5 },
+      { "from": "15", "mood": "sad", "track": "assets/music/up_sad.m4a", "gain": -0.5 },
+      { "from": "17", "mood": "none" },
+      { "from": "19", "mood": "hope", "track": "assets/music/up_happy.m4a", "gain": 0.7 },
+      { "from": "23", "mood": "wonder", "track": "assets/music/up_happy.m4a", "gain": 1.0 }
+    ]
+  },
+  "beds": [
+    { "from": "01", "to": "10", "bed": "village", "gain": -25 },
+    { "from": "11", "to": "16", "bed": "night", "gain": -24 },
+    { "from": "17", "to": "26", "bed": "village", "gain": -25 }
+  ],
+  "sfx": [
+    { "cue": "01", "sfx": "pop", "word": "thousand" },
+    { "cue": "03", "sfx": "place", "word": "planted" },
+    { "cue": "12", "sfx": "boom", "word": "blasted" },
+    { "cue": "15", "sfx": "place", "word": "lantern" },
+    { "cue": "19", "sfx": "pop", "word": "shouted" },
+    { "cue": "23", "sfx": "sparkle", "word": "rebuilt" },
+    { "cue": "24", "sfx": "sparkle", "word": "welcome" }
+  ]
+}

@@ -1,0 +1,5178 @@
+{
+ "frameworkVersion": 4,
+ "continuous": true,
+ "maxCuts": 3,
+ "shader": "server-shaders",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.6,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat",
+  "autoColor": true
+ },
+ "cast": {
+  "nico": {
+   "mob": "player",
+   "skin": "wide/itt_red",
+   "h": 1.8,
+   "tag": "Nico"
+  },
+  "vex": {
+   "mob": "player",
+   "skin": "wide/server_bully",
+   "h": 1.8,
+   "tag": "MayorVex",
+   "wear": [
+    {
+     "kind": "crown",
+     "slot": "hat"
+    },
+    {
+     "kind": "sunglasses",
+     "slot": "eyes"
+    }
+   ]
+  },
+  "tessa": {
+   "mob": "player",
+   "skin": "wide/itt_girl",
+   "h": 1.8,
+   "tag": "Tessa"
+  },
+  "butcher": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "butcher",
+   "h": 1.95
+  },
+  "golem": {
+   "mob": "iron_golem",
+   "h": 2.7
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "mayor-plaza-box",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:vex,nico",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "crane_dive",
+      "subject": "two:vex,nico",
+      "start": 0,
+      "azimuth": -24,
+      "elevation": 54,
+      "fov": 56,
+      "end": 30,
+      "azimuthTo": 14,
+      "elevationTo": 12,
+      "fovTo": 46,
+      "move": "cut",
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:vex,nico",
+      "start": 30,
+      "azimuth": 16,
+      "elevation": 8,
+      "fov": 48,
+      "end": "end",
+      "azimuthTo": -14,
+      "fovTo": 40,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        2.2,
+        0.0,
+        0.8
+       ],
+       [
+        1.8,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 33.7,
+     "look": "nico",
+     "at": [
+      2.2,
+      0.0,
+      0.8
+     ]
+    },
+    "nico": {
+     "walk": {
+      "via": [
+       [
+        -3.0,
+        0.0,
+        3.6
+       ],
+       [
+        -2.2,
+        0.0,
+        3.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -104.0,
+     "look": "vex",
+     "at": [
+      -3.0,
+      0.0,
+      3.6
+     ]
+    },
+    "tessa": {
+     "at": [
+      -0.4,
+      0.0,
+      4.6
+     ],
+     "facing": -145.6,
+     "look": "vex"
+    },
+    "butcher": {
+     "at": [
+      4.0,
+      0.0,
+      3.4
+     ],
+     "facing": 145.3,
+     "look": "vex"
+    }
+   },
+   "props": [
+    {
+     "id": "held-vex-emerald",
+     "item": "emerald",
+     "heldBy": "vex"
+    },
+    {
+     "id": "held-nico-book",
+     "item": "book",
+     "heldBy": "nico"
+    }
+   ],
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 28
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 20,
+      "len": 22
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "hipsHands",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.0,
+         4.9,
+         -4.5
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.1,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.1,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.1,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.1,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       2.0,
+       6.0,
+       -4.38
+      ],
+      "face": "+z",
+      "text": "LIES: 14",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "held": {
+     "vex": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ],
+     "nico": [
+      {
+       "f": 0,
+       "item": "book"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       0,
+       30
+      ]
+     },
+     {
+      "id": "nico",
+      "f": [
+       0,
+       30
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "vex",
+    "nico"
+   ],
+   "fit": false
+  },
+  "02": {
+   "set": "mayor-plaza-box",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:vex,tessa",
+    "headroom": 0.28,
+    "azimuth": 24,
+    "azimuthTo": -20,
+    "elevation": 42,
+    "elevationTo": 16,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "at": [
+      1.8,
+      0.0,
+      1.4
+     ],
+     "look": "tessa"
+    },
+    "tessa": {
+     "walk": {
+      "via": [
+       [
+        -0.4,
+        0.0,
+        4.6
+       ],
+       [
+        -0.8,
+        0.0,
+        3.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 153.4,
+     "look": "vex",
+     "at": [
+      -0.4,
+      0.0,
+      4.6
+     ]
+    },
+    "nico": {
+     "at": [
+      -2.2,
+      0.0,
+      3.4
+     ]
+    },
+    "butcher": {
+     "at": [
+      4.0,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-vex-emerald",
+     "item": "emerald",
+     "heldBy": "vex"
+    }
+   ],
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 8,
+      "len": 26
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "shrug",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.0,
+         4.9,
+         -4.5
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.1,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.1,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.1,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.1,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       2.0,
+       6.0,
+       -4.38
+      ],
+      "face": "+z",
+      "text": "LIES: 14",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "held": {
+     "vex": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "tags": [
+     "exit:vex@0-18",
+     "exit:tessa@0-18",
+     "exit:nico@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "tessa",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex",
+    "tessa"
+   ]
+  },
+  "03": {
+   "set": "mayor-plaza-box",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "vex",
+    "headroom": 0.19,
+    "azimuth": 26,
+    "azimuthTo": -8,
+    "elevation": 2,
+    "elevationTo": 6,
+    "fov": 40,
+    "fovTo": 34,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        1.4
+       ],
+       [
+        1.6,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 18.4,
+     "look": "nico",
+     "at": [
+      1.8,
+      0.0,
+      1.4
+     ]
+    },
+    "tessa": {
+     "at": [
+      -0.8,
+      0.0,
+      3.8
+     ]
+    },
+    "nico": {
+     "at": [
+      -2.2,
+      0.0,
+      3.4
+     ]
+    },
+    "butcher": {
+     "at": [
+      4.0,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-vex-emerald",
+     "item": "emerald",
+     "heldBy": "vex"
+    }
+   ],
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 12,
+      "len": 24
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "patChest",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "patChest",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.6,
+       2.55,
+       2.0
+      ],
+      "text": "HUGE MANSION!",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 6
+     }
+    ],
+    "held": {
+     "vex": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "tags": [
+     "exit:vex@0-18",
+     "exit:tessa@0-18",
+     "exit:nico@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex"
+   ]
+  },
+  "04": {
+   "set": "mayor-plaza-box",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:vex,nico",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": 22,
+    "elevation": 10,
+    "elevationTo": 22,
+    "fov": 52,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        1.6,
+        0.0,
+        2.0
+       ],
+       [
+        1.8,
+        0.0,
+        1.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 67.0,
+     "look": "nico",
+     "at": [
+      1.6,
+      0.0,
+      2.0
+     ]
+    },
+    "nico": {
+     "at": [
+      -2.2,
+      0.0,
+      3.4
+     ],
+     "look": "vex"
+    },
+    "tessa": {
+     "at": [
+      -0.8,
+      0.0,
+      3.8
+     ]
+    },
+    "butcher": {
+     "at": [
+      4.0,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 28
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 14,
+      "len": 24
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "wipeBrow",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.0,
+         4.9,
+         -4.5
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.1,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.1,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.1,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.1,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       2.0,
+       6.0,
+       -4.38
+      ],
+      "face": "+z",
+      "text": "LIES: 14",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "bursts": [
+     {
+      "f": 18,
+      "kind": "dust",
+      "at": [
+       2.2,
+       2.2,
+       -1.5
+      ],
+      "n": 18,
+      "colors": [
+       "#8B5A2B"
+      ]
+     }
+    ],
+    "tags": [
+     "exit:vex@0-18",
+     "exit:nico@0-18",
+     "exit:tessa@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "nico",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex",
+    "nico"
+   ]
+  },
+  "05": {
+   "set": "mayor-plaza-box",
+   "cam": {
+    "shot": "closeup",
+    "subject": "tessa",
+    "headroom": 0.19,
+    "azimuth": -52.0,
+    "azimuthTo": -16.0,
+    "elevation": 8,
+    "elevationTo": 2,
+    "fov": 40,
+    "fovTo": 34,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "tessa": {
+     "walk": {
+      "via": [
+       [
+        -0.8,
+        0.0,
+        3.8
+       ],
+       [
+        -0.4,
+        0.0,
+        3.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": -135.0,
+     "look": "vex",
+     "at": [
+      -0.8,
+      0.0,
+      3.8
+     ]
+    },
+    "vex": {
+     "at": [
+      1.8,
+      0.0,
+      1.2
+     ]
+    },
+    "nico": {
+     "at": [
+      -2.2,
+      0.0,
+      3.4
+     ]
+    },
+    "butcher": {
+     "at": [
+      4.0,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-tessa-bread",
+     "item": "bread",
+     "heldBy": "tessa"
+    }
+   ],
+   "acts": {
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 8,
+      "len": 28
+     }
+    ],
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "lookUp",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "eyelids": [
+     [
+      0,
+      0.0
+     ],
+     [
+      10,
+      0.94
+     ],
+     [
+      28,
+      0.94
+     ],
+     [
+      44,
+      0.0
+     ]
+    ],
+    "held": {
+     "tessa": [
+      {
+       "f": 0,
+       "item": "bread"
+      }
+     ]
+    },
+    "tags": [
+     "exit:tessa@0-18",
+     "exit:vex@0-18",
+     "exit:nico@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "tessa",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "tessa"
+   ]
+  },
+  "06": {
+   "set": "mayor-plaza-box",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "tessa",
+    "headroom": 0.19,
+    "azimuth": 24,
+    "azimuthTo": -6,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "tessa": {
+     "walk": {
+      "via": [
+       [
+        -0.4,
+        0.0,
+        3.4
+       ],
+       [
+        0.2,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -71.6,
+     "look": "butcher",
+     "at": [
+      -0.4,
+      0.0,
+      3.4
+     ]
+    },
+    "vex": {
+     "at": [
+      1.8,
+      0.0,
+      1.2
+     ]
+    },
+    "nico": {
+     "at": [
+      -2.2,
+      0.0,
+      3.4
+     ]
+    },
+    "butcher": {
+     "at": [
+      4.0,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-tessa-bread",
+     "item": "bread",
+     "heldBy": "tessa"
+    }
+   ],
+   "acts": {
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "shrug",
+      "f": 14,
+      "len": 24
+     }
+    ],
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "armsCrossed",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "lean",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.2,
+       2.55,
+       3.6
+      ],
+      "text": "WHERE'S STAIRS?",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "held": {
+     "tessa": [
+      {
+       "f": 0,
+       "item": "bread"
+      }
+     ]
+    },
+    "tags": [
+     "exit:tessa@0-18",
+     "exit:vex@0-18",
+     "exit:nico@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "tessa",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "tessa"
+   ]
+  },
+  "07": {
+   "set": "shrink-street-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "vex",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "birds_eye",
+      "subject": "vex",
+      "start": 0,
+      "azimuth": -26,
+      "elevation": 44,
+      "fov": 56,
+      "end": 28,
+      "azimuthTo": 14,
+      "elevationTo": 20,
+      "fovTo": 44,
+      "move": "cut",
+      "ease": "linear"
+     },
+     {
+      "shot": "follow_cam",
+      "subject": "vex",
+      "start": 28,
+      "azimuth": 20,
+      "elevation": 10,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -12,
+      "fovTo": 40,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        3.6,
+        0.0,
+        3.0
+       ],
+       [
+        -0.8,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": 107.7,
+     "sneak": true,
+     "at": [
+      3.6,
+      0.0,
+      3.0
+     ]
+    },
+    "golem": {
+     "at": [
+      4.4,
+      0.0,
+      2.2
+     ],
+     "facing": -30.0,
+     "look": "vex"
+    },
+    "tessa": {
+     "at": [
+      -4.4,
+      0.0,
+      3.2
+     ],
+     "facing": -91.4,
+     "look": "vex"
+    },
+    "butcher": {
+     "at": [
+      4.2,
+      0.0,
+      2.8
+     ],
+     "facing": 32.0,
+     "look": "vex"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "hipsHands",
+      "f": 15,
+      "len": 18
+     },
+     {
+      "kind": "hipsHands",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "lookHands",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "sigh",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 7
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "vex"
+   ],
+   "fit": false
+  },
+  "08": {
+   "set": "shrink-street-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": "vex",
+    "headroom": 0.19,
+    "azimuth": -24,
+    "azimuthTo": 14,
+    "elevation": 11,
+    "elevationTo": 16,
+    "fov": 44,
+    "fovTo": 35,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        -0.8,
+        0.0,
+        1.6
+       ],
+       [
+        -1.6,
+        0.0,
+        0.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 135.0,
+     "look": "tessa",
+     "at": [
+      -0.8,
+      0.0,
+      1.6
+     ]
+    },
+    "golem": {
+     "at": [
+      4.4,
+      0.0,
+      2.2
+     ]
+    },
+    "tessa": {
+     "at": [
+      -4.4,
+      0.0,
+      3.2
+     ]
+    },
+    "butcher": {
+     "at": [
+      4.2,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-vex-emerald",
+     "item": "emerald",
+     "heldBy": "vex"
+    }
+   ],
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 10,
+      "len": 22
+     },
+     {
+      "kind": "swing",
+      "f": 28,
+      "len": 16
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "shrug",
+      "f": 15,
+      "len": 18
+     },
+     {
+      "kind": "shrug",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "sigh",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "lookHands",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "at": [
+       -2,
+       0,
+       -1
+      ],
+      "face": "+z",
+      "open": [
+       [
+        0,
+        0.0
+       ],
+       [
+        10,
+        0.9
+       ],
+       [
+        46,
+        0.9
+       ],
+       [
+        52,
+        0.0
+       ]
+      ]
+     }
+    ],
+    "held": {
+     "vex": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "tags": [
+     "exit:vex@0-18",
+     "exit:golem@0-18",
+     "exit:tessa@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex"
+   ]
+  },
+  "09": {
+   "set": "shrink-street-night",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "two:golem,vex",
+    "headroom": 0.19,
+    "azimuth": 28,
+    "azimuthTo": -14,
+    "elevation": 2,
+    "elevationTo": 12,
+    "fov": 50,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        4.4,
+        0.0,
+        2.2
+       ],
+       [
+        1.2,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "facing": 97.1,
+     "look": "vex",
+     "at": [
+      4.4,
+      0.0,
+      2.2
+     ]
+    },
+    "vex": {
+     "at": [
+      -1.6,
+      0.0,
+      0.8
+     ],
+     "look": "golem"
+    },
+    "tessa": {
+     "at": [
+      -4.4,
+      0.0,
+      3.2
+     ]
+    },
+    "butcher": {
+     "at": [
+      4.2,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-vex-emerald",
+     "item": "emerald",
+     "heldBy": "vex"
+    }
+   ],
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 16,
+      "len": 26
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "hipsHands",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "vex": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "tags": [
+     "exit:golem@0-18",
+     "exit:vex@0-18",
+     "exit:tessa@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "golem",
+    "vex"
+   ]
+  },
+  "10": {
+   "set": "shrink-street-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:vex,golem",
+    "headroom": 0.28,
+    "azimuth": -18,
+    "azimuthTo": 22,
+    "elevation": 10,
+    "elevationTo": 20,
+    "fov": 46,
+    "fovTo": 38,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        0.8
+       ],
+       [
+        -0.8,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -53.1,
+     "look": "golem",
+     "at": [
+      -1.6,
+      0.0,
+      0.8
+     ]
+    },
+    "golem": {
+     "at": [
+      1.2,
+      0.0,
+      1.8
+     ],
+     "look": "vex"
+    },
+    "tessa": {
+     "at": [
+      -4.4,
+      0.0,
+      3.2
+     ]
+    },
+    "butcher": {
+     "at": [
+      4.2,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 8,
+      "len": 28
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "patChest",
+      "f": 15,
+      "len": 18
+     },
+     {
+      "kind": "patChest",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "hipsHands",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "shake": [
+     [
+      10,
+      0.25
+     ],
+     [
+      22,
+      0.0
+     ]
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       -0.8,
+       2.55,
+       1.4
+      ],
+      "text": "CREAK!",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 10
+     }
+    ],
+    "tags": [
+     "exit:vex@0-18",
+     "exit:golem@0-18",
+     "exit:tessa@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex",
+    "golem"
+   ]
+  },
+  "11": {
+   "set": "shrink-street-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "two:vex,golem",
+    "headroom": 0.19,
+    "azimuth": -26,
+    "azimuthTo": 16,
+    "elevation": 11,
+    "elevationTo": 16,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        -0.8,
+        0.0,
+        1.4
+       ],
+       [
+        -1.8,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 12,
+      "speed": 0.05
+     },
+     "facing": 59.0,
+     "at": [
+      -0.8,
+      0.0,
+      1.4
+     ]
+    },
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        1.2,
+        0.0,
+        1.8
+       ],
+       [
+        0.6,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": 90.0,
+     "look": "vex",
+     "at": [
+      1.2,
+      0.0,
+      1.8
+     ]
+    },
+    "tessa": {
+     "at": [
+      -4.4,
+      0.0,
+      3.2
+     ]
+    },
+    "butcher": {
+     "at": [
+      4.2,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 6,
+      "len": 14
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "shrug",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       -0.38,
+       2.2,
+       2.4
+      ],
+      "land": [
+       -0.38,
+       0.2,
+       2.4
+      ],
+      "f": 14,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.23,
+       2.65,
+       2.97
+      ],
+      "land": [
+       -0.23,
+       0.2,
+       2.97
+      ],
+      "f": 16,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.8,
+       3.1,
+       3.6
+      ],
+      "land": [
+       -0.8,
+       0.2,
+       3.6
+      ],
+      "f": 18,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -1.1,
+       3.55,
+       2.7
+      ],
+      "land": [
+       -1.1,
+       0.2,
+       2.7
+      ],
+      "f": 20,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -1.61,
+       2.2,
+       2.4
+      ],
+      "land": [
+       -1.61,
+       0.2,
+       2.4
+      ],
+      "f": 22,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -1.65,
+       2.65,
+       1.55
+      ],
+      "land": [
+       -1.65,
+       0.2,
+       1.55
+      ],
+      "f": 24,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.8,
+       3.1,
+       1.98
+      ],
+      "land": [
+       -0.8,
+       0.2,
+       1.98
+      ],
+      "f": 26,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.23,
+       3.55,
+       1.83
+      ],
+      "land": [
+       -0.23,
+       0.2,
+       1.83
+      ],
+      "f": 28,
+      "toss": 1
+     }
+    ],
+    "bursts": [
+     {
+      "f": 14,
+      "kind": "sparkle",
+      "at": [
+       -0.8,
+       1.0,
+       2.4
+      ],
+      "n": 18,
+      "colors": [
+       "#2ECC71"
+      ]
+     }
+    ],
+    "tags": [
+     "exit:vex@0-18",
+     "exit:golem@0-18",
+     "exit:tessa@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex",
+    "golem"
+   ]
+  },
+  "12": {
+   "set": "shrink-street-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:tessa,butcher",
+    "headroom": 0.19,
+    "azimuth": 20,
+    "azimuthTo": -18,
+    "elevation": 18,
+    "elevationTo": 10,
+    "fov": 56,
+    "fovTo": 44,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "tessa": {
+     "walk": {
+      "via": [
+       [
+        -4.4,
+        0.0,
+        3.2
+       ],
+       [
+        -3.2,
+        0.0,
+        3.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -99.5,
+     "look": "vex",
+     "at": [
+      -4.4,
+      0.0,
+      3.2
+     ]
+    },
+    "butcher": {
+     "walk": {
+      "via": [
+       [
+        4.2,
+        0.0,
+        2.8
+       ],
+       [
+        3.2,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 90.0,
+     "look": "vex",
+     "at": [
+      4.2,
+      0.0,
+      2.8
+     ]
+    },
+    "vex": {
+     "at": [
+      -1.8,
+      0.0,
+      2.0
+     ]
+    },
+    "golem": {
+     "at": [
+      0.6,
+      0.0,
+      1.8
+     ]
+    }
+   },
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 8,
+      "len": 28
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 12,
+      "len": 26
+     }
+    ],
+    "golem": [
+     {
+      "kind": "patChest",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "patChest",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:tessa@0-18",
+     "exit:butcher@0-18",
+     "exit:vex@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "tessa",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "butcher",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "tessa",
+    "butcher"
+   ]
+  },
+  "13": {
+   "set": "truth-court-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:nico,vex",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "crane_dive",
+      "subject": "two:nico,vex",
+      "start": 0,
+      "azimuth": -28,
+      "elevation": 50,
+      "fov": 56,
+      "end": 28,
+      "azimuthTo": 14,
+      "elevationTo": 14,
+      "fovTo": 45,
+      "move": "cut",
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:nico,vex",
+      "start": 28,
+      "azimuth": 16,
+      "elevation": 10,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -14,
+      "fovTo": 39,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "nico": {
+     "walk": {
+      "via": [
+       [
+        -3.2,
+        0.0,
+        4.2
+       ],
+       [
+        -1.6,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": -138.4,
+     "look": "vex",
+     "at": [
+      -3.2,
+      0.0,
+      4.2
+     ]
+    },
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        4.0
+       ],
+       [
+        0.8,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": 140.7,
+     "look": "nico",
+     "at": [
+      2.6,
+      0.0,
+      4.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.8,
+      0.0,
+      2.6
+     ],
+     "facing": 30.0,
+     "look": "vex"
+    },
+    "butcher": {
+     "at": [
+      3.8,
+      0.0,
+      2.6
+     ],
+     "facing": -30.0,
+     "look": "vex"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     }
+    ],
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "wipeBrow",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 7
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "nico",
+      "f": [
+       0,
+       28
+      ]
+     },
+     {
+      "id": "vex",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "nico",
+    "vex"
+   ],
+   "fit": false
+  },
+  "14": {
+   "set": "truth-court-day",
+   "cam": {
+    "shot": "pull_back",
+    "subject": "two:nico,vex",
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": -18.0,
+    "elevation": 4.0,
+    "elevationTo": 14.0,
+    "fov": 40.0,
+    "fovTo": 52.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:nico,vex",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 10,
+      "fov": 46,
+      "end": 28,
+      "azimuthTo": 12,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "two:nico,vex",
+      "start": 28,
+      "azimuth": 14,
+      "elevation": 18,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": -18,
+      "elevationTo": 30,
+      "fovTo": 56,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "nico": {
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        2.4
+       ],
+       [
+        -1.0,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": -123.7,
+     "look": "vex",
+     "at": [
+      -1.6,
+      0.0,
+      2.4
+     ]
+    },
+    "vex": {
+     "at": [
+      0.8,
+      0.0,
+      1.8
+     ],
+     "look": "nico"
+    },
+    "tessa": {
+     "at": [
+      -3.8,
+      0.0,
+      2.6
+     ]
+    },
+    "butcher": {
+     "at": [
+      3.8,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-nico-book",
+     "item": "book",
+     "heldBy": "nico"
+    }
+   ],
+   "acts": {
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 10,
+      "len": 14
+     },
+     {
+      "kind": "point",
+      "f": 24,
+      "len": 26
+     }
+    ],
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "lookUp",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 18,
+      "kind": "sparkle",
+      "at": [
+       -1.0,
+       1.8,
+       2.0
+      ],
+      "n": 14,
+      "colors": [
+       "#FFFFFF"
+      ]
+     }
+    ],
+    "held": {
+     "nico": [
+      {
+       "f": 0,
+       "item": "book"
+      }
+     ]
+    },
+    "tags": [
+     "exit:nico@0-18",
+     "exit:vex@0-18",
+     "exit:tessa@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "nico",
+      "f": [
+       0,
+       28
+      ]
+     },
+     {
+      "id": "vex",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "nico",
+    "vex"
+   ],
+   "fit": false
+  },
+  "15": {
+   "set": "truth-court-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:vex,nico",
+    "headroom": 0.28,
+    "azimuth": 22,
+    "azimuthTo": -18,
+    "elevation": 14,
+    "elevationTo": 22,
+    "fov": 48,
+    "fovTo": 41,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "at": [
+      0.8,
+      0.0,
+      1.8
+     ],
+     "look": "nico"
+    },
+    "nico": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.8,
+      0.0,
+      2.6
+     ]
+    },
+    "butcher": {
+     "at": [
+      3.8,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-nico-book",
+     "item": "book",
+     "heldBy": "nico"
+    }
+   ],
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 15,
+      "len": 16
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "armsCrossed",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "lean",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "nico": [
+      {
+       "f": 0,
+       "item": "book"
+      }
+     ]
+    },
+    "tags": [
+     "exit:vex@0-18",
+     "exit:nico@0-18",
+     "exit:tessa@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "nico",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex",
+    "nico"
+   ]
+  },
+  "16": {
+   "set": "truth-court-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": "vex",
+    "headroom": 0.19,
+    "azimuth": -20,
+    "azimuthTo": 14,
+    "elevation": 8,
+    "elevationTo": 2,
+    "fov": 40,
+    "fovTo": 34,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        0.8,
+        0.0,
+        1.8
+       ],
+       [
+        0.4,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.025
+     },
+     "facing": 45.0,
+     "look": "nico",
+     "at": [
+      0.8,
+      0.0,
+      1.8
+     ]
+    },
+    "nico": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.8,
+      0.0,
+      2.6
+     ]
+    },
+    "butcher": {
+     "at": [
+      3.8,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 18,
+      "len": 32
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "lookHands",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "sigh",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:vex@0-18",
+     "exit:nico@0-18",
+     "exit:tessa@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex"
+   ]
+  },
+  "17": {
+   "set": "truth-court-day",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "vex",
+    "headroom": 0.19,
+    "azimuth": 28,
+    "azimuthTo": -6,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "at": [
+      0.4,
+      0.0,
+      2.2
+     ],
+     "look": "nico"
+    },
+    "nico": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    },
+    "tessa": {
+     "at": [
+      -3.8,
+      0.0,
+      2.6
+     ]
+    },
+    "butcher": {
+     "at": [
+      3.8,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "wave",
+      "f": 12,
+      "len": 26
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "sigh",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "lookHands",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.4,
+       2.55,
+       2.2
+      ],
+      "text": "I DID IT!",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "dir": -1,
+      "dur": 6
+     }
+    ],
+    "tags": [
+     "exit:vex@0-18",
+     "exit:nico@0-18",
+     "exit:tessa@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex"
+   ]
+  },
+  "18": {
+   "set": "truth-court-day",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:vex,nico",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 38,
+    "elevationTo": 16,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "tessa": {
+     "walk": {
+      "via": [
+       [
+        -3.8,
+        0.0,
+        2.6
+       ],
+       [
+        -2.8,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -101.3,
+     "look": "vex",
+     "at": [
+      -3.8,
+      0.0,
+      2.6
+     ]
+    },
+    "vex": {
+     "at": [
+      0.4,
+      0.0,
+      2.2
+     ]
+    },
+    "nico": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ]
+    },
+    "butcher": {
+     "at": [
+      3.8,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 10,
+      "len": 24
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 14,
+      "len": 24
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "hipsHands",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:tessa@0-18",
+     "exit:vex@0-18",
+     "exit:nico@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "nico",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex",
+    "nico"
+   ]
+  },
+  "19": {
+   "set": "mayor-plaza-manor",
+   "cam": {
+    "shot": "pull_back",
+    "subject": "two:vex,nico",
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": -18.0,
+    "elevation": 4.0,
+    "elevationTo": 14.0,
+    "fov": 40.0,
+    "fovTo": 52.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:vex,nico",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 10,
+      "fov": 48,
+      "end": 28,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "two:vex,nico",
+      "start": 28,
+      "azimuth": 16,
+      "elevation": 18,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": -20,
+      "elevationTo": 32,
+      "fovTo": 56,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        2.2,
+        0.0,
+        1.8
+       ],
+       [
+        1.6,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 45.0,
+     "look": "nico",
+     "at": [
+      2.2,
+      0.0,
+      1.8
+     ]
+    },
+    "nico": {
+     "at": [
+      -2.2,
+      0.0,
+      3.4
+     ],
+     "facing": -100.0,
+     "look": "vex"
+    },
+    "tessa": {
+     "at": [
+      -0.4,
+      0.0,
+      4.6
+     ],
+     "facing": -130.0,
+     "look": "vex"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "len": 30
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 10,
+      "len": 28
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.4,
+         -3.5
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.5,
+       -3.38
+      ],
+      "face": "+z",
+      "text": "LIES: 0!",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       0.9,
+       5.2,
+       5.0
+      ],
+      "land": [
+       0.9,
+       0.2,
+       5.0
+      ],
+      "f": 4,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       1.29,
+       5.65,
+       5.79
+      ],
+      "land": [
+       1.29,
+       0.2,
+       5.79
+      ],
+      "f": 6,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       0.82,
+       6.1,
+       6.9
+      ],
+      "land": [
+       0.82,
+       0.2,
+       6.9
+      ],
+      "f": 8,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.02,
+       6.55,
+       5.67
+      ],
+      "land": [
+       -0.02,
+       0.2,
+       5.67
+      ],
+      "f": 10,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.89,
+       5.2,
+       5.79
+      ],
+      "land": [
+       -0.89,
+       0.2,
+       5.79
+      ],
+      "f": 12,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -1.8,
+       5.65,
+       5.0
+      ],
+      "land": [
+       -1.8,
+       0.2,
+       5.0
+      ],
+      "f": 14,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.37,
+       6.1,
+       4.59
+      ],
+      "land": [
+       -0.37,
+       0.2,
+       4.59
+      ],
+      "f": 16,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.22,
+       6.55,
+       3.72
+      ],
+      "land": [
+       -0.22,
+       0.2,
+       3.72
+      ],
+      "f": 18,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       0.82,
+       5.2,
+       3.1
+      ],
+      "land": [
+       0.82,
+       0.2,
+       3.1
+      ],
+      "f": 20,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       0.77,
+       5.65,
+       4.59
+      ],
+      "land": [
+       0.77,
+       0.2,
+       4.59
+      ],
+      "f": 22,
+      "toss": 1
+     }
+    ],
+    "bursts": [
+     {
+      "f": 8,
+      "kind": "sparkle",
+      "at": [
+       0.2,
+       3.0,
+       4.2
+      ],
+      "n": 24,
+      "colors": [
+       "#2ECC71"
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       0,
+       28
+      ]
+     },
+     {
+      "id": "nico",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "vex",
+    "nico"
+   ],
+   "fit": false
+  },
+  "20": {
+   "set": "mayor-plaza-manor",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "vex",
+    "headroom": 0.19,
+    "azimuth": 12,
+    "azimuthTo": 34,
+    "elevation": 24,
+    "elevationTo": 32,
+    "fov": 54,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        1.6,
+        0.0,
+        2.4
+       ],
+       [
+        1.8,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -166.0,
+     "look": "nico",
+     "at": [
+      1.6,
+      0.0,
+      2.4
+     ]
+    },
+    "nico": {
+     "at": [
+      -2.2,
+      0.0,
+      3.4
+     ]
+    },
+    "tessa": {
+     "at": [
+      -0.4,
+      0.0,
+      4.6
+     ]
+    }
+   },
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 10,
+      "len": 24
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.4,
+         -3.5
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.5,
+       -3.38
+      ],
+      "face": "+z",
+      "text": "LIES: 0!",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "tags": [
+     "exit:vex@0-18",
+     "exit:nico@0-18",
+     "exit:tessa@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex"
+   ]
+  },
+  "21": {
+   "set": "mayor-plaza-manor",
+   "cam": {
+    "shot": "crane_dive",
+    "subject": "vex",
+    "headroom": 0.28,
+    "azimuth": -28,
+    "azimuthTo": 18,
+    "elevation": 46,
+    "elevationTo": 14,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "at": [
+      1.8,
+      0.0,
+      1.6
+     ],
+     "look": "nico"
+    },
+    "nico": {
+     "at": [
+      -2.2,
+      0.0,
+      3.4
+     ]
+    },
+    "tessa": {
+     "at": [
+      -0.4,
+      0.0,
+      4.6
+     ]
+    }
+   },
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 30
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "flashback": [
+     [
+      0,
+      0.0
+     ],
+     [
+      4,
+      0.85
+     ],
+     [
+      52,
+      0.85
+     ],
+     [
+      56,
+      0.0
+     ]
+    ],
+    "tags": [
+     "exit:vex@0-18",
+     "exit:nico@0-18",
+     "exit:tessa@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex"
+   ]
+  },
+  "22": {
+   "set": "mayor-plaza-manor",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:vex,nico",
+    "headroom": 0.28,
+    "azimuth": 22,
+    "azimuthTo": -18,
+    "elevation": 12,
+    "elevationTo": 22,
+    "fov": 48,
+    "fovTo": 41,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "nico": {
+     "walk": {
+      "via": [
+       [
+        -2.2,
+        0.0,
+        3.4
+       ],
+       [
+        -1.6,
+        0.0,
+        3.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": -108.4,
+     "look": "vex",
+     "at": [
+      -2.2,
+      0.0,
+      3.4
+     ]
+    },
+    "vex": {
+     "at": [
+      1.8,
+      0.0,
+      1.6
+     ]
+    },
+    "tessa": {
+     "at": [
+      -0.4,
+      0.0,
+      4.6
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-vex-emerald",
+     "item": "emerald",
+     "heldBy": "vex"
+    }
+   ],
+   "acts": {
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 12,
+      "len": 24
+     }
+    ],
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 15,
+      "len": 16
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "flashback": [
+     [
+      0,
+      0.0
+     ],
+     [
+      4,
+      0.78
+     ],
+     [
+      48,
+      0.78
+     ],
+     [
+      52,
+      0.0
+     ]
+    ],
+    "held": {
+     "vex": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "tags": [
+     "exit:nico@0-18",
+     "exit:vex@0-18",
+     "exit:tessa@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "nico",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex",
+    "nico"
+   ]
+  },
+  "23": {
+   "set": "mayor-plaza-manor",
+   "cam": {
+    "shot": "sky_jump",
+    "subject": "two:vex,tessa",
+    "headroom": 0.28,
+    "azimuth": -24,
+    "azimuthTo": 20,
+    "elevation": 10,
+    "elevationTo": 40,
+    "fov": 44,
+    "fovTo": 56,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "tessa": {
+     "walk": {
+      "via": [
+       [
+        -0.4,
+        0.0,
+        4.6
+       ],
+       [
+        0.2,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -123.7,
+     "look": "vex",
+     "at": [
+      -0.4,
+      0.0,
+      4.6
+     ]
+    },
+    "nico": {
+     "at": [
+      -1.6,
+      0.0,
+      3.2
+     ]
+    },
+    "vex": {
+     "at": [
+      1.8,
+      0.0,
+      1.6
+     ]
+    }
+   },
+   "acts": {
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 10,
+      "len": 28
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.4,
+         -3.5
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.5,
+       -3.38
+      ],
+      "face": "+z",
+      "text": "LIES: 0!",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "tags": [
+     "exit:tessa@0-18",
+     "exit:nico@0-18",
+     "exit:vex@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "tessa",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex",
+    "tessa"
+   ]
+  },
+  "24": {
+   "set": "truth-court-day",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:tessa,butcher",
+    "headroom": 0.28,
+    "azimuth": 24,
+    "azimuthTo": -18,
+    "elevation": 36,
+    "elevationTo": 14,
+    "fov": 54,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "at": [
+      1.8,
+      0.0,
+      1.6
+     ],
+     "facing": -20.0,
+     "look": "nico"
+    },
+    "nico": {
+     "at": [
+      -1.6,
+      0.0,
+      3.2
+     ],
+     "facing": -115.2,
+     "look": "vex"
+    },
+    "tessa": {
+     "at": [
+      0.2,
+      0.0,
+      4.2
+     ],
+     "facing": -148.4,
+     "look": "vex"
+    },
+    "butcher": {
+     "at": [
+      3.6,
+      0.0,
+      3.0
+     ],
+     "facing": 127.9,
+     "look": "vex"
+    }
+   },
+   "acts": {
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "len": 28
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "thumbsUp",
+      "f": 10,
+      "len": 26
+     },
+     {
+      "kind": "lean",
+      "f": 50,
+      "len": 22
+     }
+    ],
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 18
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 15,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:vex@0-18",
+     "exit:nico@0-18",
+     "exit:tessa@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "tessa",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "butcher",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "tessa",
+    "butcher"
+   ]
+  },
+  "25": {
+   "set": "truth-court-day",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "two:vex,nico",
+    "headroom": 0.19,
+    "azimuth": -26,
+    "azimuthTo": 16,
+    "elevation": 2,
+    "elevationTo": 14,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        1.6
+       ],
+       [
+        1.2,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 45.0,
+     "look": "nico",
+     "at": [
+      1.8,
+      0.0,
+      1.6
+     ]
+    },
+    "nico": {
+     "at": [
+      -1.6,
+      0.0,
+      3.2
+     ],
+     "look": "vex"
+    },
+    "tessa": {
+     "at": [
+      0.2,
+      0.0,
+      4.2
+     ]
+    },
+    "butcher": {
+     "at": [
+      3.6,
+      0.0,
+      3.0
+     ]
+    }
+   },
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "lookHands",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "sigh",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.4,
+         -3.5
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.5,
+       -3.38
+      ],
+      "face": "+z",
+      "text": "LIES: 0!",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "tags": [
+     "exit:vex@0-18",
+     "exit:nico@0-18",
+     "exit:tessa@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "nico",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex",
+    "nico"
+   ]
+  },
+  "26": {
+   "set": "truth-court-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:vex,nico",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:vex,nico",
+      "start": 0,
+      "azimuth": 16,
+      "elevation": 9,
+      "fov": 48,
+      "end": 32,
+      "azimuthTo": -14,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "two:vex,nico",
+      "start": 32,
+      "azimuth": -16,
+      "elevation": 12,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": 12,
+      "elevationTo": 26,
+      "fovTo": 56,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "vex": {
+     "walk": {
+      "via": [
+       [
+        1.2,
+        0.0,
+        2.2
+       ],
+       [
+        1.6,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": -146.3,
+     "gait": "run",
+     "at": [
+      1.2,
+      0.0,
+      2.2
+     ]
+    },
+    "nico": {
+     "at": [
+      -1.6,
+      0.0,
+      3.2
+     ],
+     "look": "vex"
+    },
+    "tessa": {
+     "at": [
+      0.2,
+      0.0,
+      4.2
+     ]
+    },
+    "butcher": {
+     "at": [
+      3.6,
+      0.0,
+      3.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-nico-book",
+     "item": "book",
+     "heldBy": "nico"
+    }
+   ],
+   "acts": {
+    "vex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "MayorVex",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 26,
+      "len": 28
+     }
+    ],
+    "nico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nico",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 28,
+      "len": 28
+     }
+    ],
+    "tessa": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tessa",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "butcher": [
+     {
+      "kind": "sigh",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "lookHands",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.4,
+         -3.5
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.5,
+       -3.38
+      ],
+      "face": "+z",
+      "text": "LIES: 0!",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 6
+     }
+    ],
+    "held": {
+     "nico": [
+      {
+       "f": 0,
+       "item": "book"
+      }
+     ]
+    },
+    "tags": [
+     "exit:vex@0-18",
+     "exit:nico@0-18",
+     "exit:tessa@0-18",
+     "exit:butcher@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "vex",
+      "f": [
+       0,
+       32
+      ]
+     },
+     {
+      "id": "nico",
+      "f": [
+       0,
+       32
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "vex",
+    "nico"
+   ],
+   "fit": false
+  }
+ }
+}

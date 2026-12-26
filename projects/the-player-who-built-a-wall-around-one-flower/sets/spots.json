@@ -1,0 +1,43 @@
+{
+  "poppy-fort-day": {
+    "fort_center": [
+      0.0,
+      0.0,
+      2.2
+    ],
+    "poppy_at": [
+      0.0,
+      0.0,
+      -2.0
+    ],
+    "billboard_at": [
+      0.0,
+      5.2,
+      -3.5
+    ]
+  },
+  "breach-wall-night": {
+    "breach_center": [
+      0.0,
+      0.0,
+      2.2
+    ],
+    "poppy_at": [
+      0.0,
+      0.0,
+      -2.0
+    ]
+  },
+  "glass-garden-day": {
+    "garden_center": [
+      0.0,
+      0.0,
+      2.2
+    ],
+    "billboard_at": [
+      0.0,
+      5.2,
+      -3.5
+    ]
+  }
+}

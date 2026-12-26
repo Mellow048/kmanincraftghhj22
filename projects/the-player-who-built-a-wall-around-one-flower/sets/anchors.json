@@ -1,0 +1,31 @@
+{
+  "defaultSet": "poppy-fort-day",
+  "shots": {
+    "01": "poppy-fort-day",
+    "02": "poppy-fort-day",
+    "03": "poppy-fort-day",
+    "04": "poppy-fort-day",
+    "05": "poppy-fort-day",
+    "06": "poppy-fort-day",
+    "07": "breach-wall-night",
+    "08": "breach-wall-night",
+    "09": "breach-wall-night",
+    "10": "breach-wall-night",
+    "11": "breach-wall-night",
+    "12": "breach-wall-night",
+    "13": "poppy-fort-day",
+    "14": "poppy-fort-day",
+    "15": "poppy-fort-day",
+    "16": "poppy-fort-day",
+    "17": "poppy-fort-day",
+    "18": "poppy-fort-day",
+    "19": "glass-garden-day",
+    "20": "glass-garden-day",
+    "21": "glass-garden-day",
+    "22": "glass-garden-day",
+    "23": "glass-garden-day",
+    "24": "glass-garden-day",
+    "25": "poppy-fort-day",
+    "26": "poppy-fort-day"
+  }
+}

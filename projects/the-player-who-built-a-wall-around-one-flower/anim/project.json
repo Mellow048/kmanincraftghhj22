@@ -1,0 +1,29 @@
+{
+  "slug": "the-player-who-built-a-wall-around-one-flower",
+  "title": "The Player Who Guarded One Single Flower",
+  "topic": "server-lore",
+  "frameworkVersion": 4,
+  "stage": "public/mc-preview/the-player-who-built-a-wall-around-one-flower",
+  "voice": "audio/vo.wav",
+  "comp": "ThePlayerWhoBuiltAWallAroundOneFlower",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "sections": {
+    "1": [
+      "01",
+      "26"
+    ]
+  },
+  "direction": {
+    "shader": "server-shaders",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.6,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat",
+      "autoColor": true
+    }
+  }
+}

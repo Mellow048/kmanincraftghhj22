@@ -1,0 +1,33 @@
+{
+  "ice-canal-day": {
+    "canal_edge": [
+      0.0,
+      0.0,
+      1.5
+    ],
+    "billboard_at": [
+      0.0,
+      5.2,
+      -3.5
+    ]
+  },
+  "flood-dock-night": {
+    "dock_center": [
+      0.0,
+      0.0,
+      2.0
+    ]
+  },
+  "lantern-harbor-day": {
+    "harbor_center": [
+      0.0,
+      0.0,
+      2.0
+    ],
+    "billboard_at": [
+      0.0,
+      5.2,
+      -3.5
+    ]
+  }
+}

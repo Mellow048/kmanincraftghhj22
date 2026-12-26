@@ -1,0 +1,33 @@
+{
+  "skybridge-market-day": {
+    "meadow_center": [
+      0.0,
+      0.0,
+      2.2
+    ],
+    "billboard_at": [
+      0.0,
+      6.2,
+      -5.0
+    ]
+  },
+  "meadow-valley-night": {
+    "valley_center": [
+      0.0,
+      0.0,
+      2.4
+    ]
+  },
+  "flower-park-day": {
+    "park_center": [
+      0.0,
+      0.0,
+      2.2
+    ],
+    "billboard_at": [
+      0.0,
+      5.2,
+      -5.0
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "defaultSet": "spawn-meadow-day",
+  "shots": {
+    "01": "spawn-meadow-day",
+    "02": "spawn-meadow-day",
+    "03": "spawn-meadow-day",
+    "04": "spawn-meadow-day",
+    "05": "spawn-meadow-day",
+    "06": "spawn-meadow-day",
+    "07": "spawn-dawn-circle",
+    "08": "spawn-dawn-circle",
+    "09": "spawn-dawn-circle",
+    "10": "spawn-dawn-circle",
+    "11": "crater-night",
+    "12": "crater-night",
+    "13": "crater-night",
+    "14": "crater-night",
+    "15": "crater-night",
+    "16": "crater-night",
+    "17": "spawn-dawn-circle",
+    "18": "spawn-dawn-circle",
+    "19": "pier-day",
+    "20": "pier-day",
+    "21": "pier-day",
+    "22": "pier-day",
+    "23": "pier-day",
+    "24": "pier-day",
+    "25": "spawn-meadow-day",
+    "26": "spawn-meadow-day"
+  }
+}

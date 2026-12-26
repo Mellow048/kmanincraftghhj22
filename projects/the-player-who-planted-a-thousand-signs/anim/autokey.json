@@ -1,0 +1,4619 @@
+{
+ "frameworkVersion": 4,
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "leo": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8,
+   "tag": "Leo"
+  },
+  "rex": {
+   "mob": "player",
+   "skin": "wide/server_bully",
+   "h": 1.8,
+   "tag": "Rex"
+  },
+  "mina": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.8,
+   "tag": "Mina"
+  },
+  "owner": {
+   "mob": "player",
+   "skin": "wide/server_owner",
+   "h": 1.8,
+   "tag": "Owner",
+   "wear": [
+    {
+     "kind": "crown",
+     "slot": "hat"
+    }
+   ]
+  },
+  "golem": {
+   "mob": "iron_golem",
+   "h": 2.7
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "spawn-meadow-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:leo,rex",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "crane_dive",
+      "subject": "two:leo,rex",
+      "start": 0,
+      "azimuth": -24,
+      "elevation": 54,
+      "fov": 56,
+      "end": 30,
+      "azimuthTo": 14,
+      "elevationTo": 13,
+      "fovTo": 46,
+      "move": "cut",
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:leo,rex",
+      "start": 30,
+      "azimuth": 16,
+      "elevation": 9,
+      "fov": 48,
+      "end": "end",
+      "azimuthTo": -14,
+      "fovTo": 40,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        0.6
+       ],
+       [
+        0.0,
+        0.0,
+        1.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -0.0,
+     "look": "rex",
+     "at": [
+      0.0,
+      0.0,
+      0.6
+     ]
+    },
+    "rex": {
+     "walk": {
+      "via": [
+       [
+        2.8,
+        0.0,
+        2.8
+       ],
+       [
+        2.2,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 123.7,
+     "look": "leo",
+     "at": [
+      2.8,
+      0.0,
+      2.8
+     ]
+    },
+    "mina": {
+     "at": [
+      -2.6,
+      0.0,
+      2.8
+     ],
+     "facing": -130.2,
+     "look": "leo"
+    },
+    "golem": {
+     "at": [
+      -2.2,
+      0.0,
+      -1.2
+     ],
+     "facing": 20.0,
+     "look": "leo"
+    }
+   },
+   "props": [
+    {
+     "id": "held-leo-oak-sign",
+     "item": "oak_sign",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 10,
+      "len": 28
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 14,
+      "len": 26
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "hipsHands",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -9.0
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -8.88
+      ],
+      "face": "+z",
+      "text": "1000 SIGNS",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "chatHud": [
+     {
+      "f": 4,
+      "text": "Leo joined the game",
+      "color": "#fef08a"
+     },
+     {
+      "f": 26,
+      "text": "<Rex> lol what",
+      "color": "#f8fafc"
+     }
+    ],
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "oak_sign"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       0,
+       30
+      ]
+     },
+     {
+      "id": "rex",
+      "f": [
+       0,
+       30
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "leo",
+    "rex"
+   ],
+   "fit": false
+  },
+  "02": {
+   "set": "spawn-meadow-day",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:leo,mina",
+    "headroom": 0.28,
+    "azimuth": 24,
+    "azimuthTo": -20,
+    "elevation": 42,
+    "elevationTo": 16,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "look": "mina"
+    },
+    "mina": {
+     "walk": {
+      "via": [
+       [
+        -2.6,
+        0.0,
+        2.8
+       ],
+       [
+        -2.0,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -135.0,
+     "look": "leo",
+     "at": [
+      -2.6,
+      0.0,
+      2.8
+     ]
+    },
+    "rex": {
+     "at": [
+      2.2,
+      0.0,
+      2.4
+     ]
+    },
+    "golem": {
+     "at": [
+      -2.2,
+      0.0,
+      -1.2
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-leo-oak-sign",
+     "item": "oak_sign",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "shrug",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": [
+     {
+      "f": 6,
+      "text": "<Mina> broken keyboard?",
+      "color": "#f8fafc"
+     }
+    ],
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "oak_sign"
+      }
+     ]
+    },
+    "tags": [
+     "exit:leo@0-18",
+     "exit:mina@0-18",
+     "exit:rex@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "mina",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo",
+    "mina"
+   ]
+  },
+  "03": {
+   "set": "spawn-meadow-day",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "leo",
+    "headroom": 0.19,
+    "azimuth": -54.0,
+    "azimuthTo": -14.0,
+    "elevation": 2,
+    "elevationTo": 14,
+    "fov": 48,
+    "fovTo": 39,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        1.2
+       ],
+       [
+        0.4,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -45.0,
+     "look": "rex",
+     "at": [
+      0.0,
+      0.0,
+      1.2
+     ]
+    },
+    "mina": {
+     "at": [
+      -2.0,
+      0.0,
+      2.2
+     ]
+    },
+    "rex": {
+     "at": [
+      2.2,
+      0.0,
+      2.4
+     ]
+    },
+    "golem": {
+     "at": [
+      -2.2,
+      0.0,
+      -1.2
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-leo-oak-sign",
+     "item": "oak_sign",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 10,
+      "len": 16
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "patChest",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "patChest",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 16,
+      "kind": "dust",
+      "at": [
+       0.4,
+       0.4,
+       2.0
+      ],
+      "n": 14,
+      "colors": [
+       "#A67B5B"
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       0.4,
+       2.55,
+       1.6
+      ],
+      "text": "WAIT",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 8
+     }
+    ],
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "oak_sign"
+      }
+     ]
+    },
+    "tags": [
+     "exit:leo@0-18",
+     "exit:mina@0-18",
+     "exit:rex@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo"
+   ]
+  },
+  "04": {
+   "set": "spawn-meadow-day",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "rex",
+    "headroom": 0.19,
+    "azimuth": -2.0,
+    "azimuthTo": -36.0,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "rex": {
+     "walk": {
+      "via": [
+       [
+        2.2,
+        0.0,
+        2.4
+       ],
+       [
+        1.8,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 135.0,
+     "look": "leo",
+     "at": [
+      2.2,
+      0.0,
+      2.4
+     ]
+    },
+    "leo": {
+     "at": [
+      0.4,
+      0.0,
+      1.6
+     ]
+    },
+    "mina": {
+     "at": [
+      -2.0,
+      0.0,
+      2.2
+     ]
+    },
+    "golem": {
+     "at": [
+      -2.2,
+      0.0,
+      -1.2
+     ]
+    }
+   },
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "point",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "wipeBrow",
+      "f": 11,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.8,
+       2.55,
+       2.0
+      ],
+      "text": "BAN SPAMMER!",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "chatHud": [
+     {
+      "f": 6,
+      "text": "<Rex> ban the sign guy!",
+      "color": "#fca5a5"
+     }
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 6
+     }
+    ],
+    "tags": [
+     "exit:rex@0-18",
+     "exit:leo@0-18",
+     "exit:mina@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "rex"
+   ]
+  },
+  "05": {
+   "set": "spawn-meadow-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": "two:golem,leo",
+    "headroom": 0.19,
+    "azimuth": -22,
+    "azimuthTo": 16,
+    "elevation": 10,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -2.2,
+        0.0,
+        -1.2
+       ],
+       [
+        -1.6,
+        0.0,
+        -0.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -36.9,
+     "look": "leo",
+     "at": [
+      -2.2,
+      0.0,
+      -1.2
+     ]
+    },
+    "rex": {
+     "at": [
+      1.8,
+      0.0,
+      2.0
+     ]
+    },
+    "leo": {
+     "at": [
+      0.4,
+      0.0,
+      1.6
+     ]
+    },
+    "mina": {
+     "at": [
+      -2.0,
+      0.0,
+      2.2
+     ]
+    }
+   },
+   "acts": {
+    "golem": [
+     {
+      "kind": "nod",
+      "f": 10,
+      "len": 26
+     },
+     {
+      "kind": "lookUp",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:golem@0-18",
+     "exit:rex@0-18",
+     "exit:leo@0-18",
+     "exit:mina@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "golem",
+    "leo"
+   ]
+  },
+  "06": {
+   "set": "spawn-meadow-day",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "mina",
+    "headroom": 0.19,
+    "azimuth": 52.0,
+    "azimuthTo": 22.0,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "mina": {
+     "walk": {
+      "via": [
+       [
+        -2.0,
+        0.0,
+        2.2
+       ],
+       [
+        -1.4,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -108.4,
+     "look": "leo",
+     "at": [
+      -2.0,
+      0.0,
+      2.2
+     ]
+    },
+    "golem": {
+     "at": [
+      -1.6,
+      0.0,
+      -0.4
+     ]
+    },
+    "rex": {
+     "at": [
+      1.8,
+      0.0,
+      2.0
+     ]
+    },
+    "leo": {
+     "at": [
+      0.4,
+      0.0,
+      1.6
+     ]
+    }
+   },
+   "acts": {
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "doubleTake",
+      "f": 14,
+      "len": 24
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 11,
+      "len": 18
+     }
+    ],
+    "golem": [
+     {
+      "kind": "sigh",
+      "f": 15,
+      "len": 18
+     },
+     {
+      "kind": "lookHands",
+      "f": 52,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "eyelids": [
+     [
+      0,
+      0.0
+     ],
+     [
+      10,
+      0.92
+     ],
+     [
+      28,
+      0.92
+     ],
+     [
+      44,
+      0.0
+     ]
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       -1.4,
+       2.55,
+       2.0
+      ],
+      "text": "WHY 1 WORD?",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "tags": [
+     "exit:mina@0-18",
+     "exit:golem@0-18",
+     "exit:rex@0-18",
+     "exit:leo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mina",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "mina"
+   ]
+  },
+  "07": {
+   "set": "spawn-dawn-circle",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "leo",
+    "headroom": 0.19,
+    "azimuth": -26,
+    "azimuthTo": 16,
+    "elevation": 26,
+    "elevationTo": 12,
+    "fov": 54,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        1.4
+       ],
+       [
+        0.0,
+        0.0,
+        -1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": -180.0,
+     "look": "rex",
+     "at": [
+      0.0,
+      0.0,
+      1.4
+     ]
+    },
+    "rex": {
+     "at": [
+      2.6,
+      0.0,
+      2.2
+     ],
+     "facing": -140.0,
+     "look": "leo"
+    },
+    "mina": {
+     "at": [
+      -2.6,
+      0.0,
+      2.0
+     ],
+     "facing": 140.0,
+     "look": "leo"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-leo-oak-sign",
+     "item": "oak_sign",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "oak_sign"
+      }
+     ]
+    },
+    "tags": [
+     "exit:rex@0-end",
+     "exit:mina@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo"
+     }
+    ]
+   },
+   "frame": [
+    "leo"
+   ]
+  },
+  "08": {
+   "set": "spawn-dawn-circle",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:leo,rex",
+    "headroom": 0.28,
+    "azimuth": 22,
+    "azimuthTo": -18,
+    "elevation": 38,
+    "elevationTo": 16,
+    "fov": 54,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        -1.6
+       ],
+       [
+        0.8,
+        0.0,
+        -0.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -38.7,
+     "look": "rex",
+     "at": [
+      0.0,
+      0.0,
+      -1.6
+     ]
+    },
+    "rex": {
+     "at": [
+      2.6,
+      0.0,
+      2.2
+     ]
+    },
+    "mina": {
+     "at": [
+      -2.6,
+      0.0,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 8,
+      "len": 26
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.8,
+       2.55,
+       -0.6
+      ],
+      "text": "STOP. HOLE.",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "tags": [
+     "exit:leo@0-18",
+     "exit:rex@0-18",
+     "exit:mina@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "rex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo",
+    "rex"
+   ]
+  },
+  "09": {
+   "set": "spawn-dawn-circle",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:rex,leo",
+    "headroom": 0.28,
+    "azimuth": -20,
+    "azimuthTo": 20,
+    "elevation": 10,
+    "elevationTo": 16,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "rex": {
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        2.2
+       ],
+       [
+        2.0,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 135.0,
+     "look": "leo",
+     "at": [
+      2.6,
+      0.0,
+      2.2
+     ]
+    },
+    "leo": {
+     "at": [
+      0.8,
+      0.0,
+      -0.6
+     ],
+     "look": "rex"
+    },
+    "mina": {
+     "at": [
+      -2.6,
+      0.0,
+      2.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-rex-wooden-axe",
+     "item": "wooden_axe",
+     "heldBy": "rex"
+    }
+   ],
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 8,
+      "len": 16
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": [
+     {
+      "f": 8,
+      "text": "<Rex> lol noob",
+      "color": "#fca5a5"
+     }
+    ],
+    "held": {
+     "rex": [
+      {
+       "f": 0,
+       "item": "wooden_axe"
+      }
+     ]
+    },
+    "tags": [
+     "exit:rex@0-18",
+     "exit:leo@0-18",
+     "exit:mina@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "rex",
+    "leo"
+   ]
+  },
+  "10": {
+   "set": "spawn-dawn-circle",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:leo,rex",
+    "headroom": 0.28,
+    "azimuth": 18,
+    "azimuthTo": -16,
+    "elevation": 8,
+    "elevationTo": 2,
+    "fov": 46,
+    "fovTo": 38,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      0.8,
+      0.0,
+      -0.6
+     ],
+     "look": "rex"
+    },
+    "rex": {
+     "at": [
+      2.0,
+      0.0,
+      1.6
+     ]
+    },
+    "mina": {
+     "at": [
+      -2.6,
+      0.0,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 10,
+      "len": 28
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:leo@0-18",
+     "exit:rex@0-18",
+     "exit:mina@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "rex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo",
+    "rex"
+   ]
+  },
+  "11": {
+   "set": "crater-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "rex",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "birds_eye",
+      "subject": "rex",
+      "start": 0,
+      "azimuth": -26,
+      "elevation": 44,
+      "fov": 56,
+      "end": 26,
+      "azimuthTo": 14,
+      "elevationTo": 20,
+      "fovTo": 44,
+      "move": "cut",
+      "ease": "linear"
+     },
+     {
+      "shot": "follow_cam",
+      "subject": "rex",
+      "start": 26,
+      "azimuth": 18,
+      "elevation": 10,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -12,
+      "fovTo": 38,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "rex": {
+     "walk": {
+      "via": [
+       [
+        3.4,
+        0.0,
+        3.0
+       ],
+       [
+        0.8,
+        0.0,
+        1.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": 124.7,
+     "sneak": true,
+     "at": [
+      3.4,
+      0.0,
+      3.0
+     ]
+    },
+    "leo": {
+     "at": [
+      -1.0,
+      0.0,
+      2.8
+     ],
+     "facing": -140.0,
+     "look": "rex"
+    },
+    "mina": {
+     "at": [
+      -4.0,
+      0.0,
+      3.4
+     ],
+     "facing": -93.1,
+     "look": "rex"
+    },
+    "owner": {
+     "at": [
+      4.0,
+      0.0,
+      3.6
+     ],
+     "facing": -140.0,
+     "look": "rex"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": 0,
+      "dir": 1,
+      "dur": 7
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex",
+      "f": [
+       0,
+       26
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "rex"
+   ],
+   "fit": false
+  },
+  "12": {
+   "set": "crater-night",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "rex",
+    "headroom": 0.19,
+    "azimuth": 52.0,
+    "azimuthTo": 10.0,
+    "elevation": 2,
+    "elevationTo": 18,
+    "fov": 54,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "rex": {
+     "walk": {
+      "via": [
+       [
+        0.8,
+        0.0,
+        1.2
+       ],
+       [
+        2.4,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 8,
+      "speed": 0.08
+     },
+     "facing": -58.0,
+     "look": "leo",
+     "at": [
+      0.8,
+      0.0,
+      1.2
+     ]
+    },
+    "leo": {
+     "at": [
+      -1.0,
+      0.0,
+      2.8
+     ]
+    },
+    "mina": {
+     "at": [
+      -4.0,
+      0.0,
+      3.4
+     ]
+    },
+    "owner": {
+     "at": [
+      4.0,
+      0.0,
+      3.6
+     ]
+    }
+   },
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 4,
+      "len": 14
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "shake": [
+     [
+      10,
+      0.4
+     ],
+     [
+      26,
+      0.0
+     ]
+    ],
+    "bursts": [
+     {
+      "f": 10,
+      "kind": "smoke",
+      "at": [
+       0.0,
+       1.4,
+       -2.6
+      ],
+      "n": 28,
+      "colors": [
+       "#2f2f2f"
+      ]
+     }
+    ],
+    "tags": [
+     "exit:rex@0-18",
+     "exit:leo@0-18",
+     "exit:mina@0-18",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "rex"
+   ]
+  },
+  "13": {
+   "set": "crater-night",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:leo,mina",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 38,
+    "elevationTo": 16,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        -1.0,
+        0.0,
+        2.8
+       ],
+       [
+        -0.4,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -123.7,
+     "at": [
+      -1.0,
+      0.0,
+      2.8
+     ]
+    },
+    "mina": {
+     "at": [
+      -4.0,
+      0.0,
+      3.4
+     ],
+     "facing": -127.0,
+     "look": "leo"
+    },
+    "rex": {
+     "at": [
+      2.4,
+      0.0,
+      2.2
+     ]
+    },
+    "owner": {
+     "at": [
+      4.0,
+      0.0,
+      3.6
+     ]
+    }
+   },
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 12,
+      "len": 26
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:leo@0-18",
+     "exit:mina@0-18",
+     "exit:rex@0-18",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "mina",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo",
+    "mina"
+   ]
+  },
+  "14": {
+   "set": "crater-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:mina,leo",
+    "headroom": 0.28,
+    "azimuth": 20,
+    "azimuthTo": -16,
+    "elevation": 10,
+    "elevationTo": 16,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "mina": {
+     "walk": {
+      "via": [
+       [
+        -4.0,
+        0.0,
+        3.4
+       ],
+       [
+        -2.8,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -116.6,
+     "look": "leo",
+     "at": [
+      -4.0,
+      0.0,
+      3.4
+     ]
+    },
+    "leo": {
+     "at": [
+      -0.4,
+      0.0,
+      2.4
+     ]
+    },
+    "rex": {
+     "at": [
+      2.4,
+      0.0,
+      2.2
+     ]
+    },
+    "owner": {
+     "at": [
+      4.0,
+      0.0,
+      3.6
+     ]
+    }
+   },
+   "acts": {
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 8,
+      "len": 28
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": [
+     {
+      "f": 6,
+      "text": "<Rex> Leo blew up the bridge!",
+      "color": "#fca5a5"
+     }
+    ],
+    "tags": [
+     "exit:mina@0-18",
+     "exit:leo@0-18",
+     "exit:rex@0-18",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mina",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "mina",
+    "leo"
+   ]
+  },
+  "15": {
+   "set": "crater-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": "leo",
+    "headroom": 0.19,
+    "azimuth": -46.0,
+    "azimuthTo": -14.0,
+    "elevation": 8,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        -0.4,
+        0.0,
+        2.4
+       ],
+       [
+        0.2,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": -90.0,
+     "at": [
+      -0.4,
+      0.0,
+      2.4
+     ]
+    },
+    "mina": {
+     "at": [
+      -2.8,
+      0.0,
+      2.8
+     ]
+    },
+    "rex": {
+     "at": [
+      2.4,
+      0.0,
+      2.2
+     ]
+    },
+    "owner": {
+     "at": [
+      4.0,
+      0.0,
+      3.6
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-leo-lantern",
+     "item": "lantern",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 10,
+      "len": 28
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.2,
+       2.55,
+       2.4
+      ],
+      "text": "I TRIED",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 8
+     }
+    ],
+    "bursts": [
+     {
+      "f": 18,
+      "kind": "sparkle",
+      "at": [
+       0.2,
+       0.8,
+       2.8
+      ],
+      "n": 10,
+      "colors": [
+       "#38BDF8"
+      ]
+     }
+    ],
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "lantern"
+      }
+     ]
+    },
+    "tags": [
+     "exit:leo@0-18",
+     "exit:mina@0-18",
+     "exit:rex@0-18",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo"
+   ]
+  },
+  "16": {
+   "set": "crater-night",
+   "cam": {
+    "shot": "pull_back",
+    "subject": "leo",
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": -18.0,
+    "elevation": 4.0,
+    "elevationTo": 14.0,
+    "fov": 40.0,
+    "fovTo": 52.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "leo",
+      "start": 0,
+      "azimuth": 16,
+      "elevation": 10,
+      "fov": 44,
+      "end": 28,
+      "azimuthTo": -14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "leo",
+      "start": 28,
+      "azimuth": -14,
+      "elevation": 18,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": 18,
+      "elevationTo": 30,
+      "fovTo": 56,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      0.2,
+      0.0,
+      2.4
+     ]
+    },
+    "mina": {
+     "at": [
+      -2.8,
+      0.0,
+      2.8
+     ]
+    },
+    "rex": {
+     "at": [
+      2.4,
+      0.0,
+      2.2
+     ]
+    },
+    "owner": {
+     "at": [
+      4.0,
+      0.0,
+      3.6
+     ]
+    }
+   },
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 36
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": [
+     {
+      "f": 28,
+      "text": "Leo left the game",
+      "color": "#cbd5e1"
+     }
+    ],
+    "tags": [
+     "exit:leo@0-18",
+     "exit:mina@0-18",
+     "exit:rex@0-18",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo"
+   ],
+   "fit": false
+  },
+  "17": {
+   "set": "spawn-dawn-circle",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": -20,
+    "azimuthTo": 14,
+    "elevation": 10,
+    "elevationTo": 6,
+    "fov": 44,
+    "fovTo": 38,
+    "min_d": 3.2
+   },
+   "figs": {
+    "owner": {
+     "walk": {
+      "via": [
+       [
+        2.2,
+        0.0,
+        3.0
+       ],
+       [
+        1.4,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.05
+     },
+     "facing": 135.0,
+     "look": "leo",
+     "at": [
+      2.2,
+      0.0,
+      3.0
+     ]
+    },
+    "leo": {
+     "at": [
+      -2.0,
+      0.0,
+      2.2
+     ],
+     "facing": 35.0,
+     "look": "owner"
+    },
+    "mina": {
+     "at": [
+      -2.8,
+      0.0,
+      2.8
+     ],
+     "facing": -96.0,
+     "look": "owner"
+    },
+    "rex": {
+     "at": [
+      3.8,
+      0.0,
+      3.2
+     ],
+     "facing": 97.1,
+     "look": "owner"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 20,
+      "len": 30
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:leo@0-end",
+     "exit:mina@0-end",
+     "exit:rex@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner"
+     }
+    ]
+   },
+   "frame": [
+    "owner"
+   ]
+  },
+  "18": {
+   "set": "spawn-dawn-circle",
+   "cam": {
+    "shot": "crane_dive",
+    "subject": "owner",
+    "headroom": 0.28,
+    "azimuth": -28,
+    "azimuthTo": 18,
+    "elevation": 46,
+    "elevationTo": 14,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      1.4,
+      0.0,
+      2.2
+     ]
+    },
+    "leo": {
+     "at": [
+      -2.0,
+      0.0,
+      2.2
+     ]
+    },
+    "mina": {
+     "at": [
+      -2.8,
+      0.0,
+      2.8
+     ]
+    },
+    "rex": {
+     "at": [
+      3.8,
+      0.0,
+      3.2
+     ]
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 14,
+      "len": 26
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "flashback": [
+     [
+      0,
+      0.0
+     ],
+     [
+      4,
+      0.8
+     ],
+     [
+      48,
+      0.8
+     ],
+     [
+      52,
+      0.0
+     ]
+    ],
+    "tags": [
+     "exit:owner@0-18",
+     "exit:leo@0-18",
+     "exit:mina@0-18",
+     "exit:rex@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "owner"
+   ]
+  },
+  "19": {
+   "set": "pier-day",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": 26,
+    "azimuthTo": -8,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "ease": "expoOut",
+    "min_d": 3.2
+   },
+   "figs": {
+    "owner": {
+     "walk": {
+      "via": [
+       [
+        -2.4,
+        0.0,
+        3.0
+       ],
+       [
+        -1.2,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.05
+     },
+     "facing": -123.7,
+     "look": "mina",
+     "at": [
+      -2.4,
+      0.0,
+      3.0
+     ]
+    },
+    "mina": {
+     "at": [
+      1.8,
+      0.0,
+      2.8
+     ],
+     "facing": 140.0,
+     "look": "owner"
+    },
+    "rex": {
+     "at": [
+      3.4,
+      0.0,
+      2.0
+     ],
+     "facing": 138.0,
+     "look": "owner"
+    },
+    "leo": {
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ],
+     "facing": -138.0,
+     "look": "owner"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "point",
+      "f": 12,
+      "len": 26
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -1.2,
+       2.55,
+       2.2
+      ],
+      "text": "CHECK COORDS!",
+      "color": "#fef3c7",
+      "scale": 0.65,
+      "from": 4
+     }
+    ],
+    "chatHud": [
+     {
+      "f": 6,
+      "text": "<Owner> Leo saved 5 houses!",
+      "color": "#86efac"
+     }
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "dir": -1,
+      "dur": 6
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner"
+     }
+    ]
+   },
+   "frame": [
+    "owner"
+   ]
+  },
+  "20": {
+   "set": "pier-day",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:owner,mina",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 38,
+    "elevationTo": 16,
+    "fov": 56,
+    "fovTo": 44,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "mina": {
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        2.8
+       ],
+       [
+        1.2,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 143.1,
+     "look": "owner",
+     "at": [
+      1.8,
+      0.0,
+      2.8
+     ]
+    },
+    "owner": {
+     "at": [
+      -1.2,
+      0.0,
+      2.2
+     ]
+    },
+    "rex": {
+     "at": [
+      3.4,
+      0.0,
+      2.0
+     ]
+    },
+    "leo": {
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ]
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "len": 26
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:mina@0-18",
+     "exit:owner@0-18",
+     "exit:rex@0-18",
+     "exit:leo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "mina",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "owner",
+    "mina"
+   ]
+  },
+  "21": {
+   "set": "pier-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:mina,owner",
+    "headroom": 0.28,
+    "azimuth": 20,
+    "azimuthTo": -16,
+    "elevation": 10,
+    "elevationTo": 18,
+    "fov": 50,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "mina": {
+     "walk": {
+      "via": [
+       [
+        1.2,
+        0.0,
+        2.0
+       ],
+       [
+        0.4,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 126.9,
+     "look": "owner",
+     "at": [
+      1.2,
+      0.0,
+      2.0
+     ]
+    },
+    "owner": {
+     "at": [
+      -1.2,
+      0.0,
+      2.2
+     ]
+    },
+    "rex": {
+     "at": [
+      3.4,
+      0.0,
+      2.0
+     ]
+    },
+    "leo": {
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-mina-quartz-block",
+     "item": "quartz_block",
+     "heldBy": "mina"
+    }
+   ],
+   "acts": {
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 10,
+      "len": 16
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "mina": [
+      {
+       "f": 0,
+       "item": "quartz_block"
+      }
+     ]
+    },
+    "tags": [
+     "exit:mina@0-18",
+     "exit:owner@0-18",
+     "exit:rex@0-18",
+     "exit:leo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mina",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "mina",
+    "owner"
+   ]
+  },
+  "22": {
+   "set": "pier-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:rex,leo",
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": 18,
+    "elevation": 10,
+    "elevationTo": 16,
+    "fov": 48,
+    "fovTo": 40,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "rex": {
+     "walk": {
+      "via": [
+       [
+        3.4,
+        0.0,
+        2.0
+       ],
+       [
+        1.8,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.05
+     },
+     "facing": 76.0,
+     "look": "leo",
+     "at": [
+      3.4,
+      0.0,
+      2.0
+     ]
+    },
+    "mina": {
+     "at": [
+      0.4,
+      0.0,
+      1.4
+     ]
+    },
+    "owner": {
+     "at": [
+      -1.2,
+      0.0,
+      2.2
+     ]
+    },
+    "leo": {
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "held-rex-oak-planks",
+     "item": "oak_planks",
+     "heldBy": "rex"
+    }
+   ],
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "hipsHands",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": [
+     {
+      "f": 6,
+      "text": "<Rex> sorry Leo...",
+      "color": "#fef08a"
+     }
+    ],
+    "held": {
+     "rex": [
+      {
+       "f": 0,
+       "item": "oak_planks"
+      }
+     ]
+    },
+    "tags": [
+     "exit:rex@0-18",
+     "exit:mina@0-18",
+     "exit:owner@0-18",
+     "exit:leo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "rex",
+    "leo"
+   ]
+  },
+  "23": {
+   "set": "pier-day",
+   "cam": {
+    "shot": "pull_back",
+    "subject": "two:owner,leo",
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": -18.0,
+    "elevation": 4.0,
+    "elevationTo": 14.0,
+    "fov": 40.0,
+    "fovTo": 52.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:owner,leo",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 10,
+      "fov": 48,
+      "end": 28,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "two:owner,leo",
+      "start": 28,
+      "azimuth": 16,
+      "elevation": 18,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": -20,
+      "elevationTo": 32,
+      "fovTo": 56,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        -3.6,
+        0.0,
+        2.2
+       ],
+       [
+        -1.8,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.05
+     },
+     "facing": -83.7,
+     "look": "owner",
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ]
+    },
+    "rex": {
+     "at": [
+      1.8,
+      0.0,
+      2.4
+     ]
+    },
+    "mina": {
+     "at": [
+      0.4,
+      0.0,
+      1.4
+     ]
+    },
+    "owner": {
+     "at": [
+      -1.2,
+      0.0,
+      2.2
+     ]
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 8,
+      "len": 28
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 12,
+      "len": 28
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 15,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.4,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.5,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "HOME!",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       0.77,
+       5.2,
+       2.8
+      ],
+      "land": [
+       0.77,
+       0.2,
+       2.8
+      ],
+      "f": 6,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       1.2,
+       5.65,
+       3.67
+      ],
+      "land": [
+       1.2,
+       0.2,
+       3.67
+      ],
+      "f": 8,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       0.68,
+       6.1,
+       4.89
+      ],
+      "land": [
+       0.68,
+       0.2,
+       4.89
+      ],
+      "f": 10,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.24,
+       6.55,
+       3.53
+      ],
+      "land": [
+       -0.24,
+       0.2,
+       3.53
+      ],
+      "f": 12,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -1.2,
+       5.2,
+       3.67
+      ],
+      "land": [
+       -1.2,
+       0.2,
+       3.67
+      ],
+      "f": 14,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -2.2,
+       5.65,
+       2.8
+      ],
+      "land": [
+       -2.2,
+       0.2,
+       2.8
+      ],
+      "f": 16,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.62,
+       6.1,
+       2.35
+      ],
+      "land": [
+       -0.62,
+       0.2,
+       2.35
+      ],
+      "f": 18,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -0.46,
+       6.55,
+       1.39
+      ],
+      "land": [
+       -0.46,
+       0.2,
+       1.39
+      ],
+      "f": 20,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       0.68,
+       5.2,
+       0.71
+      ],
+      "land": [
+       0.68,
+       0.2,
+       0.71
+      ],
+      "f": 22,
+      "toss": 1
+     },
+     {
+      "item": "emerald",
+      "from": [
+       0.62,
+       5.65,
+       2.35
+      ],
+      "land": [
+       0.62,
+       0.2,
+       2.35
+      ],
+      "f": 24,
+      "toss": 1
+     }
+    ],
+    "bursts": [
+     {
+      "f": 10,
+      "kind": "sparkle",
+      "at": [
+       0.0,
+       3.0,
+       2.4
+      ],
+      "n": 24,
+      "colors": [
+       "#FFFFFF"
+      ]
+     }
+    ],
+    "tags": [
+     "exit:leo@0-18",
+     "exit:rex@0-18",
+     "exit:mina@0-18",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       0,
+       28
+      ]
+     },
+     {
+      "id": "leo",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "owner",
+    "leo"
+   ],
+   "fit": false
+  },
+  "24": {
+   "set": "pier-day",
+   "cam": {
+    "shot": "hero_low",
+    "subject": "leo",
+    "headroom": 0.19,
+    "azimuth": 12,
+    "azimuthTo": 30,
+    "elevation": 12,
+    "elevationTo": 22,
+    "fov": 54,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      -1.8,
+      0.0,
+      2.4
+     ],
+     "look": "owner"
+    },
+    "rex": {
+     "at": [
+      1.8,
+      0.0,
+      2.4
+     ]
+    },
+    "mina": {
+     "at": [
+      0.4,
+      0.0,
+      1.4
+     ]
+    },
+    "owner": {
+     "at": [
+      -1.2,
+      0.0,
+      2.2
+     ]
+    }
+   },
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "len": 28
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rex",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 15,
+      "len": 18
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 22,
+      "len": 18
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 11,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.4,
+         -1.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.6,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.6,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.5,
+       -1.48
+      ],
+      "face": "+z",
+      "text": "HOME!",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "chatHud": [
+     {
+      "f": 4,
+      "text": "Leo joined the game",
+      "color": "#fef08a"
+     }
+    ],
+    "tags": [
+     "exit:leo@0-18",
+     "exit:rex@0-18",
+     "exit:mina@0-18",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo"
+   ]
+  },
+  "25": {
+   "set": "spawn-meadow-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": "two:leo,mina",
+    "headroom": 0.19,
+    "azimuth": -20,
+    "azimuthTo": 16,
+    "elevation": 8,
+    "elevationTo": 2,
+    "fov": 42,
+    "fovTo": 34,
+    "min_d": 3.2
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        -2.0,
+        0.0,
+        2.4
+       ],
+       [
+        -1.2,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -104.0,
+     "look": "mina",
+     "at": [
+      -2.0,
+      0.0,
+      2.4
+     ]
+    },
+    "mina": {
+     "at": [
+      1.4,
+      0.0,
+      2.4
+     ],
+     "facing": 140.0,
+     "look": "leo"
+    },
+    "owner": {
+     "at": [
+      3.0,
+      0.0,
+      2.8
+     ],
+     "facing": 140.0,
+     "look": "leo"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "len": 28
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 12,
+      "len": 26
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo"
+     },
+     {
+      "id": "mina"
+     }
+    ]
+   },
+   "frame": [
+    "leo",
+    "mina"
+   ]
+  },
+  "26": {
+   "set": "spawn-meadow-day",
+   "cam": {
+    "shot": "sky_jump",
+    "subject": "two:leo,owner",
+    "headroom": 0.28,
+    "azimuth": -20.0,
+    "azimuthTo": 16.0,
+    "elevation": -14.0,
+    "elevationTo": -6.0,
+    "fov": 50.0,
+    "fovTo": 42.0,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:leo,owner",
+      "start": 0,
+      "azimuth": 16,
+      "elevation": 9,
+      "fov": 48,
+      "end": 30,
+      "azimuthTo": -14,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "two:leo,owner",
+      "start": 30,
+      "azimuth": -16,
+      "elevation": 12,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": 12,
+      "elevationTo": 28,
+      "fovTo": 56,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "owner": {
+     "walk": {
+      "via": [
+       [
+        3.0,
+        0.0,
+        2.8
+       ],
+       [
+        2.4,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": 123.7,
+     "look": "leo",
+     "at": [
+      3.0,
+      0.0,
+      2.8
+     ]
+    },
+    "leo": {
+     "at": [
+      -1.2,
+      0.0,
+      2.2
+     ]
+    },
+    "mina": {
+     "at": [
+      1.4,
+      0.0,
+      2.4
+     ]
+    }
+   },
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 22,
+      "len": 28
+     }
+    ],
+    "owner": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Owner",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 24,
+      "len": 28
+     }
+    ],
+    "mina": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mina",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         5.2,
+         -9.0
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         4.6,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         -1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         5.4,
+         0.22
+        ],
+        "off": [
+         1.656,
+         -5.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       6.3,
+       -8.88
+      ],
+      "face": "+z",
+      "text": "1000 SIGNS",
+      "color": "#1c120a",
+      "scale": 1.56
+     }
+    ],
+    "endToast": "Subscribed!",
+    "tags": [
+     "exit:owner@0-18",
+     "exit:leo@0-18",
+     "exit:mina@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       0,
+       30
+      ]
+     },
+     {
+      "id": "owner",
+      "f": [
+       0,
+       30
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo",
+    "owner"
+   ],
+   "fit": false
+  }
+ }
+}

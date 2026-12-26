@@ -1,0 +1,31 @@
+{
+  "defaultSet": "mayor-plaza-box",
+  "shots": {
+    "01": "mayor-plaza-box",
+    "02": "mayor-plaza-box",
+    "03": "mayor-plaza-box",
+    "04": "mayor-plaza-box",
+    "05": "mayor-plaza-box",
+    "06": "mayor-plaza-box",
+    "07": "shrink-street-night",
+    "08": "shrink-street-night",
+    "09": "shrink-street-night",
+    "10": "shrink-street-night",
+    "11": "shrink-street-night",
+    "12": "shrink-street-night",
+    "13": "truth-court-day",
+    "14": "truth-court-day",
+    "15": "truth-court-day",
+    "16": "truth-court-day",
+    "17": "truth-court-day",
+    "18": "truth-court-day",
+    "19": "mayor-plaza-manor",
+    "20": "mayor-plaza-manor",
+    "21": "mayor-plaza-manor",
+    "22": "mayor-plaza-manor",
+    "23": "mayor-plaza-manor",
+    "24": "truth-court-day",
+    "25": "truth-court-day",
+    "26": "truth-court-day"
+  }
+}

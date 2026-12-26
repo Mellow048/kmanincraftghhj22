@@ -1,0 +1,213 @@
+{
+  "fps": 30,
+  "shots": [
+    {
+      "id": "01",
+      "a": 0,
+      "b": 63,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "02",
+      "a": 64,
+      "b": 101,
+      "trans": "cut",
+      "cam": "birds_eye",
+      "cues": []
+    },
+    {
+      "id": "03",
+      "a": 102,
+      "b": 163,
+      "trans": "cut",
+      "cam": "hero_low",
+      "cues": []
+    },
+    {
+      "id": "04",
+      "a": 164,
+      "b": 215,
+      "trans": "cut",
+      "cam": "quote_punch",
+      "cues": []
+    },
+    {
+      "id": "05",
+      "a": 216,
+      "b": 251,
+      "trans": "cut",
+      "cam": "two_shot",
+      "cues": []
+    },
+    {
+      "id": "06",
+      "a": 252,
+      "b": 319,
+      "trans": "cut",
+      "cam": "closeup",
+      "cues": []
+    },
+    {
+      "id": "07",
+      "a": 320,
+      "b": 371,
+      "trans": "cut",
+      "cam": "high_angle",
+      "cues": []
+    },
+    {
+      "id": "08",
+      "a": 372,
+      "b": 407,
+      "trans": "cut",
+      "cam": "birds_eye",
+      "cues": []
+    },
+    {
+      "id": "09",
+      "a": 408,
+      "b": 459,
+      "trans": "cut",
+      "cam": "quote_punch",
+      "cues": []
+    },
+    {
+      "id": "10",
+      "a": 460,
+      "b": 493,
+      "trans": "cut",
+      "cam": "two_shot",
+      "cues": []
+    },
+    {
+      "id": "11",
+      "a": 494,
+      "b": 545,
+      "trans": "cut",
+      "cam": "quote_punch",
+      "cues": []
+    },
+    {
+      "id": "12",
+      "a": 546,
+      "b": 595,
+      "trans": "cut",
+      "cam": "hero_low",
+      "cues": []
+    },
+    {
+      "id": "13",
+      "a": 596,
+      "b": 659,
+      "trans": "cut",
+      "cam": "high_angle",
+      "cues": []
+    },
+    {
+      "id": "14",
+      "a": 660,
+      "b": 695,
+      "trans": "cut",
+      "cam": "two_shot",
+      "cues": []
+    },
+    {
+      "id": "15",
+      "a": 696,
+      "b": 747,
+      "trans": "cut",
+      "cam": "closeup",
+      "cues": []
+    },
+    {
+      "id": "16",
+      "a": 748,
+      "b": 799,
+      "trans": "cut",
+      "cam": "two_shot",
+      "cues": []
+    },
+    {
+      "id": "17",
+      "a": 800,
+      "b": 857,
+      "trans": "cut",
+      "cam": "three_quarter",
+      "cues": []
+    },
+    {
+      "id": "18",
+      "a": 858,
+      "b": 909,
+      "trans": "cut",
+      "cam": "crane_dive",
+      "cues": []
+    },
+    {
+      "id": "19",
+      "a": 910,
+      "b": 945,
+      "trans": "cut",
+      "cam": "hero_low",
+      "cues": []
+    },
+    {
+      "id": "20",
+      "a": 946,
+      "b": 1011,
+      "trans": "cut",
+      "cam": "birds_eye",
+      "cues": []
+    },
+    {
+      "id": "21",
+      "a": 1012,
+      "b": 1061,
+      "trans": "cut",
+      "cam": "two_shot",
+      "cues": []
+    },
+    {
+      "id": "22",
+      "a": 1062,
+      "b": 1111,
+      "trans": "cut",
+      "cam": "two_shot",
+      "cues": []
+    },
+    {
+      "id": "23",
+      "a": 1112,
+      "b": 1169,
+      "trans": "cut",
+      "cam": "pull_back",
+      "cues": []
+    },
+    {
+      "id": "24",
+      "a": 1170,
+      "b": 1205,
+      "trans": "cut",
+      "cam": "two_shot",
+      "cues": []
+    },
+    {
+      "id": "25",
+      "a": 1206,
+      "b": 1253,
+      "trans": "cut",
+      "cam": "hero_low",
+      "cues": []
+    },
+    {
+      "id": "26",
+      "a": 1254,
+      "b": 1313,
+      "trans": "cut",
+      "cam": "sky_jump",
+      "cues": []
+    }
+  ]
+}

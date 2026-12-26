@@ -1,0 +1,33 @@
+{
+  "chicken-bazaar-day": {
+    "bazaar_center": [
+      0.0,
+      0.0,
+      2.2
+    ],
+    "billboard_at": [
+      0.0,
+      5.2,
+      -2.5
+    ]
+  },
+  "coop-yard-night": {
+    "yard_center": [
+      0.0,
+      0.0,
+      2.0
+    ]
+  },
+  "hay-feast-day": {
+    "feast_center": [
+      0.0,
+      0.0,
+      2.4
+    ],
+    "billboard_at": [
+      0.0,
+      5.4,
+      -2.2
+    ]
+  }
+}

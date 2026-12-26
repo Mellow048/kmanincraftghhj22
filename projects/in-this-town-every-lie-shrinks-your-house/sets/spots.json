@@ -1,0 +1,112 @@
+{
+  "mayor-plaza-box": {
+    "plaza_center": [
+      0.0,
+      0.0,
+      3.6
+    ],
+    "counter_spot": [
+      -1.0,
+      0.0,
+      3.0
+    ],
+    "vex_box": [
+      2.0,
+      0.0,
+      -0.5
+    ],
+    "billboard_at": [
+      2.0,
+      4.9,
+      -4.5
+    ]
+  },
+  "mayor-plaza-shed": {
+    "plaza_center": [
+      0.0,
+      0.0,
+      3.6
+    ],
+    "counter_spot": [
+      -1.0,
+      0.0,
+      3.0
+    ],
+    "vex_box": [
+      2.0,
+      0.0,
+      -0.5
+    ],
+    "billboard_at": [
+      2.0,
+      4.9,
+      -4.5
+    ]
+  },
+  "mayor-plaza-manor": {
+    "plaza_center": [
+      0.0,
+      0.0,
+      3.6
+    ],
+    "counter_spot": [
+      -1.0,
+      0.0,
+      3.0
+    ],
+    "vex_box": [
+      2.0,
+      0.0,
+      -0.5
+    ],
+    "billboard_at": [
+      2.0,
+      4.9,
+      -4.5
+    ]
+  },
+  "shrink-street-night": {
+    "lane_center": [
+      0.0,
+      0.0,
+      2.5
+    ],
+    "chest_front": [
+      -2.0,
+      0.0,
+      0.4
+    ],
+    "shack_front": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "bell_spot": [
+      -4.5,
+      0.0,
+      2.0
+    ]
+  },
+  "truth-court-day": {
+    "podium_front": [
+      0.0,
+      0.0,
+      0.6
+    ],
+    "court_center": [
+      0.0,
+      0.0,
+      3.6
+    ],
+    "manor_front": [
+      0.0,
+      0.0,
+      -3.2
+    ],
+    "billboard_at": [
+      0.0,
+      5.4,
+      -3.2
+    ]
+  }
+}
