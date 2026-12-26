@@ -12,6 +12,8 @@
 - **Setup -> Payoff (2+):**
   1. Early plant -> ending payoff
   2. Early plant -> ending payoff
+- **7-Beat Viral Script Chain (NEVER flat "and then" lists!):**
+  - `[1] Rule hook + name (<=12w)` -> `[2] Specific numbers/stakes` -> `[3] SO/BUT/THEN causal pivots` -> `[4] 2-3 tiny quoted interrupts (2-5w)` -> `[5] Act light shift (day -> night/flashback -> day)` -> `[6] Exact-phrase power reversal` -> `[7] Visual callback/loop to Beat 1`
 - **Cast & scenes (>= 2 DISTINCT base zones — `-day/-night/-dawn` reskins = 1 zone! Count honestly!):** (only real rigs from `src/minecraft/mobs/models.ts`; unique skins; <= 6 consecutive shots per set variant)
 
 ## 2. Reference Study Ledger (MANDATORY — verified against real files on disk!)

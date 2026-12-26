@@ -1,0 +1,35 @@
+{
+  "film": "in-this-town-i-flooded-my-own-village",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -13,
+    "sections": [
+      { "from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0 },
+      { "from": "07", "mood": "tense", "gain": 0.5 },
+      { "from": "09", "mood": "curious", "gain": -0.3 },
+      { "from": "12", "mood": "tense", "gain": 0.8 },
+      { "from": "24", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 1.2 },
+      { "from": "26", "mood": "hope", "track": "assets/music/InThisTownMusic.aac", "gain": 0.6 }
+    ]
+  },
+  "beds": [
+    { "from": "01", "to": "06", "bed": "village", "gain": -26 },
+    { "from": "07", "to": "08", "bed": "night", "gain": -25 },
+    { "from": "09", "to": "11", "bed": "village", "gain": -26 },
+    { "from": "12", "to": "28", "bed": "night", "gain": -24 },
+    { "from": "29", "to": "30", "bed": "village", "gain": -25 }
+  ],
+  "sfx": [
+    { "cue": "02", "sfx": "place", "word": "dug" },
+    { "cue": "03", "sfx": "splash", "word": "water" },
+    { "cue": "08", "sfx": "boom", "word": "blew", "trim": 1 },
+    { "cue": "14", "sfx": "boom", "word": "blew", "trim": 1 },
+    { "cue": "15", "sfx": "boom", "word": "BOOM", "trim": 0 },
+    { "cue": "20", "sfx": "splash", "word": "splashed" },
+    { "cue": "21", "sfx": "creak", "word": "door" },
+    { "cue": "24", "sfx": "sting", "word": "hissed" },
+    { "cue": "25", "sfx": "boom", "word": "blew", "trim": 0 },
+    { "cue": "27", "sfx": "boom", "word": "blew", "trim": 0 },
+    { "cue": "28", "sfx": "sparkle", "word": "Water" }
+  ]
+}

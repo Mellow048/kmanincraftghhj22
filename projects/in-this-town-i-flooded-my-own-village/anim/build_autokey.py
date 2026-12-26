@@ -23,8 +23,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import ShotBuilder  # noqa: E402
 from prefabs import (  # noqa: E402
+    chat_bubble,
     hold_item,
     make_boom,
+    make_giant_billboard,
     make_sign_board,
     run_path,
     sub_shot,
@@ -156,10 +158,9 @@ def main() -> None:
         "01", "two_shot", 75,
         set_name="hero-house-day",
         subject="two:leo,mom",
-        elevation=10, fov=52, fov_to=46, azimuth=-18, azimuth_to=-6,
         sub_shots=[
-            sub_shot("two_shot", "two:leo,mom", 0, 38, azimuth=-18, azimuth_to=-8, elevation=10, fov=52, fov_to=47),
-            sub_shot("medium", "leo", 38, "end", azimuth=14, azimuth_to=4, elevation=6, fov=44, fov_to=40),
+            sub_shot("crane_dive", "two:leo,mom", 0, 34, azimuth=-24, azimuth_to=10, elevation=48, elevation_to=12, fov=54, fov_to=46),
+            sub_shot("medium", "leo", 34, "end", azimuth=20, azimuth_to=-8, elevation=5, fov=44, fov_to=37),
         ],
         figs={
             "leo": walk_path([[0.8, 0.0, 4.0], [0.2, 0.0, 3.6]], start=0, speed=0.025, look=[0.2, 0.1, 2.2]),
@@ -179,10 +180,10 @@ def main() -> None:
     )
 
     add(
-        "02", "three_quarter", 72,
+        "02", "three_quarter", 54,
         set_name="hero-house-day",
         subject="leo",
-        elevation=10, fov=46, fov_to=40, azimuth=22, azimuth_to=8,
+        elevation=12, fov=48, fov_to=40, azimuth=28, azimuth_to=-6,
         figs={
             "leo": walk_path([[0.2, 0.0, 3.6], [2.2, 0.0, 3.6]], start=0, speed=0.045, facing=165.0, look=[2.0, 0.1, 2.2]),
             "mom": {"at": [-2.0, 0.0, 3.8], "look": "leo"},
@@ -203,10 +204,13 @@ def main() -> None:
     )
 
     add(
-        "03", "high_angle", 72,
+        "03", "birds_eye", 51,
         set_name="hero-house-day",
         subject="leo",
-        elevation=22, fov=50, fov_to=44, azimuth=-18, azimuth_to=-6,
+        sub_shots=[
+            sub_shot("birds_eye", "leo", 0, 26, azimuth=-20, azimuth_to=14, elevation=68, elevation_to=48, fov=52, fov_to=46),
+            sub_shot("low_angle", "leo", 26, "end", azimuth=16, azimuth_to=-12, elevation=-4, elevation_to=-10, fov=46, fov_to=38),
+        ],
         figs={
             "leo": walk_path([[2.2, 0.0, 3.6], [0.4, 0.0, 3.6]], start=0, speed=0.04, facing=168.0, look=[0.4, 0.0, 1.8]),
             "mom": {"at": [-2.0, 0.0, 3.8], "look": "leo"},
@@ -224,11 +228,10 @@ def main() -> None:
     )
 
     add(
-        "04", "two_shot", 72,
+        "04", "quote_punch", 48,
         set_name="hero-house-day",
         cut=True,
         subject="two:mom,farmer",
-        elevation=6, fov=46, fov_to=40, azimuth=16, azimuth_to=4,
         figs={
             "mom": walk_path([[-2.2, 0.0, 3.9], [-1.4, 0.0, 3.9]], start=0, speed=0.025, look="farmer"),
             "farmer": walk_path([[2.0, 0.0, 4.0], [1.2, 0.0, 4.0]], start=0, speed=0.025, look="mom"),
@@ -241,16 +244,18 @@ def main() -> None:
         },
         props=[hold_item("farmer", "bread")],
         raw={
-            "worldMarks": [{"at": [1.2, 2.65, 4.0], "text": "HA!", "color": "#ffd84d", "scale": 0.85, "from": 22}],
+            "worldMarks": [
+                {"at": [1.2, 2.65, 4.0], "text": "HA!", "color": "#ffd84d", "scale": 0.85, "from": 22},
+                chat_bubble([-2.2, 0.0, 3.9], "RUINING STREET!", f=8, color="#fef08a", y_off=2.6, scale=0.62),
+            ],
         },
     )
 
     add(
-        "05", "wide", 75,
+        "05", "wide", 60,
         set_name="town-intact-day",
         cut=True,
         subject="two:golem,creeper1",
-        elevation=10, fov=52, fov_to=46, azimuth=-18, azimuth_to=-6,
         figs={
             # MC-LOGIC GAG: Golem literally SLEEPING (ZZZ) while Creeper casually strolls past!
             "golem": {"at": [-1.2, 0.0, 3.2], "facing": 20.0},
@@ -267,10 +272,10 @@ def main() -> None:
     )
 
     add(
-        "06", "two_shot", 72,
+        "06", "two_shot", 54,
         set_name="town-intact-day",
         subject="two:golem,creeper1",
-        elevation=6, fov=48, fov_to=42, azimuth=16, azimuth_to=4,
+        elevation=8, elevation_to=12, fov=50, fov_to=42, azimuth=22, azimuth_to=-14,
         figs={
             "golem": {"at": [-1.2, 0.0, 3.2], "facing": 20.0},
             # Continuous walk past sleeping golem (stays >=2.9m? Pass behind at z=2.0 -> 3.0m away!)
@@ -290,11 +295,10 @@ def main() -> None:
     # ACT 2 — FIRST HOUSE BLAST + SUSPICIOUS REBUILDING THEORY (07-11)
     # =========================================================================
     add(
-        "07", "wide", 72,
+        "07", "whip_pan", 51,
         set_name="town-ruins-night",
         cut=True,
         subject="creeper1",
-        elevation=10, fov=52, fov_to=46, azimuth=18, azimuth_to=6,
         figs={
             "golem": {"at": [-2.6, 0.0, 3.4], "facing": 15.0},
             "creeper1": walk_path([[2.2, 0.0, 2.8], [5.8, 0.0, 1.3]], start=0, speed=0.056, look=[6.5, 1.0, -1.0]),
@@ -312,7 +316,7 @@ def main() -> None:
         "08", "low_angle", 78,
         set_name="town-ruins-night",
         subject={"at": [6.5, 1.2, -0.4], "h": 2.4, "span": 3.2},
-        elevation=4, fov=54, fov_to=46, azimuth=-16, azimuth_to=-4,
+        elevation=0, elevation_to=-8, fov=56, fov_to=46, azimuth=-22, azimuth_to=8,
         figs={
             "creeper1": {"at": [5.8, 0.0, 1.3], "look": [6.5, 1.0, -1.0]},
             "golem": {"at": [-2.6, 0.0, 3.4], "facing": 15.0},
@@ -329,11 +333,14 @@ def main() -> None:
     )
 
     add(
-        "09", "wide", 72,
+        "09", "crane_dive", 54,
         set_name="town-ruins-day",
         cut=True,
         subject="two:mom,mayor",
-        elevation=10, fov=52, fov_to=46, azimuth=16, azimuth_to=4,
+        sub_shots=[
+            sub_shot("whip_pan", "two:mom,mayor", 0, 12, azimuth=18, azimuth_to=64, elevation=6, fov=48, fov_to=44, move="whip", blur=True),
+            sub_shot("crane_dive", "two:mom,mayor", 12, "end", azimuth=-22, azimuth_to=18, elevation=58, elevation_to=12, fov=54, fov_to=44),
+        ],
         figs={
             "mom": walk_path([[2.2, 0.0, 3.6], [3.6, 0.0, 3.4]], start=0, speed=0.04, look=[6.5, 1.0, -1.0]),
             "mayor": walk_path([[0.2, 0.0, 3.8], [1.6, 0.0, 3.6]], start=0, speed=0.04, look=[6.5, 1.0, -1.0]),
@@ -350,11 +357,10 @@ def main() -> None:
     )
 
     add(
-        "10", "two_shot", 72,
+        "10", "two_shot", 51,
         set_name="hero-house-day",
         cut=True,
         subject="two:mayor,leo",
-        elevation=8, fov=48, fov_to=42, azimuth=-16, azimuth_to=-6,
         figs={
             "mayor": walk_path([[-2.4, 0.0, 4.0], [-1.4, 0.0, 3.8]], start=0, speed=0.03, look="leo"),
             "farmer": {"at": [-3.6, 0.0, 3.9], "look": "leo"},
@@ -372,10 +378,9 @@ def main() -> None:
     )
 
     add(
-        "11", "medium", 72,
+        "11", "quote_punch", 48,
         set_name="hero-house-day",
         subject="mayor",
-        elevation=4, fov=42, fov_to=37, azimuth=16, azimuth_to=4,
         figs={
             "mayor": {"at": "prev", "look": "leo"},
             "leo": {"at": "prev", "look": "mayor"},
@@ -386,17 +391,23 @@ def main() -> None:
             "leo": [{"kind": "shrug", "f": 18, "len": 28}],
         },
         props=[hold_item("leo", "water_bucket")],
+        raw={
+            "worldMarks": [chat_bubble([0.0, 0.0, 3.8], "FAST REBUILDER?", f=6, color="#fde68a", y_off=2.7, scale=0.64)],
+        },
     )
 
     # =========================================================================
     # ACT 3 — PACK OF CREEPERS, SLEEPING GOLEM, HOUSES BLOWN 1 BY 1! (12-16)
     # =========================================================================
     add(
-        "12", "wide", 72,
+        "12", "crane_dive", 57,
         set_name="town-ruins-night",
         cut=True,
         subject="two:creeper1,creeper2",
-        elevation=10, fov=54, fov_to=48, azimuth=-18, azimuth_to=-6,
+        sub_shots=[
+            sub_shot("whip_pan", "two:creeper1,creeper2", 0, 12, azimuth=-18, azimuth_to=36, elevation=8, fov=50, fov_to=44, move="whip", blur=True),
+            sub_shot("crane_dive", "two:creeper1,creeper2", 12, "end", azimuth=22, azimuth_to=-18, elevation=56, elevation_to=14, fov=54, fov_to=44),
+        ],
         figs={
             "creeper1": run_path([[-6.8, 0.0, 3.2], [-3.2, 0.0, 3.2]], start=0, speed=0.06, look=[0.0, 0.0, 3.2]),
             "creeper2": run_path([[-8.0, 0.0, 4.2], [-4.6, 0.0, 4.0]], start=0, speed=0.058, look=[0.0, 0.0, 3.8]),
@@ -414,10 +425,10 @@ def main() -> None:
     )
 
     add(
-        "13", "two_shot", 72,
+        "13", "two_shot", 45,
         set_name="town-ruins-night",
         subject="two:golem,creeper1",
-        elevation=6, fov=48, fov_to=42, azimuth=16, azimuth_to=4,
+        elevation=8, elevation_to=12, fov=50, fov_to=42, azimuth=22, azimuth_to=-14,
         figs={
             "golem": {"at": [1.8, 0.0, 3.2], "facing": 20.0},
             # Continuous walk RIGHT past sleeping golem (stays >3m from golem or running fast!)
@@ -434,10 +445,10 @@ def main() -> None:
     )
 
     add(
-        "14", "wide", 75,
+        "14", "birds_eye", 75,
         set_name="town-ruins-night",
         subject={"at": [-6.0, 1.2, -0.4], "h": 2.4, "span": 3.2},
-        elevation=10, fov=54, fov_to=46, azimuth=18, azimuth_to=6,
+        elevation=56, elevation_to=34, fov=56, fov_to=46, azimuth=24, azimuth_to=-10,
         figs={
             "creeper3": {"at": [-4.2, 0.0, 1.4], "look": [-5.5, 1.0, -1.0]},
             "creeper1": run_path([[1.2, 0.0, 2.4], [5.0, 0.0, 1.0]], start=0, speed=0.06, look=[6.5, 1.0, -1.0]),
@@ -458,7 +469,10 @@ def main() -> None:
         set_name="town-ruins-night",
         cut=True,
         subject={"at": [6.5, 1.2, -0.4], "h": 2.4, "span": 3.4},
-        elevation=18, fov=54, fov_to=46, azimuth=-18, azimuth_to=-6,
+        sub_shots=[
+            sub_shot("birds_eye", {"at": [6.5, 1.2, -0.4], "h": 2.4, "span": 3.4}, 0, 34, azimuth=-24, azimuth_to=16, elevation=62, elevation_to=42, fov=56, fov_to=46),
+            sub_shot("low_angle", {"at": [6.5, 1.2, -0.4], "h": 2.4, "span": 3.4}, 34, "end", azimuth=22, azimuth_to=-8, elevation=0, elevation_to=-8, fov=52, fov_to=44),
+        ],
         figs={
             "creeper1": {"at": [5.8, 0.0, 1.3], "look": [6.5, 1.0, -1.0]},
             "creeper2": run_path([[1.6, 0.0, 3.8], [4.6, 0.0, 4.2]], start=0, speed=0.045, look=[6.5, 0.0, 4.2]),
@@ -480,11 +494,10 @@ def main() -> None:
     )
 
     add(
-        "16", "three_quarter", 72,
+        "16", "three_quarter", 51,
         set_name="town-ruins-night",
         cut=True,
         subject="two:mom,mayor",
-        elevation=8, fov=54, fov_to=46, azimuth=18, azimuth_to=6,
         figs={
             # REAL 4.4m continuous sprint away from the blown-up lane!
             "mom": run_path([[-3.8, 0.0, 4.4], [-8.2, 0.0, 4.4]], start=0, speed=0.072, look=[-9.5, 1.0, 4.4]),
@@ -506,11 +519,14 @@ def main() -> None:
     # ACT 4 — LEO'S INTACT MOAT HOUSE, CREEPERS SWIM, SHIELD FAKE-OUT! (17-28)
     # =========================================================================
     add(
-        "17", "wide", 72,
+        "17", "pull_back", 54,
         set_name="hero-house-night",
         cut=True,
         subject="two:mom,mayor",
-        elevation=10, fov=54, fov_to=48, azimuth=-16, azimuth_to=-4,
+        sub_shots=[
+            sub_shot("whip_pan", "two:mom,mayor", 0, 12, azimuth=18, azimuth_to=64, elevation=6, fov=48, fov_to=44, move="whip", blur=True),
+            sub_shot("pull_back", "two:mom,mayor", 12, "end", azimuth=18, azimuth_to=-18, elevation=4, elevation_to=16, fov=42, fov_to=54),
+        ],
         figs={
             "mom": walk_path([[2.6, 0.0, 4.4], [1.6, 0.0, 4.0]], start=0, speed=0.025, look=[0.0, 1.6, -2.0]),
             "mayor": walk_path([[4.0, 0.0, 4.6], [3.0, 0.0, 4.2]], start=0, speed=0.025, look=[0.0, 1.6, -2.0]),
@@ -524,10 +540,10 @@ def main() -> None:
     )
 
     add(
-        "18", "high_angle", 72,
+        "18", "birds_eye", 48,
         set_name="hero-house-night",
         subject={"at": [0.0, 1.2, -1.0], "h": 2.6, "span": 4.2},
-        elevation=28, fov=56, fov_to=50, azimuth=18, azimuth_to=-4,
+        elevation=66, elevation_to=44, fov=56, fov_to=48, azimuth=22, azimuth_to=-16,
         figs={
             "mom": {"at": [1.6, 0.0, 4.0], "look": [0.0, 1.6, -2.0]},
             "mayor": {"at": [3.0, 0.0, 4.2], "look": [0.0, 1.6, -2.0]},
@@ -540,10 +556,10 @@ def main() -> None:
     )
 
     add(
-        "19", "two_shot", 72,
+        "19", "two_shot", 45,
         set_name="hero-house-night",
         subject="two:creeper1,creeper2",
-        elevation=10, fov=54, fov_to=48, azimuth=-22, azimuth_to=-8,
+        elevation=12, elevation_to=6, fov=54, fov_to=46, azimuth=-26, azimuth_to=8,
         figs={
             "mom": {"at": [1.6, 0.0, 4.0], "facing": 95.0, "look": "creeper1"},
             "mayor": {"at": [3.0, 0.0, 4.2], "facing": 95.0, "look": "creeper1"},
@@ -559,10 +575,10 @@ def main() -> None:
     )
 
     add(
-        "20", "high_angle", 75,
+        "20", "crane_dive", 57,
         set_name="hero-house-night",
         subject="two:creeper1,creeper2",
-        elevation=18, fov=54, fov_to=48, azimuth=16, azimuth_to=4,
+        elevation=48, elevation_to=16, fov=54, fov_to=46, azimuth=22, azimuth_to=-10,
         figs={
             # REAL water entry! Both creepers splash DOWN into the moat (y=-0.55, wading=True)!
             "creeper1": walk_path([[-4.6, 0.0, 2.8], [-3.4, -0.55, 1.6], [-2.6, -0.55, 1.6]], start=0, speed=0.036, look=[0.0, 0.0, 0.2], wading=True),
@@ -585,10 +601,10 @@ def main() -> None:
     )
 
     add(
-        "21", "hero", 72,
+        "21", "low_angle", 51,
         set_name="hero-house-night",
         subject="leo",
-        elevation=4, fov=44, fov_to=38, azimuth=-14, azimuth_to=-4,
+        elevation=-2, elevation_to=-9, fov=45, fov_to=37, azimuth=-22, azimuth_to=4,
         figs={
             # Leo steps straight out his dry front doorstep holding a 3D wooden+iron SHIELD!
             "leo": walk_path([[0.0, 0.0, 0.1], [0.0, 0.0, 0.45]], start=0, speed=0.015, look="creeper1"),
@@ -609,12 +625,11 @@ def main() -> None:
     )
 
     add(
-        "22", "medium", 72,
+        "22", "quote_punch", 48,
         # Cutaway to smoking town ruins + sleeping Golem (breaks zone streak cleanly!)
         set_name="town-ruins-night",
         cut=True,
         subject="mom",
-        elevation=6, fov=46, fov_to=40, azimuth=18, azimuth_to=6,
         figs={
             "mom": {"at": [-1.2, 0.0, 4.2], "look": "golem"},
             "golem": {"at": [1.8, 0.0, 3.2], "facing": 20.0},
@@ -632,11 +647,10 @@ def main() -> None:
     )
 
     add(
-        "23", "two_shot", 72,
+        "23", "two_shot", 48,
         set_name="hero-house-night",
         cut=True,
         subject="two:leo,creeper1",
-        elevation=8, fov=46, fov_to=40, azimuth=-18, azimuth_to=-6,
         figs={
             "leo": walk_path([[0.0, 0.0, 0.45], [-0.4, 0.0, 0.5]], start=0, speed=0.015, look="creeper1"),
             "creeper1": {"at": [-0.8, -0.55, 1.5], "look": "leo", "wading": True},
@@ -662,7 +676,10 @@ def main() -> None:
         set_name="hero-house-night",
         cut=True,
         subject="creeper1",
-        elevation=4, fov=40, fov_to=35, azimuth=16, azimuth_to=4,
+        sub_shots=[
+            sub_shot("quote_punch", "creeper1", 0, 32, azimuth=18, azimuth_to=-6, elevation=4, elevation_to=0, fov=44, fov_to=35),
+            sub_shot("low_angle", "creeper1", 32, "end", azimuth=-18, azimuth_to=12, elevation=-4, elevation_to=-10, fov=42, fov_to=35),
+        ],
         figs={
             "creeper1": {"at": [-0.8, -0.55, 1.5], "look": "leo", "wading": True},
             "creeper2": {"at": [-3.8, -0.55, 1.8], "look": "leo", "wading": True},
@@ -686,7 +703,10 @@ def main() -> None:
         set_name="hero-house-night",
         cut=True,
         subject="two:creeper1,leo",
-        elevation=8, fov=50, fov_to=44, azimuth=-16, azimuth_to=-4,
+        sub_shots=[
+            sub_shot("birds_eye", "two:creeper1,leo", 0, 34, azimuth=-20, azimuth_to=18, elevation=58, elevation_to=36, fov=54, fov_to=46),
+            sub_shot("face_closeup", "leo", 34, "end", azimuth=14, azimuth_to=-10, elevation=2, fov=44, fov_to=37),
+        ],
         figs={
             "creeper1": {"at": [-0.8, -0.55, 1.5], "look": "leo", "wading": True},
             "creeper2": {"at": [-3.8, -0.55, 1.8], "look": "leo", "wading": True},
@@ -716,7 +736,6 @@ def main() -> None:
         set_name="hero-house-night",
         cut=True,
         subject="leo",
-        elevation=4, fov=40, fov_to=36, azimuth=16, azimuth_to=4,
         figs={
             "leo": {"at": [-0.4, 0.0, 0.5], "look": [0.4, 1.6, 2.0]},
             "creeper2": {"at": [-3.8, -0.55, 1.8], "look": "leo", "wading": True},
@@ -741,7 +760,10 @@ def main() -> None:
         "27", "wide", 78,
         set_name="hero-house-night",
         subject="two:creeper2,leo",
-        elevation=8, fov=50, fov_to=44, azimuth=-18, azimuth_to=-6,
+        sub_shots=[
+            sub_shot("birds_eye", "two:creeper2,leo", 0, 38, azimuth=-22, azimuth_to=18, elevation=56, elevation_to=30, fov=54, fov_to=46),
+            sub_shot("two_shot", "two:creeper2,leo", 38, "end", azimuth=-18, azimuth_to=-6, elevation=14, elevation_to=8, fov=48, fov_to=41),
+        ],
         figs={
             # COMEDIC DOUBLE-TAP! Creeper #2 swims right in, flashes white, BOOMS — STILL ZERO DAMAGE!
             "creeper2": walk_path([[-3.8, -0.55, 1.8], [-0.4, -0.55, 1.5]], start=0, speed=0.095, look="leo", wading=True),
@@ -764,12 +786,13 @@ def main() -> None:
         },
     )
 
+    _wb_bp, _wb_tx = make_giant_billboard([0.0, 4.2, -9.0], "WATER = NO BOOM!", face="+z", width=5.4, height=2.2, color="#1c120a")
     add(
-        "28", "two_shot", 75,
+        "28", "quote_punch", 54,
         set_name="hero-house-night",
         cut=True,
         subject="two:leo,mom",
-        elevation=6, fov=48, fov_to=42, azimuth=16, azimuth_to=4,
+        azimuth=-22, azimuth_to=-4, elevation=10, elevation_to=6,
         figs={
             "leo": {"at": [-0.4, 0.0, 0.5], "look": "mom"},
             "mom": {"at": [1.6, 0.0, 4.0], "facing": 145.0, "look": "leo"},
@@ -783,7 +806,9 @@ def main() -> None:
         },
         raw={
             "held": {"leo": [{"f": 0, "item": "shield"}]},
-            "worldMarks": [{"at": [-0.4, 2.55, 0.5], "text": "WATER!", "color": "#7dd3fc", "scale": 0.85, "from": 18}],
+            "blockProps": [_wb_bp],
+            "texts": [_wb_tx],
+            "worldMarks": [chat_bubble([-0.4, 0.0, 0.5], "WATER = NO BOOM!", f=14, color="#7dd3fc", y_off=2.65, scale=0.72)],
         },
     )
 
@@ -791,11 +816,14 @@ def main() -> None:
     # ACT 5 — DAWN ROLE-REVERSAL PUNCHLINE & TRUE VISUAL LOOP (29-30)
     # =========================================================================
     add(
-        "29", "wide", 78,
+        "29", "pull_back", 60,
         set_name="town-ruins-day",
         cut=True,
         subject="two:mom,mayor",
-        elevation=12, fov=54, fov_to=48, azimuth=-18, azimuth_to=-6,
+        sub_shots=[
+            sub_shot("whip_pan", "two:mom,mayor", 0, 12, azimuth=-18, azimuth_to=36, elevation=8, fov=50, fov_to=44, move="whip", blur=True),
+            sub_shot("pull_back", "two:mom,mayor", 12, "end", azimuth=18, azimuth_to=-18, elevation=6, elevation_to=20, fov=42, fov_to=54),
+        ],
         figs={
             # EVERYONE digging moats around their ruined houses + Golem STILL SLEEPING (ZZZ)!
             "mom": walk_path([[-3.0, 0.0, 3.8], [-2.2, 0.0, 3.6]], start=0, speed=0.02, look=[-2.2, 0.1, 2.4]),

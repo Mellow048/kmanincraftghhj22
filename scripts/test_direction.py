@@ -4101,12 +4101,12 @@ def fixture_reference_gate_remaster(tmp: Path) -> None:
         "- ring bell: holding mallet -> hears alarm -> windup shoulder -> swing forward -> clang on word -> guards turn -> bell keeps swaying.\n\n"
         "## 5. Burst Allowlist\n- shot 12: bell chime gold spark\n"
     )
-    rg_presets = ["three_quarter", "two_shot", "low_angle", "face_closeup", "over_shoulder", "wide"]
+    rg_presets = ["birds_eye", "two_shot", "low_angle", "face_closeup", "over_shoulder", "wide"]
     rg_pool = ["lookHands", "sigh", "hipsHands", "shrug", "patChest", "wipeBrow", "lookUp", "armsCrossed", "doubleTake", "headDrop", "point", "wave"]
     two_zone_shots = {
         f"{i:02d}": {
             "set": "cave-night" if i <= 6 else "village-dawn",
-            "cam": {"shot": rg_presets[(i - 1) % len(rg_presets)], "subject": "hero", "fov": 46, "fovTo": 42, "azimuth": 0, "azimuthTo": 5},
+            "cam": {"shot": rg_presets[(i - 1) % len(rg_presets)], "subject": "hero", "fov": 48, "fovTo": 41, "azimuth": -18, "azimuthTo": 18},
             "figs": {"hero": {"walk": {"via": [[0, 0, 0], [1.2, 0, 0]], "start": 0, "speed": 0.08}}} if i % 2 == 0 else {"hero": {"at": [0, 0, 0], "facing": 0}},
             "acts": {"hero": [{"kind": rg_pool[(i - 1) % len(rg_pool)], "f": 0, "len": 12}, {"kind": "reach", "f": 14, "len": 12}, {"kind": rg_pool[(i + 3) % len(rg_pool)], "f": 26, "len": 12}]},
             "raw": (
@@ -4359,7 +4359,7 @@ def fixture_remaster_v5_anti_slop_and_tester(tmp: Path) -> None:
             raw = {"worldMarks": [{"at": [0, 2.2, 2], "text": "RAIN", "color": "#93c5fd", "from": 4}]}
         c_shots[sid] = {
             "set": "alley-rain" if i <= 6 else "cottage-warm",
-            "cam": {"shot": presets[i - 1], "subject": "hero" if i % 2 else "two:hero,baker", "fov": 46, "fovTo": 42, "azimuth": 0, "azimuthTo": 5},
+            "cam": {"shot": presets[i - 1], "subject": "hero" if i % 2 else "two:hero,baker", "fov": 48, "fovTo": 41, "azimuth": -18, "azimuthTo": 18},
             "figs": (
                 {"hero": {"walk": {"via": [[0, 0, 2], [-1.0, 0, 2]], "start": 0, "speed": 0.05}}, "baker": {"at": [1.5, 0, 2], "facing": 90}}
                 if (i % 2 == 0 and i != 6) else {"hero": {"at": [0, 0, 2], "facing": 0}, "baker": {"at": [1.5, 0, 2], "facing": 90}}
@@ -4372,7 +4372,10 @@ def fixture_remaster_v5_anti_slop_and_tester(tmp: Path) -> None:
         }
     (clean / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4}), encoding="utf-8")
     (clean / "anim" / "shots.json").write_text(
-        json.dumps({"fps": 30, "shots": [{"id": f"{i:02d}", "a": (i - 1) * 60, "b": i * 60 - 1, "cam": presets[i - 1]} for i in range(1, 13)]}),
+        json.dumps({"fps": 30, "shots": (lambda durs: [
+            {"id": f"{i:02d}", "a": sum(durs[:i - 1]), "b": sum(durs[:i]) - 1, "cam": presets[i - 1]}
+            for i in range(1, 13)
+        ])([36, 48, 54, 42, 66, 78, 39, 57, 45, 72, 36, 60])}),
         encoding="utf-8",
     )
     (clean / "anim" / "autokey.json").write_text(
@@ -5218,7 +5221,7 @@ def fixture_v9_skeleton_well_slop_regressions(tmp: Path) -> None:
         elif i == 12:
             raw = {**raw, "worldMarks": [{"at": [0.5, 2.2, 2.5], "text": "DAWN", "color": "#ffd84d", "from": 4}]}
         _v9_shot_nm = "high_angle" if i == 9 else g_presets[i - 1]
-        g_shots[sid] = {"set": sn, "cam": {"shot": _v9_shot_nm, "subject": "bones" if i in (1, 8) else "hero", "fov": 46, "fovTo": 42, "azimuth": 0, "azimuthTo": 5}, "figs": figs, "acts": acts, "raw": raw}
+        g_shots[sid] = {"set": sn, "cam": {"shot": _v9_shot_nm, "subject": "bones" if i in (1, 8) else "hero", "fov": 48, "fovTo": 41, "azimuth": -18, "azimuthTo": 18}, "figs": figs, "acts": acts, "raw": raw}
     (good / "anim" / "autokey.json").write_text(
         json.dumps({"frameworkVersion": 4, "cast": {"hero": {"mob": "player"}, "bones": {"mob": "skeleton"}, "smith": {"mob": "villager"}, "z1": {"mob": "zombie"}}, "shots": g_shots}),
         encoding="utf-8",

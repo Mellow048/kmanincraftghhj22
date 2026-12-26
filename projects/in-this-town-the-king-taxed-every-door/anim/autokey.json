@@ -1,0 +1,4394 @@
+{
+ "frameworkVersion": 4,
+ "continuous": true,
+ "maxCuts": 3,
+ "shader": "server-shaders",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.6,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat",
+  "autoColor": true
+ },
+ "cast": {
+  "leo": {
+   "mob": "player",
+   "skin": "wide/itt_red",
+   "h": 1.8,
+   "tag": "Leo"
+  },
+  "rex": {
+   "mob": "player",
+   "skin": "wide/server_bully",
+   "h": 1.8,
+   "tag": "KingRex",
+   "wear": [
+    {
+     "kind": "crown",
+     "slot": "hat"
+    },
+    {
+     "kind": "sunglasses",
+     "slot": "eyes"
+    }
+   ]
+  },
+  "may": {
+   "mob": "player",
+   "skin": "wide/itt_girl",
+   "h": 1.8,
+   "tag": "May"
+  },
+  "farmer": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "farmer",
+   "h": 1.95
+  },
+  "z1": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z2": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z3": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z4": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z5": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z6": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z7": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z8": {
+   "mob": "zombie",
+   "h": 1.95
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "castle-plaza-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:rex,leo",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "crane_dive",
+      "subject": "two:rex,leo",
+      "start": 0,
+      "azimuth": -24,
+      "elevation": 54,
+      "fov": 54,
+      "end": 32,
+      "azimuthTo": 14,
+      "elevationTo": 12,
+      "fovTo": 46,
+      "move": "cut",
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:rex,leo",
+      "start": 32,
+      "azimuth": 18,
+      "elevation": 8,
+      "fov": 48,
+      "end": "end",
+      "azimuthTo": -14,
+      "fovTo": 40,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "rex": {
+     "at": [
+      0.0,
+      4.0,
+      -4.0
+     ],
+     "facing": 0.0,
+     "look": "leo"
+    },
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        1.2,
+        0.0,
+        3.6
+       ],
+       [
+        0.2,
+        0.0,
+        3.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": 111.8,
+     "look": "rex",
+     "at": [
+      1.2,
+      0.0,
+      3.6
+     ]
+    },
+    "farmer": {
+     "at": [
+      -3.0,
+      0.0,
+      3.2
+     ],
+     "facing": -157.4,
+     "look": "rex"
+    }
+   },
+   "props": [
+    {
+     "id": "held-rex-emerald",
+     "item": "emerald",
+     "heldBy": "rex"
+    },
+    {
+     "id": "held-leo-oak-door",
+     "item": "oak_door",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 4,
+      "len": 26
+     },
+     {
+      "kind": "hipsHands",
+      "f": 32,
+      "len": 28
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 10,
+      "len": 22
+     },
+     {
+      "kind": "shrug",
+      "f": 36,
+      "len": 24
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "headShake",
+      "f": 16,
+      "len": 28
+     },
+     {
+      "kind": "lean",
+      "f": 56,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       6.4,
+       -4.0
+      ],
+      "text": "TAX!",
+      "color": "#ffd84d",
+      "scale": 1.1,
+      "from": 6
+     }
+    ],
+    "held": {
+     "rex": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ],
+     "leo": [
+      {
+       "f": 0,
+       "item": "oak_door"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex",
+      "f": [
+       0,
+       32
+      ]
+     },
+     {
+      "id": "leo",
+      "f": [
+       0,
+       32
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "rex",
+    "leo"
+   ],
+   "fit": false
+  },
+  "02": {
+   "set": "castle-plaza-day",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "rex",
+    "headroom": 0.28,
+    "azimuth": -18.0,
+    "azimuthTo": 18.0,
+    "elevation": 70.0,
+    "elevationTo": 50.0,
+    "fov": 52.0,
+    "fovTo": 45.0,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "birds_eye",
+      "subject": "rex",
+      "start": 0,
+      "azimuth": -18,
+      "elevation": 70,
+      "fov": 52,
+      "end": 24,
+      "azimuthTo": 18,
+      "elevationTo": 50,
+      "fovTo": 45,
+      "move": "cut",
+      "ease": "linear"
+     },
+     {
+      "shot": "low_angle",
+      "subject": "rex",
+      "start": 24,
+      "azimuth": -20,
+      "elevation": -4,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": 8,
+      "elevationTo": -10,
+      "fovTo": 38,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "rex": {
+     "at": [
+      0.0,
+      4.0,
+      -4.0
+     ],
+     "facing": 0.0,
+     "look": "leo"
+    },
+    "leo": {
+     "at": [
+      0.2,
+      0.0,
+      3.2
+     ],
+     "facing": 180.0,
+     "look": "rex"
+    },
+    "farmer": {
+     "at": [
+      -3.0,
+      0.0,
+      3.2
+     ],
+     "facing": -157.0,
+     "look": "rex"
+    }
+   },
+   "props": [
+    {
+     "id": "held-rex-emerald",
+     "item": "emerald",
+     "heldBy": "rex"
+    }
+   ],
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 4,
+      "len": 24
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 30,
+      "len": 16
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 4,
+      "len": 26
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "lookHands",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "sigh",
+      "f": 56,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "rex": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "tags": [
+     "exit:rex@0-18",
+     "exit:leo@0-18",
+     "exit:farmer@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex",
+      "f": [
+       0,
+       24
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "rex"
+   ],
+   "fit": false
+  },
+  "03": {
+   "set": "castle-plaza-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      5.4,
+      -9.0
+     ],
+     "h": 2.4,
+     "span": 4.2
+    },
+    "headroom": 0.28,
+    "fov": 52.0,
+    "fovTo": 44.0,
+    "azimuth": 0.0,
+    "azimuthTo": 18.0,
+    "elevation": 8.5,
+    "elevationTo": 13.0,
+    "min_d": 3.2
+   },
+   "figs": {
+    "rex": {
+     "at": [
+      0.0,
+      4.0,
+      -4.0
+     ],
+     "facing": 0.0
+    },
+    "leo": {
+     "at": [
+      1.8,
+      0.0,
+      3.0
+     ],
+     "facing": 155.0,
+     "look": [
+      0.0,
+      5.4,
+      -9.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 4,
+      "len": 28
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 10,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         4.2,
+         -9.0
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         5.0,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         4.4,
+         0.22
+        ],
+        "off": [
+         -1.8,
+         -4.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         4.4,
+         0.22
+        ],
+        "off": [
+         1.8,
+         -4.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       5.3,
+       -8.88
+      ],
+      "face": "+z",
+      "text": "TAX: 5 EMERALDS",
+      "color": "#1c120a",
+      "scale": 1.7
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       5.4,
+       -9.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "04": {
+   "set": "castle-plaza-day",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "leo",
+    "headroom": 0.19,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      1.8,
+      0.0,
+      3.0
+     ],
+     "facing": 165.6,
+     "look": "rex"
+    },
+    "rex": {
+     "at": [
+      0.0,
+      4.0,
+      -4.0
+     ],
+     "facing": 0.0,
+     "look": "leo"
+    }
+   },
+   "props": [
+    {
+     "id": "held-leo-oak-door",
+     "item": "oak_door",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "palms",
+      "f": 6,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "len": 40,
+      "expr": "shock"
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 15,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "oak_door"
+      }
+     ]
+    },
+    "tags": [
+     "exit:leo@0-18",
+     "exit:rex@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo"
+   ]
+  },
+  "05": {
+   "set": "castle-plaza-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:farmer,rex",
+    "headroom": 0.28,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": 18.0,
+    "elevation": 8.5,
+    "elevationTo": 13.0,
+    "min_d": 3.2
+   },
+   "figs": {
+    "farmer": {
+     "walk": {
+      "via": [
+       [
+        -2.4,
+        0.0,
+        2.8
+       ],
+       [
+        0.0,
+        0.0,
+        -0.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": -144.0,
+     "look": "rex",
+     "at": [
+      -2.4,
+      0.0,
+      2.8
+     ]
+    },
+    "rex": {
+     "at": [
+      0.0,
+      4.0,
+      -4.0
+     ],
+     "facing": 0.0,
+     "look": "farmer"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-farmer-emerald",
+     "item": "emerald",
+     "heldBy": "farmer"
+    },
+    {
+     "id": "held-rex-emerald",
+     "item": "emerald",
+     "heldBy": "rex"
+    }
+   ],
+   "acts": {
+    "farmer": [
+     {
+      "kind": "reach",
+      "f": 24,
+      "len": 20,
+      "target": [
+       0.0,
+       1.8,
+       -2.0
+      ]
+     },
+     {
+      "kind": "lookUp",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 18,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "farmer": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ],
+     "rex": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "farmer"
+     },
+     {
+      "id": "rex"
+     }
+    ]
+   },
+   "frame": [
+    "farmer",
+    "rex"
+   ]
+  },
+  "06": {
+   "set": "castle-plaza-day",
+   "cam": {
+    "shot": "sky_jump",
+    "subject": "rex",
+    "headroom": 0.28,
+    "azimuth": -20.0,
+    "azimuthTo": 16.0,
+    "elevation": -14.0,
+    "elevationTo": -6.0,
+    "fov": 50.0,
+    "fovTo": 42.0,
+    "ease": "linear",
+    "min_d": 3.2
+   },
+   "figs": {
+    "rex": {
+     "at": [
+      0.0,
+      4.0,
+      -4.0
+     ],
+     "facing": 0.0
+    },
+    "leo": {
+     "at": [
+      -2.8,
+      0.0,
+      3.2
+     ],
+     "facing": -35.0,
+     "look": "rex"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 24
+     },
+     {
+      "kind": "sigh",
+      "f": 26,
+      "len": 24
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 8,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "flashback": [
+     [
+      0,
+      0.0
+     ],
+     [
+      4,
+      0.85
+     ],
+     [
+      50,
+      0.85
+     ],
+     [
+      54,
+      0.0
+     ]
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       5.4,
+       -4.0
+      ],
+      "text": "DAY 1",
+      "color": "#fde68a",
+      "scale": 1.0,
+      "from": 4
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex"
+     }
+    ]
+   },
+   "frame": [
+    "rex"
+   ]
+  },
+  "07": {
+   "set": "hero-lane-day",
+   "cam": {
+    "shot": "whip_pan",
+    "subject": "leo",
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": 72.0,
+    "elevation": 4.0,
+    "elevationTo": 4.0,
+    "fov": 48.0,
+    "fovTo": 44.0,
+    "ease": "expoIn",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "whip_pan",
+      "subject": "leo",
+      "start": 0,
+      "azimuth": 18,
+      "elevation": 6,
+      "fov": 48,
+      "end": 14,
+      "azimuthTo": 68,
+      "fovTo": 44,
+      "move": "whip",
+      "blur": true,
+      "elevationTo": 4.0,
+      "ease": "expoIn"
+     },
+     {
+      "shot": "three_quarter",
+      "subject": "leo",
+      "start": 14,
+      "azimuth": -28,
+      "elevation": 6,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -6,
+      "fovTo": 39,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "facing": 15.0,
+     "look": "may"
+    },
+    "may": {
+     "at": [
+      2.2,
+      0.0,
+      2.8
+     ],
+     "facing": 120.0,
+     "look": "leo"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-leo-iron-door",
+     "item": "iron_door",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 10,
+      "len": 22
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 34,
+      "len": 16
+     }
+    ],
+    "may": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "May",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 14,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "iron_door"
+      }
+     ]
+    },
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       0,
+       14
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "leo"
+   ],
+   "fit": false
+  },
+  "08": {
+   "set": "castle-plaza-day",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "rex",
+    "headroom": 0.19,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
+    "min_d": 3.2
+   },
+   "figs": {
+    "rex": {
+     "at": [
+      0.0,
+      4.0,
+      -4.0
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-rex-emerald",
+     "item": "emerald",
+     "heldBy": "rex"
+    }
+   ],
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "wave",
+      "f": 4,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "len": 40,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "rex": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex"
+     }
+    ]
+   },
+   "frame": [
+    "rex"
+   ]
+  },
+  "09": {
+   "set": "hero-lane-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "two:leo,may",
+    "headroom": 0.19,
+    "azimuth": -24,
+    "azimuthTo": 14,
+    "elevation": 10,
+    "elevationTo": 4,
+    "min_d": 3.2
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      0.0,
+      0.0,
+      1.4
+     ],
+     "facing": 180.0,
+     "look": [
+      0.0,
+      1.0,
+      -1.0
+     ]
+    },
+    "may": {
+     "at": [
+      2.8,
+      0.0,
+      2.8
+     ],
+     "facing": 125.0,
+     "look": "leo"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-leo-iron-axe",
+     "item": "iron_axe",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "punch",
+      "f": 12,
+      "len": 16,
+      "target": [
+       0.0,
+       1.0,
+       -1.0
+      ]
+     },
+     {
+      "kind": "reach",
+      "f": 28,
+      "len": 18,
+      "target": [
+       0.0,
+       1.0,
+       -1.0
+      ]
+     }
+    ],
+    "may": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "May",
+      "len": 999
+     },
+     {
+      "kind": "headGrab",
+      "f": 14,
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 18,
+      "at": [
+       0.0,
+       1.1,
+       -0.6
+      ],
+      "n": 20,
+      "colors": [
+       "#a16207",
+       "#78350f",
+       "#d97706"
+      ],
+      "cause": "wood_door_smashed"
+     }
+    ],
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "iron_axe"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo"
+     },
+     {
+      "id": "may"
+     }
+    ]
+   },
+   "frame": [
+    "leo",
+    "may"
+   ]
+  },
+  "10": {
+   "set": "hero-lane-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:may,farmer",
+    "headroom": 0.28,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": -18.0,
+    "elevation": 8.5,
+    "elevationTo": 12.0,
+    "min_d": 3.2
+   },
+   "figs": {
+    "may": {
+     "at": [
+      1.8,
+      0.0,
+      3.0
+     ],
+     "facing": 15.0,
+     "look": "leo"
+    },
+    "farmer": {
+     "at": [
+      -2.0,
+      0.0,
+      3.0
+     ],
+     "facing": -15.0,
+     "look": "leo"
+    },
+    "leo": {
+     "at": [
+      0.0,
+      0.0,
+      1.8
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "may": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "May",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 4,
+      "len": 20
+     },
+     {
+      "kind": "headShake",
+      "f": 24
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "headGrab",
+      "f": 6,
+      "len": 22
+     },
+     {
+      "kind": "patChest",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 8,
+      "len": 24
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "may"
+     },
+     {
+      "id": "farmer"
+     }
+    ]
+   },
+   "frame": [
+    "may",
+    "farmer"
+   ]
+  },
+  "11": {
+   "set": "hero-lane-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "two:leo,may",
+    "headroom": 0.19,
+    "azimuth": -20,
+    "azimuthTo": 14,
+    "elevation": 12,
+    "elevationTo": 6,
+    "min_d": 3.2
+   },
+   "figs": {
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        2.2
+       ],
+       [
+        0.0,
+        0.0,
+        1.1
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -180.0,
+     "look": [
+      0.0,
+      1.0,
+      -1.0
+     ],
+     "at": [
+      0.0,
+      0.0,
+      2.2
+     ]
+    },
+    "may": {
+     "at": [
+      2.8,
+      0.0,
+      3.0
+     ],
+     "facing": 125.0,
+     "look": "leo"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-leo-iron-door",
+     "item": "iron_door",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 18,
+      "len": 16,
+      "target": [
+       0.0,
+       1.0,
+       -1.0
+      ]
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 34,
+      "len": 16
+     }
+    ],
+    "may": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "May",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 20,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 24,
+      "at": [
+       0.0,
+       1.1,
+       -0.5
+      ],
+      "n": 18,
+      "colors": [
+       "#e2e8f0",
+       "#cbd5e1",
+       "#7dd3fc"
+      ],
+      "cause": "iron_door_installed"
+     }
+    ],
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "iron_door"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo"
+     },
+     {
+      "id": "may"
+     }
+    ]
+   },
+   "frame": [
+    "leo",
+    "may"
+   ]
+  },
+  "12": {
+   "set": "hero-lane-day",
+   "cam": {
+    "shot": "hero",
+    "subject": "leo",
+    "headroom": 0.19,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": -18.0,
+    "elevation": -3.0,
+    "elevationTo": -8.0,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      0.0,
+      0.0,
+      1.8
+     ],
+     "facing": 0.0
+    },
+    "may": {
+     "at": [
+      2.8,
+      0.0,
+      3.2
+     ],
+     "facing": 130.0,
+     "look": "leo"
+    }
+   },
+   "props": [
+    {
+     "id": "held-leo-iron-ingot",
+     "item": "iron_ingot",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 6,
+      "len": 24
+     },
+     {
+      "kind": "patChest",
+      "f": 30,
+      "len": 14
+     }
+    ],
+    "may": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "May",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "glints": [
+     {
+      "actor": "leo",
+      "f": 10,
+      "len": 22,
+      "color": "#7dd3fc"
+     }
+    ],
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "iron_ingot"
+      }
+     ]
+    },
+    "tags": [
+     "exit:leo@0-18",
+     "exit:may@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo"
+   ]
+  },
+  "13": {
+   "set": "hero-lane-night",
+   "cam": {
+    "shot": "crane_dive",
+    "subject": "two:z1,z4",
+    "headroom": 0.28,
+    "azimuth": -22.0,
+    "azimuthTo": 18.0,
+    "elevation": 64.0,
+    "elevationTo": 12.0,
+    "fov": 54.0,
+    "fovTo": 44.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "whip_pan",
+      "subject": "two:z1,z4",
+      "start": 0,
+      "azimuth": -18,
+      "elevation": 8,
+      "fov": 50,
+      "end": 12,
+      "azimuthTo": 38,
+      "fovTo": 44,
+      "move": "whip",
+      "blur": true,
+      "elevationTo": 4.0,
+      "ease": "expoIn"
+     },
+     {
+      "shot": "crane_dive",
+      "subject": "two:z1,z4",
+      "start": 12,
+      "azimuth": -22,
+      "elevation": 62,
+      "fov": 54,
+      "end": "end",
+      "azimuthTo": 18,
+      "elevationTo": 14,
+      "fovTo": 44,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "z1": {
+     "walk": {
+      "via": [
+       [
+        -3.25,
+        0.0,
+        8.2
+       ],
+       [
+        -3.25,
+        0.0,
+        5.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      -3.25,
+      0.0,
+      8.2
+     ]
+    },
+    "z2": {
+     "walk": {
+      "via": [
+       [
+        -1.75,
+        0.0,
+        8.2
+       ],
+       [
+        -1.75,
+        0.0,
+        5.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      -1.75,
+      0.0,
+      8.2
+     ]
+    },
+    "z3": {
+     "walk": {
+      "via": [
+       [
+        -0.25,
+        0.0,
+        8.2
+       ],
+       [
+        -0.25,
+        0.0,
+        5.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      -0.25,
+      0.0,
+      8.2
+     ]
+    },
+    "z4": {
+     "walk": {
+      "via": [
+       [
+        1.25,
+        0.0,
+        8.2
+       ],
+       [
+        1.25,
+        0.0,
+        5.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      1.25,
+      0.0,
+      8.2
+     ]
+    },
+    "z5": {
+     "walk": {
+      "via": [
+       [
+        -3.25,
+        0.0,
+        6.7
+       ],
+       [
+        -3.25,
+        0.0,
+        3.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      -3.25,
+      0.0,
+      6.7
+     ]
+    },
+    "z6": {
+     "walk": {
+      "via": [
+       [
+        -1.75,
+        0.0,
+        6.7
+       ],
+       [
+        -1.75,
+        0.0,
+        3.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      -1.75,
+      0.0,
+      6.7
+     ]
+    },
+    "z7": {
+     "walk": {
+      "via": [
+       [
+        -0.25,
+        0.0,
+        6.7
+       ],
+       [
+        -0.25,
+        0.0,
+        3.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      -0.25,
+      0.0,
+      6.7
+     ]
+    },
+    "z8": {
+     "walk": {
+      "via": [
+       [
+        1.25,
+        0.0,
+        6.7
+       ],
+       [
+        1.25,
+        0.0,
+        3.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      1.25,
+      0.0,
+      6.7
+     ]
+    },
+    "leo": {
+     "at": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "facing": 0.0,
+     "look": "z1"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 14,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "z1",
+      "f": [
+       0,
+       12
+      ]
+     },
+     {
+      "id": "z4",
+      "f": [
+       0,
+       12
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "z1",
+    "z4"
+   ],
+   "fit": false
+  },
+  "14": {
+   "set": "hero-lane-night",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:z2,z3",
+    "headroom": 0.28,
+    "azimuth": -18.0,
+    "azimuthTo": 18.0,
+    "elevation": 70.0,
+    "elevationTo": 50.0,
+    "fov": 52.0,
+    "fovTo": 45.0,
+    "ease": "linear",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "z1": {
+     "walk": {
+      "via": [
+       [
+        -3.25,
+        0.0,
+        5.4
+       ],
+       [
+        -3.25,
+        0.0,
+        4.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      -3.25,
+      0.0,
+      5.4
+     ]
+    },
+    "z2": {
+     "walk": {
+      "via": [
+       [
+        -1.75,
+        0.0,
+        5.4
+       ],
+       [
+        -1.75,
+        0.0,
+        4.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      -1.75,
+      0.0,
+      5.4
+     ]
+    },
+    "z3": {
+     "walk": {
+      "via": [
+       [
+        -0.25,
+        0.0,
+        5.4
+       ],
+       [
+        -0.25,
+        0.0,
+        4.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      -0.25,
+      0.0,
+      5.4
+     ]
+    },
+    "z4": {
+     "walk": {
+      "via": [
+       [
+        1.25,
+        0.0,
+        5.4
+       ],
+       [
+        1.25,
+        0.0,
+        4.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      1.25,
+      0.0,
+      5.4
+     ]
+    },
+    "z5": {
+     "walk": {
+      "via": [
+       [
+        -3.25,
+        0.0,
+        3.9
+       ],
+       [
+        -3.25,
+        0.0,
+        2.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      -3.25,
+      0.0,
+      3.9
+     ]
+    },
+    "z6": {
+     "walk": {
+      "via": [
+       [
+        -1.75,
+        0.0,
+        3.9
+       ],
+       [
+        -1.75,
+        0.0,
+        2.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      -1.75,
+      0.0,
+      3.9
+     ]
+    },
+    "z7": {
+     "walk": {
+      "via": [
+       [
+        -0.25,
+        0.0,
+        3.9
+       ],
+       [
+        -0.25,
+        0.0,
+        2.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      -0.25,
+      0.0,
+      3.9
+     ]
+    },
+    "z8": {
+     "walk": {
+      "via": [
+       [
+        1.25,
+        0.0,
+        3.9
+       ],
+       [
+        1.25,
+        0.0,
+        2.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.055
+     },
+     "look": "leo",
+     "at": [
+      1.25,
+      0.0,
+      3.9
+     ]
+    },
+    "leo": {
+     "at": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "facing": 0.0
+    }
+   },
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:z1@0-18",
+     "exit:z2@0-18",
+     "exit:z3@0-18",
+     "exit:z4@0-18",
+     "exit:z5@0-18",
+     "exit:z6@0-18",
+     "exit:z7@0-18",
+     "exit:z8@0-18",
+     "exit:leo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "z2",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "z3",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "z2",
+    "z3"
+   ]
+  },
+  "15": {
+   "set": "castle-siege-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "rex",
+    "headroom": 0.19,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": 18.0,
+    "elevation": -3.0,
+    "elevationTo": -8.0,
+    "min_d": 3.2
+   },
+   "figs": {
+    "rex": {
+     "walk": {
+      "via": [
+       [
+        -3.0,
+        9.0,
+        -10.5
+       ],
+       [
+        0.0,
+        9.0,
+        -10.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.075
+     },
+     "facing": -90.0,
+     "look": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gait": "run",
+     "at": [
+      -3.0,
+      9.0,
+      -10.5
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "len": 40,
+      "expr": "worried"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex"
+     }
+    ]
+   },
+   "frame": [
+    "rex"
+   ]
+  },
+  "16": {
+   "set": "hero-lane-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:z1,z2",
+    "headroom": 0.28,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": -18.0,
+    "elevation": 8.5,
+    "elevationTo": 12.0,
+    "min_d": 3.2
+   },
+   "figs": {
+    "z1": {
+     "walk": {
+      "via": [
+       [
+        -0.6,
+        0.0,
+        2.2
+       ],
+       [
+        -0.6,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "look": [
+      0.0,
+      1.0,
+      -1.0
+     ],
+     "at": [
+      -0.6,
+      0.0,
+      2.2
+     ]
+    },
+    "z2": {
+     "walk": {
+      "via": [
+       [
+        0.6,
+        0.0,
+        2.2
+       ],
+       [
+        0.6,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "look": [
+      0.0,
+      1.0,
+      -1.0
+     ],
+     "at": [
+      0.6,
+      0.0,
+      2.2
+     ]
+    },
+    "z3": {
+     "walk": {
+      "via": [
+       [
+        -0.6,
+        0.0,
+        1.0
+       ],
+       [
+        -0.6,
+        0.0,
+        0.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "look": [
+      0.0,
+      1.0,
+      -1.0
+     ],
+     "at": [
+      -0.6,
+      0.0,
+      1.0
+     ]
+    },
+    "z4": {
+     "walk": {
+      "via": [
+       [
+        0.6,
+        0.0,
+        1.0
+       ],
+       [
+        0.6,
+        0.0,
+        0.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "look": [
+      0.0,
+      1.0,
+      -1.0
+     ],
+     "at": [
+      0.6,
+      0.0,
+      1.0
+     ]
+    },
+    "leo": {
+     "at": [
+      0.0,
+      0.0,
+      -3.5
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "z1": [
+     {
+      "kind": "punch",
+      "f": 8,
+      "len": 12,
+      "target": [
+       0.0,
+       1.0,
+       -1.0
+      ]
+     },
+     {
+      "kind": "punch",
+      "f": 28,
+      "len": 12,
+      "target": [
+       0.0,
+       1.0,
+       -1.0
+      ]
+     },
+     {
+      "kind": "lean",
+      "f": 48,
+      "len": 22
+     }
+    ],
+    "z2": [
+     {
+      "kind": "punch",
+      "f": 18,
+      "len": 12,
+      "target": [
+       0.0,
+       1.0,
+       -1.0
+      ]
+     },
+     {
+      "kind": "punch",
+      "f": 38,
+      "len": 12,
+      "target": [
+       0.0,
+       1.0,
+       -1.0
+      ]
+     },
+     {
+      "kind": "hipsHands",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "time_skip"
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       2.6,
+       0.6
+      ],
+      "text": "CLANG!",
+      "color": "#7dd3fc",
+      "scale": 1.0,
+      "from": 10
+     }
+    ],
+    "shake": [
+     {
+      "f": 14,
+      "len": 8,
+      "amp": 0.08
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "z1"
+     },
+     {
+      "id": "z2"
+     }
+    ]
+   },
+   "frame": [
+    "z1",
+    "z2"
+   ]
+  },
+  "17": {
+   "set": "hero-lane-night",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "leo",
+    "headroom": 0.19,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": 18.0,
+    "elevation": 8.5,
+    "elevationTo": 13.0,
+    "min_d": 3.2
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 6,
+      "len": 20
+     },
+     {
+      "kind": "wave",
+      "f": 24,
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "glints": [
+     {
+      "actor": "leo",
+      "f": 8,
+      "len": 20,
+      "color": "#7dd3fc"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo"
+     }
+    ]
+   },
+   "frame": [
+    "leo"
+   ]
+  },
+  "18": {
+   "set": "castle-siege-night",
+   "cam": {
+    "shot": "whip_pan",
+    "subject": "two:z1,z4",
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": 72.0,
+    "elevation": 4.0,
+    "elevationTo": 4.0,
+    "fov": 48.0,
+    "fovTo": 44.0,
+    "ease": "expoIn",
+    "min_d": 3.2
+   },
+   "figs": {
+    "z1": {
+     "walk": {
+      "via": [
+       [
+        -2.1,
+        0.0,
+        3.8
+       ],
+       [
+        -2.1,
+        0.0,
+        -2.7
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "look": "rex",
+     "at": [
+      -2.1,
+      0.0,
+      3.8
+     ]
+    },
+    "z2": {
+     "walk": {
+      "via": [
+       [
+        -0.7,
+        0.0,
+        3.8
+       ],
+       [
+        -0.7,
+        0.0,
+        -2.7
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "look": "rex",
+     "at": [
+      -0.7,
+      0.0,
+      3.8
+     ]
+    },
+    "z3": {
+     "walk": {
+      "via": [
+       [
+        0.7,
+        0.0,
+        3.8
+       ],
+       [
+        0.7,
+        0.0,
+        -2.7
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "look": "rex",
+     "at": [
+      0.7,
+      0.0,
+      3.8
+     ]
+    },
+    "z4": {
+     "walk": {
+      "via": [
+       [
+        2.1,
+        0.0,
+        3.8
+       ],
+       [
+        2.1,
+        0.0,
+        -2.7
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "look": "rex",
+     "at": [
+      2.1,
+      0.0,
+      3.8
+     ]
+    },
+    "z5": {
+     "walk": {
+      "via": [
+       [
+        -2.1,
+        0.0,
+        2.4
+       ],
+       [
+        -2.1,
+        0.0,
+        -4.1
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "look": "rex",
+     "at": [
+      -2.1,
+      0.0,
+      2.4
+     ]
+    },
+    "z6": {
+     "walk": {
+      "via": [
+       [
+        -0.7,
+        0.0,
+        2.4
+       ],
+       [
+        -0.7,
+        0.0,
+        -4.1
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "look": "rex",
+     "at": [
+      -0.7,
+      0.0,
+      2.4
+     ]
+    },
+    "z7": {
+     "walk": {
+      "via": [
+       [
+        0.7,
+        0.0,
+        2.4
+       ],
+       [
+        0.7,
+        0.0,
+        -4.1
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "look": "rex",
+     "at": [
+      0.7,
+      0.0,
+      2.4
+     ]
+    },
+    "z8": {
+     "walk": {
+      "via": [
+       [
+        2.1,
+        0.0,
+        2.4
+       ],
+       [
+        2.1,
+        0.0,
+        -4.1
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "look": "rex",
+     "at": [
+      2.1,
+      0.0,
+      2.4
+     ]
+    },
+    "rex": {
+     "at": [
+      0.0,
+      9.0,
+      -10.5
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "headGrab",
+      "f": 12,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "len": 40,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "z1"
+     },
+     {
+      "id": "z4"
+     }
+    ]
+   },
+   "frame": [
+    "z1",
+    "z4"
+   ]
+  },
+  "19": {
+   "set": "castle-siege-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      0.0,
+      2.0,
+      -9.0
+     ],
+     "h": 2.6,
+     "span": 4.2
+    },
+    "headroom": 0.28,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": 18.0,
+    "elevation": 8.5,
+    "elevationTo": 13.0,
+    "min_d": 3.2
+   },
+   "figs": {
+    "rex": {
+     "at": [
+      0.0,
+      9.0,
+      -10.5
+     ],
+     "facing": 0.0
+    },
+    "z1": {
+     "at": [
+      -0.8,
+      0.0,
+      -6.5
+     ],
+     "facing": 180.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 4,
+      "len": 22
+     }
+    ],
+    "z1": [
+     {
+      "kind": "punch",
+      "f": 10,
+      "len": 14,
+      "target": [
+       0.0,
+       1.5,
+       -10.0
+      ]
+     },
+     {
+      "kind": "lookUp",
+      "f": 52,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "time_skip"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.0,
+       -9.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "20": {
+   "set": "castle-siege-night",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": {
+     "at": [
+      0.0,
+      1.5,
+      -8.5
+     ],
+     "h": 2.6,
+     "span": 4.4
+    },
+    "headroom": 0.28,
+    "azimuth": -18.0,
+    "azimuthTo": 18.0,
+    "elevation": 70.0,
+    "elevationTo": 50.0,
+    "fov": 52.0,
+    "fovTo": 45.0,
+    "ease": "linear",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "birds_eye",
+      "subject": {
+       "at": [
+        0.0,
+        1.5,
+        -8.5
+       ],
+       "h": 2.6,
+       "span": 4.4
+      },
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 64,
+      "fov": 54,
+      "end": 28,
+      "azimuthTo": 18,
+      "elevationTo": 40,
+      "fovTo": 46,
+      "move": "cut",
+      "ease": "linear"
+     },
+     {
+      "shot": "low_angle",
+      "subject": {
+       "at": [
+        0.0,
+        1.5,
+        -8.5
+       ],
+       "h": 2.6,
+       "span": 4.4
+      },
+      "start": 28,
+      "azimuth": 28,
+      "elevation": 18,
+      "fov": 52,
+      "end": "end",
+      "azimuthTo": -12,
+      "elevationTo": 10,
+      "fovTo": 42,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "z1": {
+     "walk": {
+      "via": [
+       [
+        -1.95,
+        0.0,
+        -1.0
+       ],
+       [
+        -1.95,
+        0.0,
+        -3.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "look": [
+      0.0,
+      1.5,
+      -10.0
+     ],
+     "at": [
+      -1.95,
+      0.0,
+      -1.0
+     ]
+    },
+    "z2": {
+     "walk": {
+      "via": [
+       [
+        -0.65,
+        0.0,
+        -1.0
+       ],
+       [
+        -0.65,
+        0.0,
+        -3.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "look": [
+      0.0,
+      1.5,
+      -10.0
+     ],
+     "at": [
+      -0.65,
+      0.0,
+      -1.0
+     ]
+    },
+    "z3": {
+     "walk": {
+      "via": [
+       [
+        0.65,
+        0.0,
+        -1.0
+       ],
+       [
+        0.65,
+        0.0,
+        -3.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "look": [
+      0.0,
+      1.5,
+      -10.0
+     ],
+     "at": [
+      0.65,
+      0.0,
+      -1.0
+     ]
+    },
+    "z4": {
+     "walk": {
+      "via": [
+       [
+        1.95,
+        0.0,
+        -1.0
+       ],
+       [
+        1.95,
+        0.0,
+        -3.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "look": [
+      0.0,
+      1.5,
+      -10.0
+     ],
+     "at": [
+      1.95,
+      0.0,
+      -1.0
+     ]
+    },
+    "z5": {
+     "walk": {
+      "via": [
+       [
+        -1.95,
+        0.0,
+        -2.3
+       ],
+       [
+        -1.95,
+        0.0,
+        -4.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "look": [
+      0.0,
+      1.5,
+      -10.0
+     ],
+     "at": [
+      -1.95,
+      0.0,
+      -2.3
+     ]
+    },
+    "z6": {
+     "walk": {
+      "via": [
+       [
+        -0.65,
+        0.0,
+        -2.3
+       ],
+       [
+        -0.65,
+        0.0,
+        -4.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "look": [
+      0.0,
+      1.5,
+      -10.0
+     ],
+     "at": [
+      -0.65,
+      0.0,
+      -2.3
+     ]
+    },
+    "z7": {
+     "walk": {
+      "via": [
+       [
+        0.65,
+        0.0,
+        -2.3
+       ],
+       [
+        0.65,
+        0.0,
+        -4.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "look": [
+      0.0,
+      1.5,
+      -10.0
+     ],
+     "at": [
+      0.65,
+      0.0,
+      -2.3
+     ]
+    },
+    "z8": {
+     "walk": {
+      "via": [
+       [
+        1.95,
+        0.0,
+        -2.3
+       ],
+       [
+        1.95,
+        0.0,
+        -4.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.045
+     },
+     "look": [
+      0.0,
+      1.5,
+      -10.0
+     ],
+     "at": [
+      1.95,
+      0.0,
+      -2.3
+     ]
+    },
+    "rex": {
+     "at": [
+      0.0,
+      9.0,
+      -10.5
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "headGrab",
+      "f": 16,
+      "len": 32
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "time_skip"
+    ],
+    "bursts": [
+     {
+      "f": 18,
+      "at": [
+       0.0,
+       1.8,
+       -9.5
+      ],
+      "n": 32,
+      "colors": [
+       "#a16207",
+       "#78350f",
+       "#d97706"
+      ],
+      "cause": "castle_gate_smashed"
+     }
+    ],
+    "shake": [
+     {
+      "f": 18,
+      "len": 14,
+      "amp": 0.22
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       4.2,
+       -9.0
+      ],
+      "text": "CRACK!",
+      "color": "#ef4444",
+      "scale": 1.2,
+      "from": 16
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.5,
+       -8.5
+      ],
+      "name": "target",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "21": {
+   "set": "hero-lane-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "rex",
+    "headroom": 0.19,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 28.0,
+    "azimuthTo": 46.0,
+    "elevation": 8.5,
+    "elevationTo": 13.0,
+    "min_d": 3.2
+   },
+   "figs": {
+    "rex": {
+     "walk": {
+      "via": [
+       [
+        4.2,
+        0.0,
+        3.0
+       ],
+       [
+        0.8,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.075
+     },
+     "facing": 100.0,
+     "look": "leo",
+     "gait": "run",
+     "at": [
+      4.2,
+      0.0,
+      3.0
+     ]
+    },
+    "leo": {
+     "at": [
+      -0.8,
+      0.0,
+      2.4
+     ],
+     "facing": -90.0,
+     "look": "rex"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 16,
+      "len": 24
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 36
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:leo@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex"
+     }
+    ]
+   },
+   "frame": [
+    "rex"
+   ]
+  },
+  "22": {
+   "set": "hero-lane-night",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "rex",
+    "headroom": 0.19,
+    "azimuth": 56.0,
+    "azimuthTo": 38.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "rex": {
+     "at": [
+      1.0,
+      0.0,
+      2.4
+     ],
+     "facing": 90.0,
+     "look": "leo"
+    },
+    "leo": {
+     "at": [
+      -1.2,
+      0.0,
+      2.4
+     ],
+     "facing": -90.0,
+     "look": "rex"
+    }
+   },
+   "props": [
+    {
+     "id": "held-rex-emerald",
+     "item": "emerald",
+     "heldBy": "rex"
+    }
+   ],
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 38
+     },
+     {
+      "kind": "palms",
+      "f": 6,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "len": 38,
+      "expr": "worried"
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 15,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "rex": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "tags": [
+     "exit:rex@0-18",
+     "exit:leo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "rex"
+   ]
+  },
+  "23": {
+   "set": "hero-lane-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:leo,rex",
+    "headroom": 0.28,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": 18.0,
+    "elevation": 8.5,
+    "elevationTo": 13.0,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      -1.2,
+      0.0,
+      2.4
+     ],
+     "facing": -90.0,
+     "look": "rex"
+    },
+    "rex": {
+     "at": [
+      1.2,
+      0.0,
+      2.4
+     ],
+     "facing": 90.0,
+     "look": "leo"
+    }
+   },
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 8,
+      "len": 20
+     },
+     {
+      "kind": "hipsHands",
+      "f": 30,
+      "len": 16
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:leo@0-18",
+     "exit:rex@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "rex",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo",
+    "rex"
+   ]
+  },
+  "24": {
+   "set": "hero-lane-night",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "leo",
+    "headroom": 0.19,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      -1.0,
+      0.0,
+      2.4
+     ],
+     "facing": -20.0,
+     "look": "rex"
+    },
+    "rex": {
+     "at": [
+      1.8,
+      0.0,
+      2.4
+     ],
+     "facing": 90.0,
+     "look": "leo"
+    }
+   },
+   "props": [
+    {
+     "id": "held-leo-iron-door",
+     "item": "iron_door",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 38
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 12,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "len": 38,
+      "expr": "excited"
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 15,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "iron_door"
+      }
+     ]
+    },
+    "tags": [
+     "exit:leo@0-18",
+     "exit:rex@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "leo"
+   ]
+  },
+  "25": {
+   "set": "hero-lane-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:rex,leo",
+    "headroom": 0.28,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": 18.0,
+    "elevation": 8.5,
+    "elevationTo": 13.0,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "rex": {
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        2.4
+       ],
+       [
+        0.7,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 90.0,
+     "look": "leo",
+     "at": [
+      1.8,
+      0.0,
+      2.4
+     ]
+    },
+    "leo": {
+     "at": [
+      -0.7,
+      0.0,
+      2.4
+     ],
+     "facing": -90.0,
+     "look": "rex"
+    }
+   },
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 10,
+      "len": 16,
+      "target": [
+       -0.7,
+       1.1,
+       2.4
+      ]
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 16,
+      "len": 16,
+      "target": [
+       0.7,
+       1.1,
+       2.4
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "rex": [
+      {
+       "f": 0,
+       "item": "emerald"
+      },
+      {
+       "f": 14
+      }
+     ],
+     "leo": [
+      {
+       "f": 18,
+       "item": "emerald"
+      }
+     ]
+    },
+    "bursts": [
+     {
+      "f": 16,
+      "at": [
+       0.0,
+       1.2,
+       2.4
+      ],
+      "n": 24,
+      "colors": [
+       "#22c55e",
+       "#4ade80",
+       "#fde047"
+      ],
+      "cause": "fifty_emeralds_paid"
+     }
+    ],
+    "tags": [
+     "exit:rex@0-18",
+     "exit:leo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "leo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "rex",
+    "leo"
+   ]
+  },
+  "26": {
+   "set": "hero-lane-day",
+   "cam": {
+    "shot": "pull_back",
+    "subject": "two:may,farmer",
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": -18.0,
+    "elevation": 4.0,
+    "elevationTo": 14.0,
+    "fov": 40.0,
+    "fovTo": 52.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "whip_pan",
+      "subject": "two:may,farmer",
+      "start": 0,
+      "azimuth": -18,
+      "elevation": 8,
+      "fov": 50,
+      "end": 12,
+      "azimuthTo": 38,
+      "fovTo": 44,
+      "move": "whip",
+      "blur": true,
+      "elevationTo": 4.0,
+      "ease": "expoIn"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "two:may,farmer",
+      "start": 12,
+      "azimuth": 18,
+      "elevation": 6,
+      "fov": 42,
+      "end": "end",
+      "azimuthTo": -18,
+      "elevationTo": 18,
+      "fovTo": 54,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "may": {
+     "at": [
+      -1.2,
+      0.0,
+      2.6
+     ],
+     "facing": -10.0,
+     "look": "farmer"
+    },
+    "farmer": {
+     "at": [
+      1.6,
+      0.0,
+      2.6
+     ],
+     "facing": 10.0,
+     "look": "may"
+    },
+    "leo": {
+     "at": [
+      0.2,
+      0.0,
+      0.8
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-may-iron-door",
+     "item": "iron_door",
+     "heldBy": "may"
+    },
+    {
+     "id": "held-farmer-iron-door",
+     "item": "iron_door",
+     "heldBy": "farmer"
+    }
+   ],
+   "acts": {
+    "may": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "May",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 10,
+      "len": 28
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "wave",
+      "f": 12,
+      "len": 28
+     },
+     {
+      "kind": "shrug",
+      "f": 52,
+      "len": 22
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 14,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "may": [
+      {
+       "f": 0,
+       "item": "iron_door"
+      }
+     ],
+     "farmer": [
+      {
+       "f": 0,
+       "item": "iron_door"
+      }
+     ]
+    },
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "may",
+      "f": [
+       0,
+       12
+      ]
+     },
+     {
+      "id": "farmer",
+      "f": [
+       0,
+       12
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "may",
+    "farmer"
+   ],
+   "fit": false
+  },
+  "27": {
+   "set": "castle-plaza-day",
+   "cam": {
+    "shot": "birds_eye",
+    "subject": "two:leo,rex",
+    "headroom": 0.28,
+    "azimuth": -18.0,
+    "azimuthTo": 18.0,
+    "elevation": 70.0,
+    "elevationTo": 50.0,
+    "fov": 52.0,
+    "fovTo": 45.0,
+    "ease": "linear",
+    "min_d": 3.2
+   },
+   "figs": {
+    "leo": {
+     "at": [
+      0.0,
+      4.0,
+      -4.0
+     ],
+     "facing": 0.0,
+     "look": "rex"
+    },
+    "rex": {
+     "walk": {
+      "via": [
+       [
+        2.0,
+        0.0,
+        3.2
+       ],
+       [
+        3.6,
+        0.0,
+        3.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -82.9,
+     "look": "leo",
+     "at": [
+      2.0,
+      0.0,
+      3.2
+     ]
+    },
+    "farmer": {
+     "at": [
+      -3.0,
+      0.0,
+      3.2
+     ],
+     "facing": -157.4,
+     "look": "leo"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-leo-emerald",
+     "item": "emerald",
+     "heldBy": "leo"
+    },
+    {
+     "id": "held-rex-oak-door",
+     "item": "oak_door",
+     "heldBy": "rex"
+    }
+   ],
+   "acts": {
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "len": 28
+     }
+    ],
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 8,
+      "len": 28
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "thumbsUp",
+      "f": 12,
+      "len": 26
+     },
+     {
+      "kind": "lean",
+      "f": 56,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "leo": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ],
+     "rex": [
+      {
+       "f": 0,
+       "item": "oak_door"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "leo"
+     },
+     {
+      "id": "rex"
+     }
+    ]
+   },
+   "frame": [
+    "leo",
+    "rex"
+   ]
+  },
+  "28": {
+   "set": "castle-plaza-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:rex,leo",
+    "headroom": 0.28,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": -18.0,
+    "elevation": 8.5,
+    "elevationTo": 12.0,
+    "min_d": 3.2
+   },
+   "figs": {
+    "rex": {
+     "at": [
+      0.0,
+      4.0,
+      -4.0
+     ],
+     "facing": 0.0,
+     "look": "leo"
+    },
+    "leo": {
+     "walk": {
+      "via": [
+       [
+        0.2,
+        0.0,
+        3.2
+       ],
+       [
+        1.2,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03
+     },
+     "facing": -68.2,
+     "look": "rex",
+     "at": [
+      0.2,
+      0.0,
+      3.2
+     ]
+    },
+    "farmer": {
+     "at": [
+      -3.0,
+      0.0,
+      3.2
+     ],
+     "facing": -157.4,
+     "look": "rex"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-rex-oak-door",
+     "item": "oak_door",
+     "heldBy": "rex"
+    },
+    {
+     "id": "held-leo-emerald",
+     "item": "emerald",
+     "heldBy": "leo"
+    }
+   ],
+   "acts": {
+    "rex": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "KingRex",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 6,
+      "len": 26
+     }
+    ],
+    "leo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Leo",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 10,
+      "len": 30
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "wave",
+      "f": 14,
+      "len": 28
+     },
+     {
+      "kind": "sigh",
+      "f": 56,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "glints": [
+     {
+      "actor": "leo",
+      "f": 14,
+      "len": 24,
+      "color": "#4ade80"
+     }
+    ],
+    "held": {
+     "rex": [
+      {
+       "f": 0,
+       "item": "oak_door"
+      }
+     ],
+     "leo": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rex"
+     },
+     {
+      "id": "leo"
+     }
+    ]
+   },
+   "frame": [
+    "rex",
+    "leo"
+   ]
+  }
+ }
+}

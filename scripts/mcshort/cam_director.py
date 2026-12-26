@@ -219,50 +219,54 @@ def zoom_audit(raw_cam: dict, is_hook: bool = True) -> list[str]:
     return out
 
 MOVES = {
-    "track":        {"size0": "full",   "size1": "full",   "az0": 6,   "az1": 18,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.20, "ease": "linear",   "arc": 0.0},
-    "orbit":        {"size0": "full",   "size1": "full",   "az0": -18, "az1": 18,  "el0": 6,  "el1": 8,  "fov0": 45, "fov1": 42, "blend": 0.22, "ease": "linear",   "arc": 0.05},
-    "push":         {"size0": "full",   "size1": "medium", "az0": 16,  "az1": 6,   "el0": 5,  "el1": 4,  "fov0": 46, "fov1": 40, "blend": 0.20, "ease": "cubicOut", "arc": 0.08},
-    "low_hero":     {"size0": "full",   "size1": "full",   "az0": 18,  "az1": 8,   "el0": 2,  "el1": -5, "fov0": 42, "fov1": 38, "blend": 0.22, "ease": "linear",   "arc": 0.08},
-    "snap_zoom":    {"size0": "full",   "size1": "medium", "az0": 14,  "az1": 6,   "el0": 4,  "el1": 2,  "fov0": 44, "fov1": 36, "blend": 0.18, "ease": "expoOut",  "arc": 0.0},
-    "crane":        {"size0": "wide",   "size1": "full",   "az0": 14,  "az1": -8,  "el0": 20, "el1": 9,  "fov0": 48, "fov1": 44, "blend": 0.24, "ease": "linear",   "arc": 0.06},
-    "whip":         {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 22,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.18, "ease": "expoOut",  "arc": 0.0},
-    "hold":         {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 18,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.18, "ease": "linear",   "arc": 0.0},
-    "pull_back":    {"size0": "medium", "size1": "wide",   "az0": 10,  "az1": -8,  "el0": 5,  "el1": 8,  "fov0": 42, "fov1": 50, "blend": 0.22, "ease": "cubicOut", "arc": 0.05},
-    "face_closeup": {"size0": "medium", "size1": "close",  "az0": 8,   "az1": -6,  "el0": 1,  "el1": 0,  "fov0": 42, "fov1": 38, "blend": 0.18, "ease": "cubicOut", "arc": 0.02, "headroom": 0.19},
-    "cut":          {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 14,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.0,  "ease": "linear",   "arc": 0.0},
+    "track":        {"size0": "full",   "size1": "full",   "az0": -14, "az1": 24,  "el0": 6,  "el1": 3,   "fov0": 46, "fov1": 42, "blend": 0.18, "ease": "linear",   "arc": 0.04},
+    "orbit":        {"size0": "full",   "size1": "full",   "az0": -28, "az1": 28,  "el0": 8,  "el1": 4,   "fov0": 48, "fov1": 41, "blend": 0.20, "ease": "linear",   "arc": 0.08},
+    "push":         {"size0": "full",   "size1": "medium", "az0": 22,  "az1": 4,   "el0": 6,  "el1": 2,   "fov0": 48, "fov1": 39, "blend": 0.18, "ease": "cubicOut", "arc": 0.09},
+    "low_hero":     {"size0": "full",   "size1": "full",   "az0": 24,  "az1": -4,  "el0": 0,  "el1": -10, "fov0": 45, "fov1": 38, "blend": 0.20, "ease": "linear",   "arc": 0.09},
+    "snap_zoom":    {"size0": "full",   "size1": "medium", "az0": 18,  "az1": 2,   "el0": 5,  "el1": 1,   "fov0": 46, "fov1": 37, "blend": 0.16, "ease": "expoOut",  "arc": 0.0},
+    "crane":        {"size0": "wide",   "size1": "full",   "az0": 24,  "az1": -18, "el0": 28, "el1": 8,   "fov0": 52, "fov1": 44, "blend": 0.20, "ease": "linear",   "arc": 0.08},
+    "whip":         {"size0": "full",   "size1": "full",   "az0": -16, "az1": 36,  "el0": 6,  "el1": 4,   "fov0": 48, "fov1": 44, "blend": 0.14, "ease": "expoOut",  "arc": 0.0},
+    "hold":         {"size0": "full",   "size1": "full",   "az0": 10,  "az1": 20,  "el0": 5,  "el1": 4,   "fov0": 45, "fov1": 42, "blend": 0.18, "ease": "linear",   "arc": 0.0},
+    "pull_back":    {"size0": "medium", "size1": "wide",   "az0": 18,  "az1": -18, "el0": 4,  "el1": 14,  "fov0": 40, "fov1": 52, "blend": 0.20, "ease": "cubicOut", "arc": 0.07},
+    "face_closeup": {"size0": "medium", "size1": "close",  "az0": 16,  "az1": -12, "el0": 3,  "el1": -1,  "fov0": 44, "fov1": 38, "blend": 0.16, "ease": "cubicOut", "arc": 0.04, "headroom": 0.19},
+    "cut":          {"size0": "full",   "size1": "full",   "az0": 14,  "az1": 14,  "el0": 5,  "el1": 5,   "fov0": 44, "fov1": 44, "blend": 0.0,  "ease": "linear",   "arc": 0.0},
 }
 
 SHOT_PRESETS = {
-    "establishing":     {"move": "orbit",        "size": "wide",   "sizeTo": "full",   "azimuth": -20, "azimuthTo": -6,  "elevation": 10, "elevationTo": 6,  "fov": 52, "fovTo": 48, "headroom": 0.22},
-    "wide":             {"move": "orbit",        "size": "wide",   "sizeTo": "full",   "azimuth": -16, "azimuthTo": 12,  "elevation": 8,  "elevationTo": 5,  "fov": 50, "fovTo": 46, "headroom": 0.25},
-    "three_quarter":    {"move": "push",         "size": "full",   "sizeTo": "medium", "azimuth": -22, "azimuthTo": -10, "elevation": 5,  "elevationTo": 3,  "fov": 44, "fovTo": 40, "headroom": 0.20},
-    "medium":           {"move": "track",        "size": "full",   "sizeTo": "medium", "azimuth": -14, "azimuthTo": 12,  "elevation": 4,  "elevationTo": 3,  "fov": 44, "fovTo": 40, "headroom": 0.20},
-    "closeup":          {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -12, "azimuthTo": 8,   "elevation": 2,  "elevationTo": 0,  "fov": 44, "fovTo": 37, "headroom": 0.19},
-    "face_closeup":     {"move": "face_closeup", "size": "medium", "sizeTo": "close",  "azimuth": 10,  "azimuthTo": -8,  "elevation": 2,  "elevationTo": 0,  "fov": 42, "fovTo": 37, "headroom": 0.19},
-    "reaction_closeup": {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -10, "azimuthTo": 6,   "elevation": 2,  "elevationTo": 0,  "fov": 40, "fovTo": 36, "headroom": 0.19},
-    "ecu_eye":          {"move": "hold",         "size": "close",  "sizeTo": "ecu",    "azimuth": 5,   "azimuthTo": -5,  "elevation": 1,  "elevationTo": 1,  "fov": 35, "fovTo": 30, "headroom": 0.16},
-    "two_shot":         {"move": "orbit",        "size": "full",   "sizeTo": "full",   "azimuth": -16, "azimuthTo": 12,  "elevation": 5,  "elevationTo": 4,  "fov": 46, "fovTo": 42, "headroom": 0.26},
-    "prop_closeup":     {"move": "push",         "size": "full",   "sizeTo": "medium", "azimuth": 12,  "azimuthTo": -4,  "elevation": 8,  "elevationTo": 5,  "fov": 44, "fovTo": 40, "headroom": 0.20},
-    "over_shoulder":    {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 132, "azimuthTo": 122, "elevation": 5,  "elevationTo": 4,  "fov": 44, "fovTo": 40, "headroom": 0.18},
-    "ots_left":         {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 134, "azimuthTo": 124, "elevation": 5,  "elevationTo": 4,  "fov": 44, "fovTo": 40, "headroom": 0.18},
-    "ots_right":        {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": -134,"azimuthTo": -124,"elevation": 5,  "elevationTo": 4,  "fov": 44, "fovTo": 40, "headroom": 0.18},
-    "ots_dialogue":     {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 132, "azimuthTo": 118, "elevation": 6,  "elevationTo": 4,  "fov": 44, "fovTo": 40, "headroom": 0.18},
-    "hero":             {"move": "low_hero",     "size": "full",   "sizeTo": "medium", "azimuth": 18,  "azimuthTo": 8,   "elevation": -3, "elevationTo": -7, "fov": 42, "fovTo": 37, "headroom": 0.18},
-    "low_angle":        {"move": "low_hero",     "size": "full",   "sizeTo": "medium", "azimuth": -18, "azimuthTo": -8,  "elevation": -5, "elevationTo": -9, "fov": 42, "fovTo": 37, "headroom": 0.18},
-    "high_angle":       {"move": "crane",        "size": "wide",   "sizeTo": "full",   "azimuth": -18, "azimuthTo": 10,  "elevation": 26, "elevationTo": 20, "fov": 50, "fovTo": 44, "headroom": 0.24},
-    "dutch":            {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -14, "azimuthTo": 8,   "elevation": 4,  "elevationTo": 2,  "fov": 46, "fovTo": 40, "headroom": 0.20, "roll": -6, "rollTo": -8},
-    "follow_rear":      {"move": "track",        "size": "full",   "sizeTo": "medium", "azimuth": 162, "azimuthTo": 172, "elevation": 8,  "elevationTo": 6,  "fov": 46, "fovTo": 42, "headroom": 0.20},
-    "lead_front":       {"move": "track",        "size": "full",   "sizeTo": "medium", "azimuth": -10, "azimuthTo": 10,  "elevation": 4,  "elevationTo": 2,  "fov": 44, "fovTo": 40, "headroom": 0.20},
-    "ground_level":     {"move": "track",        "size": "wide",   "sizeTo": "full",   "azimuth": -18, "azimuthTo": 10,  "elevation": -9, "elevationTo": -6, "fov": 48, "fovTo": 42, "headroom": 0.26},
-    "overhead":         {"move": "hold",         "size": "wide",   "sizeTo": "wide",   "azimuth": 0,   "azimuthTo": 12,  "elevation": 56, "elevationTo": 48, "fov": 54, "fovTo": 50, "headroom": 0.26},
+    "establishing":     {"move": "orbit",        "size": "wide",   "sizeTo": "full",   "azimuth": -28, "azimuthTo": -2,  "elevation": 16, "elevationTo": 6,  "fov": 54, "fovTo": 46, "headroom": 0.22},
+    "wide":             {"move": "orbit",        "size": "wide",   "sizeTo": "full",   "azimuth": -24, "azimuthTo": 22,  "elevation": 12, "elevationTo": 5,  "fov": 52, "fovTo": 44, "headroom": 0.25},
+    "three_quarter":    {"move": "push",         "size": "full",   "sizeTo": "medium", "azimuth": -28, "azimuthTo": -6,  "elevation": 6,  "elevationTo": 2,  "fov": 46, "fovTo": 39, "headroom": 0.20},
+    "medium":           {"move": "track",        "size": "full",   "sizeTo": "medium", "azimuth": -20, "azimuthTo": 20,  "elevation": 5,  "elevationTo": 2,  "fov": 46, "fovTo": 39, "headroom": 0.20},
+    "closeup":          {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -18, "azimuthTo": 14,  "elevation": 3,  "elevationTo": -1, "fov": 44, "fovTo": 37, "headroom": 0.19},
+    "face_closeup":     {"move": "face_closeup", "size": "medium", "sizeTo": "close",  "azimuth": 16,  "azimuthTo": -12, "elevation": 3,  "elevationTo": -1, "fov": 44, "fovTo": 37, "headroom": 0.19},
+    "reaction_closeup": {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -16, "azimuthTo": 10,  "elevation": 3,  "elevationTo": -1, "fov": 42, "fovTo": 36, "headroom": 0.19},
+    "quote_punch":      {"move": "snap_zoom",    "size": "full",   "sizeTo": "medium", "azimuth": 28,  "azimuthTo": 10,  "elevation": 8,  "elevationTo": 5,  "fov": 45, "fovTo": 37, "headroom": 0.18, "ease": "expoOut"},
+    "ecu_eye":          {"move": "hold",         "size": "close",  "sizeTo": "ecu",    "azimuth": 8,   "azimuthTo": -8,  "elevation": 2,  "elevationTo": 0,  "fov": 36, "fovTo": 30, "headroom": 0.16},
+    "two_shot":         {"move": "orbit",        "size": "full",   "sizeTo": "full",   "azimuth": -24, "azimuthTo": 22,  "elevation": 6,  "elevationTo": 3,  "fov": 48, "fovTo": 41, "headroom": 0.26},
+    "prop_closeup":     {"move": "push",         "size": "full",   "sizeTo": "medium", "azimuth": 16,  "azimuthTo": -8,  "elevation": 10, "elevationTo": 4,  "fov": 46, "fovTo": 39, "headroom": 0.20},
+    "over_shoulder":    {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 134, "azimuthTo": 118, "elevation": 6,  "elevationTo": 3,  "fov": 46, "fovTo": 39, "headroom": 0.18},
+    "ots_left":         {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 136, "azimuthTo": 120, "elevation": 6,  "elevationTo": 3,  "fov": 46, "fovTo": 39, "headroom": 0.18},
+    "ots_right":        {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": -136,"azimuthTo": -120,"elevation": 6,  "elevationTo": 3,  "fov": 46, "fovTo": 39, "headroom": 0.18},
+    "ots_dialogue":     {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 134, "azimuthTo": 116, "elevation": 7,  "elevationTo": 3,  "fov": 46, "fovTo": 39, "headroom": 0.18},
+    "hero":             {"move": "low_hero",     "size": "full",   "sizeTo": "medium", "azimuth": 24,  "azimuthTo": 4,   "elevation": -2, "elevationTo": -9, "fov": 44, "fovTo": 37, "headroom": 0.18},
+    "low_angle":        {"move": "low_hero",     "size": "full",   "sizeTo": "medium", "azimuth": -24, "azimuthTo": -4,  "elevation": -4, "elevationTo": -11,"fov": 44, "fovTo": 37, "headroom": 0.18},
+    "sky_jump":         {"move": "low_hero",     "size": "wide",   "sizeTo": "full",   "azimuth": -20, "azimuthTo": 16,  "elevation": -14,"elevationTo": -6, "fov": 50, "fovTo": 42, "headroom": 0.28},
+    "high_angle":       {"move": "crane",        "size": "wide",   "sizeTo": "full",   "azimuth": -26, "azimuthTo": 18,  "elevation": 34, "elevationTo": 18, "fov": 52, "fovTo": 44, "headroom": 0.24},
+    "dutch":            {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -18, "azimuthTo": 10,  "elevation": 5,  "elevationTo": 1,  "fov": 48, "fovTo": 40, "headroom": 0.20, "roll": -6, "rollTo": -9},
+    "follow_rear":      {"move": "track",        "size": "full",   "sizeTo": "medium", "azimuth": 156, "azimuthTo": 176, "elevation": 10, "elevationTo": 5,  "fov": 48, "fovTo": 41, "headroom": 0.20},
+    "lead_front":       {"move": "track",        "size": "full",   "sizeTo": "medium", "azimuth": -18, "azimuthTo": 18,  "elevation": 5,  "elevationTo": 1,  "fov": 46, "fovTo": 39, "headroom": 0.20},
+    "ground_level":     {"move": "track",        "size": "wide",   "sizeTo": "full",   "azimuth": -24, "azimuthTo": 18,  "elevation": -10,"elevationTo": -5, "fov": 50, "fovTo": 42, "headroom": 0.26},
+    "overhead":         {"move": "crane",        "size": "wide",   "sizeTo": "wide",   "azimuth": -14, "azimuthTo": 18,  "elevation": 58, "elevationTo": 44, "fov": 54, "fovTo": 48, "headroom": 0.26},
+    "birds_eye":        {"move": "crane",        "size": "wide",   "sizeTo": "wide",   "azimuth": -18, "azimuthTo": 18,  "elevation": 70, "elevationTo": 50, "fov": 52, "fovTo": 45, "headroom": 0.26},
+    "crane_dive":       {"move": "crane",        "size": "wide",   "sizeTo": "full",   "azimuth": -22, "azimuthTo": 18,  "elevation": 64, "elevationTo": 12, "fov": 54, "fovTo": 44, "headroom": 0.24},
     "static_lock":      {"move": "hold",         "size": "medium", "sizeTo": "medium", "azimuth": 14,  "azimuthTo": 14,  "elevation": 4,  "elevationTo": 4,  "fov": 42, "fovTo": 42, "headroom": 0.20},
-    "dolly_zoom":       {"move": "push",         "size": "full",   "sizeTo": "medium", "azimuth": 8,   "azimuthTo": -6,  "elevation": 2,  "elevationTo": 0,  "fov": 52, "fovTo": 36, "headroom": 0.19},
-    "whip_pan":         {"move": "whip",         "size": "full",   "sizeTo": "full",   "azimuth": 18,  "azimuthTo": 64,  "elevation": 4,  "elevationTo": 4,  "fov": 46, "fovTo": 46, "headroom": 0.22, "ease": "expoIn", "blur": True},
-    "dolly_focus":      {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": -24, "azimuthTo": 14,  "elevation": 7,  "elevationTo": 3,  "fov": 46, "fovTo": 38, "headroom": 0.18},
-    "spot_distant":     {"move": "orbit",        "size": "wide",   "sizeTo": "medium", "azimuth": -16, "azimuthTo": 8,   "elevation": 14, "elevationTo": 6,  "fov": 52, "fovTo": 38, "headroom": 0.20, "blend": 0.70},
-    "macro_wide":       {"move": "orbit",        "size": "wide",   "sizeTo": "wide",   "azimuth": -18, "azimuthTo": 14,  "elevation": 16, "elevationTo": 10, "fov": 56, "fovTo": 50, "headroom": 0.24},
-    "macro_spectacle":  {"move": "crane",        "size": "wide",   "sizeTo": "full",   "azimuth": -22, "azimuthTo": 14,  "elevation": 22, "elevationTo": 12, "fov": 56, "fovTo": 48, "headroom": 0.22},
-    "pull_back":        {"move": "pull_back",    "size": "medium", "sizeTo": "wide",   "azimuth": 10,  "azimuthTo": -10, "elevation": 5,  "elevationTo": 10, "fov": 42, "fovTo": 50, "headroom": 0.22},
+    "dolly_zoom":       {"move": "push",         "size": "full",   "sizeTo": "medium", "azimuth": 14,  "azimuthTo": -12, "elevation": 3,  "elevationTo": -1, "fov": 54, "fovTo": 37, "headroom": 0.19},
+    "whip_pan":         {"move": "whip",         "size": "full",   "sizeTo": "full",   "azimuth": 18,  "azimuthTo": 72,  "elevation": 4,  "elevationTo": 4,  "fov": 48, "fovTo": 44, "headroom": 0.22, "ease": "expoIn", "blur": True},
+    "dolly_focus":      {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": -28, "azimuthTo": 20,  "elevation": 9,  "elevationTo": 2,  "fov": 48, "fovTo": 38, "headroom": 0.18},
+    "spot_distant":     {"move": "orbit",        "size": "wide",   "sizeTo": "medium", "azimuth": -24, "azimuthTo": 16,  "elevation": 16, "elevationTo": 5,  "fov": 54, "fovTo": 36, "headroom": 0.20, "blend": 0.65},
+    "macro_wide":       {"move": "orbit",        "size": "wide",   "sizeTo": "wide",   "azimuth": -24, "azimuthTo": 20,  "elevation": 20, "elevationTo": 9,  "fov": 58, "fovTo": 48, "headroom": 0.24},
+    "macro_spectacle":  {"move": "crane",        "size": "wide",   "sizeTo": "full",   "azimuth": -28, "azimuthTo": 22,  "elevation": 28, "elevationTo": 10, "fov": 58, "fovTo": 46, "headroom": 0.22},
+    "pull_back":        {"move": "pull_back",    "size": "medium", "sizeTo": "wide",   "azimuth": 18,  "azimuthTo": -18, "elevation": 4,  "elevationTo": 14, "fov": 40, "fovTo": 52, "headroom": 0.22},
 }
 
 
@@ -637,8 +641,8 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
         and abs(float(s["fov1"]) - float(s["fov0"])) < 0.8
         and s["size0"] == s["size1"]
     ):
-        s["az1"] = round(float(s["az0"]) + (10.0 if float(s["az0"]) <= 0 else -10.0), 1)
-        s["fov1"] = round(max(34.0, float(s["fov0"]) - 4.0), 1)
+        s["az1"] = round(float(s["az0"]) + (16.0 if float(s["az0"]) <= 0 else -16.0), 1)
+        s["fov1"] = round(max(34.0, float(s["fov0"]) - 6.0), 1)
     if "headroom" not in s:
         subj_str = str(s["subject"]) if isinstance(s["subject"], str) else ""
         s["headroom"] = 0.12 if (subj_str.startswith("face:") or s["size1"] in ("close", "ecu")) else 0.14

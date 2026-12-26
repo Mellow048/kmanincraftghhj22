@@ -84,6 +84,11 @@ def _build_hero_house(sets_dir: Path, variant: str, sky: str, seed: int) -> dict
     # Small decorative flowers along the outer grass edge z=3..4
     st.set(-5, 0, 3, "poppy")
     st.set(5, 0, 3, "dandelion")
+    # Monumental baseline upgrade: red/gold territory grid framing the moat island + twin banner towers + castle skyline!
+    st.add_territory_grid(x0=-7, z0=3, x1=7, z1=7, step=4, border="red_wool", corner="gold_block")
+    st.add_banner_tower(-8, -4, h=6, flag="light_blue_wool", emblem="gold_block")
+    st.add_banner_tower(6, -4, h=6, flag="light_blue_wool", emblem="gold_block")
+    st.add_castle_backdrop(x0=-12, z0=-15, w=24, h=8, wall="stone_bricks", roof="light_blue_wool")
     Stage.write_variant(sets_dir, variant, st.build_voxel(variant), backdrop_seed=seed)
     return {
         "plaza_center": plaza["plaza_center"],
@@ -111,6 +116,11 @@ def _build_town(sets_dir: Path, variant: str, sky: str, seed: int, *, ruined: bo
     st.set(2, 0, 0, "barrel")
     st.set(-3, 0, 1, "poppy")
     st.set(3, 0, 1, "dandelion")
+    # Monumental village skyline + red/gold danger zone grid + twin banner towers!
+    st.add_castle_backdrop(x0=-12, z0=-14, w=24, h=8, wall="stone_bricks", roof="red_wool")
+    st.add_banner_tower(-10, -2, h=6, flag="red_wool", emblem="gold_block")
+    st.add_banner_tower(9, -2, h=6, flag="red_wool", emblem="gold_block")
+    st.add_territory_grid(x0=-8, z0=5, x1=8, z1=9, step=4, border="red_wool", corner="gold_block")
     Stage.write_variant(sets_dir, variant, st.build_voxel(variant), backdrop_seed=seed)
     return {
         "plaza_center": plaza["plaza_center"],

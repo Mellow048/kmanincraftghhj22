@@ -366,11 +366,14 @@ REFERENCE_DOCS = [
     ROOT / "topics" / "in-this-town" / "reference" / "how-to-make-a-perfect-short-by-the-owner" / "HOW-TO-MAKE-A-PERFECT-SHORT-BY-THE-OWNER.md",
     ROOT / "topics" / "in-this-town" / "reference" / "how-to-make-a-perfect-short-by-the-owner" / "source" / "narration.md",
     ROOT / "topics" / "in-this-town" / "reference" / "gary-overslept" / "ANALYSIS.md",
+    ROOT / "topics" / "in-this-town" / "reference" / "feudalism-explained-using-minecraft" / "ANALYSIS.md",
+    ROOT / "topics" / "server-lore" / "ANALYSIS-BENCHMARKS.md",
+    ROOT / "topics" / "explainer" / "ANALYSIS-BENCHMARK-INFLATION.md",
     ROOT / "topics" / "in-this-town" / "reference" / "the-player-who-sold-everything-for-a-zombie" / "MAKING_A_VIDEO_THAT_IS_NOT_BORING.md",
 ]
 
 
-def _reference_context(limit: int = 64000) -> tuple[str, list[str]]:
+def _reference_context(limit: int = 84000) -> tuple[str, list[str]]:
     """Load all 6 owner reference standards + Film #4 handbook excerpt for the critic."""
     sections = []
     files = []

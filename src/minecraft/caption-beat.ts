@@ -6,7 +6,7 @@ export type CaptionSettings = {
   words: CaptionWord[];
   /** Visual typography style per channel: "mc-pixel" (InThisTown), "clean-sans" (Explainer), "smp-pixel" (ServerLore). */
   style?: CaptionStyle;
-  /** Vertical position as a fraction of frame height (default 0.715 for mc-pixel, 0.60 for clean-sans/smp-pixel). */
+  /** Vertical position as a fraction of frame height (default 0.60 for mc-pixel, 0.59 for clean-sans, 0.575 for smp-pixel). */
   y?: number;
   /** Font scale multiplier (default 1.05). */
   size?: number;

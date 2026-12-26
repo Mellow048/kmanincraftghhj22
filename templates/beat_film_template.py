@@ -6,11 +6,18 @@ Edit ONLY this file (`story.py`), then compile:
   python3 scripts/beatkit.py build projects/<slug>/story.py
   python3 scripts/preflight.py <slug> --strict
 
-Hit-formula reminder (from Monster Village P1, Creeper Parents, Enderman Parents):
-  1. Line 1 = concrete Minecraft mob/body paradox readable on mute (NO abstract "expected/truth/promise" rules!).
-  2. Vanilla Minecraft mechanics ARE the jokes, obstacle, and climax (fleeing cats, eye contact, sun burn, pumpkins, rain).
-  3. Keep lines short (4-12 words), natural, first-person.
-  4. Show 3 funny/physical tries -> threat -> costly causal act -> witness -> silent reveal -> earned payoff.
+Hit-formula reminder (from 75k competitor + Monster Village P1 + Creeper/Enderman Parents):
+  1. Line 1 = concrete Minecraft rule/paradox readable on mute (NO abstract "expected/truth/promise" filler!).
+  2. Use the 7-BEAT VIRAL SCRIPT CHAIN (never flat "and then" lists!):
+       [1] CONCRETE RULE HOOK + NAME   ("claimed all 100 blocks around spawn")
+       [2] SPECIFIC NUMBERS / STAKES   ("half of every harvest", "3 days a week", "day one")
+       [3] SO -> BUT -> THEN PIVOTS    (every sentence flips the situation!)
+       [4] 2-3 TINY QUOTED INTERRUPTS  ("Three days? For free?" / "Pay me or I'm leaving.")
+       [5] ESCALATION + SKY/LIGHT SHIFT (bright day -> deep night / sepia flashback -> snap to bright day!)
+       [6] EXACT PHRASE POWER REVERSAL ("he made me an offer" -> "now I made him the offer")
+       [7] VISUAL CALLBACK / LOOP      (return to Beat 1's exact location, framing & prop!)
+  3. Vanilla Minecraft mechanics ARE the jokes, obstacle, and climax (cats scare creepers, water stops booms, golems ignore creepers, pumpkins block endermen).
+  4. Mix punchy 3-6 word beats with 7-12 word lines (median cut <= 2.0s; NEVER uniform metronome lengths!).
 """
 from __future__ import annotations
 
@@ -66,48 +73,59 @@ FILM = BeatFilm(
         "dawn": SceneSpec("organic_village", sky="sunset", backdrop_seed=19),
     },
     beats=[
+        # [1] CONCRETE RULE HOOK + BRIGHT DAYLIGHT FRAME 0 (no abstract lore!)
         Beat(
             say="In this town, our iron golem only guards one house.",
             scene="town",
+            shot="crane_dive",
             action=talk("hero", to="golem"),
             mood="town",
         ),
+        # [2] SPECIFIC NUMBERS / STAKES
         Beat(
-            say="Every kid stared at him from across the lane.",
+            say="Every morning, we paid him three loaves just to watch.",
             scene="town",
+            shot="birds_eye",
             action=stare("kid", "golem", expr="worried"),
-            mood="town",
-        ),
-        Beat(
-            say="I picked up a warm loaf of bread to share.",
-            scene="town",
-            action=pickup("hero", "bread", at="bread"),
             props=["bread"],
             mood="town",
         ),
+        # [3] SO -> BUT PIVOT + LITERAL ACTION
         Beat(
-            say="I handed the bread straight to my friend.",
+            say="So I grabbed one warm loaf and walked over.",
             scene="town",
-            action=handoff("hero", "friend", "bread", at="bread"),
+            action=pickup("hero", "bread", at="loaf"),
             props=["bread"],
             mood="town",
         ),
+        # [4] QUOTED POWER-FLIP INTERRUPT #1 (2-5 words — pair with two_shot on 2-actor handoff so sightline stays clear)
         Beat(
-            say="Until one night, the door swung open and I froze.",
+            say='"Three loaves? For one brick?"',
+            scene="town",
+            shot="two_shot",
+            action=handoff("hero", "friend", "bread", at="loaves"),
+            props=["bread"],
+            mood="town",
+        ),
+        # [5] ESCALATION + ACT LIGHT SHIFT (bright day -> deep night!)
+        Beat(
+            say="Then midnight hit, and the porch door slammed open.",
             scene="porch",
+            shot="whip_pan",
             action=open_door("hero", kick=False),
             mood="sad",
             pause=0.25,
         ),
         Beat(
-            say="Our golem stepped beside the dark porch to guard us.",
+            say="Our cracked golem stepped right out onto the dark lane.",
             scene="porch",
+            shot="low_angle",
             action=walk("golem", dst="center", src="left", to="hero"),
             actors=["hero", "golem", "kid"],
             mood="tense",
         ),
         Beat(
-            say="I ran right back out with a lantern beside him.",
+            say="I sprinted out with my last lantern beside him.",
             scene="porch",
             action=run("hero", dst="right", src="prev", to="golem"),
             props=["lantern"],
@@ -115,23 +133,27 @@ FILM = BeatFilm(
             pause=1.20,
             silence=True,
         ),
+        # [6] QUOTED INTERRUPT #2 + EXACT PHRASE POWER REVERSAL
         Beat(
-            say="Then I realized why he watched that door all along.",
+            say='"Now you owe me three."',
             scene="dawn",
+            shot="quote_punch",
             action=reveal_up("hero", "golem"),
             mood="mercy",
             pause=0.25,
         ),
         Beat(
-            say="At sunrise, my friend handed me warm bread.",
+            say="At sunrise, my friend handed me warm bread back.",
             scene="dawn",
             action=handoff("friend", "hero", "bread", at="bread"),
             props=["bread"],
             mood="hope",
         ),
+        # [7] VISUAL CALLBACK TO BEAT 1 ZONE + BRIGHT DAY
         Beat(
             say="Now our iron golem guards the whole town.",
             scene="dawn",
+            shot="pull_back",
             action=cheer(["hero", "friend", "kid", "golem"]),
             mood="hope",
         ),

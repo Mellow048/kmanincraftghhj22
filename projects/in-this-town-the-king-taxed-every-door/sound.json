@@ -1,0 +1,28 @@
+{
+  "film": "in-this-town-the-king-taxed-every-door",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -13,
+    "sections": [
+      { "from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0 },
+      { "from": "06", "mood": "curious", "gain": -0.3 },
+      { "from": "13", "mood": "tense", "gain": 0.9 },
+      { "from": "20", "mood": "tense", "gain": 1.2 },
+      { "from": "26", "mood": "hope", "track": "assets/music/InThisTownMusic.aac", "gain": 0.7 }
+    ]
+  },
+  "beds": [
+    { "from": "01", "to": "12", "bed": "village", "gain": -26 },
+    { "from": "13", "to": "25", "bed": "night", "gain": -24 },
+    { "from": "26", "to": "28", "bed": "village", "gain": -25 }
+  ],
+  "sfx": [
+    { "cue": "03", "sfx": "pop", "word": "price" },
+    { "cue": "09", "sfx": "crack", "word": "smashed" },
+    { "cue": "11", "sfx": "place", "word": "slammed" },
+    { "cue": "16", "sfx": "hit", "word": "pounded" },
+    { "cue": "20", "sfx": "crack", "word": "CRACK" },
+    { "cue": "25", "sfx": "coins", "word": "hurled" },
+    { "cue": "26", "sfx": "sparkle", "word": "iron" }
+  ]
+}

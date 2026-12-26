@@ -6,7 +6,7 @@
  "cameraStyle": "in-this-town",
  "captions": {
   "style": "mc-pixel",
-  "y": 0.715,
+  "y": 0.6,
   "size": 1.05,
   "letterCase": "upper",
   "motion": "on-beat",
@@ -109,35 +109,32 @@
     "shot": "two_shot",
     "subject": "two:leo,mom",
     "headroom": 0.28,
-    "azimuth": -18,
-    "azimuthTo": -6,
-    "elevation": 10,
-    "fov": 52,
-    "fovTo": 46,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "two_shot",
+      "shot": "crane_dive",
       "subject": "two:leo,mom",
       "start": 0,
-      "azimuth": -18,
-      "elevation": 10,
-      "fov": 52,
-      "end": 38,
-      "azimuthTo": -8,
-      "fovTo": 47,
-      "move": "cut"
+      "azimuth": -24,
+      "elevation": 48,
+      "fov": 54,
+      "end": 34,
+      "azimuthTo": 10,
+      "elevationTo": 12,
+      "fovTo": 46,
+      "move": "cut",
+      "ease": "cubicOut"
      },
      {
       "shot": "medium",
       "subject": "leo",
-      "start": 38,
-      "azimuth": 14,
-      "elevation": 6,
+      "start": 34,
+      "azimuth": 20,
+      "elevation": 5,
       "fov": 44,
       "end": "end",
-      "azimuthTo": 4,
-      "fovTo": 40,
+      "azimuthTo": -8,
+      "fovTo": 37,
       "move": "cut"
      }
     ]
@@ -308,14 +305,14 @@
       "id": "leo",
       "f": [
        0,
-       38
+       34
       ]
      },
      {
       "id": "mom",
       "f": [
        0,
-       38
+       34
       ]
      }
     ]
@@ -332,10 +329,10 @@
     "shot": "three_quarter",
     "subject": "leo",
     "headroom": 0.19,
-    "azimuth": 22,
-    "azimuthTo": 8,
-    "elevation": 10,
-    "fov": 46,
+    "azimuth": 28,
+    "azimuthTo": -6,
+    "elevation": 12,
+    "fov": 48,
     "fovTo": 40,
     "min_d": 3.2,
     "blend": 0.22
@@ -518,16 +515,47 @@
   "03": {
    "set": "hero-house-day",
    "cam": {
-    "shot": "high_angle",
+    "shot": "birds_eye",
     "subject": "leo",
-    "headroom": 0.19,
-    "azimuth": -18,
-    "azimuthTo": -6,
-    "elevation": 22,
-    "fov": 50,
-    "fovTo": 44,
+    "headroom": 0.28,
+    "azimuth": -18.0,
+    "azimuthTo": 18.0,
+    "elevation": 70.0,
+    "elevationTo": 50.0,
+    "fov": 52.0,
+    "fovTo": 45.0,
+    "ease": "linear",
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "birds_eye",
+      "subject": "leo",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 68,
+      "fov": 52,
+      "end": 26,
+      "azimuthTo": 14,
+      "elevationTo": 48,
+      "fovTo": 46,
+      "move": "cut",
+      "ease": "linear"
+     },
+     {
+      "shot": "low_angle",
+      "subject": "leo",
+      "start": 26,
+      "azimuth": 16,
+      "elevation": -4,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -12,
+      "elevationTo": -10,
+      "fovTo": 38,
+      "move": "cut"
+     }
+    ]
    },
    "figs": {
     "leo": {
@@ -685,9 +713,9 @@
      ]
     },
     "tags": [
-     "exit:mom@0-end",
-     "exit:mayor@0-end",
-     "exit:leo@0-18"
+     "exit:leo@0-18",
+     "exit:mom@0-18",
+     "exit:mayor@0-18"
     ]
    },
    "compose": {
@@ -695,8 +723,8 @@
      {
       "id": "leo",
       "f": [
-       8,
-       "end"
+       0,
+       26
       ]
      }
     ],
@@ -704,19 +732,22 @@
    },
    "frame": [
     "leo"
-   ]
+   ],
+   "fit": false
   },
   "04": {
    "set": "hero-house-day",
    "cam": {
-    "shot": "two_shot",
+    "shot": "quote_punch",
     "subject": "two:mom,farmer",
-    "headroom": 0.28,
-    "azimuth": 16,
-    "azimuthTo": 4,
-    "elevation": 6,
-    "fov": 46,
-    "fovTo": 40,
+    "headroom": 0.19,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
     "min_d": 3.2
    },
    "figs": {
@@ -863,6 +894,17 @@
       "color": "#ffd84d",
       "scale": 0.85,
       "from": 22
+     },
+     {
+      "at": [
+       -2.2,
+       2.6,
+       3.9
+      ],
+      "text": "RUINING STREET!",
+      "color": "#fef08a",
+      "scale": 0.62,
+      "from": 8
      }
     ],
     "held": {
@@ -895,11 +937,12 @@
     "shot": "wide",
     "subject": "two:golem,creeper1",
     "headroom": 0.28,
-    "azimuth": -18,
-    "azimuthTo": -6,
-    "elevation": 10,
-    "fov": 52,
-    "fovTo": 46,
+    "fov": 52.0,
+    "fovTo": 44.0,
+    "azimuth": 0.0,
+    "azimuthTo": 18.0,
+    "elevation": 8.5,
+    "elevationTo": 13.0,
     "min_d": 3.2
    },
    "figs": {
@@ -1017,10 +1060,11 @@
     "shot": "two_shot",
     "subject": "two:golem,creeper1",
     "headroom": 0.28,
-    "azimuth": 16,
-    "azimuthTo": 4,
-    "elevation": 6,
-    "fov": 48,
+    "azimuth": 22,
+    "azimuthTo": -14,
+    "elevation": 8,
+    "elevationTo": 12,
+    "fov": 50,
     "fovTo": 42,
     "min_d": 3.2,
     "blend": 0.22
@@ -1153,14 +1197,16 @@
   "07": {
    "set": "town-ruins-night",
    "cam": {
-    "shot": "wide",
+    "shot": "whip_pan",
     "subject": "creeper1",
-    "headroom": 0.28,
-    "azimuth": 18,
-    "azimuthTo": 6,
-    "elevation": 10,
-    "fov": 52,
-    "fovTo": 46,
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": 72.0,
+    "elevation": 4.0,
+    "elevationTo": 4.0,
+    "fov": 48.0,
+    "fovTo": 44.0,
+    "ease": "expoIn",
     "min_d": 3.2
    },
    "figs": {
@@ -1244,6 +1290,14 @@
       "scale": 0.78,
       "from": 0
      }
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
     ]
    },
    "compose": {
@@ -1271,10 +1325,11 @@
      "span": 3.2
     },
     "headroom": 0.19,
-    "azimuth": -16,
-    "azimuthTo": -4,
-    "elevation": 4,
-    "fov": 54,
+    "azimuth": -22,
+    "azimuthTo": 8,
+    "elevation": 0,
+    "elevationTo": -8,
+    "fov": 56,
     "fovTo": 46,
     "min_d": 3.2,
     "blend": 0.22
@@ -1414,15 +1469,48 @@
   "09": {
    "set": "town-ruins-day",
    "cam": {
-    "shot": "wide",
+    "shot": "crane_dive",
     "subject": "two:mom,mayor",
     "headroom": 0.28,
-    "azimuth": 16,
-    "azimuthTo": 4,
-    "elevation": 10,
-    "fov": 52,
-    "fovTo": 46,
-    "min_d": 3.2
+    "azimuth": -22.0,
+    "azimuthTo": 18.0,
+    "elevation": 64.0,
+    "elevationTo": 12.0,
+    "fov": 54.0,
+    "fovTo": 44.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "whip_pan",
+      "subject": "two:mom,mayor",
+      "start": 0,
+      "azimuth": 18,
+      "elevation": 6,
+      "fov": 48,
+      "end": 12,
+      "azimuthTo": 64,
+      "fovTo": 44,
+      "move": "whip",
+      "blur": true,
+      "elevationTo": 4.0,
+      "ease": "expoIn"
+     },
+     {
+      "shot": "crane_dive",
+      "subject": "two:mom,mayor",
+      "start": 12,
+      "azimuth": -22,
+      "elevation": 58,
+      "fov": 54,
+      "end": "end",
+      "azimuthTo": 18,
+      "elevationTo": 12,
+      "fovTo": 44,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
    },
    "figs": {
     "mom": {
@@ -1562,22 +1650,39 @@
       "scale": 0.85,
       "from": 18
      }
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "mom"
+      "id": "mom",
+      "f": [
+       0,
+       12
+      ]
      },
      {
-      "id": "mayor"
+      "id": "mayor",
+      "f": [
+       0,
+       12
+      ]
      }
     ]
    },
    "frame": [
     "mom",
     "mayor"
-   ]
+   ],
+   "fit": false
   },
   "10": {
    "set": "hero-house-day",
@@ -1585,11 +1690,12 @@
     "shot": "two_shot",
     "subject": "two:mayor,leo",
     "headroom": 0.28,
-    "azimuth": -16,
-    "azimuthTo": -6,
-    "elevation": 8,
-    "fov": 48,
-    "fovTo": 42,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": -18.0,
+    "elevation": 8.5,
+    "elevationTo": 12.0,
     "min_d": 3.2
    },
    "figs": {
@@ -1736,14 +1842,16 @@
   "11": {
    "set": "hero-house-day",
    "cam": {
-    "shot": "medium",
+    "shot": "quote_punch",
     "subject": "mayor",
     "headroom": 0.19,
-    "azimuth": 16,
-    "azimuthTo": 4,
-    "elevation": 4,
-    "fov": 42,
-    "fovTo": 37,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
     "min_d": 3.2,
     "blend": 0.22
    },
@@ -1841,6 +1949,19 @@
     ]
    },
    "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       2.7,
+       3.8
+      ],
+      "text": "FAST REBUILDER?",
+      "color": "#fde68a",
+      "scale": 0.64,
+      "from": 6
+     }
+    ],
     "held": {
      "leo": [
       {
@@ -1874,15 +1995,48 @@
   "12": {
    "set": "town-ruins-night",
    "cam": {
-    "shot": "wide",
+    "shot": "crane_dive",
     "subject": "two:creeper1,creeper2",
     "headroom": 0.28,
-    "azimuth": -18,
-    "azimuthTo": -6,
-    "elevation": 10,
-    "fov": 54,
-    "fovTo": 48,
-    "min_d": 3.2
+    "azimuth": -22.0,
+    "azimuthTo": 18.0,
+    "elevation": 64.0,
+    "elevationTo": 12.0,
+    "fov": 54.0,
+    "fovTo": 44.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "whip_pan",
+      "subject": "two:creeper1,creeper2",
+      "start": 0,
+      "azimuth": -18,
+      "elevation": 8,
+      "fov": 50,
+      "end": 12,
+      "azimuthTo": 36,
+      "fovTo": 44,
+      "move": "whip",
+      "blur": true,
+      "elevationTo": 4.0,
+      "ease": "expoIn"
+     },
+     {
+      "shot": "crane_dive",
+      "subject": "two:creeper1,creeper2",
+      "start": 12,
+      "azimuth": 22,
+      "elevation": 56,
+      "fov": 54,
+      "end": "end",
+      "azimuthTo": -18,
+      "elevationTo": 14,
+      "fovTo": 44,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
    },
    "figs": {
     "creeper1": {
@@ -2047,22 +2201,39 @@
       "scale": 0.78,
       "from": 0
      }
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "creeper1"
+      "id": "creeper1",
+      "f": [
+       0,
+       12
+      ]
      },
      {
-      "id": "creeper2"
+      "id": "creeper2",
+      "f": [
+       0,
+       12
+      ]
      }
     ]
    },
    "frame": [
     "creeper1",
     "creeper2"
-   ]
+   ],
+   "fit": false
   },
   "13": {
    "set": "town-ruins-night",
@@ -2070,10 +2241,11 @@
     "shot": "two_shot",
     "subject": "two:golem,creeper1",
     "headroom": 0.28,
-    "azimuth": 16,
-    "azimuthTo": 4,
-    "elevation": 6,
-    "fov": 48,
+    "azimuth": 22,
+    "azimuthTo": -14,
+    "elevation": 8,
+    "elevationTo": 12,
+    "fov": 50,
     "fovTo": 42,
     "min_d": 3.2,
     "blend": 0.22
@@ -2265,7 +2437,7 @@
   "14": {
    "set": "town-ruins-night",
    "cam": {
-    "shot": "wide",
+    "shot": "birds_eye",
     "subject": {
      "at": [
       -6.0,
@@ -2276,11 +2448,13 @@
      "span": 3.2
     },
     "headroom": 0.28,
-    "azimuth": 18,
-    "azimuthTo": 6,
-    "elevation": 10,
-    "fov": 54,
+    "azimuth": 24,
+    "azimuthTo": -10,
+    "elevation": 56,
+    "elevationTo": 34,
+    "fov": 56,
     "fovTo": 46,
+    "ease": "linear",
     "min_d": 3.2,
     "blend": 0.22
    },
@@ -2503,12 +2677,52 @@
      "span": 3.4
     },
     "headroom": 0.19,
-    "azimuth": -18,
-    "azimuthTo": -6,
-    "elevation": 18,
-    "fov": 54,
-    "fovTo": 46,
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "birds_eye",
+      "subject": {
+       "at": [
+        6.5,
+        1.2,
+        -0.4
+       ],
+       "h": 2.4,
+       "span": 3.4
+      },
+      "start": 0,
+      "azimuth": -24,
+      "elevation": 62,
+      "fov": 56,
+      "end": 34,
+      "azimuthTo": 16,
+      "elevationTo": 42,
+      "fovTo": 46,
+      "move": "cut",
+      "ease": "linear"
+     },
+     {
+      "shot": "low_angle",
+      "subject": {
+       "at": [
+        6.5,
+        1.2,
+        -0.4
+       ],
+       "h": 2.4,
+       "span": 3.4
+      },
+      "start": 34,
+      "azimuth": 22,
+      "elevation": 0,
+      "fov": 52,
+      "end": "end",
+      "azimuthTo": -8,
+      "elevationTo": -8,
+      "fovTo": 44,
+      "move": "cut"
+     }
+    ]
    },
    "figs": {
     "creeper1": {
@@ -2580,11 +2794,6 @@
       "speed": 0.045
      },
      "facing": 95.0,
-     "look": [
-      6.5,
-      0.8,
-      -0.4
-     ],
      "gait": "run",
      "at": [
       -1.6,
@@ -2610,11 +2819,6 @@
       "speed": 0.045
      },
      "facing": 95.0,
-     "look": [
-      6.5,
-      0.8,
-      -0.4
-     ],
      "gait": "run",
      "at": [
       -3.2,
@@ -2747,7 +2951,11 @@
        1.2,
        -0.4
       ],
-      "name": "target"
+      "name": "target",
+      "f": [
+       0,
+       34
+      ]
      }
     ]
    },
@@ -2759,11 +2967,12 @@
     "shot": "three_quarter",
     "subject": "two:mom,mayor",
     "headroom": 0.19,
-    "azimuth": 18,
-    "azimuthTo": 6,
-    "elevation": 8,
-    "fov": 54,
-    "fovTo": 46,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": -18.0,
+    "elevation": 8.5,
+    "elevationTo": 12.0,
     "min_d": 3.2
    },
    "figs": {
@@ -2945,15 +3154,48 @@
   "17": {
    "set": "hero-house-night",
    "cam": {
-    "shot": "wide",
+    "shot": "pull_back",
     "subject": "two:mom,mayor",
-    "headroom": 0.28,
-    "azimuth": -16,
-    "azimuthTo": -4,
-    "elevation": 10,
-    "fov": 54,
-    "fovTo": 48,
-    "min_d": 3.2
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": -18.0,
+    "elevation": 4.0,
+    "elevationTo": 14.0,
+    "fov": 40.0,
+    "fovTo": 52.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "whip_pan",
+      "subject": "two:mom,mayor",
+      "start": 0,
+      "azimuth": 18,
+      "elevation": 6,
+      "fov": 48,
+      "end": 12,
+      "azimuthTo": 64,
+      "fovTo": 44,
+      "move": "whip",
+      "blur": true,
+      "elevationTo": 4.0,
+      "ease": "expoIn"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "two:mom,mayor",
+      "start": 12,
+      "azimuth": 18,
+      "elevation": 4,
+      "fov": 42,
+      "end": "end",
+      "azimuthTo": -18,
+      "elevationTo": 16,
+      "fovTo": 54,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
    },
    "figs": {
     "mom": {
@@ -3075,25 +3317,44 @@
      }
     ]
    },
+   "raw": {
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
    "compose": {
     "see": [
      {
-      "id": "mom"
+      "id": "mom",
+      "f": [
+       0,
+       12
+      ]
      },
      {
-      "id": "mayor"
+      "id": "mayor",
+      "f": [
+       0,
+       12
+      ]
      }
     ]
    },
    "frame": [
     "mom",
     "mayor"
-   ]
+   ],
+   "fit": false
   },
   "18": {
    "set": "hero-house-night",
    "cam": {
-    "shot": "high_angle",
+    "shot": "birds_eye",
     "subject": {
      "at": [
       0.0,
@@ -3103,12 +3364,14 @@
      "h": 2.6,
      "span": 4.2
     },
-    "headroom": 0.19,
-    "azimuth": 18,
-    "azimuthTo": -4,
-    "elevation": 28,
+    "headroom": 0.28,
+    "azimuth": 22,
+    "azimuthTo": -16,
+    "elevation": 66,
+    "elevationTo": 44,
     "fov": 56,
-    "fovTo": 50,
+    "fovTo": 48,
+    "ease": "linear",
     "min_d": 3.2,
     "blend": 0.22
    },
@@ -3226,11 +3489,12 @@
     "shot": "two_shot",
     "subject": "two:creeper1,creeper2",
     "headroom": 0.28,
-    "azimuth": -22,
-    "azimuthTo": -8,
-    "elevation": 10,
+    "azimuth": -26,
+    "azimuthTo": 8,
+    "elevation": 12,
+    "elevationTo": 6,
     "fov": 54,
-    "fovTo": 48,
+    "fovTo": 46,
     "min_d": 3.2,
     "blend": 0.22
    },
@@ -3421,14 +3685,16 @@
   "20": {
    "set": "hero-house-night",
    "cam": {
-    "shot": "high_angle",
+    "shot": "crane_dive",
     "subject": "two:creeper1,creeper2",
-    "headroom": 0.19,
-    "azimuth": 16,
-    "azimuthTo": 4,
-    "elevation": 18,
+    "headroom": 0.28,
+    "azimuth": 22,
+    "azimuthTo": -10,
+    "elevation": 48,
+    "elevationTo": 16,
     "fov": 54,
-    "fovTo": 48,
+    "fovTo": 46,
+    "ease": "cubicOut",
     "min_d": 3.2,
     "blend": 0.22
    },
@@ -3681,14 +3947,15 @@
   "21": {
    "set": "hero-house-night",
    "cam": {
-    "shot": "hero",
+    "shot": "low_angle",
     "subject": "leo",
     "headroom": 0.19,
-    "azimuth": -14,
-    "azimuthTo": -4,
-    "elevation": 4,
-    "fov": 44,
-    "fovTo": 38,
+    "azimuth": -22,
+    "azimuthTo": 4,
+    "elevation": -2,
+    "elevationTo": -9,
+    "fov": 45,
+    "fovTo": 37,
     "min_d": 3.2,
     "blend": 0.22
    },
@@ -3799,6 +4066,13 @@
       "kind": "hipsHands",
       "f": 44,
       "len": 22
+     },
+     {
+      "kind": "hold",
+      "item": "entity/shield/shield_base_nopattern",
+      "side": "l",
+      "f": 0,
+      "len": 9999
      }
     ],
     "mom": [
@@ -3880,12 +4154,12 @@
      }
     ],
     "tags": [
-     "exit:leo@0-18",
-     "exit:creeper1@0-18",
-     "exit:creeper2@0-18",
-     "exit:mom@0-18",
-     "exit:mayor@0-18",
-     "exit:farmer@0-18"
+     "exit:creeper1@0-end",
+     "exit:creeper2@0-end",
+     "exit:mom@0-end",
+     "exit:mayor@0-end",
+     "exit:farmer@0-end",
+     "exit:leo@0-18"
     ]
    },
    "compose": {
@@ -3907,14 +4181,16 @@
   "22": {
    "set": "town-ruins-night",
    "cam": {
-    "shot": "medium",
+    "shot": "quote_punch",
     "subject": "mom",
     "headroom": 0.19,
-    "azimuth": 18,
-    "azimuthTo": 6,
-    "elevation": 6,
-    "fov": 46,
-    "fovTo": 40,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
     "min_d": 3.2
    },
    "figs": {
@@ -4019,11 +4295,12 @@
     "shot": "two_shot",
     "subject": "two:leo,creeper1",
     "headroom": 0.28,
-    "azimuth": -18,
-    "azimuthTo": -6,
-    "elevation": 8,
-    "fov": 46,
-    "fovTo": 40,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": 18.0,
+    "elevation": 8.5,
+    "elevationTo": 13.0,
     "min_d": 3.2
    },
    "figs": {
@@ -4113,6 +4390,13 @@
       "kind": "lift",
       "f": 8,
       "len": 44
+     },
+     {
+      "kind": "hold",
+      "item": "entity/shield/shield_base_nopattern",
+      "side": "l",
+      "f": 0,
+      "len": 9999
      }
     ],
     "mom": [
@@ -4230,12 +4514,36 @@
     "shot": "closeup",
     "subject": "creeper1",
     "headroom": 0.19,
-    "azimuth": 16,
-    "azimuthTo": 4,
-    "elevation": 4,
-    "fov": 40,
-    "fovTo": 35,
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "subject": "creeper1",
+      "start": 0,
+      "azimuth": 18,
+      "elevation": 4,
+      "fov": 44,
+      "end": 32,
+      "azimuthTo": -6,
+      "elevationTo": 0,
+      "fovTo": 35,
+      "move": "cut",
+      "ease": "expoOut"
+     },
+     {
+      "shot": "low_angle",
+      "subject": "creeper1",
+      "start": 32,
+      "azimuth": -18,
+      "elevation": -4,
+      "fov": 42,
+      "end": "end",
+      "azimuthTo": 12,
+      "elevationTo": -10,
+      "fovTo": 35,
+      "move": "cut"
+     }
+    ]
    },
    "figs": {
     "creeper1": {
@@ -4281,6 +4589,13 @@
       "kind": "crouch",
       "f": 8,
       "len": 56
+     },
+     {
+      "kind": "hold",
+      "item": "entity/shield/shield_base_nopattern",
+      "side": "l",
+      "f": 0,
+      "len": 9999
      }
     ],
     "creeper1": [
@@ -4361,13 +4676,18 @@
    "compose": {
     "see": [
      {
-      "id": "creeper1"
+      "id": "creeper1",
+      "f": [
+       0,
+       32
+      ]
      }
     ]
    },
    "frame": [
     "creeper1"
-   ]
+   ],
+   "fit": false
   },
   "25": {
    "set": "hero-house-night",
@@ -4375,12 +4695,35 @@
     "shot": "wide",
     "subject": "two:creeper1,leo",
     "headroom": 0.28,
-    "azimuth": -16,
-    "azimuthTo": -4,
-    "elevation": 8,
-    "fov": 50,
-    "fovTo": 44,
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "birds_eye",
+      "subject": "two:creeper1,leo",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 58,
+      "fov": 54,
+      "end": 34,
+      "azimuthTo": 18,
+      "elevationTo": 36,
+      "fovTo": 46,
+      "move": "cut",
+      "ease": "linear"
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "leo",
+      "start": 34,
+      "azimuth": 14,
+      "elevation": 2,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": -10,
+      "fovTo": 37,
+      "move": "cut"
+     }
+    ]
    },
    "figs": {
     "creeper1": {
@@ -4458,6 +4801,13 @@
       "kind": "lift",
       "f": 38,
       "len": 28
+     },
+     {
+      "kind": "hold",
+      "item": "entity/shield/shield_base_nopattern",
+      "side": "l",
+      "f": 0,
+      "len": 9999
      }
     ],
     "mom": [
@@ -4592,17 +4942,26 @@
    "compose": {
     "see": [
      {
-      "id": "creeper1"
+      "id": "creeper1",
+      "f": [
+       0,
+       34
+      ]
      },
      {
-      "id": "leo"
+      "id": "leo",
+      "f": [
+       0,
+       34
+      ]
      }
     ]
    },
    "frame": [
     "creeper1",
     "leo"
-   ]
+   ],
+   "fit": false
   },
   "26": {
    "set": "hero-house-night",
@@ -4610,11 +4969,12 @@
     "shot": "face_closeup",
     "subject": "leo",
     "headroom": 0.19,
-    "azimuth": 16,
-    "azimuthTo": 4,
-    "elevation": 4,
-    "fov": 40,
-    "fovTo": 36,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": -18.0,
+    "elevation": 8.5,
+    "elevationTo": 12.0,
     "min_d": 3.2
    },
    "figs": {
@@ -4688,6 +5048,13 @@
       "f": 24,
       "len": 46,
       "expr": "excited"
+     },
+     {
+      "kind": "hold",
+      "item": "entity/shield/shield_base_nopattern",
+      "side": "l",
+      "f": 0,
+      "len": 9999
      }
     ],
     "mom": [
@@ -4810,13 +5177,37 @@
     "shot": "wide",
     "subject": "two:creeper2,leo",
     "headroom": 0.28,
-    "azimuth": -18,
-    "azimuthTo": -6,
-    "elevation": 8,
-    "fov": 50,
-    "fovTo": 44,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "birds_eye",
+      "subject": "two:creeper2,leo",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 56,
+      "fov": 54,
+      "end": 38,
+      "azimuthTo": 18,
+      "elevationTo": 30,
+      "fovTo": 46,
+      "move": "cut",
+      "ease": "linear"
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:creeper2,leo",
+      "start": 38,
+      "azimuth": -18,
+      "elevation": 14,
+      "fov": 48,
+      "end": "end",
+      "azimuthTo": -6,
+      "elevationTo": 8,
+      "fovTo": 41,
+      "move": "cut"
+     }
+    ]
    },
    "figs": {
     "creeper2": {
@@ -4894,6 +5285,13 @@
       "kind": "shrug",
       "f": 48,
       "len": 24
+     },
+     {
+      "kind": "hold",
+      "item": "entity/shield/shield_base_nopattern",
+      "side": "l",
+      "f": 0,
+      "len": 9999
      }
     ],
     "mom": [
@@ -5001,15 +5399,15 @@
      {
       "id": "creeper2",
       "f": [
-       8,
-       "end"
+       0,
+       38
       ]
      },
      {
       "id": "leo",
       "f": [
-       8,
-       "end"
+       0,
+       38
       ]
      }
     ],
@@ -5018,19 +5416,22 @@
    "frame": [
     "creeper2",
     "leo"
-   ]
+   ],
+   "fit": false
   },
   "28": {
    "set": "hero-house-night",
    "cam": {
-    "shot": "two_shot",
+    "shot": "quote_punch",
     "subject": "two:leo,mom",
-    "headroom": 0.28,
-    "azimuth": 16,
-    "azimuthTo": 4,
-    "elevation": 6,
-    "fov": 48,
-    "fovTo": 42,
+    "headroom": 0.19,
+    "azimuth": -22,
+    "azimuthTo": -4,
+    "elevation": 10,
+    "elevationTo": 6,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
     "min_d": 3.2
    },
    "figs": {
@@ -5094,6 +5495,13 @@
        0.0,
        1.5
       ]
+     },
+     {
+      "kind": "hold",
+      "item": "entity/shield/shield_base_nopattern",
+      "side": "l",
+      "f": 0,
+      "len": 9999
      }
     ],
     "mom": [
@@ -5145,17 +5553,95 @@
       }
      ]
     },
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         4.2,
+         -9.0
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         5.4,
+         2.2,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.22,
+         4.4,
+         0.22
+        ],
+        "off": [
+         -1.944,
+         -4.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.22,
+         4.4,
+         0.22
+        ],
+        "off": [
+         1.944,
+         -4.4,
+         -0.02
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "giant_billboard"
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       5.3,
+       -8.88
+      ],
+      "face": "+z",
+      "text": "WATER = NO BOOM!",
+      "color": "#1c120a",
+      "scale": 1.84
+     }
+    ],
     "worldMarks": [
      {
       "at": [
        -0.4,
-       2.55,
+       2.65,
        0.5
       ],
-      "text": "WATER!",
+      "text": "WATER = NO BOOM!",
       "color": "#7dd3fc",
-      "scale": 0.85,
-      "from": 18
+      "scale": 0.72,
+      "from": 14
      }
     ]
    },
@@ -5177,15 +5663,48 @@
   "29": {
    "set": "town-ruins-day",
    "cam": {
-    "shot": "wide",
+    "shot": "pull_back",
     "subject": "two:mom,mayor",
-    "headroom": 0.28,
-    "azimuth": -18,
-    "azimuthTo": -6,
-    "elevation": 12,
-    "fov": 54,
-    "fovTo": 48,
-    "min_d": 3.2
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": -18.0,
+    "elevation": 4.0,
+    "elevationTo": 14.0,
+    "fov": 40.0,
+    "fovTo": 52.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "whip_pan",
+      "subject": "two:mom,mayor",
+      "start": 0,
+      "azimuth": -18,
+      "elevation": 8,
+      "fov": 50,
+      "end": 12,
+      "azimuthTo": 36,
+      "fovTo": 44,
+      "move": "whip",
+      "blur": true,
+      "elevationTo": 4.0,
+      "ease": "expoIn"
+     },
+     {
+      "shot": "pull_back",
+      "subject": "two:mom,mayor",
+      "start": 12,
+      "azimuth": 18,
+      "elevation": 6,
+      "fov": 42,
+      "end": "end",
+      "azimuthTo": -18,
+      "elevationTo": 20,
+      "fovTo": 54,
+      "move": "cut",
+      "ease": "cubicOut"
+     }
+    ]
    },
    "figs": {
     "mom": {
@@ -5429,22 +5948,39 @@
        "item": "iron_shovel"
       }
      ]
-    }
+    },
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
    },
    "compose": {
     "see": [
      {
-      "id": "mom"
+      "id": "mom",
+      "f": [
+       0,
+       12
+      ]
      },
      {
-      "id": "mayor"
+      "id": "mayor",
+      "f": [
+       0,
+       12
+      ]
      }
     ]
    },
    "frame": [
     "mom",
     "mayor"
-   ]
+   ],
+   "fit": false
   },
   "30": {
    "set": "hero-house-day",

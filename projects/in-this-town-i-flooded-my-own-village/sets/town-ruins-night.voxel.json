@@ -11,6 +11,7 @@
     "dandelion": "dandelion",
     "dirt": "dirt",
     "glass": "glass",
+    "gold_block": "gold_block",
     "grass_block": "grass_block",
     "hay_block": "hay_block",
     "lantern": "lantern",
@@ -19,6 +20,7 @@
     "oak_log": "oak_log",
     "oak_planks": "oak_planks",
     "poppy": "poppy",
+    "red_wool": "red_wool",
     "stone_bricks": "stone_bricks"
   },
   "ops": [
@@ -70596,9 +70598,45 @@
       "at": [
         -12,
         0,
+        -16
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        -15
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
         -13
       ],
-      "block": "oak_log"
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        -12
+      ],
+      "block": "cobblestone"
     },
     {
       "op": "block",
@@ -70632,9 +70670,45 @@
       "at": [
         -12,
         1,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -70668,9 +70742,45 @@
       "at": [
         -12,
         2,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -70704,9 +70814,45 @@
       "at": [
         -12,
         3,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -70740,9 +70886,45 @@
       "at": [
         -12,
         4,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -70776,9 +70958,45 @@
       "at": [
         -12,
         5,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        5,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        5,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        5,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -70848,9 +71066,18 @@
       "at": [
         -12,
         6,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        6,
         -15
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -70859,7 +71086,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -70868,7 +71095,7 @@
         6,
         -13
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -70877,7 +71104,7 @@
         6,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -71028,9 +71255,18 @@
       "at": [
         -12,
         7,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        7,
         -15
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -71039,7 +71275,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -71048,7 +71284,7 @@
         7,
         -13
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -71057,7 +71293,7 @@
         7,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -71190,9 +71426,27 @@
       "at": [
         -12,
         8,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        8,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        8,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -71201,7 +71455,7 @@
         8,
         -13
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -71210,7 +71464,7 @@
         8,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -71265,6 +71519,186 @@
         -20
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        9,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        9,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        9,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        9,
+        -13
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        9,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        10,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        10,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        10,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        10,
+        -13
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        10,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        11,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        11,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        11,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        11,
+        -13
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        11,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        12,
+        -16
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        12,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        12,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        12,
+        -13
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        12,
+        -12
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -72800,6 +73234,168 @@
       "op": "block",
       "at": [
         -11,
+        0,
+        -16
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        0,
+        -12
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        1,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        1,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        2,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        2,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        3,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        3,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        4,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        4,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        5,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        5,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
         5,
         19
       ],
@@ -72846,6 +73442,15 @@
       "at": [
         -11,
         6,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        6,
         -15
       ],
       "block": "oak_leaves"
@@ -72857,7 +73462,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -72875,7 +73480,7 @@
         6,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -73026,6 +73631,15 @@
       "at": [
         -11,
         7,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        7,
         -15
       ],
       "block": "oak_leaves"
@@ -73037,7 +73651,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -73055,7 +73669,7 @@
         7,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -73188,6 +73802,15 @@
       "at": [
         -11,
         8,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        8,
         -14
       ],
       "block": "oak_leaves"
@@ -73208,7 +73831,7 @@
         8,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -73263,6 +73886,132 @@
         -20
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        9,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        9,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        10,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        10,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        11,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        11,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        12,
+        -16
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        12,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        12,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        12,
+        -13
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        12,
+        -12
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        13,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        13,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        13,
+        -13
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -74798,6 +75547,222 @@
       "op": "block",
       "at": [
         -10,
+        0,
+        -16
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        0,
+        -12
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        0,
+        -2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        1,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        1,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        1,
+        -2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        2,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        2,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        2,
+        -2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        3,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        3,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        3,
+        -2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        4,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        4,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        4,
+        -2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        5,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        5,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        5,
+        -2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
         5,
         19
       ],
@@ -74844,6 +75809,15 @@
       "at": [
         -10,
         6,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        6,
         -15
       ],
       "block": "oak_leaves"
@@ -74855,7 +75829,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -74873,7 +75847,7 @@
         6,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -75024,6 +75998,15 @@
       "at": [
         -10,
         7,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        7,
         -15
       ],
       "block": "oak_leaves"
@@ -75035,7 +76018,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -75053,7 +76036,7 @@
         7,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -75153,6 +76136,168 @@
         -19
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        8,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        8,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        8,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        9,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        9,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        10,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        10,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        11,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        11,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        12,
+        -16
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        12,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        12,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        12,
+        -13
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        12,
+        -12
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        13,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        13,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        13,
+        -13
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        14,
+        -14
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -76689,9 +77834,63 @@
       "at": [
         -9,
         0,
+        -16
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        0,
+        -12
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        0,
         5
       ],
       "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        1,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        1,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -76706,6 +77905,60 @@
       "op": "block",
       "at": [
         -9,
+        2,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        2,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        3,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        3,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
         3,
         -6
       ],
@@ -76725,6 +77978,33 @@
       "at": [
         -9,
         4,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        4,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        4,
         -5
       ],
       "block": "oak_planks"
@@ -76734,9 +78014,45 @@
       "at": [
         -9,
         4,
+        -2
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        4,
         -1
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        5,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        5,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -76754,7 +78070,7 @@
         5,
         -2
       ],
-      "block": "oak_planks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -76806,6 +78122,15 @@
       "at": [
         -9,
         6,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        6,
         -15
       ],
       "block": "oak_leaves"
@@ -76817,7 +78142,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -76835,7 +78160,7 @@
         6,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -76995,6 +78320,15 @@
       "at": [
         -9,
         7,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        7,
         -15
       ],
       "block": "oak_leaves"
@@ -77006,7 +78340,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -77024,7 +78358,7 @@
         7,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -77157,6 +78491,15 @@
       "at": [
         -9,
         8,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        8,
         -14
       ],
       "block": "oak_leaves"
@@ -77177,7 +78520,7 @@
         8,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -77232,6 +78575,132 @@
         -20
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        9,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        9,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        10,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        10,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        11,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        11,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        12,
+        -16
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        12,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        12,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        12,
+        -13
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        12,
+        -12
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        13,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        13,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        13,
+        -13
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -78410,7 +79879,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -78419,7 +79888,7 @@
         -1,
         6
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -78428,7 +79897,7 @@
         -1,
         7
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -78437,7 +79906,7 @@
         -1,
         8
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -78446,7 +79915,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -78777,9 +80246,45 @@
       "at": [
         -8,
         0,
+        -16
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        0,
+        -15
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        0,
         -13
       ],
-      "block": "oak_log"
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        0,
+        -12
+      ],
+      "block": "cobblestone"
     },
     {
       "op": "block",
@@ -78858,9 +80363,45 @@
       "at": [
         -8,
         1,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        1,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        1,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        1,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -78939,9 +80480,45 @@
       "at": [
         -8,
         2,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        2,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        2,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        2,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79020,9 +80597,45 @@
       "at": [
         -8,
         3,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        3,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        3,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        3,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79074,9 +80687,45 @@
       "at": [
         -8,
         4,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        4,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        4,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        4,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79086,6 +80735,15 @@
         -5
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        4,
+        -2
+      ],
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -79128,9 +80786,45 @@
       "at": [
         -8,
         5,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        5,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        5,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        5,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79148,7 +80842,7 @@
         5,
         -2
       ],
-      "block": "oak_planks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -79218,9 +80912,18 @@
       "at": [
         -8,
         6,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        6,
         -15
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79229,7 +80932,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79238,7 +80941,7 @@
         6,
         -13
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79247,7 +80950,7 @@
         6,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79407,9 +81110,18 @@
       "at": [
         -8,
         7,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        7,
         -15
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79418,7 +81130,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79427,7 +81139,7 @@
         7,
         -13
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79436,7 +81148,7 @@
         7,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79569,9 +81281,27 @@
       "at": [
         -8,
         8,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        8,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        8,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79580,7 +81310,7 @@
         8,
         -13
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79589,7 +81319,7 @@
         8,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -79644,6 +81374,186 @@
         -20
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        9,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        9,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        9,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        9,
+        -13
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        9,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        10,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        10,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        10,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        10,
+        -13
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        10,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        11,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        11,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        11,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        11,
+        -13
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        11,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        12,
+        -16
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        12,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        12,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        12,
+        -13
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        12,
+        -12
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -80822,7 +82732,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -80858,7 +82768,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -81174,6 +83084,15 @@
         44
       ],
       "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -7,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
     },
     {
       "op": "block",
@@ -81198,9 +83117,27 @@
       "at": [
         -7,
         1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -7,
+        1,
         -5
       ],
       "block": "glass"
+    },
+    {
+      "op": "block",
+      "at": [
+        -7,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -81216,6 +83153,15 @@
       "at": [
         -7,
         3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -7,
+        3,
         -6
       ],
       "block": "oak_planks"
@@ -81225,9 +83171,36 @@
       "at": [
         -7,
         4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -7,
+        4,
         -5
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -7,
+        4,
+        -2
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        -7,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -81245,7 +83218,7 @@
         5,
         -2
       ],
-      "block": "oak_planks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -81308,7 +83281,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -81497,7 +83470,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -82901,7 +84874,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -82937,7 +84910,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -83259,6 +85232,15 @@
       "at": [
         -6,
         0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -6,
+        0,
         -5
       ],
       "block": "birch_planks"
@@ -83277,9 +85259,27 @@
       "at": [
         -6,
         1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -6,
+        1,
         -5
       ],
       "block": "birch_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -6,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -83295,9 +85295,27 @@
       "at": [
         -6,
         3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -6,
+        3,
         -6
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -6,
+        4,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -83313,6 +85331,15 @@
       "at": [
         -6,
         5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -6,
+        5,
         -4
       ],
       "block": "oak_planks"
@@ -83387,7 +85414,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -83576,7 +85603,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -83694,6 +85721,15 @@
         -19
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -6,
+        8,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -84872,7 +86908,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -84908,7 +86944,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -85224,6 +87260,15 @@
         44
       ],
       "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -5,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
     },
     {
       "op": "block",
@@ -85242,6 +87287,15 @@
         0
       ],
       "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -5,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -85257,9 +87311,27 @@
       "at": [
         -5,
         2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -5,
+        2,
         -5
       ],
       "block": "birch_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -5,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -85275,9 +87347,27 @@
       "at": [
         -5,
         4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -5,
+        4,
         -5
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -5,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -85358,7 +87448,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -85547,7 +87637,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -86951,7 +89041,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -86960,7 +89050,7 @@
         -1,
         6
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -86969,7 +89059,7 @@
         -1,
         7
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -86978,7 +89068,7 @@
         -1,
         8
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -86987,7 +89077,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -87312,6 +89402,15 @@
         -21
       ],
       "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
     },
     {
       "op": "block",
@@ -87408,6 +89507,15 @@
       "at": [
         -4,
         1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        1,
         -13
       ],
       "block": "oak_log"
@@ -87489,6 +89597,15 @@
       "at": [
         -4,
         2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        2,
         -13
       ],
       "block": "oak_log"
@@ -87564,6 +89681,15 @@
         -21
       ],
       "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -87624,6 +89750,15 @@
       "at": [
         -4,
         4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        4,
         -13
       ],
       "block": "oak_log"
@@ -87672,6 +89807,15 @@
         -21
       ],
       "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -87779,7 +89923,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -87968,7 +90112,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -88121,7 +90265,7 @@
         8,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -89372,7 +91516,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -89408,7 +91552,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -89724,6 +91868,24 @@
         44
       ],
       "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        0,
+        -13
+      ],
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -89747,6 +91909,60 @@
       "op": "block",
       "at": [
         -3,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        1,
+        -13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        2,
+        -13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        3,
+        -13
+      ],
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
         3,
         -6
       ],
@@ -89766,6 +91982,15 @@
       "at": [
         -3,
         4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        4,
         -5
       ],
       "block": "oak_planks"
@@ -89778,6 +92003,15 @@
         -1
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -89858,7 +92092,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -90047,7 +92281,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -91451,7 +93685,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -91487,7 +93721,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -91827,6 +94061,15 @@
       "at": [
         -2,
         5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        5,
         19
       ],
       "block": "oak_leaves"
@@ -91883,7 +94126,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -92063,7 +94306,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -92181,6 +94424,15 @@
         -19
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        8,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -93359,7 +95611,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -93395,7 +95647,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -93726,6 +95978,15 @@
       "at": [
         -1,
         5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        5,
         19
       ],
       "block": "oak_leaves"
@@ -93782,7 +96043,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -93962,7 +96223,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -95366,7 +97627,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -95375,7 +97636,7 @@
         -1,
         6
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -95383,6 +97644,33 @@
         0,
         -1,
         7
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        8
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        9
+      ],
+      "block": "gold_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        10
       ],
       "block": "mossy_cobblestone"
     },
@@ -95391,33 +97679,6 @@
       "at": [
         0,
         -1,
-        8
-      ],
-      "block": "stone_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        9
-      ],
-      "block": "stone_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        10
-      ],
-      "block": "mossy_cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
         11
       ],
       "block": "stone_bricks"
@@ -95913,6 +98174,15 @@
       "at": [
         0,
         5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        5,
         -13
       ],
       "block": "oak_log"
@@ -95996,7 +98266,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -96176,7 +98446,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -96329,7 +98599,7 @@
         8,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -97580,7 +99850,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -97616,7 +99886,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -97938,6 +100208,15 @@
       "at": [
         1,
         5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        5,
         19
       ],
       "block": "oak_leaves"
@@ -97994,7 +100273,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -98174,7 +100453,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -99578,7 +101857,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -99614,7 +101893,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -99963,6 +102242,15 @@
       "at": [
         2,
         5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        5,
         19
       ],
       "block": "oak_leaves"
@@ -100019,7 +102307,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -100199,7 +102487,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -100317,6 +102605,15 @@
         -19
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        8,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -101495,7 +103792,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -101531,7 +103828,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -101847,6 +104144,24 @@
         44
       ],
       "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        0,
+        -13
+      ],
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -101861,6 +104176,60 @@
       "op": "block",
       "at": [
         3,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        1,
+        -13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        2,
+        -13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        3,
+        -13
+      ],
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
         3,
         -6
       ],
@@ -101880,6 +104249,15 @@
       "at": [
         3,
         4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        4,
         -5
       ],
       "block": "cobblestone"
@@ -101892,6 +104270,15 @@
         -1
       ],
       "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -101972,7 +104359,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -102161,7 +104548,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -103565,7 +105952,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -103574,7 +105961,7 @@
         -1,
         6
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -103583,7 +105970,7 @@
         -1,
         7
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -103592,7 +105979,7 @@
         -1,
         8
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -103601,7 +105988,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -103926,6 +106313,15 @@
         -21
       ],
       "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
     },
     {
       "op": "block",
@@ -104022,6 +106418,15 @@
       "at": [
         4,
         1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        1,
         -13
       ],
       "block": "oak_log"
@@ -104103,6 +106508,15 @@
       "at": [
         4,
         2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        2,
         -13
       ],
       "block": "oak_log"
@@ -104178,6 +106592,15 @@
         -21
       ],
       "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -104238,6 +106661,15 @@
       "at": [
         4,
         4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        4,
         -13
       ],
       "block": "oak_log"
@@ -104286,6 +106718,15 @@
         -21
       ],
       "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -104393,7 +106834,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -104582,7 +107023,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -104735,7 +107176,7 @@
         8,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -105986,7 +108427,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -106022,7 +108463,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -106344,6 +108785,15 @@
       "at": [
         5,
         0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        5,
+        0,
         -5
       ],
       "block": "oak_planks"
@@ -106356,6 +108806,15 @@
         0
       ],
       "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        5,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -106371,9 +108830,27 @@
       "at": [
         5,
         2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        5,
+        2,
         -5
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        5,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -106389,9 +108866,27 @@
       "at": [
         5,
         4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        5,
+        4,
         -5
       ],
       "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        5,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -106472,7 +108967,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -106661,7 +109156,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -108065,7 +110560,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -108101,7 +110596,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -108417,6 +110912,15 @@
         44
       ],
       "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        6,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
     },
     {
       "op": "block",
@@ -108441,9 +110945,27 @@
       "at": [
         6,
         1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        6,
+        1,
         -5
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        6,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -108459,9 +110981,27 @@
       "at": [
         6,
         3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        6,
+        3,
         -6
       ],
       "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        6,
+        4,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -108477,6 +111017,15 @@
       "at": [
         6,
         5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        6,
+        5,
         -4
       ],
       "block": "cobblestone"
@@ -108551,7 +111100,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -108740,7 +111289,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -108858,6 +111407,15 @@
         -19
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        6,
+        8,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -110036,7 +112594,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -110072,7 +112630,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -110388,6 +112946,15 @@
         44
       ],
       "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        7,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
     },
     {
       "op": "block",
@@ -110406,6 +112973,15 @@
         0
       ],
       "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        7,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -110421,9 +112997,27 @@
       "at": [
         7,
         2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        7,
+        2,
         -5
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        7,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -110439,9 +113033,27 @@
       "at": [
         7,
         4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        7,
+        4,
         -5
       ],
       "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        7,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -110522,7 +113134,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -110711,7 +113323,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -112115,7 +114727,7 @@
         -1,
         5
       ],
-      "block": "stone_bricks"
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -112124,7 +114736,7 @@
         -1,
         6
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -112133,7 +114745,7 @@
         -1,
         7
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -112142,7 +114754,7 @@
         -1,
         8
       ],
-      "block": "stone_bricks"
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -112151,7 +114763,7 @@
         -1,
         9
       ],
-      "block": "stone_bricks"
+      "block": "gold_block"
     },
     {
       "op": "block",
@@ -112482,9 +115094,45 @@
       "at": [
         8,
         0,
+        -16
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        0,
+        -15
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        0,
         -13
       ],
-      "block": "oak_log"
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        0,
+        -12
+      ],
+      "block": "cobblestone"
     },
     {
       "op": "block",
@@ -112563,9 +115211,45 @@
       "at": [
         8,
         1,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        1,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        1,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        1,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -112644,9 +115328,45 @@
       "at": [
         8,
         2,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        2,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        2,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        2,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -112725,9 +115445,45 @@
       "at": [
         8,
         3,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        3,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        3,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        3,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -112779,9 +115535,45 @@
       "at": [
         8,
         4,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        4,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        4,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        4,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -112833,9 +115625,45 @@
       "at": [
         8,
         5,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        5,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        5,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        5,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -112923,9 +115751,18 @@
       "at": [
         8,
         6,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        6,
         -15
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -112934,7 +115771,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -112943,7 +115780,7 @@
         6,
         -13
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -112952,7 +115789,7 @@
         6,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -113112,9 +115949,18 @@
       "at": [
         8,
         7,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        7,
         -15
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -113123,7 +115969,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -113132,7 +115978,7 @@
         7,
         -13
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -113141,7 +115987,7 @@
         7,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -113274,9 +116120,27 @@
       "at": [
         8,
         8,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        8,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        8,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -113285,7 +116149,7 @@
         8,
         -13
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -113294,7 +116158,7 @@
         8,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -113349,6 +116213,186 @@
         -20
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        9,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        9,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        9,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        9,
+        -13
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        9,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        10,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        10,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        10,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        10,
+        -13
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        10,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        11,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        11,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        11,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        11,
+        -13
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        11,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        12,
+        -16
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        12,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        12,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        12,
+        -13
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        12,
+        -12
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -114885,7 +117929,79 @@
       "at": [
         9,
         0,
+        -16
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        0,
+        -12
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        0,
+        -2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        0,
         5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        1,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        1,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        1,
+        -2
       ],
       "block": "oak_log"
     },
@@ -114902,10 +118018,82 @@
       "op": "block",
       "at": [
         9,
+        2,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        2,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        2,
+        -2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        3,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        3,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
         3,
         -6
       ],
       "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        3,
+        -2
+      ],
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -114921,6 +118109,33 @@
       "at": [
         9,
         4,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        4,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        4,
         -5
       ],
       "block": "cobblestone"
@@ -114930,9 +118145,45 @@
       "at": [
         9,
         4,
+        -2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        4,
         -1
       ],
       "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        5,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        5,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -114950,7 +118201,7 @@
         5,
         -2
       ],
-      "block": "cobblestone"
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -115002,6 +118253,15 @@
       "at": [
         9,
         6,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        6,
         -15
       ],
       "block": "oak_leaves"
@@ -115013,7 +118273,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -115031,7 +118291,7 @@
         6,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -115191,6 +118451,15 @@
       "at": [
         9,
         7,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        7,
         -15
       ],
       "block": "oak_leaves"
@@ -115202,7 +118471,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -115220,7 +118489,7 @@
         7,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -115353,6 +118622,15 @@
       "at": [
         9,
         8,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        8,
         -14
       ],
       "block": "oak_leaves"
@@ -115373,7 +118651,7 @@
         8,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -115428,6 +118706,132 @@
         -20
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        9,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        9,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        10,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        10,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        11,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        11,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        12,
+        -16
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        12,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        12,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        12,
+        -13
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        12,
+        -12
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        13,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        13,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        9,
+        13,
+        -13
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -116958,6 +120362,33 @@
         44
       ],
       "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        0,
+        -16
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        0,
+        -12
+      ],
+      "block": "cobblestone"
     },
     {
       "op": "block",
@@ -116972,6 +120403,159 @@
       "op": "block",
       "at": [
         10,
+        1,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        1,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        2,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        2,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        3,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        3,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        4,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        4,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        4,
+        -2
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        5,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        5,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        5,
+        -2
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
         5,
         19
       ],
@@ -117018,6 +120602,15 @@
       "at": [
         10,
         6,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        6,
         -15
       ],
       "block": "oak_leaves"
@@ -117029,7 +120622,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -117047,7 +120640,7 @@
         6,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -117198,6 +120791,15 @@
       "at": [
         10,
         7,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        7,
         -15
       ],
       "block": "oak_leaves"
@@ -117209,7 +120811,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -117227,7 +120829,7 @@
         7,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -117327,6 +120929,168 @@
         -19
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        8,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        8,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        8,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        9,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        9,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        10,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        10,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        11,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        11,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        12,
+        -16
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        12,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        12,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        12,
+        -13
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        12,
+        -12
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        13,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        13,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        13,
+        -13
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        10,
+        14,
+        -14
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -118862,6 +122626,186 @@
       "op": "block",
       "at": [
         11,
+        0,
+        -16
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        0,
+        -12
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        1,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        1,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        2,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        2,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        3,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        3,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        4,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        4,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        4,
+        -2
+      ],
+      "block": "gold_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        5,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        5,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        5,
+        -2
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
         5,
         19
       ],
@@ -118908,6 +122852,15 @@
       "at": [
         11,
         6,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        6,
         -15
       ],
       "block": "oak_leaves"
@@ -118919,7 +122872,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -118937,7 +122890,7 @@
         6,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -119088,6 +123041,15 @@
       "at": [
         11,
         7,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        7,
         -15
       ],
       "block": "oak_leaves"
@@ -119099,7 +123061,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -119117,7 +123079,7 @@
         7,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -119250,6 +123212,15 @@
       "at": [
         11,
         8,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        8,
         -14
       ],
       "block": "oak_leaves"
@@ -119270,7 +123241,7 @@
         8,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -119325,6 +123296,132 @@
         -20
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        9,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        9,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        10,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        10,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        11,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        11,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        12,
+        -16
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        12,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        12,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        12,
+        -13
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        12,
+        -12
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        13,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        13,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        11,
+        13,
+        -13
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -120870,9 +124967,45 @@
       "at": [
         12,
         0,
+        -16
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        0,
+        -15
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        0,
+        -14
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        0,
         -13
       ],
-      "block": "oak_log"
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        0,
+        -12
+      ],
+      "block": "cobblestone"
     },
     {
       "op": "block",
@@ -120915,9 +125048,45 @@
       "at": [
         12,
         1,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        1,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        1,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        1,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        1,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -120960,9 +125129,45 @@
       "at": [
         12,
         2,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        2,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        2,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        2,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        2,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -120996,9 +125201,45 @@
       "at": [
         12,
         3,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        3,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        3,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        3,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        3,
+        -12
+      ],
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -121032,9 +125273,54 @@
       "at": [
         12,
         4,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        4,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        4,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        4,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        4,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        4,
+        -2
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -121068,9 +125354,54 @@
       "at": [
         12,
         5,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        5,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        5,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        5,
         -13
       ],
-      "block": "oak_log"
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        5,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        5,
+        -2
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",
@@ -121140,9 +125471,18 @@
       "at": [
         12,
         6,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        6,
         -15
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -121151,7 +125491,7 @@
         6,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -121160,7 +125500,7 @@
         6,
         -13
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -121169,7 +125509,7 @@
         6,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -121320,9 +125660,18 @@
       "at": [
         12,
         7,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        7,
         -15
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -121331,7 +125680,7 @@
         7,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -121340,7 +125689,7 @@
         7,
         -13
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -121349,7 +125698,7 @@
         7,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -121482,9 +125831,27 @@
       "at": [
         12,
         8,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        8,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        8,
         -14
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -121493,7 +125860,7 @@
         8,
         -13
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -121502,7 +125869,7 @@
         8,
         -12
       ],
-      "block": "oak_leaves"
+      "block": "stone_bricks"
     },
     {
       "op": "block",
@@ -121557,6 +125924,186 @@
         -20
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        9,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        9,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        9,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        9,
+        -13
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        9,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        10,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        10,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        10,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        10,
+        -13
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        10,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        11,
+        -16
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        11,
+        -15
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        11,
+        -14
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        11,
+        -13
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        11,
+        -12
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        12,
+        -16
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        12,
+        -15
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        12,
+        -14
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        12,
+        -13
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        12,
+        -12
+      ],
+      "block": "red_wool"
     },
     {
       "op": "block",

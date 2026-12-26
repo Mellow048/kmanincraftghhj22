@@ -409,7 +409,7 @@ EASE = {
     "backOut": lambda t: 1 + 2.9 * (t - 1) ** 3 + 1.9 * (t - 1) ** 2,
 }
 ZONE = (0.04, 0.84, 0.08, 0.75)      # Shorts safe zone: x 4-84 %, y 8-75 %
-CAPTION_Y = 0.715                    # AE captions line
+CAPTION_Y = 0.60                     # foveal-focus caption line matching competitor eye-line
 
 
 def seg(keys, f):

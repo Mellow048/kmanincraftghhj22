@@ -129,8 +129,8 @@ DEFAULT_SPOTS: dict[str, dict[str, list[float]]] = {
     },
 }
 
-SAFE_FRONT_PRESETS = ["three_quarter", "two_shot", "wide", "medium", "low_angle", "high_angle"]
-HOOK_PRESETS = {"three_quarter", "two_shot", "wide", "establishing", "low_angle"}
+SAFE_FRONT_PRESETS = ["three_quarter", "two_shot", "wide", "medium", "low_angle", "high_angle", "birds_eye", "crane_dive", "macro_spectacle", "pull_back"]
+HOOK_PRESETS = {"three_quarter", "two_shot", "wide", "establishing", "low_angle", "crane_dive", "birds_eye", "sky_jump"}
 DOC_OPENERS_RE = re.compile(
     r"^\s*(?:today\s+(?:we|i)|in\s+this\s+video|have\s+you\s+ever\s+wondered|did\s+you\s+know|welcome\s+back|let'?s\s+talk\s+about)\b",
     re.I,
@@ -1085,15 +1085,17 @@ def _pick_preset(idx: int, beat: Beat, prev_two: list[str]) -> str:
         return beat.shot
     kind = beat.action["do"]
     if idx == 1:
-        return "three_quarter" if len(_beat_actors(beat)) <= 1 else "two_shot"
-    if beat.sign:
+        return "crane_dive" if len(_beat_actors(beat)) >= 2 else "three_quarter"
+    if re.search(r'["“][^"”]{2,48}["”]', beat.say) and kind != "handoff":
+        cand = "quote_punch"
+    elif beat.sign:
         cand = "wide"
     elif kind == "crowd_flee":
-        cand = "wide"
+        cand = "birds_eye"
     elif kind == "cheer":
-        cand = "high_angle"
+        cand = "pull_back" if idx % 2 == 0 else "high_angle"
     elif kind == "reveal_up":
-        cand = "low_angle"
+        cand = "sky_jump" if re.search(r"\b(?:jump|leap|sky|climb|soar|banner|fly)\w*\b", beat.say, re.I) else "low_angle"
     elif kind in ("talk", "handoff"):
         cand = "two_shot"
     elif kind in ("walk", "run", "open_door", "open_chest", "pickup", "drop", "bell"):
@@ -2183,23 +2185,37 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 f'"worldMarks": [{{"at": [{sp_ref}["center"][0], 2.25, {sp_ref}["center"][2]], "text": {beat.bubble!r}, "color": "#ffd84d", "scale": 1.1, "from": 4}}]'
             )
         if beat.sign:
+            _sh = 0.48 if (len(beat.sign) <= 28 and "\n" not in beat.sign) else 0.34
             raw_parts.append(
-                f'"texts": [{{"at": {sp_ref}["sign_at"], "face": "+z", "text": {beat.sign!r}, "height": 0.32, "mode": "chalk", "color": "#f4efe0"}}]'
+                f'"texts": [{{"at": {sp_ref}["sign_at"], "face": "+z", "text": {beat.sign!r}, "height": {_sh}, "mode": "chalk", "color": "#f8f4e3"}}]'
             )
         if beat.rain:
             raw_parts.append('"storm": {"rain": 0.9, "wind": 0.3}')
         if is_zone_boundary:
             raw_parts.append('"tags": ["_scene"]')
 
-        # Auto sub_shots for long lines (>11 words) or montage phrasing so no static beat >3.8s
+        # Auto punchy sub_shots (>=8 words, zone boundary >=6 words, or montage) with vertical whiplash & whip-blur transitions!
         sub_expr = None
+        _n_words = len(beat.say.split())
+        _skip_split = kind in ("handoff", "pickup") and _n_words <= 11
         if beat.montage_beats and len(beat.montage_beats) >= 2:
             sub_expr = repr(beat.montage_beats)
-        elif len(beat.say.split()) > 11 or MONTAGE_RE.search(beat.say):
-            alt_preset = "medium" if preset == "wide" else "wide"
+        elif not _skip_split and (_n_words >= 8 or MONTAGE_RE.search(beat.say) or (is_zone_boundary and _n_words >= 6)):
+            if preset in ("birds_eye", "high_angle", "crane_dive", "macro_spectacle"):
+                alt_preset = "low_angle"
+            elif preset in ("low_angle", "hero", "sky_jump"):
+                alt_preset = "high_angle" if is_zone_boundary else "face_closeup"
+            elif preset == "quote_punch":
+                alt_preset = "face_closeup"
+            elif preset == "wide":
+                alt_preset = "medium"
+            else:
+                alt_preset = "birds_eye" if is_zone_boundary else "closeup"
+            _mv2 = "whip" if is_zone_boundary else "cut"
+            _blur_kw = {"blur": True} if is_zone_boundary else {}
             sub_expr = repr([
-                {"shot": preset, "start": 0, "end": "mid", "azimuth": -12, "azimuthTo": -4},
-                {"shot": alt_preset, "move": "cut", "start": "mid", "end": "end", "azimuth": 14, "azimuthTo": 6},
+                {"shot": preset, "start": 0, "end": "mid", "azimuth": -24, "azimuthTo": -4, "fov": 48, "fovTo": 42},
+                {"shot": alt_preset, "move": _mv2, "start": "mid", "end": "end", "azimuth": 20, "azimuthTo": -6, "fov": 46, "fovTo": 39, **_blur_kw},
             ])
 
         call_args = [

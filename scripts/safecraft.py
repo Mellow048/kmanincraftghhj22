@@ -54,6 +54,53 @@ def make_block_prop(boxes: list[dict], at: tuple[float, float, float] | list[flo
     return d
 
 
+def make_giant_billboard(at: tuple[float, float, float] | list[float], text: str,
+                         *, face: str = "+z", width: float = 4.6, height: float = 2.6,
+                         standing: bool = True, color: str = "#1c120a") -> tuple[dict, dict]:
+    """Competitor-scale giant wooden billboard (`1351: NO PAY RISES` readability on mobile 9:16!).
+    Returns `(block_prop_dict, text_dict)` — add to `raw['blockProps']` and `raw['texts']`."""
+    w = max(2.8, float(width))
+    h = max(1.6, float(height))
+    bx, by, bz = float(at[0]), float(at[1]), float(at[2])
+    boxes = [{"size": [round(w, 3), round(h, 3), 0.14], "off": [0.0, 0.0, 0.0], "tex": "block/oak_planks"}]
+    if standing:
+        post_x = round(w * 0.36, 3)
+        boxes.append({"size": [0.22, round(by + 0.2, 3), 0.22], "off": [-post_x, -round(by + 0.2, 3), -0.02], "tex": "block/spruce_planks"})
+        boxes.append({"size": [0.22, round(by + 0.2, 3), 0.22], "off": [post_x, -round(by + 0.2, 3), -0.02], "tex": "block/spruce_planks"})
+    bp = make_block_prop(boxes, keys=[{"f": 0, "at": [round(bx, 3), round(by, 3), round(bz, 3)], "facing": 0.0, "rot": [0, 0, 0]}], shadow=True, tags=["giant_billboard"])
+    eps = 0.12
+    tx = {
+        "at": [
+            round(bx + (eps if face == "+x" else -eps if face == "-x" else 0.0), 3),
+            round(by + h * 0.5, 3),
+            round(bz + (eps if face == "+z" else -eps if face == "-z" else 0.0), 3),
+        ],
+        "face": face,
+        "text": str(text),
+        "color": color,
+        "scale": round(min(2.0, max(1.0, w * 0.34)), 2),
+    }
+    return bp, tx
+
+
+def flashback_grade(f0: int = 0, f1: int = 75, amt: float = 1.0) -> list[list[float]]:
+    """Sepia/warm chapter-break color grade (`raw.flashback`) matching viral flashback contrast shifts."""
+    a = max(0.0, min(1.0, float(amt)))
+    f_in = int(f0) + 4
+    f_out = max(f_in + 1, int(f1) - 4)
+    return [[int(f0), 0.0], [f_in, a], [f_out, a], [int(f1), 0.0]]
+
+
+def hook_punch_cut(subject, alt_subject, *, cut_f: int = 28,
+                   shot_a: str = "macro_spectacle", shot_b: str = "low_angle",
+                   az_a: float = -18.0, az_b: float = 16.0) -> list[dict]:
+    """Punchy 2-beat Shot 01 `sub_shots` so Frame 0 hits hard immediately (`feudalism` 0-3s hook pace!)."""
+    return [
+        sub_shot(shot_a, subject, 0, int(cut_f), azimuth=az_a, azimuth_to=az_a * 0.4, elevation=18.0 if shot_a in ("high_angle", "macro_spectacle") else 6.0, fov=54.0, fov_to=48.0),
+        sub_shot(shot_b, alt_subject, int(cut_f), "end", azimuth=az_b, azimuth_to=az_b * 0.3, elevation=-2.0 if shot_b in ("low_angle", "hero") else 4.0, fov=44.0, fov_to=39.0),
+    ]
+
+
 def make_sign_board(at: tuple[float, float, float] | list[float], facing: float = 0.0,
                     standing: bool = False,
                     width: float = 1.0, height: float = 0.5,
@@ -137,22 +184,92 @@ def glyph_line(text: str, cx: float, y: float, z: float, scale: float, color: st
     return out
 
 
+def item_rain_burst(item: str = "emerald", center: tuple[float, float, float] | list[float] = (0.0, 5.5, 0.0),
+                    *, count: int = 12, spread: float = 2.8, f: int = 0,
+                    stagger: int = 2, land_y: float = 0.25) -> list[dict]:
+    """Explainer/ServerLore Frame-0 item rain (`raw.items`) — e.g. emeralds literally falling from the sky!"""
+    cx, cy, cz = float(center[0]), float(center[1]), float(center[2])
+    out: list[dict] = []
+    n = max(1, int(count))
+    for i in range(n):
+        ang = (2.0 * math.pi * i) / n
+        r = spread * (0.35 + 0.65 * ((i % 3) / 2.0))
+        dx, dz = round(math.cos(ang) * r, 2), round(math.sin(ang) * r, 2)
+        out.append({
+            "item": item,
+            "from": [round(cx + dx, 2), round(cy + (i % 4) * 0.45, 2), round(cz + dz, 2)],
+            "land": [round(cx + dx, 2), float(land_y), round(cz + dz, 2)],
+            "f": int(f + i * stagger),
+            "toss": 1,
+        })
+    return out
+
+
+def chat_bubble(actor_at: tuple[float, float, float] | list[float], text: str,
+                *, f: int = 0, color: str = "#fef3c7", y_off: float = 2.55,
+                scale: float = 0.65) -> dict:
+    """Overhead short player speech/chat tag (`raw.worldMarks`) matching ServerLore hits."""
+    return {
+        "at": [float(actor_at[0]), round(float(actor_at[1]) + float(y_off), 2), float(actor_at[2])],
+        "text": str(text),
+        "color": color,
+        "scale": float(scale),
+        "from": int(f),
+    }
+
+
+def crowd_pack(origin: list[float] | tuple[float, float, float], count: int = 8, *,
+               cols: int = 4, spacing: float = 1.6, travel: tuple[float, float, float] = (0.0, 0.0, 6.0),
+               start: int = 0, speed: float = 0.055, prefix: str = "extra",
+               look: str | list[float] | None = None) -> dict[str, dict]:
+    """One-line synchronized marching/charging mob formation (matches 10-30 mob competitor scale!)."""
+    out: dict[str, dict] = {}
+    ox, oy, oz = float(origin[0]), float(origin[1]), float(origin[2])
+    tx, ty, tz = float(travel[0]), float(travel[1]), float(travel[2])
+    c = max(1, int(cols))
+    for i in range(max(1, int(count))):
+        r, col = divmod(i, c)
+        dx = (col - (c - 1) * 0.5) * spacing
+        dz = -r * spacing
+        p0 = [round(ox + dx, 2), round(oy, 2), round(oz + dz, 2)]
+        p1 = [round(p0[0] + tx, 2), round(p0[1] + ty, 2), round(p0[2] + tz, 2)]
+        spec: dict = {"walk": {"via": [p0, p1], "start": start, "speed": speed}}
+        if look is not None:
+            spec["look"] = look
+        out[f"{prefix}{i + 1}"] = spec
+    return out
+
+
 def sub_shot(shot: str, subject, start: int | str, end: int | str | None = None,
              azimuth: float = 0.0, elevation: float = 6.0, fov: float = 46.0,
-             azimuth_to: float | None = None, fov_to: float | None = None,
-             cut: bool = True) -> dict:
-    """One-line multi-beat sub-shot definition matching Film #4 & Flower `cam.shots`."""
+             azimuth_to: float | None = None, elevation_to: float | None = None,
+             fov_to: float | None = None, *, cut: bool = True,
+             move: str | None = None, blur: bool = False, ease: str | None = None,
+             roll: float | None = None, roll_to: float | None = None) -> dict:
+    """One-line multi-beat sub-shot definition matching Film #4, Flower & 75k competitor `cam.shots`."""
     d: dict = {"shot": shot, "subject": subject, "start": start, "azimuth": azimuth, "elevation": elevation, "fov": fov}
     if end is not None:
         d["end"] = end
     if azimuth_to is not None:
         d["azimuthTo"] = azimuth_to
+    if elevation_to is not None:
+        d["elevationTo"] = elevation_to
     if fov_to is not None:
         d["fovTo"] = fov_to
-    if cut:
+    if move is not None:
+        d["move"] = move
+    elif cut:
         d["move"] = "cut"
     else:
         d["blend"] = 0
+    if blur:
+        d["blur"] = True
+    if ease is not None:
+        d["ease"] = ease
+    if roll is not None:
+        d["roll"] = roll
+    if roll_to is not None:
+        d["rollTo"] = roll_to
     return d
 
 
@@ -584,7 +701,7 @@ TOPIC_CONFIGS: dict[str, dict] = {
     "in-this-town": {
         "shader": "server-shaders",
         "cameraStyle": "in-this-town",
-        "captions": {"style": "mc-pixel", "y": 0.715, "size": 1.05, "letterCase": "upper", "motion": "on-beat", "autoColor": True},
+        "captions": {"style": "mc-pixel", "y": 0.60, "size": 1.05, "letterCase": "upper", "motion": "on-beat", "autoColor": True},
         "maxCuts": 3,
         "cast": {
             "hero": {"mob": "player", "skin": "wide/itt_red", "h": 1.8},
@@ -1234,6 +1351,98 @@ class Stage:
             "characters": [],
             "cameras": cameras or [{"id": "wide", "position": [0.0, 2.0, 11.5], "lookAt": [0.0, 1.0, 3.5], "fov": 48}],
         }
+
+    def add_territory_grid(self, x0: int = -10, z0: int = -8, x1: int = 10, z1: int = 8,
+                           *, step: int = 4, border: str = "red_wool",
+                           corner: str = "gold_block") -> None:
+        """Competitor-scale bright claimed-land grid embedded at ground y=-1 (instant mute read from `birds_eye`!)."""
+        s = max(2, int(step))
+        for x in range(int(x0), int(x1) + 1):
+            for z in range(int(z0), int(z1) + 1):
+                on_x = (x - int(x0)) % s == 0 or x == int(x1)
+                on_z = (z - int(z0)) % s == 0 or z == int(z1)
+                if on_x and on_z:
+                    self.set(x, -1, z, corner)
+                elif on_x or on_z:
+                    self.set(x, -1, z, border)
+
+    def add_banner_tower(self, x: int, z: int, *, h: int = 6,
+                         pole: str = "oak_log", flag: str = "red_wool",
+                         emblem: str = "gold_block") -> None:
+        """Towering landmark banner pole with 3x2 flag + emblem readable from 30 blocks away."""
+        for y in range(0, max(3, int(h))):
+            self.set(x, y, z, pole)
+        top = max(3, int(h)) - 1
+        for fx in range(1, 4):
+            self.set(x + fx, top, z, flag)
+            self.set(x + fx, top - 1, z, emblem if fx == 2 else flag)
+
+    def add_hay_pyramid(self, cx: int = 0, cz: int = -3, *, base: int = 5,
+                        throne: bool = True) -> dict[str, list[float]]:
+        """Iconic Frame-0 paradox centerpiece: stepped hay-bale pyramid topped with an optional golden throne!"""
+        half = max(1, int(base) // 2)
+        level = 0
+        while half >= 0:
+            for x in range(cx - half, cx + half + 1):
+                for z in range(cz - half, cz + half + 1):
+                    self.set(x, level, z, "hay_block")
+            half -= 1
+            level += 1
+        if throne:
+            self.set(cx, level, cz, "gold_block")
+            self.set(cx, level + 1, cz - 1, "gold_block")
+            self.set(cx - 1, level, cz, "yellow_wool")
+            self.set(cx + 1, level, cz, "yellow_wool")
+        return {"throne_top": [float(cx), float(level + 1), float(cz)]}
+
+    def add_castle_backdrop(self, x0: int = -12, z0: int = -16, *, w: int = 24,
+                            h: int = 9, wall: str = "stone_bricks",
+                            trim: str = "cobblestone", roof: str = "red_wool") -> dict[str, list[float]]:
+        """Monumental twin-tower castle silhouette behind any town/kingdom scene for instant 75k-style scale."""
+        x1 = int(x0) + int(w)
+        # Main curtain wall with battlements & central gate arch
+        cx = (int(x0) + x1) // 2
+        for x in range(int(x0), x1 + 1):
+            for y in range(0, int(h)):
+                if abs(x - cx) <= 2 and y < 5:
+                    continue
+                self.set(x, y, int(z0), wall if y > 0 else trim)
+            if x % 2 == 0:
+                self.set(x, int(h), int(z0), wall)
+        # Twin corner towers w/ peaked wool spires + grounded torches
+        for tx in (int(x0), x1 - 4):
+            for x in range(tx, tx + 5):
+                for z in range(int(z0) - 2, int(z0) + 3):
+                    edge = x in (tx, tx + 4) or z in (int(z0) - 2, int(z0) + 2)
+                    if not edge:
+                        continue
+                    for y in range(0, int(h) + 4):
+                        self.set(x, y, z, wall if y > 0 else trim)
+            for lvl in range(3):
+                for x in range(tx + lvl, tx + 5 - lvl):
+                    for z in range(int(z0) - 2 + lvl, int(z0) + 3 - lvl):
+                        self.set(x, int(h) + 4 + lvl, z, roof)
+        for ly in range(0, 3):
+            self.set(cx - 3, ly, int(z0) + 1, "oak_log")
+            self.set(cx + 3, ly, int(z0) + 1, "oak_log")
+        self.set(cx - 3, 3, int(z0) + 1, "lantern")
+        self.set(cx + 3, 3, int(z0) + 1, "lantern")
+        return {"castle_gate": [float(cx), 0.0, float(z0) + 2.0], "balcony": [float(cx), float(h), float(z0)]}
+
+    def add_sign_ring(self, cx: int = 0, cz: int = 0, *, radius: float = 4.2,
+                      count: int = 12, post: str = "oak_log",
+                      planks: tuple[str, ...] = ("oak_planks", "birch_planks", "spruce_planks", "dark_oak_planks")) -> list[list[float]]:
+        """Concentric ring of colorful signs surrounding a lone player (Another_Server_Lore_reference mute-test gag!)."""
+        pts: list[list[float]] = []
+        n = max(4, int(count))
+        for i in range(n):
+            ang = (2.0 * math.pi * i) / n
+            sx = int(round(cx + math.cos(ang) * radius))
+            sz = int(round(cz + math.sin(ang) * radius))
+            self.set(sx, 0, sz, post)
+            self.set(sx, 1, sz, planks[i % len(planks)])
+            pts.append([float(sx), 1.5, float(sz)])
+        return pts
 
     @staticmethod
     def write_variant(sets_dir: Path, set_id: str, voxel_data: dict, backdrop_seed: int = 41) -> None:
@@ -2103,7 +2312,7 @@ class ShotBuilder:
         if tags:
             raw["tags"] = tags
 
-        hr = headroom if headroom is not None else (0.28 if shot in ("wide", "two_shot", "establishing", "macro_wide", "overhead") else 0.19)
+        hr = headroom if headroom is not None else (0.28 if shot in ("wide", "two_shot", "establishing", "macro_wide", "overhead", "birds_eye", "crane_dive", "sky_jump") else 0.19)
         cam_obj: dict = {"shot": shot, "subject": subj, "headroom": hr}
         for k_name, v_val in (
             ("azimuth", azimuth), ("azimuthTo", azimuth_to),
@@ -2163,22 +2372,49 @@ class ShotBuilder:
                             _af_spec["facing"] = _want_yaw
                             print(f"[safecraft] Shot {sid}: auto-turned '{_af_id}' facing {_body_yaw:.0f}° -> {_want_yaw:.0f}° to match look='{_lk_v}'.")
 
+        # Forward signature high-energy SHOT_PRESETS defaults straight into autokey.json (so tester.py --raw & Remotion stay 1:1!)
+        # AND emit raw.whip automatically on whip_pan / whip sub-shots!
+        _sig_presets = {
+            "birds_eye":       {"azimuth": -18.0, "azimuthTo": 18.0, "elevation": 70.0, "elevationTo": 50.0, "fov": 52.0, "fovTo": 45.0, "ease": "linear"},
+            "crane_dive":      {"azimuth": -22.0, "azimuthTo": 18.0, "elevation": 64.0, "elevationTo": 12.0, "fov": 54.0, "fovTo": 44.0, "ease": "cubicOut"},
+            "sky_jump":        {"azimuth": -20.0, "azimuthTo": 16.0, "elevation": -14.0, "elevationTo": -6.0, "fov": 50.0, "fovTo": 42.0, "ease": "linear"},
+            "quote_punch":     {"azimuth": 28.0,  "azimuthTo": 10.0, "elevation": 8.0,  "elevationTo": 5.0,  "fov": 45.0, "fovTo": 37.0, "ease": "expoOut"},
+            "whip_pan":        {"azimuth": 18.0,  "azimuthTo": 72.0, "elevation": 4.0,  "elevationTo": 4.0,  "fov": 48.0, "fovTo": 44.0, "ease": "expoIn"},
+            "pull_back":       {"azimuth": 18.0,  "azimuthTo": -18.0,"elevation": 4.0,  "elevationTo": 14.0, "fov": 40.0, "fovTo": 52.0, "ease": "cubicOut"},
+            "macro_spectacle": {"azimuth": -28.0, "azimuthTo": 22.0, "elevation": 28.0, "elevationTo": 10.0, "fov": 58.0, "fovTo": 46.0, "ease": "linear"},
+        }
+        if shot in _sig_presets and self._fw_ver() >= 4:
+            for _pk, _pv in _sig_presets[shot].items():
+                if _pk not in cam_obj:
+                    cam_obj[_pk] = _pv
+            if shot == "whip_pan":
+                raw.setdefault("whip", []).append({"f": 0, "len": 8, "dir": "h", "amt": 1.0})
+            if shot in ("crane_dive", "birds_eye") and elevation is not None and float(elevation) < 28.0:
+                print(f"[safecraft WARN] Shot {sid}: elevation={elevation} overrides '{shot}' high sweep (expected ~{_sig_presets[shot]['elevation']:.0f}°) — remove elevation= override!")
         # Auto-cinematic camera drift (matches 0/176 static holds across creeper-parents, enderman-parents, monster-village):
         _has_explicit_cam_move = bool(
             cam_overrides
             or sub_shots
             or raw.get("cam")
             or any(v is not None for v in (azimuth_to, elevation_to, fov_to, roll_to))
+            or shot in _sig_presets
             or "static_cam" in tags
         )
         if not _has_explicit_cam_move and self._fw_ver() >= 4:
-            _base_fov = float(fov) if fov is not None else (50.0 if shot in ("wide", "establishing") else 46.0)
+            _base_fov = float(fov) if fov is not None else (52.0 if shot in ("wide", "establishing", "birds_eye", "crane_dive") else 46.0)
             _base_az = float(azimuth) if azimuth is not None else 0.0
             _sign = 1.0 if (len(self.shots) % 2 == 0) else -1.0
             cam_obj["fov"] = _base_fov
-            cam_obj["fovTo"] = round(max(35.0, _base_fov - 5.0), 1)
+            cam_obj["fovTo"] = round(max(35.0, _base_fov - 8.0), 1)
             cam_obj["azimuth"] = _base_az
-            cam_obj["azimuthTo"] = round(_base_az + _sign * 10.0, 1)
+            cam_obj["azimuthTo"] = round(_base_az + _sign * 18.0, 1)
+            if elevation is None and shot not in ("birds_eye", "crane_dive", "overhead"):
+                if shot in ("low_angle", "hero", "sky_jump"):
+                    cam_obj["elevation"] = -3.0
+                    cam_obj["elevationTo"] = -8.0
+                else:
+                    cam_obj["elevation"] = 8.5
+                    cam_obj["elevationTo"] = round(8.5 + (4.5 if _sign > 0 else 3.5), 1)
         # Guard 2e: auto-dodge non-subject actor cylinders along single-subject camera lens axis (CAM_INSIDE_ACTOR / CAM_OCCLUDED_BY_ACTOR)
         if (
             self._fw_ver() >= 4
@@ -2223,9 +2459,9 @@ class ShotBuilder:
                     "wide": 2.9, "establishing": 3.2, "macro_wide": 3.5, "two_shot": 2.4,
                     "medium": 1.9, "three_quarter": 1.9, "closeup": 1.35, "face_closeup": 1.25,
                     "reaction_closeup": 1.3, "ecu_eye": 0.95, "low_angle": 1.9, "high_angle": 2.5,
-                    "overhead": 3.2, "dutch": 1.9, "hero": 1.9, "pull_back": 2.4,
+                    "overhead": 3.2, "birds_eye": 3.6, "crane_dive": 3.4, "sky_jump": 2.3, "quote_punch": 1.6, "dutch": 1.9, "hero": 1.9, "pull_back": 2.4,
                 }.get(shot, 1.9)
-                _def_el_c = {"wide": 8, "establishing": 10, "high_angle": 26, "low_angle": -6, "hero": -4, "overhead": 52}.get(shot, 6)
+                _def_el_c = {"wide": 10, "establishing": 14, "high_angle": 30, "low_angle": -6, "hero": -4, "sky_jump": -12, "overhead": 56, "birds_eye": 68, "crane_dive": 62}.get(shot, 6)
                 _el_c = math.radians(float(cam_obj.get("elevation", _def_el_c)))
                 def _yaw_fig_at_u(_fs: dict, _u: float) -> float:
                     if isinstance(_fs.get("facing"), (int, float)):
@@ -2295,12 +2531,27 @@ class ShotBuilder:
                 ):
                     if sk in d_ss and ck not in d_ss:
                         d_ss[ck] = d_ss.pop(sk)
+                # Inherit signature preset sweeps inside sub_shots so raw Tester & Remotion stay 1:1!
+                _ss_nm = str(d_ss.get("shot") or "")
+                if _ss_nm in _sig_presets:
+                    for _spk, _spv in _sig_presets[_ss_nm].items():
+                        if _spk not in d_ss:
+                            d_ss[_spk] = _spv
                 norm_sub.append(d_ss)
             cam_overrides["shots"] = norm_sub
             for i in range(len(norm_sub) - 2):
                 p0, p1, p2 = norm_sub[i].get("shot"), norm_sub[i + 1].get("shot"), norm_sub[i + 2].get("shot")
                 if p0 and p0 == p1 == p2:
                     raise ValueError(f"Shot {sid}: sub_shots repeats '{p0}' 3 times in a row — vary sub-shot framing!")
+            if self._fw_ver() >= 4:
+                _existing_wf = {str(w.get("f")) for w in (raw.get("whip") or []) if isinstance(w, dict)}
+                for _ss_i, _ss_p in enumerate(norm_sub):
+                    if _ss_p.get("move") == "whip" or _ss_p.get("blur") or _ss_p.get("shot") == "whip_pan":
+                        _wf_s = _ss_p.get("start", 0)
+                        _wf_val: int | str | None = int(_wf_s) if isinstance(_wf_s, (int, float)) else (str(_wf_s) if _wf_s in ("mid", "end") else None)
+                        if _wf_val is not None and str(_wf_val) not in _existing_wf:
+                            raw.setdefault("whip", []).append({"f": _wf_val, "len": 8, "dir": str(_ss_p.get("dir", "h")), "amt": 1.0})
+                            _existing_wf.add(str(_wf_val))
         if cam_overrides:
             cam_obj.update(cam_overrides)
 

@@ -1722,8 +1722,13 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             except Exception as e:
                 fail(f"sets/{vf.name}: invalid JSON ({e})")
 
-    # 3. Check sound.json tracks, sad-track non-loop rule, & run sound.py check
+    # 3. Check sound.json presence (prevents CI 'Build music and effects mix' failure), tracks, sad-track non-loop rule, & run sound.py check
     sound_p = proj / "sound.json"
+    if not sound_p.is_file() and fw_ver >= 4:
+        fail(
+            f"MISSING_SOUND_JSON: {slug}/sound.json is missing (CI 'Build music and effects mix' will crash!). "
+            f"FIX: run `python3 scripts/sound.py draft {slug}` to scaffold valid music/beds/sfx."
+        )
     if sound_p.is_file():
         try:
             sd = json.loads(sound_p.read_text(encoding="utf-8"))

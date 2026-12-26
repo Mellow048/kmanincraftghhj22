@@ -917,7 +917,7 @@ def _check_reference_clone(
 
 
 def build_reference_digest(ref_dir: Path | None = None, only_folder: str | None = None) -> str:
-    """Emit a compact, single-screen real-data digest of the 6 reference bundles for 200k / sub-30-40 models."""
+    """Emit a compact, single-screen real-data digest of the 7 reference bundles for 200k / sub-30-40 models."""
     rdir = ref_dir or REF_DIR
     corpus = _load_reference_corpus(rdir)
     if only_folder:
@@ -928,7 +928,7 @@ def build_reference_digest(ref_dir: Path | None = None, only_folder: str | None 
         targets = corpus
 
     lines = [
-        "=== KMANINCRAFT 6-REFERENCE BASELINE DIGEST (REAL FILES ON DISK) ===",
+        "=== KMANINCRAFT 7-REFERENCE BASELINE DIGEST (REAL FILES ON DISK) ===",
         "Rule: Borrow CRAFT (pacing, hooks, vanilla mechanics, handoffs, silence, callbacks). NEVER clone a reference plot/title/hook/CTA!",
         "IMPORTANT: Do NOT just echo numbers from this digest into PLAN.md — actually open >= 2 reference folders (ANALYSIS.md / source/narration.md / handbook)!",
         "",
@@ -942,11 +942,14 @@ def build_reference_digest(ref_dir: Path | None = None, only_folder: str | None 
             extra = f" | {len(cues)} cues, {words} words | hook='{cues[0][1]}' | end='{cues[-1][1]}'"
         elif name == "gary-overslept":
             extra = " | 1.80s median shot (open ANALYSIS.md for runtime & callback structure)"
+        elif name == "feudalism-explained-using-minecraft":
+            extra = " | 43 shots / 82.27s, 1.73s median (44%<=1.5s, 63%<=2.0s), luma_f0=118.0, 3 quoted interrupts, red territory grid / hay pyramid / 1351 billboard / birds_eye <-> low_angle / sepia flashback"
         lines.append(f"- {name}/ [{md_preview}]{extra}")
     lines.extend([
         "",
         "REAL REFERENCE FLOOR (STOP WRITING 20-CUE FETCH-QUEST SLOP!):",
         "  * Shortest reference (Film #4): 29 cues / 260 words; viral InThisTown hits: 36-74 cues / 402-713 words (2.0-2.55s median shots).",
+        "  * 7-Beat Viral Script DNA (75k competitor): [1] Concrete rule hook+name -> [2] Specific numbers -> [3] SO/BUT/THEN causal pivots -> [4] 2-3 tiny quoted interrupts (2-5w) -> [5] Act light shift -> [6] Exact-phrase reversal -> [7] Visual callback/loop.",
         "  * Full fw4 episodes (>= 16 shots) FAIL if < 26 cues OR < 240 words, OR if PLAN.md lies about zone counts/shade/handoffs/silence/bursts!",
         "",
         "HARD GATES ENFORCED BY reference_gate.py (fw >= 4):",
@@ -2160,10 +2163,277 @@ def check_reference_compliance(
                 _sd = sorted(_durs_s_rg)
                 _mid_i = len(_sd) // 2
                 _med_s = _sd[_mid_i] if (len(_sd) % 2 == 1) else 0.5 * (_sd[_mid_i - 1] + _sd[_mid_i])
-                if _med_s > 3.0:
+                if _med_s > 2.35:
                     fail(
-                        f"MEDIAN_SHOT_SLOW: median visual beat is {_med_s:.2f}s (> 3.0s Shorts APV ceiling; viral hits = 1.78s-2.55s)! "
-                        "FIX: tighten narration lines to 6-12 words or add sub_shots so median visual cut lands <= 2.6s."
+                        f"MEDIAN_SHOT_SLOW: median visual beat is {_med_s:.2f}s (> 2.35s viral Shorts ceiling; competitor=1.73s, gary=1.80s, creeper/enderman=2.03s)! "
+                        "FIX: tighten narration lines to 5-10 words OR split beats with `sub_shots` / `hook_punch_cut()` so median cut lands <= 2.1s."
+                    )
+                elif _med_s > 2.05:
+                    warn(
+                        f"MEDIAN_SHOT_SLOW: median visual beat is {_med_s:.2f}s (target <= 2.0s; competitor=1.73s, gary=1.80s). "
+                        "Add punchy 0.7-1.4s `sub_shots` on reveals/reactions to hit peak stayed-to-watch."
+                    )
+                # UNIFORM_PACING_METRONOME: stop flat robotic 72f/72f/72f cuts!
+                from collections import Counter as _Ctr
+                _bins = [round(d * 4.0) / 4.0 for d in _durs_s_rg]
+                _mode_b, _mode_c = _Ctr(_bins).most_common(1)[0]
+                _cluster = sum(1 for d in _durs_s_rg if abs(d - _mode_b) <= 0.25)
+                if _cluster / len(_durs_s_rg) >= 0.75:
+                    fail(
+                        f"UNIFORM_PACING_METRONOME: {_cluster}/{len(_durs_s_rg)} visual beats cluster at {_mode_b:.2f}s±0.25s (flat metronome rhythm)! "
+                        "FIX: mix 0.6-1.4s punch cuts on peak verbs, 1.5-2.1s core beats, and rare 2.5-3.2s reveal holds (competitor p25=1.17s, p75=2.50s)."
+                    )
+
+            # FLAT_ELEVATION_MONOTONY: enforce real vertical camera whiplash (overhead/high ↔ low/hero/closeup)
+            if len(ordered_shots) >= 12:
+                _has_hi = False
+                _has_lo = False
+                for _, _esp in ordered_shots:
+                    if not isinstance(_esp, dict):
+                        continue
+                    _ec = _esp.get("cam") or {}
+                    _ec_list = [_ec, *(_ec.get("shots") if isinstance(_ec.get("shots"), list) else [])]
+                    for _eitem in _ec_list:
+                        if not isinstance(_eitem, dict):
+                            continue
+                        _es = str(_eitem.get("shot") or "").lower()
+                        _eel = _eitem.get("elevation")
+                        if _es in ("high_angle", "overhead", "birds_eye", "macro_spectacle", "establishing") or (isinstance(_eel, (int, float)) and _eel >= 20):
+                            _has_hi = True
+                        if _es in ("low_angle", "hero", "ground_level", "closeup", "face_closeup", "reaction_closeup", "ecu_eye") or (isinstance(_eel, (int, float)) and _eel <= 2):
+                            _has_lo = True
+                if not (_has_hi and _has_lo):
+                    fail(
+                        f"FLAT_ELEVATION_MONOTONY: missing vertical scale whiplash (has_elevated={_has_hi}, has_low_or_closeup={_has_lo}; competitor mixes birds_eye/overhead <-> low_angle/closeup)! "
+                        "FIX: add at least one `birds_eye`/`high_angle` (`el>=20`) AND one `low_angle`/`hero`/`face_closeup` (`el<=2`)."
+                    )
+
+            # DARK_ONLY_EPISODE: WARN if >70% of shots sit in dark night/cave sets with no bright day contrast
+            if len(ordered_shots) >= 12 and not any("allow_dark" in ((sp.get("raw") or {}).get("tags") or []) for _, sp in ordered_shots if isinstance(sp, dict)):
+                _dark_cnt = 0
+                _bright_cnt = 0
+                _sdir_dk = proj / "sets"
+                _dk_sky_map: dict[str, str] = {}
+                if _sdir_dk.is_dir():
+                    for _vf_dk in _sdir_dk.glob("*.voxel.json"):
+                        try:
+                            _vd_dk = json.loads(_vf_dk.read_text(encoding="utf-8"))
+                            _sv_dk = _vd_dk.get("sky")
+                            _dk_sky_map[_vf_dk.stem.replace(".voxel", "")] = str((_sv_dk.get("preset") if isinstance(_sv_dk, dict) else _sv_dk) or "").lower()
+                        except Exception:
+                            pass
+                for _, _dsp in ordered_shots:
+                    if not isinstance(_dsp, dict):
+                        continue
+                    _dsn = str(_dsp.get("set") or "")
+                    _dsky = _dk_sky_map.get(_dsn, "")
+                    if not _dsky:
+                        if any(k in _dsn for k in ("night", "midnight", "cave", "void")):
+                            _dsky = "night"
+                        elif any(k in _dsn for k in ("day", "dawn", "noon", "sunrise", "sunset")):
+                            _dsky = "day"
+                    if _dsky in ("night", "midnight", "cave", "void"):
+                        _dark_cnt += 1
+                    elif _dsky in ("day", "dawn", "noon", "sunrise", "sunset", "clear"):
+                        _bright_cnt += 1
+                if _dark_cnt / max(1, len(ordered_shots)) > 0.70 and _bright_cnt == 0:
+                    warn(
+                        f"DARK_ONLY_EPISODE: {_dark_cnt}/{len(ordered_shots)} shots sit in dark/night/cave lighting with zero bright day contrast! "
+                        "Measured competitor luma=117.5/sat=35.3 vs Film #4 dark luma=76.9/sat=22.5 — open or pay off in bright daylight (or tag `allow_dark` if intentionally horror)."
+                    )
+
+            # LOW_CAMERA_ENERGY: catch timid flat az/fov/el sweeps across >=12 shots (competitor motion_diff=9.90 vs Film #4=2.65!)
+            if len(ordered_shots) >= 12:
+                _mags: list[float] = []
+                _timid_cnt = 0
+                _checked_cam = 0
+                _preset_mag = {
+                    "establishing": 52.0, "wide": 69.0, "three_quarter": 40.0, "medium": 57.0,
+                    "closeup": 50.0, "face_closeup": 44.0, "reaction_closeup": 42.0, "quote_punch": 33.0,
+                    "two_shot": 63.0, "hero": 41.0, "low_angle": 41.0, "sky_jump": 60.0,
+                    "high_angle": 76.0, "overhead": 58.0, "birds_eye": 70.0, "crane_dive": 112.0,
+                    "dolly_zoom": 64.0, "whip_pan": 62.0, "dolly_focus": 75.0, "spot_distant": 87.0,
+                    "macro_wide": 75.0, "macro_spectacle": 92.0, "pull_back": 70.0,
+                }
+                for _, _csp in ordered_shots:
+                    if not isinstance(_csp, dict):
+                        continue
+                    _craw = _csp.get("raw") if isinstance(_csp.get("raw"), dict) else {}
+                    _ctags = _craw.get("tags") or []
+                    if "static_cam" in _ctags or "held_beat" in _ctags or _craw.get("cam"):
+                        continue
+                    _cc = _csp.get("cam") or {}
+                    _parts = [p for p in (_cc.get("shots") if isinstance(_cc.get("shots"), list) else [_cc]) if isinstance(p, dict)]
+                    if not _parts:
+                        continue
+                    _checked_cam += 1
+                    _best_mag = 0.0
+                    for _cp in _parts:
+                        _sh_n = str(_cp.get("shot") or "").lower()
+                        _az0, _az1 = _cp.get("azimuth"), _cp.get("azimuthTo")
+                        _fv0, _fv1 = _cp.get("fov"), _cp.get("fovTo")
+                        _el0, _el1 = _cp.get("elevation"), _cp.get("elevationTo")
+                        _has_exp_az = isinstance(_az0, (int, float)) and isinstance(_az1, (int, float))
+                        _has_exp_fv = isinstance(_fv0, (int, float)) and isinstance(_fv1, (int, float))
+                        _has_exp_el = isinstance(_el0, (int, float)) and isinstance(_el1, (int, float))
+                        if _has_exp_az or _has_exp_fv or _has_exp_el:
+                            _az_d = abs(float(_az1) - float(_az0)) if _has_exp_az else 0.0
+                            _el_d = abs(float(_el1) - float(_el0)) if _has_exp_el else 0.0
+                            _fv_d = abs(float(_fv1) - float(_fv0)) if _has_exp_fv else 0.0
+                            _mag = _az_d + _el_d + 2.0 * _fv_d
+                            if str(_cp.get("move") or "") in ("whip", "snap_zoom", "crane"):
+                                _mag += 24.0
+                        else:
+                            _mag = _preset_mag.get(_sh_n, 0.0)
+                        _best_mag = max(_best_mag, _mag)
+                    if len(_parts) >= 2:
+                        _best_mag += 18.0
+                    _mags.append(_best_mag)
+                    if _best_mag < 28.0:
+                        _timid_cnt += 1
+                if _checked_cam >= 10:
+                    _ms = sorted(_mags)
+                    _med_mag = _ms[len(_ms) // 2]
+                    if _med_mag < 32.0 or (_timid_cnt / _checked_cam) >= 0.60:
+                        fail(
+                            f"LOW_CAMERA_ENERGY: median sweep={_med_mag:.1f} (<32) or {_timid_cnt}/{_checked_cam} timid shots (<28; old flat overrides az=18->6/fov=52->46 score only 24)! "
+                            "FIX: remove flat `azimuthTo`/`fovTo`/`elevation=` overrides so `crane_dive` (112), `birds_eye` (70), `wide` (69), `whip_pan` (62), and `pull_back` (70) run at full energy!"
+                        )
+
+            # NO_ACT_LIGHT_SHIFT: break visual fatigue across >=16 shots with sky/grade/time contrast
+            if len(ordered_shots) >= 16:
+                _sky_set: set[str] = set()
+                _has_grade = False
+                _set_sky_map: dict[str, str] = {}
+                _sdir_rg = proj / "sets"
+                if _sdir_rg.is_dir():
+                    for _vf_rg in _sdir_rg.glob("*.voxel.json"):
+                        try:
+                            _vd_rg = json.loads(_vf_rg.read_text(encoding="utf-8"))
+                            _sv = _vd_rg.get("sky")
+                            _preset = (_sv.get("preset") if isinstance(_sv, dict) else _sv) or ""
+                            _set_sky_map[_vf_rg.stem.replace(".voxel", "")] = str(_preset).lower()
+                        except Exception:
+                            pass
+                for _, _lsp in ordered_shots:
+                    if not isinstance(_lsp, dict):
+                        continue
+                    _lsn = str(_lsp.get("set") or "")
+                    _lsky = _set_sky_map.get(_lsn, "")
+                    if not _lsky:
+                        if "night" in _lsn:
+                            _lsky = "night"
+                        elif any(k in _lsn for k in ("dusk", "dawn", "sunset", "sunrise")):
+                            _lsky = "sunset"
+                        elif _lsn:
+                            _lsky = "day"
+                    if _lsky:
+                        _sky_set.add(_lsky)
+                    _lraw = _lsp.get("raw") if isinstance(_lsp.get("raw"), dict) else {}
+                    if any(bool(_lraw.get(k)) for k in ("flashback", "dream", "storm", "cycle", "veil", "raidSky")):
+                        _has_grade = True
+                if len(_sky_set) < 2 and not _has_grade:
+                    fail(
+                        f"NO_ACT_LIGHT_SHIFT: all {len(ordered_shots)} shots stay in one flat lighting preset ({sorted(_sky_set)}) with zero grade/time shifts! "
+                        "FIX: switch sky preset for act contrast (day -> night/sunset) OR add `flashback_grade()` / `storm` / `dream` for a visual chapter break."
+                    )
+
+                # MISSING_CAUSAL_PIVOTS: prevent flat "and then... and then..." scripts on >=16-cue shorts
+                _piv_re = re.compile(r"\b(?:so|but|because|until|except|instead|then|suddenly|still|yet|though|unless|that'?s why)\b", re.I)
+                _piv_hits = sum(1 for t in cue_map.values() if _piv_re.search(str(t)))
+                if len(cue_map) >= 16 and _piv_hits < 4:
+                    fail(
+                        f"MISSING_CAUSAL_PIVOTS: only {_piv_hits}/{len(cue_map)} cues pivot causally (SO/BUT/BECAUSE/UNTIL/THEN/INSTEAD)! "
+                        "FIX: rewrite flat events into causal turns like the 75k competitor (claim -> SO offer -> BUT half harvest -> THEN plague -> SO reversal)."
+                    )
+
+                # NO_DIALOGUE_INTERRUPT: WARN when >=16 shots lack snappy quoted punchlines (keeps quiet visual films like InThisTownExceptMe legal!)
+                _quotes = [t for t in cue_map.values() if re.search(r"[\"“][^\"”]{2,48}[\"”]", str(t))]
+                if len(_quotes) == 0:
+                    warn(
+                        f"NO_DIALOGUE_INTERRUPT: {len(ordered_shots)}-shot script has zero quoted character interrupts! "
+                        "Competitor 75k hit uses 3 snappy 2-5 word quotes (e.g. \"Three days? For free?\", \"Pay me or I'm leaving.\") paired with `quote_punch`."
+                    )
+                elif len(_quotes) < 2:
+                    warn(
+                        f"NO_DIALOGUE_INTERRUPT: only 1 quoted interrupt in {len(ordered_shots)} shots — competitor 75k hit uses 3 snappy 2-5 word quotes to spike retention."
+                    )
+
+                # NO_WHIP_OR_TRANSITION_VARIETY: nudge >=16-shot films to include dynamic whip/crane_dive/pull_back transitions
+                _has_dyn_tr = False
+                for _, _tsp in ordered_shots:
+                    if not isinstance(_tsp, dict):
+                        continue
+                    _traw = _tsp.get("raw") if isinstance(_tsp.get("raw"), dict) else {}
+                    if _traw.get("whip"):
+                        _has_dyn_tr = True
+                        break
+                    _tcam = _tsp.get("cam") or {}
+                    for _tp in ([_tcam, *(_tcam.get("shots") if isinstance(_tcam.get("shots"), list) else [])]):
+                        if isinstance(_tp, dict) and (str(_tp.get("shot") or "") in ("whip_pan", "crane_dive", "pull_back") or _tp.get("move") == "whip" or _tp.get("blur")):
+                            _has_dyn_tr = True
+                            break
+                    if _has_dyn_tr:
+                        break
+                if not _has_dyn_tr:
+                    warn(
+                        f"NO_WHIP_OR_TRANSITION_VARIETY: {len(ordered_shots)}-shot film has zero whip_pan/crane_dive/pull_back/raw.whip transitions! "
+                        "Add 1-2 dynamic transitions on major act or zone flips to break flat jump cuts."
+                    )
+
+                # CONCRETE_NUMBERS_MISSING: nudge specific quantities/stakes like 75k competitor ("day one", "half", "3 days", "1351")
+                _num_re = re.compile(r"\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|half|twice|double|first|second|every|only)\b", re.I)
+                if len(cue_map) >= 16 and not any(_num_re.search(str(t)) for t in cue_map.values()):
+                    warn(
+                        "CONCRETE_NUMBERS_MISSING: narration has zero specific numbers or stakes (e.g. 'day one', 'half', 'three days', '1351')! "
+                        "Add crisp numbers to boost curiosity and instant comprehension."
+                    )
+
+            # HOOK_NO_SUBSHOT_SPLIT: warn if Shot 01 holds >2.1s on a single camera angle
+            if len(ordered_shots) >= 12:
+                _s0_id, _s0_sp = ordered_shots[0]
+                _s0_cam = (_s0_sp.get("cam") or {}) if isinstance(_s0_sp, dict) else {}
+                _s0_parts = _s0_cam.get("shots") if isinstance(_s0_cam.get("shots"), list) else []
+                _s0_dur = 0.0
+                sh_p_hk = proj / "anim" / "shots.json"
+                if sh_p_hk.is_file():
+                    try:
+                        _sh_hk = json.loads(sh_p_hk.read_text(encoding="utf-8"))
+                        _fps_hk = float(_sh_hk.get("fps") or 30.0)
+                        for _si_hk in (_sh_hk.get("shots") or []):
+                            if str(_si_hk.get("id")) == str(_s0_id):
+                                _s0_dur = max(0, int(_si_hk.get("b", 0)) - int(_si_hk.get("a", 0)) + 1) / max(1.0, _fps_hk)
+                                break
+                    except Exception:
+                        pass
+                if _s0_dur > 2.1 and len(_s0_parts) < 2:
+                    warn(
+                        f"HOOK_NO_SUBSHOT_SPLIT: Shot {_s0_id} holds one angle for {_s0_dur:.2f}s (>2.1s)! "
+                        "Split the opening with `hook_punch_cut()` or 2 `sub_shots` (action paradox + reveal punch) for 75%+ stayed-to-watch."
+                    )
+
+            # Topic-specific benchmark warnings (Explainer & ServerLore video audits!)
+            _topic_rg = str((_read_json(proj / "anim" / "project.json") or {}).get("topic") or "").lower()
+            if _topic_rg == "explainer" and len(ordered_shots) >= 12:
+                _has_board = any(
+                    bool(((sp.get("raw") or {}).get("texts")) or ((sp.get("raw") or {}).get("blockProps")))
+                    for _, sp in ordered_shots if isinstance(sp, dict)
+                )
+                _num_exp = any(re.search(r"\b(?:\d+|one|two|three|half|double|twice|ten|hundred|thousand)\b", str(t), re.I) for t in cue_map.values())
+                if not (_has_board and _num_exp):
+                    warn(
+                        "EXPLAINER_MISSING_NUMBERS_OR_BOARDS: explainer episode lacks giant price/concept boards (`make_giant_billboard()`) or evolving numbers! "
+                        "See topics/explainer/ANALYSIS-BENCHMARK-INFLATION.md (emerald rain + evolving 10->20 boards + command toast)."
+                    )
+            elif _topic_rg == "server-lore" and len(ordered_shots) >= 12:
+                _has_diegetic = any(
+                    bool(((sp.get("raw") or {}).get("chatHud")) or ((sp.get("raw") or {}).get("texts")) or ((sp.get("raw") or {}).get("worldMarks")))
+                    for _, sp in ordered_shots if isinstance(sp, dict)
+                )
+                if not _has_diegetic:
+                    warn(
+                        "SERVER_LORE_MISSING_CHAT_OR_SIGN: server-lore episode has zero `raw.chatHud`, signs, or overhead `chat_bubble()` tags! "
+                        "See topics/server-lore/ANALYSIS-BENCHMARKS.md (bright shader day LUMA 123-127 + diegetic chat/sign storytelling)."
                     )
 
             _n_ord = len(ordered_shots)

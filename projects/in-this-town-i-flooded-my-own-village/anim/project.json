@@ -17,6 +17,13 @@
   },
   "direction": {
     "shader": "server-shaders",
-    "captions": "autocolor"
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.6,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat",
+      "autoColor": true
+    }
   }
 }

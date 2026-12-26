@@ -204,7 +204,7 @@ def sheet(slug, base, only=None, P="1", per=6, W=180, H=320):
                     continue
                 img.paste(Image.open(p).convert("RGB").resize((W, H)), (x, y + 14))
                 d.rectangle([x + 0.04 * W, y + 14 + 0.08 * H, x + 0.84 * W, y + 14 + 0.75 * H], outline=(255, 0, 255))
-                d.line([x, y + 14 + 0.715 * H, x + W, y + 14 + 0.715 * H], fill=(0, 200, 255))
+                d.line([x, y + 14 + 0.60 * H, x + W, y + 14 + 0.60 * H], fill=(0, 200, 255))
         f = out / f"sheet_p{P}_{grp[0]}-{grp[-1]}.png"
         img.save(f)
         print(f)

@@ -13,7 +13,7 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
  * Rendered as a crisp 2D overlay OUTSIDE <ThreeCanvas> so PostFX (Bloom / N8AO / DOF / grade)
  * NEVER blurs or smears the subtitles.
  * Supports three channel-distinct styles:
- *   - "mc-pixel"   (InThisTown): 5x7 blocky Minecraft bit-font, all-caps white + crisp border (y ~ 0.715)
+ *   - "mc-pixel"   (InThisTown): 5x7 blocky Minecraft bit-font, all-caps white + crisp border (y ~ 0.60 foveal focus)
  *   - "clean-sans" (Explainer):  modern rounded sans-serif matching natural case + soft halo (y ~ 0.60)
  *   - "smp-pixel"  (ServerLore): compact all-caps pixel bitmap w/ solid drop shadow (y ~ 0.58)
  */
@@ -106,7 +106,7 @@ export const Captions: React.FC<CaptionSettings> = ({
   const baseW = Math.min(width, height);
   const t = frame / fps;
   const resolvedCase = letterCase ?? (style === "clean-sans" ? "keep" : "upper");
-  const resolvedY = y ?? (style === "clean-sans" ? 0.59 : style === "smp-pixel" ? 0.575 : 0.715);
+  const resolvedY = y ?? (style === "clean-sans" ? 0.59 : style === "smp-pixel" ? 0.575 : 0.60);
   const resolvedSize = size ?? (style === "smp-pixel" ? 0.88 : style === "clean-sans" ? 1.0 : 1.05);
 
   const colorLookup = useMemo(() => {

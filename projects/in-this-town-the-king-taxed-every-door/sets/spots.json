@@ -1,0 +1,70 @@
+{
+  "castle-plaza-day": {
+    "throne_top": [
+      0.0,
+      4.0,
+      -4.0
+    ],
+    "plaza_center": [
+      0.0,
+      0.0,
+      2.5
+    ],
+    "castle_gate": [
+      0.0,
+      0.0,
+      -11.0
+    ],
+    "billboard_at": [
+      0.0,
+      5.2,
+      -10.0
+    ]
+  },
+  "hero-lane-day": {
+    "door_front": [
+      0.0,
+      0.0,
+      0.6
+    ],
+    "lane_center": [
+      0.0,
+      0.0,
+      3.5
+    ],
+    "neighbor_front": [
+      8.0,
+      0.0,
+      0.6
+    ]
+  },
+  "hero-lane-night": {
+    "door_front": [
+      0.0,
+      0.0,
+      0.6
+    ],
+    "lane_center": [
+      0.0,
+      0.0,
+      3.5
+    ],
+    "neighbor_front": [
+      8.0,
+      0.0,
+      0.6
+    ]
+  },
+  "castle-siege-night": {
+    "castle_gate": [
+      0.0,
+      0.0,
+      -9.0
+    ],
+    "siege_center": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}

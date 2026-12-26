@@ -326,14 +326,28 @@
         border: 1px dashed orange;
       }
       #filmFX #caption {
-        top: auto;
-        bottom: 17%;
+        top: 56%;
+        bottom: auto;
+        transform: translateY(-50%);
         text-align: center;
-        text-shadow: 1px 2px 3px black;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        padding: 0 8%;
+        color: #ffffff;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-size: 36px;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+        line-height: 1.05;
+        padding: 0 6%;
+        text-shadow:
+          -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
+          0 4px 10px rgba(0, 0, 0, 0.85);
+        pointer-events: none;
+      }
+      #filmFX #caption mark {
+        background: none;
+        color: #ffd84d;
+        text-shadow:
+          -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
+          0 4px 10px rgba(0, 0, 0, 0.85);
       }
       #axis {
         right: 12px;
@@ -1718,6 +1732,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             fires: resolveFX(r.fires),
             sunDisc: r.sunDisc && typeof r.sunDisc === 'object' ? { ...r.sunDisc } : null,
             cycle: Array.isArray(r.cycle) ? (r.cycle.length ? resolvePairs(r.cycle) : null) : (typeof r.cycle === 'number' && Number.isFinite(r.cycle) ? [[0, r.cycle]] : null),
+            whip: resolveFX(r.whip),
+            flashback: Array.isArray(r.flashback) ? resolvePairs(r.flashback) : [],
             pov: resolveFX(r.pov),
             chatHud: r.chatHud || null,
             endToast: r.endToast || null,
@@ -1742,7 +1758,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             props,
             cam,
             gen,
-            cam,
             camMeta: q.cam && typeof q.cam === 'object' ? q.cam : null,
             allowRear: Array.isArray(r.tags) && r.tags.some((t) => String(t).startsWith('allow_rear')),
             subject: meta.subject || r.subject,
@@ -3726,8 +3741,32 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             lf0 = hit.p0;
             lf1 = hit.p1;
           }
-          const u = clamp((f - lf0) / Math.max(1, lf1 - lf0), 0, 1);
+          const uRaw = clamp((f - lf0) / Math.max(1, lf1 - lf0), 0, 1);
           const activeType = active.shot || s.type || 'medium';
+          const CAM_PRESETS = {
+            establishing:     { az0: -28, az1: -2,  el0: 16,  el1: 6,   fov0: 54, fov1: 46, ease: 'linear' },
+            wide:             { az0: -24, az1: 22,  el0: 12,  el1: 5,   fov0: 52, fov1: 44, ease: 'linear' },
+            three_quarter:    { az0: -28, az1: -6,  el0: 6,   el1: 2,   fov0: 46, fov1: 39, ease: 'cubicOut' },
+            medium:           { az0: -20, az1: 20,  el0: 5,   el1: 2,   fov0: 46, fov1: 39, ease: 'linear' },
+            closeup:          { az0: -18, az1: 14,  el0: 3,   el1: -1,  fov0: 44, fov1: 37, ease: 'cubicOut' },
+            face_closeup:     { az0: 16,  az1: -12, el0: 3,   el1: -1,  fov0: 44, fov1: 37, ease: 'cubicOut' },
+            reaction_closeup: { az0: -16, az1: 10,  el0: 3,   el1: -1,  fov0: 42, fov1: 36, ease: 'cubicOut' },
+            quote_punch:      { az0: 28,  az1: 10,  el0: 8,   el1: 5,   fov0: 45, fov1: 37, ease: 'expoOut' },
+            two_shot:         { az0: -24, az1: 22,  el0: 6,   el1: 3,   fov0: 48, fov1: 41, ease: 'linear' },
+            hero:             { az0: 24,  az1: 4,   el0: -2,  el1: -9,  fov0: 44, fov1: 37, ease: 'linear' },
+            low_angle:        { az0: -24, az1: -4,  el0: -4,  el1: -11, fov0: 44, fov1: 37, ease: 'linear' },
+            sky_jump:         { az0: -20, az1: 16,  el0: -14, el1: -6,  fov0: 50, fov1: 42, ease: 'linear' },
+            high_angle:       { az0: -26, az1: 18,  el0: 34,  el1: 18,  fov0: 52, fov1: 44, ease: 'linear' },
+            overhead:         { az0: -14, az1: 18,  el0: 58,  el1: 44,  fov0: 54, fov1: 48, ease: 'linear' },
+            birds_eye:        { az0: -18, az1: 18,  el0: 70,  el1: 50,  fov0: 52, fov1: 45, ease: 'linear' },
+            crane_dive:       { az0: -22, az1: 18,  el0: 64,  el1: 12,  fov0: 54, fov1: 44, ease: 'cubicOut' },
+            whip_pan:         { az0: 18,  az1: 72,  el0: 4,   el1: 4,   fov0: 48, fov1: 44, ease: 'expoIn' },
+            macro_spectacle:  { az0: -28, az1: 22,  el0: 28,  el1: 10,  fov0: 58, fov1: 46, ease: 'linear' },
+            pull_back:        { az0: 18,  az1: -18, el0: 4,   el1: 14,  fov0: 40, fov1: 52, ease: 'cubicOut' },
+          };
+          const pr = CAM_PRESETS[activeType] || {};
+          const mvEase = active.ease || (active.move === 'whip' ? 'expoIn' : active.move === 'snap_zoom' ? 'expoOut' : pr.ease) || 'linear';
+          const u = (ease[mvEase] || ease.linear)(uRaw);
           const rs = _resolveGenSubject(s, states, active.subject ?? meta.subject ?? s.subject);
           if (!rs) {
             let c = s.env.build.center;
@@ -3745,28 +3784,28 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           const sizeDist = {
             wide: 2.8, establishing: 3.1, macro_wide: 3.2,
             medium: 1.9, two_shot: 2.15, three_quarter: 1.85,
-            hero: 1.85, low_angle: 1.78, high_angle: 2.05,
+            hero: 1.85, low_angle: 1.78, high_angle: 2.05, overhead: 2.6, birds_eye: 3.2, crane_dive: 3.0, sky_jump: 2.1, quote_punch: 1.55,
             closeup: 1.25, face_closeup: 1.12, reaction_closeup: 1.18,
             prop_closeup: 1.15, ecu_eye: 0.78, over_shoulder: 1.8, follow_rear: 2.0,
           };
           const defEl = {
-            wide: 10, establishing: 12, high_angle: 24, low_angle: -3, hero: 2,
+            wide: 10, establishing: 14, high_angle: 30, overhead: 56, birds_eye: 68, crane_dive: 62, low_angle: -5, hero: -2, sky_jump: -12,
             prop_closeup: 14, face_closeup: 2, reaction_closeup: 2,
           };
           const defFov = { wide: 52, establishing: 54, face_closeup: 40, prop_closeup: 40, ecu_eye: 36 };
           const hasAz = Number.isFinite(active.azimuth);
-          let az0 = hasAz ? Number(active.azimuth) : (activeType === 'three_quarter' ? -16 : activeType === 'low_angle' ? 14 : 0);
-          let az1 = Number.isFinite(active.azimuthTo) ? Number(active.azimuthTo) : az0 + (az0 <= 0 ? 10 : -10);
+          let az0 = hasAz ? Number(active.azimuth) : (pr.az0 ?? (activeType === 'three_quarter' ? -28 : activeType === 'low_angle' ? -24 : 0));
+          let az1 = Number.isFinite(active.azimuthTo) ? Number(active.azimuthTo) : (pr.az1 ?? (az0 + (az0 <= 0 ? 18 : -18)));
           // Prevent back-of-head angles on single actors unless tagged allow_rear
           const isSingle = typeof (active.subject ?? s.subject) === 'string' && !String(active.subject ?? s.subject).startsWith('two:') && !String(active.subject ?? s.subject).startsWith('group:');
           if (isSingle && !s.allowRear && activeType !== 'follow_rear') {
             if (Math.abs(az0) > 72) az0 = Math.sign(az0) * 42;
             if (Math.abs(az1) > 72) az1 = Math.sign(az1) * 32;
           }
-          const el0 = Number.isFinite(active.elevation) ? Number(active.elevation) : (defEl[activeType] ?? 6);
-          const el1 = Number.isFinite(active.elevationTo) ? Number(active.elevationTo) : el0;
-          const fov0 = Number.isFinite(active.fov) ? Number(active.fov) : (defFov[activeType] ?? 46);
-          const fov1 = Number.isFinite(active.fovTo) ? Number(active.fovTo) : Math.max(34, fov0 - 4.0);
+          const el0 = Number.isFinite(active.elevation) ? Number(active.elevation) : (pr.el0 ?? defEl[activeType] ?? 6);
+          const el1 = Number.isFinite(active.elevationTo) ? Number(active.elevationTo) : (pr.el1 ?? el0);
+          const fov0 = Number.isFinite(active.fov) ? Number(active.fov) : (pr.fov0 ?? defFov[activeType] ?? 46);
+          const fov1 = Number.isFinite(active.fovTo) ? Number(active.fovTo) : (pr.fov1 ?? Math.max(34, fov0 - 6.0));
           const az = az0 + (az1 - az0) * u;
           const el = el0 + (el1 - el0) * u;
           const fov = fov0 + (fov1 - fov0) * u;
@@ -5886,16 +5925,43 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         show('arm', isPov && flags['POV arm']);
         show('safe', flags.Safe);
         show('thirds', flags.Thirds);
+        // Competitor-parity whip-pan blur & flashback sepia grade on the 3D canvas!
+        let whipPx = 0;
+        for (const wp of s.fx?.whip || []) {
+          const durW = Math.max(1, s.b - s.a);
+          const wfRaw = wp.f ?? 0;
+          const wf = typeof wfRaw === 'number' ? wfRaw : wfRaw === 'mid' ? durW * 0.5 : wfRaw === 'end' ? durW - 8 : Number(wfRaw) || 0;
+          const wl = Math.max(4, Number(wp.len ?? 8));
+          if (L >= wf && L <= wf + wl) {
+            const wt = (L - wf) / wl;
+            whipPx = Math.max(whipPx, Math.sin(wt * Math.PI) * 14 * Number(wp.amt ?? 1));
+          }
+        }
+        const fbAmt = s.fx?.flashback?.length ? clamp(fx(s.fx.flashback, ft), 0, 1) : 0;
+        if (R?.domElement) {
+          const filts = [];
+          if (whipPx > 0.3) filts.push(`blur(${whipPx.toFixed(1)}px)`);
+          if (fbAmt > 0.01) filts.push(`sepia(${(0.68 * fbAmt).toFixed(2)}) saturate(${(1 - 0.35 * fbAmt).toFixed(2)}) contrast(${(1 + 0.08 * fbAmt).toFixed(2)})`);
+          R.domElement.style.filter = filts.length ? filts.join(' ') : 'none';
+          R.domElement.style.transform = whipPx > 0.3 ? `scale(${(1 + whipPx * 0.008).toFixed(3)})` : 'none';
+        }
         let time = F / P.fps - prefs.offset / 1000,
           idx = P.words.findIndex((w) => w.a <= time && w.b > time);
-        $('caption').innerHTML = !flags.Captions
-          ? ''
-          : idx < 0
-            ? esc(s.caption)
-            : P.words
-                .slice(Math.max(0, idx - 2), idx + 3)
-                .map((w) => (w === P.words[idx] ? `<mark>${esc(w.text)}</mark>` : esc(w.text)))
-                .join(' ');
+        // 1-word bold center kinetic caption (matches competitor foveal eye-lock; falls back to paced shot words when no words.json!)
+        let capHtml = '';
+        if (flags.Captions) {
+          if (idx >= 0) {
+            capHtml = `<mark>${esc(P.words[idx].text)}</mark>`;
+          } else if (s.caption) {
+            const wList = String(s.caption).trim().split(/\s+/).filter(Boolean);
+            if (wList.length) {
+              const durL = Math.max(1, s.b - s.a);
+              const wi = Math.min(wList.length - 1, Math.floor((clamp(L, 0, durL - 1) / durL) * wList.length));
+              capHtml = esc(wList[wi]);
+            }
+          }
+        }
+        $('caption').innerHTML = capHtml;
         txt('tc', tc(F));
         txt('local', `Shot ${s.id}   ·   Local ${L}`);
         if (document.activeElement !== $('frame')) $('frame').value = F;
