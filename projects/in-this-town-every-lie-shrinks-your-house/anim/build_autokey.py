@@ -113,7 +113,7 @@ def main() -> None:
         azimuth=24, azimuth_to=-20, elevation=42, elevation_to=16, fov=56, fov_to=44,
         figs={
             "vex": {"at": "prev", "look": "tessa"},
-            "tessa": walk_path([[-0.4, 0.0, 4.6], [-0.8, 0.0, 3.8]], start=0, speed=0.04, look="vex"),
+            "tessa": {"at": [-0.6, 0.0, 4.2], "facing": 60.0, "look": "vex"},
         },
         acts={"vex": [{"kind": "shrug", "f": 8, "len": 26}]},
         props=[hold_item("vex", "emerald")],
@@ -182,7 +182,7 @@ def main() -> None:
         azimuth=28, azimuth_to=-14, elevation=2, elevation_to=12, fov=50, fov_to=40,
         figs={
             "golem": walk_path([[4.4, 0.0, 2.2], [1.2, 0.0, 1.8]], start=0, speed=0.055, look="vex"),
-            "vex": {"at": "prev", "look": "golem"},
+            "vex": {"at": "prev", "facing": 90.0},
         },
         acts={"vex": [{"kind": "wave", "f": 16, "len": 26}]},
         props=[hold_item("vex", "emerald")])
@@ -221,11 +221,12 @@ def main() -> None:
             sub_shot("two_shot", "two:nico,vex", 28, "end", azimuth=16, azimuth_to=-14, elevation=10, fov=46, fov_to=39),
         ],
         figs={
-            "nico": walk_path([[-3.2, 0.0, 4.2], [-1.6, 0.0, 2.4]], start=0, speed=0.06, look="vex"),
-            "vex": walk_path([[2.6, 0.0, 4.0], [0.8, 0.0, 1.8]], start=0, speed=0.06, look="nico"),
+            "nico": {"at": [-2.0, 0.0, 3.2], "facing": 20.0, "look": "vex"},
+            "vex": {"at": [1.6, 0.0, 2.8], "facing": 80.0, "look": "nico"},
             "tessa": {"at": [-3.8, 0.0, 2.6], "facing": 30.0, "look": "vex"},
             "butcher": {"at": [3.8, 0.0, 2.6], "facing": -30.0, "look": "vex"},
         },
+        acts={"nico": [{"kind": "point", "f": 8, "len": 24}], "vex": [{"kind": "headDrop", "f": 10, "len": 26}]},
         raw={"whip": [{"f": 0, "dir": 1, "dur": 7}]})
 
     add("14", "pull_back", 56, set_name="truth-court-day", subject="two:nico,vex",
@@ -234,8 +235,8 @@ def main() -> None:
             sub_shot("pull_back", "two:nico,vex", 28, "end", azimuth=14, azimuth_to=-18, elevation=18, elevation_to=30, fov=44, fov_to=56),
         ],
         figs={
-            "nico": walk_path([[-1.6, 0.0, 2.4], [-1.0, 0.0, 2.0]], start=0, speed=0.03, look="vex"),
-            "vex": {"at": "prev", "look": "nico"},
+            "nico": {"at": [-2.0, 0.0, 3.2], "facing": -30.0, "look": "vex"},
+            "vex": {"at": "prev", "facing": 60.0, "look": "nico"},
         },
         acts={"nico": [{"kind": "swing", "f": 10, "len": 14}, {"kind": "point", "f": 24, "len": 26}]},
         props=[hold_item("nico", "book")],
@@ -247,9 +248,12 @@ def main() -> None:
         acts={"vex": [{"kind": "shrug", "f": 10, "len": 26}]},
         props=[hold_item("nico", "book")])
 
-    add("16", "closeup", 58, set_name="truth-court-day", subject="vex",
-        azimuth=-20, azimuth_to=14, elevation=8, elevation_to=2, fov=40, fov_to=34,
-        figs={"vex": walk_path([[0.8, 0.0, 1.8], [0.4, 0.0, 2.2]], start=0, speed=0.025, look="nico")},
+    add("16", "over_shoulder", 58, set_name="truth-court-day", subject="two:vex,nico",
+        azimuth=-20, azimuth_to=14, elevation=8, elevation_to=2, fov=46, fov_to=38,
+        figs={
+            "vex": {"at": [0.8, 0.0, 2.2], "facing": 70.0, "look": "nico"},
+            "nico": {"at": [-2.0, 0.0, 3.2], "facing": -30.0, "look": "vex"},
+        },
         acts={"vex": [{"kind": "headDrop", "f": 18, "len": 32}]})
 
     add("17", "quote_punch", 52, set_name="truth-court-day", subject="vex",
@@ -294,9 +298,11 @@ def main() -> None:
         raw={"flashback": flashback_grade(0, 56, 0.85)})
 
     add("22", "two_shot", 52, set_name="mayor-plaza-manor", subject="two:vex,nico",
-        azimuth=22, azimuth_to=-18, elevation=12, elevation_to=22, fov=48, fov_to=41,
+        azimuth=70, azimuth_to=-18, elevation=16, elevation_to=22, fov=48, fov_to=41,
         figs={
             "nico": walk_path([[-2.2, 0.0, 3.4], [-1.6, 0.0, 3.2]], start=0, speed=0.03, look="vex"),
+            "vex": {"at": [1.8, 0.0, 1.2], "facing": 65.0, "look": "nico"},
+            "tessa": walk_path([[-0.4, 0.0, 4.6], [-1.4, 0.0, 5.0]], start=0, speed=0.04, look="vex"),
         },
         acts={"nico": [{"kind": "nod", "f": 12, "len": 24}]},
         props=[hold_item("vex", "emerald")],
@@ -304,17 +310,17 @@ def main() -> None:
 
     add("23", "sky_jump", 48, set_name="mayor-plaza-manor", subject="two:vex,tessa",
         azimuth=-24, azimuth_to=20, elevation=10, elevation_to=40, fov=44, fov_to=56,
-        figs={"tessa": walk_path([[-0.4, 0.0, 4.6], [0.2, 0.0, 4.2]], start=0, speed=0.04, look="vex")},
+        figs={"tessa": walk_path([[-1.4, 0.0, 5.0], [-0.4, 0.0, 4.6]], start=0, speed=0.04, look="vex")},
         acts={"tessa": [{"kind": "thumbsUp", "f": 10, "len": 28}]},
         raw={"blockProps": bp0, "texts": tx0})
 
     add("24", "birds_eye", 46, set_name="truth-court-day", cut=False, subject="two:tessa,butcher",
         azimuth=24, azimuth_to=-18, elevation=36, elevation_to=14, fov=54, fov_to=44,
         figs={
-            "vex": {"at": [1.8, 0.0, 1.6], "facing": -20.0, "look": "nico"},
+            "vex": {"at": [1.8, 0.0, 1.6], "facing": 20.0, "look": "nico"},
             "nico": {"at": [-1.6, 0.0, 3.2], "facing": 40.0, "look": "vex"},
             "tessa": {"at": [0.2, 0.0, 4.2], "facing": 15.0, "look": "vex"},
-            "butcher": {"at": [3.6, 0.0, 3.0], "facing": -60.0, "look": "vex"},
+            "butcher": {"at": [3.6, 0.0, 3.0], "facing": 80.0, "look": "vex"},
         },
         acts={"tessa": [{"kind": "wave", "f": 6, "len": 28}], "butcher": [{"kind": "thumbsUp", "f": 10, "len": 26}]})
 
@@ -334,7 +340,7 @@ def main() -> None:
             sub_shot("pull_back", "two:vex,nico", 32, "end", azimuth=-16, azimuth_to=12, elevation=12, elevation_to=26, fov=44, fov_to=56),
         ],
         figs={
-            "vex": run_path([[1.2, 0.0, 2.2], [1.6, 0.0, 1.6]], start=0, speed=0.03, look="nico"),
+            "vex": {"at": [1.4, 0.0, 2.0], "facing": -80.0, "look": "nico"},
             "nico": {"at": "prev", "look": "vex"},
         },
         acts={"vex": [{"kind": "wave", "f": 26, "len": 28}], "nico": [{"kind": "thumbsUp", "f": 28, "len": 28}]},
