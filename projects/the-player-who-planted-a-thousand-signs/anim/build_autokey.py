@@ -205,7 +205,7 @@ def main() -> None:
     add("13", "birds_eye", 48, set_name="crater-night", subject="two:leo,mina",
         azimuth=-22, azimuth_to=18, elevation=38, elevation_to=16, fov=56, fov_to=44,
         figs={
-            "leo": walk_path([[-1.0, 0.0, 2.8], [-0.4, 0.0, 2.4]], start=0, speed=0.04, look="mina"),
+            "leo": walk_path([[-1.0, 0.0, 2.8], [-0.3, 0.0, 2.55]], start=0, speed=0.04, look="mina"),
             "mina": {"at": [-4.0, 0.0, 3.4], "facing": -127.0, "look": "leo"},
         },
         acts={"leo": [{"kind": "headDrop", "f": 12, "len": 26}]})
@@ -265,12 +265,12 @@ def main() -> None:
 
     add("20", "birds_eye", 46, set_name="pier-day", subject="two:owner,mina",
         azimuth=-22, azimuth_to=18, elevation=38, elevation_to=16, fov=56, fov_to=44,
-        figs={"mina": walk_path([[1.8, 0.0, 2.8], [1.2, 0.0, 2.0]], start=0, speed=0.04, look="owner")},
+        figs={"mina": walk_path([[1.8, 0.0, 2.8], [1.0, 0.0, 2.0]], start=0, speed=0.04, look="owner")},
         acts={"owner": [{"kind": "wave", "f": 8, "len": 26}]})
 
     add("21", "two_shot", 50, set_name="pier-day", subject="two:mina,owner",
         azimuth=20, azimuth_to=-16, elevation=10, elevation_to=18, fov=50, fov_to=42,
-        figs={"mina": walk_path([[1.2, 0.0, 2.0], [0.4, 0.0, 1.4]], start=0, speed=0.04, look="owner")},
+        figs={"mina": walk_path([[1.2, 0.0, 2.0], [0.3, 0.0, 2.16]], start=0, speed=0.04, look="owner")},
         acts={"mina": [{"kind": "swing", "f": 10, "len": 16}]},
         props=[hold_item("mina", "quartz_block")])
 
@@ -302,7 +302,7 @@ def main() -> None:
     add("25", "closeup", 48, set_name="spawn-meadow-day", cut=True, subject="two:leo,mina",
         azimuth=-20, azimuth_to=16, elevation=8, elevation_to=2, fov=42, fov_to=34,
         figs={
-            "leo": walk_path([[-2.0, 0.0, 2.4], [-1.2, 0.0, 2.2]], start=0, speed=0.04, look="mina"),
+            "leo": walk_path([[-2.0, 0.0, 2.4], [-1.1, 0.0, 2.4]], start=0, speed=0.04, look="mina"),
             "mina": {"at": [1.4, 0.0, 2.4], "facing": 140.0, "look": "leo"},
             "owner": {"at": [3.0, 0.0, 2.8], "facing": 140.0, "look": "leo"},
         },
