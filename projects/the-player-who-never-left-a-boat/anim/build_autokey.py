@@ -237,7 +237,7 @@ def main() -> None:
     add("20", "birds_eye", 66, set_name="lantern-harbor-day", subject="two:owner,dana",
         azimuth=-22, azimuth_to=18, elevation=38, elevation_to=16, fov=56, fov_to=44,
         figs={
-            "dana": walk_path([[-3.2, 0.0, 3.0], [-2.6, 0.0, 2.6]], start=0, speed=0.04, look="sam"),
+            "dana": {"at": [-2.8, 0.0, 2.8], "facing": 20.0, "look": "sam"},
             "owner": {"at": [1.0, 0.0, 2.0], "facing": 120.0, "look": "sam"},
         },
         acts={"dana": [{"kind": "thumbsUp", "f": 10, "len": 26}]})
