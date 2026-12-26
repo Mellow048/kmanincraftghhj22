@@ -937,13 +937,36 @@
     "shot": "wide",
     "subject": "two:golem,creeper1",
     "headroom": 0.28,
-    "fov": 52.0,
-    "fovTo": 44.0,
-    "azimuth": 0.0,
-    "azimuthTo": 18.0,
-    "elevation": 8.5,
-    "elevationTo": 13.0,
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "two:golem,creeper1",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 30,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "two:golem,creeper1",
+      "start": 30,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "golem": {
@@ -1037,48 +1060,31 @@
        "item": "poppy"
       }
      ]
-    },
-    "subShots": [
-     {
-      "preset": "wide",
-      "subject": "leo",
-      "f0": 0,
-      "f1": 30,
-      "azimuth": -22,
-      "azimuthTo": 14,
-      "elevation": 14,
-      "elevationTo": 20,
-      "fov": 48,
-      "fovTo": 40
-     },
-     {
-      "preset": "birds_eye",
-      "subject": "leo",
-      "f0": 30,
-      "f1": "end",
-      "azimuth": 22,
-      "azimuthTo": -16,
-      "elevation": 36,
-      "elevationTo": 16,
-      "fov": 42,
-      "fovTo": 36
-     }
-    ]
+    }
    },
    "compose": {
     "see": [
      {
-      "id": "golem"
+      "id": "golem",
+      "f": [
+       0,
+       30
+      ]
      },
      {
-      "id": "creeper1"
+      "id": "creeper1",
+      "f": [
+       0,
+       30
+      ]
      }
     ]
    },
    "frame": [
     "golem",
     "creeper1"
-   ]
+   ],
+   "fit": false
   },
   "06": {
    "set": "town-intact-day",
@@ -1093,7 +1099,36 @@
     "fov": 50,
     "fovTo": 42,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:golem,creeper1",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 27,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "two:golem,creeper1",
+      "start": 27,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "golem": {
@@ -1194,32 +1229,6 @@
     "tags": [
      "exit:golem@0-18",
      "exit:creeper1@0-18"
-    ],
-    "subShots": [
-     {
-      "preset": "two_shot",
-      "subject": "leo",
-      "f0": 0,
-      "f1": 27,
-      "azimuth": -22,
-      "azimuthTo": 14,
-      "elevation": 14,
-      "elevationTo": 20,
-      "fov": 48,
-      "fovTo": 40
-     },
-     {
-      "preset": "low_angle",
-      "subject": "leo",
-      "f0": 27,
-      "f1": "end",
-      "azimuth": 22,
-      "azimuthTo": -16,
-      "elevation": 4,
-      "elevationTo": 16,
-      "fov": 42,
-      "fovTo": 36
-     }
     ]
    },
    "compose": {
@@ -1227,15 +1236,15 @@
      {
       "id": "golem",
       "f": [
-       8,
-       "end"
+       0,
+       27
       ]
      },
      {
       "id": "creeper1",
       "f": [
-       8,
-       "end"
+       0,
+       27
       ]
      }
     ],
@@ -1244,7 +1253,8 @@
    "frame": [
     "golem",
     "creeper1"
-   ]
+   ],
+   "fit": false
   },
   "07": {
    "set": "town-ruins-night",
@@ -1259,7 +1269,37 @@
     "fov": 48.0,
     "fovTo": 44.0,
     "ease": "expoIn",
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "whip_pan",
+      "subject": "creeper1",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 25,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut",
+      "ease": "expoIn"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "creeper1",
+      "start": 25,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "golem": {
@@ -1350,44 +1390,23 @@
       "dir": "h",
       "amt": 1.0
      }
-    ],
-    "subShots": [
-     {
-      "preset": "whip_pan",
-      "subject": "leo",
-      "f0": 0,
-      "f1": 25,
-      "azimuth": -22,
-      "azimuthTo": 14,
-      "elevation": 14,
-      "elevationTo": 20,
-      "fov": 48,
-      "fovTo": 40
-     },
-     {
-      "preset": "birds_eye",
-      "subject": "leo",
-      "f0": 25,
-      "f1": "end",
-      "azimuth": 22,
-      "azimuthTo": -16,
-      "elevation": 36,
-      "elevationTo": 16,
-      "fov": 42,
-      "fovTo": 36
-     }
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "creeper1"
+      "id": "creeper1",
+      "f": [
+       0,
+       25
+      ]
      }
     ]
    },
    "frame": [
     "creeper1"
-   ]
+   ],
+   "fit": false
   },
   "08": {
    "set": "town-ruins-night",
@@ -1768,13 +1787,36 @@
     "shot": "two_shot",
     "subject": "two:mayor,leo",
     "headroom": 0.28,
-    "fov": 46.0,
-    "fovTo": 38.0,
-    "azimuth": 0.0,
-    "azimuthTo": -18.0,
-    "elevation": 8.5,
-    "elevationTo": 12.0,
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:mayor,leo",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 25,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "two:mayor,leo",
+      "start": 25,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "mayor": {
@@ -1900,48 +1942,31 @@
        "item": "water_bucket"
       }
      ]
-    },
-    "subShots": [
-     {
-      "preset": "two_shot",
-      "subject": "leo",
-      "f0": 0,
-      "f1": 25,
-      "azimuth": -22,
-      "azimuthTo": 14,
-      "elevation": 14,
-      "elevationTo": 20,
-      "fov": 48,
-      "fovTo": 40
-     },
-     {
-      "preset": "birds_eye",
-      "subject": "leo",
-      "f0": 25,
-      "f1": "end",
-      "azimuth": 22,
-      "azimuthTo": -16,
-      "elevation": 36,
-      "elevationTo": 16,
-      "fov": 42,
-      "fovTo": 36
-     }
-    ]
+    }
    },
    "compose": {
     "see": [
      {
-      "id": "mayor"
+      "id": "mayor",
+      "f": [
+       0,
+       25
+      ]
      },
      {
-      "id": "leo"
+      "id": "leo",
+      "f": [
+       0,
+       25
+      ]
      }
     ]
    },
    "frame": [
     "mayor",
     "leo"
-   ]
+   ],
+   "fit": false
   },
   "11": {
    "set": "hero-house-day",
@@ -1957,7 +1982,37 @@
     "fovTo": 37.0,
     "ease": "expoOut",
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "subject": "mayor",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 24,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut",
+      "ease": "expoOut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "mayor",
+      "start": 24,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "mayor": {
@@ -2078,32 +2133,6 @@
      "exit:mayor@0-18",
      "exit:leo@0-18",
      "exit:farmer@0-18"
-    ],
-    "subShots": [
-     {
-      "preset": "quote_punch",
-      "subject": "leo",
-      "f0": 0,
-      "f1": 24,
-      "azimuth": -22,
-      "azimuthTo": 14,
-      "elevation": 14,
-      "elevationTo": 20,
-      "fov": 48,
-      "fovTo": 40
-     },
-     {
-      "preset": "low_angle",
-      "subject": "leo",
-      "f0": 24,
-      "f1": "end",
-      "azimuth": 22,
-      "azimuthTo": -16,
-      "elevation": 4,
-      "elevationTo": 16,
-      "fov": 42,
-      "fovTo": 36
-     }
     ]
    },
    "compose": {
@@ -2111,8 +2140,8 @@
      {
       "id": "mayor",
       "f": [
-       8,
-       "end"
+       0,
+       24
       ]
      }
     ],
@@ -2120,7 +2149,8 @@
    },
    "frame": [
     "mayor"
-   ]
+   ],
+   "fit": false
   },
   "12": {
    "set": "town-ruins-night",
@@ -2378,7 +2408,36 @@
     "fov": 50,
     "fovTo": 42,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:golem,creeper1",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 22,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "two:golem,creeper1",
+      "start": 22,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "golem": {
@@ -2538,32 +2597,6 @@
      "exit:creeper1@0-18",
      "exit:creeper2@0-18",
      "exit:creeper3@0-18"
-    ],
-    "subShots": [
-     {
-      "preset": "two_shot",
-      "subject": "leo",
-      "f0": 0,
-      "f1": 22,
-      "azimuth": -22,
-      "azimuthTo": 14,
-      "elevation": 14,
-      "elevationTo": 20,
-      "fov": 48,
-      "fovTo": 40
-     },
-     {
-      "preset": "birds_eye",
-      "subject": "leo",
-      "f0": 22,
-      "f1": "end",
-      "azimuth": 22,
-      "azimuthTo": -16,
-      "elevation": 36,
-      "elevationTo": 16,
-      "fov": 42,
-      "fovTo": 36
-     }
     ]
    },
    "compose": {
@@ -2571,15 +2604,15 @@
      {
       "id": "golem",
       "f": [
-       8,
-       "end"
+       0,
+       22
       ]
      },
      {
       "id": "creeper1",
       "f": [
-       8,
-       "end"
+       0,
+       22
       ]
      }
     ],
@@ -2588,7 +2621,8 @@
    "frame": [
     "golem",
     "creeper1"
-   ]
+   ],
+   "fit": false
   },
   "14": {
    "set": "town-ruins-night",
@@ -3852,7 +3886,37 @@
     "fovTo": 46,
     "ease": "cubicOut",
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "crane_dive",
+      "subject": "two:creeper1,creeper2",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 28,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut",
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "two:creeper1,creeper2",
+      "start": 28,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "creeper1": {
@@ -4074,32 +4138,6 @@
      "exit:farmer@0-18",
      "airborne:creeper1@0-end",
      "airborne:creeper2@0-end"
-    ],
-    "subShots": [
-     {
-      "preset": "crane_dive",
-      "subject": "leo",
-      "f0": 0,
-      "f1": 28,
-      "azimuth": -22,
-      "azimuthTo": 14,
-      "elevation": 14,
-      "elevationTo": 20,
-      "fov": 48,
-      "fovTo": 40
-     },
-     {
-      "preset": "low_angle",
-      "subject": "leo",
-      "f0": 28,
-      "f1": "end",
-      "azimuth": 22,
-      "azimuthTo": -16,
-      "elevation": 4,
-      "elevationTo": 16,
-      "fov": 42,
-      "fovTo": 36
-     }
     ]
    },
    "compose": {
@@ -4107,15 +4145,15 @@
      {
       "id": "creeper1",
       "f": [
-       8,
-       "end"
+       0,
+       28
       ]
      },
      {
       "id": "creeper2",
       "f": [
-       8,
-       "end"
+       0,
+       28
       ]
      }
     ],
@@ -4124,7 +4162,8 @@
    "frame": [
     "creeper1",
     "creeper2"
-   ]
+   ],
+   "fit": false
   },
   "21": {
    "set": "hero-house-night",
@@ -4373,7 +4412,37 @@
     "fov": 45.0,
     "fovTo": 37.0,
     "ease": "expoOut",
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "subject": "mom",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 24,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut",
+      "ease": "expoOut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "mom",
+      "start": 24,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "mom": {
@@ -4458,44 +4527,23 @@
       "scale": 0.85,
       "from": 4
      }
-    ],
-    "subShots": [
-     {
-      "preset": "quote_punch",
-      "subject": "leo",
-      "f0": 0,
-      "f1": 24,
-      "azimuth": -22,
-      "azimuthTo": 14,
-      "elevation": 14,
-      "elevationTo": 20,
-      "fov": 48,
-      "fovTo": 40
-     },
-     {
-      "preset": "birds_eye",
-      "subject": "leo",
-      "f0": 24,
-      "f1": "end",
-      "azimuth": 22,
-      "azimuthTo": -16,
-      "elevation": 36,
-      "elevationTo": 16,
-      "fov": 42,
-      "fovTo": 36
-     }
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "mom"
+      "id": "mom",
+      "f": [
+       0,
+       24
+      ]
      }
     ]
    },
    "frame": [
     "mom"
-   ]
+   ],
+   "fit": false
   },
   "23": {
    "set": "hero-house-night",
@@ -5177,13 +5225,36 @@
     "shot": "face_closeup",
     "subject": "leo",
     "headroom": 0.19,
-    "fov": 46.0,
-    "fovTo": 38.0,
-    "azimuth": 0.0,
-    "azimuthTo": -18.0,
-    "elevation": 8.5,
-    "elevationTo": 12.0,
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "face_closeup",
+      "subject": "leo",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 37,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "leo",
+      "start": 37,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "leo": {
@@ -5366,44 +5437,23 @@
      "exit:mom@0-end",
      "exit:mayor@0-end",
      "exit:farmer@0-end"
-    ],
-    "subShots": [
-     {
-      "preset": "face_closeup",
-      "subject": "leo",
-      "f0": 0,
-      "f1": 37,
-      "azimuth": -22,
-      "azimuthTo": 14,
-      "elevation": 14,
-      "elevationTo": 20,
-      "fov": 48,
-      "fovTo": 40
-     },
-     {
-      "preset": "low_angle",
-      "subject": "leo",
-      "f0": 37,
-      "f1": "end",
-      "azimuth": 22,
-      "azimuthTo": -16,
-      "elevation": 4,
-      "elevationTo": 16,
-      "fov": 42,
-      "fovTo": 36
-     }
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "leo"
+      "id": "leo",
+      "f": [
+       0,
+       37
+      ]
      }
     ]
    },
    "frame": [
     "leo"
-   ]
+   ],
+   "fit": false
   },
   "27": {
    "set": "hero-house-night",

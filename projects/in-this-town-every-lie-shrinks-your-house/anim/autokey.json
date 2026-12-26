@@ -2875,7 +2875,36 @@
     "fov": 48,
     "fovTo": 41,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:vex,nico",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 24,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "two:vex,nico",
+      "start": 24,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "vex": {
@@ -2989,15 +3018,15 @@
      {
       "id": "vex",
       "f": [
-       8,
-       "end"
+       0,
+       24
       ]
      },
      {
       "id": "nico",
       "f": [
-       8,
-       "end"
+       0,
+       24
       ]
      }
     ],
@@ -3006,7 +3035,8 @@
    "frame": [
     "vex",
     "nico"
-   ]
+   ],
+   "fit": false
   },
   "16": {
    "set": "truth-court-day",

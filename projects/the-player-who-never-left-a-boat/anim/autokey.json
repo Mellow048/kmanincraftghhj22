@@ -1350,7 +1350,37 @@
     "fovTo": 34,
     "ease": "expoOut",
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "subject": "cole",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 26,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut",
+      "ease": "expoOut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "cole",
+      "start": 26,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "cole": {
@@ -1462,8 +1492,8 @@
      {
       "id": "cole",
       "f": [
-       8,
-       "end"
+       0,
+       26
       ]
      }
     ],
@@ -1471,7 +1501,8 @@
    },
    "frame": [
     "cole"
-   ]
+   ],
+   "fit": false
   },
   "10": {
    "set": "flood-dock-night",
@@ -2380,7 +2411,36 @@
     "fov": 48,
     "fovTo": 40,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "sam",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 26,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "sam",
+      "start": 26,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "sam": {
@@ -2484,8 +2544,8 @@
      {
       "id": "sam",
       "f": [
-       8,
-       "end"
+       0,
+       26
       ]
      }
     ],
@@ -2493,7 +2553,8 @@
    },
    "frame": [
     "sam"
-   ]
+   ],
+   "fit": false
   },
   "17": {
    "set": "lantern-harbor-day",

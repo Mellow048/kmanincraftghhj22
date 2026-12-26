@@ -142,6 +142,12 @@ def main() -> None:
                 elif isinstance(lk, list) and len(lk) >= 3 and aid in pos_map:
                     ax, _, az = pos_map[aid]
                     fv["facing"] = _diag_face(ax, az, float(lk[0]), float(lk[2]))
+        if sid in ['05', '06', '07', '10', '11', '13', '20', '22', '26'] and not kwargs.get("sub_shots"):
+            _subj = kwargs.get("subject", "hero")
+            kwargs["sub_shots"] = [
+                sub_shot(preset, _subj, 0, max(16, int(dur_f // 2)), azimuth=-20, azimuth_to=14, elevation=10, elevation_to=16, fov=48, fov_to=40),
+                sub_shot("birds_eye" if preset != "birds_eye" else "two_shot", _subj, max(16, int(dur_f // 2)), "end", azimuth=18, azimuth_to=-16, elevation=34 if preset != "birds_eye" else 12, elevation_to=14, fov=46, fov_to=38),
+            ]
         sb.add_shot(sid, shot=preset, **kwargs)
 
     # Geometry cheatsheet:
@@ -869,21 +875,6 @@ def main() -> None:
             "glints": [{"actor": "leo", "f": 18, "len": 24, "color": "#7dd3fc"}],
         },
     )
-
-    # Ensure CI Edge-TTS shots > 3.0s (05,06,07,10,11,13,20,22,26) ALWAYS cut dynamically mid-shot!
-    _split_targets = {"05", "06", "07", "10", "11", "13", "20", "22", "26"}
-    _by_id = {_s.get("id"): _s for _s in sb.shots} if isinstance(sb.shots, list) else sb.shots
-    for _sid, _preset, _dur in meta:
-        if _sid in _split_targets and _sid in _by_id:
-            _sh = _by_id[_sid]
-            _raw = _sh.setdefault("raw", {})
-            if not _raw.get("subShots"):
-                _subj = _sh.get("subject", "leo")
-                _mid = max(14, int(_dur // 2))
-                _raw["subShots"] = [
-                    {"preset": _preset, "subject": _subj, "f0": 0, "f1": _mid, "azimuth": -22, "azimuthTo": 14, "elevation": 14, "elevationTo": 20, "fov": 48, "fovTo": 40},
-                    {"preset": "low_angle" if _sid in {"06","11","20","26"} else "birds_eye", "subject": _subj, "f0": _mid, "f1": "end", "azimuth": 22, "azimuthTo": -16, "elevation": 4 if _sid in {"06","11","20","26"} else 36, "elevationTo": 16, "fov": 42, "fovTo": 36},
-                ]
 
     _write_shots_json(PROJ, meta)
     sb.write(PROJ)

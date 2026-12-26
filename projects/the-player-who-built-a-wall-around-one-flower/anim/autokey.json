@@ -743,7 +743,37 @@
     "fovTo": 34,
     "ease": "expoOut",
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "subject": "jade",
+      "start": 0,
+      "azimuth": 48,
+      "elevation": 14,
+      "fov": 48,
+      "end": 26,
+      "azimuthTo": 62,
+      "elevationTo": 20,
+      "fovTo": 40,
+      "move": "cut",
+      "ease": "expoOut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "jade",
+      "start": 26,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "jade": {
@@ -867,8 +897,8 @@
      {
       "id": "jade",
       "f": [
-       8,
-       "end"
+       0,
+       26
       ]
      }
     ],
@@ -876,7 +906,8 @@
    },
    "frame": [
     "jade"
-   ]
+   ],
+   "fit": false
   },
   "05": {
    "set": "poppy-fort-day",
@@ -2381,7 +2412,36 @@
     "fov": 42,
     "fovTo": 34,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:milo,jade",
+      "start": 0,
+      "azimuth": 48,
+      "elevation": 14,
+      "fov": 48,
+      "end": 25,
+      "azimuthTo": 62,
+      "elevationTo": 20,
+      "fovTo": 40,
+      "move": "cut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "two:milo,jade",
+      "start": 25,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "milo": {
@@ -2494,15 +2554,15 @@
      {
       "id": "milo",
       "f": [
-       8,
-       "end"
+       0,
+       25
       ]
      },
      {
       "id": "jade",
       "f": [
-       8,
-       "end"
+       0,
+       25
       ]
      }
     ],
@@ -2511,7 +2571,8 @@
    "frame": [
     "milo",
     "jade"
-   ]
+   ],
+   "fit": false
   },
   "16": {
    "set": "poppy-fort-day",
@@ -2519,15 +2580,45 @@
     "shot": "quote_punch",
     "subject": "owner",
     "headroom": 0.19,
-    "azimuth": 54.0,
-    "azimuthTo": 20.0,
+    "azimuth": 26,
+    "azimuthTo": -8,
     "elevation": 6,
     "elevationTo": 2,
     "fov": 42,
     "fovTo": 34,
     "ease": "expoOut",
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "subject": "owner",
+      "start": 0,
+      "azimuth": 48,
+      "elevation": 14,
+      "fov": 48,
+      "end": 31,
+      "azimuthTo": 62,
+      "elevationTo": 20,
+      "fovTo": 40,
+      "move": "cut",
+      "ease": "expoOut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "owner",
+      "start": 31,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "owner": {
@@ -2662,8 +2753,8 @@
      {
       "id": "owner",
       "f": [
-       8,
-       "end"
+       0,
+       31
       ]
      }
     ],
@@ -2671,7 +2762,8 @@
    },
    "frame": [
     "owner"
-   ]
+   ],
+   "fit": false
   },
   "17": {
    "set": "poppy-fort-day",

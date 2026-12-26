@@ -886,7 +886,37 @@
     "fovTo": 34,
     "ease": "expoOut",
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "subject": "ben",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 26,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut",
+      "ease": "expoOut"
+     },
+     {
+      "shot": "birds_eye",
+      "subject": "ben",
+      "start": 26,
+      "azimuth": 18,
+      "elevation": 34,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut",
+      "ease": "linear"
+     }
+    ]
    },
    "figs": {
     "ben": {
@@ -1034,8 +1064,8 @@
      {
       "id": "ben",
       "f": [
-       8,
-       "end"
+       0,
+       26
       ]
      }
     ],
@@ -1043,7 +1073,8 @@
    },
    "frame": [
     "ben"
-   ]
+   ],
+   "fit": false
   },
   "05": {
    "set": "chicken-bazaar-day",
@@ -2699,7 +2730,36 @@
     "fovTo": 44,
     "ease": "linear",
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "birds_eye",
+      "subject": "two:ben,c2",
+      "start": 0,
+      "azimuth": -20,
+      "elevation": 10,
+      "fov": 48,
+      "end": 24,
+      "azimuthTo": 14,
+      "elevationTo": 16,
+      "fovTo": 40,
+      "move": "cut",
+      "ease": "linear"
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:ben,c2",
+      "start": 24,
+      "azimuth": 18,
+      "elevation": 12,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": -16,
+      "elevationTo": 14,
+      "fovTo": 38,
+      "move": "cut"
+     }
+    ]
    },
    "figs": {
     "c2": {
@@ -2861,15 +2921,15 @@
      {
       "id": "ben",
       "f": [
-       8,
-       "end"
+       0,
+       24
       ]
      },
      {
       "id": "c2",
       "f": [
-       8,
-       "end"
+       0,
+       24
       ]
      }
     ],
@@ -2878,7 +2938,8 @@
    "frame": [
     "ben",
     "c2"
-   ]
+   ],
+   "fit": false
   },
   "16": {
    "set": "hay-feast-day",

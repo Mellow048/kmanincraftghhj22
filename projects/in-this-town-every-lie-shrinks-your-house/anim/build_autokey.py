@@ -80,6 +80,12 @@ def main() -> None:
         kwargs["figs"] = figs
         meta.append((sid, preset, dur_f))
         anchors_by_shot[sid] = sn
+        if sid in ['15'] and not kwargs.get("sub_shots"):
+            _subj = kwargs.get("subject", "hero")
+            kwargs["sub_shots"] = [
+                sub_shot(preset, _subj, 0, max(16, int(dur_f // 2)), azimuth=-20, azimuth_to=14, elevation=10, elevation_to=16, fov=48, fov_to=40),
+                sub_shot("birds_eye" if preset != "birds_eye" else "two_shot", _subj, max(16, int(dur_f // 2)), "end", azimuth=18, azimuth_to=-16, elevation=34 if preset != "birds_eye" else 12, elevation_to=14, fov=46, fov_to=38),
+            ]
         sb.add_shot(sid, shot=preset, **kwargs)
         prev_set_name = sn
         last_pos = new_pos
