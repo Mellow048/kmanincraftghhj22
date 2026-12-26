@@ -147,11 +147,11 @@
     },
     "golem": {
      "at": [
-      -3.4,
+      -4.6,
       0.0,
-      2.8
+      4.4
      ],
-     "facing": -123.7,
+     "facing": -135.0,
      "look": "milo"
     }
    },
@@ -375,9 +375,9 @@
     },
     "golem": {
      "at": [
-      -3.4,
+      -4.6,
       0.0,
-      2.8
+      4.4
      ]
     }
    },
@@ -616,9 +616,9 @@
     },
     "golem": {
      "at": [
-      -3.4,
+      -4.6,
       0.0,
-      2.8
+      4.4
      ]
     }
    },
@@ -749,11 +749,11 @@
       "shot": "quote_punch",
       "subject": "jade",
       "start": 0,
-      "azimuth": 48,
+      "azimuth": 30,
       "elevation": 14,
       "fov": 48,
       "end": 26,
-      "azimuthTo": 62,
+      "azimuthTo": 34,
       "elevationTo": 20,
       "fovTo": 40,
       "move": "cut",
@@ -800,9 +800,9 @@
     },
     "golem": {
      "at": [
-      -3.4,
+      -4.6,
       0.0,
-      2.8
+      4.4
      ]
     }
    },
@@ -966,9 +966,9 @@
     },
     "golem": {
      "at": [
-      -3.4,
+      -4.6,
       0.0,
-      2.8
+      4.4
      ]
     }
    },
@@ -1092,25 +1092,25 @@
      "walk": {
       "via": [
        [
-        -3.4,
+        -4.6,
         0.0,
-        2.8
+        4.4
        ],
        [
-        -2.6,
+        -4.2,
         0.0,
-        2.6
+        4.2
        ]
       ],
       "start": 0,
       "speed": 0.03
      },
-     "facing": -104.0,
+     "facing": -116.6,
      "look": "milo",
      "at": [
-      -3.4,
+      -4.6,
       0.0,
-      2.8
+      4.4
      ]
     },
     "kyle": {
@@ -2608,11 +2608,11 @@
       "shot": "birds_eye",
       "subject": "owner",
       "start": 31,
-      "azimuth": 18,
+      "azimuth": 48,
       "elevation": 34,
       "fov": 46,
       "end": "end",
-      "azimuthTo": -16,
+      "azimuthTo": 30,
       "elevationTo": 14,
       "fovTo": 38,
       "move": "cut",

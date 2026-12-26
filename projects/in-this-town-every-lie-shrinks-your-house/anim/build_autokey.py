@@ -158,8 +158,8 @@ def main() -> None:
     # --- ACT 2: NIGHT STEALTH & BUST (07-12, shrink-street-night, cut #1) ---
     add("07", "wide", 56, set_name="shrink-street-night", cut=True, subject="vex",
         sub_shots=[
-            sub_shot("birds_eye", "vex", 0, 28, azimuth=-26, azimuth_to=14, elevation=44, elevation_to=20, fov=56, fov_to=44),
-            sub_shot("follow_cam", "vex", 28, "end", azimuth=20, azimuth_to=-12, elevation=10, fov=46, fov_to=40),
+            sub_shot("birds_eye", "vex", 0, 28, azimuth=-26, azimuth_to=14, elevation=44, elevation_to=20, fov=56, fov_to=44, headroom=0.30),
+            sub_shot("follow_cam", "vex", 28, "end", azimuth=20, azimuth_to=-12, elevation=10, fov=46, fov_to=40, headroom=0.26),
         ],
         figs={
             "vex": walk_path([[3.6, 0.0, 3.0], [-0.8, 0.0, 1.6]], start=0, speed=0.07, sneak=True),

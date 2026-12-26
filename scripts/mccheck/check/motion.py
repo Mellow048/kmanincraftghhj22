@@ -66,7 +66,7 @@ def _cam_raw(d, f):
         # `shake` is direction.ts `Shake` = {f, amp, len}, but [f, amp, len] tuples appear in older
         # staged data and in fx_shakes() below. Reading s["f"] on a list raised
         # "TypeError: list indices must be integers or slices, not str" and killed the gate.
-        f0, amp, ln = (s[0], s[1], s[2]) if isinstance(s, (list, tuple)) else (s["f"], s.get("amp", 0.3), s.get("len", 12))
+        f0, amp, ln = (s[0], s[1], s[2] if len(s) >= 3 else 12) if isinstance(s, (list, tuple)) else (s["f"], s.get("amp", 0.3), s.get("len", 12))
         if f0 <= f < f0 + ln:
             e = (1 - (f - f0) / ln) ** 2 * amp
             look[0] += math.sin(f * 1.3) * e

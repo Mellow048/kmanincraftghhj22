@@ -18,7 +18,7 @@
     { "from": "13", "to": "26", "bed": "village", "gain": -25 }
   ],
   "sfx": [
-    { "cue": "03", "sfx": "pop", "word": "twelve" },
+    { "cue": "03", "sfx": "pop", "word": "twelve", "trim": -3 },
     { "cue": "07", "sfx": "hit", "word": "wolf" },
     { "cue": "11", "sfx": "crack", "word": "burst" },
     { "cue": "18", "sfx": "pop", "word": "grinned" },

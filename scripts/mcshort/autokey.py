@@ -743,7 +743,10 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
         horiz = math.hypot(d[0], d[2]) or 1e-9
         pitch = math.atan2(d[1], horiz)
         max_down = math.radians(-18.0)
-        if pitch < max_down:
+        # Only a knee/low camera staring into the dirt needs the aim levelled; a high-angle /
+        # crane / birds-eye lens legitimately looks down steeply at the cast (clamping those to
+        # -18° left the actors at the bottom edge or completely out of frame).
+        if pitch < max_down and (k["pos"][1] - min_subj_y) < 3.2:
             d[1] = math.tan(max_down) * horiz
             k["look"] = [round(k["pos"][i] + d[i], 3) for i in range(3)]
             if "level" not in notes:
@@ -858,12 +861,27 @@ def _resolve_raw(sid, obj):
             elif k == "shake" and isinstance(v, list):
                 resolved_shakes = []
                 for item in v:
-                    if isinstance(item, list) and len(item) >= 3:
+                    if isinstance(item, (list, tuple)) and len(item) >= 2:
+                        # Raw shake items are direction `Shake` objects {f, amp, len}; the 2/3-tuple
+                        # shorthand [f, amp] / [f, amp, len] used by some projects must still emit
+                        # the object shape the renderer expects (and default len=12, not crash).
                         f0_v = _fval(sid, item[0])
-                        ln_v = item[2]
-                        if isinstance(ln_v, str):
-                            ln_v = max(1, int(_fval(sid, ln_v)) - int(f0_v)) if isinstance(f0_v, (int, float)) else 12
-                        resolved_shakes.append([f0_v, item[1], ln_v, *item[3:]])
+                        amp_v = item[1]
+                        if len(item) >= 3:
+                            ln_v = item[2]
+                            if isinstance(ln_v, str):
+                                ln_v = max(1, int(_fval(sid, ln_v)) - int(f0_v)) if isinstance(f0_v, (int, float)) else 12
+                        else:
+                            ln_v = 12
+                        resolved_shakes.append({"f": f0_v, "amp": amp_v, "len": ln_v})
+                    elif isinstance(item, dict):
+                        ni = _resolve_raw(sid, item)
+                        for tk in ("f", "len"):
+                            if tk in ni and isinstance(ni[tk], str):
+                                ni[tk] = _fval(sid, ni[tk])
+                        ni.setdefault("amp", 0.3)
+                        ni.setdefault("len", 12)
+                        resolved_shakes.append(ni)
                     else:
                         resolved_shakes.append(_resolve_raw(sid, item))
                 out[k] = resolved_shakes

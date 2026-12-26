@@ -245,7 +245,8 @@ def sub_shot(shot: str, subject, start: int | str, end: int | str | None = None,
              azimuth_to: float | None = None, elevation_to: float | None = None,
              fov_to: float | None = None, *, cut: bool = True,
              move: str | None = None, blur: bool = False, ease: str | None = None,
-             roll: float | None = None, roll_to: float | None = None) -> dict:
+             roll: float | None = None, roll_to: float | None = None,
+             headroom: float | None = None) -> dict:
     """One-line multi-beat sub-shot definition matching Film #4, Flower & 75k competitor `cam.shots`."""
     d: dict = {"shot": shot, "subject": subject, "start": start, "azimuth": azimuth, "elevation": elevation, "fov": fov}
     if end is not None:
@@ -270,6 +271,8 @@ def sub_shot(shot: str, subject, start: int | str, end: int | str | None = None,
         d["roll"] = roll
     if roll_to is not None:
         d["rollTo"] = roll_to
+    if headroom is not None:
+        d["headroom"] = float(headroom)
     return d
 
 

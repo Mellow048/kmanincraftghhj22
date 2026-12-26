@@ -172,7 +172,7 @@ def main() -> None:
         raw={"worldMarks": [chat_bubble([-0.4, 0.0, 2.2], "GET IN!", f=4)], "whip": [{"f": 0, "dir": -1, "dur": 6}]})
 
     add("12", "hero_low", 50, set_name="flood-dock-night", subject="sam",
-        azimuth=24, azimuth_to=-18, elevation=2, elevation_to=16, fov=54, fov_to=42,
+        azimuth=24, azimuth_to=-18, elevation=2, elevation_to=8, fov=54, fov_to=42, headroom=0.26,
         figs={"sam": walk_path([[-0.4, 0.0, 2.2], [-1.2, 0.0, 2.0]], start=0, speed=0.05, look="cole")},
         acts={"sam": [{"kind": "swing", "f": 8, "len": 16}]},
         raw={"bursts": [{"f": 12, "kind": "smoke", "at": [0.0, 0.8, 1.8], "n": 20, "color": "#93C5FD"}]})

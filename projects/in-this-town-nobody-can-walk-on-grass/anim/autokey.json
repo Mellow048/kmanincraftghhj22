@@ -1125,7 +1125,7 @@
    "cam": {
     "shot": "closeup",
     "subject": "clara",
-    "headroom": 0.19,
+    "headroom": 0.26,
     "azimuth": 64.0,
     "azimuthTo": 30.0,
     "elevation": 8,
@@ -1245,8 +1245,8 @@
     "shot": "high_angle",
     "subject": "sam",
     "headroom": 0.19,
-    "azimuth": -26,
-    "azimuthTo": 16,
+    "azimuth": 2.0,
+    "azimuthTo": 44.0,
     "elevation": 26,
     "elevationTo": 12,
     "fov": 54,
@@ -1299,11 +1299,11 @@
     },
     "golem": {
      "at": [
-      3.6,
+      2.8,
       0.0,
-      3.0
+      0.8
      ],
-     "facing": -140.0,
+     "facing": 73.5,
      "look": "sam"
     }
    },
@@ -1439,9 +1439,9 @@
     },
     "golem": {
      "at": [
-      3.6,
+      2.8,
       0.0,
-      3.0
+      0.8
      ]
     }
    },
@@ -1580,9 +1580,9 @@
     },
     "golem": {
      "at": [
-      3.6,
+      2.8,
       0.0,
-      3.0
+      0.8
      ]
     }
    },
@@ -1753,9 +1753,9 @@
     },
     "golem": {
      "at": [
-      3.6,
+      2.8,
       0.0,
-      3.0
+      0.8
      ]
     }
    },
@@ -1864,7 +1864,7 @@
    "cam": {
     "shot": "hero_low",
     "subject": "grin",
-    "headroom": 0.19,
+    "headroom": 0.28,
     "azimuth": 4.0,
     "azimuthTo": 46.0,
     "elevation": 2,
@@ -1916,9 +1916,9 @@
     },
     "golem": {
      "at": [
-      3.6,
+      2.8,
       0.0,
-      3.0
+      0.8
      ]
     }
    },
@@ -2019,9 +2019,9 @@
      "walk": {
       "via": [
        [
-        3.6,
+        2.8,
         0.0,
-        3.0
+        0.8
        ],
        [
         2.6,
@@ -2032,12 +2032,12 @@
       "start": 0,
       "speed": 0.04
      },
-     "facing": 101.3,
+     "facing": 5.7,
      "look": "sam",
      "at": [
-      3.6,
+      2.8,
       0.0,
-      3.0
+      0.8
      ]
     },
     "grin": {
@@ -2213,7 +2213,7 @@
      "at": [
       0.4,
       0.0,
-      1.8
+      2.8
      ],
      "facing": -145.0
     },
@@ -2326,22 +2326,22 @@
        [
         0.4,
         0.0,
-        1.8
+        2.8
        ],
        [
         0.0,
         0.0,
-        2.0
+        2.4
        ]
       ],
       "start": 0,
       "speed": 0.03
      },
-     "facing": 63.4,
+     "facing": 135.0,
      "at": [
       0.4,
       0.0,
-      1.8
+      2.8
      ]
     },
     "sam": {
@@ -2484,7 +2484,7 @@
      "at": [
       0.0,
       0.0,
-      2.0
+      2.4
      ]
     },
     "sam": {
@@ -2633,7 +2633,7 @@
      "at": [
       0.0,
       0.0,
-      2.0
+      2.4
      ]
     },
     "baker": {
@@ -2735,7 +2735,7 @@
    "cam": {
     "shot": "hero_low",
     "subject": "sam",
-    "headroom": 0.19,
+    "headroom": 0.3,
     "azimuth": 22,
     "azimuthTo": -16,
     "elevation": 2,
@@ -2765,7 +2765,7 @@
      "at": [
       0.0,
       0.0,
-      2.0
+      2.4
      ]
     },
     "baker": {
@@ -2883,7 +2883,7 @@
      "at": [
       0.0,
       0.0,
-      2.0
+      2.4
      ]
     },
     "baker": {
@@ -3011,8 +3011,8 @@
     "shot": "crane_dive",
     "subject": "grin",
     "headroom": 0.28,
-    "azimuth": -28,
-    "azimuthTo": 18,
+    "azimuth": 30,
+    "azimuthTo": 60,
     "elevation": 46,
     "elevationTo": 14,
     "fov": 56,
@@ -4051,8 +4051,8 @@
     "shot": "hero_low",
     "subject": "grin",
     "headroom": 0.19,
-    "azimuth": 14,
-    "azimuthTo": 30,
+    "azimuth": 2.0,
+    "azimuthTo": 18.0,
     "elevation": 12,
     "elevationTo": 22,
     "fov": 52,

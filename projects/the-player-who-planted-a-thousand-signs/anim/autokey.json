@@ -511,9 +511,9 @@
    "cam": {
     "shot": "hero_low",
     "subject": "leo",
-    "headroom": 0.19,
-    "azimuth": -54.0,
-    "azimuthTo": -14.0,
+    "headroom": 0.24,
+    "azimuth": -40,
+    "azimuthTo": -4,
     "elevation": 2,
     "elevationTo": 14,
     "fov": 48,
@@ -547,6 +547,31 @@
       1.2
      ]
     },
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -2.2,
+        0.0,
+        -1.2
+       ],
+       [
+        -1.2,
+        0.0,
+        -0.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": -59.0,
+     "look": "leo",
+     "at": [
+      -2.2,
+      0.0,
+      -1.2
+     ]
+    },
     "mina": {
      "at": [
       -2.0,
@@ -559,13 +584,6 @@
       2.2,
       0.0,
       2.4
-     ]
-    },
-    "golem": {
-     "at": [
-      -2.2,
-      0.0,
-      -1.2
      ]
     }
    },
@@ -598,8 +616,8 @@
       "len": 999
      },
      {
-      "kind": "lookUp",
-      "f": 15,
+      "kind": "sigh",
+      "f": 22,
       "len": 18
      }
     ],
@@ -611,21 +629,9 @@
       "len": 999
      },
      {
-      "kind": "sigh",
-      "f": 22,
-      "len": 18
-     }
-    ],
-    "golem": [
-     {
       "kind": "patChest",
       "f": 11,
       "len": 18
-     },
-     {
-      "kind": "patChest",
-      "f": 50,
-      "len": 22
      }
     ]
    },
@@ -668,9 +674,9 @@
     },
     "tags": [
      "exit:leo@0-18",
+     "exit:golem@0-18",
      "exit:mina@0-18",
-     "exit:rex@0-18",
-     "exit:golem@0-18"
+     "exit:rex@0-18"
     ]
    },
    "compose": {
@@ -738,18 +744,18 @@
       1.6
      ]
     },
+    "golem": {
+     "at": [
+      -1.2,
+      0.0,
+      -0.6
+     ]
+    },
     "mina": {
      "at": [
       -2.0,
       0.0,
       2.2
-     ]
-    },
-    "golem": {
-     "at": [
-      -2.2,
-      0.0,
-      -1.2
      ]
     }
    },
@@ -793,20 +799,20 @@
       "len": 999
      },
      {
-      "kind": "hipsHands",
-      "f": 22,
+      "kind": "wipeBrow",
+      "f": 11,
       "len": 18
      }
     ],
     "golem": [
      {
-      "kind": "wipeBrow",
-      "f": 11,
+      "kind": "hipsHands",
+      "f": 22,
       "len": 18
      },
      {
-      "kind": "lookUp",
-      "f": 50,
+      "kind": "hipsHands",
+      "f": 56,
       "len": 22
      }
     ]
@@ -842,8 +848,8 @@
     "tags": [
      "exit:rex@0-18",
      "exit:leo@0-18",
-     "exit:mina@0-18",
-     "exit:golem@0-18"
+     "exit:golem@0-18",
+     "exit:mina@0-18"
     ]
    },
    "compose": {
@@ -875,32 +881,32 @@
     "fov": 42,
     "fovTo": 34,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0
    },
    "figs": {
     "golem": {
      "walk": {
       "via": [
        [
-        -2.2,
+        -1.2,
         0.0,
-        -1.2
+        -0.6
        ],
        [
-        -1.6,
+        -0.4,
         0.0,
-        -0.4
+        0.2
        ]
       ],
       "start": 0,
       "speed": 0.04
      },
-     "facing": -36.9,
+     "facing": -45.0,
      "look": "leo",
      "at": [
-      -2.2,
+      -1.2,
       0.0,
-      -1.2
+      -0.6
      ]
     },
     "rex": {
@@ -1016,8 +1022,8 @@
     "shot": "quote_punch",
     "subject": "mina",
     "headroom": 0.19,
-    "azimuth": 52.0,
-    "azimuthTo": 22.0,
+    "azimuth": -38.0,
+    "azimuthTo": -68.0,
     "elevation": 6,
     "elevationTo": 2,
     "fov": 42,
@@ -1054,9 +1060,9 @@
     },
     "golem": {
      "at": [
-      -1.6,
+      -0.4,
       0.0,
-      -0.4
+      0.2
      ]
     },
     "rex": {
@@ -1781,7 +1787,8 @@
       "end": "end",
       "azimuthTo": -12,
       "fovTo": 38,
-      "move": "cut"
+      "move": "cut",
+      "headroom": 0.3
      }
     ]
    },
@@ -1831,7 +1838,7 @@
     },
     "owner": {
      "at": [
-      4.0,
+      3.1,
       0.0,
       3.6
      ],
@@ -1920,8 +1927,8 @@
     "shot": "hero_low",
     "subject": "rex",
     "headroom": 0.19,
-    "azimuth": 52.0,
-    "azimuthTo": 10.0,
+    "azimuth": 30,
+    "azimuthTo": -10,
     "elevation": 2,
     "elevationTo": 18,
     "fov": 54,
@@ -1955,6 +1962,15 @@
       1.2
      ]
     },
+    "owner": {
+     "at": [
+      3.1,
+      0.0,
+      3.6
+     ],
+     "facing": -140.0,
+     "look": "rex"
+    },
     "leo": {
      "at": [
       -1.0,
@@ -1967,13 +1983,6 @@
       -4.0,
       0.0,
       3.4
-     ]
-    },
-    "owner": {
-     "at": [
-      4.0,
-      0.0,
-      3.6
      ]
     }
    },
@@ -1991,11 +2000,11 @@
       "len": 14
      }
     ],
-    "leo": [
+    "owner": [
      {
       "kind": "tag",
       "f": 0,
-      "text": "Leo",
+      "text": "Owner",
       "len": 999
      },
      {
@@ -2004,11 +2013,11 @@
       "len": 18
      }
     ],
-    "mina": [
+    "leo": [
      {
       "kind": "tag",
       "f": 0,
-      "text": "Mina",
+      "text": "Leo",
       "len": 999
      },
      {
@@ -2017,11 +2026,11 @@
       "len": 18
      }
     ],
-    "owner": [
+    "mina": [
      {
       "kind": "tag",
       "f": 0,
-      "text": "Owner",
+      "text": "Mina",
       "len": 999
      },
      {
@@ -2059,9 +2068,9 @@
     ],
     "tags": [
      "exit:rex@0-18",
+     "exit:owner@0-18",
      "exit:leo@0-18",
-     "exit:mina@0-18",
-     "exit:owner@0-18"
+     "exit:mina@0-18"
     ]
    },
    "compose": {
@@ -2139,7 +2148,7 @@
     },
     "owner": {
      "at": [
-      4.0,
+      3.1,
       0.0,
       3.6
      ]
@@ -2288,7 +2297,7 @@
     },
     "owner": {
      "at": [
-      4.0,
+      3.1,
       0.0,
       3.6
      ]
@@ -2393,8 +2402,8 @@
     "shot": "closeup",
     "subject": "leo",
     "headroom": 0.19,
-    "azimuth": -46.0,
-    "azimuthTo": -14.0,
+    "azimuth": 26.0,
+    "azimuthTo": 58.0,
     "elevation": 8,
     "elevationTo": 2,
     "fov": 42,
@@ -2443,7 +2452,7 @@
     },
     "owner": {
      "at": [
-      4.0,
+      3.1,
       0.0,
       3.6
      ]
@@ -2594,7 +2603,7 @@
       "elevation": 10,
       "fov": 44,
       "end": 28,
-      "azimuthTo": -14,
+      "azimuthTo": -24,
       "elevationTo": 16,
       "fovTo": 40,
       "move": "cut"
@@ -2603,11 +2612,11 @@
       "shot": "pull_back",
       "subject": "leo",
       "start": 28,
-      "azimuth": -14,
+      "azimuth": -24,
       "elevation": 18,
       "fov": 44,
       "end": "end",
-      "azimuthTo": 18,
+      "azimuthTo": 8,
       "elevationTo": 30,
       "fovTo": 56,
       "move": "cut",
@@ -2639,7 +2648,7 @@
     },
     "owner": {
      "at": [
-      4.0,
+      3.1,
       0.0,
       3.6
      ]
@@ -2739,8 +2748,8 @@
     "headroom": 0.19,
     "azimuth": -20,
     "azimuthTo": 14,
-    "elevation": 10,
-    "elevationTo": 6,
+    "elevation": 16,
+    "elevationTo": 12,
     "fov": 44,
     "fovTo": 38,
     "min_d": 3.2
@@ -2791,11 +2800,11 @@
     },
     "rex": {
      "at": [
-      3.8,
+      2.8,
       0.0,
-      3.2
+      2.8
      ],
-     "facing": 97.1,
+     "facing": -35.0,
      "look": "owner"
     }
    },
@@ -2912,9 +2921,9 @@
     },
     "rex": {
      "at": [
-      3.8,
+      2.8,
       0.0,
-      3.2
+      2.8
      ]
     }
    },

@@ -1370,6 +1370,7 @@
       "elevationTo": 20,
       "fovTo": 44,
       "move": "cut",
+      "headroom": 0.3,
       "ease": "linear"
      },
      {
@@ -1382,7 +1383,8 @@
       "end": "end",
       "azimuthTo": -12,
       "fovTo": 40,
-      "move": "cut"
+      "move": "cut",
+      "headroom": 0.26
      }
     ]
    },

@@ -1796,11 +1796,11 @@
    "cam": {
     "shot": "hero_low",
     "subject": "sam",
-    "headroom": 0.19,
+    "headroom": 0.26,
     "azimuth": 24,
     "azimuthTo": -18,
     "elevation": 2,
-    "elevationTo": 16,
+    "elevationTo": 8,
     "fov": 54,
     "fovTo": 42,
     "min_d": 3.2,

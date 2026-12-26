@@ -375,7 +375,7 @@ def _mix_pose(a, b, w: float, arc: float = 0.0, cells: set | None = None):
     fov = _lerp(a["fov"], b["fov"], w)
     da = _norm(_sub(a["look"], a["pos"]))
     db = _norm(_sub(b["look"], b["pos"]))
-    if ((not need_lift and l <= 15.0 and _dot(da, db) > 0.10) or need_lift) and "tgt" in a and "tgt" in b:
+    if "tgt" in a and "tgt" in b:
         w_t = min(1.0, w ** 0.72) if need_lift else w
         tgt = _vlerp(a["tgt"], b["tgt"], w_t)
         x_ndc = _lerp(a.get("xndc", 0.0), b.get("xndc", 0.0), w)
@@ -424,7 +424,7 @@ def _actor_state(fid: str, f: float, keys: dict, heights: dict, set_mobs: dict):
     return None
 
 
-def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
+def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict, ref_fwd=None):
     """Resolve live {pos, top, fwd, h, min_d} at shot frame f."""
     if isinstance(subj, str):
         if subj.startswith("face:"):
@@ -450,14 +450,24 @@ def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
                 dx, dz = b["at"][0] - a["at"][0], b["at"][2] - a["at"][2]
                 span = math.hypot(dx, dz) + 0.85
                 if math.hypot(dx, dz) > 0.1:
-                    # perpendicular facing along average actor forward; on E-W staging (abs(dx)>abs(dz)) keep +Z unless actors clearly face North
-                    af_raw = _add(core.fwd(a["facing"], 1.0), core.fwd(b["facing"], 1.0))
+                    # Side-on E-W staging: always orbit from the +Z side. Deriving the side from the
+                    # actors' facing vectors flipped the whole orbit north whenever their look-at
+                    # facings crossed the fallback threshold (camera jumped across the set in 2 f).
+                    # N-S staging can still follow a strong shared facing, else use +Z-ish side.
+                    # `ref_fwd` locks the chosen side to the part's midpoint so a moving pair
+                    # crossing the E-W/N-S threshold never flips the lens to the other side.
                     p1 = _norm([-dz, 0.0, dx])
-                    if _len(af_raw) < 0.35 or (abs(dx) > abs(dz) and _norm(af_raw)[2] >= -0.45):
-                        fwd = p1 if p1[2] >= 0 else [-p1[0], 0.0, -p1[2]]
+                    if ref_fwd is not None:
+                        fwd = p1 if _dot(p1, ref_fwd) >= 0 else [-p1[0], 0.0, -p1[2]]
                     else:
-                        af = _norm(af_raw)
-                        fwd = p1 if _dot(p1, af) >= 0 else [-p1[0], 0.0, -p1[2]]
+                        af_raw = _add(core.fwd(a["facing"], 1.0), core.fwd(b["facing"], 1.0))
+                        if abs(dx) >= abs(dz):
+                            fwd = p1 if p1[2] >= 0 else [-p1[0], 0.0, -p1[2]]
+                        elif _len(af_raw) < 0.6 or _norm(af_raw)[2] >= -0.45:
+                            fwd = p1 if p1[2] >= 0 else [-p1[0], 0.0, -p1[2]]
+                        else:
+                            af = _norm(af_raw)
+                            fwd = p1 if _dot(p1, af) >= 0 else [-p1[0], 0.0, -p1[2]]
                 else:
                     fwd = core.fwd(a["facing"], 1.0)
                 return {"pos": [mid[0], low_y, mid[2]], "top": [mid[0], high_y, mid[2]], "fwd": fwd, "h": h, "span": span, "min_d": 2.4}
@@ -734,10 +744,14 @@ def _clear_solid(pos, top, cells: set):
     return p
 
 
-def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, set_mobs: dict, cells: set, light_cells: set | None = None):
+def _target_ctx(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, set_mobs: dict):
+    """Geometry + base pose for a director-cam part at frame f (pure; no collision choices)."""
     u = _clamp((f - f0) / max(1e-6, float(f1 - f0)), 0.0, 1.0)
     e = _ease_fn(s["ease"])(u)
-    S = _subject_state(s["subject"], f, keys, heights, set_mobs)
+    _subj_s0 = str(s.get("subject") or "")
+    _pair = isinstance(s.get("subject"), str) and _subj_s0.startswith(("two:", "group:"))
+    S_ref = _subject_state(s["subject"], 0.5 * (f0 + f1), keys, heights, set_mobs) if _pair else None
+    S = _subject_state(s["subject"], f, keys, heights, set_mobs, ref_fwd=(S_ref["fwd"] if S_ref else None))
     subj_ids = _subject_actor_ids(s.get("subject"))
     az = _lerp(s["az0"], s["az1"], e)
     # Keep single-actor frontal shots out of back-of-head angles unless caller explicitly allows rear framing!
@@ -758,12 +772,16 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
         d = max(d, d_span)
     d = max(d, S.get("min_d", 2.0), float(s.get("min_d", 0.0)))
     fa = math.atan2(S["fwd"][0], S["fwd"][2])
-    # Bias opposing two:/group: shots onto a 3/4 diagonal so neither E-W nor N-S pairs read as flat side profiles
+    # Bias opposing two:/group: shots onto a 3/4 diagonal so neither E-W nor N-S pairs read as
+    # flat side profiles. Keep the bias side fixed for the whole part: using copysign(..., az)
+    # flipped it as az crossed 0, teleporting the lens ~12 m between two sampled frames.
     if isinstance(s.get("subject"), str) and s["subject"].startswith(("two:", "group:")):
-        if abs(S["fwd"][0]) > 0.85 and abs(az) < 22.0:
-            fa += math.copysign(28.0 * DEG, az if abs(az) > 1.0 else 1.0)
-        elif abs(S["fwd"][2]) > 0.85 and abs(az) < 18.0:
-            fa += math.copysign(22.0 * DEG, az if abs(az) > 1.0 else 1.0)
+        _bs = 1.0 if (float(s.get("az0", 0.0)) + float(s.get("az1", 0.0))) >= 0.0 else -1.0
+        _rf = S_ref["fwd"] if S_ref else S["fwd"]
+        if abs(_rf[0]) > 0.85:
+            fa += _bs * 28.0 * DEG
+        elif abs(_rf[2]) > 0.85:
+            fa += _bs * 22.0 * DEG
     center = [S["pos"][0], S["pos"][1] + S["h"] * 0.5, S["pos"][2]]
     chest = [S["pos"][0], S["pos"][1] + S["h"] * 0.6, S["pos"][2]]
 
@@ -777,45 +795,116 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
             center[2] + math.cos(elr) * math.cos(th) * dist,
         ]
 
-    pos = cand_pos(az, el)
-    bad_pt = lambda pt: (
-        (bool(cells) and (_blocked_pt(pt, cells) or _los_blocked(pt, S["top"], cells) or _los_blocked(pt, chest, cells)))
-        or _near_emissive(pt, light_cells)
-        or _actor_blocked(pt, f, keys, heights, set_mobs)
-        or _sightline_actor_blocked(pt, chest, f, keys, heights, set_mobs, exclude_ids=subj_ids)
-    )
+    def place(da: float, de: float, scale_d: float):
+        if da == 0.0 and de == 0.0 and scale_d == 1.0:
+            return cand_pos(az, el, 1.0)
+        return cand_pos(az + da, min(78.0, max(-15.0, el + de)), scale_d)
+
+    return {"e": e, "S": S, "subj_ids": subj_ids, "az": az, "el": el, "fov": fov,
+            "center": center, "chest": chest, "cand_pos": cand_pos, "place": place}
+
+
+def _pose_bad(pt, ctx: dict, f: float, keys: dict, heights: dict, set_mobs: dict, cells: set, light_cells: set | None) -> bool:
+    S, chest, subj_ids = ctx["S"], ctx["chest"], ctx["subj_ids"]
+    if cells and (_blocked_pt(pt, cells) or _los_blocked(pt, S["top"], cells) or _los_blocked(pt, chest, cells)):
+        return True
+    if cells:
+        for sid in subj_ids:
+            st = _actor_state(sid, f, keys, heights, set_mobs)
+            if not st:
+                continue
+            at, h = st["at"], st["h"]
+            if (_los_blocked(pt, [at[0], at[1] + h * 0.9, at[2]], cells)
+                    or _los_blocked(pt, [at[0], at[1] + h * 0.62, at[2]], cells)):
+                return True
+    if _near_emissive(pt, light_cells):
+        return True
+    if _actor_blocked(pt, f, keys, heights, set_mobs):
+        return True
+    if _sightline_actor_blocked(pt, chest, f, keys, heights, set_mobs, exclude_ids=subj_ids):
+        return True
+    for sid in subj_ids:
+        st = _actor_state(sid, f, keys, heights, set_mobs)
+        if not st:
+            continue
+        at, h = st["at"], st["h"]
+        tgt = [at[0], at[1] + h * 0.65, at[2]]
+        if _sightline_actor_blocked(pt, tgt, f, keys, heights, set_mobs, exclude_ids={sid}):
+            return True
+    return False
+
+
+def _dodge_candidates():
+    """Stable offset candidates (yaw offset, elevation offset, distance scale), nearest-first."""
+    out = [(0.0, 0.0, 1.0)]
+    for de in (0.0, 10.0, 20.0, 28.0):
+        for scale_d in (1.0, 0.85, 0.72, 1.15, 1.32):
+            for da in (0.0, 22.0, -22.0, 42.0, -42.0, 62.0, -62.0):
+                t = (float(da), float(de), float(scale_d))
+                if t not in out:
+                    out.append(t)
+    for scale_d in (1.0, 1.2):
+        for da in (85.0, -85.0, 115.0, -115.0, 150.0, -150.0, 180.0):
+            for de in (6.0, 16.0):
+                t = (float(da), float(de), float(scale_d))
+                if t not in out:
+                    out.append(t)
+    cost = lambda t: abs(t[0]) + t[1] * 0.7 + abs(t[2] - 1.0) * 55.0
+    return sorted(out, key=cost)
+
+
+def _pick_dodge(s: dict, keys: dict, heights: dict, set_mobs: dict, cells: set, light_cells: set | None, f0: int, f1: int):
+    """Choose ONE collision/occlusion-safe offset for the whole part.
+
+    Evaluating fallback candidates per frame made the lens teleport between angles whenever a moving
+    actor or wall clipped one frame (buildings crossed in 2 frames, CAM_SOLID/WALL). Pick the
+    nearest offset that stays clear over sampled frames of the entire part instead.
+    """
+    if not cells and not keys and not set_mobs:
+        return (0.0, 0.0, 1.0)
+    n_s = 10
+    frames = sorted({int(round(f0 + (f1 - f0) * i / n_s)) for i in range(n_s + 1)})
+    ctxs = [(f, _target_ctx(s, f, f0, f1, keys, heights, set_mobs)) for f in frames]
+    best = (0.0, 0.0, 1.0)
+    best_key = None
+    for da, de, scale_d in _dodge_candidates():     # sorted by cost
+        valid = 0
+        for f, ctx in ctxs:
+            cp = ctx["place"](da, de, scale_d)
+            if cp[1] >= 0.35 and not _pose_bad(cp, ctx, f, keys, heights, set_mobs, cells, light_cells):
+                valid += 1
+        cost = abs(da) + de * 0.7 + abs(scale_d - 1.0) * 55.0
+        key = (-valid, cost)
+        if best_key is None or key < best_key:
+            best_key = key
+            best = (da, de, scale_d)
+        if valid == len(ctxs):                       # first all-valid in cost order is optimal
+            break
+    return best
+
+
+def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, set_mobs: dict, cells: set, light_cells: set | None = None):
+    ctx = _target_ctx(s, f, f0, f1, keys, heights, set_mobs)
+    S, subj_ids = ctx["S"], ctx["subj_ids"]
+    place = ctx["place"]
+    dodge = s.get("_dodge") or (0.0, 0.0, 1.0)
+    pos = place(*dodge)
+    bad_pt = lambda pt: _pose_bad(pt, ctx, f, keys, heights, set_mobs, cells, light_cells)
     if not s.get("wipe") and not s.get("keepAngle") and bad_pt(pos):
+        # Unexpected frame-level obstruction (moving actor crossing): stay deterministic, no wild flip.
         found = False
-        # Exhaust front/side angles across heights and distances FIRST so obstacles never flip the camera behind an actor's back!
-        for de in (0.0, 10.0, 20.0, 28.0):
-            for scale_d in (1.0, 0.85, 0.72, 1.15, 1.32):
-                for da in (0.0, 22.0, -22.0, 42.0, -42.0, 62.0, -62.0):
-                    cp = cand_pos(az + da, min(38.0, el + de), scale_d)
-                    if cp[1] >= 0.35 and not bad_pt(cp):
-                        pos = cp
-                        found = True
-                        break
-                if found:
-                    break
-            if found:
+        for cand in _dodge_candidates()[1:]:
+            cp = place(*cand)
+            if cp[1] >= 0.35 and not bad_pt(cp):
+                pos = cp
+                found = True
                 break
         if not found:
-            for scale_d in (1.0, 1.2):
-                for da in (85.0, -85.0, 115.0, -115.0, 150.0, -150.0, 180.0):
-                    for de in (6.0, 16.0):
-                        cp = cand_pos(az + da, min(36.0, el + de), scale_d)
-                        if cp[1] >= 0.35 and not bad_pt(cp):
-                            pos = cp
-                            found = True
-                            break
-                    if found:
-                        break
-                if found:
-                    break
+            pos = place(0.0, 0.0, 1.0)
     if not s.get("wipe"):
         pos = _clear_solid(pos, S["top"], cells)
-    roll_deg = _lerp(s.get("roll0", 0.0), s.get("roll1", 0.0), e)
-    return _aim_pose(pos, S["top"], fov, _aspect(), s["lead"], 1.0 - 2.0 * float(s["headroom"]), roll_deg)
+    roll_deg = _lerp(s.get("roll0", 0.0), s.get("roll1", 0.0), ctx["e"])
+    return _aim_pose(pos, S["top"], ctx["fov"], _aspect(), s["lead"], 1.0 - 2.0 * float(s["headroom"]), roll_deg)
 
 
 # The point a bare `subject: [x, y, z]` aims at. 1.5 m is a standing ADULT's chest; a child, a
@@ -937,6 +1026,9 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
         parts[i]["f0"] = parts[i - 1]["f1"]
         parts[i]["f1"] = max(parts[i]["f0"] + 1, parts[i]["f1"])
     parts[-1]["f1"] = max(parts[-1]["f0"] + 1, n - 1)
+
+    for p in parts:
+        p["_dodge"] = _pick_dodge(p, keys, heights, set_mobs, cells, light_cells, p["f0"], p["f1"])
 
     whips = []
     for p in parts:

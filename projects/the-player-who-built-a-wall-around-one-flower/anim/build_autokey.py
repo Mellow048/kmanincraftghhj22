@@ -81,9 +81,11 @@ def main() -> None:
         anchors_by_shot[sid] = sn
         if sid in ['04', '15', '16'] and not kwargs.get("sub_shots"):
             _subj = kwargs.get("subject", "hero")
+            _a0, _a1 = {'04': (30, 34), '15': (48, 62), '16': (48, 62)}[sid]
+            _b0, _b1 = {'04': (18, -16), '15': (18, -16), '16': (48, 30)}[sid]
             kwargs["sub_shots"] = [
-                sub_shot(preset, _subj, 0, max(16, int(dur_f // 2)), azimuth=48, azimuth_to=62, elevation=14, elevation_to=20, fov=48, fov_to=40),
-                sub_shot("birds_eye" if preset != "birds_eye" else "two_shot", _subj, max(16, int(dur_f // 2)), "end", azimuth=18, azimuth_to=-16, elevation=34 if preset != "birds_eye" else 12, elevation_to=14, fov=46, fov_to=38),
+                sub_shot(preset, _subj, 0, max(16, int(dur_f // 2)), azimuth=_a0, azimuth_to=_a1, elevation=14, elevation_to=20, fov=48, fov_to=40),
+                sub_shot("birds_eye" if preset != "birds_eye" else "two_shot", _subj, max(16, int(dur_f // 2)), "end", azimuth=_b0, azimuth_to=_b1, elevation=34 if preset != "birds_eye" else 12, elevation_to=14, fov=46, fov_to=38),
             ]
         sb.add_shot(sid, shot=preset, **kwargs)
         prev_set_name = sn
@@ -102,7 +104,7 @@ def main() -> None:
             "milo": walk_path([[-2.2, 0.0, 2.0], [-1.4, 0.0, 2.2]], start=0, speed=0.04, look="jade"),
             "jade": walk_path([[2.4, 0.0, 2.0], [1.8, 0.0, 2.2]], start=0, speed=0.04, look="milo"),
             "kyle": {"at": [3.2, 0.0, 3.0], "facing": -145.0, "look": "milo"},
-            "golem": {"at": [-3.4, 0.0, 2.8], "facing": 35.0, "look": "milo"},
+            "golem": {"at": [-4.6, 0.0, 4.4], "facing": 35.0, "look": "milo"},
         },
         acts={"milo": [{"kind": "crouch", "f": 10, "len": 26}], "jade": [{"kind": "point", "f": 14, "len": 26}]},
         props=[hold_item("milo", "cobblestone")],
@@ -137,7 +139,7 @@ def main() -> None:
 
     add("06", "closeup", 64, set_name="poppy-fort-day", subject="two:golem,milo",
         azimuth=20, azimuth_to=-14, elevation=8, elevation_to=2, fov=42, fov_to=34,
-        figs={"golem": walk_path([[-3.4, 0.0, 2.8], [-2.6, 0.0, 2.6]], start=0, speed=0.03, look="milo")},
+        figs={"golem": walk_path([[-4.6, 0.0, 4.4], [-4.2, 0.0, 4.2]], start=0, speed=0.03, look="milo")},
         acts={"golem": [{"kind": "nod", "f": 10, "len": 26}]})
 
     # --- ACT 2: NIGHT BREACH (07-12, breach-wall-night, cut #1) ---

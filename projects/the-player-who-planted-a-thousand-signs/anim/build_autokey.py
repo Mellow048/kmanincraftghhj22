@@ -121,8 +121,9 @@ def main() -> None:
         raw={"chatHud": [{"f": 6, "text": "<Mina> broken keyboard?", "color": "#f8fafc"}]})
 
     add("03", "hero_low", 50, set_name="spawn-meadow-day", subject="leo",
-        azimuth=-26, azimuth_to=14, elevation=2, elevation_to=14, fov=48, fov_to=39,
-        figs={"leo": walk_path([[0.0, 0.0, 1.2], [0.4, 0.0, 1.6]], start=0, speed=0.04, look="rex")},
+        azimuth=-40, azimuth_to=-4, elevation=2, elevation_to=14, fov=48, fov_to=39, headroom=0.24,
+        figs={"leo": walk_path([[0.0, 0.0, 1.2], [0.4, 0.0, 1.6]], start=0, speed=0.04, look="rex"),
+              "golem": walk_path([[-2.2, 0.0, -1.2], [-1.2, 0.0, -0.6]], start=0, speed=0.06, look="leo")},
         acts={"leo": [{"kind": "swing", "f": 10, "len": 16}]},
         props=[hold_item("leo", "oak_sign")],
         raw={"bursts": [{"f": 16, "kind": "dust", "at": [0.4, 0.4, 2.0], "n": 14, "color": "#A67B5B"}],
@@ -137,8 +138,8 @@ def main() -> None:
              "whip": [{"f": 0, "dir": 1, "dur": 6}]})
 
     add("05", "closeup", 48, set_name="spawn-meadow-day", subject="two:golem,leo",
-        azimuth=-22, azimuth_to=16, elevation=10, elevation_to=2, fov=42, fov_to=34,
-        figs={"golem": walk_path([[-2.2, 0.0, -1.2], [-1.6, 0.0, -0.4]], start=0, speed=0.04, look="leo")},
+        azimuth=-22, azimuth_to=16, elevation=10, elevation_to=2, fov=42, fov_to=34, blend=0,
+        figs={"golem": walk_path([[-1.2, 0.0, -0.6], [-0.4, 0.0, 0.2]], start=0, speed=0.04, look="leo")},
         acts={"golem": [{"kind": "nod", "f": 10, "len": 26}]})
 
     add("06", "quote_punch", 52, set_name="spawn-meadow-day", subject="mina",
@@ -182,19 +183,20 @@ def main() -> None:
     add("11", "wide", 54, set_name="crater-night", cut=True, subject="rex",
         sub_shots=[
             sub_shot("birds_eye", "rex", 0, 26, azimuth=-26, azimuth_to=14, elevation=44, elevation_to=20, fov=56, fov_to=44),
-            sub_shot("follow_cam", "rex", 26, "end", azimuth=18, azimuth_to=-12, elevation=10, fov=46, fov_to=38),
+            sub_shot("follow_cam", "rex", 26, "end", azimuth=18, azimuth_to=-12, elevation=10, fov=46, fov_to=38, headroom=0.30),
         ],
         figs={
             "rex": walk_path([[3.4, 0.0, 3.0], [0.8, 0.0, 1.2]], start=0, speed=0.07, sneak=True),
             "leo": {"at": [-1.0, 0.0, 2.8], "facing": -140.0, "look": "rex"},
             "mina": {"at": [-4.0, 0.0, 3.4], "facing": 140.0, "look": "rex"},
-            "owner": {"at": [4.0, 0.0, 3.6], "facing": -140.0, "look": "rex"},
+            "owner": {"at": [3.1, 0.0, 3.6], "facing": -140.0, "look": "rex"},
         },
         raw={"whip": [{"f": 0, "dir": 1, "dur": 7}]})
 
     add("12", "hero_low", 50, set_name="crater-night", subject="rex",
-        azimuth=24, azimuth_to=-18, elevation=2, elevation_to=18, fov=54, fov_to=42,
-        figs={"rex": walk_path([[0.8, 0.0, 1.2], [2.4, 0.0, 2.2]], start=8, speed=0.08, look="leo")},
+        azimuth=30, azimuth_to=-10, elevation=2, elevation_to=18, fov=54, fov_to=42,
+        figs={"rex": walk_path([[0.8, 0.0, 1.2], [2.4, 0.0, 2.2]], start=8, speed=0.08, look="leo"),
+              "owner": {"at": [3.1, 0.0, 3.6], "facing": -140.0, "look": "rex"}},
         acts={"rex": [{"kind": "swing", "f": 4, "len": 14}]},
         raw={"shake": [[10, 0.4], [26, 0.0]],
              "bursts": [{"f": 10, "kind": "smoke", "at": [0.0, 1.4, -2.6], "n": 28, "color": "#2f2f2f"}]})
@@ -224,20 +226,20 @@ def main() -> None:
 
     add("16", "pull_back", 56, set_name="crater-night", subject="leo",
         sub_shots=[
-            sub_shot("three_quarter", "leo", 0, 28, azimuth=16, azimuth_to=-14, elevation=10, elevation_to=16, fov=44, fov_to=40),
-            sub_shot("pull_back", "leo", 28, "end", azimuth=-14, azimuth_to=18, elevation=18, elevation_to=30, fov=44, fov_to=56),
+            sub_shot("three_quarter", "leo", 0, 28, azimuth=16, azimuth_to=-24, elevation=10, elevation_to=16, fov=44, fov_to=40),
+            sub_shot("pull_back", "leo", 28, "end", azimuth=-24, azimuth_to=8, elevation=18, elevation_to=30, fov=44, fov_to=56),
         ],
         figs={"leo": {"at": "prev"}},
         acts={"leo": [{"kind": "headDrop", "f": 10, "len": 36}]},
         raw={"chatHud": [{"f": 28, "text": "Leo left the game", "color": "#cbd5e1"}]})
 
     add("17", "three_quarter", 58, set_name="spawn-dawn-circle", cut=True, subject="owner",
-        azimuth=-20, azimuth_to=14, elevation=10, elevation_to=6, fov=44, fov_to=38,
+        azimuth=-20, azimuth_to=14, elevation=16, elevation_to=12, fov=44, fov_to=38,
         figs={
             "owner": walk_path([[2.2, 0.0, 3.0], [1.4, 0.0, 2.2]], start=0, speed=0.05, look="leo"),
             "leo": {"at": [-2.0, 0.0, 2.2], "facing": 35.0, "look": "owner"},
             "mina": {"at": [-2.8, 0.0, 2.8], "facing": -96.0, "look": "owner"},
-            "rex": {"at": [3.8, 0.0, 3.2], "facing": -35.0, "look": "owner"},
+            "rex": {"at": [2.8, 0.0, 2.8], "facing": -35.0, "look": "owner"},
         },
         acts={"owner": [{"kind": "headDrop", "f": 20, "len": 30}]})
 

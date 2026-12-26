@@ -143,7 +143,7 @@ def main() -> None:
 
     # --- ACT 2: NIGHT COOP & WOLF SCARE (07-12, coop-yard-night, cut #1) ---
     add("07", "high_angle", 48, set_name="coop-yard-night", cut=True, subject="two:wolf,c1",
-        azimuth=-26, azimuth_to=16, elevation=26, elevation_to=12, fov=54, fov_to=44,
+        azimuth=-26, azimuth_to=16, elevation=26, elevation_to=12, fov=54, fov_to=44, headroom=0.26,
         figs={
             "wolf": walk_path([[-3.4, 0.0, 1.8], [-1.6, 0.0, 1.8]], start=0, speed=0.08, look="c1"),
             "bruno": {"at": [2.4, 0.0, 2.0], "facing": -145.0, "look": "wolf"},
@@ -193,8 +193,8 @@ def main() -> None:
             "tessa": {"at": [-3.2, 0.0, 3.0], "facing": 35.0, "look": "ben"},
             "golem": {"at": [3.4, 0.0, 2.8], "facing": -140.0, "look": "ben"},
             "c1": {"at": [0.4, 0.0, 3.0], "facing": -140.0},
-            "c2": {"at": [-0.2, 0.0, 3.4], "facing": 20.0},
-            "c3": {"at": [1.0, 0.0, 3.2], "facing": -140.0},
+            "c2": {"at": [-1.4, 0.0, 1.4], "facing": 20.0},
+            "c3": {"at": [1.8, 0.0, 1.6], "facing": -140.0},
         },
         props=[hold_item("ben", "bread")],
         raw={"whip": [{"f": 0, "dir": 1, "dur": 7}]})
@@ -206,8 +206,12 @@ def main() -> None:
 
     add("15", "birds_eye", 48, set_name="hay-feast-day", subject="two:ben,c2",
         azimuth=-22, azimuth_to=18, elevation=38, elevation_to=16, fov=56, fov_to=44,
-        figs={"c2": walk_path([[-0.2, 0.0, 3.4], [-1.2, 0.0, 2.6]], start=0, speed=0.04),
-              "c3": walk_path([[1.0, 0.0, 3.2], [0.6, 0.0, 1.8]], start=0, speed=0.04)},
+        sub_shots=[
+            sub_shot("birds_eye", "two:ben,c2", 0, 24, azimuth=0, azimuth_to=14, elevation=10, elevation_to=16, fov=48, fov_to=40),
+            sub_shot("two_shot", "two:ben,c2", 24, "end", azimuth=18, azimuth_to=-16, elevation=12, elevation_to=14, fov=46, fov_to=38),
+        ],
+        figs={"c2": walk_path([[-1.4, 0.0, 1.4], [-1.8, 0.0, 1.6]], start=0, speed=0.04),
+              "c3": walk_path([[1.8, 0.0, 1.6], [1.4, 0.0, 1.0]], start=0, speed=0.04)},
         acts={"ben": [{"kind": "wave", "f": 8, "len": 26}]})
 
     add("16", "three_quarter", 62, set_name="hay-feast-day", subject="bruno",
@@ -216,7 +220,7 @@ def main() -> None:
         acts={"bruno": [{"kind": "nod", "f": 18, "len": 30}]})
 
     add("17", "hero_low", 36, set_name="hay-feast-day", subject="two:c1,c2",
-        azimuth=22, azimuth_to=-16, elevation=2, elevation_to=14, fov=48, fov_to=38,
+        azimuth=22, azimuth_to=-16, elevation=2, elevation_to=14, fov=48, fov_to=38, headroom=0.30,
         figs={"c1": walk_path([[-0.4, 0.0, 2.4], [0.0, 0.0, 2.2]], start=0, speed=0.03)},
         acts={"bruno": [{"kind": "thumbsUp", "f": 10, "len": 22}]})
 
@@ -229,7 +233,7 @@ def main() -> None:
 
     # --- ACT 4: FLASHBACK & BAZAAR CALLBACK (19-26, chicken-bazaar-day, cut #3) ---
     add("19", "crane_dive", 56, set_name="chicken-bazaar-day", cut=True, subject="bruno",
-        azimuth=-28, azimuth_to=18, elevation=46, elevation_to=14, fov=56, fov_to=44,
+        azimuth=30, azimuth_to=60, elevation=46, elevation_to=14, fov=56, fov_to=44,
         figs={
             "bruno": {"at": [2.0, 0.0, 2.0], "facing": -145.0, "look": "ben"},
             "ben": {"at": [-2.0, 0.0, 2.2], "facing": 35.0, "look": "bruno"},
@@ -269,7 +273,7 @@ def main() -> None:
              "bursts": [{"f": 10, "kind": "sparkle", "at": [0.0, 3.0, 2.4], "n": 24, "color": "#FDE047"}]})
 
     add("24", "hero_low", 36, set_name="chicken-bazaar-day", subject="bruno",
-        azimuth=14, azimuth_to=30, elevation=12, elevation_to=22, fov=52, fov_to=42,
+        azimuth=14, azimuth_to=30, elevation=12, elevation_to=22, fov=52, fov_to=42, headroom=0.30,
         figs={"bruno": {"at": "prev", "look": "ben"}},
         acts={"bruno": [{"kind": "wave", "f": 8, "len": 24}]},
         props=[hold_item("bruno", "bread")],
