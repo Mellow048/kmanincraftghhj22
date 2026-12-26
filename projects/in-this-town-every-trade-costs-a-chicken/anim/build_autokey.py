@@ -148,7 +148,7 @@ def main() -> None:
             "wolf": walk_path([[-3.4, 0.0, 1.8], [-1.6, 0.0, 1.8]], start=0, speed=0.08, look="c1"),
             "bruno": {"at": [2.4, 0.0, 2.0], "facing": -145.0, "look": "wolf"},
             "golem": {"at": [3.6, 0.0, 3.0], "facing": -140.0, "look": "wolf"},
-            "c1": {"at": [0.2, 0.0, 1.8], "facing": -145.0},
+            "c1": {"at": [0.2, 0.0, 1.8], "facing": -65.0},
             "c2": {"at": [1.0, 0.0, 3.2], "facing": -145.0},
         },
         raw={"whip": [{"f": 0, "dir": 1, "dur": 7}]})
@@ -188,20 +188,21 @@ def main() -> None:
     add("13", "high_angle", 62, set_name="hay-feast-day", cut=True, subject="two:ben,c1",
         azimuth=-26, azimuth_to=16, elevation=26, elevation_to=12, fov=56, fov_to=44,
         figs={
-            "ben": walk_path([[-2.4, 0.0, 2.2], [-1.0, 0.0, 2.0]], start=0, speed=0.06, look="bruno"),
+            "ben": {"at": [-1.6, 0.0, 2.2], "facing": -70.0, "look": "bruno"},
             "bruno": {"at": [2.2, 0.0, 2.0], "facing": -145.0, "look": "ben"},
             "tessa": {"at": [-3.2, 0.0, 3.0], "facing": 35.0, "look": "ben"},
-            "golem": {"at": [3.4, 0.0, 2.8], "facing": -140.0, "look": "ben"},
-            "c1": {"at": [0.4, 0.0, 3.0], "facing": -140.0},
+            "golem": {"at": [6.0, 0.0, 5.0], "facing": -140.0, "look": "ben"},
+            "c1": {"at": [0.4, 0.0, 3.0], "facing": -65.0},
             "c2": {"at": [-1.4, 0.0, 1.4], "facing": 20.0},
             "c3": {"at": [1.8, 0.0, 1.6], "facing": -140.0},
         },
         props=[hold_item("ben", "bread")],
+        acts={"ben": [{"kind": "nod", "f": 8, "len": 26}]},
         raw={"whip": [{"f": 0, "dir": 1, "dur": 7}]})
 
     add("14", "closeup", 38, set_name="hay-feast-day", subject="two:c1,ben",
         azimuth=20, azimuth_to=-14, elevation=8, elevation_to=2, fov=42, fov_to=34,
-        figs={"c1": walk_path([[0.4, 0.0, 3.0], [-0.4, 0.0, 2.4]], start=0, speed=0.04)},
+        figs={"c1": {"at": [0.0, 0.0, 2.8], "facing": 20.0}},
         props=[hold_item("ben", "bread")])
 
     add("15", "birds_eye", 48, set_name="hay-feast-day", subject="two:ben,c2",
@@ -211,7 +212,9 @@ def main() -> None:
             sub_shot("two_shot", "two:ben,c2", 24, "end", azimuth=18, azimuth_to=-16, elevation=12, elevation_to=14, fov=46, fov_to=38),
         ],
         figs={"c2": walk_path([[-1.4, 0.0, 1.4], [-1.8, 0.0, 1.6]], start=0, speed=0.04),
-              "c3": walk_path([[1.8, 0.0, 1.6], [1.4, 0.0, 1.0]], start=0, speed=0.04)},
+              "c3": walk_path([[1.8, 0.0, 1.6], [1.4, 0.0, 1.0]], start=0, speed=0.04),
+              "tessa": walk_path([[-3.2, 0.0, 3.0], [-4.2, 0.0, 3.2]], start=0, speed=0.04, look="ben"),
+              "bruno": {"at": [2.6, 0.0, 2.8], "facing": -120.0, "look": "ben"}},
         acts={"ben": [{"kind": "wave", "f": 8, "len": 26}]})
 
     add("16", "three_quarter", 62, set_name="hay-feast-day", subject="bruno",
@@ -221,7 +224,8 @@ def main() -> None:
 
     add("17", "hero_low", 36, set_name="hay-feast-day", subject="two:c1,c2",
         azimuth=22, azimuth_to=-16, elevation=2, elevation_to=14, fov=48, fov_to=38, headroom=0.30,
-        figs={"c1": walk_path([[-0.4, 0.0, 2.4], [0.0, 0.0, 2.2]], start=0, speed=0.03)},
+        figs={"c1": walk_path([[-0.4, 0.0, 2.4], [0.0, 0.0, 2.2]], start=0, speed=0.03),
+              "c2": {"at": [-2.6, 0.0, 1.6], "facing": 20.0}},
         acts={"bruno": [{"kind": "thumbsUp", "f": 10, "len": 22}]})
 
     add("18", "quote_punch", 54, set_name="hay-feast-day", subject="bruno",
@@ -265,7 +269,7 @@ def main() -> None:
             sub_shot("two_shot", "two:ben,bruno", 0, 28, azimuth=-22, azimuth_to=14, elevation=10, elevation_to=16, fov=48, fov_to=40),
             sub_shot("pull_back", "two:ben,bruno", 28, "end", azimuth=16, azimuth_to=-20, elevation=18, elevation_to=32, fov=44, fov_to=56),
         ],
-        figs={"ben": walk_path([[-1.4, 0.0, 2.2], [-1.0, 0.0, 2.0]], start=0, speed=0.03, look="bruno")},
+        figs={"ben": {"at": [-1.2, 0.0, 2.0], "facing": -70.0, "look": "bruno"}},
         acts={"ben": [{"kind": "thumbsUp", "f": 8, "len": 28}], "bruno": [{"kind": "wave", "f": 12, "len": 28}]},
         props=[hold_item("ben", "iron_sword")],
         raw={"blockProps": bp_free, "texts": tx_free,
@@ -282,7 +286,7 @@ def main() -> None:
     add("25", "hay_feast_check" if False else "high_angle", 48, set_name="hay-feast-day", cut=True, subject="two:ben,c1",
         azimuth=-22, azimuth_to=18, elevation=24, elevation_to=12, fov=54, fov_to=42,
         figs={
-            "ben": walk_path([[-1.8, 0.0, 2.2], [-1.0, 0.0, 2.0]], start=0, speed=0.04, look="bruno"),
+            "ben": {"at": [-1.4, 0.0, 2.2], "facing": -70.0, "look": "bruno"},
             "bruno": {"at": [1.8, 0.0, 2.2], "facing": -145.0, "look": "ben"},
             "c1": {"at": [0.4, 0.0, 2.8], "facing": 20.0},
         },
