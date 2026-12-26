@@ -133,7 +133,10 @@ def main() -> None:
 
     add("05", "two_shot", 36, set_name="poppy-fort-day", subject="two:kyle,milo",
         azimuth=-22, azimuth_to=18, elevation=10, elevation_to=18, fov=48, fov_to=40,
-        figs={"kyle": walk_path([[3.2, 0.0, 3.0], [2.4, 0.0, 2.6]], start=0, speed=0.04, look="milo")},
+        figs={
+            "kyle": walk_path([[3.2, 0.0, 3.0], [2.4, 0.0, 2.6]], start=0, speed=0.04, look="milo"),
+            "milo": {"at": [-0.8, 0.0, 2.0], "facing": -90.0, "look": "kyle"},
+        },
         acts={"kyle": [{"kind": "swing", "f": 8, "len": 16}]},
         props=[hold_item("kyle", "iron_axe")])
 
@@ -167,7 +170,11 @@ def main() -> None:
 
     add("10", "two_shot", 42, set_name="breach-wall-night", subject="two:golem,kyle",
         azimuth=-20, azimuth_to=18, elevation=10, elevation_to=16, fov=48, fov_to=40,
-        figs={"golem": walk_path([[-3.4, 0.0, 2.8], [-2.8, 0.0, 1.8]], start=0, speed=0.06, look="kyle")})
+        figs={
+            "golem": {"at": [-3.0, 0.0, 2.2], "facing": -80.0, "look": "kyle"},
+            "kyle": {"at": [1.8, 0.0, 2.2], "facing": -85.0, "look": "golem"},
+        },
+        acts={"golem": [{"kind": "nod", "f": 8, "len": 24}]})
 
     add("11", "hero_low", 58, set_name="breach-wall-night", subject="kyle",
         azimuth=-24, azimuth_to=18, elevation=2, elevation_to=16, fov=54, fov_to=42,
@@ -178,7 +185,10 @@ def main() -> None:
 
     add("12", "two_shot", 36, set_name="breach-wall-night", subject="two:milo,kyle",
         azimuth=20, azimuth_to=-16, elevation=10, elevation_to=16, fov=48, fov_to=40,
-        figs={"milo": walk_path([[-1.2, 0.0, 2.0], [-0.6, 0.0, 2.2]], start=0, speed=0.04, look="kyle")},
+        figs={
+            "milo": walk_path([[-1.2, 0.0, 2.0], [-0.6, 0.0, 2.2]], start=0, speed=0.04, look="kyle"),
+            "kyle": {"at": [1.2, 0.0, 2.0], "facing": 95.0, "look": "milo"},
+        },
         acts={"milo": [{"kind": "crouch", "f": 8, "len": 22}]})
 
     # --- ACT 3: DISCOVERY & SILENCE SIGN REVEAL (13-18, poppy-fort-day, cut #2) ---
@@ -195,7 +205,10 @@ def main() -> None:
 
     add("14", "two_shot", 36, set_name="poppy-fort-day", subject="two:jade,milo",
         azimuth=20, azimuth_to=-16, elevation=10, elevation_to=18, fov=48, fov_to=40,
-        figs={"jade": {"at": "prev", "look": "milo"}},
+        figs={
+            "jade": {"at": "prev", "look": "milo"},
+            "milo": {"at": [-1.8, 0.0, 2.2], "facing": 90.0, "look": "jade"},
+        },
         acts={"jade": [{"kind": "headDrop", "f": 8, "len": 22}]})
 
     add("15", "two_shot", 50, set_name="poppy-fort-day", subject="two:milo,jade",
@@ -259,7 +272,7 @@ def main() -> None:
             sub_shot("two_shot", "two:milo,owner", 0, 28, azimuth=-22, azimuth_to=14, elevation=10, elevation_to=16, fov=48, fov_to=40),
             sub_shot("pull_back", "two:milo,owner", 28, "end", azimuth=16, azimuth_to=-20, elevation=18, elevation_to=32, fov=44, fov_to=56),
         ],
-        figs={"milo": walk_path([[-1.8, 0.0, 2.2], [-1.0, 0.0, 2.0]], start=0, speed=0.04, look="owner")},
+        figs={"milo": {"at": [-1.4, 0.0, 2.2], "facing": -70.0, "look": "owner"}},
         acts={"milo": [{"kind": "wave", "f": 8, "len": 28}], "owner": [{"kind": "thumbsUp", "f": 12, "len": 28}]},
         raw={"blockProps": bp_mom, "texts": tx_mom,
              "items": item_rain_burst("poppy", (0.0, 5.2, 2.6), count=10, spread=2.2, f=6, stagger=2, land_y=0.2),
@@ -273,8 +286,8 @@ def main() -> None:
     add("25", "high_angle", 48, set_name="poppy-fort-day", cut=True, subject="two:milo,jade",
         azimuth=-22, azimuth_to=18, elevation=24, elevation_to=12, fov=54, fov_to=42,
         figs={
-            "milo": walk_path([[-1.6, 0.0, 2.2], [-1.0, 0.0, 2.0]], start=0, speed=0.04, look="jade"),
-            "jade": {"at": [1.8, 0.0, 2.4], "facing": -145.0, "look": "milo"},
+            "milo": {"at": [-1.2, 0.0, 2.2], "facing": -70.0, "look": "jade"},
+            "jade": {"at": [1.8, 0.0, 2.4], "facing": -65.0, "look": "milo"},
         },
         acts={"milo": [{"kind": "wave", "f": 8, "len": 26}], "jade": [{"kind": "wave", "f": 10, "len": 26}]})
 
