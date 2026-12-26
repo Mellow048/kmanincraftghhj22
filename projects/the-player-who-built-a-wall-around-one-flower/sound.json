@@ -5,24 +5,87 @@
     "trackFrom": 2.5,
     "gain": -14,
     "sections": [
-      { "from": "01", "mood": "hope", "track": "assets/music/up_happy.m4a", "gain": 0 },
-      { "from": "07", "mood": "sad", "track": "assets/music/up_sad.m4a", "gain": 0.6 },
-      { "from": "15", "mood": "sad", "track": "assets/music/up_sad.m4a", "gain": -0.5 },
-      { "from": "16", "mood": "none" },
-      { "from": "19", "mood": "hope", "track": "assets/music/up_happy.m4a", "gain": 0.7 },
-      { "from": "23", "mood": "wonder", "track": "assets/music/up_happy.m4a", "gain": 1.0 }
+      {
+        "from": "01",
+        "mood": "hope",
+        "track": "assets/music/up_happy.m4a",
+        "gain": 0
+      },
+      {
+        "from": "07",
+        "mood": "sad",
+        "track": "assets/music/up_sad.m4a",
+        "gain": 0.6
+      },
+      {
+        "from": "15",
+        "mood": "sad",
+        "track": "assets/music/up_sad.m4a",
+        "gain": -0.5
+      },
+      {
+        "from": "16",
+        "mood": "none"
+      },
+      {
+        "from": "19",
+        "mood": "hope",
+        "track": "assets/music/up_happy.m4a",
+        "gain": -0.8
+      },
+      {
+        "from": "23",
+        "mood": "wonder",
+        "track": "assets/music/up_happy.m4a",
+        "gain": -0.2
+      }
     ]
   },
   "beds": [
-    { "from": "01", "to": "06", "bed": "village", "gain": -25 },
-    { "from": "07", "to": "15", "bed": "night", "gain": -24 },
-    { "from": "16", "to": "26", "bed": "village", "gain": -25 }
+    {
+      "from": "01",
+      "to": "06",
+      "bed": "village",
+      "gain": -25
+    },
+    {
+      "from": "07",
+      "to": "15",
+      "bed": "night",
+      "gain": -24
+    },
+    {
+      "from": "16",
+      "to": "26",
+      "bed": "village",
+      "gain": -25
+    }
   ],
   "sfx": [
-    { "cue": "03", "sfx": "place", "word": "stacked" },
-    { "cue": "07", "sfx": "whoosh", "word": "crept" },
-    { "cue": "11", "sfx": "crack", "word": "dust" },
-    { "cue": "17", "sfx": "pop", "word": "carved" },
-    { "cue": "23", "sfx": "sparkle", "word": "burst" }
+    {
+      "cue": "03",
+      "sfx": "place",
+      "word": "stacked"
+    },
+    {
+      "cue": "07",
+      "sfx": "whoosh",
+      "word": "crept"
+    },
+    {
+      "cue": "11",
+      "sfx": "crack",
+      "word": "dust"
+    },
+    {
+      "cue": "17",
+      "sfx": "pop",
+      "word": "carved"
+    },
+    {
+      "cue": "23",
+      "sfx": "sparkle",
+      "word": "burst"
+    }
   ]
 }
