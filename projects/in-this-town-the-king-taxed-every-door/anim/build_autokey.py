@@ -179,6 +179,10 @@ def main() -> None:
         set_name="castle-plaza-day",
         cut=True,
         subject="rex",
+        sub_shots=[
+            sub_shot("quote_punch", "rex", 0, 22, azimuth=28, azimuth_to=8, elevation=8, elevation_to=5, fov=45, fov_to=37),
+            sub_shot("hero_low", "rex", 22, "end", azimuth=-24, azimuth_to=12, elevation=4, elevation_to=12, fov=46, fov_to=40),
+        ],
         figs={"rex": {"at": [0.0, 4.0, -4.0], "facing": 0.0}},
         acts={"rex": [{"kind": "talk", "f": 0, "len": 40}, {"kind": "wave", "f": 4, "len": 28}, {"kind": "expr", "f": 0, "len": 40, "expr": "excited"}]},
         props=[hold_item("rex", "emerald")],
@@ -374,6 +378,10 @@ def main() -> None:
         "24", "quote_punch", 45,
         set_name="hero-lane-night",
         subject="leo",
+        sub_shots=[
+            sub_shot("quote_punch", "leo", 0, 22, azimuth=-26, azimuth_to=-6, elevation=8, elevation_to=5, fov=45, fov_to=37),
+            sub_shot("two_shot", "two:leo,rex", 22, "end", azimuth=18, azimuth_to=-14, elevation=10, elevation_to=14, fov=48, fov_to=40),
+        ],
         figs={
             "leo": {"at": [-1.0, 0.0, 2.4], "facing": -20.0, "look": "rex"},
             "rex": {"at": [1.8, 0.0, 2.4], "facing": 90.0, "look": "leo"},

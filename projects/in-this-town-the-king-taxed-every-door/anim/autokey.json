@@ -1105,7 +1105,36 @@
     "fov": 45.0,
     "fovTo": 37.0,
     "ease": "expoOut",
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "subject": "rex",
+      "start": 0,
+      "azimuth": 28,
+      "elevation": 8,
+      "fov": 45,
+      "end": 22,
+      "azimuthTo": 8,
+      "elevationTo": 5,
+      "fovTo": 37,
+      "move": "cut",
+      "ease": "expoOut"
+     },
+     {
+      "shot": "hero_low",
+      "subject": "rex",
+      "start": 22,
+      "azimuth": -24,
+      "elevation": 4,
+      "fov": 46,
+      "end": "end",
+      "azimuthTo": 12,
+      "elevationTo": 12,
+      "fovTo": 40,
+      "move": "cut"
+     }
+    ]
    },
    "figs": {
     "rex": {
@@ -1164,13 +1193,18 @@
    "compose": {
     "see": [
      {
-      "id": "rex"
+      "id": "rex",
+      "f": [
+       0,
+       22
+      ]
      }
     ]
    },
    "frame": [
     "rex"
-   ]
+   ],
+   "fit": false
   },
   "09": {
    "set": "hero-lane-day",
@@ -3669,7 +3703,36 @@
     "fovTo": 37.0,
     "ease": "expoOut",
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "subject": "leo",
+      "start": 0,
+      "azimuth": -26,
+      "elevation": 8,
+      "fov": 45,
+      "end": 22,
+      "azimuthTo": -6,
+      "elevationTo": 5,
+      "fovTo": 37,
+      "move": "cut",
+      "ease": "expoOut"
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:leo,rex",
+      "start": 22,
+      "azimuth": 18,
+      "elevation": 10,
+      "fov": 48,
+      "end": "end",
+      "azimuthTo": -14,
+      "elevationTo": 14,
+      "fovTo": 40,
+      "move": "cut"
+     }
+    ]
    },
    "figs": {
     "leo": {
@@ -3756,8 +3819,8 @@
      {
       "id": "leo",
       "f": [
-       8,
-       "end"
+       0,
+       22
       ]
      }
     ],
@@ -3765,7 +3828,8 @@
    },
    "frame": [
     "leo"
-   ]
+   ],
+   "fit": false
   },
   "25": {
    "set": "hero-lane-night",
