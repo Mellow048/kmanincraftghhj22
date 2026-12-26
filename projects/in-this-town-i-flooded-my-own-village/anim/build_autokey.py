@@ -166,7 +166,7 @@ def main() -> None:
         subject="two:leo,mom",
         sub_shots=[
             sub_shot("crane_dive", "two:leo,mom", 0, 34, azimuth=-24, azimuth_to=10, elevation=48, elevation_to=12, fov=54, fov_to=46),
-            sub_shot("medium", "leo", 34, "end", azimuth=20, azimuth_to=-8, elevation=5, fov=44, fov_to=37),
+            sub_shot("medium", "leo", 34, "end", azimuth=10, azimuth_to=-18, elevation=5, fov=44, fov_to=37),
         ],
         figs={
             "leo": walk_path([[0.8, 0.0, 4.0], [0.2, 0.0, 3.6]], start=0, speed=0.025, look=[0.2, 0.1, 2.2]),
@@ -305,9 +305,13 @@ def main() -> None:
         set_name="town-ruins-night",
         cut=True,
         subject="creeper1",
+        sub_shots=[
+            sub_shot("whip_pan", "creeper1", 0, 25, azimuth=-20, azimuth_to=14, elevation=10, elevation_to=16, fov=48, fov_to=40, ease="expoIn"),
+            sub_shot("birds_eye", "two:golem,creeper1", 25, "end", azimuth=18, azimuth_to=-16, elevation=34, elevation_to=14, fov=46, fov_to=38),
+        ],
         figs={
             "golem": {"at": [-2.6, 0.0, 3.4], "facing": 15.0},
-            "creeper1": walk_path([[2.2, 0.0, 2.8], [5.8, 0.0, 1.3]], start=0, speed=0.056, look=[6.5, 1.0, -1.0]),
+            "creeper1": walk_path([[2.2, 0.0, 2.8], [5.5, 0.0, 1.4]], start=0, speed=0.056, look=[6.5, 1.0, -1.0]),
         },
         acts={
             "golem": [{"kind": "headDrop", "f": 0, "len": 72}],
@@ -440,7 +444,7 @@ def main() -> None:
             # Continuous walk RIGHT past sleeping golem (stays >3m from golem or running fast!)
             "creeper1": run_path([[-3.2, 0.0, 3.2], [1.2, 0.0, 2.4]], start=0, speed=0.068, look=[5.0, 0.0, 2.0]),
             "creeper2": run_path([[-4.6, 0.0, 4.0], [-1.2, 0.0, 3.8]], start=0, speed=0.056, look=[3.0, 0.0, 3.5]),
-            "creeper3": run_path([[-5.8, 0.0, 2.6], [-4.2, 0.0, 1.4]], start=0, speed=0.032, look=[-5.5, 1.0, -1.0]),
+            "creeper3": run_path([[-5.4, 0.0, 3.2], [-4.2, 0.0, 1.4]], start=0, speed=0.032, look=[-5.5, 1.0, -1.0]),
         },
         acts={
             "golem": [{"kind": "headDrop", "f": 0, "len": 72}],
@@ -456,7 +460,7 @@ def main() -> None:
         subject={"at": [-6.0, 1.2, -0.4], "h": 2.4, "span": 3.2},
         elevation=56, elevation_to=34, fov=56, fov_to=46, azimuth=24, azimuth_to=-10,
         figs={
-            "creeper3": {"at": [-4.2, 0.0, 1.4], "look": [-5.5, 1.0, -1.0]},
+            "creeper3": {"at": [-4.6, 0.0, 1.0], "look": [-5.5, 1.0, -1.0]},
             "creeper1": run_path([[1.2, 0.0, 2.4], [5.0, 0.0, 1.0]], start=0, speed=0.06, look=[6.5, 1.0, -1.0]),
             "creeper2": run_path([[-1.2, 0.0, 3.8], [1.6, 0.0, 3.8]], start=0, speed=0.045, look=[5.0, 0.0, 3.5]),
             "golem": {"at": [1.8, 0.0, 3.2], "facing": 20.0},
@@ -550,6 +554,7 @@ def main() -> None:
         set_name="hero-house-night",
         subject={"at": [0.0, 1.2, -1.0], "h": 2.6, "span": 4.2},
         elevation=66, elevation_to=44, fov=56, fov_to=48, azimuth=22, azimuth_to=-16,
+        compose={"see": [{"name": "target", "at": [0.0, 5.05, -1.0], "f": [8, "end"]}]},
         figs={
             "mom": {"at": [1.6, 0.0, 4.0], "look": [0.0, 1.6, -2.0]},
             "mayor": {"at": [3.0, 0.0, 4.2], "look": [0.0, 1.6, -2.0]},
@@ -663,7 +668,7 @@ def main() -> None:
             "creeper2": {"at": [-3.8, -0.55, 1.8], "look": "leo", "wading": True},
             "mom": {"at": [1.6, 0.0, 4.0], "facing": 145.0, "look": "leo"},
             "mayor": {"at": [3.0, 0.0, 4.2], "facing": 140.0, "look": "leo"},
-            "farmer": {"at": [4.6, 0.0, 3.4], "facing": 135.0, "look": "leo"},
+            "farmer": {"at": [6.5, 0.0, 3.4], "facing": 135.0, "look": "leo"},
         },
         acts={
             "leo": [{"kind": "lift", "f": 8, "len": 44}],
@@ -683,13 +688,13 @@ def main() -> None:
         cut=True,
         subject="creeper1",
         sub_shots=[
-            sub_shot("quote_punch", "creeper1", 0, 32, azimuth=18, azimuth_to=-6, elevation=4, elevation_to=0, fov=44, fov_to=35),
-            sub_shot("low_angle", "creeper1", 32, "end", azimuth=-18, azimuth_to=12, elevation=-4, elevation_to=-10, fov=42, fov_to=35),
+            sub_shot("quote_punch", "creeper1", 0, 32, azimuth=18, azimuth_to=-6, elevation=4, elevation_to=0, fov=44, fov_to=35, headroom=0.50),
+            sub_shot("low_angle", "creeper1", 32, "end", azimuth=-18, azimuth_to=12, elevation=-4, elevation_to=-10, fov=42, fov_to=35, headroom=0.50),
         ],
         figs={
             "creeper1": {"at": [-0.8, -0.55, 1.5], "look": "leo", "wading": True},
             "creeper2": {"at": [-3.8, -0.55, 1.8], "look": "leo", "wading": True},
-            "leo": {"at": [-0.4, 0.0, 0.5], "look": "creeper1"},
+            "leo": {"at": [-0.8, 0.0, 0.9], "look": "creeper1"},
         },
         acts={
             "leo": [{"kind": "crouch", "f": 8, "len": 56}],
@@ -709,8 +714,9 @@ def main() -> None:
         set_name="hero-house-night",
         cut=True,
         subject="two:creeper1,leo",
+        compose={"see": [{"id": "creeper1", "f": [0, 12]}, {"id": "leo", "f": [0, 34]}]},
         sub_shots=[
-            sub_shot("birds_eye", "two:creeper1,leo", 0, 34, azimuth=-20, azimuth_to=18, elevation=58, elevation_to=36, fov=54, fov_to=46),
+            sub_shot("birds_eye", "two:creeper1,leo", 0, 34, azimuth=-20, azimuth_to=18, elevation=58, elevation_to=40, fov=54, fov_to=46),
             sub_shot("face_closeup", "leo", 34, "end", azimuth=14, azimuth_to=-10, elevation=2, fov=44, fov_to=37),
         ],
         figs={
@@ -767,8 +773,8 @@ def main() -> None:
         set_name="hero-house-night",
         subject="two:creeper2,leo",
         sub_shots=[
-            sub_shot("birds_eye", "two:creeper2,leo", 0, 38, azimuth=-22, azimuth_to=18, elevation=56, elevation_to=30, fov=54, fov_to=46),
-            sub_shot("two_shot", "two:creeper2,leo", 38, "end", azimuth=-18, azimuth_to=-6, elevation=14, elevation_to=8, fov=48, fov_to=41),
+            sub_shot("birds_eye", "two:creeper2,leo", 0, 38, azimuth=-22, azimuth_to=18, elevation=56, elevation_to=40, fov=54, fov_to=46),
+            sub_shot("two_shot", "two:creeper2,leo", 38, "end", azimuth=-18, azimuth_to=-6, elevation=14, elevation_to=8, fov=48, fov_to=41, headroom=0.36),
         ],
         figs={
             # COMEDIC DOUBLE-TAP! Creeper #2 swims right in, flashes white, BOOMS — STILL ZERO DAMAGE!
