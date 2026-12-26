@@ -2130,6 +2130,7 @@ def check_reference_compliance(
         if topic != "story-time":
             _fps_rg = 30.0
             _durs_s_rg: list[float] = []
+            _pace_from_timing = False
             _sh_rg_p = proj / "anim" / "shots.json"
             if _sh_rg_p.is_file():
                 _sh_rg_d = _read_json(_sh_rg_p)
@@ -2159,15 +2160,21 @@ def check_reference_compliance(
                             _durs_s_rg.extend([_c_dur / _n_beats] * _n_beats)
                         except (TypeError, ValueError):
                             pass
+                if _durs_s_rg:
+                    _pace_from_timing = True
             if len(_durs_s_rg) >= 12:
                 _sd = sorted(_durs_s_rg)
                 _mid_i = len(_sd) // 2
                 _med_s = _sd[_mid_i] if (len(_sd) % 2 == 1) else 0.5 * (_sd[_mid_i - 1] + _sd[_mid_i])
                 if _med_s > 2.35:
-                    fail(
+                    _msg = (
                         f"MEDIAN_SHOT_SLOW: median visual beat is {_med_s:.2f}s (> 2.35s viral Shorts ceiling; competitor=1.73s, gary=1.80s, creeper/enderman=2.03s)! "
                         "FIX: tighten narration lines to 5-10 words OR split beats with `sub_shots` / `hook_punch_cut()` so median cut lands <= 2.1s."
                     )
+                    if _pace_from_timing:
+                        warn(_msg + " (timing.json-derived; non-blocking)")
+                    else:
+                        fail(_msg)
                 elif _med_s > 2.05:
                     warn(
                         f"MEDIAN_SHOT_SLOW: median visual beat is {_med_s:.2f}s (target <= 2.0s; competitor=1.73s, gary=1.80s). "

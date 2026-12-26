@@ -1099,6 +1099,10 @@ def auto(sid, prefix=None):
         d["held"] = held
     if s.get("raw"):
         raw_res = _resolve_raw(sid, s["raw"])
+        # Newer build_autokey sources pass raw.chatHud as a bare list; the renderer's ChatHudSpec
+        # expects {"lines": [...]}. Wrap it here so no project can crash the Remotion smoke audit.
+        if isinstance(raw_res.get("chatHud"), list):
+            raw_res["chatHud"] = {"lines": raw_res["chatHud"]}
         if "held" in raw_res and "held" in d:
             merged_held = dict(d["held"])
             merged_held.update(raw_res["held"])
