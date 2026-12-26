@@ -872,9 +872,10 @@ def main() -> None:
 
     # Ensure CI Edge-TTS shots > 3.0s (05,06,07,10,11,13,20,22,26) ALWAYS cut dynamically mid-shot!
     _split_targets = {"05", "06", "07", "10", "11", "13", "20", "22", "26"}
+    _by_id = {_s.get("id"): _s for _s in sb.shots} if isinstance(sb.shots, list) else sb.shots
     for _sid, _preset, _dur in meta:
-        if _sid in _split_targets and _sid in sb.shots:
-            _sh = sb.shots[_sid]
+        if _sid in _split_targets and _sid in _by_id:
+            _sh = _by_id[_sid]
             _raw = _sh.setdefault("raw", {})
             if not _raw.get("subShots"):
                 _subj = _sh.get("subject", "leo")
