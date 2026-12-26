@@ -97,7 +97,7 @@ def main() -> None:
         figs={
             "sam": walk_path([[-2.4, 0.0, 2.2], [-1.8, 0.0, 2.4]], start=0, speed=0.04, look="grin"),
             "grin": walk_path([[2.6, 0.0, 1.8], [2.0, 0.0, 2.0]], start=0, speed=0.04, look="sam"),
-            "clara": {"at": [-0.2, 0.0, 3.6], "facing": 20.0, "look": "grin"},
+            "clara": {"at": [-0.4, 0.0, 2.0], "facing": 20.0, "look": "grin"},
             "chick": {"at": [0.4, 0.0, 1.2], "facing": 15.0},
         },
         acts={"sam": [{"kind": "wave", "f": 10, "len": 26}], "grin": [{"kind": "point", "f": 14, "len": 28}]},
@@ -106,7 +106,7 @@ def main() -> None:
 
     add("02", "birds_eye", 46, set_name="skybridge-market-day", subject="two:sam,clara",
         azimuth=24, azimuth_to=-20, elevation=42, elevation_to=16, fov=56, fov_to=44,
-        figs={"clara": walk_path([[-0.2, 0.0, 3.6], [-0.4, 0.0, 2.8]], start=0, speed=0.04, look="grin")},
+        figs={"clara": walk_path([[-0.4, 0.0, 2.0], [-0.4, 0.0, 2.8]], start=0, speed=0.04, look="grin")},
         acts={"clara": [{"kind": "shrug", "f": 8, "len": 26}]},
         raw={"blockProps": bp_ban, "texts": tx_ban})
 
@@ -119,6 +119,10 @@ def main() -> None:
 
     add("04", "quote_punch", 52, set_name="skybridge-market-day", subject="grin",
         azimuth=26, azimuth_to=-8, elevation=6, elevation_to=2, fov=42, fov_to=34,
+        sub_shots=[
+            sub_shot("quote_punch", "grin", 0, 26, azimuth=26, azimuth_to=-8, elevation=6, elevation_to=2, fov=42, fov_to=34, ease="expoOut", headroom=0.19),
+            sub_shot("two_shot", "grin", 26, "end", azimuth=-8, azimuth_to=8, elevation=2, elevation_to=6, fov=46, fov_to=40, headroom=0.28),
+        ],
         figs={"grin": {"at": "prev", "look": "sam"}},
         acts={"grin": [{"kind": "talk", "f": 0, "len": 40}, {"kind": "wave", "f": 12, "len": 26}]},
         props=[hold_item("grin", "emerald")],
@@ -126,7 +130,10 @@ def main() -> None:
 
     add("05", "two_shot", 48, set_name="skybridge-market-day", subject="two:sam,clara",
         azimuth=-22, azimuth_to=20, elevation=10, elevation_to=18, fov=50, fov_to=42,
-        figs={"sam": walk_path([[-1.8, 0.0, 2.4], [-1.2, 0.0, 2.2]], start=0, speed=0.04, look="clara")},
+        figs={
+            "sam": walk_path([[-1.8, 0.0, 2.4], [-1.0, 0.0, 2.6]], start=0, speed=0.04, look="clara"),
+            "clara": {"at": [-0.4, 0.0, 2.8], "facing": 10.0, "look": "sam"},
+        },
         acts={"sam": [{"kind": "nod", "f": 8, "len": 26}]},
         props=[hold_item("sam", "bread")])
 
@@ -183,7 +190,7 @@ def main() -> None:
         ],
         figs={
             "sam": walk_path([[-2.4, 0.0, 2.4], [-1.2, 0.0, 2.2]], start=0, speed=0.05, look="chick"),
-            "chick": {"at": [0.4, 0.0, 2.8], "facing": -145.0},
+            "chick": {"at": [-0.4, 0.0, 2.4], "facing": 10.0},
             "clara": {"at": [-3.0, 0.0, 1.6], "facing": 35.0, "look": "sam"},
             "baker": {"at": [3.2, 0.0, 1.8], "facing": -145.0, "look": "sam"},
         },
@@ -191,11 +198,15 @@ def main() -> None:
 
     add("14", "closeup", 46, set_name="flower-park-day", subject="two:chick,sam",
         azimuth=20, azimuth_to=-14, elevation=8, elevation_to=2, fov=42, fov_to=34,
-        figs={"chick": walk_path([[0.4, 0.0, 2.8], [0.0, 0.0, 2.4]], start=0, speed=0.03)},
+        figs={"chick": walk_path([[-0.4, 0.0, 2.4], [0.0, 0.0, 2.4]], start=0, speed=0.03)},
         acts={"sam": [{"kind": "crouch", "f": 10, "len": 26}]})
 
     add("15", "birds_eye", 48, set_name="flower-park-day", subject="two:clara,baker",
         azimuth=-22, azimuth_to=18, elevation=38, elevation_to=16, fov=56, fov_to=44,
+        sub_shots=[
+            sub_shot("birds_eye", "two:clara,baker", 0, 26, azimuth=-22, azimuth_to=18, elevation=38, elevation_to=16, fov=56, fov_to=44),
+            sub_shot("two_shot", "two:clara,baker", 26, "end", azimuth=14, azimuth_to=-12, elevation=10, elevation_to=16, fov=46, fov_to=40),
+        ],
         figs={"clara": walk_path([[-3.0, 0.0, 1.6], [-2.4, 0.0, 1.8]], start=0, speed=0.03, look="sam")},
         acts={"clara": [{"kind": "doubleTake", "f": 10, "len": 26}]})
 
@@ -251,10 +262,10 @@ def main() -> None:
             sub_shot("two_shot", "two:sam,clara", 0, 28, azimuth=-22, azimuth_to=14, elevation=10, elevation_to=16, fov=48, fov_to=40),
             sub_shot("pull_back", "two:sam,clara", 28, "end", azimuth=16, azimuth_to=-20, elevation=18, elevation_to=32, fov=44, fov_to=56),
         ],
-        figs={"sam": walk_path([[-2.0, 0.0, 2.4], [-1.4, 0.0, 2.0]], start=0, speed=0.04, look="clara")},
+        figs={"sam": walk_path([[-2.0, 0.0, 2.4], [-2.4, 0.0, 2.8]], start=0, speed=0.04, look="clara")},
         acts={"sam": [{"kind": "thumbsUp", "f": 8, "len": 28}], "clara": [{"kind": "wave", "f": 12, "len": 26}]},
         raw={"blockProps": bp_free, "texts": tx_free,
-             "items": item_rain_burst("emerald", (0.0, 5.2, 2.6), count=10, spread=2.2, f=6, stagger=2, land_y=0.2),
+             "items": item_rain_burst("emerald", (0.0, 5.2, 2.4), count=10, spread=1.4, f=6, stagger=2, land_y=0.2),
              "bursts": [{"f": 10, "kind": "sparkle", "at": [0.0, 3.0, 2.4], "n": 24, "color": "#4ade80"}]})
 
     add("24", "hero_low", 48, set_name="skybridge-market-day", subject="grin",
@@ -266,8 +277,8 @@ def main() -> None:
     add("25", "high_angle", 48, set_name="flower-park-day", cut=True, subject="two:sam,clara",
         azimuth=-22, azimuth_to=18, elevation=24, elevation_to=12, fov=54, fov_to=42,
         figs={
-            "sam": walk_path([[-1.8, 0.0, 2.2], [-1.0, 0.0, 2.0]], start=0, speed=0.05, look="clara"),
-            "clara": {"at": [1.8, 0.0, 2.4], "facing": -145.0, "look": "sam"},
+            "sam": walk_path([[-1.8, 0.0, 2.2], [-1.0, 0.0, 2.8]], start=0, speed=0.05, look="clara"),
+            "clara": {"at": [1.8, 0.0, 2.4], "facing": 5.0, "look": "sam"},
             "chick": {"at": [0.4, 0.0, 3.0], "facing": 20.0},
         },
         acts={"sam": [{"kind": "wave", "f": 8, "len": 26}], "clara": [{"kind": "thumbsUp", "f": 10, "len": 26}]})
