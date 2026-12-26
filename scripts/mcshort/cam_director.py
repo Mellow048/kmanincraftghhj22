@@ -778,7 +778,7 @@ def _target_ctx(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, 
     if isinstance(s.get("subject"), str) and s["subject"].startswith(("two:", "group:")):
         _bs = 1.0 if (float(s.get("az0", 0.0)) + float(s.get("az1", 0.0))) >= 0.0 else -1.0
         _rf = S_ref["fwd"] if S_ref else S["fwd"]
-        if abs(_rf[0]) > 0.85:
+        if abs(S["fwd"][0]) > 0.85 or abs(_rf[0]) > 0.85:
             fa += _bs * 28.0 * DEG
         elif abs(_rf[2]) > 0.85:
             fa += _bs * 22.0 * DEG

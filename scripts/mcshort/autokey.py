@@ -277,6 +277,9 @@ def _figs(sid, s, base=None):
             w = fs["walk"]
             f_start = F(sid, w.get("start", 0))
             k = route([_fig_pt(fid, p) for p in w["via"]], f_start, w.get("speed", 0.12), n + T, facing0=fc)
+            if fs.get("face_lock") is not None:
+                for x in k:
+                    x["facing"] = round(float(fs["face_lock"]), 1)
             if fs.get("gait"):
                 for x in k:
                     if x["f"] > f_start:
