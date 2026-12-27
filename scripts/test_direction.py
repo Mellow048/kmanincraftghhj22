@@ -6722,6 +6722,27 @@ def fixture_v25_anim_templates_16_faces_and_expr_bounce(tmp: Path) -> None:
     _report("v25_anim_templates_16_faces_and_expr_bounce", ok, f"n_tpl={n_tpl} n_expr={len(prefabs.MC_FACE_EXPRS)}")
 
 
+def fixture_v26_expr_rightside_up_and_hand_attach(tmp: Path) -> None:
+    """Verify expr overlay uses rotation.x=PI (not rotation.y!), lazy skin sampling, and blockProps[].attach."""
+    import director_contract as dc
+    expr_ts = (ROOT / "src" / "minecraft" / "mobs" / "expr.ts").read_text(encoding="utf-8")
+    tester_html = (ROOT / "tools" / "tester" / "tester.html").read_text(encoding="utf-8")
+    errs = dc.validate_block_props({"blockProps": [{
+        "path": [{"f": 0, "at": [0, 1, 0]}],
+        "boxes": [{"size": [0.2, 0.2, 0.1], "tex": "block/iron_block"}],
+        "attach": [{"who": "hero", "f0": 0, "f1": 30}],
+    }]})
+    ok = (
+        "mesh.rotation.x = Math.PI" in expr_ts
+        and "mesh.rotation.y = Math.PI" not in expr_ts
+        and "ov.rotation.x = Math.PI" in tester_html
+        and "ov.userData.loaded" in tester_html
+        and "itemAnchor" in tester_html
+        and errs == []
+    )
+    _report("v26_expr_rightside_up_and_hand_attach", ok, f"errs={errs}")
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -6783,7 +6804,8 @@ def main() -> int:
                    fixture_v22_city_builders_and_crabwalk_ban,
                    fixture_v23_planet_hook_overlap,
                    fixture_v24_no_lazy_vanilla_standin_and_sunset_shader,
-                   fixture_v25_anim_templates_16_faces_and_expr_bounce):
+                   fixture_v25_anim_templates_16_faces_and_expr_bounce,
+                   fixture_v26_expr_rightside_up_and_hand_attach):
             try:
                 fn(tmp)
             except Exception:

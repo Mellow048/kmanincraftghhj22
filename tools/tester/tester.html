@@ -3551,7 +3551,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             seed: r.seed || 0,
             boneOffsets: _evalBoneTracks(s.id, d.id, f),
           });
-          // 16 authentic Minecraft 8x8 pixel-art expressions + 0.30s elastic head bounce (mirrors src/minecraft/mobs/expr.ts)
+          // 16 authentic Minecraft 8x8 pixel-art expressions + 0.38s crisp head bounce (`rotation.x = Math.PI` keeps hair UP!)
           if (model?.rig === 'humanoid' && model?.head === 'head' && !/skeleton|zombie|villager|piglin|witch/i.test(model.defaultTexture || '')) {
             const headG = mc.parts?.get?.('head');
             if (headG) {
@@ -3566,79 +3566,89 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                   if (a.bounce !== false && nx !== _curEx) _popF = a.f;
                   if (a.len !== undefined && f >= a.f + a.len && nextEx === 'neutral' && _curEx !== 'neutral') _popF = a.f + a.len;
                   _curEx = nextEx;
-                } else if (f - a.f < 9) { if (a.f - _popF > 4) _popF = a.f; }
+                } else if (f - a.f < 11) { if (a.f - _popF > 4) _popF = a.f; }
               }
               const _ageS = (f - _popF) / Math.max(1, P.fps || 30);
               let _bx = 1, _by = 1;
-              if (_ageS >= 0 && _ageS < 0.30) {
-                if (_ageS < 0.09) { const u = _ageS / 0.09; _bx = 1 + 0.048 * u; _by = 1 - 0.048 * u; }
-                else if (_ageS < 0.19) { const u = (_ageS - 0.09) / 0.10; _bx = 1.048 - 0.070 * u; _by = 0.952 + 0.080 * u; }
-                else { const u = (_ageS - 0.19) / 0.11; _bx = 0.978 + 0.022 * u; _by = 1.032 - 0.032 * u; }
+              if (_ageS >= 0 && _ageS < 0.38) {
+                if (_ageS < 0.08) { const u = _ageS / 0.08; _bx = 1 + 0.14 * u; _by = 1 - 0.14 * u; }
+                else if (_ageS < 0.20) { const u = (_ageS - 0.08) / 0.12; _bx = 1.14 - 0.22 * u; _by = 0.86 + 0.24 * u; }
+                else if (_ageS < 0.30) { const u = (_ageS - 0.20) / 0.10; _bx = 0.92 + 0.11 * u; _by = 1.10 - 0.13 * u; }
+                else { const u = (_ageS - 0.30) / 0.08; _bx = 1.03 - 0.03 * u; _by = 0.97 + 0.03 * u; }
               }
               if (headG.userData._exprBaseY === undefined) headG.userData._exprBaseY = headG.position.y;
               headG.scale.set(_bx, _by, _bx);
-              headG.position.y = headG.userData._exprBaseY + (_by - 1) * 1.4;
-              if (_by !== 1) headG.rotation.x += (1 - _by) * 1.85;
+              headG.position.y = headG.userData._exprBaseY + (_by - 1) * 4.5;
+              if (_by !== 1) headG.rotation.x += (1 - _by) * 1.15;
               if (!window.__MC_EXPR_CACHE__) window.__MC_EXPR_CACHE__ = new Map();
               let ov = headG.getObjectByName('mcExprOverlay');
               if (!ov) {
-                const _hChild = headG.children?.find?.((ch) => ch.isMesh && ch.material && ch.material.map && ch.material.map.image);
+                ov = new T.Mesh(new T.PlaneGeometry(8, 8), new T.MeshLambertMaterial({ transparent: true, alphaTest: 0.5, side: T.FrontSide }));
+                ov.name = 'mcExprOverlay';
+                ov.position.set(0, -4, -4.06);
+                ov.rotation.x = Math.PI; // CRITICAL: flips +Z -> -Z AND keeps canvas top at HEAD TOP (not upside down!)
+                ov.renderOrder = 10;
+                ov.userData = { loaded: false, sHex: '', eyeY: 3, pHex: '#181412', hHex: '#542d14', lastKey: '' };
+                headG.add(ov);
+              }
+              // Lazy-sample real skin texture ONLY after image finishes loading (never bake fake peach #efc79e onto other skins!)
+              if (!ov.userData.loaded) {
+                const _hChild = headG.children?.find?.((ch) => ch.isMesh && ch.name !== 'mcExprOverlay' && ch.material && ch.material.map && ch.material.map.image);
                 const _sImg = r.skinImg || (r.skinTex && r.skinTex.image) || (_hChild && _hChild.material.map.image) || null;
-                let sHex = '#efc79e', eyeY = 3, pHex = '#181412';
-                try {
-                  if (_sImg && _sImg.width) {
+                if (_sImg && _sImg.width > 0 && (!(_sImg instanceof HTMLImageElement) || (_sImg.complete && _sImg.naturalWidth > 0))) {
+                  try {
                     const scv = document.createElement('canvas'); scv.width = _sImg.width; scv.height = _sImg.height;
                     const sg = scv.getContext('2d'); sg.drawImage(_sImg, 0, 0);
                     const k = _sImg.width / 64;
                     const gpx = (x, y) => sg.getImageData(Math.min(_sImg.width - 1, Math.round(x * k)), Math.min(_sImg.height - 1, Math.round(y * k)), 1, 1).data;
                     const hx = (q) => '#' + ((1 << 24) + (q[0] << 16) + (q[1] << 8) + q[2]).toString(16).slice(1);
-                    const sd = gpx(11, 12); if (sd[3] >= 200) sHex = hx(sd);
-                    const lum = (q) => (q[0] + q[1] + q[2]) / 3;
-                    eyeY = ((lum(gpx(9, 12)) > 225 ? 1 : 0) + (lum(gpx(14, 12)) > 225 ? 1 : 0)) > ((lum(gpx(9, 11)) > 225 ? 1 : 0) + (lum(gpx(14, 11)) > 225 ? 1 : 0)) ? 4 : 3;
-                    const pd = gpx(10, 8 + eyeY); if (lum(pd) < 120) pHex = hx(pd);
-                  }
-                } catch {}
-                ov = new T.Mesh(new T.PlaneGeometry(8, 8), new T.MeshLambertMaterial({ transparent: true, alphaTest: 0.4, side: T.FrontSide }));
-                ov.name = 'mcExprOverlay'; ov.position.set(0, -4, -4.08); ov.rotation.y = Math.PI; ov.renderOrder = 10;
-                ov.userData = { sHex, eyeY, pHex, lastKey: '' };
-                headG.add(ov);
+                    const sd = gpx(11, 12);
+                    if (sd[3] >= 200) {
+                      ov.userData.sHex = hx(sd);
+                      const hd = gpx(10, 8); ov.userData.hHex = hd[3] >= 200 ? hx(hd) : '#542d14';
+                      const lum = (q) => (q[0] + q[1] + q[2]) / 3;
+                      const eyeY = ((lum(gpx(9, 12)) > 225 ? 1 : 0) + (lum(gpx(14, 12)) > 225 ? 1 : 0)) > ((lum(gpx(9, 11)) > 225 ? 1 : 0) + (lum(gpx(14, 11)) > 225 ? 1 : 0)) ? 4 : 3;
+                      ov.userData.eyeY = eyeY;
+                      const pd = gpx(10, 8 + eyeY); ov.userData.pHex = lum(pd) < 120 ? hx(pd) : '#181412';
+                      ov.userData.loaded = true;
+                    }
+                  } catch {}
+                }
               }
               const _hasMeme = !!(s.memeFaces || []).some((mf) => mf.who === d.id && f >= mf.f && f < mf.f + (mf.len || 24));
-              ov.visible = !_hasMeme;
-              const _ek = _curEx + '|' + ov.userData.sHex + '|' + ov.userData.eyeY + '|' + ov.userData.pHex;
-              if (ov.userData.lastKey !== _ek) {
-                ov.userData.lastKey = _ek;
-                let tx = window.__MC_EXPR_CACHE__.get(_ek);
-                if (!tx) {
-                  const cv = document.createElement('canvas'); cv.width = 8; cv.height = 8;
-                  const g2 = cv.getContext('2d'); g2.clearRect(0, 0, 8, 8);
-                  const sh = (h, fa) => { const v = parseInt(h.slice(1), 16); return '#' + ((1 << 24) + (Math.min(255, Math.round(((v >> 16) & 255) * fa)) << 16) + (Math.min(255, Math.round(((v >> 8) & 255) * fa)) << 8) + Math.min(255, Math.round((v & 255) * fa))).toString(16).slice(1); };
-                  const px = (x, y, c, w = 1, h = 1) => { if (x >= 0 && y >= 0 && x < 8 && y < 8) { g2.fillStyle = c; g2.fillRect(x, y, w, h); } };
-                  const { sHex, eyeY, pHex } = ov.userData, by = Math.max(2, eyeY - 1), cy = Math.min(6, eyeY + 1), my = eyeY >= 4 ? 6 : 5;
-                  const ss = sh(sHex, 0.78), ls = sh(sHex, 0.62), bc = '#4b2c1a', sc = '#fcfcfc', tr = '#67c8f8', td = '#359be2', mi = '#361818';
-                  px(1, eyeY, sHex, 6, Math.max(1, 7 - eyeY)); if (eyeY === 3) px(1, by, sHex, 6, 1);
-                  const eStd = () => { px(1, eyeY, sc); px(2, eyeY, pHex); px(5, eyeY, pHex); px(6, eyeY, sc); };
-                  const eHap = () => { px(1, eyeY, pHex, 2, 1); px(5, eyeY, pHex, 2, 1); };
-                  if (_curEx === 'happy') { eStd(); px(2, my, pHex, 4, 1); px(3, Math.min(7, my + 1), ls, 2, 1); }
-                  else if (_curEx === 'excited') { px(1, by, bc, 2, 1); px(5, by, bc, 2, 1); eHap(); px(2, my, pHex, 4, 1); px(3, Math.min(7, my + 1), mi, 2, 1); }
-                  else if (_curEx === 'sad') { px(1, by, ss); px(2, by, bc); px(5, by, bc); px(6, by, ss); eStd(); px(3, my, ls, 2, 1); px(2, Math.min(7, my + 1), pHex); px(5, Math.min(7, my + 1), pHex); }
-                  else if (_curEx === 'cry') { px(1, by, ss); px(2, by, bc); px(5, by, bc); px(6, by, ss); eStd(); px(1, cy, tr, 1, 2); px(6, cy, td, 1, 2); px(3, my, mi, 2, 1); px(2, Math.min(7, my + 1), pHex); px(5, Math.min(7, my + 1), pHex); }
-                  else if (_curEx === 'happy_tears') { eHap(); px(1, cy, tr, 1, 2); px(6, cy, td, 1, 2); px(2, my, pHex, 4, 1); px(3, Math.min(7, my + 1), mi, 2, 1); }
-                  else if (_curEx === 'shock') { px(1, by, bc, 2, 1); px(5, by, bc, 2, 1); px(1, eyeY, sc, 2, 1); px(2, eyeY, pHex); px(5, eyeY, pHex); px(6, eyeY, sc); px(3, my, mi, 2, Math.min(2, 8 - my)); }
-                  else if (_curEx === 'worried') { px(1, by, bc); px(2, by, ss); px(5, by, ss); px(6, by, bc); eStd(); px(2, my, ls); px(3, Math.min(7, my + 1), ls, 2, 1); px(5, my, ls); }
-                  else if (_curEx === 'angry') { px(1, by, bc, 2, 1); px(2, by, '#26140c'); px(5, by, '#26140c'); px(6, by, bc, 2, 1); eStd(); px(2, my, pHex, 4, 1); }
-                  else if (_curEx === 'determined') { px(1, by, bc, 2, 1); px(5, by, bc, 2, 1); eStd(); px(2, my, ls, 4, 1); }
-                  else if (_curEx === 'scared') { px(1, by, bc, 2, 1); px(5, by, bc, 2, 1); px(1, eyeY, sc, 2, 1); px(2, eyeY, '#0f0f0f'); px(5, eyeY, '#0f0f0f'); px(6, eyeY, sc); px(2, my, ls); px(3, my, pHex, 2, 1); px(5, my, ls); }
-                  else if (_curEx === 'confused') { px(1, by, bc, 2, 1); px(5, by, ss, 2, 1); eStd(); px(3, my, pHex, 2, 1); px(5, my, ls); }
-                  else if (_curEx === 'smirk') { px(1, by, ss, 2, 1); px(5, by, bc, 2, 1); eStd(); px(2, my, ls, 2, 1); px(4, my, pHex, 2, 1); }
-                  else if (_curEx === 'blink') { px(1, eyeY, ss, 2, 1); px(5, eyeY, ss, 2, 1); px(3, my, ls, 2, 1); }
-                  else if (_curEx === 'squint') { px(1, by, bc, 2, 1); px(5, by, bc, 2, 1); px(1, eyeY, ss); px(2, eyeY, pHex); px(5, eyeY, pHex); px(6, eyeY, ss); px(3, my, ls, 2, 1); }
-                  else if (_curEx === 'sleep') { px(1, eyeY, pHex, 2, 1); px(5, eyeY, pHex, 2, 1); px(3, my, ls, 2, 1); }
-                  else { eStd(); px(3, my, ls, 2, 1); }
-                  tx = new T.CanvasTexture(cv); tx.magFilter = T.NearestFilter; tx.minFilter = T.NearestFilter; tx.generateMipmaps = false; tx.colorSpace = T.SRGBColorSpace;
-                  window.__MC_EXPR_CACHE__.set(_ek, tx);
+              ov.visible = ov.userData.loaded && !_hasMeme && _curEx !== 'happy';
+              if (ov.userData.loaded && _curEx !== 'happy') {
+                const _ek = _curEx + '|' + ov.userData.sHex + '|' + ov.userData.eyeY + '|' + ov.userData.pHex + '|' + ov.userData.hHex;
+                if (ov.userData.lastKey !== _ek) {
+                  ov.userData.lastKey = _ek;
+                  let tx = window.__MC_EXPR_CACHE__.get(_ek);
+                  if (!tx) {
+                    const cv = document.createElement('canvas'); cv.width = 8; cv.height = 8;
+                    const g2 = cv.getContext('2d'); g2.clearRect(0, 0, 8, 8);
+                    const sh = (h, fa) => { const v = parseInt(h.slice(1), 16); return '#' + ((1 << 24) + (Math.min(255, Math.round(((v >> 16) & 255) * fa)) << 16) + (Math.min(255, Math.round(((v >> 8) & 255) * fa)) << 8) + Math.min(255, Math.round((v & 255) * fa))).toString(16).slice(1); };
+                    const px = (x, y, c, w = 1, h = 1) => { if (x >= 0 && y >= 0 && x < 8 && y < 8) { g2.fillStyle = c; g2.fillRect(x, y, w, h); } };
+                    const { sHex, eyeY, pHex, hHex } = ov.userData, cy = Math.min(6, eyeY + 1), my = eyeY >= 4 ? 6 : 5;
+                    const ss = sh(sHex, 0.78), ls = sh(sHex, 0.62), bc = sh(hHex, 0.85), tr = '#67c8f8', td = '#359be2', mi = '#2e1614', sc = '#fcfcfc';
+                    const cm = () => px(2, my, sHex, 4, Math.min(2, 7 - my));
+                    if (_curEx === 'neutral') { cm(); px(3, my, ls, 2, 1); }
+                    else if (_curEx === 'excited') { cm(); px(2, my, mi, 4, 1); px(3, Math.min(7, my + 1), sc, 2, 1); }
+                    else if (_curEx === 'sad') { cm(); px(2, eyeY - 1, bc); px(5, eyeY - 1, bc); px(3, my, ls, 2, 1); px(2, Math.min(7, my + 1), pHex); px(5, Math.min(7, my + 1), pHex); }
+                    else if (_curEx === 'cry') { cm(); px(2, eyeY - 1, bc); px(5, eyeY - 1, bc); px(1, cy, tr, 1, 2); px(6, cy, td, 1, 2); px(3, my, mi, 2, 1); px(2, Math.min(7, my + 1), pHex); px(5, Math.min(7, my + 1), pHex); }
+                    else if (_curEx === 'happy_tears') { px(1, cy, tr, 1, 2); px(6, cy, td, 1, 2); }
+                    else if (_curEx === 'shock') { cm(); px(1, eyeY - 1, bc, 2, 1); px(5, eyeY - 1, bc, 2, 1); px(3, my, mi, 2, Math.min(2, 7 - my)); }
+                    else if (_curEx === 'worried') { cm(); px(1, eyeY - 1, bc); px(6, eyeY - 1, bc); px(2, my, ls); px(3, Math.min(7, my + 1), ls, 2, 1); px(5, my, ls); }
+                    else if (_curEx === 'angry') { cm(); px(2, eyeY - 1, bc); px(5, eyeY - 1, bc); px(2, my, pHex, 4, 1); }
+                    else if (_curEx === 'determined') { cm(); px(1, eyeY - 1, bc, 2, 1); px(5, eyeY - 1, bc, 2, 1); px(2, my, ls, 4, 1); }
+                    else if (_curEx === 'scared') { cm(); px(1, eyeY - 1, bc); px(6, eyeY - 1, bc); px(2, my, ls); px(3, my, mi, 2, 1); px(5, my, ls); }
+                    else if (_curEx === 'confused') { cm(); px(1, eyeY - 1, bc, 2, 1); px(3, my, pHex, 2, 1); px(5, my, ls); }
+                    else if (_curEx === 'smirk') { cm(); px(2, my, ls, 2, 1); px(4, my, pHex, 2, 1); }
+                    else if (_curEx === 'blink' || _curEx === 'sleep') { cm(); px(1, eyeY, _curEx === 'sleep' ? pHex : ss, 2, 1); px(5, eyeY, _curEx === 'sleep' ? pHex : ss, 2, 1); px(3, my, ls, 2, 1); }
+                    else if (_curEx === 'squint') { cm(); px(1, eyeY, ss); px(6, eyeY, ss); px(2, my, ls, 4, 1); }
+                    tx = new T.CanvasTexture(cv); tx.magFilter = T.NearestFilter; tx.minFilter = T.NearestFilter; tx.generateMipmaps = false; tx.colorSpace = T.SRGBColorSpace;
+                    window.__MC_EXPR_CACHE__.set(_ek, tx);
+                  }
+                  ov.material.map = tx; ov.material.needsUpdate = true;
                 }
-                ov.material.map = tx; ov.material.needsUpdate = true;
               }
             }
           }
@@ -5856,8 +5866,19 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         }
         for (const bp of fxState.blockProps) {
           const p = sample(bp.spec.path || [], f);
-          bp.root.position.fromArray(p.at || zero);
-          bp.root.rotation.y = -((p.facing || 0) * rad);
+          const att = Array.isArray(bp.spec.attach) ? bp.spec.attach.find((a) => a && f >= Number(a.f0 ?? 0) && f <= Number(a.f1 ?? 1e9) && rigs[a.who]) : null;
+          if (att) {
+            const ar = rigs[att.who];
+            ar.root.updateMatrixWorld(true);
+            const anc = ar.nodes?.itemAnchor || ar.root;
+            const wp = anc.getWorldPosition(new T.Vector3());
+            if (Array.isArray(att.off) && att.off.length === 3) { wp.x += Number(att.off[0]) || 0; wp.y += Number(att.off[1]) || 0; wp.z += Number(att.off[2]) || 0; }
+            bp.root.position.copy(wp);
+            bp.root.rotation.y = ar.root.rotation.y;
+          } else {
+            bp.root.position.fromArray(p.at || zero);
+            bp.root.rotation.y = -((p.facing || 0) * rad);
+          }
         }
         for (const it of fxState.items) {
           const sp = it.spec,

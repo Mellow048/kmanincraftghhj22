@@ -874,21 +874,21 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     if (headG && hb && root && root.lie > 0) { const d = 1 - 0.75 * root.lie; headG.rotation.y = hb.y + (headG.rotation.y - hb.y) * d; headG.rotation.x = hb.x + (headG.rotation.x - hb.x) * d; }
     if (built.exprOverlay) {
       const { expr, bounce } = mobExprState(pose.acts, frame);
-      const { mesh, isPiglin, skinHex, eyeY, pupilHex } = built.exprOverlay;
+      const { mesh, isPiglin, skinHex, eyeY, pupilHex, hairHex } = built.exprOverlay;
       const mVal = pose.mud ?? 0, mkVal = pose.makeup ?? 0;
       const mudTier = mVal >= 0.65 ? 2 : mVal > 0.15 ? 1 : 0;
       const makeupTier = mkVal >= 0.65 ? 2 : mkVal > 0.15 ? 1 : 0;
       const effHex = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).skinHex : (pose.vampire && makeupTier) ? makeupVariant(built.tex0, makeupTier as 1 | 2).skinHex : pose.vampire ? vampireVariant(built.tex0).skinHex : skinHex;
-      const exTex = getExprTexture(expr, isPiglin, effHex, eyeY, pupilHex);
+      const exTex = getExprTexture(expr, isPiglin, effHex, eyeY, pupilHex, hairHex);
       const mat = mesh.material as THREE.MeshLambertMaterial;
       if (mat.map !== exTex) { mat.map = exTex; mat.needsUpdate = true; }
       mesh.visible = !!exTex && !pose.memeFace;
       if (headG) {
         if (headG.userData._exprBaseY === undefined) headG.userData._exprBaseY = headG.position.y;
         headG.scale.set(bounce[0], bounce[1], bounce[0]);
-        headG.position.y = (headG.userData._exprBaseY as number) + (bounce[1] - 1) * 1.4;
+        headG.position.y = (headG.userData._exprBaseY as number) + (bounce[1] - 1) * 4.5;
         if (bounce[1] !== 1) {
-          headG.rotation.x += (1 - bounce[1]) * 1.85;
+          headG.rotation.x += (1 - bounce[1]) * 1.15;
         }
       }
     }

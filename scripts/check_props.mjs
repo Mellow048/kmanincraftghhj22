@@ -68,7 +68,7 @@ function validateBlockProps(raw, bad, sid) {
   if (bp === undefined || bp === null) return;
   if (!Array.isArray(bp)) { bad.push([sid, "raw.blockProps must be a list"]); return; }
   const texKeys = loadFxTextureKeys();
-  const allowedTop = new Set(["path","boxes","f0","f1","shadow","tags"]);
+  const allowedTop = new Set(["path","boxes","f0","f1","shadow","tags","attach"]);
   const allowedPath = new Set(["f","at","ease","rot","facing","hidden"]);
   const allowedBox = new Set(["size","off","tex","faces","color","uv"]);
   bp.forEach((spec, idx) => {

@@ -103,7 +103,7 @@ def _tex_box(w: float, h: float, d: float, tex: str, off: tuple[float, float, fl
 
 
 # ------------------------------------------------------------------ Custom Voxel Props (NO iron_ingot / paper / clock stand-ins!)
-def _custom_car_keys_prop(p0, p1, dur: int, *, f_move_start: int = 10, f_move_end: int = 28) -> dict:
+def _custom_car_keys_prop(p0, p1, dur: int, *, f_move_start: int = 10, f_move_end: int = 28, attach=None) -> dict:
     """Custom voxel car keys: black key fob + white lock button + hollow brass ring + two notched silver/brass blades."""
     boxes = [
         _tex_box(0.16, 0.22, 0.06, "block/black_concrete", (-0.10, -0.02, 0.0)),
@@ -133,10 +133,11 @@ def _custom_car_keys_prop(p0, p1, dur: int, *, f_move_start: int = 10, f_move_en
         "f0": 0,
         "shadow": True,
         "tags": ["custom_prop", "keys"],
+        **({"attach": attach} if attach else {}),
     }
 
 
-def _custom_bike_gear_prop(p0, p1, dur: int, *, f_move_start: int = 8, f_move_end: int = 24) -> dict:
+def _custom_bike_gear_prop(p0, p1, dur: int, *, f_move_start: int = 8, f_move_end: int = 24, attach=None) -> dict:
     """Custom voxel steel bicycle sprocket/gear: toothed outer ring + 4 spokes + dark center hub."""
     boxes = [
         # Center dark axle hub
@@ -165,10 +166,11 @@ def _custom_bike_gear_prop(p0, p1, dur: int, *, f_move_start: int = 8, f_move_en
         "f0": 0,
         "shadow": True,
         "tags": ["custom_prop", "gear"],
+        **({"attach": attach} if attach else {}),
     }
 
 
-def _custom_paper_star_prop(p0, p1, dur: int, *, f_move_start: int = 8, f_move_end: int = 24) -> dict:
+def _custom_paper_star_prop(p0, p1, dur: int, *, f_move_start: int = 8, f_move_end: int = 24, attach=None) -> dict:
     """Custom 3D folded cream/gold origami paper star."""
     boxes = [
         _tex_box(0.18, 0.18, 0.10, "block/white_terracotta", (0.0, -0.09, 0.0)),
@@ -195,10 +197,11 @@ def _custom_paper_star_prop(p0, p1, dur: int, *, f_move_start: int = 8, f_move_e
         "f0": 0,
         "shadow": True,
         "tags": ["custom_prop", "star", "origami"],
+        **({"attach": attach} if attach else {}),
     }
 
 
-def _custom_pocket_watch_prop(p0, dur: int, *, scale: float = 1.0) -> dict:
+def _custom_pocket_watch_prop(p0, dur: int, *, scale: float = 1.0, attach=None) -> dict:
     """Custom voxel silver pocket watch stopped at 6:14 — brushed silver bezel, white dial, dark hands, crown loop."""
     s = scale
     boxes = [
@@ -230,6 +233,7 @@ def _custom_pocket_watch_prop(p0, dur: int, *, scale: float = 1.0) -> dict:
         "f0": 0,
         "shadow": True,
         "tags": ["custom_prop", "watch"],
+        **({"attach": attach} if attach else {}),
     }
 
 
@@ -516,7 +520,7 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["custom_prop", "table", "tableprop", "chair", "chairprop", "plate"],
         }
 
-    def _cam(p0, l0, f0, p1, l1, f1, ease="sineInOut", up=None):
+    def _cam(p0, l0, f0, p1, l1, f1, ease="inOut", up=None):
         k0 = {"f": 0, "pos": p0, "look": l0, "fov": f0, "ease": "linear"}
         k1 = {"f": f1[0], "pos": p1, "look": l1, "fov": f1[1], "ease": ease}
         if up is not None:
@@ -545,8 +549,8 @@ def build_autokey(proj_dir: Path) -> None:
             ],
             "cam": [
                 {"f": 0, "pos": [0.0, 8.0, 62.0], "look": [0.0, 8.0, -14.0], "fov": 52, "ease": "linear"},
-                {"f": 42, "pos": [0.0, 8.0, 50.0], "look": [0.0, 8.0, -14.0], "fov": 50, "ease": "sineInOut"},
-                {"f": _d("01") - 1, "pos": [0.0, -4.0, 14.0], "look": [0.0, -7.0, -14.0], "fov": 48, "ease": "quadIn"},
+                {"f": 42, "pos": [0.0, 8.0, 50.0], "look": [0.0, 8.0, -14.0], "fov": 50, "ease": "inOut"},
+                {"f": _d("01") - 1, "pos": [0.0, -4.0, 14.0], "look": [0.0, -7.0, -14.0], "fov": 48, "ease": "expoIn"},
             ],
         },
     )
@@ -590,7 +594,7 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"hero": [{"kind": "lookUp", "f": 0, "len": 48}, {"kind": "armsUp", "f": 18, "len": 30}, {"kind": "expr", "f": 2, "expr": "shock"}]},
         raw={
             "dur": _d("04"),
-            "cam": _cam([0.4, 1.1, 11.2], [0.0, 2.2, 4.4], 48, [0.4, 1.3, 11.4], [0.0, 14.8, -18.0], (_d("04") - 1, 52), "quadInOut"),
+            "cam": _cam([0.4, 1.1, 11.2], [0.0, 2.2, 4.4], 48, [0.4, 1.3, 11.4], [0.0, 14.8, -18.0], (_d("04") - 1, 52), "inOut"),
         },
     )
 
@@ -608,7 +612,7 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "dur": _d("05"),
             "whip": {"f": 0, "dir": "right", "len": 8},
-            "cam": _cam([77.6, 1.8, 13.8], [79.6, 1.8, 7.6], 48, [78.6, 1.9, 12.8], [79.6, 2.4, 7.2], (_d("05") - 1, 46), "sineInOut"),
+            "cam": _cam([77.6, 1.8, 13.8], [79.6, 1.8, 7.6], 48, [78.6, 1.9, 12.8], [79.6, 2.4, 7.2], (_d("05") - 1, 46), "inOut"),
         },
     )
 
@@ -624,8 +628,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "dur": _d("06"),
-            "blockProps": [_custom_car_keys_prop([79.35, 1.15, 8.55], [80.05, 1.15, 8.55], _d("06"), f_move_start=10, f_move_end=26)],
-            "cam": _cam([77.8, 1.6, 13.8], [79.7, 1.25, 8.2], 46, [81.6, 1.55, 13.6], [79.7, 1.25, 8.2], (_d("06") - 1, 44), "sineInOut"),
+            "blockProps": [_custom_car_keys_prop([79.35, 1.15, 8.55], [80.05, 1.15, 8.55], _d("06"), f_move_start=10, f_move_end=26, attach=[{"who": "driver", "f0": 0, "f1": 12}, {"who": "devon", "f0": 26, "f1": 999}])],
+            "cam": _cam([77.8, 1.6, 13.8], [79.7, 1.25, 8.2], 46, [81.6, 1.55, 13.6], [79.7, 1.25, 8.2], (_d("06") - 1, 44), "inOut"),
         },
     )
 
@@ -669,7 +673,7 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"hero": [{"kind": "lift", "f": 8, "len": 28}, {"kind": "expr", "f": 2, "expr": "sad"}]},
         raw={
             "dur": _d("09"),
-            "cam": _cam([162.4, 1.8, 9.6], [159.0, 1.25, 4.4], 46, [161.6, 1.75, 9.0], [159.0, 1.25, 5.6], (_d("09") - 1, 44), "sineInOut"),
+            "cam": _cam([162.4, 1.8, 9.6], [159.0, 1.25, 4.4], 46, [161.6, 1.75, 9.0], [159.0, 1.25, 5.6], (_d("09") - 1, 44), "inOut"),
         },
     )
 
@@ -699,8 +703,8 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"ray": [{"kind": "lift", "f": 4, "len": 36}, {"kind": "wave", "f": 32, "len": 20}, {"kind": "expr", "f": 2, "expr": "happy"}], "hero": [{"kind": "expr", "f": 2, "expr": "happy"}]},
         raw={
             "dur": _d("11"),
-            "blockProps": [_custom_bike_gear_prop([239.75, 1.18, 3.55], [239.75, 1.24, 3.55], _d("11"), f_move_start=6, f_move_end=36)],
-            "cam": _cam([237.4, 1.7, 8.6], [239.4, 1.25, 3.6], 46, [238.2, 1.65, 7.6], [239.4, 1.25, 3.2], (_d("11") - 1, 44), "sineInOut"),
+            "blockProps": [_custom_bike_gear_prop([239.75, 1.18, 3.55], [239.75, 1.24, 3.55], _d("11"), f_move_start=6, f_move_end=36, attach=[{"who": "ray", "f0": 0, "f1": 999}])],
+            "cam": _cam([237.4, 1.7, 8.6], [239.4, 1.25, 3.6], 46, [238.2, 1.65, 7.6], [239.4, 1.25, 3.2], (_d("11") - 1, 44), "inOut"),
         },
     )
 
@@ -716,8 +720,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "dur": _d("12"),
-            "blockProps": [_custom_bike_gear_prop([239.72, 1.16, 3.55], [239.08, 1.16, 3.55], _d("12"), f_move_start=8, f_move_end=24)],
-            "cam": _cam([237.8, 1.6, 7.6], [239.4, 1.2, 3.2], 44, [241.0, 1.55, 7.4], [239.4, 1.2, 3.2], (_d("12") - 1, 42), "sineInOut"),
+            "blockProps": [_custom_bike_gear_prop([239.72, 1.16, 3.55], [239.08, 1.16, 3.55], _d("12"), f_move_start=8, f_move_end=24, attach=[{"who": "ray", "f0": 0, "f1": 10}, {"who": "hero", "f0": 24, "f1": 999}])],
+            "cam": _cam([237.8, 1.6, 7.6], [239.4, 1.2, 3.2], 44, [241.0, 1.55, 7.4], [239.4, 1.2, 3.2], (_d("12") - 1, 42), "inOut"),
         },
     )
 
@@ -734,8 +738,8 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"maya": [{"kind": "sit", "f": 0, "len": _d("13")}, {"kind": "wave", "f": 6, "len": 28}, {"kind": "expr", "f": 2, "expr": "happy"}], "hero": [{"kind": "expr", "f": 2, "expr": "happy"}]},
         raw={
             "dur": _d("13"),
-            "blockProps": [_custom_paper_star_prop([320.55, 1.05, 0.85], [320.55, 1.10, 0.85], _d("13"), f_move_start=6, f_move_end=32)],
-            "cam": _cam([317.8, 1.75, 6.2], [320.0, 1.15, 0.45], 46, [318.6, 1.65, 5.4], [320.0, 1.15, 0.45], (_d("13") - 1, 44), "sineInOut"),
+            "blockProps": [_custom_paper_star_prop([320.55, 1.05, 0.85], [320.55, 1.10, 0.85], _d("13"), f_move_start=6, f_move_end=32, attach=[{"who": "maya", "f0": 0, "f1": 999}])],
+            "cam": _cam([317.8, 1.75, 6.2], [320.0, 1.15, 0.45], 46, [318.6, 1.65, 5.4], [320.0, 1.15, 0.45], (_d("13") - 1, 44), "inOut"),
         },
     )
 
@@ -751,7 +755,7 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "dur": _d("14"),
-            "blockProps": [_custom_paper_star_prop([320.55, 1.08, 0.85], [319.45, 1.08, 0.85], _d("14"), f_move_start=8, f_move_end=24)],
+            "blockProps": [_custom_paper_star_prop([320.55, 1.08, 0.85], [319.45, 1.08, 0.85], _d("14"), f_move_start=8, f_move_end=24, attach=[{"who": "maya", "f0": 0, "f1": 10}, {"who": "hero", "f0": 24, "f1": 999}])],
             "cam": _cam([319.1, 1.55, 5.4], [320.0, 1.12, 0.65], 44, [319.6, 1.5, 4.8], [320.0, 1.12, 0.65], (_d("14") - 1, 42), "cubicOut"),
         },
     )
@@ -772,7 +776,7 @@ def build_autokey(proj_dir: Path) -> None:
             "dur": _d("15"),
             "held": {"hero": [{"item": "stick", "f": 0}, {"item": None, "f": 18}]},
             "items": [{"item": "stick", "f": 18, "from": [400.0, 0.8, 3.8], "land": [399.3, 0.08, 3.0]}],
-            "cam": _cam([398.4, 1.65, 8.8], [400.0, 0.9, 3.2], 46, [401.2, 1.6, 8.2], [400.0, 0.9, 3.2], (_d("15") - 1, 44), "sineInOut"),
+            "cam": _cam([398.4, 1.65, 8.8], [400.0, 0.9, 3.2], 46, [401.2, 1.6, 8.2], [400.0, 0.9, 3.2], (_d("15") - 1, 44), "inOut"),
         },
     )
 
@@ -857,7 +861,7 @@ def build_autokey(proj_dir: Path) -> None:
                 },
             ],
             "texts": [{"at": [160.0, 1.42, -1.05], "face": "+z", "text": "MOM", "height": 0.24, "mode": "chalk", "color": "#fef3c7"}],
-            "cam": _cam([157.8, 1.75, 5.6], [160.0, 1.05, 0.2], 46, [162.0, 1.65, 5.4], [160.0, 1.05, 0.2], (_d("19") - 1, 44), "sineInOut"),
+            "cam": _cam([157.8, 1.75, 5.6], [160.0, 1.05, 0.2], 46, [162.0, 1.65, 5.4], [160.0, 1.05, 0.2], (_d("19") - 1, 44), "inOut"),
         },
     )
 
@@ -872,7 +876,7 @@ def build_autokey(proj_dir: Path) -> None:
             "dur": _d("20"),
             "blockProps": [
                 visible_table([160.0, 0.0, 0.8], facing=0),
-                _custom_pocket_watch_prop([160.45, 1.08, 0.72], _d("20"), scale=1.0),
+                _custom_pocket_watch_prop([160.45, 1.08, 0.72], _d("20"), scale=1.0, attach=[{"who": "dad", "f0": 0, "f1": 999}]),
             ],
             "cam": _cam([160.15, 1.32, 2.75], [160.55, 1.12, 0.65], 38, [160.35, 1.28, 2.25], [160.55, 1.10, 0.65], (_d("20") - 1, 36), "cubicOut"),
         },
@@ -908,7 +912,7 @@ def build_autokey(proj_dir: Path) -> None:
             "dur": _d("22"),
             "held": {"dad": [{"item": "blue_orchid", "f": 0}, {"item": None, "f": 24}]},
             "flashback": [[0, 0.0], [8, 0.85], [_d("22") - 8, 0.85], [_d("22") - 1, 0.0]],
-            "cam": _cam([479.2, 4.0, 6.8], [480.0, 1.55, 0.4], 48, [479.8, 3.4, 6.0], [480.0, 1.55, 0.4], (_d("22") - 1, 46), "quadInOut"),
+            "cam": _cam([479.2, 4.0, 6.8], [480.0, 1.55, 0.4], 48, [479.8, 3.4, 6.0], [480.0, 1.55, 0.4], (_d("22") - 1, 46), "inOut"),
         },
     )
 
@@ -923,7 +927,7 @@ def build_autokey(proj_dir: Path) -> None:
             "dur": _d("23"),
             "flashback": [[0, 0.85], [_d("23") - 10, 0.85], [_d("23") - 1, 0.0]],
             "held": {"kid-7": [{"item": "blue_orchid", "f": 0}]},
-            "blockProps": [_custom_pocket_watch_prop([479.55, 1.58, 0.72], _d("23"), scale=0.8)],
+            "blockProps": [_custom_pocket_watch_prop([479.55, 1.58, 0.72], _d("23"), scale=0.8, attach=[{"who": "kid-7", "f0": 0, "f1": 999}])],
             "cam": _cam([478.8, 2.0, 3.6], [479.2, 1.55, 0.4], 40, [479.0, 1.9, 3.0], [479.2, 1.55, 0.4], (_d("23") - 1, 38), "cubicOut"),
         },
     )
@@ -942,7 +946,7 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "dur": _d("24"),
             "held": {"dad": [{"item": "lantern", "f": 0}]},
-            "cam": _cam([158.4, 1.6, 5.2], [160.0, 1.2, 0.1], 46, [161.2, 1.55, 4.9], [160.0, 1.2, 0.1], (_d("24") - 1, 44), "sineInOut"),
+            "cam": _cam([158.4, 1.6, 5.2], [160.0, 1.2, 0.1], 46, [161.2, 1.55, 4.9], [160.0, 1.2, 0.1], (_d("24") - 1, 44), "inOut"),
         },
     )
 
@@ -961,7 +965,7 @@ def build_autokey(proj_dir: Path) -> None:
             "dur": _d("25"),
             "blockProps": [_our_roof_patio_boxprop(560.0, 3.0, dur=_d("25"))],
             "texts": [{"at": [560.0, 4.42, -1.0], "face": "+z", "text": "MOM", "height": 0.24, "mode": "chalk", "color": "#fef3c7"}],
-            "cam": _cam([556.8, 4.8, 8.2], [560.0, 3.9, 1.0], 46, [557.8, 4.7, 7.2], [560.0, 3.9, 1.0], (_d("25") - 1, 44), "sineInOut"),
+            "cam": _cam([556.8, 4.8, 8.2], [560.0, 3.9, 1.0], 46, [557.8, 4.7, 7.2], [560.0, 3.9, 1.0], (_d("25") - 1, 44), "inOut"),
         },
     )
 
@@ -994,7 +998,7 @@ def build_autokey(proj_dir: Path) -> None:
                 _our_roof_patio_boxprop(560.0, 3.0, dur=_d("27")),
                 _animated_mirror_city_boxprop(560.0, 14.0, 14.0, _d("27"), include_furniture=True),
             ],
-            "cam": _cam([560.0, 5.2, 17.8], [560.0, 8.5, 0.4], 54, [560.4, 5.4, 16.4], [560.0, 9.2, 0.2], (_d("27") - 1, 52), "quadInOut"),
+            "cam": _cam([560.0, 5.2, 17.8], [560.0, 8.5, 0.4], 54, [560.4, 5.4, 16.4], [560.0, 9.2, 0.2], (_d("27") - 1, 52), "inOut"),
         },
     )
 
@@ -1031,7 +1035,7 @@ def build_autokey(proj_dir: Path) -> None:
                 _our_roof_patio_boxprop(560.0, 3.0, dur=_d("29")),
                 _animated_mirror_city_boxprop(560.0, 14.0, 14.0, _d("29"), include_furniture=True),
             ],
-            "cam": _cam([562.4, 11.4, 8.2], [561.15, 12.9, 2.6], 42, [561.9, 11.7, 7.2], [561.15, 12.9, 2.6], (_d("29") - 1, 40), "sineInOut", up=[0, -1, 0]),
+            "cam": _cam([562.4, 11.4, 8.2], [561.15, 12.9, 2.6], 42, [561.9, 11.7, 7.2], [561.15, 12.9, 2.6], (_d("29") - 1, 40), "inOut", up=[0, -1, 0]),
         },
     )
 
@@ -1082,7 +1086,7 @@ def build_autokey(proj_dir: Path) -> None:
                 _animated_mirror_city_boxprop(640.0, 14.0, 14.0, _d("31"), include_furniture=True),
             ],
             "texts": [{"at": [640.0, 12.6, -0.95], "face": "+z", "text": "DAD", "height": 0.28, "mode": "chalk", "color": "#fef08a"}],
-            "cam": _cam([640.8, 11.4, 8.6], [640.0, 12.85, 0.2], 46, [640.4, 11.7, 7.6], [640.0, 12.85, 0.2], (_d("31") - 1, 44), "quadInOut", up=[0, -1, 0]),
+            "cam": _cam([640.8, 11.4, 8.6], [640.0, 12.85, 0.2], 46, [640.4, 11.7, 7.6], [640.0, 12.85, 0.2], (_d("31") - 1, 44), "inOut", up=[0, -1, 0]),
         },
     )
 
@@ -1111,7 +1115,7 @@ def build_autokey(proj_dir: Path) -> None:
                 _our_roof_patio_boxprop(640.0, 3.0, dur=_d("32")),
                 _animated_mirror_city_boxprop(640.0, 14.0, 12.2, _d("32"), include_furniture=True),
             ],
-            "cam": _cam([640.0, 5.4, 16.0], [640.0, 8.1, 0.8], 54, [640.4, 5.6, 14.8], [640.0, 7.6, 0.8], (_d("32") - 1, 52), "sineInOut"),
+            "cam": _cam([640.0, 5.4, 16.0], [640.0, 8.1, 0.8], 54, [640.4, 5.6, 14.8], [640.0, 7.6, 0.8], (_d("32") - 1, 52), "inOut"),
         },
     )
 
@@ -1163,7 +1167,7 @@ def build_autokey(proj_dir: Path) -> None:
             "dur": _d("34"),
             "shake": [{"f": 4, "amp": 0.20, "len": 44}],
             "blockProps": [_animated_mirror_city_boxprop(640.0, 10.4, 8.8, _d("34"), include_furniture=False)],
-            "cam": _cam([640.0, 5.5, 9.6], [640.0, 5.9, 1.4], 48, [640.0, 5.6, 8.4], [640.0, 5.8, 1.4], (_d("34") - 1, 46), "sineInOut"),
+            "cam": _cam([640.0, 5.5, 9.6], [640.0, 5.9, 1.4], 48, [640.0, 5.6, 8.4], [640.0, 5.8, 1.4], (_d("34") - 1, 46), "inOut"),
         },
     )
 
@@ -1207,7 +1211,7 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"maya": [{"kind": "sit", "f": 0, "len": _d("36")}, {"kind": "lookUp", "f": 2, "len": 32}, {"kind": "wipeBrow", "f": 14, "len": 22}, {"kind": "expr", "f": 2, "expr": "happy_tears"}]},
         raw={
             "dur": _d("36"),
-            "blockProps": [_custom_paper_star_prop([320.55, 1.15, 0.85], [320.55, 1.24, 0.85], _d("36"), f_move_start=4, f_move_end=34)],
+            "blockProps": [_custom_paper_star_prop([320.55, 1.15, 0.85], [320.55, 1.24, 0.85], _d("36"), f_move_start=4, f_move_end=34, attach=[{"who": "maya", "f0": 0, "f1": 999}])],
             "cam": _cam([320.2, 1.55, 4.1], [320.9, 1.18, 0.45], 40, [320.5, 1.6, 3.6], [320.9, 1.25, 0.45], (_d("36") - 1, 38), "cubicOut"),
         },
     )
@@ -1223,7 +1227,7 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "dur": _d("37"),
             "tags": ["hug"],
-            "cam": _cam([78.2, 1.6, 12.0], [79.7, 1.25, 8.2], 44, [81.0, 1.55, 11.6], [79.7, 1.25, 8.2], (_d("37") - 1, 42), "sineInOut"),
+            "cam": _cam([78.2, 1.6, 12.0], [79.7, 1.25, 8.2], 44, [81.0, 1.55, 11.6], [79.7, 1.25, 8.2], (_d("37") - 1, 42), "inOut"),
         },
     )
 
@@ -1262,7 +1266,7 @@ def build_autokey(proj_dir: Path) -> None:
                 {"at": [0.0, 8.0, 10.0], "text": "6:15", "color": "#fde047", "scale": 1.65, "from": 44},
             ],
             "fadeBlack": [[0, 0.0], [60, 0.0], [_d("38") - 1, 1.0]],
-            "cam": _cam([0.0, 8.0, 56.0], [0.0, 8.0, -14.0], 54, [0.0, 8.0, 44.0], [0.0, 8.0, -14.0], (_d("38") - 1, 50), "quadInOut"),
+            "cam": _cam([0.0, 8.0, 56.0], [0.0, 8.0, -14.0], 54, [0.0, 8.0, 44.0], [0.0, 8.0, -14.0], (_d("38") - 1, 50), "inOut"),
         },
     )
 

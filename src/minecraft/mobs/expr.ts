@@ -41,23 +41,27 @@ export function normalizeMobExpr(raw?: string): MobExpr | null {
   return EXPR_ALIASES[raw] ?? null;
 }
 
-export const EXPR_POP_SEC = 0.30;
+export const EXPR_POP_SEC = 0.38;
 
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 
-/** Elastic squash-and-stretch curve (0.30s) played on every expression change. */
+/** Crisp Minecraft Machinima elastic head bounce (0.38s) played on every expression change. */
 export function exprBounceScale(ageSec: number): [number, number] {
   if (ageSec < 0 || ageSec >= EXPR_POP_SEC) return [1, 1];
-  if (ageSec < 0.09) {
-    const u = ageSec / 0.09;
-    return [lerp(1.0, 1.048, u), lerp(1.0, 0.952, u)];
+  if (ageSec < 0.08) {
+    const u = ageSec / 0.08;
+    return [lerp(1.0, 1.14, u), lerp(1.0, 0.86, u)];
   }
-  if (ageSec < 0.19) {
-    const u = (ageSec - 0.09) / 0.10;
-    return [lerp(1.048, 0.978, u), lerp(0.952, 1.032, u)];
+  if (ageSec < 0.20) {
+    const u = (ageSec - 0.08) / 0.12;
+    return [lerp(1.14, 0.92, u), lerp(0.86, 1.10, u)];
   }
-  const u = (ageSec - 0.19) / 0.11;
-  return [lerp(0.978, 1.0, u), lerp(1.032, 1.0, u)];
+  if (ageSec < 0.30) {
+    const u = (ageSec - 0.20) / 0.10;
+    return [lerp(0.92, 1.03, u), lerp(1.10, 0.97, u)];
+  }
+  const u = (ageSec - 0.30) / 0.08;
+  return [lerp(1.03, 1.0, u), lerp(0.97, 1.0, u)];
 }
 
 /** Deterministic active expression + last bounce trigger frame from `acts` sorted by `f`. */
@@ -124,10 +128,11 @@ export const sampleSkinHex = (tex?: THREE.Texture): string => {
   }
 };
 
-function sampleFaceLayout(tex?: THREE.Texture): { skinHex: string; eyeY: number; pupilHex: string } {
+function sampleFaceLayout(tex?: THREE.Texture): { skinHex: string; eyeY: number; pupilHex: string; hairHex: string; ok: boolean } {
   const img = tex?.image as HTMLImageElement | HTMLCanvasElement | undefined;
-  const fallback = { skinHex: "#efc79e", eyeY: 3, pupilHex: "#181412" };
+  const fallback = { skinHex: "#efc79e", eyeY: 3, pupilHex: "#181412", hairHex: "#542d14", ok: false };
   if (!img || !("width" in img) || !img.width) return fallback;
+  if (img instanceof HTMLImageElement && (!img.complete || img.naturalWidth === 0)) return fallback;
   try {
     const c = document.createElement("canvas");
     c.width = img.width;
@@ -137,16 +142,18 @@ function sampleFaceLayout(tex?: THREE.Texture): { skinHex: string; eyeY: number;
     g.drawImage(img, 0, 0);
     const k = img.width / 64;
     const px = (x: number, y: number) => g.getImageData(Math.min(img.width - 1, Math.round(x * k)), Math.min(img.height - 1, Math.round(y * k)), 1, 1).data;
+    // Sample mid-cheek skin `(11, 12)` and `(12, 12)` — never overwrites dark skin with peach fallback!
     const skinD = px(11, 12);
     const skinHex = skinD[3] >= 200 ? _rgbToHex(skinD[0], skinD[1], skinD[2]) : "#efc79e";
-    // Detect whether sclera white appears on row y=11 (itt_red) or y=12 (itt_girl / itt_kid)
+    const hairD = px(10, 8);
+    const hairHex = hairD[3] >= 200 ? _rgbToHex(hairD[0], hairD[1], hairD[2]) : "#542d14";
     const lum = (d: Uint8ClampedArray) => (d[0] + d[1] + d[2]) / 3;
     const w11 = (lum(px(9, 11)) > 225 ? 1 : 0) + (lum(px(14, 11)) > 225 ? 1 : 0);
     const w12 = (lum(px(9, 12)) > 225 ? 1 : 0) + (lum(px(14, 12)) > 225 ? 1 : 0);
     const eyeY = w12 > w11 ? 4 : 3;
     const pd = px(10, 8 + eyeY);
     const pupilHex = lum(pd) < 120 ? _rgbToHex(pd[0], pd[1], pd[2]) : "#181412";
-    return { skinHex, eyeY, pupilHex };
+    return { skinHex, eyeY, pupilHex, hairHex, ok: skinD[3] >= 200 };
   } catch {
     return fallback;
   }
@@ -154,28 +161,29 @@ function sampleFaceLayout(tex?: THREE.Texture): { skinHex: string; eyeY: number;
 
 const texCache = new Map<string, THREE.CanvasTexture>();
 
-/** Attach a crisp 8x8 Minecraft pixel face overlay strictly on humanoid player skins (`front = -z`). */
-export function buildExprPlane(model: MobModel, baseTex?: THREE.Texture): { mesh: THREE.Mesh; isPiglin: boolean; skinHex: string; eyeY: number; pupilHex: string } | null {
+/** Attach a crisp 8x8 Minecraft pixel face overlay strictly on humanoid player skins (`front = -z`).
+ *  Uses `rotation.x = Math.PI` (NOT `rotation.y`!) because Mob root is rotated PI about X (`-Y` is UP!). */
+export function buildExprPlane(model: MobModel, baseTex?: THREE.Texture): { mesh: THREE.Mesh; isPiglin: boolean; skinHex: string; eyeY: number; pupilHex: string; hairHex: string } | null {
   if (model.rig !== "humanoid" || model.head !== "head") return null;
   const dt = model.defaultTexture || "";
   if (dt.includes("skeleton") || dt.includes("zombie") || dt.includes("villager") || dt.includes("piglin") || dt.includes("witch")) return null;
-  const { skinHex, eyeY, pupilHex } = sampleFaceLayout(baseTex);
+  const { skinHex, eyeY, pupilHex, hairHex } = sampleFaceLayout(baseTex);
   const geo = new THREE.PlaneGeometry(8, 8);
-  const mat = new THREE.MeshLambertMaterial({ transparent: true, alphaTest: 0.4, side: THREE.FrontSide });
+  const mat = new THREE.MeshLambertMaterial({ transparent: true, alphaTest: 0.5, side: THREE.FrontSide });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.name = "mcExprOverlay";
-  mesh.position.set(0, -4, -4.08);
-  mesh.rotation.y = Math.PI;
+  mesh.position.set(0, -4, -4.06);
+  mesh.rotation.x = Math.PI; // Flips +Z -> -Z AND keeps canvas y=0 at TOP of head (zero upside-down cursed faces!)
   mesh.renderOrder = 10;
   mesh.visible = false;
-  return { mesh, isPiglin: false, skinHex, eyeY, pupilHex };
+  return { mesh, isPiglin: false, skinHex, eyeY, pupilHex, hairHex };
 }
 
-/** Paint crisp 8x8 native Minecraft pixel art (`NearestFilter`, zero smooth ovals!).
- *  Erases baked smile/eyes in columns x=1..6 across rows below bangs while keeping hair & sideburns intact. */
-export function getExprTexture(exprRaw: MobExpr | string, _isPiglin: boolean, skinHex: string, eyeY = 3, pupilHex = "#181412"): THREE.CanvasTexture | null {
+/** Paint ONLY modified lower-face/eye pixels onto a transparent 8x8 canvas (`NearestFilter`).
+ *  Hair rows `y=0..browY-1` and side columns `x=0,7` stay 100% transparent so hair & skin NEVER change! */
+export function getExprTexture(exprRaw: MobExpr | string, _isPiglin: boolean, skinHex: string, eyeY = 3, pupilHex = "#181412", hairHex = "#542d14"): THREE.CanvasTexture | null {
   const expr = normalizeMobExpr(exprRaw) ?? "neutral";
-  const key = `${expr}|${skinHex}|${eyeY}|${pupilHex}`;
+  const key = `${expr}|${skinHex}|${eyeY}|${pupilHex}|${hairHex}`;
   const hit = texCache.get(key);
   if (hit) return hit;
 
@@ -191,128 +199,100 @@ export function getExprTexture(exprRaw: MobExpr | string, _isPiglin: boolean, sk
     g.fillRect(x, y, w, h);
   };
 
-  const browY = Math.max(2, eyeY - 1);
   const cheekY = Math.min(6, eyeY + 1);
   const mouthY = eyeY >= 4 ? 6 : 5;
   const skinShade = _shadeHex(skinHex, 0.78);
   const lipShade = _shadeHex(skinHex, 0.62);
-  const browCol = _shadeHex(pupilHex, 1.35) === pupilHex ? "#3b2416" : "#4b2c1a";
-  const sclera = "#fcfcfc";
+  const browCol = _shadeHex(hairHex, 0.85);
   const tear = "#67c8f8";
   const tearDk = "#359be2";
-  const mouthIn = "#361818";
+  const mouthIn = "#2e1614";
+  const sclera = "#fcfcfc";
 
-  // Clear face interior (preserves hair rows y=0..browY-1 and sideburns x=0,7!)
-  px(1, eyeY, skinHex, 6, Math.max(1, 7 - eyeY));
-  if (eyeY === 3) px(1, browY, skinHex, 6, 1);
-
-  const stdEyes = () => {
-    px(1, eyeY, sclera); px(2, eyeY, pupilHex);
-    px(5, eyeY, pupilHex); px(6, eyeY, sclera);
+  // ONLY cover mouth zone `(2..5, mouthY..6)` (NEVER erase hair, bangs, or skin outside the mouth!)
+  const clearMouth = () => {
+    px(2, mouthY, skinHex, 4, Math.min(2, 7 - mouthY));
   };
-  const happyEyes = () => {
-    px(1, eyeY, pupilHex, 2, 1);
-    px(5, eyeY, pupilHex, 2, 1);
-  };
-  const closedEyes = () => {
-    px(1, eyeY, skinShade, 2, 1);
-    px(5, eyeY, skinShade, 2, 1);
-  };
+  const browL = (dx = 0) => px(1 + dx, eyeY - 1, browCol, 1, 1);
+  const browR = (dx = 0) => px(6 - dx, eyeY - 1, browCol, 1, 1);
 
   switch (expr) {
+    case "happy":
+      // Preserve character's own vanilla face/smile untouched!
+      return null;
     case "neutral":
-      stdEyes();
+      clearMouth();
       px(3, mouthY, lipShade, 2, 1);
       break;
-    case "happy":
-      stdEyes();
-      px(2, mouthY, pupilHex, 4, 1);
-      px(3, Math.min(7, mouthY + 1), lipShade, 2, 1);
-      break;
     case "excited":
-      px(1, browY, browCol, 2, 1); px(5, browY, browCol, 2, 1);
-      happyEyes();
-      px(2, mouthY, pupilHex, 4, 1);
-      px(3, Math.min(7, mouthY + 1), mouthIn, 2, 1);
+      clearMouth();
+      px(2, mouthY, mouthIn, 4, 1);
+      px(3, Math.min(7, mouthY + 1), sclera, 2, 1);
       break;
     case "sad":
-      px(1, browY, skinShade, 1, 1); px(2, browY, browCol, 1, 1);
-      px(5, browY, browCol, 1, 1); px(6, browY, skinShade, 1, 1);
-      stdEyes();
+      clearMouth();
+      browL(1); browR(1);
       px(3, mouthY, lipShade, 2, 1);
       px(2, Math.min(7, mouthY + 1), pupilHex, 1, 1);
       px(5, Math.min(7, mouthY + 1), pupilHex, 1, 1);
       break;
     case "cry":
-      px(1, browY, skinShade, 1, 1); px(2, browY, browCol, 1, 1);
-      px(5, browY, browCol, 1, 1); px(6, browY, skinShade, 1, 1);
-      px(1, eyeY, sclera); px(2, eyeY, pupilHex);
-      px(5, eyeY, pupilHex); px(6, eyeY, sclera);
+      clearMouth();
+      browL(1); browR(1);
       px(1, cheekY, tear, 1, 2); px(6, cheekY, tearDk, 1, 2);
       px(3, mouthY, mouthIn, 2, 1);
       px(2, Math.min(7, mouthY + 1), pupilHex, 1, 1);
       px(5, Math.min(7, mouthY + 1), pupilHex, 1, 1);
       break;
     case "happy_tears":
-      happyEyes();
       px(1, cheekY, tear, 1, 2); px(6, cheekY, tearDk, 1, 2);
-      px(2, mouthY, pupilHex, 4, 1);
-      px(3, Math.min(7, mouthY + 1), mouthIn, 2, 1);
       break;
     case "shock":
-      px(1, browY, browCol, 2, 1); px(5, browY, browCol, 2, 1);
-      px(1, eyeY, sclera, 2, 1); px(2, eyeY, pupilHex);
-      px(5, eyeY, pupilHex); px(6, eyeY, sclera, 1, 1);
-      px(3, mouthY, mouthIn, 2, Math.min(2, 8 - mouthY));
+      clearMouth();
+      px(3, mouthY, mouthIn, 2, Math.min(2, 7 - mouthY));
+      px(1, eyeY - 1, browCol, 2, 1); px(5, eyeY - 1, browCol, 2, 1);
       break;
     case "worried":
-      px(1, browY, browCol, 1, 1); px(2, browY, skinShade, 1, 1);
-      px(5, browY, skinShade, 1, 1); px(6, browY, browCol, 1, 1);
-      stdEyes();
+      clearMouth();
+      browL(0); browR(0);
       px(2, mouthY, lipShade, 1, 1); px(3, Math.min(7, mouthY + 1), lipShade, 2, 1); px(5, mouthY, lipShade, 1, 1);
       break;
     case "angry":
-      px(1, browY, browCol, 2, 1); px(2, browY, "#26140c", 1, 1);
-      px(5, browY, "#26140c", 1, 1); px(6, browY, browCol, 1, 1);
-      px(1, eyeY, sclera); px(2, eyeY, pupilHex);
-      px(5, eyeY, pupilHex); px(6, eyeY, sclera);
+      clearMouth();
+      px(2, eyeY - 1, browCol, 1, 1); px(5, eyeY - 1, browCol, 1, 1);
       px(2, mouthY, pupilHex, 4, 1);
       break;
     case "determined":
-      px(1, browY, browCol, 2, 1); px(5, browY, browCol, 2, 1);
-      stdEyes();
+      clearMouth();
+      px(1, eyeY - 1, browCol, 2, 1); px(5, eyeY - 1, browCol, 2, 1);
       px(2, mouthY, lipShade, 4, 1);
       break;
     case "scared":
-      px(1, browY, browCol, 2, 1); px(5, browY, browCol, 2, 1);
-      px(1, eyeY, sclera, 2, 1); px(2, eyeY, "#0f0f0f");
-      px(5, eyeY, "#0f0f0f"); px(6, eyeY, sclera, 1, 1);
-      px(2, mouthY, lipShade, 1, 1); px(3, mouthY, pupilHex, 2, 1); px(5, mouthY, lipShade, 1, 1);
+      clearMouth();
+      browL(0); browR(0);
+      px(2, mouthY, lipShade, 1, 1); px(3, mouthY, mouthIn, 2, 1); px(5, mouthY, lipShade, 1, 1);
       break;
     case "confused":
-      px(1, browY, browCol, 2, 1); px(5, eyeY - 1 >= 2 ? browY : eyeY, skinShade, 2, 1);
-      stdEyes();
+      clearMouth();
+      px(1, eyeY - 1, browCol, 2, 1);
       px(3, mouthY, pupilHex, 2, 1); px(5, mouthY, lipShade, 1, 1);
       break;
     case "smirk":
-      px(1, browY, skinShade, 2, 1); px(5, browY, browCol, 2, 1);
-      stdEyes();
+      clearMouth();
       px(2, mouthY, lipShade, 2, 1); px(4, mouthY, pupilHex, 2, 1);
       break;
     case "blink":
-      closedEyes();
+    case "sleep":
+      clearMouth();
+      px(1, eyeY, skinHex, 2, 1); px(5, eyeY, skinHex, 2, 1);
+      px(1, eyeY, expr === "sleep" ? pupilHex : skinShade, 2, 1);
+      px(5, eyeY, expr === "sleep" ? pupilHex : skinShade, 2, 1);
       px(3, mouthY, lipShade, 2, 1);
       break;
     case "squint":
-      px(1, browY, browCol, 2, 1); px(5, browY, browCol, 2, 1);
-      px(1, eyeY, skinShade); px(2, eyeY, pupilHex);
-      px(5, eyeY, pupilHex); px(6, eyeY, skinShade);
-      px(3, mouthY, lipShade, 2, 1);
-      break;
-    case "sleep":
-      px(1, eyeY, pupilHex, 2, 1);
-      px(5, eyeY, pupilHex, 2, 1);
-      px(3, mouthY, lipShade, 2, 1);
+      clearMouth();
+      px(1, eyeY, skinShade, 1, 1); px(6, eyeY, skinShade, 1, 1);
+      px(2, mouthY, lipShade, 4, 1);
       break;
   }
 

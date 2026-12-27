@@ -82,7 +82,7 @@ export type CompiledWorld = {
   /** mobs with their skins resolved: textures = the stack drawn into one skin (bottom first), slots = the model's
    *  extra texture slots (sheep wool); all are keys in `textures`. look = the head's target point, if any */
   mobs: {
-    id: string; mob: string; variant?: string; baby?: boolean; beard?: boolean; vampire?: boolean; sunHat?: boolean;
+    id: string; mob: string; variant?: string; baby?: boolean; beard?: boolean; vampire?: boolean; sunHat?: boolean; upsideDown?: boolean;
     wear?: WearItem[];
     at: [number, number, number]; facing: number;
     action: "idle" | "walk"; look: [number, number, number] | null; textures: string[]; slots: string[];
@@ -1238,6 +1238,7 @@ export type Itw04FxDir = {
  *  `faces` {top, bottom, side, front (+z)}, `color` a tint (no texture = flat colour), `uv` texture repeat [u, v]. */
 export type BlockPropSpec = { path: { f: number; at: I4V3; ease?: import("./direction").EaseName; rot?: I4V3; facing?: number; hidden?: boolean }[];
   boxes: { size: I4V3; off?: I4V3; tex?: string; faces?: { top?: string; bottom?: string; side?: string; front?: string }; color?: string; uv?: [number, number] }[];
+  attach?: { who: string; f0?: number; f1?: number; off?: I4V3 }[];
   f0?: number; f1?: number; shadow?: boolean; tags?: string[] };
 
 // ---- Wave A (mc-thunder) fx: R11 crafting grid icon (ThunderHud.tsx); R3 zombified piglin + R4 charged creeper are

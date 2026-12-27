@@ -17224,7 +17224,7 @@
        -14.0
       ],
       "fov": 50,
-      "ease": "sineInOut"
+      "ease": "inOut"
      },
      {
       "f": 61,
@@ -17239,7 +17239,7 @@
        -14.0
       ],
       "fov": 48,
-      "ease": "quadIn"
+      "ease": "expoIn"
      }
     ]
    },
@@ -17562,7 +17562,7 @@
        -18.0
       ],
       "fov": 52,
-      "ease": "quadInOut"
+      "ease": "inOut"
      }
     ],
     "tags": [
@@ -17698,7 +17698,7 @@
        7.2
       ],
       "fov": 46,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ]
    },
@@ -18004,6 +18004,18 @@
       "tags": [
        "custom_prop",
        "keys"
+      ],
+      "attach": [
+       {
+        "who": "driver",
+        "f0": 0,
+        "f1": 12
+       },
+       {
+        "who": "devon",
+        "f0": 26,
+        "f1": 999
+       }
       ]
      }
     ],
@@ -18036,7 +18048,7 @@
        8.2
       ],
       "fov": 44,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ],
     "tags": [
@@ -18440,7 +18452,7 @@
        5.6
       ],
       "fov": 44,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ]
    },
@@ -18874,6 +18886,13 @@
       "tags": [
        "custom_prop",
        "gear"
+      ],
+      "attach": [
+       {
+        "who": "ray",
+        "f0": 0,
+        "f1": 999
+       }
       ]
      }
     ],
@@ -18906,7 +18925,7 @@
        3.2
       ],
       "fov": 44,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ]
    },
@@ -19251,6 +19270,18 @@
       "tags": [
        "custom_prop",
        "gear"
+      ],
+      "attach": [
+       {
+        "who": "ray",
+        "f0": 0,
+        "f1": 10
+       },
+       {
+        "who": "hero",
+        "f0": 24,
+        "f1": 999
+       }
       ]
      }
     ],
@@ -19283,7 +19314,7 @@
        3.2
       ],
       "fov": 42,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ],
     "tags": [
@@ -19577,6 +19608,13 @@
        "custom_prop",
        "star",
        "origami"
+      ],
+      "attach": [
+       {
+        "who": "maya",
+        "f0": 0,
+        "f1": 999
+       }
       ]
      }
     ],
@@ -19609,7 +19647,7 @@
        0.45
       ],
       "fov": 44,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ]
    },
@@ -19905,6 +19943,18 @@
        "custom_prop",
        "star",
        "origami"
+      ],
+      "attach": [
+       {
+        "who": "maya",
+        "f0": 0,
+        "f1": 10
+       },
+       {
+        "who": "hero",
+        "f0": 24,
+        "f1": 999
+       }
       ]
      }
     ],
@@ -20129,7 +20179,7 @@
        3.2
       ],
       "fov": 44,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ]
    },
@@ -22670,7 +22720,7 @@
        0.2
       ],
       "fov": 44,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ],
     "tags": [
@@ -23061,6 +23111,13 @@
       "tags": [
        "custom_prop",
        "watch"
+      ],
+      "attach": [
+       {
+        "who": "dad",
+        "f0": 0,
+        "f1": 999
+       }
       ]
      }
     ],
@@ -23646,7 +23703,7 @@
        0.4
       ],
       "fov": 46,
-      "ease": "quadInOut"
+      "ease": "inOut"
      }
     ]
    },
@@ -23947,6 +24004,13 @@
       "tags": [
        "custom_prop",
        "watch"
+      ],
+      "attach": [
+       {
+        "who": "kid-7",
+        "f0": 0,
+        "f1": 999
+       }
       ]
      }
     ],
@@ -24134,7 +24198,7 @@
        0.1
       ],
       "fov": 44,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ]
    },
@@ -24890,7 +24954,7 @@
        1.0
       ],
       "fov": 44,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ]
    },
@@ -27969,7 +28033,7 @@
        0.2
       ],
       "fov": 52,
-      "ease": "quadInOut"
+      "ease": "inOut"
      }
     ],
     "tags": [
@@ -31034,7 +31098,7 @@
        2.6
       ],
       "fov": 40,
-      "ease": "sineInOut",
+      "ease": "inOut",
       "up": [
        0,
        -1,
@@ -35695,7 +35759,7 @@
        0.2
       ],
       "fov": 44,
-      "ease": "quadInOut",
+      "ease": "inOut",
       "up": [
        0,
        -1,
@@ -38099,7 +38163,7 @@
        0.8
       ],
       "fov": 52,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ]
    },
@@ -41632,7 +41696,7 @@
        1.4
       ],
       "fov": 46,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ],
     "tags": [
@@ -43136,6 +43200,13 @@
        "custom_prop",
        "star",
        "origami"
+      ],
+      "attach": [
+       {
+        "who": "maya",
+        "f0": 0,
+        "f1": 999
+       }
       ]
      }
     ],
@@ -43292,7 +43363,7 @@
        8.2
       ],
       "fov": 42,
-      "ease": "sineInOut"
+      "ease": "inOut"
      }
     ]
    },
@@ -59661,7 +59732,7 @@
        -14.0
       ],
       "fov": 50,
-      "ease": "quadInOut"
+      "ease": "inOut"
      }
     ]
    },

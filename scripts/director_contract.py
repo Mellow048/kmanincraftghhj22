@@ -305,7 +305,7 @@ def validate_block_props(raw: dict) -> list[str]:
         return ["blockProps must be a list of BlockPropSpec objects"]
     tex_keys = valid_fx_texture_keys()
     errs: list[str] = []
-    allowed_top = {"path", "boxes", "f0", "f1", "shadow", "tags"}
+    allowed_top = {"path", "boxes", "f0", "f1", "shadow", "tags", "attach"}
     allowed_path = {"f", "at", "ease", "rot", "facing", "hidden"}
     allowed_box = {"size", "off", "tex", "faces", "color", "uv"}
     for idx, spec in enumerate(bp):
@@ -383,6 +383,16 @@ def validate_block_props(raw: dict) -> list[str]:
         for fk in ("f0", "f1"):
             if fk in spec and not _frame_or_int(spec.get(fk)):
                 errs.append(f"{tag}.{fk} must be an integer frame")
+        att = spec.get("attach")
+        if att is not None:
+            if not isinstance(att, list):
+                errs.append(f"{tag}.attach must be a list of {{who, f0?, f1?, off?}} objects")
+            else:
+                for aidx, ae in enumerate(att):
+                    if not isinstance(ae, dict) or not isinstance(ae.get("who"), str) or not ae["who"].strip():
+                        errs.append(f"{tag}.attach[{aidx}] must have non-empty string 'who'")
+                    elif "off" in ae and not is_vec3(ae["off"]):
+                        errs.append(f"{tag}.attach[{aidx}].off must be [x,y,z]")
         if "shadow" in spec and not isinstance(spec.get("shadow"), bool):
             errs.append(f"{tag}.shadow must be boolean")
         if "tags" in spec:
