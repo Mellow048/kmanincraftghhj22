@@ -611,7 +611,7 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"driver": [{"kind": "lookUp", "f": 10, "len": 32}, {"kind": "expr", "f": 4, "expr": "worried"}], "devon": [{"kind": "lookUp", "f": 8, "len": 32}]},
         raw={
             "dur": _d("05"),
-            "whip": {"f": 0, "dir": "right", "len": 8},
+            "whip": [{"f": 0, "dir": "h", "len": 8}],
             "cam": _cam([77.6, 1.8, 13.8], [79.6, 1.8, 7.6], 48, [78.6, 1.9, 12.8], [79.6, 2.4, 7.2], (_d("05") - 1, 46), "inOut"),
         },
     )
@@ -993,7 +993,7 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"dad": [{"kind": "lookUp", "f": 0, "len": 56}, {"kind": "expr", "f": 2, "expr": "shock"}], "hero": [{"kind": "lookUp", "f": 0, "len": 56}, {"kind": "expr", "f": 4, "expr": "shock"}]},
         raw={
             "dur": _d("27"),
-            "whip": {"f": 0, "dir": "up", "len": 8},
+            "whip": [{"f": 0, "dir": "v", "len": 8}],
             "blockProps": [
                 _our_roof_patio_boxprop(560.0, 3.0, dur=_d("27")),
                 _animated_mirror_city_boxprop(560.0, 14.0, 14.0, _d("27"), include_furniture=True),
