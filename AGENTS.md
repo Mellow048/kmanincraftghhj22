@@ -3,6 +3,20 @@
 > **#1 STUDIO LAW (READ FIRST — ABOVE EVERYTHING ELSE):**
 > **The script should make the viewer want to know what happens next. The visuals should make the viewer afraid to look away.**
 
+## 0. Exact Task → Command → Output Card (Zero Guessing!)
+| Task | Exact Command | Output / Pass Contract |
+|---|---|---|
+| Digest 7 reference bundles | `python3 scripts/reference_gate.py --digest` | 1-screen floor (`0` extra reads needed to start) |
+| Export preview HTML (auto-verified!) | `python3 scripts/tester.py <slug> --copy --raw --build-only` | `tools/tester/tester-<slug>.html` (`[verify OK]`, `0 FAIL`) |
+| Re-verify any exported HTML | `npm run tester:verify -- <slug>` | Asserts `slug`, `shots>0`, `[[f,v]]` pairs, real `held.item`, Tester acts |
+| Check static + ref gates | `python3 scripts/preflight.py <slug> --strict && python3 scripts/reference_gate.py <slug> --strict` | `0 FAIL, 0 WARN` |
+| New silent long-form simulation | `python3 scripts/new_short.py "<Title>" --topic simulation` | 16:9 `1920×1080`, zero TTS, `meme_face()`, `sim_toast()`, `sim_sidebar()`, `>=0.45 SFX/s` |
+| Regression suite | `python3 scripts/test_direction.py` | Must pass `100%` (restore missing refs via `git checkout origin/main -- ...`) |
+| CI smoke audit (0 NIM RPM) | `gh workflow run render-chunked-tts.yml --ref main -f slug=<slug> -f composition=<Comp> -f engine=edge -f audit_only=true` | Contact sheets + real Edge-TTS `timing.json` + `mccheck` |
+
+> **Pair/object contracts for Tester & Remotion (see [docs/GENERATED_OUTPUT_LIMITATIONS.md](docs/GENERATED_OUTPUT_LIMITATIONS.md)):** `fadeBlack`, `eyelids`, `flashback` MUST be `[[frame, number], ...]` pairs. `shake` MUST be `[{"f": 6, "amp": 0.24, "len": 12}]` objects. `glints` MUST be `[{"actor": id, "f": frame}]` objects. `raw.held[actor][].item` MUST be the item name (`"bone"`), never a prop ID (`"prop-01-bone"`). `sub_shots` MUST be passed directly to `sb.add_shot(..., sub_shots=[...])` (NOT `raw["subShots"]`) so `preflight.py` sees `cam.shots`.
+> **Silent Long-Form Topic (`--topic simulation`, [topics/simulation/README.md](topics/simulation/README.md)):** `16:9` `1920×1080` ONLY, ZERO narration/TTS/captions, classic villager meme faces (`meme_face()` -> 9 PNGs in `assets/faces/meme/`), `sim_toast()`, `sim_sidebar()`, and **Johnny-Test SFX spam: 1–2 SFX every 2–3 seconds (`>=0.45 SFX/s`, enforced by `SIM_MISSING_SFX_SPAM`!)**.
+
 ## 1. Non-Negotiable Core Rules
 - **Laptop stays idle (owner rule):** NEVER run local MP4 renders, Chromium `smoke_render.mjs`, TTS synthesis, or audio mixes on the laptop. Run only pure-Python checks (`preflight.py`, `reference_gate.py`, `test_direction.py`, `stage_composition.py`), `npm run typecheck`, `git`, and GitHub Actions (`render-chunked-tts.yml`).
 - **Default TTS is `edge-tts`** (`en-US-GuyNeural`, `--rate=+10%`, owner-preferred `2026-12-20`). `clone`/`kokoro` are opt-in explicit `--engine` backends only. Wrap `narration.md` lines inside ```` ```narration ... ``` ```` with `[01]` clip headers (`NARRATION_MISSING_FENCE` / `NARRATION_MISSING_CLIP_HEADER`) and scaffold `sound.json` via `python3 scripts/sound.py draft <slug>` (`MISSING_SOUND_JSON`).

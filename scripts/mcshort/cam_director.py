@@ -241,6 +241,10 @@ SHOT_PRESETS = {
     "face_closeup":     {"move": "face_closeup", "size": "medium", "sizeTo": "close",  "azimuth": 16,  "azimuthTo": -12, "elevation": 3,  "elevationTo": -1, "fov": 44, "fovTo": 37, "headroom": 0.19},
     "reaction_closeup": {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -16, "azimuthTo": 10,  "elevation": 3,  "elevationTo": -1, "fov": 42, "fovTo": 36, "headroom": 0.19},
     "quote_punch":      {"move": "snap_zoom",    "size": "full",   "sizeTo": "medium", "azimuth": 28,  "azimuthTo": 10,  "elevation": 8,  "elevationTo": 5,  "fov": 45, "fovTo": 37, "headroom": 0.18, "ease": "expoOut"},
+    "punch_in":         {"move": "snap_zoom",    "size": "medium", "sizeTo": "close",  "azimuth": 0,   "azimuthTo": 0,   "elevation": 4,  "elevationTo": 2,  "fov": 48, "fovTo": 34, "headroom": 0.14, "ease": "expoOut"},
+    "gag_snap":         {"move": "snap_zoom",    "size": "medium", "sizeTo": "close",  "azimuth": 6,   "azimuthTo": 0,   "elevation": 3,  "elevationTo": 1,  "fov": 46, "fovTo": 32, "headroom": 0.12, "ease": "expoOut"},
+    "tilt_up":          {"move": "push",         "size": "full",   "sizeTo": "full",   "azimuth": 0,   "azimuthTo": 0,   "elevation": -8, "elevationTo": 26, "fov": 48, "fovTo": 48, "headroom": 0.16, "ease": "cubicOut"},
+    "tilt_drop":        {"move": "crane",        "size": "wide",   "sizeTo": "medium", "azimuth": 0,   "azimuthTo": 0,   "elevation": 30, "elevationTo": 2,  "fov": 50, "fovTo": 44, "headroom": 0.16, "ease": "expoOut"},
     "ecu_eye":          {"move": "hold",         "size": "close",  "sizeTo": "ecu",    "azimuth": 8,   "azimuthTo": -8,  "elevation": 2,  "elevationTo": 0,  "fov": 36, "fovTo": 30, "headroom": 0.16},
     "two_shot":         {"move": "orbit",        "size": "full",   "sizeTo": "full",   "azimuth": -24, "azimuthTo": 22,  "elevation": 6,  "elevationTo": 3,  "fov": 48, "fovTo": 41, "headroom": 0.26},
     "prop_closeup":     {"move": "push",         "size": "full",   "sizeTo": "medium", "azimuth": 16,  "azimuthTo": -8,  "elevation": 10, "elevationTo": 4,  "fov": 46, "fovTo": 39, "headroom": 0.20},
@@ -576,6 +580,11 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
     ):
         if sk in spec and ck not in spec:
             spec[ck] = spec.pop(sk)
+    raw_has_move = "move" in spec
+    raw_has_az_to = "azimuthTo" in spec
+    raw_has_fov_to = "fovTo" in spec
+    raw_has_el_to = "elevationTo" in spec
+    raw_has_size_to = "sizeTo" in spec
     if spec.get("shot") and spec["shot"] in SHOT_PRESETS:
         spec = {**SHOT_PRESETS[spec["shot"]], **spec}
     has_fov = "fov" in spec
@@ -624,6 +633,19 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
             s["headroom"] = max(0.18, float(s.get("headroom", 0.18)))
         if "arc" not in spec:
             s["arc"] = float(s.get("arc", 0.03)) * 0.40
+    elif camera_style == "simulation":
+        # Long-form 16:9 silent slapstick simulation: punchy locked cuts / snap zooms (NO slow lazy orbit pans!), zero-caption headroom
+        s["roll"] = 0.0
+        s["rollTo"] = 0.0
+        if not raw_has_move and spec.get("shot") not in ("whip_pan", "crane_dive", "pull_back", "punch_in", "gag_snap", "quote_punch", "tilt_up", "tilt_drop"):
+            s["move"] = "cut"
+            mv = "cut"
+        if "ease" not in raw and mv not in ("snap_zoom", "whip"):
+            s["ease"] = "expoOut" if mv == "snap_zoom" else "linear"
+        if "blend" not in raw:
+            s["blend"] = 0.0 if mv == "cut" else min(0.14, float(s.get("blend", 0.14)))
+        if "headroom" not in raw:
+            s["headroom"] = 0.12
     elif camera_style == "in-this-town":
         # Story-driven Town drama: linear camera glide + tight blend avoids "moves 1s then stops" (25k-hit parity)
         if "ease" not in spec and mv not in ("snap_zoom", "whip"):
@@ -642,10 +664,21 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
     if has_size:
         s["size0"] = spec["size"]
         s["size1"] = spec["sizeTo"] if has_size_to else s["size0"]
+    # Strip preset-inherited slow orbit drift on simulation shots unless caller explicitly requested it!
+    if camera_style == "simulation" and mv == "cut":
+        if not raw_has_az_to:
+            s["az1"] = s["az0"]
+        if not raw_has_el_to:
+            s["el1"] = s["el0"]
+        if not raw_has_fov_to:
+            s["fov1"] = s["fov0"]
+        if not raw_has_size_to:
+            s["size1"] = s["size0"]
     # Continuous motion guarantee (0/176 static holds across the 3 25k-view hits):
     # if both azimuth & fov & size stay flat and caller didn't request move="cut"/"hold" or static_cam, add a live glide!
     if (
-        mv != "cut"
+        mv not in ("cut", "hold")
+        and camera_style != "simulation"
         and not spec.get("static_cam")
         and abs(float(s["az1"]) - float(s["az0"])) < 1.0
         and abs(float(s["fov1"]) - float(s["fov0"])) < 0.8

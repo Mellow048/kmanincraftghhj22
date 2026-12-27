@@ -104,10 +104,12 @@ from safecraft import (  # noqa: E402, F401
     sub_shot,
     wear_accessory,
 )
+from safecraft import MEME_FACES, meme_face, sim_sidebar, sim_toast
 
 __all__ = [
     *_reusable_all,
     "ACT_ALIASES",
+    "MEME_FACES",
     "NON_DRAWABLE_ITEMS",
     "WEAR_DEFAULT_SLOTS",
     "blink_squint",
@@ -126,8 +128,11 @@ __all__ = [
     "make_crown_prop",
     "make_giant_billboard",
     "make_sign_board",
+    "meme_face",
     "pour_water_action",
     "shield_equip",
+    "sim_sidebar",
+    "sim_toast",
     "sleep_zzz",
     "sub_shot",
     "wear_accessory",

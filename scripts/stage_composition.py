@@ -30,6 +30,15 @@ def ensure_assets():
     if not fx_index.is_file() and (ROOT / "scripts" / "mc_fx_textures.py").is_file():
         print("Generating procedural FX textures via scripts/mc_fx_textures.py ...")
         subprocess.run([sys.executable, str(ROOT / "scripts" / "mc_fx_textures.py")], cwd=ROOT, check=True)
+    # Mirror simulation meme face decals into public/mc-assets/custom/faces/meme/ so Remotion's static URL never 404s
+    meme_src = ROOT / "assets" / "faces" / "meme"
+    if meme_src.is_dir():
+        meme_dst = ROOT / "public" / "mc-assets" / "custom" / "faces" / "meme"
+        meme_dst.mkdir(parents=True, exist_ok=True)
+        for png in sorted(meme_src.glob("*.png")):
+            target = meme_dst / png.name
+            if not target.is_file() or target.stat().st_mtime_ns < png.stat().st_mtime_ns:
+                shutil.copy2(png, target)
 
 
 def stage_demo():

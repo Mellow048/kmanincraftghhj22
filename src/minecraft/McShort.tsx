@@ -16,7 +16,7 @@ import { Pour, Waves, sourceSets, waveKeys, type WorldMap } from "./Build";
 import { Buttons, Doors, buttonKeys, doorKeys } from "./Doors";
 import { NO_FX, useFxTextures, type FxTex } from "./fxTextures";
 import { useMcFont } from "./mcFont";
-import { ChatHud, EndToast, Hud, SpeedLines, WorldMarks } from "./Overlays";
+import { ChatHud, EndToast, Hud, SimSidebar, SimToasts, SpeedLines, WorldMarks } from "./Overlays";
 import { StoryMedia } from "./StoryMedia";
 import { ChickHud, type ChickHudSpec } from "./ChickHud";
 import { Fires, LavaFx, fireKeys } from "./Fire";
@@ -488,7 +488,9 @@ const ShotView: React.FC<{ shot: PlanShot; lw: LoadedWorld; fps: number; fadeIn:
     const mudK = dir?.mudTints?.[id];
     const makeupK = dir?.makeupTints?.[id];
     const hatV = dir?.sunHats?.[id];
-    if (!p && !eye && !acts && !boom && !held && !tip && !fl && !pov && !mark && !jq && !bhs && !mudK && !makeupK && hatV === undefined) return undefined;
+    const activeMemes = dir?.memeFaces?.filter((m) => m.who === id && f >= m.f && (m.len === undefined || f < m.f + m.len));
+    const activeMeme = activeMemes?.length ? activeMemes[activeMemes.length - 1] : undefined;
+    if (!p && !eye && !acts && !boom && !held && !tip && !fl && !pov && !mark && !jq && !bhs && !mudK && !makeupK && hatV === undefined && !activeMeme) return undefined;
     const cue: MobCue = p ? { at: p.at, facing: p.facing, walk: p.moving, aim: p.aim, hidden: p.hidden, ...(p.scale !== undefined ? { scale: p.scale } : {}), ...(p.look !== undefined ? { look: p.look } : {}), ...(p.tilt ? { tilt: p.tilt } : {}) } : {};
     // R13 a farm flow drives the body (path keys may still hide / scale it)
     if (fl) { cue.at = fl.at; cue.facing = fl.facing; cue.walk = fl.walk; }
@@ -520,6 +522,7 @@ const ShotView: React.FC<{ shot: PlanShot; lw: LoadedWorld; fps: number; fadeIn:
     if (mudK) cue.mud = keyed(mudK, f, 0);
     if (makeupK) cue.makeup = keyed(makeupK, f, 0);
     if (hatV !== undefined) cue.sunHat = typeof hatV === "boolean" ? hatV : keyed(hatV, f, 0) >= 0.5;
+    if (activeMeme) cue.memeFace = activeMeme.face;
     return cue;
   };
   const mobCues = tfx ? (id: string, f: number) => tapperMobCue(dir, id, f, mobCues0(id, f), lw.world.mobs.find((m) => m.id === id)?.at ?? null) : mobCues0;
@@ -598,6 +601,8 @@ const ShotView: React.FC<{ shot: PlanShot; lw: LoadedWorld; fps: number; fadeIn:
       {dir?.hud?.map((h, i) => <Hud key={`hud${i}`} {...h} />)}
       {dir?.chatHud && <ChatHud spec={dir.chatHud} f={frame} />}
       {dir?.endToast && <EndToast spec={dir.endToast} f={frame} />}
+      {dir?.simToasts?.length ? <SimToasts specs={dir.simToasts} f={frame} /> : null}
+      {dir?.simSidebar && <SimSidebar spec={dir.simSidebar} f={frame} />}
       {dir && <RaidHud d={dir} f={frame} pose={poseAt(frame)} actorAt={(id, f) => actorAt(id, still !== undefined && f >= still && !keepIds.includes(id) ? still : f)} />}
       {dir && <ChickHud d={dir as { chickHud?: ChickHudSpec }} f={frame} pose={poseAt(frame)} actorAt={actorAt} />}
       {dir?.craftGrid && <ThunderHud d={dir} f={frame} />}

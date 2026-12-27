@@ -146,6 +146,16 @@ def sync_custom_skins() -> int:
                         shutil.copy2(png, ddir / png.name)
                         count += 1
     print(f"Synced {count} custom skin PNG(s) into mc-assets/custom/skins/")
+    # Also sync 2D villager meme/troll face decals (simulation topic)
+    face_src = ROOT / "assets" / "faces" / "meme"
+    if face_src.is_dir():
+        face_dst = ROOT / "mc-assets" / "custom" / "faces" / "meme"
+        face_dst.mkdir(parents=True, exist_ok=True)
+        fc = 0
+        for png in sorted(face_src.glob("*.png")):
+            shutil.copy2(png, face_dst / png.name)
+            fc += 1
+        print(f"Synced {fc} meme face decal PNG(s) into mc-assets/custom/faces/meme/")
     return count
 
 

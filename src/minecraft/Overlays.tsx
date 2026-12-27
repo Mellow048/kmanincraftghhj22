@@ -217,3 +217,53 @@ export const EndToast: React.FC<{ spec: { f?: number; text?: string; to?: number
     </div>
   );
 };
+
+export const SimToasts: React.FC<{ specs: import("./direction").SimToastSpec[]; f: number }> = ({ specs, f }) => {
+  const active = specs.filter((st) => f >= st.f && f <= (st.to ?? st.f + 95));
+  if (!active.length) return null;
+  return (
+    <>
+      {active.map((st, idx) => {
+        const isChal = st.kind === "challenge", isGoal = st.kind === "goal";
+        const hdr = isChal ? "Challenge Complete!" : isGoal ? "Goal Reached!" : "Advancement Made!";
+        const col = isChal ? "#e066ff" : isGoal ? "#55ffff" : "#ffff55";
+        const slide = backOut((f - st.f) / 7);
+        const out = st.to !== undefined && f > st.to - 8 ? 1 - c01((f - (st.to - 8)) / 8) : 1;
+        return (
+          <div key={idx} style={{
+            position: "absolute", right: "2.5%", top: `${4 + idx * 10}%`,
+            transform: `translateX(${(1 - slide) * 115}%)`, opacity: out,
+            background: "#212121", border: "4px solid #555555", outline: "3px solid #000000", borderRadius: 6,
+            padding: "12px 22px", fontFamily: "'Courier New', 'Consolas', monospace", pointerEvents: "none",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.65)", minWidth: 320,
+          }}>
+            <div style={{ color: col, fontWeight: 800, fontSize: 24, lineHeight: 1.2, textShadow: "2px 2px 0 #000" }}>{hdr}</div>
+            <div style={{ color: "#ffffff", fontWeight: 700, fontSize: 22, lineHeight: 1.25, textShadow: "2px 2px 0 #000" }}>{st.title}</div>
+            {st.subtitle ? <div style={{ color: "#cccccc", fontSize: 16, marginTop: 2 }}>{st.subtitle}</div> : null}
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
+export const SimSidebar: React.FC<{ spec: import("./direction").SimSidebarSpec; f: number }> = ({ spec, f }) => {
+  const a = spec.f ?? 0, b = spec.to ?? 1e9;
+  if (f < a || f > b || !spec.rows?.length) return null;
+  return (
+    <div style={{
+      position: "absolute", right: "1.8%", top: "45%", transform: "translateY(-50%)",
+      background: "rgba(0, 0, 0, 0.56)", padding: "10px 16px", borderRadius: 4, pointerEvents: "none",
+      fontFamily: "'Courier New', 'Consolas', monospace", fontSize: 22, lineHeight: 1.4, minWidth: 210,
+      textShadow: "2px 2px 0 #000",
+    }}>
+      <div style={{ color: "#ffff55", fontWeight: 800, textAlign: "center", marginBottom: 4 }}>{spec.title}</div>
+      {spec.rows.map((row, idx) => (
+        <div key={idx} style={{ display: "flex", justifyContent: "space-between", gap: 24, color: "#ffffff" }}>
+          <span>{row[0]}</span>
+          <span style={{ color: "#ff5555", fontWeight: 700 }}>{String(row[1])}</span>
+        </div>
+      ))}
+    </div>
+  );
+};

@@ -760,7 +760,73 @@ TOPIC_CONFIGS: dict[str, dict] = {
             "fan2": {"mob": "player", "skin": "wide/itt_girl", "h": 1.8},
         },
     },
+    "simulation": {
+        "shader": "server-shaders",
+        "cameraStyle": "simulation",
+        "captions": {"style": "none", "y": 0.9, "size": 0.0, "letterCase": "keep", "motion": "none"},
+        "maxCuts": 16,
+        "width": 1920,
+        "height": 1080,
+        "silent": True,
+        "cast": {
+            "v001": {"mob": "villager", "type": "plains", "prof": "farmer", "tag": "#001"},
+            "v002": {"mob": "villager", "type": "plains", "prof": "librarian", "tag": "#002"},
+            "v003": {"mob": "villager", "type": "plains", "prof": "butcher", "tag": "#003"},
+            "v004": {"mob": "villager", "type": "plains", "prof": "cleric", "tag": "#004"},
+            "v005": {"mob": "villager", "type": "plains", "prof": "blacksmith", "tag": "#005"},
+            "golem": {"mob": "iron_golem", "h": 2.7},
+        },
+    },
 }
+
+MEME_FACES: tuple[str, ...] = (
+    "derp_bandaid",
+    "wrinkle_shock",
+    "wrinkle_tear",
+    "melting_derp",
+    "jaw_scream",
+    "wojak_grimace",
+    "manic_kid",
+    "dizzy_grin",
+    "blank_stare_o",
+)
+
+
+def meme_face(who: str, face: str, f: int = 0, length: int | None = None) -> dict:
+    """Create a 2D snap-swap villager meme/troll face cue (`raw.memeFaces`) for simulation/slapstick videos."""
+    if face not in MEME_FACES:
+        raise ValueError(f"Unknown meme face '{face}'. Valid: {MEME_FACES}")
+    out: dict = {"who": str(who), "face": face, "f": int(f)}
+    if length is not None:
+        out["len"] = int(length)
+    return out
+
+
+def sim_toast(
+    title: str,
+    subtitle: str = "",
+    kind: str = "advancement",
+    f: int = 0,
+    to: int = 95,
+    icon: str = "emerald",
+) -> dict:
+    """Create a Minecraft Achievement / Challenge popup toast (`raw.simToasts`) for silent storytelling."""
+    if kind not in ("advancement", "goal", "challenge"):
+        raise ValueError(f"Invalid sim_toast kind '{kind}'. Use 'advancement', 'goal', or 'challenge'.")
+    return {
+        "title": str(title),
+        "subtitle": str(subtitle),
+        "kind": kind,
+        "f": int(f),
+        "to": int(to),
+        "icon": str(icon),
+    }
+
+
+def sim_sidebar(title: str, rows: list[tuple[str, str | int] | list], f: int = 0, to: int = 9999) -> dict:
+    """Create a Minecraft scoreboard sidebar counter (`raw.simSidebar`) showing live simulation metrics."""
+    clean_rows = [[str(r[0]), str(r[1])] for r in rows]
+    return {"title": str(title), "rows": clean_rows, "f": int(f), "to": int(to)}
 
 
 class Stage:
@@ -1600,7 +1666,7 @@ class ShotBuilder:
                     else:
                         if not any(p.get("id") == item_id for p in props):
                             props.append({"id": item_id, "item": item, "heldBy": who})
-                        seq.append({"f": self._shift_f(f, 4), "item": item_id})
+                        seq.append({"f": self._shift_f(f, 4), "item": item})
             elif do == "handoff":
                 giver = str(act["from"])
                 receiver = str(act["to"])
@@ -1626,10 +1692,10 @@ class ShotBuilder:
                         props.append({"id": giver_id, "item": item, "heldBy": giver})
                     if not any(p.get("id") == recv_id for p in props):
                         props.append({"id": recv_id, "item": item, "heldBy": receiver})
-                    g_seq = held.setdefault(giver, [{"f": 0, "item": giver_id}])
+                    g_seq = held.setdefault(giver, [{"f": 0, "item": item}])
                     g_seq.append({"f": f, "item": None})
                     r_seq = held.setdefault(receiver, [{"f": 0, "item": None}])
-                    r_seq.append({"f": self._shift_f(f, 5), "item": recv_id})
+                    r_seq.append({"f": self._shift_f(f, 5), "item": item})
                 items.append({
                     "item": vanilla_item, "from": g_hand, "land": g_hand, "f": f, "toss": 1,
                     "pickup": {"f": self._shift_f(f, 1), "by": receiver, "len": 5, "height": 1.0},
@@ -2059,10 +2125,9 @@ class ShotBuilder:
         if actions:
             self._compile_actions(sid, actions, figs, acts, props, raw)
 
-        # Auto-talk safety net (contract law 5): a quoted/dialogue line must move a mouth. If the
-        # author keyed none, key one on the actor the shot is framed on. Authors can opt out with
-        # `raw={"no_auto_talk": True}` when a line is deliberately voice-over with nobody speaking.
-        if cue_txt and dc.quotes_are_spoken(cue_txt) and not raw.get("no_auto_talk"):
+        # Auto-talk safety net (contract law 5): a quoted/dialogue line must move a mouth.
+        # NEVER run on silent `simulation` episodes (no narration / no voiceover / no lip-flapping!).
+        if self.topic != "simulation" and cue_txt and dc.quotes_are_spoken(cue_txt) and not raw.get("no_auto_talk"):
             if not any(a.get("kind") == "talk" for al in acts.values() for a in al):
                 guess = self._framed_actor(subject, figs)
                 if guess:
@@ -2077,6 +2142,11 @@ class ShotBuilder:
                 if k in ACT_ALIASES:
                     k = ACT_ALIASES[k]
                     a["kind"] = k
+                if self.topic == "simulation" and k == "talk" and "allow_talk" not in (raw.get("tags") or []):
+                    raise ValueError(
+                        f"Shot {sid}: 'talk' act on '{afid}' is forbidden in silent 'simulation' topic (ZERO narration!). "
+                        "Show the action physically (lookUp, stomp, reach, pickup, throw, panicJump, crouch) + meme_face() snap!"
+                    )
                 if k not in CANONICAL_ACTS:
                     raise ValueError(
                         f"Shot {sid}: unknown act kind '{k}' on '{afid}'. "
@@ -2382,6 +2452,10 @@ class ShotBuilder:
             "crane_dive":      {"azimuth": -22.0, "azimuthTo": 18.0, "elevation": 64.0, "elevationTo": 12.0, "fov": 54.0, "fovTo": 44.0, "ease": "cubicOut"},
             "sky_jump":        {"azimuth": -20.0, "azimuthTo": 16.0, "elevation": -14.0, "elevationTo": -6.0, "fov": 50.0, "fovTo": 42.0, "ease": "linear"},
             "quote_punch":     {"azimuth": 28.0,  "azimuthTo": 10.0, "elevation": 8.0,  "elevationTo": 5.0,  "fov": 45.0, "fovTo": 37.0, "ease": "expoOut"},
+            "punch_in":        {"move": "snap_zoom", "azimuth": 0.0, "azimuthTo": 0.0, "elevation": 4.0, "elevationTo": 2.0, "fov": 48.0, "fovTo": 34.0, "ease": "expoOut"},
+            "gag_snap":        {"move": "snap_zoom", "azimuth": 6.0, "azimuthTo": 0.0, "elevation": 3.0, "elevationTo": 1.0, "fov": 46.0, "fovTo": 32.0, "ease": "expoOut"},
+            "tilt_up":         {"azimuth": 0.0, "azimuthTo": 0.0, "elevation": -8.0, "elevationTo": 26.0, "fov": 48.0, "fovTo": 48.0, "ease": "cubicOut"},
+            "tilt_drop":       {"azimuth": 0.0, "azimuthTo": 0.0, "elevation": 30.0, "elevationTo": 2.0, "fov": 50.0, "fovTo": 44.0, "ease": "expoOut"},
             "whip_pan":        {"azimuth": 18.0,  "azimuthTo": 72.0, "elevation": 4.0,  "elevationTo": 4.0,  "fov": 48.0, "fovTo": 44.0, "ease": "expoIn"},
             "pull_back":       {"azimuth": 18.0,  "azimuthTo": -18.0,"elevation": 4.0,  "elevationTo": 14.0, "fov": 40.0, "fovTo": 52.0, "ease": "cubicOut"},
             "macro_spectacle": {"azimuth": -28.0, "azimuthTo": 22.0, "elevation": 28.0, "elevationTo": 10.0, "fov": 58.0, "fovTo": 46.0, "ease": "linear"},
@@ -2394,7 +2468,11 @@ class ShotBuilder:
                 raw.setdefault("whip", []).append({"f": 0, "len": 8, "dir": "h", "amt": 1.0})
             if shot in ("crane_dive", "birds_eye") and elevation is not None and float(elevation) < 28.0:
                 print(f"[safecraft WARN] Shot {sid}: elevation={elevation} overrides '{shot}' high sweep (expected ~{_sig_presets[shot]['elevation']:.0f}°) — remove elevation= override!")
-        # Auto-cinematic camera drift (matches 0/176 static holds across creeper-parents, enderman-parents, monster-village):
+        # Camera motion defaults:
+        #   - simulation: NEVER inject slow lazy horizontal orbit pans! Lock tripod frame (move='cut', static_cam)
+        #     or snap-zoom briskly on reaction closeups unless caller explicitly asked for camera movement.
+        #   - narrative topics: rotate 4 distinct camera archetypes (diagonal push, vertical tilt drop, pull-back reveal,
+        #     crisp axial dolly) instead of repeating the same 0 -> ±18° horizontal pan back and forth.
         _has_explicit_cam_move = bool(
             cam_overrides
             or sub_shots
@@ -2406,18 +2484,61 @@ class ShotBuilder:
         if not _has_explicit_cam_move and self._fw_ver() >= 4:
             _base_fov = float(fov) if fov is not None else (52.0 if shot in ("wide", "establishing", "birds_eye", "crane_dive") else 46.0)
             _base_az = float(azimuth) if azimuth is not None else 0.0
-            _sign = 1.0 if (len(self.shots) % 2 == 0) else -1.0
-            cam_obj["fov"] = _base_fov
-            cam_obj["fovTo"] = round(max(35.0, _base_fov - 8.0), 1)
-            cam_obj["azimuth"] = _base_az
-            cam_obj["azimuthTo"] = round(_base_az + _sign * 18.0, 1)
-            if elevation is None and shot not in ("birds_eye", "crane_dive", "overhead"):
-                if shot in ("low_angle", "hero", "sky_jump"):
-                    cam_obj["elevation"] = -3.0
-                    cam_obj["elevationTo"] = -8.0
+            if self.topic == "simulation":
+                cam_obj["fov"] = _base_fov
+                cam_obj["azimuth"] = _base_az
+                if shot in ("reaction_closeup", "face_closeup", "prop_closeup"):
+                    cam_obj["move"] = "snap_zoom"
+                    cam_obj["fov"] = round(min(54.0, _base_fov + 6.0), 1)
+                    cam_obj["fovTo"] = round(max(32.0, _base_fov - 6.0), 1)
+                    cam_obj["ease"] = "expoOut"
                 else:
-                    cam_obj["elevation"] = 8.5
-                    cam_obj["elevationTo"] = round(8.5 + (4.5 if _sign > 0 else 3.5), 1)
+                    cam_obj["move"] = "cut"
+                    if "static_cam" not in tags:
+                        tags.append("static_cam")
+                    raw["tags"] = tags
+            else:
+                _arch = len(self.shots) % 4
+                if _arch == 0:
+                    # Archetype 0: diagonal push-in (fast ease, crisp depth)
+                    cam_obj["fov"] = _base_fov
+                    cam_obj["fovTo"] = round(max(35.0, _base_fov - 8.0), 1)
+                    cam_obj["azimuth"] = _base_az
+                    cam_obj["azimuthTo"] = round(_base_az + 14.0, 1)
+                    cam_obj["ease"] = "cubicOut"
+                    if elevation is None and shot not in ("birds_eye", "crane_dive", "overhead"):
+                        cam_obj["elevation"] = -3.0 if shot in ("low_angle", "hero", "sky_jump") else 7.0
+                        cam_obj["elevationTo"] = -8.0 if shot in ("low_angle", "hero", "sky_jump") else 3.0
+                elif _arch == 1:
+                    # Archetype 1: vertical drop / tilt (minimal sideways pan!)
+                    cam_obj["fov"] = _base_fov
+                    cam_obj["fovTo"] = round(max(36.0, _base_fov - 5.0), 1)
+                    cam_obj["azimuth"] = _base_az
+                    cam_obj["azimuthTo"] = round(_base_az + 2.0, 1)
+                    cam_obj["ease"] = "cubicOut"
+                    if elevation is None and shot not in ("birds_eye", "crane_dive", "overhead"):
+                        cam_obj["elevation"] = -10.0 if shot in ("low_angle", "hero", "sky_jump") else 22.0
+                        cam_obj["elevationTo"] = 4.0 if shot in ("low_angle", "hero", "sky_jump") else 5.0
+                elif _arch == 2:
+                    # Archetype 2: pull-back reveal (widens frame instead of endless zoom-in!)
+                    cam_obj["fov"] = round(max(36.0, _base_fov - 5.0), 1)
+                    cam_obj["fovTo"] = round(min(58.0, _base_fov + 6.0), 1)
+                    cam_obj["azimuth"] = _base_az
+                    cam_obj["azimuthTo"] = round(_base_az - 4.0, 1)
+                    cam_obj["ease"] = "cubicOut"
+                    if elevation is None and shot not in ("birds_eye", "crane_dive", "overhead"):
+                        cam_obj["elevation"] = 3.5
+                        cam_obj["elevationTo"] = 13.0
+                else:
+                    # Archetype 3: punchy axial dolly-in (almost pure forward depth, expoOut snap!)
+                    cam_obj["fov"] = _base_fov
+                    cam_obj["fovTo"] = round(max(34.0, _base_fov - 9.0), 1)
+                    cam_obj["azimuth"] = _base_az
+                    cam_obj["azimuthTo"] = round(_base_az - 2.0, 1)
+                    cam_obj["ease"] = "expoOut"
+                    if elevation is None and shot not in ("birds_eye", "crane_dive", "overhead"):
+                        cam_obj["elevation"] = 2.5
+                        cam_obj["elevationTo"] = -1.5
         # Guard 2e: auto-dodge non-subject actor cylinders along single-subject camera lens axis (CAM_INSIDE_ACTOR / CAM_OCCLUDED_BY_ACTOR)
         if (
             self._fw_ver() >= 4
@@ -2673,8 +2794,15 @@ class ShotBuilder:
             # cam_director already frames live multi-part sub_shots & point subjects cleanly without single-centroid fit() distortion.
             entry["fit"] = False
 
-        # Auto-keep-alive tail (fw >= 4): prevent characters from stopping dead ~1s before the cut!
-        if self._fw_ver() >= 4 and "held_beat" not in (raw.get("tags") or []) and not raw.get("fadeBlack"):
+        # Auto-keep-alive tail (fw >= 4): estimate real shot length (from raw.dur or narration word count)
+        # so long shots (90-145f) never stop acting >20f before the cut (ACT_DEAD_TAIL_FREEZE)!
+        _raw_tags_ka = raw.get("tags") or []
+        if self._fw_ver() >= 4 and "held_beat" not in _raw_tags_ka and "tight_gag" not in _raw_tags_ka and not raw.get("fadeBlack"):
+            _est_dur = float(raw["dur"]) if isinstance(raw.get("dur"), (int, float)) and raw["dur"] >= 30 else (
+                max(48.0, min(145.0, round((len(cue_txt.split()) / 3.15 + 0.35) * 30.0))) if cue_txt else 72.0
+            )
+            _need_end = max(56.0, _est_dur - 14.0)
+            _tail_pool = ("sigh", "lookHands", "hipsHands", "shrug", "patChest", "lookUp", "armsCrossed", "lean")
             for _ak_idx, (_ak_id, _ak_fspec) in enumerate(figs.items()):
                 _mob_k = str((self.cast.get(_ak_id) or {}).get("mob") or _ak_id).lower()
                 if _mob_k in ("creeper", "cat", "wolf", "bat", "pig", "cow", "sheep", "horse", "chicken"):
@@ -2698,13 +2826,16 @@ class ShotBuilder:
                             if isinstance(_wk["via"][i - 1], list) and isinstance(_wk["via"][i], list)
                         )
                         _max_e = max(_max_e, float(_ws) + _wd / _wsp)
-                if _alst and _max_e < 56.0:
-                    _ft = 48 + (_ak_idx * 4) % 10
+                if _alst and _max_e < _need_end:
                     _sid_num_t = sum(ord(ch) for ch in str(sid))
-                    _tail_pool = ("sigh", "lookHands", "hipsHands", "shrug", "patChest", "lookUp", "armsCrossed", "lean")
-                    _tail_kind = _tail_pool[(_sid_num_t + _ak_idx * 3) % len(_tail_pool)]
-                    _tail_act = {"kind": _tail_kind, "f": _ft, "len": 22}
-                    acts.setdefault(_ak_id, []).append(_tail_act)
+                    _step_i = 0
+                    while _max_e < _need_end and _step_i < 4:
+                        _ft = max(48, int(round(_max_e + 4))) if _step_i == 0 and _max_e < 44 else max(int(round(_max_e - 2)), 48 + (_ak_idx * 4) % 10)
+                        _ln = min(28, max(20, int(round(_need_end - _ft + 6))))
+                        _tail_kind = _tail_pool[(_sid_num_t + _ak_idx * 3 + _step_i * 5) % len(_tail_pool)]
+                        acts.setdefault(_ak_id, []).append({"kind": _tail_kind, "f": _ft, "len": _ln})
+                        _max_e = float(_ft + _ln)
+                        _step_i += 1
         if acts:
             entry["acts"] = acts
 
@@ -2782,8 +2913,8 @@ class ShotBuilder:
             self._last_x = cur_x
 
     def write(self, proj_dir: Path) -> Path:
-        # Backfill spoken dialogue auto-talk even if ShotBuilder was constructed without `slug=`
-        if not self._cues and (proj_dir / "narration.md").is_file():
+        # Backfill spoken dialogue auto-talk even if ShotBuilder was constructed without `slug=` (NEVER for silent simulation!)
+        if self.topic != "simulation" and not self._cues and (proj_dir / "narration.md").is_file():
             cues = dc.parse_narration(proj_dir / "narration.md")
             for sid, sentry in self.shots.items():
                 cue_txt = cues.get(sid)
@@ -2820,12 +2951,14 @@ class ShotBuilder:
             except Exception:
                 fw_ver = 4
         out = {
+            "topic": self.topic,
             "frameworkVersion": fw_ver,
             "continuous": True,
             "maxCuts": self.cfg["maxCuts"],
             "shader": self.cfg["shader"],
             "cameraStyle": self.cfg["cameraStyle"],
             "captions": self.cfg["captions"],
+            **({"width": int(self.cfg["width"]), "height": int(self.cfg["height"])} if "width" in self.cfg else {}),
             "cast": self.cast,
             "shots": self.shots,
         }
@@ -2844,9 +2977,53 @@ class ShotBuilder:
         if sids:
             existing = json.loads(sjson.read_text(encoding="utf-8")).get("shots", []) if sjson.exists() else []
             by_id = {s["id"]: s for s in existing}
+            cues_map = dict(self._cues)
+            if not cues_map and (proj_dir / "narration.md").is_file():
+                try:
+                    cues_map = dc.parse_narration(proj_dir / "narration.md")
+                except Exception:
+                    cues_map = {}
+            is_sim = self.topic == "simulation"
             merged = []
+            cursor_f = 0
             for idx, sid in enumerate(sids):
-                merged.append(by_id.get(sid, {"id": sid, "a": idx * 90, "b": idx * 90 + 89, "trans": "cut", "cam": "wide", "cues": []}))
+                shot_obj = self.shots.get(sid) or {}
+                raw_obj = shot_obj.get("raw") or {}
+                cam_obj = shot_obj.get("cam") or {}
+                cam_preset = str(cam_obj.get("shot") or ("wide" if idx == 0 else "medium"))
+                if sid in by_id and int(by_id[sid].get("b", 0)) > int(by_id[sid].get("a", 0)):
+                    prev_rec = dict(by_id[sid])
+                    dur_f = int(prev_rec["b"]) - int(prev_rec["a"]) + 1
+                    prev_rec["a"] = cursor_f
+                    prev_rec["b"] = cursor_f + dur_f - 1
+                    if not prev_rec.get("cam") or prev_rec["cam"] == "wide":
+                        prev_rec["cam"] = cam_preset
+                    merged.append(prev_rec)
+                    cursor_f += dur_f
+                else:
+                    raw_dur = raw_obj.get("dur")
+                    if isinstance(raw_dur, (int, float)) and raw_dur >= 18:
+                        dur_f = int(round(float(raw_dur)))
+                    elif is_sim:
+                        # Varied visual-gag rhythm (2.0s–4.5s) instead of flat 90f metronome
+                        dur_f = (72, 96, 66, 114, 84, 126, 78, 102)[idx % 8]
+                    else:
+                        cue_txt = str(cues_map.get(sid) or "").strip()
+                        n_words = len(cue_txt.split()) if cue_txt else 0
+                        if n_words > 0:
+                            # ~3.15 words/sec + brief breath, varied naturally by shot length
+                            dur_f = max(48, min(145, int(round((n_words / 3.15 + 0.35) * 30.0))))
+                        else:
+                            dur_f = (66, 84, 58, 92, 74, 104)[idx % 6]
+                    merged.append({
+                        "id": sid,
+                        "a": cursor_f,
+                        "b": cursor_f + dur_f - 1,
+                        "trans": "cut",
+                        "cam": cam_preset,
+                        "cues": [],
+                    })
+                    cursor_f += dur_f
             sjson.write_text(json.dumps({"fps": 30, "shots": merged}, indent=2) + "\n", encoding="utf-8")
 
         print(f"wrote {autokey_path} ({len(self.shots)} shots, synced project.json 1={sids[0]}..{sids[-1]})")

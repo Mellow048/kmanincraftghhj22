@@ -1073,6 +1073,16 @@ def validate_film(film: BeatFilm) -> tuple[list[str], list[str]]:
             warnings.append(
                 f"REPEAT_ACTION_SPAM: action '{k}' repeats {cnt} times. Vary beats with talk/walk/react/pickup/handoff so visuals escalate instead of looping."
             )
+
+    # Warn early before compiling when a BeatKit story lacks physical locomotion/interaction (<35%)
+    if len(film.beats) >= 12:
+        _active_verbs = {"walk", "run", "crowd_flee", "pickup", "handoff", "drop", "open_door", "open_chest", "defend", "bell"}
+        _mv_cnt = sum(1 for b in film.beats if (b.action or {}).get("do") in _active_verbs)
+        if _mv_cnt / len(film.beats) < 0.35:
+            warnings.append(
+                f"LOW_LOCOMOTION_MIX: only {_mv_cnt}/{len(film.beats)} beats ({int(100 * _mv_cnt / len(film.beats))}%) "
+                "use physical movement/interaction (<35% STANDING_PAN_SPAM floor). Replace static react/talk beats with walk/run/pickup/handoff/open_door."
+            )
     return errors, warnings
 
 
@@ -1102,14 +1112,28 @@ def _pick_preset(idx: int, beat: Beat, prev_two: list[str]) -> str:
         cand = "medium" if idx % 2 == 0 else "three_quarter"
     elif kind == "defend":
         cand = "low_angle"
+    elif kind in ("react", "stare"):
+        cand = "reaction_closeup" if idx % 3 == 0 else ("face_closeup" if idx % 3 == 1 else "wide")
     else:
         cand = SAFE_FRONT_PRESETS[idx % len(SAFE_FRONT_PRESETS)]
-    # Enforce anti-repetition: never 3 identical presets in a row
-    if len(prev_two) >= 2 and prev_two[-1] == prev_two[-2] == cand:
-        for alt in SAFE_FRONT_PRESETS:
-            if alt != cand:
-                cand = alt
-                break
+    if idx >= 4 and idx % 5 == 0 and cand not in ("wide", "establishing", "high_angle", "birds_eye", "crane_dive"):
+        cand = "wide"
+    elif idx >= 4 and idx % 7 == 0 and cand not in ("closeup", "face_closeup", "reaction_closeup", "prop_closeup"):
+        cand = "face_closeup"
+    # Enforce anti-repetition: never emit back-to-back wide->wide or closeup->closeup, and never 3 identical presets in a row
+    _WIDE_P = {"wide", "establishing", "macro_wide"}
+    _CLOSE_P = {"closeup", "face_closeup", "reaction_closeup", "prop_closeup", "ecu_eye"}
+    if prev_two:
+        last_p = prev_two[-1]
+        if cand in _WIDE_P and last_p in _WIDE_P:
+            cand = "medium" if idx % 2 == 0 else "three_quarter"
+        elif cand in _CLOSE_P and last_p in _CLOSE_P:
+            cand = "two_shot" if idx % 2 == 0 else "low_angle"
+        elif len(prev_two) >= 2 and last_p == prev_two[-2] == cand:
+            for alt in SAFE_FRONT_PRESETS:
+                if alt != cand and not (alt in _WIDE_P and last_p in _WIDE_P):
+                    cand = alt
+                    break
     return cand
 
 
@@ -1512,44 +1536,57 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         "            return",
         "",
         "",
+        "def _actor_clearance(pt: list, figs: dict, aid: str, prev_pos: dict, min_d: float = 1.15) -> bool:",
+        "    for oid in figs:",
+        "        if oid == aid:",
+        "            continue",
+        "        op = _resolve_pos(figs, oid, prev_pos)",
+        "        if isinstance(op, list) and len(op) >= 3 and math.hypot(float(pt[0]) - float(op[0]), float(pt[2]) - float(op[2])) < min_d:",
+        "            return False",
+        "        # Also keep stationary bystanders clear of any moving actor's walk.via corridor!",
+        "        ow = (figs.get(oid) or {}).get('walk') or {}",
+        "        ovia = ow.get('via') or []",
+        "        if len(ovia) >= 2:",
+        "            for _si in range(len(ovia) - 1):",
+        "                pa = prev_pos.get(oid) if ovia[_si] == 'prev' else ovia[_si]",
+        "                pb = prev_pos.get(oid) if ovia[_si + 1] == 'prev' else ovia[_si + 1]",
+        "                if not (isinstance(pa, list) and len(pa) >= 3 and isinstance(pb, list) and len(pb) >= 3):",
+        "                    continue",
+        "                for _u in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0):",
+        "                    mx = float(pa[0]) + (float(pb[0]) - float(pa[0])) * _u",
+        "                    mz = float(pa[2]) + (float(pb[2]) - float(pa[2])) * _u",
+        "                    if math.hypot(float(pt[0]) - mx, float(pt[2]) - mz) < 0.95:",
+        "                        return False",
+        "    return True",
+        "",
+        "",
         "def _place_crowd_slot(figs: dict, aid: str, idx_hint: int, spots: dict, prev_pos: dict, blocked_xz: set | None = None) -> None:",
-        '    """Move an extra actor off any occupied/solid coordinate onto the nearest free in-room lane/crowd spot."""',
+        '    """Move an extra actor off any occupied/solid coordinate or walk corridor onto the nearest free lane spot."""',
         "    blocked_xz = blocked_xz or set()",
         "    sp = figs.get(aid) or {}",
         '    if not sp or sp.get("at") == "prev" or sp.get("walk") or sp.get("keys"):',
         "        return",
         '    ctr = list(spots.get("center") or [0.0, 0.0, 0.0])',
-        "    other_pts = []",
-        "    for oid in figs:",
-        "        if oid == aid:",
-        "            continue",
-        "        op = _resolve_pos(figs, oid, prev_pos)",
-        "        if isinstance(op, list) and len(op) >= 3:",
-        "            other_pts.append(op)",
         "    cur = sp.get('at')",
-        "    if isinstance(cur, list) and len(cur) >= 3 and _cell_clear(cur, blocked_xz, ctr) and all(",
-        "        math.hypot(float(cur[0]) - float(op[0]), float(cur[2]) - float(op[2])) >= 1.25 for op in other_pts",
-        "    ):",
+        "    if isinstance(cur, list) and len(cur) >= 3 and _cell_clear(cur, blocked_xz, ctr) and _actor_clearance(cur, figs, aid, prev_pos, 1.25):",
         "        return",
         '    for key in ("right", "left", "center", "far_right", "far_left"):',
         "        cand = spots.get(key)",
-        "        if isinstance(cand, list) and len(cand) >= 3 and _cell_clear(cand, blocked_xz, ctr) and all(",
-        "            math.hypot(float(cand[0]) - float(op[0]), float(cand[2]) - float(op[2])) >= 1.25 for op in other_pts",
-        "        ):",
+        "        if isinstance(cand, list) and len(cand) >= 3 and _cell_clear(cand, blocked_xz, ctr) and _actor_clearance(cand, figs, aid, prev_pos, 1.25):",
         '            sp["at"] = list(cand)',
         "            return",
         "    for dz in (0.0, 1.3, 2.5, -1.2, 3.6):",
         "        for ring in range(1, 6):",
         "            for side in ((-1.0, 1.0) if (ring + idx_hint) % 2 == 0 else (1.0, -1.0)):",
         "                cand = [round(float(ctr[0]) + side * (1.4 * ring), 3), float(ctr[1]), round(float(ctr[2]) + dz, 3)]",
-        "                if _cell_clear(cand, blocked_xz, ctr) and all(math.hypot(cand[0] - float(op[0]), cand[2] - float(op[2])) >= 1.15 for op in other_pts):",
+        "                if _cell_clear(cand, blocked_xz, ctr) and _actor_clearance(cand, figs, aid, prev_pos, 1.15):",
         '                    sp["at"] = cand',
         "                    return",
         "    for k in range(1, 16):",
         "        side = -1.0 if (k + idx_hint) % 2 == 0 else 1.0",
         "        ring = (k + 1) // 2",
         "        cand = [round(float(ctr[0]) + side * (1.5 * ring), 3), float(ctr[1]), round(float(ctr[2]) - 0.55 * (ring % 2), 3)]",
-        "        if all(math.hypot(cand[0] - float(op[0]), cand[2] - float(op[2])) >= 1.2 for op in other_pts):",
+        "        if _actor_clearance(cand, figs, aid, prev_pos, 1.2):",
         '            sp["at"] = cand',
         "            return",
         '    sp["at"] = [round(float(ctr[0]) + 1.5 * (idx_hint + 1), 3), float(ctr[1]), float(ctr[2])]',
@@ -1600,6 +1637,117 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         "            if isinstance(p_prev, list) and len(p_prev) >= 3:",
         '                sp["facing"] = face_yaw(p_prev, via[-1])',
         "            return",
+        "",
+        "",
+        "def _avoid_walk_phasing(figs: dict, aid: str, prev_pos: dict, blocked_xz: set | None = None) -> None:",
+        '    """Route walk.via around stationary actors so neither intermediate waypoints nor sub-segments clip bystanders."""',
+        "    blocked_xz = blocked_xz or set()",
+        "    sp = figs.get(aid) or {}",
+        "    via = (sp.get('walk') or {}).get('via') or []",
+        "    if len(via) < 2:",
+        "        return",
+        "    obs = [p for oid, p in ((oid, _resolve_pos(figs, oid, prev_pos)) for oid in figs if oid != aid) if isinstance(p, list) and len(p) >= 3]",
+        "    if not obs:",
+        "        return",
+        "    def _pt(v):",
+        "        return prev_pos.get(aid) if v == 'prev' else v",
+        "    def _seg_dist(ax: float, az: float, bx: float, bz: float, ox: float, oz: float) -> float:",
+        "        dx_s, dz_s = bx - ax, bz - az",
+        "        l2 = dx_s * dx_s + dz_s * dz_s",
+        "        if l2 < 1e-8:",
+        "            return math.hypot(ox - ax, oz - az)",
+        "        u_s = max(0.0, min(1.0, ((ox - ax) * dx_s + (oz - az) * dz_s) / l2))",
+        "        return math.hypot(ox - (ax + u_s * dx_s), oz - (az + u_s * dz_s))",
+        "    pts = list(via)",
+        "    changed = False",
+        "    # Pass 1: shift any intermediate waypoint that lands on top of a bystander or solid cell.",
+        "    for _wi in range(1, len(pts) - 1):",
+        "        pw = _pt(pts[_wi])",
+        "        if not (isinstance(pw, list) and len(pw) >= 3):",
+        "            continue",
+        "        if _cell_clear(pw, blocked_xz) and all(math.hypot(float(pw[0]) - float(op[0]), float(pw[2]) - float(op[2])) >= 1.15 for op in obs):",
+        "            continue",
+        "        _prev_wp = _pt(pts[_wi - 1])",
+        "        _next_wp = _pt(pts[_wi + 1])",
+        "        _prev_ok = not (blocked_xz and isinstance(_prev_wp, list) and len(_prev_wp) >= 3) or _ray_clear_xz(_prev_wp, pw, blocked_xz)",
+        "        _next_ok = not (blocked_xz and isinstance(_next_wp, list) and len(_next_wp) >= 3) or _ray_clear_xz(pw, _next_wp, blocked_xz)",
+        "        _picked_wp = None",
+        "        for _require_both in (True, False):",
+        "            for _dx, _dz in ((0.0, 1.75), (0.0, -1.75), (0.0, 2.35), (0.0, -2.35), (1.75, 0.0), (-1.75, 0.0), (1.4, 1.4), (-1.4, 1.4), (1.4, -1.4), (-1.4, -1.4), (0.0, 3.0), (0.0, -3.0)):",
+        "                _cand = [round(float(pw[0]) + _dx, 3), float(pw[1]), round(float(pw[2]) + _dz, 3)]",
+        "                if not (_cell_clear(_cand, blocked_xz, pw) and all(math.hypot(_cand[0] - float(op[0]), _cand[2] - float(op[2])) >= 1.15 for op in obs)):",
+        "                    continue",
+        "                _cp_ok = not (blocked_xz and isinstance(_prev_wp, list) and len(_prev_wp) >= 3) or _ray_clear_xz(_prev_wp, _cand, blocked_xz)",
+        "                _cn_ok = not (blocked_xz and isinstance(_next_wp, list) and len(_next_wp) >= 3) or _ray_clear_xz(_cand, _next_wp, blocked_xz)",
+        "                if _require_both and not (_cp_ok and _cn_ok):",
+        "                    continue",
+        "                if not _require_both and ((_prev_ok and not _cp_ok) or (_next_ok and not _cn_ok)):",
+        "                    continue",
+        "                _picked_wp = _cand",
+        "                break",
+        "            if _picked_wp is not None:",
+        "                break",
+        "        if _picked_wp is not None:",
+        "            pts[_wi] = _picked_wp",
+        "            changed = True",
+        "    # Pass 2: recursively split each segment on its earliest colliding obstacle so ALL bystanders stay clear",
+        "    # and newly introduced sub-segments stay clear of solid walls/trees.",
+        "    def _route_seg(ra, rb, depth: int, budget: list[int]) -> list:",
+        "        if depth >= 4 or budget[0] <= 0:",
+        "            return [rb]",
+        "        pa, pb = _pt(ra), _pt(rb)",
+        "        if not (isinstance(pa, list) and len(pa) >= 3 and isinstance(pb, list) and len(pb) >= 3):",
+        "            return [rb]",
+        "        ax, ay, az = float(pa[0]), float(pa[1]), float(pa[2])",
+        "        bx, bz = float(pb[0]), float(pb[2])",
+        "        dx, dz = bx - ax, bz - az",
+        "        seg_l = math.hypot(dx, dz)",
+        "        if seg_l < 0.35:",
+        "            return [rb]",
+        "        hit = None",
+        "        for op in obs:",
+        "            ox, oz = float(op[0]), float(op[2])",
+        "            t = ((ox - ax) * dx + (oz - az) * dz) / (seg_l * seg_l)",
+        "            if 0.01 < t < 0.99:",
+        "                qx, qz = ax + t * dx, az + t * dz",
+        "                if math.hypot(qx - ox, qz - oz) < 1.05:",
+        "                    if hit is None or t < hit[0]:",
+        "                        hit = (t, ox, oz)",
+        "        if hit is None:",
+        "            return [rb]",
+        "        _t, ox, oz = hit",
+        "        px, pz = -dz / seg_l, dx / seg_l",
+        "        best = None",
+        "        for require_pb_ray in (True, False):",
+        "            for dist_d, min_obs, min_seg in ((1.75, 1.15, 0.95), (2.35, 1.15, 0.95), (3.0, 1.15, 0.95), (1.35, 0.90, 0.75), (1.15, 0.90, 0.75)):",
+        "                for side in (1.0, -1.0):",
+        "                    cand = [round(ox + side * px * dist_d, 3), ay, round(oz + side * pz * dist_d, 3)]",
+        "                    if not _cell_clear(cand, blocked_xz, pa):",
+        "                        continue",
+        "                    if require_pb_ray and blocked_xz and not _ray_clear_xz(cand, pb, blocked_xz):",
+        "                        continue",
+        "                    if any(math.hypot(cand[0] - float(o[0]), cand[2] - float(o[2])) < min_obs for o in obs):",
+        "                        continue",
+        "                    if math.hypot(cand[0] - ax, cand[2] - az) < 0.5 or math.hypot(cand[0] - bx, cand[2] - bz) < 0.5:",
+        "                        continue",
+        "                    if _seg_dist(ax, az, cand[0], cand[2], ox, oz) < min_seg or _seg_dist(cand[0], cand[2], bx, bz, ox, oz) < min_seg:",
+        "                        continue",
+        "                    best = cand",
+        "                    break",
+        "                if best is not None:",
+        "                    break",
+        "            if best is not None:",
+        "                break",
+        "        if best is None:",
+        "            return [rb]",
+        "        budget[0] -= 1",
+        "        return _route_seg(ra, best, depth + 1, budget) + _route_seg(best, rb, depth + 1, budget)",
+        "    out_via = [pts[0]]",
+        "    budget = [16]",
+        "    for _si in range(len(pts) - 1):",
+        "        out_via.extend(_route_seg(out_via[-1], pts[_si + 1], 0, budget))",
+        "    if changed or len(out_via) > len(via):",
+        "        sp['walk']['via'] = out_via",
         "",
         "",
         "def _separate_keys_end(figs: dict, aid: str, spots: dict, prev_pos: dict, blocked_xz: set | None = None) -> None:",
@@ -1804,12 +1952,21 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             else:
                 src_pt = f'{sp_ref}.get({src!r}, {sp_ref}["left"])'
             dst_pt = f'{sp_ref}.get({dst!r}, {sp_ref}["center"])'
+            # Avoid zero-travel when explicit src and dst resolve to the same slot
+            if src != "prev" and src == dst:
+                alt_dst = {"left": "right", "far_left": "center", "right": "left", "far_right": "center", "center": "right"}.get(dst, "far_right")
+                dst_pt = f'{sp_ref}.get({alt_dst!r}, {sp_ref}["right"])'
             fn = "run_path" if kind == "run" else "walk_path"
             spd = 0.14 if kind == "run" else 0.06
-            if who in scene_actor_slot and not is_cut:
-                src_pt = '"prev"'
+            # Only force "prev" when caller didn't pass an explicit src=; otherwise route through explicit src -> dst
+            if who in scene_actor_slot and not is_cut and src == "prev":
+                via_expr = f'["prev", {dst_pt}]'
+            elif who in scene_actor_slot and not is_cut and src != "prev":
+                via_expr = f'["prev", {src_pt}, {dst_pt}]'
+            else:
+                via_expr = f'[{src_pt}, {dst_pt}]'
             look_arg = f', look={act["to"]!r}' if act.get("to") else ""
-            figs_dict[who] = f'{fn}([{src_pt}, {dst_pt}], speed={spd}{look_arg})'
+            figs_dict[who] = f'{fn}({via_expr}, speed={spd}{look_arg})'
             move_acts = []
             if beat.mood in ("town", "hope") and not SOMBER_WALK_RE.search(beat.say):
                 move_acts.append('{"kind": "bounce", "f": 2, "len": 28}')
@@ -1946,13 +2103,13 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             figs_dict[who] = f'{{"at": {sp_ref}["left"], "facing": -35, "look": {target!r}}}'
             figs_dict[target] = f'{{"at": {sp_ref}["right"], "facing": 45, "look": {who!r}}}'
             acts_dict[who] = '[{"kind": "headDrop", "f": 0, "len": 16}, {"kind": "lookUp", "f": 18, "len": 20}]'
-            acts_dict[target] = '[{"kind": "lean", "f": 6, "len": 24}, {"kind": "nod", "f": 16, "n": 2}]'
+            acts_dict[target] = '[{"kind": "lean", "f": 6, "len": 24}, {"kind": "lookUp", "f": 16, "len": 16}]'
             subject_expr = f'"two:{who},{target}"'
         elif kind == "defend":
             defender = act["defender"]
             threats = act["threats"]
             figs_dict[defender] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": {threats[0]!r}}}' if threats else f'{{"at": {sp_ref}["center"], "facing": 0}}'
-            acts_dict[defender] = '[{"kind": "punch", "f": 6, "len": 18}, {"kind": "bounce", "f": 4, "len": 26}]'
+            acts_dict[defender] = '[{"kind": "stomp", "f": 6, "len": 18}, {"kind": "bounce", "f": 4, "len": 26}]'
             for ti, tid in enumerate(threats):
                 tx = 2.4 + ti * 1.3
                 t_pos = f'[{sp_ref}["center"][0] + {tx:.1f}, 0.0, {sp_ref}["center"][2] + 0.4]'
@@ -1968,7 +2125,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             figs_dict[who] = f'{{"at": {sp_ref}["left"], "facing": -40, "look": {target!r}}}'
             figs_dict[target] = f'{{"at": {sp_ref}["right"], "facing": 45, "look": {who!r}}}'
             acts_dict[who] = f'[{{"kind": "headDrop", "f": 2, "len": 26}}, {{"kind": "expr", "f": 2, "expr": {ex!r}}}]'
-            acts_dict[target] = '[{"kind": "nod", "f": 8, "n": 1}]'
+            acts_dict[target] = '[{"kind": "lookUp", "f": 8, "len": 22}]'
             subject_expr = f'"two:{who},{target}"'
         elif kind == "flashback_kid":
             kid = act["kid"]
@@ -2035,7 +2192,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 slot = next((s for s in extra_order if s not in occupied_slots), "center")
                 occupied_slots.add(slot)
                 figs_dict[a] = f'{{"at": {sp_ref}["{slot}"], "facing": 0}}'
-                acts_dict.setdefault(a, '[{"kind": "nod", "f": 6, "n": 1}]')
+                acts_dict.setdefault(a, '[{"kind": "lookUp", "f": 6, "len": 24}]')
                 extra_ids.append(a)
 
         # Also attach a real expr act whenever narration names an emotion verb ("froze", "scared", "cried", ...)
@@ -2082,7 +2239,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             for pa in prev_actors:
                 if pa not in explicit_in_beat:
                     figs_dict[pa] = '{"at": "prev"}'
-                    acts_dict.setdefault(pa, '[{"kind": "nod", "f": 8, "n": 1}]')
+                    acts_dict.setdefault(pa, '[{"kind": "shrug", "f": 8, "len": 20}]')
 
         # Track visible actors & persistent slots for next beat in same scene
         cur_visible = list(actors)
@@ -2107,7 +2264,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             ikey = _resolve_item_key(held_prop)
             pid = f"prop-{bid}-{_kebab(ikey)}"
             props_parts.append(f'{{"id": {pid!r}, "item": {ikey!r}, "heldBy": {lead_holder!r}}}')
-            held_map[lead_holder] = pid
+            held_map[lead_holder] = ikey
             acts_dict.setdefault(lead_holder, "[]")
             ev_s = acts_dict[lead_holder].strip()
             extra_h: list[str] = []
@@ -2180,10 +2337,51 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         if block_props_exprs:
             raw_parts.append('"blockProps": [' + ", ".join(block_props_exprs) + "]")
 
+        wm_exprs: list[str] = []
         if beat.bubble:
-            raw_parts.append(
-                f'"worldMarks": [{{"at": [{sp_ref}["center"][0], 2.25, {sp_ref}["center"][2]], "text": {beat.bubble!r}, "color": "#ffd84d", "scale": 1.1, "from": 4}}]'
+            wm_exprs.append(
+                f'{{"at": [{sp_ref}["center"][0], 2.25, {sp_ref}["center"][2]], "text": {beat.bubble!r}, "color": "#ffd84d", "scale": 1.1, "from": 4}}'
             )
+        # Auto show-it FX for literal narration verbs (sleep ZZZ, eyelids, smoke, dig) — eliminates manual JSON patching!
+        _say_low = beat.say.lower()
+        if re.search(r"\b(?:sleep(?:s|ing)?|asleep|snooz\w*|snor\w*|napping)\b", _say_low) and not re.search(r"\b(?:can'?t|never|didn'?t|not)\s+sleep", _say_low):
+            _sleeper = actors[0] if actors else None
+            if _sleeper:
+                if _sleeper in acts_dict and '"headDrop"' not in acts_dict[_sleeper] and '"bed"' not in acts_dict[_sleeper]:
+                    _ev_sl = acts_dict[_sleeper].strip()
+                    if _ev_sl.startswith("[") and _ev_sl.endswith("]"):
+                        acts_dict[_sleeper] = _ev_sl[:-1] + ((", " if len(_ev_sl) > 2 else "") + '{"kind": "headDrop", "f": 4, "len": 44}]')
+                    else:
+                        acts_dict[_sleeper] = f'list({_ev_sl}) + [{{"kind": "headDrop", "f": 4, "len": 44}}]'
+                elif _sleeper not in acts_dict:
+                    acts_dict[_sleeper] = '[{"kind": "headDrop", "f": 4, "len": 44}]'
+            wm_exprs.append(
+                f'{{"at": [{sp_ref}["center"][0], 2.35, {sp_ref}["center"][2]], "text": "ZZZ", "color": "#dbeafe", "scale": 0.95, "from": 6}}'
+            )
+        if wm_exprs:
+            raw_parts.append('"worldMarks": [' + ", ".join(wm_exprs) + "]")
+        if re.search(r"\b(?:squint(?:ed|ing|s)?|shut\s+(?:their|our|his|her|my)\s+eyes|closed\s+(?:their|our|his|her|my)\s+eyes|opened\s+(?:their|our|his|her|my)\s+eyes|blink(?:ed|ing|s)?)\b", _say_low):
+            if "opened" in _say_low:
+                raw_parts.append('"eyelids": [[0, 0.96], [16, 0.96], [34, 0.0]]')
+            else:
+                raw_parts.append('"eyelids": [[0, 0.0], [12, 0.96], [30, 0.96], [50, 0.0]]')
+        _auto_bursts: list[str] = []
+        if (
+            re.search(r"\b(?:smok(?:e|ing|ed)|ash\s+puff)\b", _say_low)
+            and not re.search(
+                r"\b(?:no|without|never|stop(?:ped|s)?|clear(?:ed|s)?|fad(?:e|es|ed|ing)|gone)\s+(?:\w+\s+)?smok(?:e|ing|ed)\b|\bsmok(?:e|ing)\s+(?:stop(?:ped|s)?|clear(?:ed|s)?|fad(?:e|es|ed|ing)|gone|ended|vanish(?:ed)?)\b",
+                _say_low,
+            )
+        ):
+            _auto_bursts.append(
+                f'{{"f": 10, "at": [{sp_ref}["center"][0], 1.5, {sp_ref}["center"][2]], "colors": ["#64748b", "#94a3b8", "#cbd5e1"], "n": 10, "cause": "smoke"}}'
+            )
+        if re.search(r"\b(?:dig|dug|digging|excavat\w*)\b", _say_low):
+            _auto_bursts.append(
+                f'{{"f": 12, "at": [{sp_ref}["center"][0], 0.35, {sp_ref}["center"][2] + 0.5], "colors": ["#7c5536", "#5c3d24", "#8b5a2b"], "n": 12, "cause": "dig_dirt"}}'
+            )
+        if _auto_bursts:
+            raw_parts.append('"bursts": [' + ", ".join(_auto_bursts) + "]")
         if beat.sign:
             _sh = 0.48 if (len(beat.sign) <= 28 and "\n" not in beat.sign) else 0.34
             raw_parts.append(
@@ -2193,8 +2391,13 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             raw_parts.append('"storm": {"rain": 0.9, "wind": 0.3}')
         if is_zone_boundary:
             raw_parts.append('"tags": ["_scene"]')
+            raw_parts.append('"whip": [{"f": 0, "len": 7, "dir": "h", "amt": 0.9}]')
+        if kind in ("defend", "explosion", "golem_smash") or any(w in beat.say.lower() for w in ("slam", "boom", "explod", "crash", "smashed")):
+            raw_parts.append('"shake": [{"f": 6, "amp": 0.24, "len": 12}]')
+        if idx == len(film.beats):
+            raw_parts.append('"fadeBlack": [[0, 0.0], ["end-14", 0.0], ["end", 1.0]]')
 
-        # Auto punchy sub_shots (>=8 words, zone boundary >=6 words, or montage) with vertical whiplash & whip-blur transitions!
+        # Auto punchy sub_shots (>=8 words, zone boundary >=6 words, or montage) — rotate 4 crisp non-slow-pan editing patterns!
         sub_expr = None
         _n_words = len(beat.say.split())
         _skip_split = kind in ("handoff", "pickup") and _n_words <= 11
@@ -2208,15 +2411,34 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             elif preset == "quote_punch":
                 alt_preset = "face_closeup"
             elif preset == "wide":
-                alt_preset = "medium"
+                alt_preset = "reaction_closeup"
             else:
                 alt_preset = "birds_eye" if is_zone_boundary else "closeup"
-            _mv2 = "whip" if is_zone_boundary else "cut"
-            _blur_kw = {"blur": True} if is_zone_boundary else {}
-            sub_expr = repr([
-                {"shot": preset, "start": 0, "end": "mid", "azimuth": -24, "azimuthTo": -4, "fov": 48, "fovTo": 42},
-                {"shot": alt_preset, "move": _mv2, "start": "mid", "end": "end", "azimuth": 20, "azimuthTo": -6, "fov": 46, "fovTo": 39, **_blur_kw},
-            ])
+            _pat = idx % 4
+            if is_zone_boundary or _pat == 3:
+                # Pattern 3: locked setup -> crisp whip-blur cut
+                sub_expr = repr([
+                    {"shot": preset, "move": "cut", "start": 0, "end": "mid", "azimuth": -14, "elevation": 8, "fov": 48},
+                    {"shot": alt_preset, "move": "whip", "start": "mid", "end": "end", "azimuth": 18, "azimuthTo": 0, "fov": 44, "fovTo": 40, "blur": True},
+                ])
+            elif _pat == 0:
+                # Pattern 0: locked setup -> expoOut snap-zoom reaction punch-in
+                sub_expr = repr([
+                    {"shot": preset, "move": "cut", "start": 0, "end": "mid", "azimuth": -18, "elevation": 7, "fov": 50},
+                    {"shot": alt_preset, "move": "snap_zoom", "start": "mid", "end": "end", "azimuth": 4, "azimuthTo": 0, "fov": 46, "fovTo": 36, "ease": "expoOut"},
+                ])
+            elif _pat == 1:
+                # Pattern 1: vertical high -> low hard cut (zero sideways pan!)
+                sub_expr = repr([
+                    {"shot": preset, "move": "cut", "start": 0, "end": "mid", "azimuth": 0, "elevation": 22, "fov": 52},
+                    {"shot": alt_preset, "move": "cut", "start": "mid", "end": "end", "azimuth": 12, "elevation": 0, "fov": 40},
+                ])
+            else:
+                # Pattern 2: tight reaction -> wide pull-back reveal (locked cut!)
+                sub_expr = repr([
+                    {"shot": "face_closeup" if preset == "wide" else preset, "move": "cut", "start": 0, "end": "mid", "azimuth": -10, "elevation": 3, "fov": 40},
+                    {"shot": "wide", "move": "cut", "start": "mid", "end": "end", "azimuth": 16, "elevation": 14, "fov": 54},
+                ])
 
         call_args = [
             f"{bid!r}",
@@ -2319,6 +2541,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 reface_lines.append(f'    _place_crowd_slot(_figs, {_ea!r}, {_ei}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
             if kind in ("walk", "run"):
                 reface_lines.append(f'    _separate_walk_end(_figs, {act["who"]!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
+                reface_lines.append(f'    _avoid_walk_phasing(_figs, {act["who"]!r}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
             elif kind == "open_chest" and act.get("jump"):
                 reface_lines.append(f'    _separate_keys_end(_figs, {act["who"]!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
             # A beat may name a place ("the whole street", "her window"). Apply the framing here,
@@ -2539,6 +2762,8 @@ def compile_film(film: BeatFilm, proj_dir: Path, *, register: bool = False, run_
     if run_builders:
         subprocess.run([sys.executable, str(proj_dir / "sets" / "build_sets.py")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(proj_dir / "anim" / "build_autokey.py")], cwd=ROOT, check=True)
+        from mcshort.cam_bake import bake_raw_cams
+        bake_raw_cams(proj_dir)
     if register:
         register_in_root(cid, slug, width=int(cfg.get("width", 1080)), height=int(cfg.get("height", 1920)))
 

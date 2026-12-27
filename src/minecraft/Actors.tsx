@@ -113,6 +113,8 @@ export type MobCue = { at?: [number, number, number]; facing?: number; walk?: bo
   mud?: number; makeup?: number; sunHat?: boolean;
   /** universal bone-locked head/body/hand accessories */
   wear?: import("./types").WearItem[];
+  /** Simulation topic: 2D snap-swap meme/troll face decal key */
+  memeFace?: string;
   /** water-reflection clone styling */
   mirror?: { alpha?: number; tint?: string } };
 /** per-frame direction for a resting prop: position, rotation (rad), hidden */
@@ -281,7 +283,17 @@ const MobActor: React.FC<{ m: CompiledWorld["mobs"][number]; lw: LoadedWorld; ag
     return [p.id, { obj: propObject(p, lw, 16, true, scale, flatVillager ? [0, 0] : undefined, flatVillager ? 0.18 : undefined), grip: "tool" as HeldGrip }] as const;
   })), [held, lw, m.mob, humanoid, villagerRig]);
   const heldId = cue?.held !== undefined ? cue.held : held[0]?.id ?? null;
-  const cur0 = heldId ? heldObjs.get(heldId) : undefined;
+  const heldByName = useMemo(() => {
+    const map = new Map<string, { obj: THREE.Object3D | null; grip: HeldGrip }>();
+    for (const p of held) {
+      const entry = heldObjs.get(p.id);
+      if (!entry) continue;
+      if (p.item && !map.has(p.item)) map.set(p.item, entry);
+      if (p.sprite && !map.has(p.sprite)) map.set(p.sprite, entry);
+    }
+    return map;
+  }, [held, heldObjs]);
+  const cur0 = heldId ? (heldObjs.get(heldId) ?? heldByName.get(heldId)) : undefined;
   // itw-02: a place act's block in the hand (from the wind-up to the contact)
   const pb = humanoid ? placeBlockAt(cue?.acts, cue?.frame ?? 0) : null;
   const cubes = useMemo(() => new Map<string, THREE.Object3D>(), [lw]);
@@ -321,7 +333,7 @@ const MobActor: React.FC<{ m: CompiledWorld["mobs"][number]; lw: LoadedWorld; ag
   }, [m.wear, cue?.wear]);
   const itemTex = useCallback((name: string) => lw.textures[`item/${name}`] ?? lw.textures[name] ?? null, [lw.textures]);
   const body = <Mob model={model} skin={skin} slots={slots} at={at} facing={cue?.facing ?? m.facing} baby={m.baby} held={cur?.obj ?? null} grip={cur?.grip} heldPop={pb ? pb.pop : cue?.heldPop} tip={cue?.tip} onParts={glow || reg || armorOn ? onParts : undefined} tilt={cue?.tilt} swell={cue?.swell} white={cue?.white} raid={raid}
-    pose={{ age: age + seed * 7, action, seed, look, vanilla, aim: cue?.aim, acts: cue?.acts, frame: cue?.frame, mud: cue?.mud, makeup: cue?.makeup, baby: m.baby, mirror: cue?.mirror, unarmed: cue?.held === null || (cue?.held !== undefined && !!cur), glasses: hasGlasses, crown: hasCrown, beard: lid === "elder" || !!(m as { beard?: boolean }).beard, sunHat: cue?.sunHat ?? !!(m as { sunHat?: boolean }).sunHat, vampire: !!(m as { vampire?: boolean }).vampire || lid.includes("vampire"), wear, itemTex, ...(cue?.stride !== undefined ? { stride: cue.stride + seed * 3, speed: cue.speed } : {}) }} />;
+    pose={{ age: age + seed * 7, action, seed, look, vanilla, aim: cue?.aim, acts: cue?.acts, frame: cue?.frame, mud: cue?.mud, makeup: cue?.makeup, baby: m.baby, mirror: cue?.mirror, unarmed: cue?.held === null || (cue?.held !== undefined && !!cur), glasses: hasGlasses, crown: hasCrown, beard: lid === "elder" || !!(m as { beard?: boolean }).beard, sunHat: cue?.sunHat ?? !!(m as { sunHat?: boolean }).sunHat, vampire: !!(m as { vampire?: boolean }).vampire || lid.includes("vampire"), wear, memeFace: cue?.memeFace, itemTex, ...(cue?.stride !== undefined ? { stride: cue.stride + seed * 3, speed: cue.speed } : {}) }} />;
   // spawn pop: scale about the feet
   const shown = sc === 1 ? body : <group position={at} scale={Math.max(0.001, sc)}><group position={[-at[0], -at[1], -at[2]]}>{body}</group></group>;
   return house ? <>{shown}<primitive object={bhHolder} /></> : shown;

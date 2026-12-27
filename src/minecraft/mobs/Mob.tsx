@@ -296,7 +296,22 @@ export type MobPose = { age: number; action: MobAction; /** the cat sits (the `s
   glasses?: boolean; crown?: boolean; beard?: boolean; sunHat?: boolean; vampire?: boolean; unarmed?: boolean;
   /** universal bone-locked accessories (glasses, sunglasses, crown, beard, hats, necklace, or any MC item) */
   wear?: WearItem[];
+  /** Simulation topic: 2D snap-swap meme/troll face decal key (assets/faces/meme/<name>.png) */
+  memeFace?: string;
   itemTex?: (name: string) => THREE.Texture | null };
+
+const _memeFaceTexCache = new Map<string, THREE.Texture>();
+const getMemeFaceTex = (name: string): THREE.Texture => {
+  const hit = _memeFaceTexCache.get(name);
+  if (hit) return hit;
+  const loader = new THREE.TextureLoader();
+  const mTex = loader.load(`/mc-assets/custom/faces/meme/${name}.png`);
+  mTex.magFilter = THREE.NearestFilter;
+  mTex.minFilter = THREE.NearestFilter;
+  mTex.colorSpace = THREE.SRGBColorSpace;
+  _memeFaceTexCache.set(name, mTex);
+  return mTex;
+};
 
 const clamp = (v: number, a: number) => Math.max(-a, Math.min(a, v));
 const isZombie = (model: MobModel) => model.rig === "humanoid" && model.defaultTexture.startsWith("entity/zombie");
@@ -868,6 +883,39 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
       const mat = mesh.material as THREE.MeshLambertMaterial;
       if (mat.map !== exTex) { mat.map = exTex; mat.needsUpdate = true; }
       mesh.visible = !!exTex;
+    }
+    // Simulation topic: 2D snap-swap meme/troll face decal over villager/actor head (hides nose while active)
+    const headForMeme = built.parts.get(model.head);
+    if (headForMeme) {
+      const mName = pose.memeFace || "";
+      const prevMeme = headForMeme.userData._memeFaceName as string | undefined;
+      if (prevMeme !== mName) {
+        headForMeme.userData._memeFaceName = mName;
+        const oldDecal = headForMeme.getObjectByName("memeFaceDecal");
+        if (oldDecal) {
+          headForMeme.remove(oldDecal);
+          if ((oldDecal as THREE.Mesh).geometry) (oldDecal as THREE.Mesh).geometry.dispose();
+          const om = (oldDecal as THREE.Mesh).material;
+          if (Array.isArray(om)) om.forEach((m) => m.dispose());
+          else if (om) om.dispose();
+        }
+        const nosePart = built.parts.get("nose") ?? headForMeme.getObjectByName("nose");
+        if (nosePart) nosePart.visible = !mName;
+        if (mName) {
+          const mTex = getMemeFaceTex(mName);
+          const mMat = new THREE.MeshBasicMaterial({ map: mTex, transparent: true, alphaTest: 0.05, side: THREE.DoubleSide });
+          const mDecal = new THREE.Mesh(new THREE.PlaneGeometry(8.2, 8.2), mMat);
+          mDecal.name = "memeFaceDecal";
+          const isGolemHead = model.defaultTexture.startsWith("entity/iron_golem");
+          const isVillagerHead = model.rig === "villager" || model.defaultTexture.startsWith("entity/zombie_villager");
+          // Sit strictly outside outer hat layers (villager/zombie_villager hat g=0.51 -> z=-4.51; humanoid hat g=0.5 -> z=-4.50; golem front z=-5.5).
+          mDecal.position.set(0, isGolemHead ? -7.0 : isVillagerHead ? -5.0 : -4.0, isGolemHead ? -5.65 : isVillagerHead ? -4.60 : -4.58);
+          // Model space is rotated PI about X on root (Y down, -Z forward); rotate plane PI about X so top stays UP and left/right match viewer.
+          mDecal.rotation.x = Math.PI;
+          mDecal.renderOrder = 30;
+          headForMeme.add(mDecal);
+        }
+      }
     }
     poseRaid(model, built.parts, rs, pose.age, pose.seed, pose.action);
     // a villager sitting / lying in bed: the robe's skirt follows the legs (over the lap)

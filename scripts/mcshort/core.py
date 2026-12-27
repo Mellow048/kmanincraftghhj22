@@ -72,7 +72,7 @@ def init(slug, base=None):
     cf = P / "anim/project.json"
     CFG = json.loads(cf.read_text(encoding="utf-8")) if cf.exists() else {"slug": slug}
     CFG.setdefault("slug", slug)
-    is_st = CFG.get("topic") == "story-time"
+    is_st = CFG.get("topic") in ("story-time", "simulation")
     WIDTH = int(CFG.get("width") or (1920 if is_st else 1080))
     HEIGHT = int(CFG.get("height") or (1080 if is_st else 1920))
     ASPECT = float(WIDTH) / max(1.0, float(HEIGHT))

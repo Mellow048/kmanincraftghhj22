@@ -1360,7 +1360,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         return o;
       }
       const supported =
-          'idle walk run duck crouch crouchRun throw fallBack sit lift carry stomp golemSmash armsCrossed armsUp bed bounce doubleTake expr headDrop headGrab headShake hold idea lean lookAround lookCam lookUp lying nod palms panicJump patChest point pose pump reach shrug shuffle sigh sniff talk trip tripped twitch wave wipeBrow jump'.split(
+          'idle walk run duck crouch crouchRun throw fallBack sit lift carry stomp golemSmash armsCrossed armsUp bed bounce doubleTake expr headDrop headGrab headShake hipsHands hold idea lean lookAround lookCam lookHands lookUp lying nod palms panicJump patChest point pose pump reach shrug shuffle sigh sniff swing talk thumbsUp trip tripped twitch wave wipeBrow jump'.split(
             ' ',
           ),
         // Resolve autokey.json string frame expressions ("end", "end+65", "mid", "@word", "@word-1")
@@ -1737,6 +1737,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             pov: resolveFX(r.pov),
             chatHud: r.chatHud || null,
             endToast: r.endToast || null,
+            memeFaces: resolveFX(r.memeFaces),
+            simToasts: resolveFX(r.simToasts),
+            simSidebar: r.simSidebar && typeof r.simSidebar === 'object' ? { ...r.simSidebar } : null,
           };
           let c = env.cameras[0],
             gen = !rawCam.length && (!c || q.cam?.subject),
@@ -1826,7 +1829,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         if (words.length && ((d.words?.words || d.words)?.[0]?.start != null || (d.words?.words || d.words)?.[0]?.s != null))
           warn('Caption start/end interpreted as seconds', '', '', '', 'INFO');
         const projShader = String(d.raw?.shader || an?.shader || 'server-shaders');
-        return { id: d.id || first, worlds, shots, fps, n: Math.max(...shots.map((s) => s.b)), warnings, words, inclusive, an, shader: projShader };
+        const projTopic = String(d.raw?.topic || an?.topic || '');
+        const isWideTopic = projTopic === 'story-time' || projTopic === 'simulation';
+        const projW = Number(d.raw?.width || an?.width || (isWideTopic ? 1920 : 1080));
+        const projH = Number(d.raw?.height || an?.height || (isWideTopic ? 1080 : 1920));
+        const projAspect = projW > 0 && projH > 0 ? projW / projH : 9 / 16;
+        return { id: d.id || first, worlds, shots, fps, n: Math.max(...shots.map((s) => s.b)), warnings, words, inclusive, an, shader: projShader, topic: projTopic, width: projW, height: projH, aspect: projAspect };
       }
       // World builder and renderer
       let R;
@@ -2784,6 +2792,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         const pre = window.__PRELOADED_PROJECT__?.entityTextures || {};
         if (pre[key]) return pre[key];
         if (!/^https?:/.test(location.protocol)) return null;
+        if (key.startsWith('faces/meme/')) return '/mc-assets/custom/' + key + '.png';
         if (key.startsWith('entity/player/wide/') || key.startsWith('entity/player/slim/')) {
           const fname = key.split('/').pop();
           if (fname === 'steve' || fname === 'alex') return '/mc-assets/vanilla/1.21.10/textures/' + key + '.png';
@@ -3371,7 +3380,55 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           const activeActs = acts.filter((a) => f >= a.f && (f < a.f + (a.len || 1) || (a.kind === 'throw' && a.from && a.to) || a.kind === 'bed'));
           r.action = (pup?.behavior && pup.behavior !== 'auto' ? `Puppet:${pup.behavior}` : activeActs.map((a) => a.kind).join(', ')) || 'Idle';
           r.gait = pupDrive ? `${pupDrive.action} (${pupDrive.speed.toFixed(1)} b/s)` : gait;
-          const item = s.held[d.id]?.filter((a) => a.f <= f).at(-1)?.item;
+          const rawItem = s.held[d.id]?.filter((a) => a.f <= f).at(-1)?.item;
+          const item = rawItem && s.props?.[rawItem]?.item ? s.props[rawItem].item : rawItem;
+          // 2D snap-swap villager meme/troll face decal (simulation topic: raw.memeFaces)
+          const mfList = (s.fx?.memeFaces || []).filter((m) => m && m.who === d.id && f >= Number(m.f ?? 0) && (m.len == null || f < Number(m.f ?? 0) + Number(m.len)));
+          const activeMemeFace = mfList.length ? String(mfList[mfList.length - 1].face || '') : '';
+          if (r._memeFace !== activeMemeFace) {
+            r._memeFace = activeMemeFace;
+            const headPart = mc.parts.get(model.head || 'head');
+            if (headPart) {
+              const oldPlane = headPart.getObjectByName('memeFaceDecal');
+              if (oldPlane) {
+                headPart.remove(oldPlane);
+                oldPlane.geometry?.dispose?.();
+                if (Array.isArray(oldPlane.material)) oldPlane.material.forEach((m) => m?.dispose?.());
+                else oldPlane.material?.dispose?.();
+              }
+              const nosePart = mc.parts.get('nose') || headPart.getObjectByName('nose');
+              if (nosePart) nosePart.visible = !activeMemeFace;
+              if (activeMemeFace) {
+                const fKey = 'faces/meme/' + activeMemeFace;
+                const fTex = loadEntityTex(fKey);
+                let mat;
+                if (fTex) {
+                  mat = new T.MeshBasicMaterial({ map: fTex, transparent: true, alphaTest: 0.05, side: T.DoubleSide });
+                } else {
+                  const cv = document.createElement('canvas');
+                  cv.width = cv.height = 64;
+                  const gx = cv.getContext('2d');
+                  gx.fillStyle = '#c68e68'; gx.fillRect(0, 0, 64, 64);
+                  gx.fillStyle = '#111'; gx.font = 'bold 12px monospace'; gx.textAlign = 'center';
+                  gx.fillText(activeMemeFace.slice(0, 7), 32, 36);
+                  const ct = new T.CanvasTexture(cv);
+                  mat = new T.MeshBasicMaterial({ map: ct, side: T.DoubleSide });
+                }
+                const geo = new T.PlaneGeometry(8.2, 8.2);
+                const decal = new T.Mesh(geo, mat);
+                decal.name = 'memeFaceDecal';
+                // Villager / zombie_villager head cube is [-4,-10,-4] size [8,10,8] with hat g=0.51 -> z=-4.51; humanoid hat g=0.5 -> z=-4.50; golem head [-4,-12,-5.5].
+                // Root is rotated PI about X (Y down, -Z forward); rotate plane PI about X so top stays UP and left/right match viewer.
+                const defTex = String(model.defaultTexture || '');
+                const isGolemHead = defTex.startsWith('entity/iron_golem');
+                const isVillagerHead = model.rig === 'villager' || defTex.startsWith('entity/zombie_villager');
+                decal.position.set(0, isGolemHead ? -7.0 : isVillagerHead ? -5.0 : -4.0, isGolemHead ? -5.65 : isVillagerHead ? -4.60 : -4.58);
+                decal.rotation.x = Math.PI;
+                decal.renderOrder = 30;
+                headPart.add(decal);
+              }
+            }
+          }
           if (j.itemAnchor && item !== r.item) {
             j.itemAnchor.clear();
             const isGolemH = String(d.mob || '').toLowerCase() === 'iron_golem' || String(model.defaultTexture || '').startsWith('entity/iron_golem');
@@ -3663,9 +3720,28 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             case 'twitch':
               j.head.rotation.z = Math.sin(lt * 1.8) * 0.16 * hold;
               break;
+            case 'hipsHands':
+              j.lArm.rotation.z = 0.65 * hold;
+              j.rArm.rotation.z = -0.65 * hold;
+              j.lArm.rotation.x = j.rArm.rotation.x = -0.25 * hold;
+              break;
+            case 'lookHands':
+              j.lArm.rotation.x = j.rArm.rotation.x = -1.25 * hold;
+              j.lArm.rotation.z = -0.22 * hold;
+              j.rArm.rotation.z = 0.22 * hold;
+              j.head.rotation.x += 0.42 * hold;
+              break;
+            case 'thumbsUp':
+              j.rArm.rotation.x = -1.35 * hold;
+              j.rArm.rotation.z = -0.15 * hold;
+              break;
+            case 'swing':
+              j.rArm.rotation.x = -1.9 * hold + Math.sin(p * Math.PI * 2) * 1.1;
+              break;
           }
         }
-        let item = s.held[d.id]?.filter((a) => a.f <= f).at(-1)?.item;
+        let rawItemFb = s.held[d.id]?.filter((a) => a.f <= f).at(-1)?.item;
+        let item = rawItemFb && s.props?.[rawItemFb]?.item ? s.props[rawItemFb].item : rawItemFb;
         if (j.itemAnchor && item !== r.item) {
           j.itemAnchor.clear();
           if (item) {
@@ -3752,6 +3828,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             face_closeup:     { az0: 16,  az1: -12, el0: 3,   el1: -1,  fov0: 44, fov1: 37, ease: 'cubicOut' },
             reaction_closeup: { az0: -16, az1: 10,  el0: 3,   el1: -1,  fov0: 42, fov1: 36, ease: 'cubicOut' },
             quote_punch:      { az0: 28,  az1: 10,  el0: 8,   el1: 5,   fov0: 45, fov1: 37, ease: 'expoOut' },
+            punch_in:         { az0: 0,   az1: 0,   el0: 4,   el1: 2,   fov0: 48, fov1: 34, ease: 'expoOut' },
+            gag_snap:         { az0: 6,   az1: 0,   el0: 3,   el1: 1,   fov0: 46, fov1: 32, ease: 'expoOut' },
+            tilt_up:          { az0: 0,   az1: 0,   el0: -8,  el1: 26,  fov0: 48, fov1: 48, ease: 'cubicOut' },
+            tilt_drop:        { az0: 0,   az1: 0,   el0: 30,  el1: 2,   fov0: 50, fov1: 44, ease: 'expoOut' },
             two_shot:         { az0: -24, az1: 22,  el0: 6,   el1: 3,   fov0: 48, fov1: 41, ease: 'linear' },
             hero:             { az0: 24,  az1: 4,   el0: -2,  el1: -9,  fov0: 44, fov1: 37, ease: 'linear' },
             low_angle:        { az0: -24, az1: -4,  el0: -4,  el1: -11, fov0: 44, fov1: 37, ease: 'linear' },
@@ -3765,8 +3845,17 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             pull_back:        { az0: 18,  az1: -18, el0: 4,   el1: 14,  fov0: 40, fov1: 52, ease: 'cubicOut' },
           };
           const pr = CAM_PRESETS[activeType] || {};
-          const mvEase = active.ease || (active.move === 'whip' ? 'expoIn' : active.move === 'snap_zoom' ? 'expoOut' : pr.ease) || 'linear';
-          const u = (ease[mvEase] || ease.linear)(uRaw);
+          const isSimTopic = P?.topic === 'simulation';
+          const isStaticLock = active.static_cam === true || active.move === 'cut' || active.move === 'hold' || activeType === 'static_lock' || (Array.isArray(s.original?.tags) && s.original.tags.includes('static_cam'));
+          const isSnapMove = active.move === 'snap_zoom' || activeType === 'punch_in' || activeType === 'gag_snap' || activeType === 'quote_punch';
+          const isWhipMove = active.move === 'whip' || activeType === 'whip_pan';
+          const hasExplicitDrift = Number.isFinite(active.azimuthTo) || Number.isFinite(active.elevationTo) || Number.isFinite(active.fovTo) || ['orbit', 'track', 'whip', 'crane', 'pull_back', 'low_hero'].includes(active.move);
+          const simLockDefault = isSimTopic && !hasExplicitDrift && !isSnapMove && !isWhipMove;
+          const lockedCam = isStaticLock || simLockDefault;
+          const mvEase = active.ease || (isWhipMove || isSnapMove ? 'expoOut' : pr.ease) || 'linear';
+          // Snap zooms & whips fire briskly (~0.27-0.33s = 8-10f) then lock on the gag instead of creeping slowly across the whole shot.
+          const uMotion = lockedCam ? 0 : (isSnapMove || isWhipMove) ? clamp((f - lf0) / Math.max(1, Math.min(10, lf1 - lf0)), 0, 1) : uRaw;
+          const u = (ease[mvEase] || ease.linear)(uMotion);
           const rs = _resolveGenSubject(s, states, active.subject ?? meta.subject ?? s.subject);
           if (!rs) {
             let c = s.env.build.center;
@@ -3794,8 +3883,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           };
           const defFov = { wide: 52, establishing: 54, face_closeup: 40, prop_closeup: 40, ecu_eye: 36 };
           const hasAz = Number.isFinite(active.azimuth);
-          let az0 = hasAz ? Number(active.azimuth) : (pr.az0 ?? (activeType === 'three_quarter' ? -28 : activeType === 'low_angle' ? -24 : 0));
-          let az1 = Number.isFinite(active.azimuthTo) ? Number(active.azimuthTo) : (pr.az1 ?? (az0 + (az0 <= 0 ? 18 : -18)));
+          let az0 = hasAz ? Number(active.azimuth) : (lockedCam ? (activeType === 'three_quarter' ? -22 : activeType === 'low_angle' ? -18 : 0) : (pr.az0 ?? (activeType === 'three_quarter' ? -28 : activeType === 'low_angle' ? -24 : 0)));
+          let az1 = Number.isFinite(active.azimuthTo) ? Number(active.azimuthTo) : (lockedCam ? az0 : (pr.az1 ?? (az0 + (az0 <= 0 ? 18 : -18))));
           // Prevent back-of-head angles on single actors unless tagged allow_rear
           const isSingle = typeof (active.subject ?? s.subject) === 'string' && !String(active.subject ?? s.subject).startsWith('two:') && !String(active.subject ?? s.subject).startsWith('group:');
           if (isSingle && !s.allowRear && activeType !== 'follow_rear') {
@@ -3803,19 +3892,20 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             if (Math.abs(az1) > 72) az1 = Math.sign(az1) * 32;
           }
           const el0 = Number.isFinite(active.elevation) ? Number(active.elevation) : (pr.el0 ?? defEl[activeType] ?? 6);
-          const el1 = Number.isFinite(active.elevationTo) ? Number(active.elevationTo) : (pr.el1 ?? el0);
+          const el1 = Number.isFinite(active.elevationTo) ? Number(active.elevationTo) : (lockedCam ? el0 : (pr.el1 ?? el0));
           const fov0 = Number.isFinite(active.fov) ? Number(active.fov) : (pr.fov0 ?? defFov[activeType] ?? 46);
-          const fov1 = Number.isFinite(active.fovTo) ? Number(active.fovTo) : (pr.fov1 ?? Math.max(34, fov0 - 6.0));
+          const fov1 = Number.isFinite(active.fovTo) ? Number(active.fovTo) : (lockedCam ? fov0 : (pr.fov1 ?? Math.max(34, fov0 - 6.0)));
           const az = az0 + (az1 - az0) * u;
           const el = el0 + (el1 - el0) * u;
           const fov = fov0 + (fov1 - fov0) * u;
-          // Continuous slight dolly-in push (matching 0/176 static holds in 25k-view hits!)
+          // Continuous slight dolly-in push for narrative topics only (simulation & locked tripod cuts hold crisp still frames!)
           const signNear = rs.isPoint && (s.fx?.texts || []).some((tx) => tx?.at && Math.hypot(tx.at[0] - p[0], tx.at[1] - p[1], tx.at[2] - p[2]) <= 1.8);
           const spanEff = signNear ? Math.max(sp, 2.0) : sp;
-          let baseDist = (sizeDist[activeType] ?? 1.9) * hRef * distBoost * (1 - 0.06 * u);
+          const dollyScale = lockedCam ? 1.0 : (1 - 0.06 * u);
+          let baseDist = (sizeDist[activeType] ?? 1.9) * hRef * distBoost * dollyScale;
           if (spanEff > 0) {
-            // Fit horizontal width on 9:16 vertical phone screens so signs/boards/two-shots never crop edges!
-            const hfov = 2 * Math.atan(Math.tan((fov * rad) * 0.5) * (9 / 16));
+            // Fit horizontal width to active project aspect (9:16 portrait or 16:9 widescreen)
+            const hfov = 2 * Math.atan(Math.tan((fov * rad) * 0.5) * (P?.aspect || 9 / 16));
             const dFitW = (spanEff * 0.68) / Math.max(0.08, Math.tan(hfov * 0.5));
             baseDist = Math.max(baseDist, dFitW);
           }
@@ -4199,13 +4289,18 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         R.setSize(W, H, false);
         orbit.aspect = W / H;
         orbit.updateProjectionMatrix();
-        let h = Math.min(H, (W * 16) / 9),
-          w = (h * 9) / 16,
+        const fa = P?.aspect || 9 / 16;
+        let w = Math.min(W, H * fa),
+          h = w / fa,
           x = (W - w) / 2,
           y = (H - h) / 2;
+        film.aspect = fa;
+        film.updateProjectionMatrix();
         filmRect = { x, y, w, h };
         Object.assign($('filmFX').style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
-        $('safe').style.inset = `${h * 0.1}px ${w * 0.19}px ${h * 0.23}px ${w * 0.045}px`;
+        $('safe').style.inset = fa > 1.2
+          ? `${h * 0.06}px ${w * 0.05}px ${h * 0.10}px ${w * 0.05}px`
+          : `${h * 0.1}px ${w * 0.19}px ${h * 0.23}px ${w * 0.045}px`;
         dirty = true;
         ticks();
       }
@@ -4964,7 +5059,19 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           const toastHtml = toast && L >= Number(toast.f ?? 0) && L <= Number(toast.until ?? toast.to ?? 99999)
             ? `<div style="position:absolute;left:50%;top:11%;transform:translateX(-50%);background:#202026;border:2px solid #facc15;color:#facc15;font-family:monospace;font-weight:800;font-size:${Math.max(12, Math.round(16 * (filmRect.h / 640)))}px;padding:5px 14px;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.6);white-space:nowrap;pointer-events:none">${esc(toast.text || 'Subscribe!')}</div>`
             : '';
-          const nextHtml = customHtml + chatHtml + toastHtml;
+          const simToasts = (S?.fx?.simToasts || []).filter((st) => st && L >= Number(st.f ?? 0) && L <= Number(st.to ?? 95));
+          const simToastsHtml = simToasts.map((st, idx) => {
+            const isChal = st.kind === 'challenge', isGoal = st.kind === 'goal';
+            const hdr = isChal ? 'Challenge Complete!' : isGoal ? 'Goal Reached!' : 'Advancement Made!';
+            const col = isChal ? '#e066ff' : isGoal ? '#55ffff' : '#ffff55';
+            const fs = Math.max(10, Math.round(13 * (filmRect.h / 640)));
+            return `<div style="position:absolute;right:3%;top:${4 + idx * 11}%;background:#212121;border:3px solid #555;outline:2px solid #000;border-radius:4px;padding:${Math.round(fs * 0.45)}px ${Math.round(fs * 0.9)}px;font-family:monospace;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,0.65)"><div style="color:${col};font-weight:800;font-size:${fs}px;line-height:1.15">${esc(hdr)}</div><div style="color:#fff;font-size:${Math.max(9, fs - 1)}px;line-height:1.2">${esc(st.title || '')}</div></div>`;
+          }).join('');
+          const sbSpec = S?.fx?.simSidebar;
+          const simSidebarHtml = sbSpec && L >= Number(sbSpec.f ?? 0) && L <= Number(sbSpec.to ?? 99999) && Array.isArray(sbSpec.rows) && sbSpec.rows.length
+            ? `<div style="position:absolute;right:2%;top:42%;transform:translateY(-50%);background:rgba(0,0,0,0.52);padding:6px 10px;border-radius:2px;font-family:monospace;font-size:${Math.max(9, Math.round(12 * (filmRect.h / 640)))}px;line-height:1.35;pointer-events:none;min-width:110px"><div style="color:#ffff55;font-weight:800;text-align:center;margin-bottom:2px;text-shadow:1px 1px 0 #000">${esc(sbSpec.title || 'SIMULATION')}</div>${sbSpec.rows.map((row) => `<div style="display:flex;justify-content:space-between;gap:14px;color:#fff;text-shadow:1px 1px 0 #000"><span>${esc(row[0] ?? '')}</span><span style="color:#ff5555;font-weight:700">${esc(row[1] ?? '')}</span></div>`).join('')}</div>`
+            : '';
+          const nextHtml = customHtml + chatHtml + toastHtml + simToastsHtml + simSidebarHtml;
           if (nextHtml !== _lastOv2DHtml) {
             ovBox.innerHTML = nextHtml;
             _lastOv2DHtml = nextHtml;
@@ -5455,7 +5562,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             f0 = Number(sp.f ?? 0),
             from = sp.from || zero,
             land = sp.land || from;
-          if (sp.pickup && f >= sp.pickup.f && rigs[sp.pickup.by]) {
+          if (sp.until != null && f >= Number(sp.until)) {
+            it.root.visible = false;
+          } else if (sp.pickup && f >= sp.pickup.f && rigs[sp.pickup.by]) {
             const pk = sp.pickup,
               u = clamp((f - pk.f) / Math.max(1, pk.len || 6), 0, 1),
               target = rigs[pk.by].root.position;
@@ -5465,17 +5574,23 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               mix(land[1], target.y + 1.0, u) + (pk.height || 0.7) * 4 * u * (1 - u),
               mix(land[2], target.z, u),
             );
-          } else if ((sp.toss || sp.dur) && f >= f0 && f < f0 + Math.max(1, Number(sp.dur ?? 12))) {
-            const dur = Math.max(1, Number(sp.dur ?? 12)),
-              u = clamp((f - f0) / dur, 0, 1);
+          } else if ((sp.toss || sp.dur) && f >= f0 && f < f0 + Math.max(1, Number(sp.dur ?? sp.toss ?? 12))) {
+            const dur = Math.max(1, Number(sp.dur ?? sp.toss ?? 12)),
+              u = clamp((f - f0) / dur, 0, 1),
+              arc = sp.arc != null && Number.isFinite(Number(sp.arc)) ? Number(sp.arc) : 0.65;
             it.root.visible = true;
             it.root.position.set(
               mix(from[0], land[0], u),
-              mix(from[1], land[1], u) + 0.65 * 4 * u * (1 - u),
+              mix(from[1], land[1], u) + arc * 4 * u * (1 - u),
               mix(from[2], land[2], u),
             );
-          } else if ((sp.toss || sp.dur) && f < f0) {
-            it.root.visible = false;
+          } else if ((sp.holdBefore || sp.toss || sp.dur) && f < f0) {
+            if (sp.holdBefore) {
+              it.root.visible = true;
+              it.root.position.fromArray(from);
+            } else {
+              it.root.visible = false;
+            }
           } else {
             it.root.visible = true;
             it.root.position.fromArray(land);
@@ -6065,8 +6180,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           cachedOrbit();
         else R.render(scene, c);
         if (free && flags['Film inset'] && W > 310) {
-          let h = Math.min(H * 0.39, W * 0.44, 300),
-            w = (h * 9) / 16,
+          const faIn = P?.aspect || 9 / 16;
+          let h = Math.min(H * 0.39, W * 0.44, faIn > 1.2 ? 200 : 300),
+            w = h * faIn,
             x = W - w - 14,
             y = 60;
           debug.visible = false;
@@ -7499,6 +7615,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         S = null;
         E = null;
         old?.root.removeFromParent();
+        resize();
         timeline();
         evaluate(frame);
         if (reset || reframe || old !== E.build) orient();
@@ -8107,6 +8224,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         validating = false;
       const probe = new T.PerspectiveCamera(45, 9 / 16, 0.035, 400);
       function validate(scope) {
+        probe.aspect = P?.aspect || 9 / 16;
+        probe.updateProjectionMatrix();
         play(false);
         let token = ++scan,
           work = [],

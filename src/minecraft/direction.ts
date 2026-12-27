@@ -25,7 +25,10 @@ export type DirEvent = { startFrame: number; endFrame: number; action: string; p
 /** the raid fields (mc-raid Wave A: HUD, bell, arrows, shocks, boundary, imagined look, flows, vex rings, banners) are
  *  documented in types.ts (RaidFxDir) and projects/mc-raid/FX.md */
 export type ShaderMode = "default" | "explainer-clean" | "server-shaders" | "server-shaders-night";
-export type ChannelTheme = "in-this-town" | "explainer" | "server-lore" | "story-time";
+export type ChannelTheme = "in-this-town" | "explainer" | "server-lore" | "story-time" | "simulation";
+export type MemeFaceSpec = { who: string; face: string; f: number; len?: number };
+export type SimToastSpec = { title: string; subtitle?: string; kind?: "advancement" | "goal" | "challenge"; f: number; to?: number; icon?: string };
+export type SimSidebarSpec = { title: string; rows: [string, string | number][]; f?: number; to?: number };
 
 export type ShotDirection = import("./types").RaidFxDir & import("./types").MountainFxDir & import("./types").ChickFxDir & import("./types").JoaquinFxDir & import("./types").Itw03FxDir & import("./types").Itw03MudDir & import("./types").Itw04FxDir & import("./types").ThunderFxDir & import("./types").TintedFxDir & import("./types").VillagerFxDir & {
   cam?: CamKey[]; shake?: Shake[];
@@ -33,6 +36,12 @@ export type ShotDirection = import("./types").RaidFxDir & import("./types").Moun
   shader?: ShaderMode;
   /** SMP bottom-left chat box overlay (Overlays.tsx ChatHud) */
   chatHud?: import("./Overlays").ChatHudSpec;
+  /** Simulation topic: 2D snap-swap villager meme/troll faces (assets/faces/meme/*.png) */
+  memeFaces?: MemeFaceSpec[];
+  /** Simulation topic: Minecraft Advancement/Challenge popup toasts (Overlays.tsx SimToasts) */
+  simToasts?: SimToastSpec[];
+  /** Simulation topic: Minecraft right-edge scoreboard counter (Overlays.tsx SimSidebar) */
+  simSidebar?: SimSidebarSpec;
   /** Custom 3D workstation PC / monitor / broken keyboard / mouse props */
   computers?: import("./DeskComputer").ComputerSpec[];
   /** Custom 3D porcelain quartz toilet + flush handle props */

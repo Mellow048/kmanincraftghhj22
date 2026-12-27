@@ -353,6 +353,11 @@ def collect_embed_entity_textures(files: list[list[str]]) -> dict[str, str]:
             if mob == "player" and c.get("skin"):
                 sk = str(c["skin"]).removesuffix(".png")
                 add_png(f"entity/player/{sk}", skin_dir / f"{sk}.png")
+    # Embed 2D villager meme/troll face decals (simulation topic) — ~36 KB raw total
+    meme_dir = ROOT / "assets" / "faces" / "meme"
+    if meme_dir.is_dir():
+        for png in sorted(meme_dir.glob("*.png")):
+            add_png(f"faces/meme/{png.stem}", png)
     return out
 
 
@@ -535,6 +540,20 @@ def main() -> int:
         except Exception:
             pass
         print(f"  Direct file URL: file://{served_html}", flush=True)
+        try:
+            sys.path.insert(0, str(ROOT / "scripts"))
+            from verify_tester import verify_html as _verify_html
+            _v_errs, _v_warns = _verify_html(served_html, expected_slug=session)
+            for _vw in _v_warns[:8]:
+                print(f"  [verify WARN] {_vw}", file=sys.stderr)
+            for _ve in _v_errs[:12]:
+                print(f"  [verify FAIL] {_ve}", file=sys.stderr)
+            if _v_errs:
+                print(f"  ERROR: verify_tester failed ({len(_v_errs)} FAIL) — fix JSON before opening!", file=sys.stderr)
+                return 1
+            print(f"  [verify OK] {dup_name}: 0 FAIL, {len(_v_warns)} WARN (slug, shots, pairs, held items, acts)", flush=True)
+        except Exception as _exc:
+            print(f"  [verify SKIP] {_exc}", file=sys.stderr)
         if args.build_only:
             return 0
     elif args.build_only:

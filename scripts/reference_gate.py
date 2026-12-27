@@ -2126,8 +2126,104 @@ def check_reference_compliance(
                 "FIX: add physical diegetic props (`make_sign_board` + `glyph_line`, `make_crown_prop`, `blockProps`), `items`, `shake`, `glints`, `rim`, `doors`, or `worldMarks`."
             )
 
-        # 11d2. YouTube Shorts APV pacing & midpoint escalation curve (fw >= 4, >= 12 shots, non-storytime)
-        if topic != "story-time":
+        # 11d2. YouTube Shorts APV pacing & midpoint escalation curve (fw >= 4, >= 12 shots, non-long-form)
+        if topic == "simulation":
+            # 11e. Dedicated `simulation` baseline locks (silent 16:9 New Topic Potential.mp4 parity!)
+            _sim_faces_used: set[str] = set()
+            _sim_has_toast = False
+            _sim_has_sidebar = False
+            _sim_props_used: set[str] = set()
+            _sim_skies_used: set[str] = set()
+            for sp in shots.values():
+                if not isinstance(sp, dict):
+                    continue
+                rw = sp.get("raw") if isinstance(sp.get("raw"), dict) else {}
+                for mf in (rw.get("memeFaces") or []):
+                    if isinstance(mf, dict) and mf.get("face"):
+                        _sim_faces_used.add(str(mf["face"]))
+                if rw.get("simToasts"):
+                    _sim_has_toast = True
+                if rw.get("simSidebar"):
+                    _sim_has_sidebar = True
+                for it in (rw.get("items") or []):
+                    if isinstance(it, dict) and it.get("item"):
+                        _sim_props_used.add(str(it["item"]))
+                for hlist in (rw.get("held") or {}).values():
+                    for he in (hlist or []):
+                        if isinstance(he, dict) and he.get("item"):
+                            _sim_props_used.add(str(he["item"]))
+                for pr in (sp.get("props") or []):
+                    if isinstance(pr, dict) and (pr.get("item") or pr.get("block")):
+                        _sim_props_used.add(str(pr.get("item") or pr.get("block")))
+                if rw.get("chests"):
+                    _sim_props_used.add("chest")
+                if rw.get("booms"):
+                    _sim_props_used.add("boom")
+                if rw.get("blockProps"):
+                    _sim_props_used.add("blockProp")
+                _sn = str(sp.get("set") or "")
+                if _sn:
+                    _sk = _get_sky_preset(_sn)
+                    if _sk:
+                        _sim_skies_used.add(_sk)
+            if len(shots) >= 6 and len(_sim_faces_used) < 4:
+                fail(
+                    f"SIM_MEME_FACE_MONOTONY: only {len(_sim_faces_used)} distinct meme_face template(s) used {sorted(_sim_faces_used)} (< 4 floor across {len(shots)} shots)! "
+                    "FIX: match reactions across the 9 reference faces (derp_bandaid, wrinkle_shock, wrinkle_tear, melting_derp, jaw_scream, wojak_grimace, manic_kid, dizzy_grin, blank_stare_o)."
+                )
+            if len(shots) >= 6 and (not _sim_has_toast or not _sim_has_sidebar):
+                fail(
+                    f"SIM_MISSING_HUD_STORYTELLING: silent simulation lacks diegetic HUD (has_toast={_sim_has_toast}, has_sidebar={_sim_has_sidebar})! "
+                    "FIX: add sim_toast() popups and sim_sidebar() live counter so muted viewers track stakes without narration."
+                )
+            if len(shots) >= 12 and len(_sim_skies_used) < 2:
+                fail(
+                    f"SIM_MISSING_LIGHT_ARC: simulation stays on only {len(_sim_skies_used)} sky preset(s) {sorted(_sim_skies_used)} across {len(shots)} shots! "
+                    "FIX: shift lighting across acts (day -> sunset -> night -> day) like the 30k-view reference."
+                )
+            if len(shots) >= 8 and len(_sim_props_used) < 3:
+                fail(
+                    f"SIM_NO_CHEKHOV_PROP_VARIETY: only {len(_sim_props_used)} distinct prop/item type(s) {sorted(_sim_props_used)} (< 3 floor)! "
+                    "FIX: weave recurring physical props (apple, golden_apple, emerald, anvil, chest, boom, etc.) across cause->effect gags."
+                )
+            _snd_sim_p = proj / "sound.json"
+            if _snd_sim_p.is_file():
+                _snd_sim = _read_json(_snd_sim_p)
+                _sfx_entries = [x for x in (_snd_sim.get("sfx") or []) if isinstance(x, dict)]
+                _sfx_names = {str(x.get("sfx") or "") for x in _sfx_entries if x.get("sfx")}
+                if len(_sfx_entries) >= 12 and len(_sfx_names) < 4:
+                    fail(
+                        f"SIM_SFX_MONOTONY: sound.json repeats only {len(_sfx_names)} distinct SFX name(s) {sorted(_sfx_names)} across {len(_sfx_entries)} cues! "
+                        "FIX: diversify across assets/sfx/ meme + CC0 hits (anime_wow, vine_boom, heheheha_laugh, bruh, boo_womp, metal_pipe, cartoon_boing, squeak, record_scratch)."
+                    )
+                _at_times = sorted(float(x["at"]) for x in _sfx_entries if isinstance(x.get("at"), (int, float)))
+                _sh_sim_p = proj / "anim" / "shots.json"
+                _sim_dur_s = 0.0
+                if _sh_sim_p.is_file():
+                    _sd_sim_j = _read_json(_sh_sim_p)
+                    _sr_sim = _sd_sim_j.get("shots") or []
+                    if _sr_sim:
+                        _sim_dur_s = (int(_sr_sim[-1].get("b", 0)) + 1) / max(1.0, float(_sd_sim_j.get("fps") or 30.0))
+                if _at_times and _sim_dur_s >= 15.0:
+                    _pts_t = [0.0, *_at_times, _sim_dur_s]
+                    _gaps = [round(b - a, 2) for a, b in zip(_pts_t, _pts_t[1:])]
+                    _max_gap = max(_gaps) if _gaps else 0.0
+                    if _max_gap > 3.5:
+                        fail(
+                            f"SIM_SFX_GAP_TOO_WIDE: sound.json has a {_max_gap:.2f}s gap without SFX (> 3.5s floor)! "
+                            "FIX: keep Johnny-Test SFX cadence continuous (1-2 SFX every 2-3s, event-locked via simkit.py)."
+                        )
+                    if len(_at_times) >= 12:
+                        _deltas = [round(b - a, 1) for a, b in zip(_at_times, _at_times[1:]) if b > a]
+                        if _deltas:
+                            from collections import Counter as _SCounter
+                            _top_d, _top_c = _SCounter(_deltas).most_common(1)[0]
+                            if _top_c / len(_deltas) >= 0.85:
+                                fail(
+                                    f"SIM_SFX_TIMER_SPAM: {int(100 * _top_c / len(_deltas))}% of SFX gaps are identically {_top_d:.1f}s (timer spam, not event-locked!). "
+                                    "FIX: lock SFX cues to real stomp/drop/bite/bonk/peek frames via scripts/simkit.py."
+                                )
+        if topic not in ("story-time", "simulation"):
             _fps_rg = 30.0
             _durs_s_rg: list[float] = []
             _pace_from_timing = False

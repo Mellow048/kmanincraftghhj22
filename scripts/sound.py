@@ -1872,9 +1872,70 @@ def rel(path: str) -> str:
     return os.path.relpath(path, ROOT).replace(os.sep, "/")
 
 
+# ============================================================================= file-backed custom SFX (assets/sfx/)
+def _load_file_sfx_dir() -> None:
+    """Auto-register real audio SFX placed in assets/sfx/*.{mp3,wav,ogg,m4a} into SFX."""
+    sfx_dir = os.path.join(ROOT, "assets", "sfx")
+    if not os.path.isdir(sfx_dir):
+        return
+    for fname in sorted(os.listdir(sfx_dir)):
+        stem, ext = os.path.splitext(fname)
+        if ext.lower() not in (".mp3", ".wav", ".ogg", ".m4a"):
+            continue
+        if stem in SFX:
+            continue
+        fpath = os.path.join(sfx_dir, fname)
+
+        def _make_loader(path: str):
+            def _fn(rng, pitch: float = 1.0, **_):
+                y = decode(path)
+                if abs(float(pitch) - 1.0) > 0.01 and len(y) > 4:
+                    idx = np.linspace(0, len(y) - 1, max(1, int(len(y) / float(pitch))))
+                    y = np.interp(idx, np.arange(len(y)), y)
+                return y
+            return _fn
+
+        SFX[stem] = {
+            "fn": _make_loader(fpath),
+            "about": f"custom audio SFX file assets/sfx/{fname}",
+            "gain": -8.0,
+            "align": "start",
+            "file": f"assets/sfx/{fname}",
+        }
+
+
+_load_file_sfx_dir()
+
+
 def load(film: str):
     p = paths(film)
     if not os.path.exists(p["timing"]):
+        # Support silent long-form topics (e.g. `simulation`) that have NO narration/TTS!
+        is_silent = False
+        if os.path.exists(p["sheet"]):
+            try:
+                is_silent = bool(json.load(open(p["sheet"], encoding="utf8")).get("silent"))
+            except Exception:
+                is_silent = False
+        pjson = os.path.join(p["video"], "anim", "project.json")
+        if not is_silent and os.path.exists(pjson):
+            try:
+                is_silent = json.load(open(pjson, encoding="utf8")).get("topic") == "simulation"
+            except Exception:
+                is_silent = False
+        if is_silent:
+            sjson = os.path.join(p["video"], "anim", "shots.json")
+            cues = []
+            dur = 120.0
+            if os.path.exists(sjson):
+                sd = json.load(open(sjson, encoding="utf8"))
+                fps = max(1.0, float(sd.get("fps") or 30.0))
+                rows = sd.get("shots") or []
+                for r in rows:
+                    cues.append({"id": str(r.get("id")), "start": float(r.get("a", 0)) / fps, "end": (float(r.get("b", 0)) + 1.0) / fps, "text": ""})
+                if rows:
+                    dur = (float(rows[-1].get("b", 0)) + 1.0) / fps
+            return p, {"cues": cues, "words": [], "duration": dur, "silent": True}
         sys.exit(f"No {rel(p['timing'])}. Build the narration first: python3 scripts/narration.py build {film}")
     with open(p["timing"], encoding="utf8") as fh:
         timing = json.load(fh)
@@ -1902,6 +1963,10 @@ class Clock:
         return self.cues[cue_id]
 
     def when(self, entry: dict) -> float:
+        if "cue" not in entry:
+            if "at" in entry:
+                return float(entry["at"])
+            raise SheetError("sfx entry needs either 'cue' or 'at' (seconds)")
         cue = self.cue(entry["cue"])
         t = cue["start"]
         if "word" in entry:
@@ -2128,7 +2193,7 @@ def render(film: str, clock: Clock, sheet: dict, vox: dict):
         start = part["t"] - (seconds if align == "end" else seconds / 2 if align == "center" else 0.0)
         place(effects, y, start, scale, float(part.get("pan", 0.0)))
         placed.append({
-            "t": part["t"], "start": max(0.0, start), "seconds": seconds, "sfx": part["sfx"], "cue": part["cue"], "gain": gain,
+            "t": part["t"], "start": max(0.0, start), "seconds": seconds, "sfx": part["sfx"], "cue": part.get("cue", f"@{part['t']:.1f}s"), "cueAt": part.get("cue", f"@{part['t']:.1f}s"), "overDb": 0.0, "gain": gain,
             "capped": capped, "level": as_heard * scale, "loudAt": max(0.0, start) + offset / SR,
         })
     effects = filt(reverb(effects, 0.8, 0.1, 350, 7000, 5)[:total], 45, None, 2)
@@ -2302,6 +2367,14 @@ def effects_table(path: str, placed):
 def report(film: str, m: dict, placed, lufs, peak, lift: float, gain) -> list[str]:
     """Print the numbers. Returns the list of failures."""
     fails = []
+    if m.get("silent"):
+        print(f"\n{film}: silent simulation mix — {m.get('events', len(placed))} SFX placed (zero narration/TTS).")
+        if lufs is not None:
+            cut = abs(to_db(float(gain.min())))
+            print(f"  the file   {lufs:.1f} LUFS, true peak {peak:.1f} dB. Raised {lift:+.1f} dB; limiter max {cut:.1f} dB.")
+            if peak is not None and peak > TRUE_PEAK_DB + 0.5:
+                fails.append(f"the file peaks at {peak:.1f} dB: too close to clipping")
+        return fails
     print(f"\n{film}: the mix, in numbers. Levels are as a phone plays them, against the voice.")
     if m["musicUnderVoiceDb"] is None:
         print("  music      none")
@@ -2343,6 +2416,8 @@ def stale(p: dict) -> list[str]:
         lock = json.load(fh)
     changed = []
     for name, path, fn in (("timing.json", p["timing"], text_hash), ("sound.json", p["sheet"], text_hash), ("narration.mp3", p["voice"], file_hash)):
+        if name in ("timing.json", "narration.mp3") and not os.path.exists(path):
+            continue
         if lock.get("built_from", {}).get(name) != fn(path):
             changed.append(f"{name} changed after the mix was built")
     tracks_to_check = list(lock.get("music_files") or ([lock["music_file"]] if lock.get("music_file") else []))
@@ -2360,7 +2435,8 @@ def build(film: str, stems: bool, check_only: bool = False, reuse: bool = False)
     p, timing = load(film)
     clock = Clock(timing)
     sheet = read_sheet(p, clock)
-    if not os.path.exists(p["voice"]):
+    is_silent = bool(timing.get("silent") or sheet["raw"].get("silent"))
+    if not is_silent and not os.path.exists(p["voice"]):
         sys.exit(f"No {rel(p['voice'])}. Record the voice and run: python3 scripts/narration.py build {film}")
     wrong_music = topic_music(p, film, clock, sheet)
     if wrong_music and not check_only:
@@ -2378,13 +2454,16 @@ def build(film: str, stems: bool, check_only: bool = False, reuse: bool = False)
             print(f"REUSE {rel(p['mix'])}: inputs match sound.lock.json (no rebuild needed)")
             return 0
     total = n_of(clock.duration)
-    voice_mono = decode(p["voice"])
-    voice_mono = np.concatenate([voice_mono, np.zeros(max(0, total - len(voice_mono)))])[:total]
-    voice = np.stack([voice_mono, voice_mono], axis=1)
-
-    vox = voice_levels(voice)
+    if is_silent:
+        voice = np.zeros((total, 2))
+        vox = {"level": 0.22, "speaking": np.zeros(max(1, int(total / (SR * 0.02))), dtype=bool), "peak": 0.9}
+    else:
+        voice_mono = decode(p["voice"])
+        voice_mono = np.concatenate([voice_mono, np.zeros(max(0, total - len(voice_mono)))])[:total]
+        voice = np.stack([voice_mono, voice_mono], axis=1)
+        vox = voice_levels(voice)
     music, beds, effects, placed = render(film, clock, sheet, vox)
-    m = measure(clock, vox, music, beds, effects, placed)
+    m = measure(clock, vox, music, beds, effects, placed) if not is_silent else {"silent": True, "lufs": None, "buried": 0, "covered": 0, "events": len(placed)}
     unmastered = voice + music + beds + effects
 
     if check_only:
@@ -2411,7 +2490,11 @@ def build(film: str, stems: bool, check_only: bool = False, reuse: bool = False)
             "film": film,
             "mix": rel(p["mix"]),
             "seconds": round(clock.duration, 4),
-            "built_from": {"timing.json": text_hash(p["timing"]), "sound.json": text_hash(p["sheet"]), "narration.mp3": file_hash(p["voice"])},
+            "built_from": {
+                **({"timing.json": text_hash(p["timing"])} if os.path.exists(p["timing"]) else {}),
+                "sound.json": text_hash(p["sheet"]),
+                **({"narration.mp3": file_hash(p["voice"])} if os.path.exists(p["voice"]) else {}),
+            },
             "mix_sha1": file_hash(p["mix"]),
             "music_sections": [{"from": s["from"], "mood": s["mood"], "at": round(s["t"], 2), **({"track": s["track"]} if s.get("track") else {})} for s in sheet["sections"]],
             **({"music_file": {"path": sheet["music"]["track"], "sha1": file_hash(os.path.join(ROOT, sheet["music"]["track"]))}} if sheet["music"].get("track") else {}),
@@ -2430,7 +2513,7 @@ def build(film: str, stems: bool, check_only: bool = False, reuse: bool = False)
             print(f"  wrote stems to {rel(p['out'])}/")
     effects_table(os.path.join(p["out"], "effects.txt"), placed)
     print(f"  wrote {rel(os.path.join(p['out'], 'effects.txt'))}: every effect, and whether it can be heard")
-    picture = timeline(os.path.join(p["out"], "timeline.png"), clock, voice, music, beds, effects, placed, sheet)
+    picture = None if is_silent else timeline(os.path.join(p["out"], "timeline.png"), clock, voice, music, beds, effects, placed, sheet)
     if picture:
         print(f"  wrote {rel(picture)}: the mix as a picture. Look at it")
     if fails:

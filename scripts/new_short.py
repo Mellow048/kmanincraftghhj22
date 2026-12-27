@@ -65,6 +65,14 @@ TEMPLATE_SCRIPTS = {
         "[05] Then one stubborn experiment finally broke through and changed the whole trajectory.",
         "[06] Everything built later still traces back to that one creator typing alone after shutting the camera off.",
     ],
+    "simulation": [
+        "# SILENT VISUAL-STORYTELLING TOPIC — ZERO narration/TTS/talk acts! Each line below is a physical CAUSE -> EFFECT visual cue.",
+        "# Use scripts/simkit.py (locked cuts, snap_zoom, vertical tilts — NO slow panning, NO random face-swap loops!):",
+        "# [01-04] DAY 1: #001 looks up and spots apple in oak tree -> stomps trunk -> apple drops -> eats happily -> #002 peeks from woods (sneaky idea face!).",
+        "# [05-11] SUNSET: #002 tries bigger tree -> #003 sneaks in & steals it -> alley chase -> anvil bonk -> chest emerald -> #004 peeks from woods.",
+        "# [12-17] NIGHT: #003 opens rigged TNT chest (BOOM!) -> group cries in tears -> #005 spots last apple -> iron golem chase -> karma anvil bonk.",
+        "# [18-20] DAY 2: #001 recovers apple -> shares with #002 (truce!) -> #003 peeks from woods and smirks (loop!).",
+    ],
 }
 
 
@@ -125,6 +133,37 @@ def build_sound_config(slug: str, topic: str) -> dict:
                 {"cue": "06", "sfx": "chime"},
             ],
         }
+    if topic == "simulation":
+        # Johnny-Test SFX spam: 1–2 real SFX every 2–3 seconds over upbeat chaotic music (ZERO TTS!)
+        return {
+            "film": slug,
+            "silent": True,
+            "music": {
+                "track": "assets/music/up_happy.m4a",
+                "gain": -13,
+                "sections": [
+                    {"from": "01", "mood": "playful", "track": "assets/music/up_happy.m4a", "gain": 0},
+                ],
+            },
+            "beds": [
+                {"from": "01", "to": "06", "bed": "village", "gain": -28},
+            ],
+            "sfx": [
+                {"at": 0.4, "sfx": "whoosh"},
+                {"at": 1.8, "sfx": "anime_wow"},
+                {"at": 3.5, "sfx": "vine_boom"},
+                {"at": 5.2, "sfx": "heheheha_laugh"},
+                {"at": 7.0, "sfx": "mouth_pop"},
+                {"at": 8.9, "sfx": "bruh"},
+                {"at": 10.6, "sfx": "cartoon_boing"},
+                {"at": 12.3, "sfx": "metal_pipe"},
+                {"at": 14.1, "sfx": "boo_womp"},
+                {"at": 16.0, "sfx": "record_scratch"},
+                {"at": 17.8, "sfx": "squeak"},
+                {"at": 19.6, "sfx": "rimshot"},
+                {"at": 21.4, "sfx": "mc_oof"},
+            ],
+        }
     if topic == "story-time":
         return {
             "film": slug,
@@ -173,6 +212,7 @@ def write_builders_from_template(proj: Path, topic: str) -> None:
         "explainer": ROOT / "templates" / "explainer_template.py",
         "server-lore": ROOT / "templates" / "server_lore_template.py",
         "story-time": ROOT / "templates" / "story_time_template.py",
+        "simulation": ROOT / "templates" / "simulation_template.py",
     }
     tpl_file = tpl_map[topic]
     tpl_src = tpl_file.read_text(encoding="utf-8")
@@ -215,10 +255,48 @@ if __name__ == "__main__":
 
 
 def _extract_and_write_standalone(tpl_src: str, proj: Path) -> None:
-    m_ak = tpl_src.index("\ndef build_autokey(")
-    m_main = tpl_src.index("\nif __name__ ==")
-    sets_body = tpl_src[tpl_src.index("def build_sets(") : m_ak].rstrip()
-    ak_body = tpl_src[m_ak + 1 : m_main].rstrip()
+    import ast as _ast
+    _mod = _ast.parse(tpl_src)
+    _lines = tpl_src.splitlines(keepends=True)
+    _sets_node = next(n for n in _mod.body if isinstance(n, _ast.FunctionDef) and n.name == "build_sets")
+    _ak_node = next(n for n in _mod.body if isinstance(n, _ast.FunctionDef) and n.name == "build_autokey")
+
+    def _is_helper_node(node: _ast.stmt) -> bool:
+        if isinstance(node, (_ast.Import, _ast.ImportFrom)):
+            return False
+        if isinstance(node, _ast.Expr) and isinstance(getattr(node, "value", None), _ast.Constant) and isinstance(node.value.value, str):
+            return False
+        if isinstance(node, _ast.Assign):
+            names = [t.id for t in node.targets if isinstance(t, _ast.Name)]
+            if names and set(names) <= {"ROOT", "PROJ"}:
+                return False
+        return True
+
+    pre_parts = [
+        "".join(_lines[n.lineno - 1 : n.end_lineno]).rstrip()
+        for n in _mod.body
+        if n.lineno < _sets_node.lineno and _is_helper_node(n)
+    ]
+    pre_parts = [p for p in pre_parts if p and "sys.path.insert" not in p]
+    pre_block = ("\n\n".join(pre_parts) + "\n\n") if pre_parts else ""
+    sets_body = "".join(_lines[_sets_node.lineno - 1 : _sets_node.end_lineno]).rstrip()
+    mid_parts = [
+        "".join(_lines[n.lineno - 1 : n.end_lineno]).rstrip()
+        for n in _mod.body
+        if _sets_node.end_lineno < n.lineno < _ak_node.lineno and _is_helper_node(n)
+    ]
+    mid_block = ("\n\n".join(mid_parts) + "\n\n") if mid_parts else ""
+    ak_body = "".join(_lines[_ak_node.lineno - 1 : _ak_node.end_lineno]).rstrip()
+    uses_simkit = "simkit" in tpl_src
+    sim_import = (
+        "\nfrom simkit import (\n"
+        "    SimShot, anvil_bonk_drop, build_simulation, chase_sprint, chest_surprise,\n"
+        "    group_react, look_up_spot, payoff_share, pickup_and_eat, sneak_steal,\n"
+        "    stomp_tree_drop, woods_peek_idea,\n"
+        ")\n"
+        if uses_simkit
+        else ""
+    )
 
     sets_code = f'''#!/usr/bin/env python3
 """Voxel sets builder for `{proj.name}` (edit coordinates & props freely!)."""
@@ -234,9 +312,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import Stage
 from prefabs import *  # noqa: F403
+{sim_import}
 
-
-{sets_body}
+{pre_block}{sets_body}
 
 
 if __name__ == "__main__":
@@ -254,11 +332,11 @@ PROJ = Path(__file__).resolve().parents[1]
 ROOT = PROJ.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from safecraft import ShotBuilder
+from safecraft import ShotBuilder, MEME_FACES, meme_face, sim_toast, sim_sidebar
 from prefabs import *  # noqa: F403
+{sim_import}
 
-
-{ak_body}
+{pre_block}{mid_block}{ak_body}
 
 
 if __name__ == "__main__":
@@ -331,8 +409,8 @@ def main() -> int:
     )
 
     cast_items = list(cfg["cast"].items())
-    lead_skin = cast_items[0][1]["skin"]
-    colead_skin = next((v["skin"] for _, v in cast_items[1:] if "skin" in v), lead_skin)
+    lead_skin = next((v.get("skin") for _, v in cast_items if v.get("skin")), None)
+    colead_skin = next((v["skin"] for _, v in cast_items[1:] if v.get("skin")), lead_skin)
     proj_cfg = {
         "slug": slug,
         "topic": args.topic,
@@ -343,7 +421,8 @@ def main() -> int:
         "comp": cid,
         "comp60": f"{cid}-60",
         "sections": {"1": ["01", "06"]},
-        "skins": {"hero": lead_skin, "colead": colead_skin},
+        **({"skins": {"hero": lead_skin, "colead": colead_skin}} if lead_skin else {}),
+        **({"silent": True} if cfg.get("silent") else {}),
         "motion": "vanilla",
         "gaitSync": True,
         "direction": {
@@ -358,6 +437,18 @@ def main() -> int:
 
     write_builders_from_template(proj, args.topic)
     write_plan_template(proj, args.title, args.topic)
+    rev_path = proj / "review.md"
+    if not rev_path.exists():
+        rev_path.write_text(
+            f"# Review — {args.title}\n\n"
+            "> **STATUS: DRAFT (NOT INSPECTED, NOT PASSED).** Inspect every CI smoke sheet or verified preview before shipping.\n\n"
+            "## Visual Cause -> Effect Ledger\n"
+            "- Fill in each gag chain (setup -> physical action -> prop consequence -> reaction -> witness).\n"
+            "- Zero narration / zero `talk` acts / zero slow horizontal panning for `simulation`.\n\n"
+            "## Gate / Preflight Output\n- Pending.\n\n"
+            "## Per-Shot Visual Evidence\n- Replace DRAFT lines after inspecting real frames.\n",
+            encoding="utf-8",
+        )
     subprocess.run([sys.executable, str(proj / "sets" / "build_sets.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(proj / "anim" / "build_autokey.py")], cwd=ROOT, check=True)
     register_in_root(cid, slug, width=int(cfg.get("width", 1080)), height=int(cfg.get("height", 1920)))
@@ -367,6 +458,8 @@ def main() -> int:
     print("Next steps (laptop stays idle — NO local TTS/mix/smoke/render!):")
     if args.topic == "story-time":
         print(f"  0. Fetch verified photos/<=7s fair-use clips & subject skin via scripts/fetch_media.py into projects/{slug}/media/ (read topics/story-time/RESEARCH-AND-MEDIA.md!)")
+    elif args.topic == "simulation":
+        print(f"  0. ZERO narration/TTS! Read topics/simulation/README.md + SOUND.md — pack 1–2 SFX EVERY 2–3s (>=0.45 SFX/s), meme_face() swaps, sim_toast() popups, and sim_sidebar() counters!")
     print(f"  1. Fill projects/{slug}/PLAN.md §§1-5 FIRST (Reference Study Ledger >=2 folders, Scorecard >=5/6, 7-step verb plan)")
     print(f"  2. Edit projects/{slug}/narration.md, sound.json, sets/build_sets.py & anim/build_autokey.py")
     print(f"  3. Check workers (optional, 0 RPM): python3 scripts/nim_worker.py --status")

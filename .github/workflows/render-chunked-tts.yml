@@ -232,6 +232,7 @@ jobs:
         run: |
           python3 scripts/test_direction.py
           python3 scripts/preflight.py "$SLUG"
+          python3 scripts/reference_gate.py "$SLUG"
           npm run typecheck && CHECK_SCOPE="$COMP" npm run check
 
       - name: Restore visual audit cache
@@ -430,6 +431,12 @@ jobs:
           npx remotion ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i chunks/list.txt \
             -c:v copy -c:a aac -b:a 192k -movflags +faststart "out/$COMP.mp4"
           ls -la "out/$COMP.mp4"
+
+      - name: Post-render LUMA/SAT/MOTION baseline gate
+        env:
+          COMP: ${{ inputs.composition }}
+          SLUG: ${{ inputs.slug }}
+        run: python3 scripts/video_metrics_gate.py "out/$COMP.mp4" --slug "$SLUG"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

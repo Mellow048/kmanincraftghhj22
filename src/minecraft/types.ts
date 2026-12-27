@@ -242,6 +242,8 @@ export type ItemSpec = {
   pickup?: { f: number; by: string; len?: number; height?: number };
   /** just vanishes (shrinks out over 3 f; a ghost fades over 10 f) */
   until?: number;
+  /** when true, keep the item visibly resting at `from` before `f` (e.g. an apple hanging in a tree before falling) */
+  holdBefore?: boolean;
   /** a mob's poof drop: takes f / from / land / item from that mob's `poof` act with `drop` (mobs/life.ts poofDrops),
    *  so the rest of this entry (pickup, moves ...) applies to it. Without an entry every poof drop still appears and rests */
   mob?: string;

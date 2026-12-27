@@ -5872,6 +5872,460 @@ def fixture_v14_anti_blandness_and_zombie_lighting(tmp: Path) -> None:
     _report("v14_reference_gate_catches_blandness", not miss, f"missing={miss}")
 
 
+def fixture_v15_hy41_fixes_and_simulation_topic(tmp: Path) -> None:
+    import subprocess
+    import safecraft as sc
+    import beatkit as bk
+    import verify_tester as vt
+
+    # 1. safecraft raw.held emits real item names ('bone'), never prop IDs ('bone-hero' / 'prop-01-bone')
+    pdir = tmp / "hy41-fix-check"
+    (pdir / "anim").mkdir(parents=True, exist_ok=True)
+    (pdir / "narration.md").write_text(
+        "```narration\n# clip 01-test\n"
+        "[01] Short hook!\n"
+        "[02] Then he grabbed a shiny bone and ran across the wide dark village square.\n"
+        "[03] He handed the bone over!\n"
+        "```\n",
+        encoding="utf-8",
+    )
+    sb = sc.ShotBuilder(topic="in-this-town", default_set="sq")
+    sb.add_shot("01", set_name="sq", subject="hero", shot="wide",
+                figs={"hero": {"at": [0.0, 0.0, 0.0], "facing": 0}},
+                actions=[{"do": "pickup", "who": "hero", "item": "bone", "f": 8, "from": [0.4, 0.8, 0.5]}])
+    sb.add_shot("02", set_name="sq", subject="hero", shot="reaction_closeup", cut=True,
+                figs={"hero": {"at": [0.0, 0.0, 0.0], "facing": 0}, "dad": {"at": [1.8, 0.0, 0.0], "facing": 180}},
+                actions=[{"do": "handoff", "from": "hero", "to": "dad", "item": "bone", "f": 10}])
+    sb.add_shot("03", set_name="sq", subject="hero", shot="low_angle", cut=True,
+                figs={"hero": {"at": [0.0, 0.0, 0.0], "facing": 0}},
+                acts={"hero": [{"kind": "thumbsUp", "f": 4, "len": 16}]})
+    sb.write(pdir)
+    ak = json.loads((pdir / "anim" / "autokey.json").read_text(encoding="utf-8"))
+    held01 = ak["shots"]["01"]["raw"]["held"]["hero"]
+    held02_h = ak["shots"]["02"]["raw"]["held"]["hero"]
+    held02_d = ak["shots"]["02"]["raw"]["held"]["dad"]
+    assert held01[-1]["item"] == "bone", held01
+    assert held02_h[0]["item"] == "bone" and held02_d[-1]["item"] == "bone", (held02_h, held02_d)
+    sj = json.loads((pdir / "anim" / "shots.json").read_text(encoding="utf-8"))
+    durs = [s["b"] - s["a"] + 1 for s in sj["shots"]]
+    cams = [s["cam"] for s in sj["shots"]]
+    assert len(set(durs)) >= 2, f"expected varied shots.json durations, got {durs}"
+    assert cams == ["wide", "reaction_closeup", "low_angle"], cams
+    _report("v15_safecraft_held_items_and_varied_shots_json", True)
+
+    # 2. beatkit run(src='far_left') keeps explicit src instead of overwriting with 'prev'
+    bk_code = (ROOT / "scripts" / "beatkit.py").read_text(encoding="utf-8")
+    assert 'if who in scene_actor_slot and not is_cut and src == "prev":' in bk_code
+    assert 'via_expr = f\'["prev", {src_pt}, {dst_pt}]\'' in bk_code
+    assert '"shake": [{"f": 6, "amp": 0.24, "len": 12}]' in bk_code
+    assert '"fadeBlack": [[0, 0.0], ["end-14", 0.0], ["end", 1.0]]' in bk_code
+    _report("v15_beatkit_run_src_and_polish_defaults", True)
+
+    # 3. tester.html supports 16:9 aspect, 4 new acts, memeFaces/simToasts/simSidebar & MASTER_BASE64=0
+    t_html = (ROOT / "tools" / "tester" / "tester.html").read_text(encoding="utf-8")
+    for act_name in ("hipsHands", "lookHands", "thumbsUp", "swing"):
+        assert act_name in t_html, f"missing {act_name} in tester.html"
+        assert act_name in vt.TESTER_SUPPORTED_ACTS, f"missing {act_name} in verify_tester.py"
+    assert "P?.aspect || 9 / 16" in t_html
+    assert "memeFaceDecal" in t_html and "simToasts" in t_html and "simSidebar" in t_html
+    assert "data:image/png;base64" not in t_html
+    _report("v15_tester_16x9_acts_meme_faces_and_master_clean", True)
+
+    # 4. simulation topic helpers, meme face PNGs, and preflight hard gates
+    assert len(sc.MEME_FACES) == 9
+    for fn in sc.MEME_FACES:
+        assert (ROOT / "assets" / "faces" / "meme" / f"{fn}.png").is_file(), f"missing meme face {fn}.png"
+    assert sc.meme_face("v001", "wrinkle_shock", 4, 24)["face"] == "wrinkle_shock"
+    assert sc.sim_toast("Hi", kind="challenge")["kind"] == "challenge"
+    assert sc.sim_sidebar("SIM", [("IQ", -4)])["rows"] == [["IQ", "-4"]]
+    # Real file-backed meme SFX pack exists & is registered in sound.py + preflight.py
+    for sfx_name in ("anime_wow", "vine_boom", "bruh", "heheheha_laugh", "boo_womp", "metal_pipe", "record_scratch"):
+        assert (ROOT / "assets" / "sfx" / f"{sfx_name}.mp3").is_file(), f"missing assets/sfx/{sfx_name}.mp3"
+    _sim_bad = ROOT / "projects" / "_tmp-test-sim-bad"
+    try:
+        shutil.rmtree(_sim_bad, ignore_errors=True)
+        (_sim_bad / "anim").mkdir(parents=True)
+        (_sim_bad / "sets").mkdir(parents=True)
+        (_sim_bad / "anim" / "project.json").write_text(json.dumps({
+            "slug": "_tmp-test-sim-bad", "topic": "simulation", "frameworkVersion": 4,
+            "width": 1080, "height": 1920,
+            "direction": {"continuous": True, "maxCuts": 16, "shader": "server-shaders", "cameraStyle": "simulation", "captions": {"style": "none"}},
+        }))
+        (_sim_bad / "anim" / "shots.json").write_text(json.dumps({
+            "fps": 30, "shots": [{"id": "01", "a": 0, "b": 1799, "trans": "cut", "cam": "wide", "cues": []}]
+        }))
+        (_sim_bad / "anim" / "autokey.json").write_text(json.dumps({
+            "topic": "simulation", "frameworkVersion": 4, "cast": sc.TOPIC_CONFIGS["simulation"]["cast"],
+            "shots": {"01": {"set": "s", "cam": {"subject": "v001", "shot": "wide"}, "figs": {"v001": {"at": [0, 0, 0], "facing": 0}}, "acts": {"v001": [{"kind": "wave", "f": 2, "len": 12}]}, "raw": {}}},
+        }))
+        (_sim_bad / "sound.json").write_text(json.dumps({"film": "_tmp-test-sim-bad", "silent": True, "music": {"track": "assets/music/up_happy.m4a", "gain": -13, "sections": [{"from": "01", "mood": "playful", "gain": 0}]}, "beds": [], "sfx": [{"at": 1.0, "sfx": "pop"}]}))
+        (_sim_bad / "narration.md").write_text("# silent\n")
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "preflight.py"), "_tmp-test-sim-bad", "--strict"], capture_output=True, text=True)
+        out = r.stdout + r.stderr
+        assert r.returncode != 0
+        assert "SIM_NOT_WIDESCREEN" in out, out
+        assert "SIM_MISSING_SFX_SPAM" in out, out
+        assert "SIM_MISSING_MEME_FACES" in out, out
+    finally:
+        shutil.rmtree(_sim_bad, ignore_errors=True)
+    # verify_tester rejects BAD_SHAKE pair list and accepts valid shake dict
+    bad_h = tmp / "bad_shake.html"
+    bad_p = {"slug": "s", "files": [["anim/autokey.json", json.dumps({"shots": {"01": {"raw": {"shake": [[0, 0.2]]}}}})]]}
+    bad_h.write_text(f"<script>window.__PRELOADED_PROJECT__={json.dumps(bad_p)};</script>")
+    errs, _ = vt.verify_html(bad_h, expected_slug="s")
+    assert any("BAD_SHAKE" in e for e in errs), errs
+    ok_h = tmp / "ok_sim.html"
+    ok_p = {"slug": "s", "files": [["anim/autokey.json", json.dumps({"shots": {"01": {"acts": {"v001": [{"kind": "hipsHands", "f": 0}, {"kind": "lookHands", "f": 4}, {"kind": "thumbsUp", "f": 8}, {"kind": "swing", "f": 12}]}, "raw": {"shake": [{"f": 6, "amp": 0.2, "len": 12}], "held": {"v001": [{"f": 0, "item": "emerald"}]}, "memeFaces": [{"who": "v001", "face": "wrinkle_shock", "f": 0}], "simToasts": [{"title": "Boom", "f": 2}], "simSidebar": {"title": "SIM", "rows": [["IQ", -1]]}}}}})]]}
+    ok_h.write_text(f"<script>window.__PRELOADED_PROJECT__={json.dumps(ok_p)};</script>")
+    errs2, warns2 = vt.verify_html(ok_h, expected_slug="s")
+    assert not errs2 and not warns2, (errs2, warns2)
+    _report("v15_simulation_topic_meme_faces_sfx_and_verify_tester", True)
+
+
+def fixture_v16_upright_faces_no_slow_pan_simkit_and_beatkit(tmp: Path) -> None:
+    """Verify v16 fixes: upright meme faces, no slow pan on simulation, simkit causal storytelling, 4 new sim gates, BeatKit auto-FX + cam_bake."""
+    import subprocess
+    from mcshort import cam_director, cam_bake
+    import safecraft as sc
+    import beatkit as bk
+    import simkit as sk
+
+    # 1. Meme faces MUST use rotation.x = Math.PI (NOT rotation.y) in both Mob.tsx and tester.html
+    mob_src = (ROOT / "src" / "minecraft" / "mobs" / "Mob.tsx").read_text(encoding="utf-8")
+    t_html = (ROOT / "tools" / "tester" / "tester.html").read_text(encoding="utf-8")
+    mob_idx = mob_src.index('mDecal.name = "memeFaceDecal"')
+    mob_slice = mob_src[mob_idx : mob_idx + 1000]
+    th_idx = t_html.index("decal.name = 'memeFaceDecal'")
+    th_slice = t_html[th_idx : th_idx + 1000]
+    assert "mDecal.rotation.x = Math.PI;" in mob_slice and "mDecal.rotation.y = Math.PI" not in mob_slice, mob_slice
+    assert "decal.rotation.x = Math.PI;" in th_slice and "decal.rotation.y = Math.PI" not in th_slice, th_slice
+    assert "entity/zombie_villager" in mob_slice and "entity/zombie_villager" in th_slice
+    assert "entity/iron_golem" in mob_slice and "entity/iron_golem" in th_slice
+    assert "-4.60" in mob_slice and "-4.60" in th_slice and "-5.65" in mob_slice and "-5.65" in th_slice
+    assert "dispose" in mob_src[mob_idx - 800 : mob_idx] and "dispose" in t_html[th_idx - 1400 : th_idx]
+    assert "_memeFaceTexCache" in mob_src
+    assert "data:image/png;base64" not in t_html
+    stage_src = (ROOT / "scripts" / "stage_composition.py").read_text(encoding="utf-8")
+    assert 'public' in stage_src and 'faces' in stage_src and 'meme' in stage_src
+    items_src = (ROOT / "src" / "minecraft" / "Items.tsx").read_text(encoding="utf-8")
+    assert "Math.max(1, s.toss ??" in items_src
+    _report("v16_meme_face_upright_orientation", True)
+
+    # 2. No slow pan in simulation + no talk + varied narrative archetypes + real-length keep-alive tail
+    exp_sim = cam_director._expand_spec({"shot": "wide", "subject": "v001", "azimuth": 0, "fov": 48}, "v001", camera_style="simulation")
+    assert exp_sim["move"] == "cut" and exp_sim["az0"] == exp_sim["az1"] and exp_sim["fov0"] == exp_sim["fov1"], exp_sim
+
+    sb_sim = sc.ShotBuilder("simulation", default_set="sq")
+    talk_blocked = False
+    try:
+        sb_sim.add_shot("01", set_name="sq", subject="v001", shot="wide",
+                        figs={"v001": {"at": [0, 0, 0], "facing": 0}},
+                        acts={"v001": [{"kind": "talk", "f": 0, "len": 16}]})
+    except ValueError:
+        talk_blocked = True
+    assert talk_blocked, "ShotBuilder(simulation) must forbid 'talk' acts!"
+    sb_sim.add_shot("01", set_name="sq", subject="v001", shot="wide",
+                    figs={"v001": {"at": [0, 0, 0], "facing": 0}},
+                    acts={"v001": [{"kind": "lookUp", "f": 2, "len": 20}]})
+    assert sb_sim.shots["01"]["cam"]["move"] == "cut" and "static_cam" in sb_sim.shots["01"]["raw"]["tags"]
+    assert "azimuthTo" not in sb_sim.shots["01"]["cam"]
+
+    # Narrative archetypes vary across 4 shots + keep-alive scales to long shot (115f)
+    sb_itt = sc.ShotBuilder("in-this-town", cast={"hero": {"mob": "player", "h": 1.8}}, default_set="sq",
+                            cues={"01": "One " * 10 + "word."})
+    _sh_seq = ("three_quarter", "medium", "low_angle", "wide")
+    for idx_a, sh_nm in enumerate(_sh_seq, 1):
+        sb_itt.add_shot(f"{idx_a:02d}", set_name="sq", subject="hero", shot=sh_nm, cut=True,
+                        figs={"hero": {"at": [0, 0, 0], "facing": 0}},
+                        acts={"hero": [{"kind": "wave", "f": 2, "len": 12}]})
+    az_deltas = [round(float(sb_itt.shots[f"{i:02d}"]["cam"]["azimuthTo"]) - float(sb_itt.shots[f"{i:02d}"]["cam"]["azimuth"]), 1) for i in range(1, 5)]
+    assert len(set(az_deltas)) >= 3, f"expected varied camera archetypes, got az_deltas={az_deltas}"
+    max_end_01 = max(a["f"] + a["len"] for a in sb_itt.shots["01"]["acts"]["hero"])
+    assert max_end_01 >= 95, f"expected keep-alive tail >=95f on ~115f shot, got {max_end_01}f"
+    assert "isSimTopic" in t_html and "simLockDefault" in t_html and "isSnapMove" in t_html
+    _report("v16_no_slow_pan_simulation_and_varied_camera_defaults", True)
+
+    # 3. simkit compiles user's exact apple-tree outline + preflight catches all 4 new simulation gates
+    sim_dir = tmp / "v16-apple-sim"
+    (sim_dir / "sets").mkdir(parents=True, exist_ok=True)
+    apple_shots = [
+        sk.look_up_spot("v001", [1.0, 0.0, 4.2], [2.0, 3.6, 2.2], set_name="sq", dur=84, prop_item="apple"),
+        sk.stomp_tree_drop("v001", [2.0, 0.0, 2.3], [2.0, 1.2, 1.5], item="apple", drop_from=[2.0, 3.6, 2.2], drop_land=[2.0, 0.25, 2.8], set_name="sq", dur=86),
+        sk.pickup_and_eat("v001", [1.0, 0.0, 4.2], [2.0, 0.25, 2.8], item="apple", set_name="sq", dur=92),
+        sk.woods_peek_idea("v002", [-5.0, 0.0, 2.9], [1.8, 1.2, 3.0], eater="v001", eater_pos=[1.8, 0.0, 3.4], eater_item="apple", set_name="sq", dur=84),
+        sk.anvil_bonk_drop("v002", [0.0, 0.0, 3.5], set_name="sq", dur=84),
+        sk.chase_sprint("v003", [-3.0, 0.0, 3.2], [4.0, 0.0, 3.2], "v002", [-5.5, 0.0, 3.6], [1.8, 0.0, 3.6], set_name="sq", dur=86),
+        sk.payoff_share("v001", [0.0, 0.0, 3.5], "v002", [1.8, 0.0, 3.5], set_name="sq", dur=90, fade_out=True),
+    ]
+    # Short-duration clamping check (no <=0 memeFace length or out-of-range keys)
+    short_s = sk.stomp_tree_drop("v001", [2.0, 0.0, 2.3], [2.0, 1.2, 1.5], drop_from=[2.0, 3.6, 2.2], drop_land=[2.0, 0.25, 2.8], dur=42)
+    assert all(m["len"] >= 1 and m["f"] < 42 for m in short_s.raw["memeFaces"])
+    assert all(it["toss"] >= 4 and it["toss"] == it["dur"] for it in short_s.raw["items"])
+
+    ak_p, snd_p = sk.build_simulation(sim_dir, apple_shots)
+    ak_obj = json.loads(ak_p.read_text(encoding="utf-8"))
+    snd_obj = json.loads(snd_p.read_text(encoding="utf-8"))
+    assert all(a.get("kind") != "talk" for sp in ak_obj["shots"].values() for al in (sp.get("acts") or {}).values() for a in al)
+    for sid_s, sp_s in ak_obj["shots"].items():
+        rcam = sp_s["raw"].get("cam") or []
+        assert rcam, f"missing baked raw.cam on shot {sid_s}"
+        fs_c = [k["f"] for k in rcam]
+        assert fs_c == sorted(fs_c) and len(fs_c) == len(set(fs_c)), f"non-strict raw.cam frames on {sid_s}: {fs_c}"
+        for it_e in sp_s["raw"].get("items") or []:
+            assert it_e.get("toss", 1) >= 1, f"zero toss on {sid_s}: {it_e}"
+    # snap_zoom arrival key (f_snap) MUST carry expoOut (both direction.ts & tester.html read arrival key ease!)
+    rc04 = ak_obj["shots"]["04"]["raw"]["cam"]
+    snap_arr = [rc04[i] for i in range(1, len(rc04)) if not rc04[i].get("cut") and rc04[i]["fov"] < rc04[i - 1]["fov"]]
+    assert snap_arr and snap_arr[0]["ease"] == "expoOut", rc04
+    # look_up_spot (01) hangs stationary via holdBefore (f == dur); stomp_tree_drop (02) & anvil_bonk_drop (05) sync fall dur == toss to exact impact frame, arc=0
+    it01 = ak_obj["shots"]["01"]["raw"]["items"][0]
+    assert it01.get("holdBefore") is True and it01["f"] == 84, it01
+    it02 = ak_obj["shots"]["02"]["raw"]["items"][0]
+    it05 = ak_obj["shots"]["05"]["raw"]["items"][0]
+    shk05 = ak_obj["shots"]["05"]["raw"]["shake"][0]
+    assert it02["dur"] == it02["toss"] and it02["arc"] == 0.0 and it02["f"] + it02["dur"] == 58
+    assert it02.get("holdBefore") is True, f"expected stomp_tree_drop apple visible before f_fall: {it02}"
+    items_src2 = (ROOT / "src" / "minecraft" / "Items.tsx").read_text(encoding="utf-8")
+    types_src = (ROOT / "src" / "minecraft" / "types.ts").read_text(encoding="utf-8")
+    assert "holdBefore?: boolean;" in types_src
+    assert "if (!s.holdBefore) return null;" in items_src2
+    assert "s.holdBefore && f < s.f" in items_src2
+    assert "sp.until != null" in t_html and "if (sp.holdBefore)" in t_html and "(sp.holdBefore || sp.toss || sp.dur) && f < f0" in t_html and "sp.dur ?? sp.toss ?? 12" in t_html
+    assert it05["dur"] == it05["toss"] and it05["arc"] == 0.0 and it05["f"] + it05["dur"] == shk05["f"]
+    # pickup_and_eat (03) actually emits eat_crumbs bursts
+    assert any(b.get("cause") == "eat_crumbs" for b in ak_obj["shots"]["03"]["raw"].get("bursts") or [])
+    # chase_sprint (06) whip completes inside <=9f with expoOut arrival easing (zero 42f drag!)
+    rc06 = ak_obj["shots"]["06"]["raw"]["cam"]
+    whip_segs = [(rc06[i - 1]["f"], rc06[i]["f"], rc06[i]["ease"]) for i in range(1, len(rc06)) if not rc06[i].get("cut") and rc06[i]["pos"] != rc06[i - 1]["pos"]]
+    assert whip_segs and whip_segs[0][1] - whip_segs[0][0] <= 9 and whip_segs[0][2] == "expoOut", rc06
+    # payoff_share (07) fadeBlack ends strictly at dur-1
+    assert ak_obj["shots"]["07"]["raw"]["fadeBlack"][-1][0] == 89
+    assert len(snd_obj["sfx"]) >= 8 and snd_obj.get("silent") is True
+
+    _sim_bad2 = ROOT / "projects" / "_tmp-test-sim-v16-bad"
+    try:
+        shutil.rmtree(_sim_bad2, ignore_errors=True)
+        (_sim_bad2 / "anim").mkdir(parents=True)
+        (_sim_bad2 / "sets").mkdir(parents=True)
+        (_sim_bad2 / "anim" / "project.json").write_text(json.dumps({
+            "slug": "_tmp-test-sim-v16-bad", "topic": "simulation", "frameworkVersion": 4,
+            "width": 1920, "height": 1080,
+            "direction": {"continuous": True, "maxCuts": 16, "shader": "server-shaders", "cameraStyle": "simulation", "captions": {"style": "none"}},
+        }))
+        bad_shots = {
+            f"{i:02d}": {
+                "set": "s",
+                "cam": {"subject": "v001", "shot": "wide", "azimuth": 0, "azimuthTo": 20, "ease": "cubicOut"},
+                "figs": {"v001": {"at": [0, 0, 0], "facing": 0}},
+                "acts": {"v001": [{"kind": "talk" if i == 1 else "shrug", "f": 2, "len": 16}]},
+                "raw": {
+                    "memeFaces": [{"who": "v001", "face": "wrinkle_shock", "f": 0}],
+                    **({"cam": [{"f": 0, "pos": [0, 1.5, 4], "look": [0, 1, 0], "fov": 48, "ease": "linear"}, {"f": 40, "pos": [2.2, 1.5, 4], "look": [0, 1, 0], "fov": 48, "ease": "cubicOut"}]} if i >= 5 else {}),
+                },
+            }
+            for i in range(1, 9)
+        }
+        (_sim_bad2 / "anim" / "shots.json").write_text(json.dumps({
+            "fps": 30, "shots": [{"id": f"{i:02d}", "a": (i - 1) * 90, "b": i * 90 - 1, "trans": "cut", "cam": "wide", "cues": []} for i in range(1, 9)]
+        }))
+        (_sim_bad2 / "anim" / "autokey.json").write_text(json.dumps({
+            "topic": "simulation", "frameworkVersion": 4, "cast": sc.TOPIC_CONFIGS["simulation"]["cast"], "shots": bad_shots
+        }))
+        (_sim_bad2 / "sound.json").write_text(json.dumps({
+            "film": "_tmp-test-sim-v16-bad", "silent": True,
+            "music": {"track": "assets/music/up_happy.m4a", "gain": -13, "sections": [{"from": "01", "mood": "playful", "gain": 0}]},
+            "beds": [], "sfx": [{"at": round(0.5 + k * 1.5, 2), "sfx": "pop"} for k in range(16)],
+        }))
+        (_sim_bad2 / "narration.md").write_text("# silent\n")
+        r_bad = subprocess.run([sys.executable, str(ROOT / "scripts" / "preflight.py"), "_tmp-test-sim-v16-bad", "--strict"], capture_output=True, text=True)
+        out_bad = r_bad.stdout + r_bad.stderr
+        assert r_bad.returncode != 0
+        for code in ("SIM_DIALOGUE_ACT_FORBIDDEN", "SIM_SLOW_PAN_SPAM", "SIM_FACE_SWAP_NO_ACTION", "SIM_LOW_PROP_CAUSALITY"):
+            assert code in out_bad, f"missing {code} in:\n{out_bad}"
+    finally:
+        shutil.rmtree(_sim_bad2, ignore_errors=True)
+    _report("v16_simkit_apple_tree_outline_and_gates", True)
+
+    # 4. BeatKit auto show-it FX + non-pan sub_shots + wide/closeup anti-repeat + cam_bake
+    bk_dir = tmp / "v16-bk-fx"
+    film = bk.BeatFilm(
+        title="Auto FX Check",
+        topic="in-this-town",
+        premise="Everyone sleeps while one kid digs past smoke and blinks awake.",
+        cost_act="The hero stays awake by the lantern while neighbors sleep.",
+        payoff="Everyone wakes up together at sunrise and smiles.",
+        cast={"hero": "itt_hero", "pal": "itt_girl"},
+        scenes={"sq": bk.SceneSpec("organic_village", sky="day"), "pr": bk.SceneSpec("town_porch", sky="night")},
+        beats=[
+            bk.Beat("In this town, everyone only sleeps once the smoke fades.", "sq", bk.walk("hero", dst="right", src="left"), actors=["hero", "pal"]),
+            bk.Beat("So I shut my eyes and blinked hard under the roof.", "sq", bk.react("hero", "worried"), actors=["hero"]),
+            bk.Beat("Then I dug in the yard to stop the gray ash smoke.", "pr", bk.react("hero", "point"), actors=["hero"]),
+            bk.Beat("The water hit, and the smoke stopped at once.", "pr", bk.cheer(["hero", "pal"]), actors=["hero", "pal"]),
+        ],
+    )
+    errs_bk, _ = bk.compile_film(film, bk_dir, register=False, run_builders=True)
+    assert not errs_bk, errs_bk
+    ak_bk = json.loads((bk_dir / "anim" / "autokey.json").read_text(encoding="utf-8"))
+    s01_bk, s02_bk, s03_bk, s04_bk = ak_bk["shots"]["01"], ak_bk["shots"]["02"], ak_bk["shots"]["03"], ak_bk["shots"]["04"]
+    assert any("Z" in str(m.get("text", "")).upper() for m in s01_bk["raw"].get("worldMarks") or []), s01_bk["raw"]
+    assert not any(b.get("cause") == "smoke" for b in s01_bk["raw"].get("bursts") or []), s01_bk["raw"]
+    assert s02_bk["raw"].get("eyelids"), s02_bk["raw"]
+    causes03 = {b.get("cause") for b in s03_bk["raw"].get("bursts") or []}
+    assert "smoke" in causes03 and "dig_dirt" in causes03, causes03
+    assert not any(b.get("cause") == "smoke" for b in s04_bk["raw"].get("bursts") or []), s04_bk["raw"]
+    assert all(s["raw"].get("cam") for s in ak_bk["shots"].values()), "expected baked raw.cam on every BeatKit shot"
+    assert bk._pick_preset(6, bk.Beat("Line.", "sq", bk.react("hero", "wave"), shot=None), ["wide"]) not in ("wide", "establishing", "macro_wide")
+    assert bk._pick_preset(7, bk.Beat("Line.", "sq", bk.react("hero", "wave"), shot=None), ["face_closeup"]) not in ("closeup", "face_closeup", "reaction_closeup", "prop_closeup")
+    # _avoid_walk_phasing clears intermediate waypoints, multiple collinear bystanders, and blocked_xz sub-segments
+    import importlib.util as _ilu
+    _ba_spec = _ilu.spec_from_file_location("_tmp_ba_check", bk_dir / "anim" / "build_autokey.py")
+    assert _ba_spec and _ba_spec.loader
+    _ba_mod = _ilu.module_from_spec(_ba_spec)
+    _ba_spec.loader.exec_module(_ba_mod)
+    _seg_min = lambda pts, ox, oz: min(
+        math.hypot(
+            ox - (pts[i][0] + max(0.0, min(1.0, ((ox - pts[i][0]) * (pts[i + 1][0] - pts[i][0]) + (oz - pts[i][2]) * (pts[i + 1][2] - pts[i][2])) / max(1e-8, (pts[i + 1][0] - pts[i][0]) ** 2 + (pts[i + 1][2] - pts[i][2]) ** 2))) * (pts[i + 1][0] - pts[i][0])),
+            oz - (pts[i][2] + max(0.0, min(1.0, ((ox - pts[i][0]) * (pts[i + 1][0] - pts[i][0]) + (oz - pts[i][2]) * (pts[i + 1][2] - pts[i][2])) / max(1e-8, (pts[i + 1][0] - pts[i][0]) ** 2 + (pts[i + 1][2] - pts[i][2]) ** 2))) * (pts[i + 1][2] - pts[i][2])),
+        )
+        for i in range(len(pts) - 1)
+    )
+    import math
+    _figs_mid = {
+        "walker": {"walk": {"via": [[1.0, 0.0, 4.8], [-1.8, 0.0, 4.8], [1.0, 0.0, 4.8]], "start": 0, "speed": 0.06}},
+        "hero": {"at": [-1.8, 0.0, 4.8]},
+    }
+    _ba_mod._avoid_walk_phasing(_figs_mid, "walker", {}, set())
+    assert _seg_min(_figs_mid["walker"]["walk"]["via"], -1.8, 4.8) >= 0.9, _figs_mid["walker"]["walk"]["via"]
+    _figs_multi = {
+        "z1": {"walk": {"via": [[-15.5, 0.0, 4.2], [3.6, 0.0, 4.8]], "start": 0, "speed": 0.06}},
+        "farmer": {"at": [-14.0, 0.0, 4.2]},
+        "z2": {"at": [-0.4, 0.0, 4.8]},
+        "hero": {"at": [1.0, 0.0, 4.8]},
+    }
+    _blk = {(-3, 2), (-2, 2), (-1, 2)}
+    _ba_mod._avoid_walk_phasing(_figs_multi, "z1", {}, _blk)
+    _v_m = _figs_multi["z1"]["walk"]["via"]
+    for _ox, _oz in ((-14.0, 4.2), (-0.4, 4.8), (1.0, 4.8)):
+        assert _seg_min(_v_m, _ox, _oz) >= 0.9, (f"phased past {(_ox, _oz)}", _v_m)
+    for _i in range(len(_v_m) - 1):
+        assert _ba_mod._ray_clear_xz(_v_m[_i], _v_m[_i + 1], _blk), (f"clipped block on seg {_i}", _v_m)
+    # Pass 1 doorway-wall safety (never shift mid waypoint across a solid wall)
+    _blk_door = {(-1, 1), (-2, 1), (1, 1), (2, 1)}
+    _figs_door = {"w": {"walk": {"via": [[-3.0, 0.0, 0.0], [0.0, 0.0, 0.0], [3.0, 0.0, 0.0]], "start": 0, "speed": 0.06}}, "b": {"at": [0.0, 0.0, 0.0]}}
+    _ba_mod._avoid_walk_phasing(_figs_door, "w", {}, _blk_door)
+    _v_d = _figs_door["w"]["walk"]["via"]
+    assert _seg_min(_v_d, 0.0, 0.0) >= 0.9, _v_d
+    assert all(_ba_mod._ray_clear_xz(_v_d[_i], _v_d[_i + 1], _blk_door) for _i in range(len(_v_d) - 1)), _v_d
+    # Pass 1 surrounded mid-waypoint (original next leg already blocked; must still clear bystander without adding wall hits)
+    _blk_surr = {(0, 1), (0, -1), (1, 0)}
+    _figs_surr = {"w": {"walk": {"via": [[-3.0, 0.0, 0.0], [0.0, 0.0, 0.0], [3.0, 0.0, 0.0]], "start": 0, "speed": 0.06}}, "b": {"at": [0.0, 0.0, 0.0]}}
+    _ba_mod._avoid_walk_phasing(_figs_surr, "w", {}, _blk_surr)
+    _v_s = _figs_surr["w"]["walk"]["via"]
+    assert _seg_min(_v_s, 0.0, 0.0) >= 0.9, _v_s
+    assert all(_ba_mod._ray_clear_xz(_v_s[_i], _v_s[_i + 1], _blk_surr) for _i in range(len(_v_s) - 1)), _v_s
+    # Pass 2 3-block alley squeeze (z in {-1, 0, 1}, walls at z=-2 and z=2)
+    _blk_alley = {(x, -2) for x in range(-6, 7)} | {(x, 2) for x in range(-6, 7)}
+    _figs_alley = {"w": {"walk": {"via": [[-5.0, 0.0, 0.5], [5.0, 0.0, 0.5]], "start": 0, "speed": 0.06}}, "b": {"at": [0.0, 0.0, 0.5]}}
+    _ba_mod._avoid_walk_phasing(_figs_alley, "w", {}, _blk_alley)
+    _v_a = _figs_alley["w"]["walk"]["via"]
+    assert _seg_min(_v_a, 0.0, 0.5) >= 0.70, _v_a
+    assert all(_ba_mod._ray_clear_xz(_v_a[_i], _v_a[_i + 1], _blk_alley) for _i in range(len(_v_a) - 1)), _v_a
+    _report("v16_beatkit_auto_fx_and_cam_bake", True)
+
+
+def fixture_v17_reference_locks_and_video_metrics_gate(tmp: Path) -> None:
+    import reference_gate as rg
+    import video_metrics_gate as vmg
+    import beatkit as bk
+    import safecraft as sc
+
+    # 1. video_metrics_gate topic floors pass all real reference hits & reject dark/washed/frozen slop
+    assert vmg.evaluate_metrics({"luma": 80.62, "sat": 16.81, "motion": 6.08}, "simulation") == []
+    assert vmg.evaluate_metrics({"luma": 117.5, "sat": 35.3, "motion": 9.90}, "in-this-town") == []
+    assert vmg.evaluate_metrics({"luma": 123.1, "sat": 34.7, "motion": 4.24}, "server-lore") == []
+    assert vmg.evaluate_metrics({"luma": 108.4, "sat": 28.1, "motion": 5.48}, "explainer") == []
+    bad_sim = vmg.evaluate_metrics({"luma": 42.0, "sat": 6.0, "motion": 1.9}, "simulation")
+    assert len(bad_sim) == 3 and any("LUMA" in e for e in bad_sim) and any("SAT" in e for e in bad_sim) and any("MOTION" in e for e in bad_sim), bad_sim
+    wf_txt = (ROOT / ".github" / "workflows" / "render-chunked-tts.yml").read_text(encoding="utf-8")
+    assert "scripts/reference_gate.py" in wf_txt and "scripts/video_metrics_gate.py" in wf_txt
+    _report("v17_video_metrics_gate_floors_and_ci_wiring", True)
+
+    # 2. reference_gate catches all simulation baseline regressions (monotony, missing HUD, 1 sky, timer spam, gaps, low props)
+    pdir = tmp / "sim-locks-bad"
+    (pdir / "anim").mkdir(parents=True, exist_ok=True)
+    (pdir / "sets").mkdir(parents=True, exist_ok=True)
+    (pdir / "sets" / "sq.voxel.json").write_text(json.dumps({"sky": {"preset": "day"}, "ops": []}), encoding="utf-8")
+    (pdir / "narration.md").write_text("# silent\n", encoding="utf-8")
+    (pdir / "PLAN.md").write_text(
+        "# Plan\n## 1. Story Snapshot\n- Premise: test\n"
+        "## 2. Reference Study Ledger\n"
+        "- `the-player-who-sold-everything-for-a-zombie`: Read `MAKING_A_VIDEO_THAT_IS_NOT_BORING.md`; 7-step verb plan.\n"
+        "- `creeper-parents`: Read `ANALYSIS.md` (`100.4s`, median shot `2.03s`, longest sampled still `0.3s`).\n"
+        "## 3. 6-Point Baseline Scorecard\n1. a: 1\n2. b: 1\n3. c: 1\n4. d: 1\n5. e: 1\n6. f: 1\n"
+        "## 4. 7-Step Key-Verb Action Plan\n- Stomp -> fall -> eat -> peek\n"
+        "## 5. Burst Allowlist\n- none\n",
+        encoding="utf-8",
+    )
+    (pdir / "anim" / "project.json").write_text(json.dumps({
+        "slug": "sim-locks-bad", "topic": "simulation", "frameworkVersion": 4, "width": 1920, "height": 1080,
+    }), encoding="utf-8")
+    shots_map = {}
+    shots_rows = []
+    for i in range(1, 13):
+        sid = f"{i:02d}"
+        shots_map[sid] = {
+            "set": "sq",
+            "cam": {"subject": "v001", "shot": "wide" if i % 2 else "medium"},
+            "figs": {"v001": {"at": [0, 0, 3], "facing": 0}},
+            "acts": {"v001": [{"kind": "stomp", "f": 4, "len": 12}]},
+            "raw": {"dur": 60, "memeFaces": [sc.meme_face("v001", "derp_bandaid", 0, 30)]},
+        }
+        shots_rows.append({"id": sid, "a": (i - 1) * 60, "b": i * 60 - 1, "trans": "cut", "cam": "wide", "cues": []})
+    (pdir / "anim" / "autokey.json").write_text(json.dumps({
+        "topic": "simulation", "frameworkVersion": 4, "cast": sc.TOPIC_CONFIGS["simulation"]["cast"], "shots": shots_map,
+    }), encoding="utf-8")
+    (pdir / "anim" / "shots.json").write_text(json.dumps({"fps": 30, "shots": shots_rows}), encoding="utf-8")
+    # 12 identical SFX spaced identically every 1.5s -> triggers MONOTONY + GAP (>3.5s tail to 24s) + TIMER_SPAM!
+    (pdir / "sound.json").write_text(json.dumps({
+        "film": "sim-locks-bad", "silent": True,
+        "music": {"track": "assets/music/up_happy.m4a", "gain": -13, "sections": [{"from": "01", "mood": "playful", "gain": 0}]},
+        "beds": [],
+        "sfx": [{"at": round(0.5 + k * 1.5, 2), "sfx": "pop"} for k in range(12)],
+    }), encoding="utf-8")
+    fails, _ = rg.check_reference_compliance(pdir, strict_flag=True)
+    joined = "\n".join(fails)
+    for code in (
+        "SIM_MEME_FACE_MONOTONY",
+        "SIM_MISSING_HUD_STORYTELLING",
+        "SIM_MISSING_LIGHT_ARC",
+        "SIM_NO_CHEKHOV_PROP_VARIETY",
+        "SIM_SFX_MONOTONY",
+        "SIM_SFX_GAP_TOO_WIDE",
+        "SIM_SFX_TIMER_SPAM",
+    ):
+        assert code in joined, f"missing {code} in {fails}"
+    _report("v17_reference_gate_simulation_locks", True)
+
+    # 3. beatkit validate_film warns LOW_LOCOMOTION_MIX on 12 mostly static react/talk beats
+    film = bk.BeatFilm(
+        title="Static Test",
+        topic="in-this-town",
+        premise="A town where everyone stares.",
+        cost_act="He drops one bread.",
+        payoff="They smile back.",
+        cast={"hero": "itt_hero", "dad": "villager_farmer"},
+        scenes={"sq": bk.SceneSpec("organic_village", sky="day")},
+        setup_payoff=[("01", "12"), ("02", "11")],
+        beats=[
+            bk.Beat(say="In this town, nobody ever walks past the square!", scene="sq", action={"do": "react", "who": "hero", "pose": "shrug"})
+            for _ in range(12)
+        ],
+    )
+    _, warns = bk.validate_film(film)
+    assert any("LOW_LOCOMOTION_MIX" in w for w in warns), warns
+    _report("v17_beatkit_low_locomotion_warning", True)
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -5922,7 +6376,10 @@ def main() -> int:
                    fixture_v11_continuous_motion_and_front_angles,
                    fixture_v12_hand_head_accessories_and_fullscreen,
                    fixture_v13_shader_nametags_skin_phasing_and_look_cam,
-                   fixture_v14_anti_blandness_and_zombie_lighting):
+                   fixture_v14_anti_blandness_and_zombie_lighting,
+                   fixture_v15_hy41_fixes_and_simulation_topic,
+                   fixture_v16_upright_faces_no_slow_pan_simkit_and_beatkit,
+                   fixture_v17_reference_locks_and_video_metrics_gate):
             try:
                 fn(tmp)
             except Exception:

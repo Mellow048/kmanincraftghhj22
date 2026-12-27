@@ -62,7 +62,7 @@ const ends = (s: LiveItem): { o: V3; land: V3 } => {
   const land: V3 = s.land ?? (s.cell ? [s.cell[0] + 0.5 + (rnd(s.seed, 1) - 0.5) * 0.3, s.cell[1], s.cell[2] + 0.5 + (rnd(s.seed, 2) - 0.5) * 0.3] : o);
   return { o, land };
 };
-const tossLen = (s: LiveItem, o: V3, land: V3) => s.toss ?? (s.ghost ? 12 : Math.round(8 + 6 * Math.sqrt(Math.max(0, o[1] - land[1]))));
+const tossLen = (s: LiveItem, o: V3, land: V3) => Math.max(1, s.toss ?? (s.ghost ? 12 : Math.round(8 + 6 * Math.sqrt(Math.max(0, o[1] - land[1])))));
 
 /** one frame of an item: bottom point (before the bob), bob weight, scale, opacity, the burn age (or null) */
 export type ItemPose = { p: V3; bob: number; scale: number; opacity: number; burn: number | null; char: number };
@@ -112,14 +112,17 @@ const pathPose = (s: LiveItem, f: number): { p: V3; bob: number } => {
 
 /** the vanilla bob (0 .. 0.2) and spin at a key frame */
 const bobAt = (s: LiveItem, f: number) => { const ticks = (f * 20) / KEY_FPS, ph = rnd(s.seed, 3) * Math.PI * 2; return s.ghost ? 0.08 * (1 + Math.sin(ticks / 14 + ph)) : 0.1 * (1 + Math.sin(ticks / 10 + ph)); };
-const spinAt = (s: LiveItem, f: number) => s.spin === 0 ? (s.yaw ?? 0) : ((f * 20) / KEY_FPS / 20) * (s.spin ?? (s.ghost ? 0.5 : 1)) + rnd(s.seed, 4) * Math.PI * 2;
+const spinAt = (s: LiveItem, f: number) => (s.spin === 0 || (s.holdBefore && f < s.f)) ? (s.yaw ?? 0) : ((f * 20) / KEY_FPS / 20) * (s.spin ?? (s.ghost ? 0.5 : 1)) + rnd(s.seed, 4) * Math.PI * 2;
 
 /** the full pose: path, then burn / pickup / until; null = not there */
 export const itemPose = (s: LiveItem, f: number, actorAt: (id: string, f: number) => V3 | null): ItemPose | null => {
-  if (f < s.f) return null;
+  if (f < s.f) {
+    if (!s.holdBefore) return null;
+    return { p: ends(s).o, bob: 0, scale: s.size ?? 1, opacity: 1, burn: null, char: 0 };
+  }
   const size = s.size ?? 1;
   const fade = s.ghost ? smooth((f - s.f) / 6) : 1;
-  const pop = s.ghost ? 0.8 + 0.2 * smooth((f - s.f) / 6) : 0.55 + 0.45 * smooth((f - s.f) / 3);
+  const pop = s.holdBefore ? 1 : s.ghost ? 0.8 + 0.2 * smooth((f - s.f) / 6) : 0.55 + 0.45 * smooth((f - s.f) / 3);
   // burn: frozen where it touched the lava, a hop, then it sinks and shrinks away
   if (s.burn !== undefined && f >= s.burn) {
     const u = f - s.burn;

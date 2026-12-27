@@ -99,6 +99,7 @@ def load(path=None):
         "explainer": {"shader": "explainer-clean", "cameraStyle": "explainer", "captions": {"style": "clean-sans", "y": 0.59, "size": 1.0, "letterCase": "keep", "motion": "on-beat"}},
         "server-lore": {"shader": "server-shaders", "cameraStyle": "server-lore", "captions": {"style": "smp-pixel", "y": 0.575, "size": 0.88, "letterCase": "upper", "accentColor": "#ffd84d", "motion": "on-beat"}},
         "story-time": {"shader": "explainer-clean", "cameraStyle": "story-time", "captions": {"style": "clean-sans", "y": 0.87, "size": 0.68, "letterCase": "keep", "motion": "on-beat"}},
+        "simulation": {"shader": "server-shaders", "cameraStyle": "simulation", "captions": {"style": "none", "y": 0.9, "size": 0.0, "letterCase": "keep", "motion": "none"}},
     }.get(topic or "", {})
     for k in ("shader", "cameraStyle", "captions"):
         val = SPEC.get(k, defs.get(k, topic_defaults.get(k)))

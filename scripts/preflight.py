@@ -122,6 +122,12 @@ def _load_sound_vocab() -> tuple[set[str], set[str], set[str]]:
     sfx = set(re.findall(r'^@sfx\("([^"]+)"', txt, re.M))
     beds = set(re.findall(r'^@bed\("([^"]+)"', txt, re.M))
     moods = set(re.findall(r'^@mood\("([^"]+)"', txt, re.M)) | {"none"}
+    # Also allow file-backed custom SFX (e.g. real meme SFX pack in assets/sfx/)
+    sfx_dir = ROOT / "assets" / "sfx"
+    if sfx_dir.is_dir():
+        for fp in sfx_dir.iterdir():
+            if fp.suffix.lower() in {".mp3", ".wav", ".ogg", ".m4a"}:
+                sfx.add(fp.stem)
     return sfx, beds, moods
 
 
@@ -1173,9 +1179,10 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
 
     nar_p = proj / "narration.md"
     cues = _parse_narration(nar_p)
-    if not cues:
+    _is_sim_topic = str(proj_cfg.get("topic") or "") == "simulation"
+    if not cues and not _is_sim_topic:
         fail("narration.md missing or contains no `[01] ...` cues")
-    elif nar_p.is_file():
+    elif nar_p.is_file() and not _is_sim_topic:
         _raw_nar_txt = nar_p.read_text(encoding="utf-8", errors="replace")
         _m_fence = re.search(r"```narration\s*\n(.*?)```", _raw_nar_txt, re.S)
         if not _m_fence:
@@ -1436,9 +1443,40 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             f"so no visual setup outlives {dc.MAX_BEAT_S:.1f}s"
         )
 
-    # 1. Check audio timing / Shorts 178s duration limit vs StoryTime 3-18 min long-form limit
+    # 1. Check audio timing / Shorts 178s duration limit vs StoryTime / Simulation long-form limit
     topic_name = str(proj_cfg.get("topic") or "")
     is_storytime = topic_name == "story-time"
+    is_simulation = topic_name == "simulation"
+    is_longform = is_storytime or is_simulation
+    if is_simulation:
+        _pw = int(proj_cfg.get("width") or 1920)
+        _ph = int(proj_cfg.get("height") or 1080)
+        if _pw <= _ph:
+            fail(f"SIM_NOT_WIDESCREEN: simulation topic must be 16:9 widescreen (e.g. 1920x1080), got {_pw}x{_ph}")
+        _snd_p = proj / "sound.json"
+        if not _snd_p.is_file():
+            fail("SIM_MISSING_SFX_SPAM: simulation requires sound.json with 1-2 SFX every 2-3s (>=0.45 SFX/s)")
+        else:
+            try:
+                _snd = json.loads(_snd_p.read_text(encoding="utf-8"))
+                _sfx_list = _snd.get("sfx") or []
+                _sfx_count = sum(max(1, int(x.get("repeat") or 1)) for x in _sfx_list if isinstance(x, dict))
+                _sh_p = proj / "anim" / "shots.json"
+                _est_sec = 0.0
+                if _sh_p.is_file():
+                    _sd = json.loads(_sh_p.read_text(encoding="utf-8"))
+                    _sr = _sd.get("shots") or []
+                    if _sr:
+                        _est_sec = (int(_sr[-1].get("b", 0)) + 1) / max(1.0, float(_sd.get("fps") or 30.0))
+                if _est_sec >= 20.0:
+                    _sfx_rate = _sfx_count / _est_sec
+                    if _sfx_rate < 0.45:
+                        fail(
+                            f"SIM_MISSING_SFX_SPAM: sound.json has {_sfx_count} SFX over {_est_sec:.1f}s "
+                            f"({_sfx_rate:.2f} SFX/s < 0.45 SFX/s floor). Pack 1-2 SFX every 2-3 seconds ('Johnny Test SFX spam')!"
+                        )
+            except Exception as _se:
+                warn(f"could not inspect simulation sound.json: {_se}")
     timing_p = proj / "audio" / "timing.json"
     words_p = proj / "audio" / "words.json"
     cue_durs: dict[str, float] = {}
@@ -1446,10 +1484,10 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         try:
             td = json.loads(timing_p.read_text(encoding="utf-8"))
             dur = float(td.get("duration", 0) or (td.get("cues", [{}])[-1].get("end", 0) if td.get("cues") else 0))
-            if is_storytime:
+            if is_longform:
                 if dur > 1080.0:
-                    fail(f"total story-time duration {dur:.1f}s exceeds 1080.0s (18m CI ceiling)")
-                elif dur < 420.0:
+                    fail(f"total {topic_name} duration {dur:.1f}s exceeds 1080.0s (18m CI ceiling)")
+                elif is_storytime and dur < 420.0:
                     warn(f"story-time duration {dur:.1f}s is under 7 min (target 9-15 min for full StoryTime episodes)")
             elif dur > 178.0:
                 fail(f"total audio duration {dur:.1f}s exceeds 178.0s YouTube Shorts limit")
@@ -1463,9 +1501,9 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         try:
             ws = json.loads(words_p.read_text(encoding="utf-8"))
             end_s = float(ws[-1].get("e", ws[-1].get("s", 0))) if ws else 0.0
-            if is_storytime and end_s > 1080.0:
-                fail("words.json ends past 1080.0s story-time limit")
-            elif not is_storytime and end_s > 178.0:
+            if is_longform and end_s > 1080.0:
+                fail(f"words.json ends past 1080.0s {topic_name} limit")
+            elif not is_longform and end_s > 178.0:
                 fail("words.json ends past 178.0s YouTube Shorts limit")
         except Exception as e:
             warn(f"could not inspect audio/words.json: {e}")
@@ -1481,7 +1519,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         except Exception:
             word_frames = []
 
-    if cues and not is_storytime:
+    if cues and not is_longform:
         _TWIST_WORDS_RE = re.compile(
             r"\b(?:but|until|yet|except|only|banned|forbidden|never|suddenly|one day|nobody|everybody|"
             r"meow|burned|stole|cracked|broke|hid|hiding|hated|scared|terrified|ran|running|"
@@ -2152,7 +2190,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             dur = cue_durs.get(sid)
             if dur is not None and dur > 3.8:
                 sub_parts = cam_spec.get("shots") or cam_spec.get("moves") or []
-                if isinstance(cam_spec.get("shots"), list) and len(cam_spec["shots"]) >= 2 and not is_storytime:
+                if isinstance(cam_spec.get("shots"), list) and len(cam_spec["shots"]) >= 2 and not is_longform:
                     _sigs = {
                         (
                             str((sp or {}).get("shot") or ""),
@@ -2172,18 +2210,18 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     for m in ((sspec.get("raw") or {}).get("media") or [])
                 )
                 _hard_ceil = (dc.MAX_BEAT_S * 2) if is_v3 else max(7.5, dc.MAX_BEAT_S * 2)
-                if dur >= _hard_ceil and not is_storytime:
+                if dur >= _hard_ceil and not is_longform:
                     fail(f"shot {sid} holds a single visual setup for {dur:.2f}s (>= {_hard_ceil:.1f}s) — a beat must change every {dc.MAX_BEAT_S:.1f}s max; split the line or add sub_shots=[...]")
                 elif sid == first_sid and len(sub_parts) < 2 and not sspec.get("reveal"):
                     enforce(f"shot {sid}: HOOK_SLOW — opening hook holds {dur:.2f}s (> 3.8s) on one angle — tighten hook cue or add sub_shots=[...]!")
-                elif not is_storytime and len(sub_parts) < 2 and not sspec.get("reveal"):
+                elif not is_longform and len(sub_parts) < 2 and not sspec.get("reveal"):
                     if dur > 4.0:
                         enforce(f"shot {sid} holds a single visual setup for {dur:.2f}s (> 4.0s retention ceiling) — split line into two cues OR add sub_shots=[...]!")
                     elif dur > dc.MAX_BEAT_S + 0.15:
                         enforce_v3(f"shot {sid} holds one camera setup for {dur:.2f}s (> {dc.MAX_BEAT_S:.1f}s target) — shift scene/camera every 2-3s (split cue or add sub_shots=[...]!)")
                 elif is_storytime and dur > 4.5 and len(sub_parts) < 2 and not sspec.get("reveal") and not _has_mid_media:
                     enforce(f"shot {sid} holds {dur:.2f}s (> 4.5s) in story-time without sub_shots or mid-shot media reveal — add sub_shots=[...] or media pop-in!")
-            elif dur is not None and dur > dc.MAX_BEAT_S + 0.15 and not is_storytime:
+            elif dur is not None and dur > dc.MAX_BEAT_S + 0.15 and not is_longform:
                 _sub_p = cam_spec.get("shots") or cam_spec.get("moves") or []
                 if len(_sub_p) < 2 and not sspec.get("reveal"):
                     enforce_v3(f"shot {sid} holds one camera setup for {dur:.2f}s (> {dc.MAX_BEAT_S:.1f}s target) — shift scene/camera every 2-3s (split cue or add sub_shots=[...]!)")
@@ -3145,6 +3183,126 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             enforce(f"only {len(seen_zones)} location zone(s) across {len(shots)} shots — avoid reusing the same scene corner over and over (use 2-3 max per spot depending on the scene)")
         if str(proj_cfg.get("topic") or "") == "explainer" and shots and not has_explainer_ui:
             enforce("explainer has zero Minecraft UI (hud/tradeGui/craftGrid/actionBar/chickHud/worldMarks) or visual diagram props — expand visuals selectively beyond talking heads (depending on the scene)")
+        if is_simulation and shots:
+            _sim_meme_cnt = sum(len((ss.get("raw") or {}).get("memeFaces") or []) for ss in shots.values())
+            if _sim_meme_cnt == 0:
+                fail("SIM_MISSING_MEME_FACES: simulation episode has 0 meme_face() swaps — use assets/faces/meme/*.png via meme_face(who, face, f) for slapstick villager reactions!")
+            # Enforce silent visual-storytelling contract: NO talking, NO slow-pan spam, NO face-swap-only fluff!
+            _sim_talk_hits: list[str] = []
+            _sim_slow_pan_hits: list[str] = []
+            _sim_no_action_face_hits: list[str] = []
+            _sim_prop_shots = 0
+            _SIM_CAUSAL_ACTS = {
+                "stomp", "golemSmash", "throw", "trip", "fallBack", "reach", "crouch",
+                "crouchRun", "climb", "jumpOut", "idea", "doubleTake", "panicJump", "headDrop",
+                "lookUp", "lookHands", "thumbsUp", "swing", "punch", "place", "knock", "press",
+            }
+            for _sid_k, _ss_k in sorted(shots.items(), key=lambda kv: _shot_sort_key(kv[0])):
+                if not isinstance(_ss_k, dict):
+                    continue
+                _rw_k = _ss_k.get("raw") or {}
+                _tags_k = {str(t) for t in (_rw_k.get("tags") or [])}
+                _acts_k = _ss_k.get("acts") or {}
+                _figs_k = _ss_k.get("figs") or {}
+                _cam_k = _ss_k.get("cam") or {}
+                # 1) NO `talk` acts in silent simulation (zero narration!)
+                if "allow_talk" not in _tags_k:
+                    for _af_k, _al_k in _acts_k.items():
+                        if isinstance(_al_k, list) and any(isinstance(a, dict) and a.get("kind") == "talk" for a in _al_k):
+                            _sim_talk_hits.append(f"{_sid_k}({_af_k})")
+                            break
+                # 2) NO slow horizontal orbit/dolly panning across silent slapstick shots (checks arrival-key easing & non-linear drifts too!)
+                _sub_k = _cam_k.get("shots") if isinstance(_cam_k.get("shots"), list) else []
+                _parts_k = _sub_k if _sub_k else [_cam_k]
+                _raw_cam_k = _rw_k.get("cam")
+                if "allow_pan" not in _tags_k and isinstance(_raw_cam_k, list) and len(_raw_cam_k) >= 2:
+                    _is_slow_raw = False
+                    for _ri in range(1, len(_raw_cam_k)):
+                        _rk0, _rk1 = _raw_cam_k[_ri - 1], _raw_cam_k[_ri]
+                        if not (isinstance(_rk0, dict) and isinstance(_rk1, dict)):
+                            continue
+                        if _rk1.get("cut"):
+                            continue
+                        if not (_is_v3(_rk0.get("pos")) and _is_v3(_rk1.get("pos"))):
+                            continue
+                        _dt_f = float(_rk1.get("f", 0)) - float(_rk0.get("f", 0))
+                        # Both direction.ts and tester.html read easing from arrival key `_rk1`
+                        _xz_d = math.hypot(_rk1["pos"][0] - _rk0["pos"][0], _rk1["pos"][2] - _rk0["pos"][2])
+                        if _dt_f >= 24.0 and _xz_d >= 0.8:
+                            _is_slow_raw = True
+                            break
+                    if _is_slow_raw:
+                        _sim_slow_pan_hits.append(str(_sid_k))
+                elif "static_cam" not in _tags_k and "allow_pan" not in _tags_k and _parts_k:
+                    _is_slow_pan = False
+                    for _pk in _parts_k:
+                        if not isinstance(_pk, dict):
+                            continue
+                        _mv_k = str(_pk.get("move") or "")
+                        if _mv_k in ("cut", "hold", "snap_zoom", "whip"):
+                            continue
+                        if _mv_k in ("orbit", "track"):
+                            _is_slow_pan = True
+                            break
+                        _az0_k, _az1_k = _pk.get("azimuth"), _pk.get("azimuthTo")
+                        if isinstance(_az0_k, (int, float)) and isinstance(_az1_k, (int, float)):
+                            if abs(float(_az1_k) - float(_az0_k)) >= 8.0:
+                                _is_slow_pan = True
+                                break
+                    if _is_slow_pan:
+                        _sim_slow_pan_hits.append(str(_sid_k))
+                # 3) Prop / world causality check + no unmotivated face-swap-only fluff
+                _has_prop_world = any(
+                    bool(_rw_k.get(k))
+                    for k in ("items", "held", "chests", "doors", "booms", "blockProps", "fxProps", "waves", "fires", "pours")
+                ) or bool(_ss_k.get("props"))
+                if _has_prop_world:
+                    _sim_prop_shots += 1
+                _has_move = any(
+                    bool((fv or {}).get("walk")) or (isinstance((fv or {}).get("keys"), list) and len(fv["keys"]) >= 2)
+                    for fv in _figs_k.values() if isinstance(fv, dict)
+                )
+                _has_causal_act = any(
+                    isinstance(a, dict) and str(a.get("kind") or "") in _SIM_CAUSAL_ACTS
+                    for al in _acts_k.values() if isinstance(al, list) for a in al
+                )
+                if _rw_k.get("memeFaces") and not (_has_prop_world or _has_move or _has_causal_act):
+                    _sim_no_action_face_hits.append(str(_sid_k))
+            if _sim_talk_hits:
+                fail(
+                    f"SIM_DIALOGUE_ACT_FORBIDDEN: silent simulation shot(s) {_sim_talk_hits[:8]} use 'talk' act! "
+                    "There is ZERO narration — replace talking with physical cause->effect acting (lookUp, stomp, reach, pickup, crouch, panicJump) + simkit.py!"
+                )
+            if len(shots) >= 4 and len(_sim_slow_pan_hits) > max(1, int(len(shots) * 0.25)):
+                fail(
+                    f"SIM_SLOW_PAN_SPAM: {len(_sim_slow_pan_hits)}/{len(shots)} simulation shot(s) {_sim_slow_pan_hits[:8]} use slow horizontal panning! "
+                    "Use locked tripod cuts (move='cut'), crisp snap_zoom punch-ins, vertical tilts, or whip cuts via scripts/simkit.py."
+                )
+            if len(shots) >= 4 and len(_sim_no_action_face_hits) >= max(2, int(len(shots) * 0.40)):
+                fail(
+                    f"SIM_FACE_SWAP_NO_ACTION: {len(_sim_no_action_face_hits)}/{len(shots)} simulation shot(s) {_sim_no_action_face_hits[:8]} swap meme faces with zero prop/movement/causal act! "
+                    "Never walk up to another villager just to change expressions — stage cause -> prop consequence -> reaction -> witness!"
+                )
+            if len(shots) >= 8 and (_sim_prop_shots / len(shots)) < 0.30:
+                fail(
+                    f"SIM_LOW_PROP_CAUSALITY: only {_sim_prop_shots}/{len(shots)} simulation shots interact with physical props/items/chests/booms (<30%)! "
+                    "Build real physical cause->effect chains (tree stomp -> falling apple -> pickup & eat -> sneaky witness) using scripts/simkit.py."
+                )
+            # Verify no > 20s static gap without gag/toast/meme-face/scene change
+            _sh_sim = proj / "anim" / "shots.json"
+            if _sh_sim.is_file():
+                _sd_sim = json.loads(_sh_sim.read_text(encoding="utf-8"))
+                _fps_sim = max(1.0, float(_sd_sim.get("fps") or 30.0))
+                _last_beat_s = 0.0
+                for _sr in (_sd_sim.get("shots") or []):
+                    _sid_s = str(_sr.get("id") or "")
+                    _t0_s = float(_sr.get("a", 0)) / _fps_sim
+                    _rw_s = (shots.get(_sid_s) or {}).get("raw") or {}
+                    _has_gag = bool(_rw_s.get("memeFaces") or _rw_s.get("simToasts") or _rw_s.get("shake") or _rw_s.get("bursts") or _rw_s.get("booms") or _rw_s.get("items"))
+                    if _has_gag:
+                        _last_beat_s = _t0_s
+                    elif _t0_s - _last_beat_s > 20.0:
+                        fail(f"SIM_LONG_STATIC_GAP: shot {_sid_s} sits {_t0_s - _last_beat_s:.1f}s (>20s) without meme_face, sim_toast, shake, burst, boom, or item gag!")
         if is_storytime and len(shots) >= 10:
             if media_shots_cnt < 2:
                 enforce(f"story-time has only {media_shots_cnt} shot(s) with sourced media — mix real verified photos/short <=7s clips with Minecraft 3D recreation scenes")
@@ -3914,7 +4072,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         ordered_staged = sorted((dd.get("shots") or {}).items(), key=lambda kv: _shot_sort_key(kv[0]))
         staged_first_sid = ordered_staged[0][0] if ordered_staged else None
         staged_rear_shots: list[str] = []
-        proj_aspect = (16.0 / 9.0) if str(proj_cfg.get("topic") or "") == "story-time" else (9.0 / 16.0)
+        proj_aspect = (16.0 / 9.0) if str(proj_cfg.get("topic") or "") in ("story-time", "simulation") else (9.0 / 16.0)
         for sid, dspec in ordered_staged:
             _validate_fx_dict(f"staged/{sid}", dspec, None, set_ids, set(), cues.get(sid, ""), fail, warn)
             # Ensure timed FX pairs resolved cleanly to numeric frames (no leftover '@word' strings)

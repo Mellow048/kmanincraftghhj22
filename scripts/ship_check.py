@@ -350,7 +350,7 @@ def main() -> int:
         except Exception as exc:
             raise SystemExit(f"BAD AUTOKEY JSON {ak_path}: {exc}. FIX: rebuild anim/autokey.json from story.py or build_autokey.py.")
     topic = str(pj_cfg.get("topic") or "")
-    expected_thumb_size = (int(pj_cfg.get("width") or 1920), int(pj_cfg.get("height") or 1080)) if topic == "story-time" else (1080, 1920)
+    expected_thumb_size = (int(pj_cfg.get("width") or 1920), int(pj_cfg.get("height") or 1080)) if topic in ("story-time", "simulation") else (1080, 1920)
     pf_cmd = [sys.executable, "scripts/preflight.py", slug] + (["--strict"] if ak_ver >= 2 else [])
     run(pf_cmd, "preflight.py")
 
@@ -363,17 +363,18 @@ def main() -> int:
     st_dir = staged / "direction.json"
     st_mix = staged / "mix.mp3"
 
-    if not nar.is_file():
+    is_sim = topic == "simulation"
+    if not is_sim and not nar.is_file():
         raise SystemExit(f"MISSING NARRATION: projects/{slug}/narration.md not found. FIX: write narration.md (inside ```narration ... ```) or build story.py via beatkit.py.")
     if not snd.is_file():
         raise SystemExit(f"MISSING SOUND SPEC: projects/{slug}/sound.json not found. FIX: create sound.json before running ship_check.py.")
     if not ak.is_file():
         raise SystemExit(f"MISSING AUTOKEY: projects/{slug}/anim/autokey.json not found. FIX: run build_autokey.py or `python3 scripts/beatkit.py build projects/{slug}/story.py`.")
-    if not words.is_file() or words.stat().st_mtime < nar.stat().st_mtime:
+    if not is_sim and (not words.is_file() or words.stat().st_mtime < nar.stat().st_mtime):
         raise SystemExit(f"STALE AUDIO: narration.md is newer than audio/words.json. FIX: npm run tts -- {slug} && npm run narration -- build {slug} --require-alignment")
-    if not mix.is_file() or mix.stat().st_mtime < max(snd.stat().st_mtime, nar.stat().st_mtime):
+    if not mix.is_file() or mix.stat().st_mtime < (snd.stat().st_mtime if is_sim else max(snd.stat().st_mtime, nar.stat().st_mtime)):
         raise SystemExit(f"STALE MIX: audio/mix.mp3 is older than sound.json/narration.md. FIX: npm run sound -- build {slug}")
-    if not st_dir.is_file() or st_dir.stat().st_mtime < max(ak.stat().st_mtime, words.stat().st_mtime):
+    if not st_dir.is_file() or st_dir.stat().st_mtime < (ak.stat().st_mtime if is_sim else max(ak.stat().st_mtime, words.stat().st_mtime)):
         raise SystemExit(f"STALE STAGE: short/direction.json is older than autokey.json/words.json. FIX: npm run stage -- {slug}")
     if not st_mix.is_file() or st_mix.stat().st_mtime < mix.stat().st_mtime:
         raise SystemExit(f"STALE STAGE MIX: short/mix.mp3 is older than audio/mix.mp3. FIX: npm run stage -- {slug}")
