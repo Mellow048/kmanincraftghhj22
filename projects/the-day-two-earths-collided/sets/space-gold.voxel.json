@@ -5,9 +5,19 @@
   "theme": "village",
   "mcVersion": "1.21.10",
   "palette": {
+    "black_concrete": "black_concrete",
     "shroomlight": "shroomlight"
   },
   "ops": [
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -45
+      ],
+      "block": "black_concrete"
+    },
     {
       "op": "block",
       "at": [

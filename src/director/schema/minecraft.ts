@@ -85,6 +85,8 @@ export const MobPlacement = z.strictObject({
   vampire: z.boolean().optional(),
   /** 3D woven wide-brim straw sun hat worn on the head */
   sunHat: z.boolean().optional(),
+  /** Dinnerbone-style upside-down orientation (gravity-flip / mirror-world actors) */
+  upsideDown: z.boolean().optional(),
   /** Universal bone-locked head/body/hand accessories (glasses, sunglasses, crown, hat, beard, necklace, or any MC item) */
   wear: z.array(WearItemSchema).optional(),
   /** textures drawn over the base, bottom first (villager clothes and job): "type/plains", "profession/farmer" */

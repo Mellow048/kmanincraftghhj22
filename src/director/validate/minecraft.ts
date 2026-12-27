@@ -310,7 +310,7 @@ export const validateVoxelSet = (input: McValidateInput): Issue[] => {
       add("error", "UNKNOWN_LOOK_TARGET", `mob "${mob.id}" looks at "${mob.lookAt}", who is not placed in this set`, `${path}.lookAt`);
     const h = (cfg.heights[mob.mob] ?? cfg.heights.default) * (mob.baby ? 0.5 : 1);
     const AIRBORNE_MOBS = new Set(["bat", "vex", "ghast", "happy_ghast", "phantom", "bee", "parrot", "blaze"]);
-    checkBody("MOB", `mob "${mob.id}"`, mob.at, h, `${path}.at`, AIRBORNE_MOBS.has(mob.mob));
+    checkBody("MOB", `mob "${mob.id}"`, mob.at, h, `${path}.at`, AIRBORNE_MOBS.has(mob.mob) || !!mob.upsideDown);
   });
 
   set.characters.forEach((c, i) => {

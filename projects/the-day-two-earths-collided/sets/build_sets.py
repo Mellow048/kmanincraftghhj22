@@ -80,6 +80,7 @@ def build_sets(proj_dir: Path) -> None:
         (12, 26, -48), (-26, 20, -52), (28, -2, -52), (4, -16, -46), (-4, 12, -54),
     ):
         st_sp.set(sx, sy, sz, "sea_lantern")
+    st_sp.set(0, -1, -45, "black_concrete")
     _write_void(sets_dir, "space-approach", st_sp.build_voxel("space-approach"), seed=11)
 
     # 2. city-park (02-04)
@@ -237,6 +238,7 @@ def build_sets(proj_dir: Path) -> None:
     st_sg = Stage(sky="end", fog_near=90, fog_far=320, sky_color="#120b05", fog_color="#120b05")
     for sx, sy, sz in ((-26, 28, -40), (28, 18, -44), (-18, -12, -38), (22, -10, -42), (-10, 20, -46), (12, 26, -46)):
         st_sg.set(sx, sy, sz, "shroomlight")
+    st_sg.set(0, -1, -45, "black_concrete")
     _write_void(sets_dir, "space-gold", st_sg.build_voxel("space-gold"), seed=71)
 
     spots = {
