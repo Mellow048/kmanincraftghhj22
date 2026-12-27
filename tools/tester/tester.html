@@ -326,13 +326,13 @@
         border: 1px dashed orange;
       }
       #filmFX #caption {
-        top: 56%;
+        top: 74%;
         bottom: auto;
         transform: translateY(-50%);
         text-align: center;
         color: #ffffff;
         font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        font-size: 36px;
+        font-size: 32px;
         font-weight: 900;
         letter-spacing: 0.02em;
         line-height: 1.05;
@@ -1360,7 +1360,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         return o;
       }
       const supported =
-          'idle walk run duck crouch crouchRun throw fallBack sit lift carry stomp golemSmash armsCrossed armsUp bed bounce doubleTake expr headDrop headGrab headShake hipsHands hold idea lean lookAround lookCam lookHands lookUp lying nod palms panicJump patChest point pose pump reach shrug shuffle sigh sniff swing talk thumbsUp trip tripped twitch wave wipeBrow jump'.split(
+          'idle walk run duck crouch crouchRun throw fallBack sit lift carry stomp golemSmash armsCrossed armsUp bed bounce doubleTake expr headDrop headGrab headShake hipsHands hold idea kneel lean lookAround lookCam lookHands lookUp lying nod palms panicJump patChest point pose pump reach shrug shuffle sigh sniff swing talk thumbsUp trip tripped twitch wave wipeBrow jump'.split(
             ' ',
           ),
         // Resolve autokey.json string frame expressions ("end", "end+65", "mid", "@word", "@word-1")
@@ -1846,7 +1846,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       const view = $('view'),
         scene = new T.Scene(),
         orbit = new T.PerspectiveCamera(44, 1, 0.035, 1600),
-        film = new T.PerspectiveCamera(45, 9 / 16, 0.035, 400),
+        film = new T.PerspectiveCamera(45, 9 / 16, 0.035, 1400),
         controls = new OrbitControls(orbit, R.domElement),
         sun = new T.DirectionalLight(0xffe2a8, 3.15),
         fill = new T.HemisphereLight(0x7eb8ff, 0x665536, 1.18),
@@ -2043,6 +2043,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         // Matched to the warm, crisp, readable look in tester-the-player-who-sold-everything-for-a-zombie.html
         'server-shaders': { sky: '#4e9eff', fog: '#c8e4ff', fogNear: 56, fogFar: 185, hemiSky: '#e1ecff', hemiGround: '#b7a1c6', hemi: 1.35, sun: '#ffdfbb', sunI: 2.45, sunDir: [-0.72, 0.85, -0.58], blockLight: 8 },
         'server-shaders-night': { sky: '#14234e', fog: '#1d3266', fogNear: 42, fogFar: 150, hemiSky: '#9ab4f5', hemiGround: '#323052', hemi: 1.25, sun: '#cfe0ff', sunI: 1.65, sunDir: [0.68, 0.95, 0.55], blockLight: 12 },
+        'server-shaders-sunset': { sky: '#e58958', fog: '#f7be88', fogNear: 52, fogFar: 195, hemiSky: '#ffd3a8', hemiGround: '#5e4046', hemi: 1.25, sun: '#ffc982', sunI: 2.95, sunDir: [-0.88, 0.42, -0.45], blockLight: 10 },
       };
       function lighting() {
         let o = E.w.sky || {},
@@ -2050,6 +2051,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           baseLook = _MC_SKY[rawP] || _MC_SKY.day,
           shMode = String(P?.shader || 'server-shaders');
         if (shMode === 'server-shaders' && rawP === 'night') shMode = 'server-shaders-night';
+        if (shMode === 'server-shaders' && rawP === 'sunset') shMode = 'server-shaders-sunset';
         const shRig = shMode !== 'default' && (rawP === 'day' || rawP === 'night' || rawP === 'sunset') ? _MC_SHADER_RIG[shMode] : null;
         const look = shRig ? { ...baseLook, ...shRig } : baseLook;
         let hi = look.sky, lo = look.fog;
@@ -2541,6 +2543,197 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         }
         let center = bounds.getCenter(new T.Vector3()),
           radius = Math.max(4, bounds.getSize(new T.Vector3()).length() * 0.55);
+        // Seamless infinite Minecraft Horizon Land (mirrors src/minecraft/Backdrop.tsx + backdropLand.ts!)
+        // Eliminates cut-off floating diorama slabs & endless void drop-offs in Tester previews.
+        try {
+          const skyPreset = String(w.sky?.preset || w.sky || 'day').toLowerCase();
+          const bdEntry = (window.__PRELOADED_PROJECT__?.files || []).find(([p]) => p === 'sets/' + env.id + '.backdrop.json');
+          let bdSpec = null;
+          if (bdEntry && typeof bdEntry[1] === 'string') {
+            try { bdSpec = JSON.parse(bdEntry[1]); } catch {}
+          } else {
+            const fRef = files?.get?.('sets/' + env.id + '.backdrop.json') || files?.get?.((dir ? dir + '/' : '') + 'backdrop.json');
+            if (typeof fRef === 'string') { try { bdSpec = JSON.parse(fRef); } catch {} }
+          }
+          const wantsBackdrop = bdSpec
+            ? (!bdSpec.off && bdSpec.mode !== 'void')
+            : ['day', 'sunset', 'night', 'nether'].includes(skyPreset);
+          if (wantsBackdrop && !w.demo && cellBlocks.size > 0) {
+            const isGroundName = (bn) => /grass_block|dirt|stone|cobble|sand|gravel|podzol|snow|mud|clay|deepslate|tuff|andesite|granite|diorite|netherrack|crimson_nylium|warped_nylium|blackstone|basalt|planks/.test(bn);
+            const yCnt = new Map();
+            const gCols = [];
+            for (const [k, blkName] of cellBlocks.entries()) {
+              const parts = k.split(',');
+              if (parts.length !== 3) continue;
+              const x = Number(parts[0]), y = Number(parts[1]), z = Number(parts[2]);
+              // Ignore sky structures (floating planets, high roofs > y=3) so they never shift ground bounds!
+              if (y > 3 || !isGroundName(String(blkName || ''))) continue;
+              yCnt.set(y, (yCnt.get(y) || 0) + 1);
+              gCols.push([x, y, z]);
+            }
+            if (gCols.length > 0) {
+              let groundY = -1, bestC = -1;
+              for (const [yy, cc] of yCnt.entries()) { if (cc > bestC) { bestC = cc; groundY = yy; } }
+              let gx0 = Infinity, gx1 = -Infinity, gz0 = Infinity, gz1 = -Infinity;
+              for (const [x, y, z] of gCols) {
+                if (Math.abs(y - groundY) <= 2) {
+                  if (x < gx0) gx0 = x;
+                  if (x > gx1) gx1 = x;
+                  if (z < gz0) gz0 = z;
+                  if (z > gz1) gz1 = z;
+                }
+              }
+              if (Number.isFinite(gx0) && gx1 >= gx0 && gz1 >= gz0) {
+                const isNether = skyPreset === 'nether';
+                const R = Math.min(260, Math.max(180, Number(bdSpec?.radius || 220)));
+                const HILLS = Number(bdSpec?.hills ?? 7);
+                const MOUNT = Number(bdSpec?.mountains ?? 28);
+                const TREES = Number(bdSpec?.trees ?? 0.45);
+                const bdSeed = Number(bdSpec?.seed ?? 41);
+                const bHash = (x, z, s) => { const v = Math.sin(x * 127.1 + z * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); };
+                const bVnoise = (x, z, s) => {
+                  const xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi;
+                  const u = xf * xf * (3 - 2 * xf), v = zf * zf * (3 - 2 * zf);
+                  const a = bHash(xi, zi, s), b = bHash(xi + 1, zi, s), c = bHash(xi, zi + 1, s), d = bHash(xi + 1, zi + 1, s);
+                  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+                };
+                const bFbm = (x, z, s) => bVnoise(x, z, s) * 0.6 + bVnoise(x * 2.1, z * 2.1, s + 7) * 0.3 + bVnoise(x * 4.3, z * 4.3, s + 13) * 0.1;
+                const bSmooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+                const bdGroup = new T.Group();
+                bdGroup.userData.isBackdrop = true;
+                // 1) Seamless flat horizon apron extending 520m past the set edge on all 4 sides (zero void even w/ fog OFF!)
+                const grassTexName = isNether ? 'block/netherrack' : 'block/grass_block_top';
+                if (!textures[grassTexName]) load(grassTexName, resolve(grassTexName + '.png') || resolve(grassTexName));
+                let apronTex = null;
+                if (textures[grassTexName]) {
+                  apronTex = textures[grassTexName].clone();
+                  apronTex.wrapS = apronTex.wrapT = T.RepeatWrapping;
+                  apronTex.magFilter = T.NearestFilter;
+                  apronTex.minFilter = T.LinearMipmapLinearFilter;
+                  apronTex.needsUpdate = true;
+                  resources.push(apronTex);
+                }
+                const apronMat = new T.MeshLambertMaterial({ color: isNether ? '#8c3d38' : (apronTex ? '#91BD59' : '#6f9f42'), map: apronTex || null });
+                apronMat.userData.tex = apronTex;
+                materials.push(apronMat);
+                resources.push(apronMat);
+                const pad = R + 520, aY = groundY + 0.96;
+                const aRects = [
+                  [gx0 - pad, gx1 + 1 + pad, gz0 - pad, gz0],
+                  [gx0 - pad, gx1 + 1 + pad, gz1 + 1, gz1 + 1 + pad],
+                  [gx0 - pad, gx0, gz0, gz1 + 1],
+                  [gx1 + 1, gx1 + 1 + pad, gz0, gz1 + 1],
+                ];
+                const aPos = [], aNrm = [], aUv = [];
+                for (const [xa, xb, za, zb] of aRects) {
+                  const Q = [[xa, za], [xa, zb], [xb, zb], [xa, za], [xb, zb], [xb, za]];
+                  for (const [qx, qz] of Q) { aPos.push(qx, aY, qz); aNrm.push(0, 1, 0); aUv.push(qx, qz); }
+                }
+                const aGeo = new T.BufferGeometry();
+                aGeo.setAttribute('position', new T.Float32BufferAttribute(aPos, 3));
+                aGeo.setAttribute('normal', new T.Float32BufferAttribute(aNrm, 3));
+                aGeo.setAttribute('uv', new T.Float32BufferAttribute(aUv, 2));
+                const aMesh = new T.Mesh(aGeo, apronMat);
+                aMesh.receiveShadow = true;
+                aMesh.userData.isBackdrop = true;
+                bdGroup.add(aMesh);
+                resources.push(aGeo);
+                // 2) Multi-LOD voxel rolling hills, distant mountains & scattered oak trees (matches backdropLand.ts!)
+                const hillMats = [];
+                const hillData = [], trunkData = [], leafData = [];
+                const landH = (cx, cz, s) => {
+                  const ox = Math.max(gx0 - cx, 0, cx - (gx1 + 1)), oz = Math.max(gz0 - cz, 0, cz - (gz1 + 1)), d = Math.hypot(ox, oz);
+                  const hills = bSmooth(6, 46, d) * HILLS * bFbm(cx / 28, cz / 28, bdSeed);
+                  const mount = bSmooth(32, 160, d) * MOUNT * (0.45 + 0.55 * bFbm(cx / 72, cz / 72, bdSeed + 31));
+                  const H = Math.max(0, Math.round((hills + mount) / s) * s);
+                  return { H, d, top: groundY + 1 + H };
+                };
+                const step = 8;
+                const sx0 = Math.floor((gx0 - R) / step) * step, sz0 = Math.floor((gz0 - R) / step) * step;
+                for (let X = sx0; X <= gx1 + R; X += step) {
+                  for (let Z = sz0; Z <= gz1 + R; Z += step) {
+                    const ox = Math.max(gx0 - (X + 4), 0, X + 4 - (gx1 + 1)), oz = Math.max(gz0 - (Z + 4), 0, Z + 4 - (gz1 + 1));
+                    const dd = Math.hypot(ox, oz);
+                    if (dd > R) continue;
+                    const s = dd < 44 ? 4 : 8;
+                    for (let i = 0; i < step; i += s) {
+                      for (let j = 0; j < step; j += s) {
+                        const x = X + i, z = Z + j;
+                        if (x + s > gx0 && x < gx1 + 1 && z + s > gz0 && z < gz1 + 1) continue;
+                        const c = landH(x + s * 0.5, z + s * 0.5, s);
+                        if (c.H <= 0) continue; // flat cells already covered cleanly by apron!
+                        const colH = Math.max(s, c.H + s * 0.5);
+                        hillData.push([x + s * 0.5, groundY + 1 + c.H - colH * 0.5, z + s * 0.5, s, colH, s, c.H > 14]);
+                        if (!isNether && c.d > 10 && c.d < 96 && bFbm((x + 400) / 36, (z + 400) / 36, bdSeed + 5) > 0.64 - 0.18 * TREES) {
+                          if (bHash(x, z, bdSeed + 9) < 0.18 * (0.6 + TREES)) {
+                            const tx = x + s * 0.5, tz = z + s * 0.5, ty = c.top;
+                            trunkData.push([tx, ty + 2.0, tz, 1, 4, 1]);
+                            leafData.push([tx, ty + 4.8, tz, 4.2, 2.2, 4.2]);
+                            leafData.push([tx, ty + 6.4, tz, 2.4, 1.4, 2.4]);
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+                const dm = new T.Object3D();
+                if (hillData.length) {
+                  const hMat = new T.MeshLambertMaterial({ color: isNether ? '#8c3d38' : (apronTex ? '#91BD59' : '#6f9f42'), map: apronTex || null });
+                  hMat.userData.tex = apronTex;
+                  materials.push(hMat);
+                  resources.push(hMat);
+                  const hMesh = new T.InstancedMesh(cube, hMat, hillData.length);
+                  const cLow = new T.Color(isNether ? '#9c4338' : '#ffffff');
+                  const cHigh = new T.Color(isNether ? '#5c2622' : '#96a88a');
+                  hillData.forEach(([x, y, z, sx, sy, sz, hi], idx) => {
+                    dm.position.set(x, y, z); dm.scale.set(sx, sy, sz); dm.updateMatrix();
+                    hMesh.setMatrixAt(idx, dm.matrix);
+                    hMesh.setColorAt(idx, hi ? cHigh : cLow);
+                  });
+                  hMesh.instanceMatrix.needsUpdate = true;
+                  if (hMesh.instanceColor) hMesh.instanceColor.needsUpdate = true;
+                  hMesh.receiveShadow = true;
+                  hMesh.userData.isBackdrop = true;
+                  bdGroup.add(hMesh);
+                  resources.push(hMesh);
+                }
+                if (trunkData.length) {
+                  if (!textures['block/oak_log']) load('block/oak_log', resolve('block/oak_log.png') || resolve('oak_log'));
+                  const tTex = textures['block/oak_log'] || null;
+                  const tMat = new T.MeshLambertMaterial({ color: tTex ? '#ffffff' : '#6d4c33', map: tTex });
+                  tMat.userData.tex = tTex;
+                  materials.push(tMat); resources.push(tMat);
+                  const tMesh = new T.InstancedMesh(cube, tMat, trunkData.length);
+                  trunkData.forEach(([x, y, z, sx, sy, sz], idx) => {
+                    dm.position.set(x, y, z); dm.scale.set(sx, sy, sz); dm.updateMatrix();
+                    tMesh.setMatrixAt(idx, dm.matrix);
+                  });
+                  tMesh.instanceMatrix.needsUpdate = true;
+                  tMesh.userData.isBackdrop = true;
+                  bdGroup.add(tMesh); resources.push(tMesh);
+                }
+                if (leafData.length) {
+                  if (!textures['block/oak_leaves']) load('block/oak_leaves', resolve('block/oak_leaves.png') || resolve('oak_leaves'));
+                  const lTex = textures['block/oak_leaves'] || null;
+                  const lMat = new T.MeshLambertMaterial({ color: '#6ea83b', map: lTex, alphaTest: 0.3 });
+                  lMat.userData.tex = lTex;
+                  materials.push(lMat); resources.push(lMat);
+                  const lMesh = new T.InstancedMesh(cube, lMat, leafData.length);
+                  leafData.forEach(([x, y, z, sx, sy, sz], idx) => {
+                    dm.position.set(x, y, z); dm.scale.set(sx, sy, sz); dm.updateMatrix();
+                    lMesh.setMatrixAt(idx, dm.matrix);
+                  });
+                  lMesh.instanceMatrix.needsUpdate = true;
+                  lMesh.userData.isBackdrop = true;
+                  bdGroup.add(lMesh); resources.push(lMesh);
+                }
+                root.add(bdGroup);
+              }
+            }
+          }
+        } catch (_bdErr) {
+          console.warn('Backdrop build skipped:', _bdErr);
+        }
         return { root, cells, cellRefs, cellBlocks, lightCells, bounds, center, radius, count, materials, resources, urls, strips, messages, hits };
       }
       function column(e, x, z) {
@@ -3358,10 +3551,104 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             seed: r.seed || 0,
             boneOffsets: _evalBoneTracks(s.id, d.id, f),
           });
+          // 16 authentic Minecraft 8x8 pixel-art expressions + 0.30s elastic head bounce (mirrors src/minecraft/mobs/expr.ts)
+          if (model?.rig === 'humanoid' && model?.head === 'head' && !/skeleton|zombie|villager|piglin|witch/i.test(model.defaultTexture || '')) {
+            const headG = mc.parts?.get?.('head');
+            if (headG) {
+              const _exAliases = { neutral:'neutral', happy:'happy', grin:'happy', smile:'happy', smile_closed:'happy', joy:'happy', relief:'happy', relief_open:'happy', wink:'happy', excited:'excited', laugh:'excited', biggrin:'excited', aha:'excited', idea:'excited', awe:'excited', sad:'sad', cry:'cry', sob:'cry', weeping:'cry', happy_tears:'happy_tears', cry_happy:'happy_tears', tears_of_joy:'happy_tears', shock:'shock', gasp:'shock', terror:'shock', dazed:'shock', worried:'worried', nervous:'worried', pained:'worried', sheepish:'worried', angry:'angry', furious:'angry', disgust:'angry', determined:'determined', stern:'determined', focused:'determined', scared:'scared', fear:'scared', confused:'confused', skeptic:'confused', suspicious:'confused', smirk:'smirk', smug:'smirk', slygrin:'smirk', blink:'blink', squint:'squint', sleep:'sleep', asleep:'sleep', closed:'sleep' };
+              const _esorted = (acts || []).filter((a) => a && (a.kind === 'expr' || ((a.kind === 'doubleTake' || a.kind === 'headGrab' || a.kind === 'idea') && a.bounce !== false))).sort((a, b) => (a.f || 0) - (b.f || 0));
+              let _curEx = 'neutral', _popF = -9999;
+              for (const a of _esorted) {
+                if ((a.f || 0) > f) break;
+                if (a.kind === 'expr') {
+                  const nx = _exAliases[String(a.expr || 'neutral')] || 'neutral';
+                  const nextEx = (a.len !== undefined && f >= a.f + a.len) ? 'neutral' : nx;
+                  if (a.bounce !== false && nx !== _curEx) _popF = a.f;
+                  if (a.len !== undefined && f >= a.f + a.len && nextEx === 'neutral' && _curEx !== 'neutral') _popF = a.f + a.len;
+                  _curEx = nextEx;
+                } else if (f - a.f < 9) { if (a.f - _popF > 4) _popF = a.f; }
+              }
+              const _ageS = (f - _popF) / Math.max(1, P.fps || 30);
+              let _bx = 1, _by = 1;
+              if (_ageS >= 0 && _ageS < 0.30) {
+                if (_ageS < 0.09) { const u = _ageS / 0.09; _bx = 1 + 0.048 * u; _by = 1 - 0.048 * u; }
+                else if (_ageS < 0.19) { const u = (_ageS - 0.09) / 0.10; _bx = 1.048 - 0.070 * u; _by = 0.952 + 0.080 * u; }
+                else { const u = (_ageS - 0.19) / 0.11; _bx = 0.978 + 0.022 * u; _by = 1.032 - 0.032 * u; }
+              }
+              if (headG.userData._exprBaseY === undefined) headG.userData._exprBaseY = headG.position.y;
+              headG.scale.set(_bx, _by, _bx);
+              headG.position.y = headG.userData._exprBaseY + (_by - 1) * 1.4;
+              if (_by !== 1) headG.rotation.x += (1 - _by) * 1.85;
+              if (!window.__MC_EXPR_CACHE__) window.__MC_EXPR_CACHE__ = new Map();
+              let ov = headG.getObjectByName('mcExprOverlay');
+              if (!ov) {
+                const _hChild = headG.children?.find?.((ch) => ch.isMesh && ch.material && ch.material.map && ch.material.map.image);
+                const _sImg = r.skinImg || (r.skinTex && r.skinTex.image) || (_hChild && _hChild.material.map.image) || null;
+                let sHex = '#efc79e', eyeY = 3, pHex = '#181412';
+                try {
+                  if (_sImg && _sImg.width) {
+                    const scv = document.createElement('canvas'); scv.width = _sImg.width; scv.height = _sImg.height;
+                    const sg = scv.getContext('2d'); sg.drawImage(_sImg, 0, 0);
+                    const k = _sImg.width / 64;
+                    const gpx = (x, y) => sg.getImageData(Math.min(_sImg.width - 1, Math.round(x * k)), Math.min(_sImg.height - 1, Math.round(y * k)), 1, 1).data;
+                    const hx = (q) => '#' + ((1 << 24) + (q[0] << 16) + (q[1] << 8) + q[2]).toString(16).slice(1);
+                    const sd = gpx(11, 12); if (sd[3] >= 200) sHex = hx(sd);
+                    const lum = (q) => (q[0] + q[1] + q[2]) / 3;
+                    eyeY = ((lum(gpx(9, 12)) > 225 ? 1 : 0) + (lum(gpx(14, 12)) > 225 ? 1 : 0)) > ((lum(gpx(9, 11)) > 225 ? 1 : 0) + (lum(gpx(14, 11)) > 225 ? 1 : 0)) ? 4 : 3;
+                    const pd = gpx(10, 8 + eyeY); if (lum(pd) < 120) pHex = hx(pd);
+                  }
+                } catch {}
+                ov = new T.Mesh(new T.PlaneGeometry(8, 8), new T.MeshLambertMaterial({ transparent: true, alphaTest: 0.4, side: T.FrontSide }));
+                ov.name = 'mcExprOverlay'; ov.position.set(0, -4, -4.08); ov.rotation.y = Math.PI; ov.renderOrder = 10;
+                ov.userData = { sHex, eyeY, pHex, lastKey: '' };
+                headG.add(ov);
+              }
+              const _hasMeme = !!(s.memeFaces || []).some((mf) => mf.who === d.id && f >= mf.f && f < mf.f + (mf.len || 24));
+              ov.visible = !_hasMeme;
+              const _ek = _curEx + '|' + ov.userData.sHex + '|' + ov.userData.eyeY + '|' + ov.userData.pHex;
+              if (ov.userData.lastKey !== _ek) {
+                ov.userData.lastKey = _ek;
+                let tx = window.__MC_EXPR_CACHE__.get(_ek);
+                if (!tx) {
+                  const cv = document.createElement('canvas'); cv.width = 8; cv.height = 8;
+                  const g2 = cv.getContext('2d'); g2.clearRect(0, 0, 8, 8);
+                  const sh = (h, fa) => { const v = parseInt(h.slice(1), 16); return '#' + ((1 << 24) + (Math.min(255, Math.round(((v >> 16) & 255) * fa)) << 16) + (Math.min(255, Math.round(((v >> 8) & 255) * fa)) << 8) + Math.min(255, Math.round((v & 255) * fa))).toString(16).slice(1); };
+                  const px = (x, y, c, w = 1, h = 1) => { if (x >= 0 && y >= 0 && x < 8 && y < 8) { g2.fillStyle = c; g2.fillRect(x, y, w, h); } };
+                  const { sHex, eyeY, pHex } = ov.userData, by = Math.max(2, eyeY - 1), cy = Math.min(6, eyeY + 1), my = eyeY >= 4 ? 6 : 5;
+                  const ss = sh(sHex, 0.78), ls = sh(sHex, 0.62), bc = '#4b2c1a', sc = '#fcfcfc', tr = '#67c8f8', td = '#359be2', mi = '#361818';
+                  px(1, eyeY, sHex, 6, Math.max(1, 7 - eyeY)); if (eyeY === 3) px(1, by, sHex, 6, 1);
+                  const eStd = () => { px(1, eyeY, sc); px(2, eyeY, pHex); px(5, eyeY, pHex); px(6, eyeY, sc); };
+                  const eHap = () => { px(1, eyeY, pHex, 2, 1); px(5, eyeY, pHex, 2, 1); };
+                  if (_curEx === 'happy') { eStd(); px(2, my, pHex, 4, 1); px(3, Math.min(7, my + 1), ls, 2, 1); }
+                  else if (_curEx === 'excited') { px(1, by, bc, 2, 1); px(5, by, bc, 2, 1); eHap(); px(2, my, pHex, 4, 1); px(3, Math.min(7, my + 1), mi, 2, 1); }
+                  else if (_curEx === 'sad') { px(1, by, ss); px(2, by, bc); px(5, by, bc); px(6, by, ss); eStd(); px(3, my, ls, 2, 1); px(2, Math.min(7, my + 1), pHex); px(5, Math.min(7, my + 1), pHex); }
+                  else if (_curEx === 'cry') { px(1, by, ss); px(2, by, bc); px(5, by, bc); px(6, by, ss); eStd(); px(1, cy, tr, 1, 2); px(6, cy, td, 1, 2); px(3, my, mi, 2, 1); px(2, Math.min(7, my + 1), pHex); px(5, Math.min(7, my + 1), pHex); }
+                  else if (_curEx === 'happy_tears') { eHap(); px(1, cy, tr, 1, 2); px(6, cy, td, 1, 2); px(2, my, pHex, 4, 1); px(3, Math.min(7, my + 1), mi, 2, 1); }
+                  else if (_curEx === 'shock') { px(1, by, bc, 2, 1); px(5, by, bc, 2, 1); px(1, eyeY, sc, 2, 1); px(2, eyeY, pHex); px(5, eyeY, pHex); px(6, eyeY, sc); px(3, my, mi, 2, Math.min(2, 8 - my)); }
+                  else if (_curEx === 'worried') { px(1, by, bc); px(2, by, ss); px(5, by, ss); px(6, by, bc); eStd(); px(2, my, ls); px(3, Math.min(7, my + 1), ls, 2, 1); px(5, my, ls); }
+                  else if (_curEx === 'angry') { px(1, by, bc, 2, 1); px(2, by, '#26140c'); px(5, by, '#26140c'); px(6, by, bc, 2, 1); eStd(); px(2, my, pHex, 4, 1); }
+                  else if (_curEx === 'determined') { px(1, by, bc, 2, 1); px(5, by, bc, 2, 1); eStd(); px(2, my, ls, 4, 1); }
+                  else if (_curEx === 'scared') { px(1, by, bc, 2, 1); px(5, by, bc, 2, 1); px(1, eyeY, sc, 2, 1); px(2, eyeY, '#0f0f0f'); px(5, eyeY, '#0f0f0f'); px(6, eyeY, sc); px(2, my, ls); px(3, my, pHex, 2, 1); px(5, my, ls); }
+                  else if (_curEx === 'confused') { px(1, by, bc, 2, 1); px(5, by, ss, 2, 1); eStd(); px(3, my, pHex, 2, 1); px(5, my, ls); }
+                  else if (_curEx === 'smirk') { px(1, by, ss, 2, 1); px(5, by, bc, 2, 1); eStd(); px(2, my, ls, 2, 1); px(4, my, pHex, 2, 1); }
+                  else if (_curEx === 'blink') { px(1, eyeY, ss, 2, 1); px(5, eyeY, ss, 2, 1); px(3, my, ls, 2, 1); }
+                  else if (_curEx === 'squint') { px(1, by, bc, 2, 1); px(5, by, bc, 2, 1); px(1, eyeY, ss); px(2, eyeY, pHex); px(5, eyeY, pHex); px(6, eyeY, ss); px(3, my, ls, 2, 1); }
+                  else if (_curEx === 'sleep') { px(1, eyeY, pHex, 2, 1); px(5, eyeY, pHex, 2, 1); px(3, my, ls, 2, 1); }
+                  else { eStd(); px(3, my, ls, 2, 1); }
+                  tx = new T.CanvasTexture(cv); tx.magFilter = T.NearestFilter; tx.minFilter = T.NearestFilter; tx.generateMipmaps = false; tx.colorSpace = T.SRGBColorSpace;
+                  window.__MC_EXPR_CACHE__.set(_ek, tx);
+                }
+                ov.material.map = tx; ov.material.needsUpdate = true;
+              }
+            }
+          }
           const boom = _boomCue(s, d.id, f);
           const scBase = o.scale ?? d.scale ?? 1;
           if (boom?.swell) {
             root.scale.set(scBase * boom.swell[0], scBase * boom.swell[1], scBase * boom.swell[0]);
+          }
+          if (d.upsideDown || o.upsideDown) {
+            root.rotation.z += Math.PI;
           }
           const wFlash = boom?.white || 0;
           if (r._lastWhite !== wFlash) {
@@ -3634,6 +3921,15 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               j.lLeg.rotation.x = -0.72 * wHold;
               j.rLeg.rotation.x = 0.48 * wHold;
               j.lArm.rotation.x = j.rArm.rotation.x = -0.5 * wHold;
+              break;
+            }
+            case 'kneel': {
+              const wk = env(lt, 6, len, 6);
+              body.position.y = -0.34 * wk;
+              body.rotation.x = 0.18 * wk;
+              j.lLeg.rotation.x = 0.25 * wk;
+              j.rLeg.rotation.x = -1.15 * wk;
+              j.lArm.rotation.x = j.rArm.rotation.x = -0.35 * wk;
               break;
             }
             case 'crouchRun': {
@@ -5304,7 +5600,13 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               if (bUrl) {
                 new T.TextureLoader().load(bUrl, (tx) => {
                   if (typeof _fxBuildGen !== 'undefined' && myGen !== _fxBuildGen) { tx.dispose(); return; }
-                  const mat = new T.MeshLambertMaterial({ map: crisp(tx) });
+                  const tMap = crisp(tx);
+                  if (Array.isArray(bx.uv) && bx.uv.length === 2) {
+                    tMap.wrapS = tMap.wrapT = T.RepeatWrapping;
+                    tMap.repeat.set(Math.max(0.01, Number(bx.uv[0]) || 1), Math.max(0.01, Number(bx.uv[1]) || 1));
+                    tMap.needsUpdate = true;
+                  }
+                  const mat = new T.MeshLambertMaterial({ map: tMap, color: bx.color || '#ffffff', alphaTest: 0.1 });
                   mat.userData.ownedTex = true;
                   m.material = mat;
                   dirty = true;
@@ -6240,8 +6542,209 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         }
         dirty = false;
       }
+      // Live BGM + SFX preview engine (plays embedded sound.json music track + assets/sfx/*.mp3 + procedural synth!)
+      const _snd = {
+        ctx: null,
+        bgm: null,
+        bgmData: null,
+        soundDef: null,
+        cues: [],
+        sfxRaw: {},
+        sfxBufs: new Map(),
+        sfxPending: new Set(),
+        lastF: -1,
+        init() {
+          const pre = window.__PRELOADED_PROJECT__?.audio;
+          if (!pre) return;
+          this.soundDef = pre.sound || null;
+          this.sfxRaw = pre.sfx || {};
+          if (pre.music?.dataUrl) {
+            this.bgmData = pre.music;
+            if (!this.bgm) {
+              this.bgm = new Audio();
+              this.bgm.preload = 'auto';
+              this.bgm.loop = !!pre.music.loop;
+              this.bgm.src = pre.music.dataUrl;
+            }
+          }
+          this.buildCues();
+        },
+        ensureCtx() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          return this.ctx;
+        },
+        db(v) { return Math.pow(10, Number(v || 0) / 20); },
+        buildCues() {
+          this.cues = [];
+          if (!this.soundDef || !P?.shots?.length) return;
+          const byId = new Map(P.shots.map((s) => [String(s.id), s]));
+          const fps = P?.fps || 30;
+          for (const ev of this.soundDef.sfx || []) {
+            if (!ev || !ev.sfx) continue;
+            let f = null;
+            if (Number.isFinite(Number(ev.f))) f = Math.round(Number(ev.f));
+            else if (ev.shot != null) {
+              const sh = byId.get(String(ev.shot));
+              if (sh) f = sh.a + Math.round(Number(ev.at || 0) * fps);
+            } else if (Number.isFinite(Number(ev.t))) {
+              f = Math.round(Number(ev.t) * fps);
+            }
+            if (f != null && f >= 0) {
+              this.cues.push({ f, name: String(ev.sfx), gain: this.db(ev.gain ?? -10) });
+            }
+          }
+          this.cues.sort((a, b) => a.f - b.f);
+        },
+        bgmSectionGain(f) {
+          const secs = this.bgmData?.sections;
+          if (!Array.isArray(secs) || !secs.length || !P?.shots?.length) return 1.0;
+          const curShot = shotAt(f);
+          const curIdx = P.shots.indexOf(curShot);
+          let gain = 1.0;
+          for (const sec of secs) {
+            const si = P.shots.findIndex((s) => String(s.id) === String(sec.from));
+            if (si >= 0 && si <= curIdx) {
+              gain = sec.mood === 'none' ? 0.0 : this.db(sec.gain ?? 0);
+            }
+          }
+          return gain;
+        },
+        decodeSfx(name) {
+          const raw = this.sfxRaw[name] || this.sfxRaw[String(name).replace(/\.[a-z0-9]+$/i, '')];
+          if (!raw || this.sfxBufs.has(name) || this.sfxPending.has(name)) return;
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          this.sfxPending.add(name);
+          fetch(raw)
+            .then((r) => r.arrayBuffer())
+            .then((buf) => ctx.decodeAudioData(buf))
+            .then((ab) => this.sfxBufs.set(name, ab))
+            .catch(() => {})
+            .finally(() => this.sfxPending.delete(name));
+        },
+        preloadSfx() {
+          for (const c of this.cues) if (this.sfxRaw[c.name] || this.sfxRaw[c.name.replace(/\.[a-z0-9]+$/i, '')]) this.decodeSfx(c.name);
+        },
+        playSynth(name, vol) {
+          const ctx = this.ensureCtx();
+          if (!ctx || vol <= 0.002) return;
+          const t0 = ctx.currentTime;
+          const n = name.toLowerCase();
+          const g = ctx.createGain();
+          g.connect(ctx.destination);
+          g.gain.setValueAtTime(0.0001, t0);
+          if (n.includes('whoosh') || n.includes('wind') || n.includes('swish')) {
+            const len = Math.floor(ctx.sampleRate * 0.35);
+            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            const d = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const flt = ctx.createBiquadFilter();
+            flt.type = 'bandpass';
+            flt.frequency.setValueAtTime(n.includes('low') ? 260 : 900, t0);
+            flt.frequency.exponentialRampToValueAtTime(n.includes('low') ? 110 : 280, t0 + 0.34);
+            src.connect(flt); flt.connect(g);
+            g.gain.linearRampToValueAtTime(Math.min(0.65, vol * 0.9), t0 + 0.06);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
+            src.start(t0); src.stop(t0 + 0.36);
+            return;
+          }
+          if (n.includes('thud') || n.includes('boom') || n.includes('stomp') || n.includes('impact') || n.includes('hit')) {
+            const osc = ctx.createOscillator();
+            osc.type = n.includes('boom') ? 'sawtooth' : 'sine';
+            osc.frequency.setValueAtTime(n.includes('boom') ? 135 : 115, t0);
+            osc.frequency.exponentialRampToValueAtTime(34, t0 + (n.includes('boom') ? 0.55 : 0.24));
+            osc.connect(g);
+            g.gain.linearRampToValueAtTime(Math.min(0.85, vol * 1.1), t0 + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + (n.includes('boom') ? 0.58 : 0.26));
+            osc.start(t0); osc.stop(t0 + 0.6);
+            return;
+          }
+          if (n.includes('sparkle') || n.includes('chime') || n.includes('bell') || n.includes('ding')) {
+            const freqs = n.includes('sparkle') ? [1046, 1318, 1568] : n.includes('bell') ? [660, 990] : [784, 1175];
+            freqs.forEach((fq, idx) => {
+              const osc = ctx.createOscillator();
+              const og = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(fq, t0 + idx * 0.055);
+              og.gain.setValueAtTime(0.0001, t0 + idx * 0.055);
+              og.gain.linearRampToValueAtTime(Math.min(0.38, vol * 0.55), t0 + idx * 0.055 + 0.012);
+              og.gain.exponentialRampToValueAtTime(0.0001, t0 + idx * 0.055 + 0.42);
+              osc.connect(og); og.connect(ctx.destination);
+              osc.start(t0 + idx * 0.055); osc.stop(t0 + idx * 0.055 + 0.45);
+            });
+            return;
+          }
+          const osc = ctx.createOscillator();
+          osc.type = n.includes('pop') ? 'triangle' : 'sine';
+          const f0 = n.includes('pop') ? 520 : n.includes('plink') ? 920 : n.includes('squeak') ? 1320 : 620;
+          osc.frequency.setValueAtTime(f0, t0);
+          osc.frequency.exponentialRampToValueAtTime(n.includes('pop') ? 210 : f0 * 0.78, t0 + 0.14);
+          osc.connect(g);
+          g.gain.linearRampToValueAtTime(Math.min(0.45, vol * 0.6), t0 + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
+          osc.start(t0); osc.stop(t0 + 0.16);
+        },
+        trigger(name, cueGain) {
+          if (prefs.muted || audioURL) return;
+          const vol = Math.min(1.0, prefs.volume * cueGain * 1.45);
+          if (vol <= 0.002) return;
+          const buf = this.sfxBufs.get(name);
+          if (buf) {
+            const ctx = this.ensureCtx();
+            if (!ctx) return;
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            src.playbackRate.value = rate();
+            const g = ctx.createGain();
+            g.gain.value = vol;
+            src.connect(g); g.connect(ctx.destination);
+            src.start(0);
+            return;
+          }
+          if (this.sfxRaw[name] || this.sfxRaw[name.replace(/\.[a-z0-9]+$/i, '')]) this.decodeSfx(name);
+          this.playSynth(name, vol);
+        },
+        sync(force) {
+          if (!this.soundDef) this.init();
+          if (!P || audioURL) { this.pause(); return; }
+          if (!this.bgm || !this.bgmData) return;
+          if (!this.cues.length && this.soundDef?.sfx?.length) this.buildCues();
+          const baseG = this.db(this.bgmData.gain ?? -14);
+          const secG = this.bgmSectionGain(F);
+          this.bgm.muted = !!prefs.muted;
+          this.bgm.volume = Math.max(0, Math.min(1, prefs.volume * baseG * secG * 2.2));
+          this.bgm.playbackRate = rate();
+          const t = Math.max(0, F / (P?.fps || 30));
+          if (force || (isFinite(this.bgm.duration) && Math.abs(t % (this.bgm.loop ? Math.max(0.1, this.bgm.duration) : 99999) - this.bgm.currentTime) > 0.25)) {
+            if (isFinite(this.bgm.duration) && this.bgm.duration > 0) {
+              this.bgm.currentTime = this.bgm.loop ? (t % this.bgm.duration) : Math.min(this.bgm.duration - 0.05, t);
+            }
+          }
+          if (playing && this.bgm.paused && (this.bgm.loop || !isFinite(this.bgm.duration) || t < this.bgm.duration - 0.1)) {
+            this.bgm.play().catch(() => {});
+          }
+        },
+        tick(prevF, curF) {
+          if (!playing || audioURL || !this.cues.length) { this.lastF = curF; return; }
+          const lo = curF < prevF ? -1 : prevF;
+          for (const c of this.cues) {
+            if (c.f > lo && c.f <= curF) this.trigger(c.name, c.gain);
+          }
+          this.lastF = curF;
+        },
+        pause() {
+          if (this.bgm) this.bgm.pause();
+        },
+      };
       function sync(force) {
-        if (!audioURL) return;
+        _snd.sync(force);
+        if (!P || !audioURL) return;
         let t = F / P.fps - prefs.offset / 1000;
         audio.playbackRate = rate();
         if (t < 0 || t >= audio.duration) {
@@ -6270,9 +6773,14 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         denied = false;
         if (b) {
           tfCtrl.detach();
+          _snd.init();
+          _snd.ensureCtx();
+          _snd.preloadSfx();
+          _snd.lastF = F - 1;
           sync(true);
         } else {
           audio.pause();
+          _snd.pause();
           _syncGizmo();
         }
       }
@@ -6427,7 +6935,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             }
           }
           if (f !== F) {
+            const _prevF = F;
             evaluate(f);
+            _snd.tick(_prevF, f);
             sync(false);
           }
         }
@@ -6523,9 +7033,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         $('loop').innerHTML = prefs.loop === 2 ? '↻ 1' : icon('repeat');
         $('cc').classList.toggle('active', !!flags.Captions);
         audio.muted = !!prefs.muted;
+        if (_snd.bgm) _snd.bgm.muted = !!prefs.muted;
         $('mute').innerHTML = icon(audio.muted ? 'volume-x' : 'volume-2');
         $('speed').value = prefs.speed;
         $('volume').value = audio.volume = prefs.volume;
+        _snd.sync(false);
         savePrefs();
       }
       $('frame').onchange = (e) => seek(+e.target.value);

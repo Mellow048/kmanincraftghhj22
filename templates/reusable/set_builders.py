@@ -32,7 +32,7 @@ def build_organic_village(
 ) -> tuple[Stage, dict[str, list[float]]]:
     """Curving organic multi-zone neighborhood with staggered Z-depths (zero flat straight-line villages)."""
     st = Stage(sky=sky, fog_near=fog_near, fog_far=fog_far)
-    st.set_ground(x0=-32, x1=42, z0=-14, z1=26, path_z=(3, 7), path_block="dirt_path")
+    st.set_ground(x0=-56, x1=56, z0=-44, z1=44, path_z=(3, 7), path_block="dirt_path")
     # Winding cobble square & bend dipping forward around central well
     st.fill(-6, -1, 1, 8, -1, 8, "cobblestone")
     st.fill(8, -1, 4, 22, -1, 6, "dirt_path")
@@ -162,7 +162,7 @@ def build_smp_spawn_plaza(
 ) -> tuple[Stage, dict[str, list[float]]]:
     """Bright Film #4-density SMP spawn crossroads: deep ground, stone plaza, houses, lamps, flowers & 360° tree ring."""
     st = Stage(sky=sky, fog_near=fog_near, fog_far=fog_far)
-    st.set_ground(x0=-40, x1=44, z0=-32, z1=36, path_z=(2, 7), path_block="cobblestone")
+    st.set_ground(x0=-56, x1=56, z0=-44, z1=44, path_z=(2, 7), path_block="cobblestone")
     # Plaza circle paving with mossy accents
     st.fill(-6, -1, 0, 6, -1, 8, "stone_bricks")
     for x in range(-6, 7, 3):
@@ -198,7 +198,7 @@ def build_town_porch_and_doors(
     Eliminates 100% of empty grass door kicks, invisible porch rails, and brick-wall camera blocks.
     """
     st = Stage(sky=sky, fog_near=fog_near, fog_far=fog_far)
-    st.set_ground(x0=-28, x1=32, z0=-14, z1=24, path_z=(3, 7), path_block="cobblestone")
+    st.set_ground(x0=-52, x1=56, z0=-42, z1=44, path_z=(3, 7), path_block="cobblestone")
     # Hero timber cottage with open carved doorway (z=-1) & wooden porch deck + display rail table
     hero_h = st.add_house(-8, z0=-5, w=7, d=5, wall="spruce_planks", roof="oak_planks", door="open")
     st.fill(-8, -1, 0, -2, -1, 2, "oak_planks")

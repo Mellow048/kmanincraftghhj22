@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "VoxelSet",
+  "id": "space-approach",
+  "theme": "village",
+  "mcVersion": "1.21.10",
+  "palette": {
+    "sea_lantern": "sea_lantern"
+  },
+  "ops": [
+    {
+      "op": "block",
+      "at": [
+        4,
+        -16,
+        -46
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -22,
+        -14,
+        -40
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        24,
+        -12,
+        -44
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        -2,
+        -46
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        -2,
+        -52
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        16,
+        4,
+        -50
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -32,
+        8,
+        -48
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        12,
+        -54
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        18,
+        -50
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -26,
+        20,
+        -52
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        30,
+        22,
+        -46
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        26,
+        -48
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        32,
+        28,
+        -44
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -28,
+        30,
+        -42
+      ],
+      "block": "sea_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        34,
+        -48
+      ],
+      "block": "sea_lantern"
+    }
+  ],
+  "sky": {
+    "preset": "end",
+    "fogNear": 90,
+    "fogFar": 320,
+    "skyColor": "#03040a",
+    "fogColor": "#03040a"
+  },
+  "mobs": [],
+  "props": [],
+  "characters": [],
+  "cameras": [
+    {
+      "id": "wide",
+      "position": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "lookAt": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  ]
+}

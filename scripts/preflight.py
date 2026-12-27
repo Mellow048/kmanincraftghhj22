@@ -243,6 +243,8 @@ _NARRATED_ASSET_GROUPS: list[tuple[str, re.Pattern[str], set[str], set[str]]] = 
     ("cat", re.compile(r"\b(?:kittens?|cats?)\b"), {"cat", "kitten", "ocelot"}, {"cat", "ocelot"}),
     ("vase", re.compile(r"\b(?:vases?)\b"), {"vase", "flower_pot"}, set()),
     ("bed", re.compile(r"\b(?:my|his|her|our|the|a|under\s+the|beside\s+the)\s+beds?\b"), {"bed", "red_bed", "blue_bed", "white_bed", "red_wool", "white_wool", "purple_wool", "yellow_wool", "orange_wool", "light_blue_wool", "lime_wool", "cyan_wool", "magenta_wool", "bedprop"}, set()),
+    ("chair", re.compile(r"\b(?:chairs?|stools?)\b"), {"chair", "chairprop", "chair_oak", "chair_spruce", "visible_chair"}, set()),
+    ("table", re.compile(r"\b(?:(?:oak|wooden|kitchen|dinner|dining|old|same|very\s+same)\s+){0,2}tables?\b"), {"table", "tableprop", "table_oak", "table_spruce", "visible_table"}, set()),
     ("desk", re.compile(r"\b(?:my|his|her|our|the|bedroom)\s+desks?\b"), {"spruce_planks", "oak_planks", "oak_slab", "oak_slab_bot", "oak_slab_top", "bookshelf", "computers"}, set()),
     ("porch_rail", re.compile(r"\bporch\s+rails?\b"), {"oak_slab", "oak_slab_bot", "spruce_slab", "oak_planks", "spruce_planks", "cobblestone_wall"}, set()),
     ("pickaxe", re.compile(r"\b(?:(?:wooden|stone|iron|diamond|netherite|gold(?:en)?)\s+)?pickaxes?\b"), {"wooden_pickaxe", "stone_pickaxe", "iron_pickaxe", "golden_pickaxe", "diamond_pickaxe", "netherite_pickaxe"}, set()),
@@ -1523,7 +1525,8 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         _TWIST_WORDS_RE = re.compile(
             r"\b(?:but|until|yet|except|only|banned|forbidden|never|suddenly|one day|nobody|everybody|"
             r"meow|burned|stole|cracked|broke|hid|hiding|hated|scared|terrified|ran|running|"
-            r"screamed|jumped|dropped|double[sd]?|refused|crouched|secret|trap|cursed|afraid|couldn't)\b|\?"
+            r"screamed|jumped|dropped|double[sd]?|refused|crouched|secret|trap|cursed|afraid|couldn't|"
+            r"collid(?:e|es|ed|ing)|upside\s+down|two\s+earths|two\s+worlds|crash(?:es|ed|ing)?|vanish(?:es|ed)?)\b|\?"
         )
         _ordered_c = list(cues.items())
         _d0 = cue_durs.get(_ordered_c[0][0], 0.0)
@@ -2013,8 +2016,10 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         for _pt in _interp_pts(_A, _B):
                             _samples.append((_pt, "walk"))
                     if _g:
+                        _is_ud = bool((cast_dict.get(_fid) or {}).get("upsideDown"))
                         for _pt, _where in _samples:
-                            _hit = _body_hits(_g, _pt, _hh)
+                            _chk_pt = [_pt[0], float(_pt[1]) - _hh, _pt[2]] if _is_ud else _pt
+                            _hit = _body_hits(_g, _chk_pt, _hh)
                             if _hit:
                                 enforce(f"autokey shot {sid}: '{_fid}' stands inside set block at {list(_hit)} "
                                         f"({_where} {list(_pt)}) — mc-stage will refuse this cast copy (INSIDE_BLOCK). "
@@ -2581,6 +2586,15 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         bare = re.sub(r"[^a-z0-9']+", "", t.group(1).lower())
                     if bare and not dc.word_present(bare, cues[sid]):
                         fail(f"autokey shot {sid}: '@{wref}' not found in narration line [{sid}] ('{cues[sid]}')")
+
+                # DIRECTOR-CONTRACT story-body lock: death must stay lying, crying/grief/kneel needs body acts.
+                _na_gaps = dc.narration_action_gaps(cues[sid], sspec, cast=cast_dict)
+                if _na_gaps:
+                    enforce(
+                        f"autokey shot {sid}: NARRATION_ACTION_MISMATCH — " + "; ".join(_na_gaps[:3])
+                        + " | FIX: stage the narrated body beat on the named actor(s): persistent `bed`/`lying` covering the shot for death, "
+                          "`wipeBrow`/`headDrop` for crying, `kneel`/`crouch` for kneeling — never leave a 'dead' actor standing or popping back up."
+                    )
 
                 clow = cues[sid].lower()
                 all_act_kinds = {str(a.get("kind")) for lst in acts.values() for a in (lst or [])}

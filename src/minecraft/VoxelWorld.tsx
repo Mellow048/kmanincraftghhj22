@@ -36,11 +36,16 @@ const SHADER_RIG: Record<Exclude<ShaderMode, "default">, Partial<SkyLook>> = {
     sky: "#14234e", fog: "#1d3266", fogNear: 42, fogFar: 150,
     hemiSky: "#8ca6ec", hemiGround: "#282848", hemi: 1.15, sun: "#cfe0ff", sunI: 1.55, sunDir: [0.68, 0.95, 0.55], blockLight: 11,
   },
+  "server-shaders-sunset": {
+    sky: "#e58958", fog: "#f7be88", fogNear: 52, fogFar: 195,
+    hemiSky: "#ffd3a8", hemiGround: "#5e4046", hemi: 1.25, sun: "#ffc982", sunI: 2.95, sunDir: [-0.88, 0.42, -0.45], blockLight: 10,
+  },
 };
 
 export const resolveShaderMode = (shader: ShaderMode | undefined, preset: CompiledWorld["sky"]["preset"]): ShaderMode => {
   if (!shader || shader === "default") return "default";
   if (shader === "server-shaders" && preset === "night") return "server-shaders-night";
+  if (shader === "server-shaders" && preset === "sunset") return "server-shaders-sunset";
   return shader;
 };
 
@@ -308,7 +313,7 @@ const Lights: React.FC<{ lw: LoadedWorld; cycle?: number; weather?: Weather; lig
   const preset: SkyLook = mode !== "default" && (world.sky.preset === "day" || world.sky.preset === "night" || world.sky.preset === "sunset")
     ? { ...rawPreset, ...SHADER_RIG[mode] }
     : rawPreset;
-  const shaderClouds = mode === "server-shaders" || mode === "server-shaders-night";
+  const shaderClouds = mode === "server-shaders" || mode === "server-shaders-night" || mode === "server-shaders-sunset";
   const base = time ? timeLook({ ...preset, sky: world.sky.skyColor ?? preset.sky, fog: world.sky.fogColor ?? preset.fog }, time) : cycle === undefined ? preset : cycleLook(preset, cycle);
   const wk = weather && (weather.storm > 0 || weather.glow > 0) ? weather : null;
   const look0 = wk ? weatherLook(base, wk) : base;
@@ -373,7 +378,7 @@ export const CameraRig: React.FC<{ shot: CamShot }> = ({ shot }) => {
 /** the world; `actors` adds the set's mobs, props and cast (Actors.tsx) */
 export const VoxelWorld: React.FC<{ lw: LoadedWorld; actors?: React.ReactNode; exclude?: Set<string>; /** G3 time-lapse: days elapsed */ cycle?: number; /** N4 storm / lightning */ weather?: Weather; /** Wave B per-shot light override */ light?: LightOverride; /** mc-chickenfall N11 game time */ time?: GameTime; /** mc-joaquin: hide backdrop clouds */ noClouds?: boolean; /** mc-tinted per-shot sun direction */ sunAim?: SunAim; /** channel visual preset ("server-shaders", "explainer-clean", "default") */ shader?: ShaderMode }> = ({ lw, actors, exclude, cycle, weather, light, time, noClouds, sunAim, shader = "default" }) => {
   const mode = resolveShaderMode(shader, lw.world.sky.preset);
-  const shaderClouds = mode === "server-shaders" || mode === "server-shaders-night";
+  const shaderClouds = mode === "server-shaders" || mode === "server-shaders-night" || mode === "server-shaders-sunset";
   return (
     <>
       <Lights lw={lw} cycle={cycle} weather={weather} light={light} time={time} sunAim={sunAim} shader={mode} />

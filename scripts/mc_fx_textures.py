@@ -59,7 +59,19 @@ KEYS = ([f"block/destroy_stage_{i}" for i in range(10)] + ["block/water_still", 
            "block/deepslate_bricks", "block/polished_deepslate", "block/chiseled_deepslate",
            "block/cyan_wool", "block/cyan_concrete", "block/cyan_stained_glass", "block/soul_lantern",
            "block/lantern", "block/obsidian", "block/blackstone", "block/coal_block", "block/black_concrete",
-           "item/soul_lantern", "item/lantern", "item/echo_shard", "item/ominous_bottle"])
+           "item/soul_lantern", "item/lantern", "item/echo_shard", "item/ominous_bottle"]
+        # urban voxel city + glowing lights + planet earth / incursion blockProp textures
+        + ["block/gray_concrete", "block/light_gray_concrete", "block/white_concrete",
+           "block/yellow_concrete", "block/red_concrete", "block/orange_concrete",
+           "block/blue_concrete", "block/light_blue_concrete", "block/lime_concrete", "block/green_concrete",
+           "block/polished_andesite", "block/bricks", "block/nether_bricks", "block/stone", "block/dark_oak_planks",
+           "block/brown_terracotta", "block/cyan_terracotta", "block/gray_terracotta",
+           "block/light_gray_terracotta", "block/white_terracotta", "block/red_terracotta", "block/orange_terracotta",
+           "block/light_blue_stained_glass", "block/yellow_stained_glass", "block/orange_stained_glass",
+           "block/white_stained_glass", "block/sea_lantern", "block/shroomlight", "block/glowstone",
+           "block/ochre_froglight_side", "block/pearlescent_froglight_side",
+           "block/green_wool", "block/grass_block_top", "block/dirt", "block/sand",
+           "block/ice", "block/packed_ice", "block/magma", "block/gold_block", "block/quartz_block_side"])
 
 # RaidFx.tsx RAID_TEX (arrows, bell, ominous banner layers)
 RAID_KEYS = ["entity/projectiles/arrow", "entity/bell/bell_body", "block/dark_oak_planks", "block/stone",

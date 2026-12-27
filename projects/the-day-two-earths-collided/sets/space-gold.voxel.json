@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "VoxelSet",
+  "id": "space-gold",
+  "theme": "village",
+  "mcVersion": "1.21.10",
+  "palette": {
+    "shroomlight": "shroomlight"
+  },
+  "ops": [
+    {
+      "op": "block",
+      "at": [
+        -18,
+        -12,
+        -38
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        22,
+        -10,
+        -42
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        18,
+        -44
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        20,
+        -46
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        26,
+        -46
+      ],
+      "block": "shroomlight"
+    },
+    {
+      "op": "block",
+      "at": [
+        -26,
+        28,
+        -40
+      ],
+      "block": "shroomlight"
+    }
+  ],
+  "sky": {
+    "preset": "end",
+    "fogNear": 90,
+    "fogFar": 320,
+    "skyColor": "#120b05",
+    "fogColor": "#120b05"
+  },
+  "mobs": [],
+  "props": [],
+  "characters": [],
+  "cameras": [
+    {
+      "id": "wide",
+      "position": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "lookAt": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  ]
+}

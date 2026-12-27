@@ -146,8 +146,8 @@ export type Act = {
   baby?: string; baby2?: string;
   /** careTap: the tap glances off (slides along the face, the hand jerks back) */
   skid?: boolean;
-  /** expr act: expression state ("shock" | "happy" | "sad" | "angry" | "worried" | "excited" | "neutral") and head bounce toggle */
-  expr?: "neutral" | "shock" | "happy" | "sad" | "angry" | "worried" | "excited";
+  /** expr act: 16 native Minecraft 8x8 pixel-art expressions + 0.30s elastic head bounce (mobs/expr.ts) */
+  expr?: "neutral" | "shock" | "happy" | "happy_tears" | "sad" | "cry" | "angry" | "determined" | "worried" | "scared" | "excited" | "confused" | "smirk" | "blink" | "squint" | "sleep";
   bounce?: boolean;
   /** badge act (Server Lore): alert badge kind ("!" | "?" | "heart" | "broken") above the head */
   badge?: "!" | "?" | "heart" | "broken";

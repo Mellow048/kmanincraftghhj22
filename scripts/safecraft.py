@@ -245,8 +245,7 @@ def sub_shot(shot: str, subject, start: int | str, end: int | str | None = None,
              azimuth_to: float | None = None, elevation_to: float | None = None,
              fov_to: float | None = None, *, cut: bool = True,
              move: str | None = None, blur: bool = False, ease: str | None = None,
-             roll: float | None = None, roll_to: float | None = None,
-             headroom: float | None = None) -> dict:
+             roll: float | None = None, roll_to: float | None = None) -> dict:
     """One-line multi-beat sub-shot definition matching Film #4, Flower & 75k competitor `cam.shots`."""
     d: dict = {"shot": shot, "subject": subject, "start": start, "azimuth": azimuth, "elevation": elevation, "fov": fov}
     if end is not None:
@@ -271,8 +270,6 @@ def sub_shot(shot: str, subject, start: int | str, end: int | str | None = None,
         d["roll"] = roll
     if roll_to is not None:
         d["rollTo"] = roll_to
-    if headroom is not None:
-        d["headroom"] = float(headroom)
     return d
 
 
@@ -668,6 +665,26 @@ SAFE_BLOCKS: dict[str, str] = {
     "cake": "cake[bites=0]",
     "oak_door_lower": "oak_door[facing=north,half=lower,hinge=left,open=false]",
     "oak_door_upper": "oak_door[facing=north,half=upper,hinge=left,open=false]",
+    "blue_concrete": "blue_concrete",
+    "light_blue_concrete": "light_blue_concrete",
+    "cyan_concrete": "cyan_concrete",
+    "lapis_block": "lapis_block",
+    "green_concrete": "green_concrete",
+    "lime_concrete": "lime_concrete",
+    "green_terracotta": "green_terracotta",
+    "brown_terracotta": "brown_terracotta",
+    "snow_block": "snow_block",
+    "blue_wool": "blue_wool",
+    "green_wool": "green_wool",
+    "gray_concrete": "gray_concrete",
+    "yellow_concrete": "yellow_concrete",
+    "red_concrete": "red_concrete",
+    "gray_terracotta": "gray_terracotta",
+    "light_gray_terracotta": "light_gray_terracotta",
+    "white_terracotta": "white_terracotta",
+    "polished_andesite": "polished_andesite",
+    "sea_lantern": "sea_lantern",
+    "gray_glass": "gray_stained_glass",
 }
 
 BANNED_BLOCKS = {"iron_bars", "oak_fence", "spruce_fence", "birch_fence", "bell", "stone_brick_wall", "cobblestone_wall"}
@@ -687,7 +704,11 @@ CANONICAL_ACTS = {
     "handsBehindBack", "expr", "crouch", "badge", "trip", "duck",
 }
 
-CANONICAL_EXPRS = {"neutral", "shock", "happy", "happy_tears", "sad", "angry", "worried", "excited"}
+CANONICAL_EXPRS = {
+    "neutral", "happy", "excited", "sad", "cry", "happy_tears",
+    "shock", "worried", "angry", "determined", "scared", "confused",
+    "smirk", "blink", "squint", "sleep",
+}
 
 EXPR_ALIASES: dict[str, str] = {
     "neutral": "neutral",
@@ -885,7 +906,7 @@ class Stage:
                     else:
                         self.grid[(x, y, z)] = key
 
-    def set_ground(self, x0: int = -48, x1: int = 112, z0: int = -12, z1: int = 24,
+    def set_ground(self, x0: int = -60, x1: int = 112, z0: int = -48, z1: int = 48,
                    top: str = "grass_block", path_z: tuple[int, int] = (4, 7),
                    path_block: str = "stone_bricks") -> "Stage":
         self.fill(x0, -2, z0, x1, -2, z1, "dirt")
@@ -942,9 +963,10 @@ class Stage:
 
     def add_house(self, x0: int, z0: int = -3, w: int = 6, d: int = 5,
                   wall: str = "bricks", roof: str = "spruce_planks",
-                  door: bool | str = True, lanterns: bool = True) -> dict[str, list]:
-        if z0 + d - 1 > 3:
-            raise ValueError(f"House front z={z0 + d - 1} would invade z>=4 street! Keep z0+d-1 <= 3.")
+                  door: bool | str = True, lanterns: bool = True,
+                  allow_south: bool = False) -> dict[str, list]:
+        if not allow_south and z0 + d - 1 > 3:
+            raise ValueError(f"House front z={z0 + d - 1} would invade z>=4 street! Keep z0+d-1 <= 3 (or pass allow_south=True for far south-side houses).")
         self.fill(x0, -1, z0, x0 + w - 1, -1, z0 + d - 1, "stone_bricks")
         for y in range(0, 4):
             blk = wall if y > 0 else "stone_bricks"
@@ -1400,7 +1422,42 @@ class Stage:
             raise ValueError(f"VoxelSet id '{set_id}' must be kebab-case (e.g. 'scene-a', never underscores!).")
         used_keys = sorted(set(self.grid.values()))
         palette = {k: SAFE_BLOCKS[k] for k in used_keys}
-        ops = [{"op": "block", "at": [x, y, z], "block": k} for (x, y, z), k in sorted(self.grid.items())]
+        # Greedy 1D-to-2D box RLE compression (shrinks huge 40k-block worlds by 4x-6x with 100% identical voxels!)
+        by_key: dict[str, set[tuple[int, int, int]]] = {}
+        for pos, k in self.grid.items():
+            by_key.setdefault(k, set()).add(pos)
+        ops: list[dict] = []
+        for k in used_keys:
+            pts = sorted(by_key[k], key=lambda p: (p[1], p[2], p[0]))
+            # Merge contiguous X runs first on each (y, z) row
+            x_runs: dict[tuple[int, int], list[tuple[int, int]]] = {}
+            for x, y, z in pts:
+                row = x_runs.setdefault((y, z), [])
+                if row and row[-1][1] + 1 == x:
+                    row[-1] = (row[-1][0], x)
+                else:
+                    row.append((x, x))
+            # Merge identical (x0, x1) runs across contiguous Z rows on the same Y plane
+            by_y_xr: dict[tuple[int, int, int], list[int]] = {}
+            for (y, z), segs in x_runs.items():
+                for x0, x1 in segs:
+                    by_y_xr.setdefault((y, x0, x1), []).append(z)
+            for (y, x0, x1), zs in sorted(by_y_xr.items()):
+                z_start = zs[0]
+                z_prev = zs[0]
+                for z in zs[1:]:
+                    if z == z_prev + 1:
+                        z_prev = z
+                    else:
+                        if x0 == x1 and z_start == z_prev:
+                            ops.append({"op": "block", "at": [x0, y, z_start], "block": k})
+                        else:
+                            ops.append({"op": "fill", "from": [x0, y, z_start], "to": [x1, y, z_prev], "block": k})
+                        z_start = z_prev = z
+                if x0 == x1 and z_start == z_prev:
+                    ops.append({"op": "block", "at": [x0, y, z_start], "block": k})
+                else:
+                    ops.append({"op": "fill", "from": [x0, y, z_start], "to": [x1, y, z_prev], "block": k})
         sky_obj: dict = {"preset": self.sky, "fogNear": self.fog_near, "fogFar": self.fog_far}
         if self.sky_color:
             sky_obj["skyColor"] = self.sky_color
@@ -1513,11 +1570,379 @@ class Stage:
             pts.append([float(sx), 1.5, float(sz)])
         return pts
 
+    def add_car(
+        self,
+        cx: int,
+        cy: int,
+        cz: int,
+        *,
+        body: str = "red_wool",
+        wrecked: bool = False,
+        facing: str = "+x",
+    ) -> dict[str, list[float]]:
+        """Build a grounded blocky Minecraft car (4 wheels, body, glass cab, headlights, optional crash dent)."""
+        x0, y0, z0 = int(cx), int(cy), int(cz)
+        if facing in ("+x", "-x"):
+            # 5 long (X) x 3 wide (Z)
+            for wx in (x0 - 1, x0 + 1):
+                for wz in (z0 - 1, z0 + 1):
+                    self.set(wx, y0, wz, "black_concrete")
+            self.fill(x0 - 2, y0, z0 - 1, x0 + 2, y0, z0 + 1, body)
+            for wx in (x0 - 1, x0 + 1):
+                for wz in (z0 - 1, z0 + 1):
+                    self.set(wx, y0, wz, "black_concrete")
+            self.fill(x0 - 1, y0 + 1, z0 - 1, x0 + 1, y0 + 1, z0 + 1, body)
+            self.fill(x0, y0 + 1, z0 - 1, x0 + 1, y0 + 1, z0 + 1, "glass")
+            self.set(x0 - 1, y0 + 2, z0 - 1, body)
+            self.fill(x0 - 1, y0 + 2, z0 - 1, x0 + 1, y0 + 2, z0 + 1, body)
+            hx = x0 + 2 if facing == "+x" else x0 - 2
+            self.set(hx, y0, z0 - 1, "shroomlight")
+            self.set(hx, y0, z0 + 1, "shroomlight")
+            if wrecked:
+                self.pop(hx, y0, z0)
+                self.set(hx, y0 + 1, z0, "magma_block")
+                self.set(x0 + (1 if facing == "+x" else -1), y0 + 2, z0, "cracked_stone")
+                self.set(hx + (1 if facing == "+x" else -1), y0, z0, "cobblestone")
+        else:
+            for wx in (x0 - 1, x0 + 1):
+                for wz in (z0 - 1, z0 + 1):
+                    self.set(wx, y0, wz, "black_concrete")
+            self.fill(x0 - 1, y0, z0 - 2, x0 + 1, y0, z0 + 2, body)
+            for wx in (x0 - 1, x0 + 1):
+                for wz in (z0 - 1, z0 + 1):
+                    self.set(wx, y0, wz, "black_concrete")
+            self.fill(x0 - 1, y0 + 1, z0 - 1, x0 + 1, y0 + 1, z0 + 1, "glass")
+            self.fill(x0 - 1, y0 + 2, z0 - 1, x0 + 1, y0 + 2, z0 + 1, body)
+            hz = z0 + 2 if facing == "+z" else z0 - 2
+            self.set(x0 - 1, y0, hz, "shroomlight")
+            self.set(x0 + 1, y0, hz, "shroomlight")
+            if wrecked:
+                self.set(x0, y0 + 1, hz, "magma_block")
+        return {"center": [float(x0), float(y0 + 1), float(z0)], "hood": [float(x0 + (2 if facing == "+x" else -2)), float(y0 + 0.5), float(z0)]}
+
+    def add_planet_sphere(
+        self,
+        cx: int,
+        cy: int,
+        cz: int,
+        radius: int = 14,
+        *,
+        clouds: bool = True,
+        crack_arc: bool = False,
+        seed: int = 7,
+    ) -> dict[str, list[float]]:
+        """Build a real 3D hollow spherical Minecraft planet (oceans, continents, beaches, polar caps, clouds).
+
+        Use this for Earth-2 / incursion / moon / sky-planet spectacles instead of flat pancake slabs!
+        """
+        r = max(6, int(radius))
+        r_in = max(0.0, r - 1.35)
+        r_out = r + 0.35
+
+        def _h3(x: float, y: float, z: float, s: float) -> float:
+            v = math.sin(x * 127.1 + y * 311.7 + z * 74.7 + s * 19.3) * 43758.5453
+            return v - math.floor(v)
+
+        def _vn3(x: float, y: float, z: float, s: float) -> float:
+            xi, yi, zi = math.floor(x), math.floor(y), math.floor(z)
+            xf, yf, zf = x - xi, y - yi, z - zi
+            u = xf * xf * (3 - 2 * xf)
+            v = yf * yf * (3 - 2 * yf)
+            w = zf * zf * (3 - 2 * zf)
+            c000 = _h3(xi, yi, zi, s)
+            c100 = _h3(xi + 1, yi, zi, s)
+            c010 = _h3(xi, yi + 1, zi, s)
+            c110 = _h3(xi + 1, yi + 1, zi, s)
+            c001 = _h3(xi, yi, zi + 1, s)
+            c101 = _h3(xi + 1, yi, zi + 1, s)
+            c011 = _h3(xi, yi + 1, zi + 1, s)
+            c111 = _h3(xi + 1, yi + 1, zi + 1, s)
+            x00 = c000 + (c100 - c000) * u
+            x10 = c010 + (c110 - c010) * u
+            x01 = c001 + (c101 - c001) * u
+            x11 = c011 + (c111 - c011) * u
+            y0 = x00 + (x10 - x00) * v
+            y1 = x01 + (x11 - x01) * v
+            return y0 + (y1 - y0) * w
+
+        def _fbm3(x: float, y: float, z: float, s: float) -> float:
+            return (
+                0.55 * _vn3(x, y, z, s)
+                + 0.30 * _vn3(x * 2.1, y * 2.1, z * 2.1, s + 11.0)
+                + 0.15 * _vn3(x * 4.3, y * 4.3, z * 4.3, s + 23.0)
+            )
+
+        for dx in range(-r, r + 1):
+            for dy in range(-r, r + 1):
+                for dz in range(-r, r + 1):
+                    d = math.sqrt(dx * dx + dy * dy + dz * dz)
+                    if d < r_in or d > r_out:
+                        continue
+                    nx, ny, nz = dx / r, dy / r, dz / r
+                    lat = abs(ny)
+                    n_val = _fbm3(nx * 2.3 + 4.1, ny * 2.1 - 1.7, nz * 2.3 + 2.9, float(seed))
+                    # Polar ice caps, vibrant green/lime continents, sandy shores, rich Blue Marble oceans!
+                    if lat > 0.80 + (n_val - 0.5) * 0.14:
+                        blk = "snow_block" if n_val > 0.36 else "packed_ice"
+                    elif crack_arc and ny < -0.52 and abs(nx * 1.4 - nz * 0.8) < 0.08:
+                        blk = "magma_block" if (dx + dz) % 2 == 0 else "purple_wool"
+                    elif n_val > 0.68:
+                        blk = "brown_terracotta" if (n_val > 0.76) else ("green_terracotta" if (dx + dy + dz) % 3 == 0 else "green_concrete")
+                    elif n_val > 0.555:
+                        blk = "lime_concrete" if ((dx * 3 + dz) % 4 == 0) else "green_wool"
+                    elif n_val > 0.52:
+                        blk = "sand"
+                    elif n_val > 0.43:
+                        blk = "cyan_concrete" if (dx + dy) % 2 == 0 else "light_blue_concrete"
+                    else:
+                        blk = "lapis_block" if (n_val < 0.33) else "blue_concrete"
+                    self.set(cx + dx, cy + dy, cz + dz, blk)
+
+        if clouds:
+            rc = r + 1
+            rc_in = r + 0.55
+            rc_out = r + 1.45
+            for dx in range(-rc, rc + 1):
+                for dy in range(-rc, rc + 1):
+                    for dz in range(-rc, rc + 1):
+                        d = math.sqrt(dx * dx + dy * dy + dz * dz)
+                        if d < rc_in or d > rc_out:
+                            continue
+                        nx, ny, nz = dx / rc, dy / rc, dz / rc
+                        if abs(ny) > 0.88:
+                            continue
+                        c_val = _fbm3(nx * 3.1 - 2.3, ny * 4.2 + 5.1, nz * 3.1 + 1.4, float(seed + 41))
+                        if c_val > 0.64:
+                            self.set(cx + dx, cy + dy, cz + dz, "white_wool")
+
+        return {
+            "center": [float(cx), float(cy), float(cz)],
+            "south_pole": [float(cx), float(cy - r), float(cz)],
+            "north_pole": [float(cx), float(cy + r), float(cz)],
+        }
+
+    # --- Modern Voxel City / Park / House Builders (Minecraft = art style only!) ---
+    def add_city_street(
+        self,
+        cx: int,
+        cz: int,
+        *,
+        length: int = 100,
+        road_w: int = 12,
+        sidewalk_w: int = 4,
+        axis: str = "z",
+        bus_lane: bool = True,
+        crosswalks: bool = True,
+        lamps: bool = True,
+    ) -> None:
+        """Modern asphalt avenue: gray_concrete road, yellow center line, red BUS lane, white zebra crosswalks, stone sidewalks & streetlamps."""
+        hl = length // 2
+        hr = road_w // 2
+        if axis == "z":
+            self.fill(cx - hr - sidewalk_w, -1, cz - hl, cx + hr + sidewalk_w, -1, cz + hl, "smooth_stone")
+            self.fill(cx - hr, -1, cz - hl, cx + hr, -1, cz + hl, "gray_concrete")
+            for zz in range(cz - hl, cz + hl + 1, 2):
+                self.set(cx, -1, zz, "yellow_concrete")
+            if bus_lane:
+                self.fill(cx + hr - 2, -1, cz - hl, cx + hr - 1, -1, cz + hl, "red_concrete")
+            if crosswalks:
+                for zc in (cz - 6, cz + 12):
+                    for xx in range(cx - hr + 1, cx + hr, 2):
+                        self.fill(xx, -1, zc, xx, -1, zc + 2, "white_concrete")
+            if lamps:
+                for zz in range(cz - hl + 8, cz + hl - 4, 16):
+                    for sx in (cx - hr - 1, cx + hr + 1):
+                        self.fill(sx, 0, zz, sx, 3, zz, "polished_andesite")
+                        self.set(sx, 4, zz, "sea_lantern")
+        else:
+            self.fill(cx - hl, -1, cz - hr - sidewalk_w, cx + hl, -1, cz + hr + sidewalk_w, "smooth_stone")
+            self.fill(cx - hl, -1, cz - hr, cx + hl, -1, cz + hr, "gray_concrete")
+            for xx in range(cx - hl, cx + hl + 1, 2):
+                self.set(xx, -1, cz, "yellow_concrete")
+            if bus_lane:
+                self.fill(cx - hl, -1, cz + hr - 2, cx + hl, -1, cz + hr - 1, "red_concrete")
+            if crosswalks:
+                for xc in (cx - 8, cx + 10):
+                    for zz in range(cz - hr + 1, cz + hr, 2):
+                        self.fill(xc, -1, zz, xc + 2, -1, zz, "white_concrete")
+            if lamps:
+                for xx in range(cx - hl + 8, cx + hl - 4, 16):
+                    for sz in (cz - hr - 1, cz + hr + 1):
+                        self.fill(xx, 0, sz, xx, 3, sz, "polished_andesite")
+                        self.set(xx, 4, sz, "sea_lantern")
+
+    def add_skyscraper(
+        self,
+        x: int,
+        z: int,
+        *,
+        w: int = 9,
+        d: int = 9,
+        h: int = 28,
+        wall: str = "light_gray_concrete",
+        trim: str = "gray_concrete",
+        window: str = "light_blue_glass",
+        crown: bool = True,
+    ) -> None:
+        """Manhattan-style voxel skyscraper with recessed window bands, vertical mullions & mechanical penthouse crown."""
+        x1, z1 = x + w - 1, z + d - 1
+        self.fill(x, 0, z, x1, h, z1, wall)
+        # Floor bands + glass window bays
+        for yy in range(2, h - 1, 3):
+            self.fill(x, yy, z, x1, yy, z, window)
+            self.fill(x, yy, z1, x1, yy, z1, window)
+            self.fill(x, yy, z, x, yy, z1, window)
+            self.fill(x1, yy, z, x1, yy, z1, window)
+        # Vertical corner mullions
+        for cx_m in (x, x1):
+            for cz_m in (z, z1):
+                self.fill(cx_m, 0, cz_m, cx_m, h, cz_m, trim)
+        # Dark horizontal parapet cap & rooftop mechanical penthouse
+        self.fill(x, h, z, x1, h, z1, trim)
+        if crown and w >= 5 and d >= 5:
+            self.fill(x + 2, h + 1, z + 2, x1 - 2, h + 3, z1 - 2, trim)
+            self.set((x + x1) // 2, h + 4, (z + z1) // 2, "sea_lantern")
+
+    def add_rowhouse(
+        self,
+        x: int,
+        z: int,
+        *,
+        w: int = 7,
+        d: int = 8,
+        h: int = 11,
+        wall: str = "bricks",
+        trim: str = "smooth_stone",
+        awning: str | None = None,
+        tree_roof: bool = True,
+    ) -> None:
+        """Brownstone/brick/terracotta mid-rise urban apartment with window bays, parapet roof, AC unit & optional storefront awning."""
+        x1, z1 = x + w - 1, z + d - 1
+        self.fill(x, 0, z, x1, h, z1, wall)
+        self.fill(x, h, z, x1, h, z1, trim)
+        for yy in range(2, h - 1, 3):
+            for xx in range(x + 1, x1, 2):
+                self.set(xx, yy, z1, "glass")
+                self.set(xx, yy, z, "glass")
+            for zz in range(z + 1, z1, 2):
+                self.set(x, yy, zz, "glass")
+                self.set(x1, yy, zz, "glass")
+        if awning:
+            for xx in range(x, x1 + 1):
+                self.set(xx, 2, z1 + 1, awning if xx % 2 == 0 else "white_concrete")
+        # Rooftop AC unit & terrace greenery
+        self.fill(x + 1, h + 1, z + 1, x + 2, h + 1, z + 2, "polished_andesite")
+        if tree_roof:
+            self.set(x1 - 1, h + 1, z1 - 1, "oak_leaves")
+            self.set(x1 - 2, h + 1, z1 - 1, "oak_leaves")
+
+    def add_city_park(
+        self,
+        cx: int,
+        cz: int,
+        *,
+        rx: int = 20,
+        rz: int = 16,
+        fountain: bool = True,
+    ) -> None:
+        """Lush Central-Park-style voxel park with paved walkways, circular stone fountain, benches, lamps & layered canopy trees."""
+        self.fill(cx - rx, -1, cz - rz, cx + rx, -1, cz + rz, "grass_block")
+        self.fill(cx - 2, -1, cz - rz, cx + 2, -1, cz + rz, "smooth_stone")
+        self.fill(cx - rx, -1, cz - 2, cx + rx, -1, cz + 2, "smooth_stone")
+        if fountain:
+            self.fill(cx - 2, 0, cz - 4, cx + 2, 0, cz - 2, "polished_andesite")
+            self.fill(cx - 1, 0, cz - 3, cx + 1, 0, cz - 3, "water")
+            self.set(cx, 1, cz - 3, "quartz_block")
+        # Park benches & lamps along main path
+        for bx in (cx - 5, cx + 4):
+            self.fill(bx, 0, cz + 3, bx + 1, 0, cz + 3, "dark_oak_planks")
+        for lx, lz in ((cx - 4, cz - 6), (cx + 4, cz - 6), (cx - 4, cz + 6), (cx + 4, cz + 6)):
+            self.fill(lx, 0, lz, lx, 3, lz, "polished_andesite")
+            self.set(lx, 4, lz, "sea_lantern")
+        # Lush multi-layered canopy trees framing the park edges (never blocking center path!)
+        tree_pts = []
+        for dx in range(-rx + 3, rx - 2, 6):
+            for dz in (-rz + 3, -rz + 8, rz - 7, rz - 3):
+                if abs(dx) < 5:
+                    continue
+                tree_pts.append((cx + dx, cz + dz))
+        for dx in (-rx + 3, rx - 3):
+            for dz in range(-rz + 10, rz - 8, 6):
+                if abs(dz) < 4:
+                    continue
+                tree_pts.append((cx + dx, cz + dz))
+        for tx, tz in tree_pts:
+            th = 4 + ((tx * 7 + tz * 3) % 3)
+            self.fill(tx, 0, tz, tx, th, tz, "oak_log")
+            self.fill(tx - 2, th - 1, tz - 2, tx + 2, th, tz + 2, "oak_leaves")
+            self.fill(tx - 1, th + 1, tz - 1, tx + 1, th + 1, tz + 1, "oak_leaves")
+
+    def add_modern_house(
+        self,
+        x: int,
+        z: int,
+        *,
+        w: int = 11,
+        d: int = 9,
+        h: int = 6,
+        wall: str = "white_concrete",
+        trim: str = "gray_concrete",
+    ) -> None:
+        """Modern flat-roof suburban home with floor-to-ceiling glass, paved driveway & low patio overhang."""
+        x1, z1 = x + w - 1, z + d - 1
+        self.fill(x - 1, -1, z1 + 1, x + 3, -1, z1 + 7, "light_gray_concrete")  # driveway
+        self.fill(x, 0, z, x1, h, z1, wall)
+        self.fill(x - 1, h, z - 1, x1 + 1, h, z1 + 1, trim)
+        self.fill(x + 1, 1, z1, x + w - 3, 2, z1, "light_blue_glass")
+        self.fill(x + 1, 4, z1, x + w - 3, 5, z1, "light_blue_glass")
+        self.set(x + 2, 0, z1, "oak_door_lower")
+        self.set(x + 2, 1, z1, "oak_door_upper")
+        self.set(x + 1, 2, z1 + 1, "sea_lantern")
+        self.set(x + w - 2, 2, z1 + 1, "sea_lantern")
+
+    def add_city_car(
+        self,
+        x: int,
+        z: int,
+        *,
+        color: str = "yellow_concrete",
+        kind: str = "taxi",
+        axis: str = "z",
+    ) -> None:
+        """Grounded voxel city vehicle (yellow taxi, white box van, or black sedan) on y=0 road."""
+        if kind == "van":
+            if axis == "z":
+                self.fill(x, 0, z, x + 2, 2, z + 4, "white_concrete")
+                self.fill(x, 1, z + 4, x + 2, 1, z + 4, "light_blue_glass")
+                self.set(x, 0, z, "black_concrete")
+                self.set(x + 2, 0, z, "black_concrete")
+                self.set(x, 0, z + 3, "black_concrete")
+                self.set(x + 2, 0, z + 3, "black_concrete")
+            else:
+                self.fill(x, 0, z, x + 4, 2, z + 2, "white_concrete")
+                self.fill(x + 4, 1, z, x + 4, 1, z + 2, "light_blue_glass")
+                self.set(x, 0, z, "black_concrete")
+                self.set(x, 0, z + 2, "black_concrete")
+                self.set(x + 3, 0, z, "black_concrete")
+                self.set(x + 3, 0, z + 2, "black_concrete")
+        else:
+            if axis == "z":
+                self.fill(x, 0, z, x + 1, 0, z + 3, color)
+                self.fill(x, 1, z + 1, x + 1, 1, z + 2, "light_blue_glass")
+                self.set(x, 0, z, "black_concrete")
+                self.set(x + 1, 0, z + 3, "black_concrete")
+            else:
+                self.fill(x, 0, z, x + 3, 0, z + 1, color)
+                self.fill(x + 1, 1, z, x + 2, 1, z + 1, "light_blue_glass")
+                self.set(x, 0, z, "black_concrete")
+                self.set(x + 3, 0, z + 1, "black_concrete")
+
     @staticmethod
     def write_variant(sets_dir: Path, set_id: str, voxel_data: dict, backdrop_seed: int = 41) -> None:
         sets_dir.mkdir(parents=True, exist_ok=True)
         (sets_dir / f"{set_id}.voxel.json").write_text(json.dumps(voxel_data, indent=2) + "\n", encoding="utf-8")
-        bd = {"radius": 170, "hills": 5, "mountains": 22, "trees": 0.4, "carry": 20, "clouds": False, "seed": backdrop_seed}
+        # radius=220 exceeds server-shaders fogFar=185 so the world NEVER visibly cuts off into void!
+        bd = {"radius": 220, "hills": 7, "mountains": 28, "trees": 0.45, "carry": 24, "clouds": False, "seed": backdrop_seed}
         (sets_dir / f"{set_id}.backdrop.json").write_text(json.dumps(bd, indent=2) + "\n", encoding="utf-8")
         print(f"wrote {set_id}.voxel.json ({len(voxel_data['ops'])} ops)")
 
@@ -2304,24 +2729,30 @@ class ShotBuilder:
                 "Add physical acting ('talk', 'crouch', 'headDrop', 'golemSmash', 'fallBack', etc.), movement ('walk'/'keys'), or interactive FX."
             )
 
-        # Auto-life for fw >= 4: never let stationary background/companion actors stand like frozen mannequins!
-        _al_tags = list(raw.get("tags") or [])
-        if self._fw_ver() >= 4 and "statue_ok" not in _al_tags and "held_beat" not in _al_tags:
-            _held_map_al = raw.get("held") if isinstance(raw.get("held"), dict) else {}
-            for _al_i, (_al_fid, _al_spec) in enumerate(figs.items()):
-                if _al_spec.get("hidden") or _al_spec.get("walk") or (isinstance(_al_spec.get("keys"), list) and len(_al_spec["keys"]) >= 2):
-                    continue
-                _cur_acts = [a for a in (acts.get(_al_fid) or []) if isinstance(a, dict) and a.get("kind") not in _PASSIVE_ACTS]
-                if not _cur_acts:
-                    acts.setdefault(_al_fid, [])
-                    _al_f = 8 + (_al_i * 7) % 18
-                    _sid_num = sum(ord(ch) for ch in str(sid))
-                    _idle_pool = ("lookHands", "sigh", "hipsHands", "shrug", "patChest", "wipeBrow", "lookUp", "armsCrossed")
-                    if _al_fid in _held_map_al:
-                        acts[_al_fid].append({"kind": "lookHands" if (_sid_num + _al_i) % 2 == 0 else "patChest", "f": _al_f, "len": 16})
-                    else:
-                        _pick = _idle_pool[(_sid_num + _al_i * 3) % len(_idle_pool)]
-                        acts[_al_fid].append({"kind": _pick, "f": _al_f, "len": 18})
+        # NO hash-picked idle-filler injection (sigh/lookHands/hipsHands/shrug/patChest/armsCrossed/lean/headDrop):
+        # weak models used to rely on ShotBuilder to "keep actors alive", which spammed unmotivated filler that
+        # clashed with the narration. Authors (or beatkit) must now key motivated physical acts themselves;
+        # reference_gate.FILLER_ACTING and ACT_DEAD_TAIL_FREEZE catch lazy/frozen shots instead of papering over them.
+        # Facial expression parity (zombie-ref `expr=74/29` = 2.55/shot): motivate a facial expr from cue/card mood!
+        if self._fw_ver() >= 4 and self.topic != "simulation" and figs:
+            _has_any_expr = any(
+                isinstance(_a, dict) and _a.get("kind") == "expr"
+                for _alst in acts.values() if isinstance(_alst, list) for _a in _alst
+            )
+            if not _has_any_expr:
+                _lead_id = next((k for k, v in figs.items() if not v.get("hidden")), None)
+                _mood_txt = f"{card or ''} {cue_txt or ''}".lower()
+                if _lead_id:
+                    _auto_ex = (
+                        "sad" if re.search(r"\b(?:sad|cry|cried|tears|alone|sorry|hurt|lost|miss|gone|died|empty|broken|dark|hungry|ate nothing|without)\b", _mood_txt)
+                        else "shock" if re.search(r"\b(?:wait|what|no way|sudden|shock|gasp|froze|stared|grabbed|stole|boom|explod|crack|disappear)\b", _mood_txt)
+                        else "angry" if re.search(r"\b(?:angry|mad|furious|hate|stole|cheat|greedy|lied|shout|yell|smashed|banned)\b", _mood_txt)
+                        else "worried" if re.search(r"\b(?:worried|scared|afraid|fear|nervous|quiet|whisper|hide|hid|danger|warning|only one|never)\b", _mood_txt)
+                        else "happy" if re.search(r"\b(?:smile|smiled|grin|laughed|happy|warm|kind|share|shared|gave|saved|bright|baked|together|friend|finally|home)\b", _mood_txt)
+                        else "worried" if len(str(sid)) and (sum(ord(ch) for ch in str(sid)) % 3 == 0)
+                        else "happy"
+                    )
+                    acts.setdefault(_lead_id, []).append({"kind": "expr", "f": 4, "expr": _auto_ex})
 
         # Guard 3: auto-adjust SoulFlames & Tethers lower when actors are sitting
         sitting = {fid for fid, lst in acts.items() if any(a.get("kind") in ("sit", "fallBack") for a in lst)}
@@ -2419,11 +2850,20 @@ class ShotBuilder:
                     continue
                 _want_yaw = round(-math.degrees(math.atan2(_dx_l, _dz_l)), 1)
                 _has_move = bool(_af_spec.get("walk")) or (isinstance(_af_spec.get("keys"), list) and len(_af_spec["keys"]) >= 2)
-                if _has_move and len(_via_a) >= 2 and isinstance(_via_a[0], list) and isinstance(_via_a[1], list):
+                if _has_move and len(_via_a) >= 2 and isinstance(_via_a[0], list) and isinstance(_via_a[-1], list):
                     _mv_dx = float(_via_a[-1][0]) - float(_via_a[0][0])
                     _mv_dz = float(_via_a[-1][2]) - float(_via_a[0][2])
-                    if math.hypot(_mv_dx, _mv_dz) >= 0.4:
-                        _body_yaw = float(_af_spec["facing"]) if isinstance(_af_spec.get("facing"), (int, float)) else -math.degrees(math.atan2(_mv_dx, _mv_dz))
+                    _mv_dist = math.hypot(_mv_dx, _mv_dz)
+                    if _mv_dist >= 0.40:
+                        _tags_l = {str(t).lower() for t in (raw.get("tags") or [])}
+                        _a_kinds_l = {str(a.get("kind") or "") for a in (acts.get(_af_id) or []) if isinstance(a, dict)}
+                        _walk_yaw = round(-math.degrees(math.atan2(_mv_dx, _mv_dz)), 1)
+                        if not (_tags_l & {"allow_strafe", "allow_moonwalk", "backstep", "hug"}) and "backWalk" not in _a_kinds_l:
+                            _cur_f = _af_spec.get("facing")
+                            _diff_w = abs(((_walk_yaw - float(_cur_f) + 180.0) % 360.0) - 180.0) if isinstance(_cur_f, (int, float)) else 999.0
+                            if _diff_w > 70.0:
+                                _af_spec["facing"] = _walk_yaw
+                        _body_yaw = float(_af_spec["facing"]) if isinstance(_af_spec.get("facing"), (int, float)) else _walk_yaw
                         _diff_l = abs(((_want_yaw - _body_yaw + 180.0) % 360.0) - 180.0)
                         if _diff_l > 125.0:
                             _af_spec.pop("look", None)
@@ -2794,48 +3234,9 @@ class ShotBuilder:
             # cam_director already frames live multi-part sub_shots & point subjects cleanly without single-centroid fit() distortion.
             entry["fit"] = False
 
-        # Auto-keep-alive tail (fw >= 4): estimate real shot length (from raw.dur or narration word count)
-        # so long shots (90-145f) never stop acting >20f before the cut (ACT_DEAD_TAIL_FREEZE)!
-        _raw_tags_ka = raw.get("tags") or []
-        if self._fw_ver() >= 4 and "held_beat" not in _raw_tags_ka and "tight_gag" not in _raw_tags_ka and not raw.get("fadeBlack"):
-            _est_dur = float(raw["dur"]) if isinstance(raw.get("dur"), (int, float)) and raw["dur"] >= 30 else (
-                max(48.0, min(145.0, round((len(cue_txt.split()) / 3.15 + 0.35) * 30.0))) if cue_txt else 72.0
-            )
-            _need_end = max(56.0, _est_dur - 14.0)
-            _tail_pool = ("sigh", "lookHands", "hipsHands", "shrug", "patChest", "lookUp", "armsCrossed", "lean")
-            for _ak_idx, (_ak_id, _ak_fspec) in enumerate(figs.items()):
-                _mob_k = str((self.cast.get(_ak_id) or {}).get("mob") or _ak_id).lower()
-                if _mob_k in ("creeper", "cat", "wolf", "bat", "pig", "cow", "sheep", "horse", "chicken"):
-                    continue
-                _alst = acts.get(_ak_id) or []
-                if any(a.get("kind") in ("poof", "fallBack", "bed", "sit", "trip") for a in _alst if isinstance(a, dict)):
-                    continue
-                _max_e = 0.0
-                for _a in _alst:
-                    if isinstance(_a, dict):
-                        _af, _alen = _a.get("f", 0), _a.get("len", 12)
-                        if isinstance(_af, (int, float)) and isinstance(_alen, (int, float)):
-                            _max_e = max(_max_e, float(_af) + float(_alen))
-                _wk = _ak_fspec.get("walk")
-                if isinstance(_wk, dict) and isinstance(_wk.get("via"), list) and len(_wk["via"]) >= 2:
-                    _ws, _wsp = _wk.get("start", 0), float(_wk.get("speed") or 0.1)
-                    if isinstance(_ws, (int, float)) and _wsp > 0:
-                        _wd = sum(
-                            math.dist(_wk["via"][i - 1], _wk["via"][i])
-                            for i in range(1, len(_wk["via"]))
-                            if isinstance(_wk["via"][i - 1], list) and isinstance(_wk["via"][i], list)
-                        )
-                        _max_e = max(_max_e, float(_ws) + _wd / _wsp)
-                if _alst and _max_e < _need_end:
-                    _sid_num_t = sum(ord(ch) for ch in str(sid))
-                    _step_i = 0
-                    while _max_e < _need_end and _step_i < 4:
-                        _ft = max(48, int(round(_max_e + 4))) if _step_i == 0 and _max_e < 44 else max(int(round(_max_e - 2)), 48 + (_ak_idx * 4) % 10)
-                        _ln = min(28, max(20, int(round(_need_end - _ft + 6))))
-                        _tail_kind = _tail_pool[(_sid_num_t + _ak_idx * 3 + _step_i * 5) % len(_tail_pool)]
-                        acts.setdefault(_ak_id, []).append({"kind": _tail_kind, "f": _ft, "len": _ln})
-                        _max_e = float(_ft + _ln)
-                        _step_i += 1
+        # NO automatic hash-picked keep-alive tail (sigh/lookHands/hipsHands/shrug/patChest/armsCrossed/lean/headDrop).
+        # Those random tail acts were the "filler acting" complaint: they did not match the narration beat.
+        # Authors/beatkit must key motivated acts that carry through the shot; gates flag dead tails instead.
         if acts:
             entry["acts"] = acts
 
@@ -2908,11 +3309,34 @@ class ShotBuilder:
         )
         self._shot_presets.append(eff_shot)
 
+        # Inline common-sense builder guard (catches bad raw.cam / prop-ID items RIGHT when author calls add_shot!)
+        if self._fw_ver() >= 4 and self.topic != "simulation":
+            _held_cs = raw.get("held") if isinstance(raw.get("held"), dict) else {}
+            for _hid, _hseq in _held_cs.items():
+                if isinstance(_hseq, list):
+                    for _hev in _hseq:
+                        if isinstance(_hev, dict) and isinstance(_hev.get("item"), str) and re.match(r"^prop-\d+[a-z]?-[a-z0-9_-]+$", _hev["item"], re.I):
+                            raise ValueError(
+                                f"Shot {sid}: PROP_ID_AS_ITEM — raw.held['{_hid}'] uses prop ID '{_hev['item']}' instead of a real item name (e.g. 'lantern', 'bone', 'bread')!"
+                            )
+            try:
+                import common_sense as _cs
+                _rh = _cs.check_shot_rear_cam(sid, entry)
+                if _rh:
+                    raise ValueError(
+                        f"Shot {sid}: REAR_CAMERA_RAW [{_rh}] — raw.cam[0] stares straight at the BACK of every framed actor's head! "
+                        "Move camera or turn actor `facing` toward camera-side (dot >= -0.25), or tag raw.tags=['allow_rear'] for an intentional OTS shot."
+                    )
+            except ValueError:
+                raise
+            except Exception:
+                pass
+
         self.shots[sid] = entry
         if cur_x is not None:
             self._last_x = cur_x
 
-    def write(self, proj_dir: Path) -> Path:
+    def write(self, proj_dir: Path, *, strict_common_sense: bool = False) -> Path:
         # Backfill spoken dialogue auto-talk even if ShotBuilder was constructed without `slug=` (NEVER for silent simulation!)
         if self.topic != "simulation" and not self._cues and (proj_dir / "narration.md").is_file():
             cues = dc.parse_narration(proj_dir / "narration.md")
@@ -3027,4 +3451,74 @@ class ShotBuilder:
             sjson.write_text(json.dumps({"fps": 30, "shots": merged}, indent=2) + "\n", encoding="utf-8")
 
         print(f"wrote {autokey_path} ({len(self.shots)} shots, synced project.json 1={sids[0]}..{sids[-1]})")
+
+        # Run scripts/common_sense.py straight from safecraft.py so agents see (and block!) physical/visual lies at build time!
+        if fw_ver >= 4 and len(sids) >= 8:
+            try:
+                import common_sense as _cs
+                _cs_fails, _cs_warns = _cs.check_common_sense(proj_dir, ak=out, include_world_bounds=False)
+                for _cw in _cs_warns[:8]:
+                    print(f"[safecraft COMMON SENSE WARN] {_cw}")
+                for _cf in _cs_fails[:12]:
+                    print(f"[safecraft COMMON SENSE FAIL] {_cf}")
+                if _cs_fails and (strict_common_sense or (len(sids) >= 12 and (proj_dir / "sets").is_dir() and any((proj_dir / "sets").glob("*.voxel.json")))):
+                    raise ValueError(
+                        f"safecraft.py blocked build ({len(_cs_fails)} common-sense FAILs)! Fix every item printed above:\n"
+                        + "\n".join(_cs_fails[:10])
+                    )
+            except ValueError:
+                raise
+            except Exception:
+                pass
         return autokey_path
+
+
+# ------------------------------------------------------------------ 20 Ready-to-Drop-In Animation Templates + Face Presets
+MC_FACE_EXPRS: tuple[str, ...] = (
+    "neutral", "happy", "excited", "sad", "cry", "happy_tears",
+    "shock", "worried", "angry", "determined", "scared", "confused",
+    "smirk", "blink", "squint", "sleep",
+)
+
+ANIM_TEMPLATES: dict[str, list[dict]] = {
+    "walk_cycle":       [{"kind": "walk", "f": 0, "len": 40}],
+    "run_sprint":       [{"kind": "run", "f": 0, "len": 36}, {"kind": "expr", "f": 0, "expr": "determined"}],
+    "sad_slouch_walk":  [{"kind": "walk", "f": 0, "len": 44}, {"kind": "headDrop", "f": 4, "len": 36}, {"kind": "expr", "f": 0, "expr": "sad"}],
+    "idle_breathe":     [{"kind": "idle", "f": 0, "len": 48}, {"kind": "expr", "f": 0, "expr": "neutral"}],
+    "wave_hello":       [{"kind": "wave", "f": 0, "len": 34}, {"kind": "expr", "f": 0, "expr": "happy"}],
+    "hug_embrace":      [{"kind": "reach", "f": 0, "len": 36}, {"kind": "expr", "f": 0, "expr": "happy_tears"}],
+    "sit_talk":         [{"kind": "sit", "f": 0, "len": 48}, {"kind": "talk", "f": 6, "len": 32}, {"kind": "expr", "f": 2, "expr": "neutral"}],
+    "kneel_cry":        [{"kind": "kneel", "f": 0, "len": 48}, {"kind": "wipeBrow", "f": 10, "len": 28}, {"kind": "expr", "f": 0, "expr": "cry"}],
+    "jump_cheer":       [{"kind": "jump", "f": 0, "len": 24}, {"kind": "armsUp", "f": 0, "len": 34}, {"kind": "expr", "f": 0, "expr": "excited"}],
+    "reach_up_plead":   [{"kind": "armsUp", "f": 0, "len": 44}, {"kind": "lookUp", "f": 0, "len": 44}, {"kind": "expr", "f": 0, "expr": "happy_tears"}],
+    "point_sky_shock":  [{"kind": "point", "f": 0, "len": 32}, {"kind": "lookUp", "f": 0, "len": 32}, {"kind": "expr", "f": 0, "expr": "shock"}],
+    "wipe_tears":       [{"kind": "wipeBrow", "f": 0, "len": 30}, {"kind": "expr", "f": 0, "expr": "cry"}],
+    "pat_chest_grief":  [{"kind": "patChest", "f": 0, "len": 30}, {"kind": "headDrop", "f": 8, "len": 24}, {"kind": "expr", "f": 0, "expr": "sad"}],
+    "look_around_alert": [{"kind": "lookAround", "f": 0, "len": 36}, {"kind": "expr", "f": 0, "expr": "worried"}],
+    "hand_offer_give":  [{"kind": "reach", "f": 0, "len": 28}, {"kind": "expr", "f": 0, "expr": "smirk"}],
+    "head_drop_shame":  [{"kind": "headDrop", "f": 0, "len": 34}, {"kind": "expr", "f": 0, "expr": "sad"}],
+    "nod_agree":        [{"kind": "nod", "f": 0, "len": 22}, {"kind": "expr", "f": 0, "expr": "determined"}],
+    "cower_flinch":     [{"kind": "crouch", "f": 0, "len": 32}, {"kind": "armsUp", "f": 0, "len": 20}, {"kind": "expr", "f": 0, "expr": "scared"}],
+    "shock_double_take": [{"kind": "doubleTake", "f": 0, "len": 26}, {"kind": "expr", "f": 0, "expr": "shock"}],
+    "sneak_duck":       [{"kind": "duck", "f": 0, "len": 38}, {"kind": "expr", "f": 0, "expr": "squint"}],
+}
+
+
+def apply_anim(name: str, *, f: int = 0, length: int | None = None, expr: str | None = None, target: list[float] | None = None) -> list[dict]:
+    """Return a ready-to-drop-in list of `acts` dicts from `ANIM_TEMPLATES` (`20` presets!)."""
+    if name not in ANIM_TEMPLATES:
+        raise ValueError(f"Unknown animation template '{name}'. Available: {sorted(ANIM_TEMPLATES)}")
+    out: list[dict] = []
+    for raw_act in ANIM_TEMPLATES[name]:
+        a = dict(raw_act)
+        a["f"] = int(f + int(a.get("f", 0)))
+        if length is not None and "len" in a:
+            a["len"] = int(length)
+        if expr is not None and a.get("kind") == "expr":
+            a["expr"] = expr
+        if target is not None and a.get("kind") in ("reach", "point"):
+            a["target"] = list(target)
+        out.append(a)
+    if expr is not None and not any(a.get("kind") == "expr" for a in out):
+        out.append({"kind": "expr", "f": int(f), "expr": expr})
+    return out

@@ -1,0 +1,76 @@
+{
+  "defaultSet": "space-approach",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "space-approach",
+    "02": "city-park",
+    "03": "city-park",
+    "04": "city-park",
+    "05": "city-avenue",
+    "06": "city-avenue",
+    "07": "city-avenue",
+    "08": "city-avenue",
+    "09": "modern-home",
+    "10": "modern-home",
+    "11": "city-garage",
+    "12": "city-garage",
+    "13": "city-park-dusk",
+    "14": "city-park-dusk",
+    "15": "modern-yard",
+    "16": "modern-yard",
+    "17": "modern-home",
+    "18": "modern-home",
+    "19": "modern-home",
+    "20": "modern-home",
+    "21": "modern-home",
+    "22": "rain-overpass",
+    "23": "rain-overpass",
+    "24": "modern-home",
+    "25": "skyline-roof",
+    "26": "skyline-roof",
+    "27": "skyline-roof",
+    "28": "skyline-roof",
+    "29": "skyline-roof",
+    "30": "skyline-roof",
+    "31": "skyline-descend",
+    "32": "skyline-descend",
+    "33": "skyline-descend",
+    "34": "skyline-descend",
+    "35": "skyline-descend",
+    "36": "city-park-dusk",
+    "37": "city-avenue",
+    "38": "space-gold"
+  },
+  "spots": {
+    "hero": [
+      0.0,
+      0.0,
+      4.2
+    ],
+    "dad": [
+      559.0,
+      3.0,
+      1.4
+    ],
+    "mom-e2": [
+      558.9,
+      13.98,
+      1.4
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

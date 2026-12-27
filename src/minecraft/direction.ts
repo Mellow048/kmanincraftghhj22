@@ -24,7 +24,7 @@ export type HeldKey = { f: number; item: string | null };
 export type DirEvent = { startFrame: number; endFrame: number; action: string; params: Record<string, unknown>; target: { kind: string; id: string }; intensity?: number };
 /** the raid fields (mc-raid Wave A: HUD, bell, arrows, shocks, boundary, imagined look, flows, vex rings, banners) are
  *  documented in types.ts (RaidFxDir) and projects/mc-raid/FX.md */
-export type ShaderMode = "default" | "explainer-clean" | "server-shaders" | "server-shaders-night";
+export type ShaderMode = "default" | "explainer-clean" | "server-shaders" | "server-shaders-night" | "server-shaders-sunset";
 export type ChannelTheme = "in-this-town" | "explainer" | "server-lore" | "story-time" | "simulation";
 export type MemeFaceSpec = { who: string; face: string; f: number; len?: number };
 export type SimToastSpec = { title: string; subtitle?: string; kind?: "advancement" | "goal" | "challenge"; f: number; to?: number; icon?: string };

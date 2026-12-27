@@ -1,0 +1,35 @@
+{
+  "slug": "the-day-two-earths-collided",
+  "topic": "in-this-town",
+  "frameworkVersion": 4,
+  "stage": "public/mc-preview/the-day-two-earths-collided",
+  "voice": "audio/vo.wav",
+  "comp": "TheDayTwoEarthsCollided",
+  "comp60": "TheDayTwoEarthsCollided-60",
+  "sections": {
+    "1": [
+      "01",
+      "38"
+    ]
+  },
+  "skins": {
+    "hero": "wide/itt_red",
+    "colead": "wide/itt_girl"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "server-shaders",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.6,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat",
+      "autoColor": true
+    }
+  }
+}

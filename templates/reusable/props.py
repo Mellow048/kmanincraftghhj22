@@ -463,3 +463,63 @@ def visible_swing(at, *, rope_h: float = 2.8, facing: float = 0.0, f0: int = 0, 
         _box(sz(0.07, rope_h, 0.07), color="#c8a870", off=of(0.72, 0.12, 0.0)),
     ]
     return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["swing", "rope_swing"])
+
+
+def visible_chair(
+    at,
+    *,
+    facing: float = 0.0,
+    f0: int = 0,
+    scale: float = 1.0,
+    mat: str = "oak",
+) -> dict:
+    """Visible 3D wooden chair: 4 legs, flat seat slab, tall slatted backrest (tags: chair, chairprop).
+    Use this whenever narration says 'chair' — never a bare slab/stairs block."""
+    s = float(scale)
+    tex = "block/oak_planks" if str(mat).lower().startswith("oak") else "block/spruce_planks"
+    sz = lambda w, h, d: [round(w * s, 3), round(h * s, 3), round(d * s, 3)]
+    of = lambda x, y, z: [round(x * s, 3), round(y * s, 3), round(z * s, 3)]
+    boxes = [
+        # seat slab
+        _box(sz(0.62, 0.09, 0.62), tex, off=of(0.0, 0.52, 0.0)),
+        # four legs
+        _box(sz(0.09, 0.52, 0.09), tex, off=of(-0.25, 0.0, -0.25)),
+        _box(sz(0.09, 0.52, 0.09), tex, off=of(0.25, 0.0, -0.25)),
+        _box(sz(0.09, 0.52, 0.09), tex, off=of(-0.25, 0.0, 0.25)),
+        _box(sz(0.09, 0.52, 0.09), tex, off=of(0.25, 0.0, 0.25)),
+        # backrest posts + top rail + slats
+        _box(sz(0.09, 0.62, 0.09), tex, off=of(-0.25, 0.61, -0.27)),
+        _box(sz(0.09, 0.62, 0.09), tex, off=of(0.25, 0.61, -0.27)),
+        _box(sz(0.62, 0.12, 0.09), tex, off=of(0.0, 1.10, -0.27)),
+        _box(sz(0.48, 0.08, 0.06), tex, off=of(0.0, 0.84, -0.27)),
+        _box(sz(0.44, 0.08, 0.06), tex, off=of(0.0, 0.66, -0.27)),
+    ]
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["chair", "chairprop"])
+
+
+def visible_table(
+    at,
+    *,
+    facing: float = 0.0,
+    f0: int = 0,
+    scale: float = 1.0,
+    mat: str = "oak",
+    length: float = 1.7,
+    width: float = 0.92,
+) -> dict:
+    """Visible 3D wooden dining table: thick top slab + apron + 4 legs (tags: table, tableprop).
+    Use whenever narration says 'table' — never a bare slab placed on the floor."""
+    s = float(scale)
+    tex = "block/oak_planks" if str(mat).lower().startswith("oak") else "block/spruce_planks"
+    sz = lambda w, h, d: [round(w * s, 3), round(h * s, 3), round(d * s, 3)]
+    of = lambda x, y, z: [round(x * s, 3), round(y * s, 3), round(z * s, 3)]
+    hx, hz = length * 0.5 - 0.08, width * 0.5 - 0.08
+    boxes = [
+        _box(sz(length, 0.12, width), tex, off=of(0.0, 0.72, 0.0)),
+        _box(sz(length - 0.16, 0.10, width - 0.16), tex, off=of(0.0, 0.63, 0.0)),
+        _box(sz(0.10, 0.62, 0.10), tex, off=of(-hx, 0.0, -hz)),
+        _box(sz(0.10, 0.62, 0.10), tex, off=of(hx, 0.0, -hz)),
+        _box(sz(0.10, 0.62, 0.10), tex, off=of(-hx, 0.0, hz)),
+        _box(sz(0.10, 0.62, 0.10), tex, off=of(hx, 0.0, hz)),
+    ]
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["table", "tableprop"])

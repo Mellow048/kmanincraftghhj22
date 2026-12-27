@@ -1,0 +1,9 @@
+{
+  "mode": "void",
+  "clouds": false,
+  "voidColors": [
+    "#120c1a",
+    "#030308"
+  ],
+  "seed": 11
+}

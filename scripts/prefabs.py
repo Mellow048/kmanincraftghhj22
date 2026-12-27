@@ -34,6 +34,7 @@ from reusable import (  # noqa: E402, F401
     build_storytime_bedroom,
     build_town_porch_and_doors,
     cast_preset,
+    character,
     chest_open_jump,
     creeper_flee_cat,
     crowd_gasp_and_scatter,
@@ -75,6 +76,8 @@ from reusable import (  # noqa: E402, F401
     visible_map,
     visible_paintbrush,
     visible_plate,
+    visible_chair,
+    visible_table,
     visible_swing,
 )
 from reusable import __all__ as _reusable_all  # noqa: E402, F401
@@ -104,14 +107,17 @@ from safecraft import (  # noqa: E402, F401
     sub_shot,
     wear_accessory,
 )
-from safecraft import MEME_FACES, meme_face, sim_sidebar, sim_toast
+from safecraft import ANIM_TEMPLATES, MC_FACE_EXPRS, MEME_FACES, apply_anim, meme_face, sim_sidebar, sim_toast
 
 __all__ = [
     *_reusable_all,
     "ACT_ALIASES",
+    "ANIM_TEMPLATES",
+    "MC_FACE_EXPRS",
     "MEME_FACES",
     "NON_DRAWABLE_ITEMS",
     "WEAR_DEFAULT_SLOTS",
+    "apply_anim",
     "blink_squint",
     "chat_bubble",
     "creeper_wade",

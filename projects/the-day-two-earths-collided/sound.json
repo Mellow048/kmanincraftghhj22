@@ -1,0 +1,32 @@
+{
+  "film": "the-day-two-earths-collided",
+  "music": {
+    "track": "assets/music/in_this_town_sad.m4a",
+    "loop": false,
+    "gain": -13,
+    "sections": [
+      { "from": "01", "mood": "curious", "gain": -4 },
+      { "from": "11", "mood": "hope", "gain": -2 },
+      { "from": "17", "mood": "sad", "gain": -1 },
+      { "from": "24", "mood": "sad", "gain": 0 },
+      { "from": "30", "mood": "hope", "gain": 0 },
+      { "from": "38", "mood": "none", "gain": 0 }
+    ]
+  },
+  "beds": [
+    { "from": "22", "to": "23", "bed": "wind", "gain": -22 },
+    { "from": "25", "to": "35", "bed": "wind", "gain": -24 }
+  ],
+  "sfx": [
+    { "shot": "01", "at": 0.15, "sfx": "inception_horn", "gain": -15 },
+    { "shot": "04", "at": 0.25, "sfx": "bass_drop", "gain": -15 },
+    { "shot": "12", "at": 0.4, "sfx": "ding_meme", "gain": -18 },
+    { "shot": "14", "at": 0.4, "sfx": "wink_sparkle", "gain": -16 },
+    { "shot": "16", "at": 0.25, "sfx": "wink_sparkle", "gain": -16 },
+    { "shot": "22", "at": 0.2, "sfx": "bass_drop", "gain": -14 },
+    { "shot": "27", "at": 0.2, "sfx": "inception_horn", "gain": -14 },
+    { "shot": "30", "at": 0.25, "sfx": "wink_sparkle", "gain": -14 },
+    { "shot": "35", "at": 0.4, "sfx": "wink_sparkle", "gain": -14 },
+    { "shot": "38", "at": 0.2, "sfx": "metal_boom", "gain": -10 }
+  ]
+}

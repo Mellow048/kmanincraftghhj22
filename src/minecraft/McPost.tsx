@@ -20,7 +20,7 @@ const GRADE_MC_NIGHT: GradeParams = { ...GRADE_NIGHT, ky: [0.03, 0.14, 0.3, 0.57
 const GRADE_MC_STORM: GradeParams = { ky: [0.025, 0.12, 0.27, 0.52, 0.79, 0.93, 1], sat: [0.55, 0.6, 0.85], tintS: [0.03, -0.012], tintM: [0.018, -0.006], tintH: [0, 0.01], vig: [0.3, 0.4] };
 // Explainer clean bright daylight grade: crisp grass/wood saturation, lifted neutral whites, minimal vignette
 const GRADE_EXPLAINER: GradeParams = { ky: [0.02, 0.14, 0.34, 0.60, 0.84, 0.95, 1], sat: [1.02, 1.16, 1.20], tintS: [0, 0], tintM: [0, 0], tintH: [-0.004, 0.004], vig: [0.04, 0.58] };
-const ATMO_FOG = new THREE.Color("#1b2a4a"), ATMO_STORM = new THREE.Color("#5d6571"), ATMO_SHADER_DAY = new THREE.Color("#cfe6ff"), ATMO_SHADER_NIGHT = new THREE.Color("#182b5c");
+const ATMO_FOG = new THREE.Color("#1b2a4a"), ATMO_STORM = new THREE.Color("#5d6571"), ATMO_SHADER_DAY = new THREE.Color("#cfe6ff"), ATMO_SHADER_NIGHT = new THREE.Color("#182b5c"), ATMO_SHADER_SUNSET = new THREE.Color("#f5bc8b");
 
 // Server Lore BSL/Complementary Shader pass ported from legacy src/engine/shaders.tsx: radial sun shafts + vibrance/filmic shoulder/golden-sapphire split-tone + pro-mist glass bloom.
 const shaftFrag = /* glsl */ `
@@ -356,7 +356,7 @@ export const McPost: React.FC<{ focus: () => THREE.Vector3 | null; cInf?: number
   const { camera, scene } = useThree();
   const on0 = useMemo(toggles, []);
   const tn = useMemo(tune, []);
-  const isServerShader = shader === "server-shaders" || shader === "server-shaders-night";
+  const isServerShader = shader === "server-shaders" || shader === "server-shaders-night" || shader === "server-shaders-sunset";
   const isExplainerClean = shader === "explainer-clean";
   const on = bare ? { lens: false, ao: false, bloom: false, grade: false, grain: false, atmo: false } : on0;
   const fx = useMemo(() => {
@@ -380,16 +380,16 @@ export const McPost: React.FC<{ focus: () => THREE.Vector3 | null; cInf?: number
     if (fx.stormK !== storm || fx.baseGrade !== wantTag) { fx.grade.set(baseGrade, GRADE_MC_STORM, storm); fx.stormK = storm; fx.baseGrade = wantTag; }
     fx.bloom.intensity = isExplainerClean ? 0.28 : isServerShader ? 0.72 : tn.bloomI;
     if (isServerShader) {
-      fx.shafts.sync(camera, sunDir, shader === "server-shaders-night" ? 0.06 : 0.11);
-      fx.finish.uniforms.get("uLift")!.value = shader === "server-shaders-night" ? 0.055 : 0.04;
-      fx.finish.uniforms.get("uWarm")!.value = shader === "server-shaders-night" ? 0.55 : 0.90;
+      fx.shafts.sync(camera, sunDir, shader === "server-shaders-night" ? 0.06 : shader === "server-shaders-sunset" ? 0.14 : 0.11);
+      fx.finish.uniforms.get("uLift")!.value = shader === "server-shaders-night" ? 0.055 : shader === "server-shaders-sunset" ? 0.045 : 0.04;
+      fx.finish.uniforms.get("uWarm")!.value = shader === "server-shaders-night" ? 0.55 : shader === "server-shaders-sunset" ? 1.25 : 0.90;
     }
     const fogK = stormHue > 0 ? Math.min(1, storm * (1 + 0.7 * Math.min(1, stormHue))) : storm;
-    const defaultFog = shader === "server-shaders" ? ATMO_SHADER_DAY : shader === "server-shaders-night" ? ATMO_SHADER_NIGHT : ATMO_FOG;
+    const defaultFog = shader === "server-shaders" ? ATMO_SHADER_DAY : shader === "server-shaders-night" ? ATMO_SHADER_NIGHT : shader === "server-shaders-sunset" ? ATMO_SHADER_SUNSET : ATMO_FOG;
     (fx.atmo.uniforms.get("fogCol")!.value as THREE.Color).copy(defaultFog).lerp(ATMO_STORM, fogK);
     // F1: a far camera keeps the storm grade, but the storm's extra haze thins (stormFar 0 = the old line exactly)
     const stormHaze = 0.03 * storm * (1 - 0.85 * stormFar) * (1 - 0.5 * Math.min(1, stormHue));
-    const baseAtmoD = shader === "server-shaders" ? 0.0025 : shader === "server-shaders-night" ? 0.015 : isExplainerClean ? 0.003 : 0.035;
+    const baseAtmoD = shader === "server-shaders" ? 0.0025 : shader === "server-shaders-sunset" ? 0.0045 : shader === "server-shaders-night" ? 0.015 : isExplainerClean ? 0.003 : 0.035;
     fx.atmo.uniforms.get("density")!.value = baseAtmoD + stormHaze;
     // itw-02 underground / per-shot fog. With no `atmo` and a camera above y -2 every uniform keeps the old value
     const A = atmo || undefined, U = fx.atmo.uniforms, gy = A?.groundY ?? 0;
