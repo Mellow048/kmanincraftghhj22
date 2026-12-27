@@ -342,25 +342,41 @@ def _animated_mirror_city_boxprop(cx: float, y0: float, y1: float, dur: int, *, 
     + FULLY CONNECTED inverted oak table, ceramic plates, and oak chairs (ZERO floating slats, ZERO plastic colors!)."""
     boxes: list[dict] = [
         # Earth-2 underside crust slab capping the entire top frame cleanly
-        _tex_box(46.0, 2.4, 34.0, "block/stone", (0.0, 5.8, -4.0), uv=(23, 2)),
-        _tex_box(30.0, 2.0, 26.0, "block/blue_concrete", (-12.0, 8.2, -5.0), uv=(15, 2)),
-        _tex_box(26.0, 2.0, 24.0, "block/green_wool", (11.0, 8.2, -4.0), uv=(13, 2)),
-        # Flanking upside-down textured Manhattan skyscrapers + warm lit window strips!
-        _tex_box(6.8, 9.0, 6.8, "block/gray_concrete", (-13.5, 0.2, -4.2), uv=(7, 9)),
-        _tex_box(6.0, 0.9, 0.35, "block/yellow_stained_glass", (-13.5, 1.4, -0.7), uv=(6, 1)),
-        _tex_box(6.0, 0.9, 0.35, "block/light_blue_stained_glass", (-13.5, 3.2, -0.7), uv=(6, 1)),
-        _tex_box(6.0, 0.9, 0.35, "block/ochre_froglight_side", (-13.5, 5.0, -0.7), uv=(6, 1)),
-        _tex_box(6.8, 10.2, 6.8, "block/cyan_terracotta", (13.5, -0.4, -4.2), uv=(7, 10)),
-        _tex_box(6.0, 0.9, 0.35, "block/ochre_froglight_side", (13.5, 0.9, -0.7), uv=(6, 1)),
-        _tex_box(6.0, 0.9, 0.35, "block/light_blue_stained_glass", (13.5, 2.8, -0.7), uv=(6, 1)),
-        _tex_box(6.0, 0.9, 0.35, "block/yellow_stained_glass", (13.5, 4.7, -0.7), uv=(6, 1)),
-        # Flanking upside-down brick & brownstone apartments right next to ours!
-        _tex_box(5.2, 5.8, 5.5, "block/bricks", (-8.8, 1.4, -2.5), uv=(5, 6)),
-        _tex_box(1.5, 1.4, 0.35, "block/ochre_froglight_side", (-8.8, 2.6, 0.35), uv=(2, 1)),
-        _tex_box(1.5, 1.4, 0.35, "block/yellow_stained_glass", (-8.8, 4.6, 0.35), uv=(2, 1)),
-        _tex_box(5.2, 6.0, 5.5, "block/brown_terracotta", (8.8, 1.3, -2.5), uv=(5, 6)),
-        _tex_box(1.5, 1.4, 0.35, "block/yellow_stained_glass", (8.8, 2.6, 0.35), uv=(2, 1)),
-        _tex_box(1.5, 1.4, 0.35, "block/ochre_froglight_side", (8.8, 4.6, 0.35), uv=(2, 1)),
+        _tex_box(46.0, 2.4, 48.0, "block/stone", (0.0, 5.8, -12.0), uv=(23, 2)),
+        _tex_box(30.0, 2.0, 28.0, "block/blue_concrete", (-12.0, 8.2, -8.0), uv=(15, 2)),
+        _tex_box(26.0, 2.0, 26.0, "block/green_wool", (11.0, 8.2, -8.0), uv=(13, 2)),
+        # Inverted Earth-2 avenue/street stretching straight back into the sunset sky (z = -6..-34)!
+        _tex_box(5.6, 0.45, 28.0, "block/gray_concrete", (0.0, 0.25, -20.0), uv=(6, 28)),
+        _tex_box(1.9, 0.55, 28.0, "block/smooth_stone", (-3.75, 0.15, -20.0), uv=(2, 28)),
+        _tex_box(1.9, 0.55, 28.0, "block/smooth_stone", (3.75, 0.15, -20.0), uv=(2, 28)),
+        # Flanking upside-down textured skyscrapers framing the inverted avenue INSIDE portrait view!
+        _tex_box(4.4, 7.2, 5.0, "block/gray_concrete", (-6.2, -1.6, -12.0), uv=(4, 7)),
+        _tex_box(3.8, 0.65, 0.35, "block/ochre_froglight_side", (-6.2, -0.8, -9.4), uv=(4, 1)),
+        _tex_box(3.8, 0.65, 0.35, "block/light_blue_stained_glass", (-6.2, 0.8, -9.4), uv=(4, 1)),
+        _tex_box(3.8, 0.65, 0.35, "block/yellow_stained_glass", (-6.2, 2.4, -9.4), uv=(4, 1)),
+        _tex_box(4.6, 8.6, 5.2, "block/cyan_terracotta", (6.2, -2.6, -13.0), uv=(5, 9)),
+        _tex_box(4.0, 0.65, 0.35, "block/yellow_stained_glass", (6.2, -1.6, -10.3), uv=(4, 1)),
+        _tex_box(4.0, 0.65, 0.35, "block/ochre_froglight_side", (6.2, 0.2, -10.3), uv=(4, 1)),
+        _tex_box(4.0, 0.65, 0.35, "block/light_blue_stained_glass", (6.2, 2.0, -10.3), uv=(4, 1)),
+        # Deeper canyon towers (creating real upside-down city skyline depth against the golden sunset!)
+        _tex_box(4.2, 9.2, 4.8, "block/bricks", (-5.4, -3.4, -20.5), uv=(4, 9)),
+        _tex_box(3.4, 0.6, 0.35, "block/ochre_froglight_side", (-5.4, -2.4, -18.0), uv=(3, 1)),
+        _tex_box(3.4, 0.6, 0.35, "block/yellow_stained_glass", (-5.4, -0.5, -18.0), uv=(3, 1)),
+        _tex_box(3.4, 0.6, 0.35, "block/ochre_froglight_side", (-5.4, 1.4, -18.0), uv=(3, 1)),
+        _tex_box(4.2, 7.6, 4.8, "block/brown_terracotta", (5.4, -2.2, -21.5), uv=(4, 8)),
+        _tex_box(3.4, 0.6, 0.35, "block/yellow_stained_glass", (5.4, -1.3, -19.0), uv=(3, 1)),
+        _tex_box(3.4, 0.6, 0.35, "block/light_blue_stained_glass", (5.4, 0.5, -19.0), uv=(3, 1)),
+        _tex_box(3.4, 0.6, 0.35, "block/ochre_froglight_side", (5.4, 2.3, -19.0), uv=(3, 1)),
+        # Distant skyline silhouettes framing the golden sunset corridor
+        _tex_box(3.8, 8.2, 4.4, "block/polished_andesite", (-4.8, -3.8, -29.0), uv=(4, 8)),
+        _tex_box(3.0, 0.55, 0.35, "block/yellow_stained_glass", (-4.8, -2.6, -26.7), uv=(3, 1)),
+        _tex_box(3.0, 0.55, 0.35, "block/ochre_froglight_side", (-4.8, -0.8, -26.7), uv=(3, 1)),
+        _tex_box(3.8, 6.8, 4.4, "block/gray_concrete", (4.8, -2.8, -29.0), uv=(4, 7)),
+        _tex_box(3.0, 0.55, 0.35, "block/ochre_froglight_side", (4.8, -1.8, -26.7), uv=(3, 1)),
+        _tex_box(3.0, 0.55, 0.35, "block/light_blue_stained_glass", (4.8, 0.0, -26.7), uv=(3, 1)),
+        # Outer background towers visible in wider shots (29-35)
+        _tex_box(6.8, 9.0, 6.8, "block/gray_concrete", (-13.5, 0.2, -8.2), uv=(7, 9)),
+        _tex_box(6.8, 10.2, 6.8, "block/cyan_terracotta", (13.5, -0.4, -8.2), uv=(7, 10)),
         # Mirrored terrace slab (`bottom = 0.0` at `deck_y`) + SIDE/BACK parapet rims (NO thick bar across front +z blocking actors!)
         _tex_box(13.2, 0.9, 10.4, "block/smooth_stone", (0.0, 0.0, -0.6), uv=(13, 1)),
         _tex_box(0.45, 0.42, 10.4, "block/gray_concrete", (-6.45, -0.39, -0.6), uv=(10, 1)),
@@ -376,6 +392,19 @@ def _animated_mirror_city_boxprop(cx: float, y0: float, y1: float, dur: int, *, 
         _tex_box(1.6, 2.6, 0.35, "block/dark_oak_planks", (0.0, 0.95, 1.45), uv=(2, 3)),
         _tex_box(0.18, 0.18, 0.42, "block/gold_block", (0.55, 2.1, 1.50)),
     ]
+    # Inverted street lane dashes, crosswalk, streetlamps & leafy voxel trees along the avenue!
+    for sz in (-9.0, -13.0, -17.0, -21.0, -25.0, -29.0):
+        boxes.append(_tex_box(0.28, 0.08, 1.8, "block/yellow_concrete", (0.0, 0.17, sz)))
+    for cx_w in (-2.0, -1.0, 0.0, 1.0, 2.0):
+        boxes.append(_tex_box(0.55, 0.08, 1.6, "block/white_concrete", (cx_w, 0.17, -7.2)))
+    for lz in (-11.0, -19.0, -27.0):
+        for side in (-3.2, 3.2):
+            boxes.append(_tex_box(0.22, 1.8, 0.22, "block/polished_andesite", (side, -1.65, lz)))
+            boxes.append(_tex_box(0.42, 0.42, 0.42, "block/ochre_froglight_side", (side, -2.07, lz)))
+    for tz in (-14.5, -23.5):
+        for side in (-3.9, 3.9):
+            boxes.append(_tex_box(0.46, 1.6, 0.46, "block/dark_oak_planks", (side, -1.45, tz)))
+            boxes.append(_tex_box(1.5, 1.2, 1.5, "block/moss_block", (side, -2.65, tz), uv=(2, 1)))
     # 6 warm glowing apartment windows with crisp dark-oak cross mullions facing `+z`!
     for wx in (-3.6, 0.0, 3.6):
         for wy in (1.9, 4.1):
