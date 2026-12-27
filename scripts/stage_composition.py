@@ -72,7 +72,7 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
 
     # Fast schema & FX preflight BEFORE staging voxels
     pf = ROOT / "scripts" / "preflight.py"
-    if pf.is_file():
+    if pf.is_file() and not no_gate:
         subprocess.run([sys.executable, str(pf), slug, "--pre-stage"], cwd=ROOT, check=True)
 
     # Stage every voxel set in projects/<slug>/sets/*.voxel.json
