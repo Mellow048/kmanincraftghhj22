@@ -4,279 +4,279 @@
     {
       "id": "01",
       "a": 0,
-      "b": 86,
+      "b": 57,
       "trans": "cut",
       "cam": "crane_dive",
       "cues": []
     },
     {
       "id": "02",
-      "a": 87,
-      "b": 182,
+      "a": 58,
+      "b": 127,
       "trans": "cut",
-      "cam": "birds_eye",
+      "cam": "pull_back",
       "cues": []
     },
     {
       "id": "03",
-      "a": 183,
-      "b": 278,
+      "a": 128,
+      "b": 181,
       "trans": "cut",
       "cam": "three_quarter",
       "cues": []
     },
     {
       "id": "04",
-      "a": 279,
-      "b": 384,
+      "a": 182,
+      "b": 251,
       "trans": "cut",
       "cam": "face_closeup",
       "cues": []
     },
     {
       "id": "05",
-      "a": 385,
-      "b": 471,
+      "a": 252,
+      "b": 306,
       "trans": "cut",
       "cam": "wide",
       "cues": []
     },
     {
       "id": "06",
-      "a": 472,
-      "b": 577,
+      "a": 307,
+      "b": 361,
       "trans": "cut",
-      "cam": "medium",
+      "cam": "two_shot",
       "cues": []
     },
     {
       "id": "07",
-      "a": 578,
-      "b": 654,
+      "a": 362,
+      "b": 417,
       "trans": "cut",
       "cam": "face_closeup",
       "cues": []
     },
     {
       "id": "08",
-      "a": 655,
-      "b": 750,
+      "a": 418,
+      "b": 490,
       "trans": "cut",
       "cam": "medium",
       "cues": []
     },
     {
       "id": "09",
-      "a": 751,
-      "b": 846,
+      "a": 491,
+      "b": 550,
       "trans": "cut",
       "cam": "reaction_closeup",
       "cues": []
     },
     {
       "id": "10",
-      "a": 847,
-      "b": 933,
+      "a": 551,
+      "b": 616,
       "trans": "cut",
       "cam": "wide",
       "cues": []
     },
     {
       "id": "11",
-      "a": 934,
-      "b": 1029,
+      "a": 617,
+      "b": 671,
       "trans": "cut",
       "cam": "three_quarter",
       "cues": []
     },
     {
       "id": "12",
-      "a": 1030,
-      "b": 1135,
+      "a": 672,
+      "b": 729,
       "trans": "cut",
       "cam": "medium",
       "cues": []
     },
     {
       "id": "13",
-      "a": 1136,
-      "b": 1231,
+      "a": 730,
+      "b": 805,
       "trans": "cut",
       "cam": "face_closeup",
       "cues": []
     },
     {
       "id": "14",
-      "a": 1232,
-      "b": 1346,
+      "a": 806,
+      "b": 880,
       "trans": "cut",
       "cam": "two_shot",
       "cues": []
     },
     {
       "id": "15",
-      "a": 1347,
-      "b": 1423,
+      "a": 881,
+      "b": 944,
       "trans": "cut",
       "cam": "wide",
       "cues": []
     },
     {
       "id": "16",
-      "a": 1424,
-      "b": 1529,
+      "a": 945,
+      "b": 1022,
       "trans": "cut",
       "cam": "low_angle",
       "cues": []
     },
     {
       "id": "17",
-      "a": 1530,
-      "b": 1625,
+      "a": 1023,
+      "b": 1105,
       "trans": "cut",
       "cam": "wide",
       "cues": []
     },
     {
       "id": "18",
-      "a": 1626,
-      "b": 1721,
+      "a": 1106,
+      "b": 1235,
       "trans": "cut",
       "cam": "quote_punch",
       "cues": []
     },
     {
       "id": "19",
-      "a": 1722,
-      "b": 1817,
+      "a": 1236,
+      "b": 1283,
       "trans": "cut",
       "cam": "face_closeup",
       "cues": []
     },
     {
       "id": "20",
-      "a": 1818,
-      "b": 1923,
+      "a": 1284,
+      "b": 1347,
       "trans": "cut",
       "cam": "wide",
       "cues": []
     },
     {
       "id": "21",
-      "a": 1924,
-      "b": 2019,
+      "a": 1348,
+      "b": 1394,
       "trans": "cut",
-      "cam": "face_closeup",
+      "cam": "reaction_closeup",
       "cues": []
     },
     {
       "id": "22",
-      "a": 2020,
-      "b": 2096,
+      "a": 1395,
+      "b": 1435,
       "trans": "cut",
       "cam": "medium",
       "cues": []
     },
     {
       "id": "23",
-      "a": 2097,
-      "b": 2164,
+      "a": 1436,
+      "b": 1486,
+      "trans": "cut",
+      "cam": "three_quarter",
+      "cues": []
+    },
+    {
+      "id": "24",
+      "a": 1487,
+      "b": 1538,
       "trans": "cut",
       "cam": "quote_punch",
       "cues": []
     },
     {
-      "id": "24",
-      "a": 2165,
-      "b": 2260,
-      "trans": "cut",
-      "cam": "medium",
-      "cues": []
-    },
-    {
       "id": "25",
-      "a": 2261,
-      "b": 2347,
+      "a": 1539,
+      "b": 1608,
       "trans": "cut",
-      "cam": "whip_pan",
+      "cam": "wide",
       "cues": []
     },
     {
       "id": "26",
-      "a": 2348,
-      "b": 2443,
+      "a": 1609,
+      "b": 1659,
       "trans": "cut",
       "cam": "whip_pan",
       "cues": []
     },
     {
       "id": "27",
-      "a": 2444,
-      "b": 2539,
+      "a": 1660,
+      "b": 1730,
       "trans": "cut",
       "cam": "three_quarter",
       "cues": []
     },
     {
       "id": "28",
-      "a": 2540,
-      "b": 2635,
+      "a": 1731,
+      "b": 1799,
       "trans": "cut",
       "cam": "face_closeup",
       "cues": []
     },
     {
       "id": "29",
-      "a": 2636,
-      "b": 2731,
+      "a": 1800,
+      "b": 1882,
       "trans": "cut",
-      "cam": "three_quarter",
+      "cam": "wide",
       "cues": []
     },
     {
       "id": "30",
-      "a": 2732,
-      "b": 2837,
+      "a": 1883,
+      "b": 1939,
       "trans": "cut",
       "cam": "medium",
       "cues": []
     },
     {
       "id": "31",
-      "a": 2838,
-      "b": 2943,
-      "trans": "cut",
-      "cam": "two_shot",
-      "cues": []
-    },
-    {
-      "id": "32",
-      "a": 2944,
-      "b": 3049,
-      "trans": "cut",
-      "cam": "medium",
-      "cues": []
-    },
-    {
-      "id": "33",
-      "a": 3050,
-      "b": 3145,
-      "trans": "cut",
-      "cam": "pull_back",
-      "cues": []
-    },
-    {
-      "id": "34",
-      "a": 3146,
-      "b": 3241,
+      "a": 1940,
+      "b": 2010,
       "trans": "cut",
       "cam": "face_closeup",
       "cues": []
     },
     {
+      "id": "32",
+      "a": 2011,
+      "b": 2097,
+      "trans": "cut",
+      "cam": "two_shot",
+      "cues": []
+    },
+    {
+      "id": "33",
+      "a": 2098,
+      "b": 2175,
+      "trans": "cut",
+      "cam": "three_quarter",
+      "cues": []
+    },
+    {
+      "id": "34",
+      "a": 2176,
+      "b": 2229,
+      "trans": "cut",
+      "cam": "pull_back",
+      "cues": []
+    },
+    {
       "id": "35",
-      "a": 3242,
-      "b": 3337,
+      "a": 2230,
+      "b": 2297,
       "trans": "cut",
       "cam": "face_closeup",
       "cues": []

@@ -1,0 +1,110 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-stray-cats-only-follow-fish",
+  "mix": "projects/in-this-town-stray-cats-only-follow-fish/audio/mix.mp3",
+  "seconds": 76.6,
+  "built_from": {
+    "timing.json": "9bddd152deab16fefedc434320992808265a4312",
+    "sound.json": "347e11fad1a2241150935bc8a1b7cb73ce91d480",
+    "narration.mp3": "e2f7b3809f206c01b1b272d481e103b01e520f05"
+  },
+  "mix_sha1": "8cfc1be271c87757f7bde25142c7242421b512ac",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "13",
+      "mood": "sad",
+      "at": 24.33,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "26",
+      "mood": "town",
+      "at": 53.63,
+      "track": "assets/music/InThisTownMusic.aac"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 2,
+  "measured": {
+    "musicUnderVoiceDb": 17.8,
+    "secondsWithoutMusic": 0.4,
+    "bedsUnderVoiceDb": 26.7,
+    "sfx": 18,
+    "sfxPerMinute": 14.1,
+    "sfxKinds": 11,
+    "longestGapSeconds": 13.8,
+    "longestGapAt": 34.1,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 17.1,
+    "voiceOverRestWorstDb": 7.4,
+    "voiceOverRestWorst": [
+      {
+        "db": 7.4,
+        "t": 19.0,
+        "cue": "10",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 8.8,
+        "t": 18.2,
+        "cue": "09",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 9.7,
+        "t": 69.6,
+        "cue": "32",
+        "sounding": [
+          "drop"
+        ]
+      },
+      {
+        "db": 10.0,
+        "t": 72.7,
+        "cue": "34",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 10.2,
+        "t": 7.0,
+        "cue": "04",
+        "sounding": []
+      },
+      {
+        "db": 10.4,
+        "t": 71.0,
+        "cue": "33",
+        "sounding": []
+      }
+    ],
+    "lufs": -14.7,
+    "truePeakDb": -2.3,
+    "limiterMaxDb": 0.2
+  },
+  "failures": []
+}
