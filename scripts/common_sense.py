@@ -1303,6 +1303,8 @@ def check_common_sense(
     tod_hits: list[str] = []
 
     prev_end_pos: dict[str, list[float]] = {}
+    walk_streak_dist: dict[str, float] = {}
+    walk_prev_shot: set[str] = set()
     prev_hidden_state: dict[str, bool] = {}
     prev_zone_of: dict[str, str] = {}
     prev_shot_travel: dict[str, float] = {}
@@ -1346,6 +1348,7 @@ def check_common_sense(
         cells_here = set_cells_cache.get(sname, {})
 
         # Resolve per-actor positions, travel distances, and visible status
+        _pep_snapshot = dict(prev_end_pos)
         vis_figs = {aid: fv for aid, fv in figs.items() if isinstance(fv, dict) and not fv.get("hidden")}
         actor_p0: dict[str, list[float]] = {}
         actor_p1: dict[str, list[float]] = {}
@@ -1367,6 +1370,14 @@ def check_common_sense(
                     elif _is_v3(vp):
                         wpts.append([float(x) for x in vp[:3]])
                 td = sum(math.hypot(wpts[i][0] - wpts[i - 1][0], wpts[i][2] - wpts[i - 1][2]) for i in range(1, len(wpts))) if len(wpts) >= 2 else 0.0
+                _pp = _pep_snapshot.get(aid)
+                if _pp is not None and wpts and (wpts[0][0] != float(_pp[0]) or wpts[0][2] != float(_pp[2])):
+                    # Chained walk: this shot's via starts where the previous
+                    # shot ended the actor (adjacent-shot splits of one trip).
+                    # Measure the carried leg from the true entry point, not
+                    # just the intra-shot remainder (else 34.4->35.0->35.2
+                    # trips the <0.25m treadmill rule on its tail leg).
+                    td += math.hypot(wpts[0][0] - float(_pp[0]), wpts[0][2] - float(_pp[2]))
                 actor_dist[aid] = td
             elif p0 is not None and p1 is not None:
                 actor_dist[aid] = math.hypot(p1[0] - p0[0], p1[2] - p0[2])
@@ -1374,18 +1385,29 @@ def check_common_sense(
                 actor_dist[aid] = 0.0
 
         # 6.1 WALK_ANIM_IN_PLACE — ban <0.25m walks, snail micro-walks (<0.65m @ <=0.020 b/f), and stuck walk gait on static keys
+        _cur_walkers: set[str] = set()
         if "allow_treadmill" not in tags_low:
             for aid, fv in vis_figs.items():
                 wk = fv.get("walk")
                 if isinstance(wk, dict) and isinstance(wk.get("via"), list) and wk["via"]:
+                    _cur_walkers.add(aid)
                     wpts = []
                     for vp in wk["via"]:
-                        if vp == "prev" and aid in prev_end_pos:
-                            wpts.append([float(x) for x in prev_end_pos[aid][:3]])
+                        if vp == "prev" and aid in _pep_snapshot:
+                            wpts.append([float(x) for x in _pep_snapshot[aid][:3]])
                         elif _is_v3(vp):
                             wpts.append([float(x) for x in vp[:3]])
+                    _pep61 = _pep_snapshot.get(aid)
+                    if _pep61 is not None and wpts and (wpts[0][0] != float(_pep61[0]) or wpts[0][2] != float(_pep61[2])):
+                        wpts.insert(0, [float(_pep61[0]), float(_pep61[1]), float(_pep61[2])])
                     if len(wpts) >= 2:
                         td = actor_dist.get(aid, 0.0)
+                        # Adjacent-shot split of one continuous trip (27->28->29):
+                        # judge the accumulated streak, not this shot's tail leg.
+                        _streak = (walk_streak_dist.get(aid, 0.0) if aid in walk_prev_shot else 0.0) + td
+                        walk_streak_dist[aid] = _streak
+                        if td < 0.25 and _streak >= 0.65:
+                            td = _streak
                         spd = float(wk.get("speed") or 0.0) if isinstance(wk.get("speed"), (int, float)) else 0.0
                         if td < 0.25:
                             walk_in_place_hits.append(f"{sid}:{aid}(dist={td:.2f}m<0.25m)")
@@ -1844,8 +1866,12 @@ def check_common_sense(
             prev_hidden_state[aid] = cur_hid
             prev_zone_of[aid] = zname
             prev_shot_travel[aid] = actor_dist.get(aid, 0.0)
+            if aid not in _cur_walkers:
+                walk_streak_dist[aid] = 0.0
             if aid in actor_p1:
                 prev_end_pos[aid] = list(actor_p1[aid])
+
+        walk_prev_shot = set(_cur_walkers)
 
         # Magically spawned furniture on consecutive shots of the SAME exact base set AND overlapping camera target (<=2.5m)
         furn_here = {
