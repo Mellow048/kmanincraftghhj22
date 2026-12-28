@@ -3682,14 +3682,14 @@
   "22": {
    "set": "field-night",
    "cam": {
-    "shot": "medium",
+    "shot": "high_angle",
     "subject": "hero",
     "headroom": 0.19,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "high_angle",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -3772,16 +3772,16 @@
    },
    "raw": {
     "tags": [
-     "exit:hero@0-18",
-     "exit:pig@0-18"
+     "exit:pig@0-end",
+     "exit:hero@0-18"
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       10.343,
-       0.894,
-       3.097
+       10.073,
+       0.908,
+       6.184
       ],
       "look": [
        12.5,

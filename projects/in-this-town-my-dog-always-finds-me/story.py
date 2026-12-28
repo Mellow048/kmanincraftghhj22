@@ -29,6 +29,7 @@ from beatkit import (  # noqa: E402
     pickup,
     react,
     run,
+    stare,
     talk,
     walk,
 )
@@ -88,7 +89,7 @@ FILM = BeatFilm(
             say="I fed Biscuit one bone behind the bakery. \"There you go, boy.\" He thinks I'm his person now.",
             scene="bakery_interior_day",
             action=pickup("hero", "bone"),
-            actors=["hero", "dog"],
+            actors=["dog", "hero"],
             props=["bone"],
             mood="town",
         ),
@@ -133,7 +134,7 @@ FILM = BeatFilm(
             say="Once I tried to lose him in the market crowd.",
             scene="square_day",
             action=walk("hero", dst="far_right", src="left", to="dog"),
-            actors=["hero", "dog", "farmer", "librarian"],
+            actors=["hero", "dog", "farmer"],
             mood="town",
         ),
         # 09 — The dog is just there, by the bread
@@ -194,7 +195,7 @@ FILM = BeatFilm(
         Beat(
             say="I ran across the square to the well.",
             scene="square_day",
-            action=run("hero", dst="well_front", src="far_left"),
+            action=run("hero", dst="center", src="far_left"),
             actors=["hero"],
             props=["pumpkin"],
             mood="tense",
@@ -245,7 +246,7 @@ FILM = BeatFilm(
         Beat(
             say="Then warm nails clicked beside my shoe.",
             scene="porch_sunset",
-            action=react("hero", "scared", target="dog"),
+            action=stare("hero", "dog", expr="worried"),
             actors=["hero", "dog"],
             mood="tense",
         ),
@@ -263,6 +264,7 @@ FILM = BeatFilm(
         Beat(
             say="So I picked up the prize pumpkin. \"Here goes.\"",
             scene="porch_sunset",
+            shot="closeup",
             action=pickup("hero", "pumpkin", at="pumpkin"),
             actors=["hero", "dad", "dog"],
             props=["pumpkin"],
@@ -288,7 +290,7 @@ FILM = BeatFilm(
         ),
         # 26 — The confession handoff at the porch
         Beat(
-            say="I held the pumpkin out to Dad. \"I broke it. Sorry.\"",
+            say="I held the pumpkin out. \"I broke it. Sorry.\"",
             scene="porch_sunset",
             action=handoff("hero", "dad", "pumpkin", at="pumpkin"),
             actors=["hero", "dad"],
@@ -377,6 +379,7 @@ FILM = BeatFilm(
         Beat(
             say="Now I don't hide from Dad anymore.",
             scene="square_dawn",
+            shot="three_quarter",
             action=walk("hero", dst="center", src="left", to="dog"),
             actors=["hero", "dog"],
             mood="hope",
@@ -385,8 +388,9 @@ FILM = BeatFilm(
         Beat(
             say="Come on, Biscuit. Walk home with me.",
             scene="square_dawn",
+            shot="wide",
             action=walk("hero", dst="right", src="prev", to="dog"),
-            actors=["hero", "dog", "dad", "sister"],
+            actors=["hero", "dog", "sister", "dad"],
             mood="hope",
         ),
     ],
