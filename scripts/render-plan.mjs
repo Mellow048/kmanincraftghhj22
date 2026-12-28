@@ -54,7 +54,23 @@ try {
 } catch (e) { console.error(`render-plan diag failed: ${e}`); }
 
 log(`Bundling to measure ${id}…`);
-const serveUrl = await bundle({ entryPoint: path.join(root, "src", "index.ts"), publicDir: path.join(root, "public") });
+const bundleOut = path.join(root, "node_modules", ".cache", "render-plan-bundle");
+const serveUrl = await bundle({ entryPoint: path.join(root, "src", "index.ts"), publicDir: path.join(root, "public"), outDir: bundleOut });
+// Some staged plan.json files intermittently 404 from the bundle server (golems) even though
+// they exist under public/ — copy each staged short/ dir into the bundle output explicitly.
+try {
+  const mcRoot = path.join(root, "public", "mc-preview");
+  if (fs.existsSync(mcRoot)) {
+    for (const slug of fs.readdirSync(mcRoot, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
+      const srcDir = path.join(mcRoot, slug, "short");
+      if (!fs.existsSync(path.join(srcDir, "plan.json"))) continue;
+      const dstDir = path.join(bundleOut, "public", "mc-preview", slug, "short");
+      fs.mkdirSync(dstDir, { recursive: true });
+      for (const f of fs.readdirSync(srcDir)) fs.copyFileSync(path.join(srcDir, f), path.join(dstDir, f));
+      console.error(`render-plan diag: copied staged short/ for ${slug} into bundle public`);
+    }
+  }
+} catch (e) { console.error(`render-plan diag copy failed: ${e}`); }
 const chromiumOptions = { gl };
 const browser = await openBrowser("chrome", { browserExecutable: chrome, chromiumOptions });
 let composition;

@@ -223,7 +223,9 @@ jobs:
       - name: Stage composition (gated)
         env:
           COMP: ${{ inputs.composition }}
-        run: python3 scripts/stage_composition.py "$COMP" 2>&1 | tee stage.log
+        run: |
+          set -o pipefail
+          python3 scripts/stage_composition.py "$COMP" 2>&1 | tee stage.log
 
       - name: Annotate stage failure
         if: failure()
@@ -237,6 +239,7 @@ jobs:
           SLUG: ${{ inputs.slug }}
           COMP: ${{ inputs.composition }}
         run: |
+          set -o pipefail
           python3 scripts/test_direction.py 2>&1 | tee verify.log
           python3 scripts/preflight.py "$SLUG" 2>&1 | tee -a verify.log
           python3 scripts/reference_gate.py "$SLUG" 2>&1 | tee -a verify.log
@@ -262,6 +265,7 @@ jobs:
           AUDIT_ONLY: ${{ inputs.audit_only }}
           SLUG: ${{ inputs.slug }}
         run: |
+          set -o pipefail
           if [ "${{ steps.smoke_cache.outputs.cache-hit }}" = "true" ]; then
             echo "Reusing cached smoke audit for identical visual inputs."
             find "out/smoke/$SLUG" -type f -exec touch {} +
@@ -356,6 +360,7 @@ jobs:
           COMP: ${{ inputs.composition }}
           SLUG: ${{ inputs.slug }}
         run: |
+          set -o pipefail
           # Self-heal: golems' staged plan.json vanished before split on some runs
           # (commit-step rebase is the prime suspect) -> metadata 404 -> empty matrix.
           ls -la "public/mc-preview/$SLUG/short/" 2>&1 | tee split.log || true
@@ -377,6 +382,7 @@ jobs:
         run: |
           m='${{ steps.plan.outputs.matrix }}'
           echo "::notice title=Split outputs::frames=${{ steps.plan.outputs.frames }} chunks=${{ steps.plan.outputs.chunks }} matrix_len=${#m} head=$(printf '%s' "$m" | cut -c1-100 | sed 's/%/%25/g')"
+          head -n 8 split.log | sed 's/\x1b\[[0-9;]*m//g; s/%/%25/g' | while IFS= read -r line; do echo "::notice title=Split log head::$line"; done
           tail -n 3 split.log | sed 's/\x1b\[[0-9;]*m//g; s/%/%25/g' | while IFS= read -r line; do echo "::notice title=Split log tail::$line"; done
           true
 
@@ -414,7 +420,9 @@ jobs:
       - name: Stage composition (gated)
         env:
           COMP: ${{ inputs.composition }}
-        run: python3 scripts/stage_composition.py "$COMP" 2>&1 | tee stage.log
+        run: |
+          set -o pipefail
+          python3 scripts/stage_composition.py "$COMP" 2>&1 | tee stage.log
 
       - name: Annotate stage failure
         if: failure()
@@ -496,7 +504,9 @@ jobs:
         env:
           COMP: ${{ inputs.composition }}
           SLUG: ${{ inputs.slug }}
-        run: python3 scripts/video_metrics_gate.py "out/$COMP.mp4" --slug "$SLUG" 2>&1 | tee metrics.log
+        run: |
+          set -o pipefail
+          python3 scripts/video_metrics_gate.py "out/$COMP.mp4" --slug "$SLUG" 2>&1 | tee metrics.log
 
       - name: Annotate metrics failure
         if: failure()
