@@ -233,6 +233,9 @@ def _path_at_dist(pts, d):
     return list(pts[-1])
 
 
+_FACE_NORMALS = {"+z": (0.0, 0.0, 1.0), "-z": (0.0, 0.0, -1.0), "+x": (1.0, 0.0, 0.0), "-x": (-1.0, 0.0, 0.0)}
+
+
 def _snap_ground(cells, x, z, y_hint=0.0, body_r=0.30):
     """Mirror autokey._legal_ground: the stage builder snaps every fig start / walk via point
     onto legal ground (<=1 m nudge) before emitting route keys, so the gate sees SNAPPED
@@ -1068,6 +1071,7 @@ def _solve_pose(
     gaze_info: tuple[str | None, list[float] | None, tuple[float, float, float] | None] | None = None,
     dur: int = 72,
     pinfo: dict | None = None,
+    signs: list | None = None,
 ) -> tuple[list[float], list[float], float]:
     stype = str(part.get("shot") or "medium")
     subj = part.get("subject", def_subj)
@@ -1113,6 +1117,14 @@ def _solve_pose(
             # Stay on the readable front side of a TV/news BlockText plane!
             if (pos[0] - g_pt[0]) * g_norm[0] + (pos[2] - g_pt[2]) * g_norm[2] <= 0.25:
                 return False
+        if signs:
+            # BlockText sign must face the lens (common_sense BACKWARDS_OR_FLOATING_CHAIR_TEXT
+            # judges the MID cam key; CI retime re-bakes can flip it behind the sign plane).
+            for _tat, _fn in signs:
+                _vx, _vz = pos[0] - _tat[0], pos[2] - _tat[2]
+                _vl = math.hypot(_vx, _vz)
+                if _vl > 0.3 and (_fn[0] * _vx + _fn[2] * _vz) / _vl < 0.05:
+                    return False
         return all(_clear_pt(pos, look, solids, lights, ap_map, subj_ids) for ap_map in actor_pts_list) and all(_clear_pt(pos, look, solids, lights, ap_map, subj_ids) for ap_map in phantom_list)
 
     def _cand(az_d: float, el_d: float, sc: float) -> list[float]:
@@ -1326,6 +1338,12 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
         pinfo = {aid: _phantom_pts(fs, prev_pos, aid) for aid, fs in figs.items() if isinstance(fs, dict) and not fs.get("hidden")}
 
         if (force or not raw.get("cam")) and winfo:
+            _signs = []
+            for _tx in (raw.get("texts") or []):
+                if isinstance(_tx, dict) and _is_v3(_tx.get("at")):
+                    _fn2 = _FACE_NORMALS.get(str(_tx.get("face") or "+z"))
+                    if _fn2:
+                        _signs.append(([float(_tx["at"][0]), float(_tx["at"][1]), float(_tx["at"][2])], _fn2))
             cam = sp.get("cam") or {}
             def_subj = cam.get("subject")
             sub_list = cam.get("shots") if isinstance(cam.get("shots"), list) and cam.get("shots") else [cam]
@@ -1387,7 +1405,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                         az_e, el_e, fv_e, es = az0 - side * 10.0, min(26.0, el0 + 12.0), max(38.0, fv_start - 3.5), "cubicOut"
                     else:
                         az_e, el_e, fv_e, es = az0 + side * 14.0, min(22.0, el0 + 4.0), max(34.0, fv_start - 7.5), "cubicOut"
-                    p_try, l_try, fv_try = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, uf_end, aspect, az_e, el_e, fv_e, check_us=[uf_end], gaze_info=g_active, dur=dur, pinfo=pinfo)
+                    p_try, l_try, fv_try = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, uf_end, aspect, az_e, el_e, fv_e, check_us=[uf_end], gaze_info=g_active, dur=dur, pinfo=pinfo, signs=_signs)
                     if math.dist(p_try, p_start) > 2.0 + 1.3 * travel or math.dist(l_try, l_start) > 2.0 + 1.3 * travel:
                         pass  # far swing: fall through to the optical fallback below
                     elif math.dist(p_try, p_start) >= 0.14 or abs(fv_try - fv_start) >= 2.0:
@@ -1402,7 +1420,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                     f_snap = min(f1, f0 + 9)
                     u_snap = f_snap / max(1.0, dur - 1)
                     snap_us = [u0, (u0 + u_snap) * 0.5, u_snap, u1]
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=snap_us, gaze_info=gaze0, dur=dur, pinfo=pinfo)
+                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=snap_us, gaze_info=gaze0, dur=dur, pinfo=pinfo, signs=_signs)
                     az1 = part.get("azimuthTo")
                     el1 = part.get("elevationTo")
                     fov1 = part.get("fovTo") if isinstance(part.get("fovTo"), (int, float)) else max(32.0, fov0 - 10.0)
@@ -1411,7 +1429,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                         # Pure optical punch-in along the exact same verified sightline (never swings 48 deg mid-snap!)
                         p1, l1, fv1 = p0, l0, round(float(fov1), 2)
                     else:
-                        p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u_snap, aspect, az1, el1, fov1, check_us=[u_snap, u1], gaze_info=g_active, dur=dur, pinfo=pinfo)
+                        p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u_snap, aspect, az1, el1, fov1, check_us=[u_snap, u1], gaze_info=g_active, dur=dur, pinfo=pinfo, signs=_signs)
                     # Both direction.ts (`EASE[keys[i].ease]`) and tester.html (`ease[b.ease]`) apply easing on the ARRIVAL key!
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:
@@ -1429,8 +1447,8 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                     az1 = part.get("azimuthTo")
                     el1 = part.get("elevationTo")
                     fov1 = part.get("fovTo")
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, gaze_info=gaze0, dur=dur, pinfo=pinfo)
-                    p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u_whip, aspect, az1, el1, fov1, check_us=[u_whip, u1], gaze_info=g_active, dur=dur, pinfo=pinfo)
+                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, gaze_info=gaze0, dur=dur, pinfo=pinfo, signs=_signs)
+                    p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u_whip, aspect, az1, el1, fov1, check_us=[u_whip, u1], gaze_info=g_active, dur=dur, pinfo=pinfo, signs=_signs)
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:
                         k0["cut"] = True
@@ -1440,7 +1458,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                         fv_tail = round(max(32.0, fv1 - 3.0), 2)
                         keys.append({"f": f1, "pos": p1, "look": l1, "fov": fv_tail, "ease": "linear"})
                 elif explicit_static:
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=check_us, gaze_info=gaze0, dur=dur, pinfo=pinfo)
+                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=check_us, gaze_info=gaze0, dur=dur, pinfo=pinfo, signs=_signs)
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:
                         k0["cut"] = True
@@ -1450,7 +1468,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                 elif not has_explicit_end:
                     # Rotate 6 distinct living camera archetypes — NEVER emit dead identical [p0, p0] keys!
                     # (Owner: "remove slow pan repetitiveness = use other camera techniques & make it move!")
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=[u0], gaze_info=gaze0, dur=dur, pinfo=pinfo)
+                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=[u0], gaze_info=gaze0, dur=dur, pinfo=pinfo, signs=_signs)
                     arch = (shot_idx + pi * 2) % 6
                     p1, l1, fv1, ease = _alive_end(p0, l0, fov0, arch, u1, _travel)
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
@@ -1460,11 +1478,11 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                     if f1 > f0:
                         keys.append({"f": f1, "pos": p1, "look": l1, "fov": fv1, "ease": ease})
                 else:
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, gaze_info=gaze0, dur=dur, pinfo=pinfo)
+                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, gaze_info=gaze0, dur=dur, pinfo=pinfo, signs=_signs)
                     az1 = part.get("azimuthTo")
                     el1 = part.get("elevationTo")
                     fov1 = part.get("fovTo")
-                    p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u1, aspect, az1, el1, fov1, gaze_info=g_active, dur=dur, pinfo=pinfo)
+                    p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u1, aspect, az1, el1, fov1, gaze_info=g_active, dur=dur, pinfo=pinfo, signs=_signs)
                     ease = _norm_ease(part.get("ease"), "cubicOut")
                     if part.get("lock_pos"):
                         # Locked tripod (simulation grammar): position/look held, optical FOV + tilt-look carry the move.
