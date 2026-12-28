@@ -286,6 +286,8 @@ NOUN_REQUIREMENTS: list[tuple[str, re.Pattern[str], str]] = [
     ("vase", re.compile(r"\bvases?\b", re.I), "prop_builder"),
     ("letter", re.compile(r"\bletters?\b", re.I), "prop_builder"),
     ("basket", re.compile(r"\bbaskets?\b", re.I), "prop_builder"),
+    ("potion", re.compile(r"\bpotions?\b", re.I), "prop_builder"),
+    ("bottle", re.compile(r"\bbottles?\b", re.I), "prop_builder"),
     ("dog", re.compile(r"\b(?:stray\s+dogs?|dogs?|pupp(?:y|ies)|hounds?|wol(?:f|ves))\b", re.I), "mob:wolf"),
     ("cat", re.compile(r"\b(?:stray\s+cats?|cats?|kittens?)\b", re.I), "mob:cat"),
     ("creeper", re.compile(r"\bcreepers?\b", re.I), "mob:creeper"),
@@ -321,6 +323,7 @@ VALID_ITEM_ALIASES: dict[str, str] = {
     "wheat": "wheat",
     "bone": "bone",
     "paper": "paper",
+    "potion": "potion",
     "bundle": "bundle",
     "compass": "compass",
     "stick": "stick",
@@ -331,6 +334,8 @@ PROP_BUILDER_MAP: dict[str, str] = {
     "chest": "visible_chest",
     "vase": "visible_vase",
     "letter": "visible_letter",
+    "potion": "visible_potion",
+    "bottle": "visible_potion",
     "basket": "visible_basket",
     "key": "visible_key",
     "ring": "visible_ring",
@@ -1224,7 +1229,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         "    build_cast, face_yaw, walk_path, run_path, front_dialogue_pair,",
         "    door_kick_open, door_open_peek, chest_open_jump, open_chest_prop,",
         "    villagers_dance_joy, creeper_flee_cat, flashback_distinct_kid,",
-        "    visible_bed, visible_chest, visible_vase, visible_letter, visible_basket,",
+        "    visible_bed, visible_chest, visible_vase, visible_letter, visible_potion, visible_basket,",
         "    visible_key, visible_ring, visible_rope, visible_ladder, visible_mirror,",
         "    visible_clock, visible_map, visible_paper_bird, visible_rose_bush,",
         "    visible_alarm_clock, visible_bucket, visible_paintbrush, visible_frame,",
@@ -2070,7 +2075,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             else:
                 drop_spot = f'{sp_ref}["center"]'
             figs_dict[who] = f'{{"at": {drop_spot}, "facing": 0}}'
-            acts_dict[who] = f'[{{"kind": "throw", "f": {at_tok}, "len": 16}}]'
+            acts_dict[who] = f'[{{"kind": "throw", "f": {at_tok}, "len": 40}}, {{"kind": "lookHands", "f": 24, "len": 48}}]'
             raw_parts.append(
                 f'"items": [{{"item": {item_key!r}, "from": [{drop_spot}[0], 1.1, {drop_spot}[2] + 0.3], "land": [{drop_spot}[0] + 0.2, 0.05, {drop_spot}[2] + 0.7], "f": {at_tok}, "toss": 1}}]'
             )

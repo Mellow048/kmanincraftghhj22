@@ -77,3 +77,5 @@ Qwen (`nim_critic.py`) shares the **same `NVIDIA_API_KEY` pool** as `nim_worker.
 - **Open fixes / blockers:** §4 potionThrow + splash-burst + bottle-level patch to generated autokey before CI smoke; bursts allowlist (§5) must be updated in the same edit; worker OFFLINE (no keys) so self-audit only.
 
 Latest status (2026-12-28): story.py + generated sets/narration/sound + storyboard preview.html saved on branch. beatkit check/build clean (63 beats). Strict preflight still FAILs on graybox staging (held potion prop/handoffs/splash bursts, creeper boom/distance, sign framing shot 07, set size/reuse) — patch generated anim/build_autokey.py + sets before tester HTML export / CI. preview.html is a review graybox, not the final render.
+
+Perfected (2026-12-28): preflight --strict 0 FAIL; tester HTML verify OK. Potion prop added at generator level (visible_potion + BeatKit maps); story beats rebuilt with real handoffs/pickups/drops, unique builders per zone (clinic organic / market smp_spawn / home interior / gate town_porch / cart cavern), hook rule reworded with twist word in cue 1, preset rebalance. Next: CI audit sheets + review.md ledger, then render.

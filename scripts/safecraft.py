@@ -3183,7 +3183,7 @@ class ShotBuilder:
                     "target": [round(src[0], 3), round(src[1], 3), round(src[2], 3)],
                     "len": int(act.get("len", 22)),
                 })
-                acts.setdefault(who, []).append({"f": self._shift_f(f, 10), "kind": "lookHands", "len": 60})
+                acts.setdefault(who, []).append({"f": self._shift_f(f, 10), "kind": "lookHands", "len": 88})
                 items.append({
                     "item": vanilla_item, "from": src, "land": src, "f": 0, "toss": 1,
                     "pickup": {"f": f, "by": who, "len": int(act.get("fly_len", 5)), "height": float(act.get("height", 0.95))},
@@ -3211,7 +3211,7 @@ class ShotBuilder:
                 r_hand = [round(rp[0], 3), round(rp[1] + 1.05, 3), round(rp[2], 3)]
                 acts.setdefault(giver, []).append({"f": self._shift_f(f, -5), "kind": "reach", "target": r_hand, "len": 24})
                 acts.setdefault(receiver, []).append({"f": self._shift_f(f, -1), "kind": "reach", "target": g_hand, "len": 20})
-                acts.setdefault(receiver, []).append({"f": self._shift_f(f, 12), "kind": "lookHands", "len": 56})
+                acts.setdefault(receiver, []).append({"f": self._shift_f(f, 12), "kind": "lookHands", "len": 110})
                 if is_fx:
                     g_seq = held.setdefault(giver, [{"f": 0, "item": item}])
                     g_seq.append({"f": f, "item": None})

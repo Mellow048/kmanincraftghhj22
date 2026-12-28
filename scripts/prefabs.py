@@ -59,6 +59,7 @@ from reusable import (  # noqa: E402, F401
     visible_chest,
     visible_vase,
     visible_letter,
+    visible_potion,
     visible_basket,
     visible_key,
     visible_ring,

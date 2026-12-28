@@ -151,6 +151,18 @@ def visible_letter(at, *, facing: float = 0.0) -> dict:
     return _static_boxprop(at, boxes, facing=facing, tags=["letter", "note"])
 
 
+def visible_potion(at, *, facing: float = 0.0, liquid: str = "#ff5da2") -> dict:
+    """Readable splash-potion bottle: glass body, pink liquid fill, narrow neck, cork."""
+    boxes = [
+        _box([0.30, 0.06, 0.30], "block/glass", color="#d9f2f7", off=[0, 0.0, 0]),
+        _box([0.26, 0.30, 0.26], "block/glass", color="#e8f6fa", off=[0, 0.06, 0]),
+        _box([0.20, 0.20, 0.20], "block/white_wool", color=liquid, off=[0, 0.08, 0]),
+        _box([0.12, 0.16, 0.12], "block/glass", color="#e8f6fa", off=[0, 0.36, 0]),
+        _box([0.10, 0.08, 0.10], "block/oak_planks", color="#a9744f", off=[0, 0.52, 0]),
+    ]
+    return _static_boxprop(at, boxes, facing=facing, tags=["potion", "bottle", "glass_bottle"])
+
+
 def visible_basket(at, *, facing: float = 0.0) -> dict:
     boxes = [
         _box([0.52, 0.28, 0.52], color="#a4733f", off=[0, 0.0, 0]),

@@ -11,7 +11,7 @@ ROOT = PROJ.parents[1] if (PROJ.parents[1] / "scripts" / "safecraft.py").exists(
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import Stage
-from prefabs import build_house_interior, build_organic_village, build_town_porch_and_doors
+from prefabs import build_cavern_village, build_house_interior, build_organic_village, build_smp_spawn_plaza, build_town_porch_and_doors
 
 
 def build_sets(proj_dir: Path) -> None:
@@ -22,9 +22,9 @@ def build_sets(proj_dir: Path) -> None:
     base_clinic = {"center": [1.0, 0.0, 4.8], "left": [-1.8, 0.0, 4.8], "right": [3.6, 0.0, 4.8], "far_left": [-14.0, 0.0, 4.2], "far_right": [12.5, 0.0, 4.6], "well_front": [1.5, 0.0, 2.6], "door_at": [-19.0, 0.0, 0.0], "door_front": [-19.0, 0.0, 2.2], "east_door": [13.0, 0.0, 0.0], "east_front": [13.0, 0.0, 2.2], "table_top": [1.5, 0.0, 2.6], "mud_pool": [-14.0, 0.0, 1.5], "sign_at": [1.5, 2.35, 0.05]}
     base_clinic.update(sp_clinic)
     all_spots["clinic"] = base_clinic
-    st_market, sp_market = build_organic_village(sky="day", fog_near=20, fog_far=52)
+    st_market, sp_market = build_smp_spawn_plaza(sky="day", fog_near=20, fog_far=52)
     Stage.write_variant(sets_dir, "market", st_market.build_voxel("market"), backdrop_seed=27)
-    base_market = {"center": [1.0, 0.0, 4.8], "left": [-1.8, 0.0, 4.8], "right": [3.6, 0.0, 4.8], "far_left": [-14.0, 0.0, 4.2], "far_right": [12.5, 0.0, 4.6], "well_front": [1.5, 0.0, 2.6], "door_at": [-19.0, 0.0, 0.0], "door_front": [-19.0, 0.0, 2.2], "east_door": [13.0, 0.0, 0.0], "east_front": [13.0, 0.0, 2.2], "table_top": [1.5, 0.0, 2.6], "mud_pool": [-14.0, 0.0, 1.5], "sign_at": [1.5, 2.35, 0.05]}
+    base_market = {"center": [0.5, 0.0, 4.8], "left": [-2.5, 0.0, 4.8], "right": [3.5, 0.0, 4.8], "far_left": [-10.0, 0.0, 4.5], "far_right": [12.0, 0.0, 4.5], "door_at": [14.0, 0.0, 0.0], "door_front": [14.0, 0.0, 2.2], "table_top": [0.5, 0.0, 2.4], "sign_at": [0.5, 2.35, 0.05]}
     base_market.update(sp_market)
     all_spots["market"] = base_market
     st_home, sp_home = build_house_interior(sky="day")
@@ -37,9 +37,9 @@ def build_sets(proj_dir: Path) -> None:
     base_gate = {"center": [2.5, 0.0, 4.8], "left": [-0.5, 0.0, 4.8], "right": [5.5, 0.0, 4.8], "far_left": [-11.5, 0.0, 4.8], "far_right": [11.5, 0.0, 4.8], "door_at": [-5.0, 0.0, -1.0], "door_front": [-4.5, 0.0, 1.4], "porch_rail": [-1.5, 1.02, 1.5], "post_door": [8.0, 0.0, 0.0], "post_front": [8.5, 0.0, 1.8], "table_top": [15.5, 1.0, -0.5], "table_front": [15.5, 0.0, 1.6], "sign_at": [2.5, 2.35, 0.05]}
     base_gate.update(sp_gate)
     all_spots["gate"] = base_gate
-    st_cart, sp_cart = build_town_porch_and_doors(sky="sunset", fog_near=20, fog_far=52)
+    st_cart, sp_cart = build_cavern_village(sky="sunset", fog_near=20, fog_far=52)
     Stage.write_variant(sets_dir, "cart", st_cart.build_voxel("cart"), backdrop_seed=9)
-    base_cart = {"center": [2.5, 0.0, 4.8], "left": [-0.5, 0.0, 4.8], "right": [5.5, 0.0, 4.8], "far_left": [-11.5, 0.0, 4.8], "far_right": [11.5, 0.0, 4.8], "door_at": [-5.0, 0.0, -1.0], "door_front": [-4.5, 0.0, 1.4], "porch_rail": [-1.5, 1.02, 1.5], "post_door": [8.0, 0.0, 0.0], "post_front": [8.5, 0.0, 1.8], "table_top": [15.5, 1.0, -0.5], "table_front": [15.5, 0.0, 1.6], "sign_at": [2.5, 2.35, 0.05]}
+    base_cart = {"center": [0.0, 0.0, 2.5], "left": [-3.0, 0.0, 2.5], "right": [3.0, 0.0, 2.5], "far_left": [-9.0, 0.0, 2.2], "far_right": [9.0, 0.0, 2.2], "table_top": [0.0, 0.0, 0.2], "sign_at": [0.0, 2.5, -2.0]}
     base_cart.update(sp_cart)
     all_spots["cart"] = base_cart
     shot_ids = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47', '48', '49', '50', '51', '52', '53', '54', '55', '56', '57', '58', '59', '60', '61', '62', '63']

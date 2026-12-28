@@ -2,9 +2,9 @@
 
 ```narration
 # clip 01-town
-[01] In this town, every potion heals the hand that pours it.
+[01] In this town, potions only heal the hand that pours them.
 # clip 02-town
-[02] Pour one on a hurt friend. Your friend stays hurt.
+[02] Pour one on a friend. But you heal instead.
 # clip 03-town
 [03] You heal instead.
 # clip 04-town
@@ -28,13 +28,13 @@
 # clip 13-sad
 [13] My cut closed. His burn stayed.
 # clip 14-sad
-[14] Odo’s crate scraped my knee.
+[14] Odo bumped my knee with his cart.
 # clip 15-town
-[15] So I tipped bottle two for him. Sparkles healed my knee, not his thumb.
+[15] So I tipped bottle two. Sparkles healed my knee.
 # clip 16-explain
 [16] “Pourer heals. Patient waits.”
 # clip 17-town
-[17] Master Pell nodded like it was normal.
+[17] Master Pell stepped in like it was normal.
 # clip 18-town
 [18] On raid days, the pourer stays strong.
 # clip 19-sad
@@ -48,15 +48,15 @@
 # clip 23-tense
 [23] Until the sunset bell rang at noon.
 # clip 24-tense
-[24] Raiders rushed the west gate early.
+[24] Raiders rushed in early.
 # clip 25-tense
 [25] A creeper blew the medicine cart apart.
 # clip 26-sad
 [26] Splinters cut Mina’s leg. I dove clear and scraped my elbow.
 # clip 27-sad
-[27] Mina sat against the broken cart. She tried to stand. Her leg folded.
+[27] Mina sat against the broken cart. She tried to stand. Her leg would not hold her.
 # clip 28-tense
-[28] The golem’s arm cracked shielding the gate.
+[28] The golem's arm cracked shielding us.
 # clip 29-sad
 [29] Mina gripped my spare bottle in the broken cart.
 # clip 30-sad
@@ -74,9 +74,9 @@
 # clip 36-sad
 [36] Mina stayed down.
 # clip 37-reveal wait 1.30
-[37] That's when I realized it. The rule counted fingers on the bottle.
+[37] That's when I realized it. Fingers on the bottle were the rule.
 # clip 38-hope
-[38] Not hands holding her steady.
+[38] Not someone keeping her steady.
 # clip 39-sad
 [39] Mina steadies bottles at home every morning. But pain shook her now.
 # clip 40-hope wait 0.80
@@ -98,9 +98,9 @@
 # clip 48-hope
 [48] I lifted Mina’s shaking fingers onto its neck.
 # clip 49-hope
-[49] I held the plank underneath. My hands held wood. Nothing else.
+[49] Only the plank touched my skin. Nothing else.
 # clip 50-hope wait 0.80
-[50] I stepped back from my own sister. My empty hands stayed open.
+[50] I stepped back and watched her, empty.
 # clip 51-reveal
 [51] Mina tipped it herself. Pink sparkles poured over her cut.
 # clip 52-hope
@@ -118,7 +118,7 @@
 # clip 58-hope
 [58] No speeches. No cheering.
 # clip 59-hope
-[59] Just Mina walking home beside me. Her leg carried her all the way.
+[59] Just Mina walking home beside me. Her leg never shook.
 # clip 60-hope
 [60] Next morning, the clinic opened again.
 # clip 61-hope
@@ -126,5 +126,5 @@
 # clip 62-hope
 [62] Master Pell finally steps back too.
 # clip 63-hope wait 1.60
-[63] In this town, potions heal the hand that pours.
+[63] In this town, potions only heal the hand that pours.
 ```

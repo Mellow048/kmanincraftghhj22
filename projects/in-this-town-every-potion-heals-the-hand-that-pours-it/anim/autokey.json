@@ -64,67 +64,63 @@
     "shot": "three_quarter",
     "subject": "two:hero,baker",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "shots": [
-     {
-      "shot": "three_quarter",
-      "move": "crane",
-      "start": 0,
-      "end": "mid",
-      "azimuth": 0,
-      "azimuthTo": 6,
-      "elevation": 24,
-      "elevationTo": 10,
-      "fov": 52,
-      "fovTo": 47,
-      "ease": "cubicOut"
-     },
-     {
-      "shot": "medium",
-      "move": "push",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 12,
-      "azimuthTo": 4,
-      "elevation": -2,
-      "elevationTo": 3,
-      "fov": 46,
-      "fovTo": 40,
-      "ease": "cubicOut"
-     }
-    ]
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": 14.0,
+    "ease": "cubicOut",
+    "elevation": 7.0,
+    "elevationTo": 3.0,
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
      "at": [
-      1.0,
+      0.09999999999999998,
       0.0,
       4.8
      ],
-     "facing": 0,
+     "facing": -75,
      "look": "baker"
     },
     "baker": {
      "at": [
-      -1.8,
+      1.9,
       0.0,
       4.8
      ],
-     "facing": 0,
+     "facing": 75,
      "look": "hero"
     }
    },
+   "props": [
+    {
+     "id": "potion-hero",
+     "item": "potion",
+     "heldBy": "hero"
+    },
+    {
+     "id": "potion-baker",
+     "item": "potion",
+     "heldBy": "baker"
+    }
+   ],
    "acts": {
     "hero": [
-     {
-      "kind": "point",
-      "f": 2,
-      "len": 109
-     },
      {
       "kind": "expr",
       "f": 4,
       "expr": "worried"
+     },
+     {
+      "f": 5,
+      "kind": "reach",
+      "target": [
+       1.9,
+       1.05,
+       4.8
+      ],
+      "len": 24
      }
     ],
     "baker": [
@@ -132,58 +128,80 @@
       "kind": "expr",
       "f": 8,
       "expr": "worried"
-     }
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "hero",
-      "f": [
-       0,
-       "mid"
-      ]
      },
      {
-      "id": "baker",
-      "f": [
-       0,
-       "mid"
-      ]
+      "f": 9,
+      "kind": "reach",
+      "target": [
+       0.1,
+       1.05,
+       4.8
+      ],
+      "len": 20
+     },
+     {
+      "f": 22,
+      "kind": "lookHands",
+      "len": 110
      }
     ]
    },
-   "frame": [
-    "hero",
-    "baker"
-   ],
-   "fit": false,
    "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "potion"
+      },
+      {
+       "f": 10,
+       "item": null
+      }
+     ],
+     "baker": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 15,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       0.1,
+       1.05,
+       4.8
+      ],
+      "land": [
+       0.1,
+       1.05,
+       4.8
+      ],
+      "f": 10,
+      "toss": 1,
+      "pickup": {
+       "f": 11,
+       "by": "baker",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       -0.4,
-       4.52,
-       12.499
+       1.0,
+       1.925,
+       11.584
       ],
       "look": [
-       -0.4,
-       1.092,
-       4.8
-      ],
-      "fov": 52.0,
-      "ease": "linear"
-     },
-     {
-      "f": 57,
-      "pos": [
-       1.612,
-       0.754,
-       14.266
-      ],
-      "look": [
-       -0.4,
+       1.0,
        1.092,
        4.8
       ],
@@ -193,20 +211,34 @@
      {
       "f": 114,
       "pos": [
-       0.387,
-       1.683,
-       16.05
+       3.036,
+       1.533,
+       12.965
       ],
       "look": [
-       -0.4,
+       1.0,
        1.092,
        4.8
       ],
-      "fov": 40.0,
+      "fov": 38.0,
       "ease": "cubicOut"
      }
     ]
-   }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "baker"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "baker"
+   ]
   },
   "02": {
    "set": "clinic",
@@ -249,31 +281,31 @@
      "walk": {
       "via": [
        [
-        1.0,
+        0.09999999999999998,
         0.0,
         4.8
        ],
        [
-        3.6,
+        -14.0,
         0.0,
-        4.8
+        4.2
        ]
       ],
       "start": 0,
       "speed": 0.06,
       "autoIdle": true,
-      "stopF": 44
+      "stopF": 236
      },
      "at": [
-      1.0,
+      0.09999999999999998,
       0.0,
       4.8
      ],
-     "facing": -90.0
+     "facing": 92.4
     },
     "baker": {
      "at": [
-      -1.8,
+      1.9,
       0.0,
       4.8
      ],
@@ -286,23 +318,117 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 100
+      "len": 90
      },
      {
       "kind": "expr",
       "f": 4,
-      "expr": "sad"
+      "expr": "happy"
      }
     ],
     "baker": [
      {
       "kind": "expr",
       "f": 8,
-      "expr": "sad"
+      "expr": "happy"
      }
     ]
    },
    "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.5,
+         0.0,
+         2.6
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
     "tags": [
      "exit:hero@0-18",
      "exit:baker@0-18"
@@ -311,12 +437,12 @@
      {
       "f": 0,
       "pos": [
-       4.983,
+       -3.85,
        1.22,
-       5.502
+       3.932
       ],
       "look": [
-       1.0,
+       0.1,
        1.008,
        4.8
       ],
@@ -326,14 +452,14 @@
      {
       "f": 53,
       "pos": [
-       7.403,
+       -12.141,
        1.734,
-       3.902
+       5.181
       ],
       "look": [
-       2.312,
+       -7.017,
        1.008,
-       4.8
+       4.497
       ],
       "fov": 48.0,
       "ease": "linear"
@@ -341,14 +467,14 @@
      {
       "f": 105,
       "pos": [
-       8.315,
+       -18.783,
        2.447,
-       3.084
+       5.717
       ],
       "look": [
-       3.6,
+       -14.0,
        1.008,
-       4.8
+       4.2
       ],
       "fov": 56.0,
       "ease": "cubicOut"
@@ -375,7 +501,7 @@
   "03": {
    "set": "market",
    "cam": {
-    "shot": "medium",
+    "shot": "low_angle",
     "subject": "hero",
     "headroom": 0.19,
     "fov": 41.0,
@@ -392,12 +518,12 @@
      "walk": {
       "via": [
        [
-        -1.8,
+        -2.5,
         0.0,
         4.8
        ],
        [
-        1.0,
+        0.5,
         0.0,
         4.8
        ]
@@ -405,11 +531,11 @@
       "start": 0,
       "speed": 0.06,
       "autoIdle": true,
-      "stopF": 47
+      "stopF": 50
      },
      "facing": -90.0,
      "at": [
-      -1.8,
+      -2.5,
       0.0,
       4.8
      ]
@@ -445,12 +571,12 @@
      {
       "f": 0,
       "pos": [
-       1.703,
-       1.222,
+       0.824,
+       1.211,
        4.8
       ],
       "look": [
-       -1.8,
+       -2.5,
        1.008,
        4.8
       ],
@@ -460,12 +586,12 @@
      {
       "f": 47,
       "pos": [
-       4.412,
-       1.798,
-       5.039
+       3.737,
+       1.757,
+       5.026
       ],
       "look": [
-       1.0,
+       0.5,
        1.008,
        4.8
       ],
@@ -481,32 +607,14 @@
     "shot": "medium",
     "subject": "hero",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "shots": [
-     {
-      "shot": "medium",
-      "move": "push",
-      "start": 0,
-      "end": "mid",
-      "azimuth": -14,
-      "azimuthTo": -6,
-      "elevation": 8,
-      "fov": 50,
-      "fovTo": 44,
-      "ease": "cubicOut"
-     },
-     {
-      "shot": "closeup",
-      "move": "whip",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 18,
-      "azimuthTo": 0,
-      "fov": 44,
-      "fovTo": 38,
-      "blur": true
-     }
-    ]
+    "fov": 46.0,
+    "fovTo": 37.0,
+    "azimuth": 0.0,
+    "azimuthTo": -2.0,
+    "ease": "expoOut",
+    "elevation": 2.5,
+    "elevationTo": -1.5,
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -515,283 +623,389 @@
       0.0,
       -0.5
      ],
-     "facing": 0
-    }
-   },
-   "cut": true,
-   "acts": {
-    "hero": [
-     {
-      "kind": "palms",
-      "f": 2,
-      "len": 71
-     },
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "happy"
-     }
-    ]
-   },
-   "raw": {
-    "whip": [
-     {
-      "f": "mid",
-      "len": 8,
-      "dir": "h",
-      "amt": 1.0
-     }
-    ],
-    "cam": [
-     {
-      "f": 0,
-      "pos": [
-       33.159,
-       1.496,
-       2.873
-      ],
-      "look": [
-       34.0,
-       1.008,
-       -0.5
-      ],
-      "fov": 50.0,
-      "ease": "linear"
-     },
-     {
-      "f": 37,
-      "pos": [
-       33.637,
-       1.496,
-       2.957
-      ],
-      "look": [
-       34.0,
-       1.008,
-       -0.5
-      ],
-      "fov": 44.0,
-      "ease": "cubicOut"
-     },
-     {
-      "f": 38,
-      "pos": [
-       34.747,
-       1.658,
-       1.798
-      ],
-      "look": [
-       34.0,
-       1.404,
-       -0.5
-      ],
-      "fov": 44.0,
-      "ease": "linear",
-      "cut": true
-     },
-     {
-      "f": 47,
-      "pos": [
-       34.0,
-       1.658,
-       1.917
-      ],
-      "look": [
-       34.0,
-       1.404,
-       -0.5
-      ],
-      "fov": 38.0,
-      "ease": "expoOut"
-     },
-     {
-      "f": 76,
-      "pos": [
-       34.0,
-       1.658,
-       1.917
-      ],
-      "look": [
-       34.0,
-       1.404,
-       -0.5
-      ],
-      "fov": 35.0,
-      "ease": "linear"
-     }
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "hero",
-      "f": [
-       0,
-       "mid"
-      ]
-     }
-    ]
-   },
-   "frame": [
-    "hero"
-   ],
-   "fit": false
-  },
-  "05": {
-   "set": "home",
-   "cam": {
-    "shot": "closeup",
-    "subject": "hero",
-    "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22,
-    "shots": [
-     {
-      "shot": "closeup",
-      "move": "orbit",
-      "start": 0,
-      "end": "mid",
-      "azimuth": -18,
-      "azimuthTo": -4,
-      "elevation": 7,
-      "fov": 50,
-      "fovTo": 46,
-      "ease": "inOut"
-     },
-     {
-      "shot": "closeup",
-      "move": "snap_zoom",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 4,
-      "azimuthTo": 0,
-      "fov": 46,
-      "fovTo": 35,
-      "ease": "expoOut"
-     }
-    ]
-   },
-   "figs": {
-    "hero": {
-     "walk": {
-      "via": [
-       [
-        34.0,
-        0.0,
-        -0.5
-       ],
-       [
-        32.2,
-        0.0,
-        -0.5
-       ]
-      ],
-      "start": 0,
-      "speed": 0.06,
-      "autoIdle": true,
-      "stopF": 30
-     },
-     "at": [
+     "facing": 0.0,
+     "look": [
       34.0,
       0.0,
       -0.5
      ]
     }
    },
+   "cut": true,
+   "props": [
+    {
+     "id": "potion-hero",
+     "item": "potion",
+     "heldBy": "hero"
+    }
+   ],
    "acts": {
     "hero": [
      {
-      "kind": "bounce",
-      "f": 2,
-      "len": 62
-     },
-     {
       "kind": "expr",
       "f": 4,
-      "expr": "worried"
+      "expr": "happy"
+     },
+     {
+      "f": 4,
+      "kind": "reach",
+      "target": [
+       34.0,
+       0.0,
+       -0.5
+      ],
+      "len": 22
+     },
+     {
+      "f": 18,
+      "kind": "lookHands",
+      "len": 88
      }
     ]
    },
    "raw": {
-    "tags": [
-     "exit:hero@0-18"
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         36.0,
+         1.0,
+         -1.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 12,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       34.0,
+       0.0,
+       -0.5
+      ],
+      "land": [
+       34.0,
+       0.0,
+       -0.5
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 8,
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       31.706,
-       1.7,
-       -1.245
+       34.0,
+       0.758,
+       3.007
       ],
       "look": [
        34.0,
-       1.404,
+       0.605,
        -0.5
       ],
-      "fov": 50.0,
+      "fov": 46.0,
       "ease": "linear"
      },
      {
-      "f": 33,
+      "f": 76,
       "pos": [
-       30.681,
-       1.7,
-       -0.668
+       33.878,
+       0.55,
+       3.007
       ],
       "look": [
-       33.087,
-       1.404,
+       34.0,
+       0.605,
        -0.5
       ],
-      "fov": 46.0,
-      "ease": "inOut"
-     },
-     {
-      "f": 34,
-      "pos": [
-       30.676,
-       1.658,
-       -0.331
-      ],
-      "look": [
-       33.087,
-       1.404,
-       -0.5
-      ],
-      "fov": 46.0,
-      "ease": "linear",
-      "cut": true
-     },
-     {
-      "f": 43,
-      "pos": [
-       30.428,
-       1.658,
-       -0.5
-      ],
-      "look": [
-       32.845,
-       1.404,
-       -0.5
-      ],
-      "fov": 35.0,
+      "fov": 37.0,
       "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "05": {
+   "set": "home",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:hero,baker",
+    "headroom": 0.19,
+    "fov": 46.0,
+    "fovTo": 38.0,
+    "azimuth": 0.0,
+    "azimuthTo": 14.0,
+    "ease": "cubicOut",
+    "elevation": 7.0,
+    "elevationTo": 3.0,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      34.0,
+      0.0,
+      -0.5
+     ],
+     "facing": -90.0,
+     "look": "baker"
+    },
+    "baker": {
+     "at": [
+      35.8,
+      0.0,
+      -0.5
+     ],
+     "facing": 90.0,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "potion-hero",
+     "item": "potion",
+     "heldBy": "hero"
+    },
+    {
+     "id": "potion-baker",
+     "item": "potion",
+     "heldBy": "baker"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     },
+     {
+      "f": 5,
+      "kind": "reach",
+      "target": [
+       35.8,
+       1.05,
+       -0.5
+      ],
+      "len": 24
+     }
+    ],
+    "baker": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     },
+     {
+      "f": 9,
+      "kind": "reach",
+      "target": [
+       34.0,
+       1.05,
+       -0.5
+      ],
+      "len": 20
+     },
+     {
+      "f": 22,
+      "kind": "lookHands",
+      "len": 110
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "potion"
+      },
+      {
+       "f": 10,
+       "item": null
+      }
+     ],
+     "baker": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 15,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       34.0,
+       1.05,
+       -0.5
+      ],
+      "land": [
+       34.0,
+       1.05,
+       -0.5
+      ],
+      "f": 10,
+      "toss": 1,
+      "pickup": {
+       "f": 11,
+       "by": "baker",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:baker@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       37.226,
+       1.925,
+       5.873
+      ],
+      "look": [
+       34.9,
+       1.092,
+       -0.5
+      ],
+      "fov": 46.0,
+      "ease": "linear"
      },
      {
       "f": 67,
       "pos": [
-       30.428,
-       1.658,
-       -0.5
+       39.612,
+       1.533,
+       6.472
       ],
       "look": [
-       32.845,
-       1.404,
+       34.9,
+       1.092,
        -0.5
       ],
-      "fov": 31.5,
-      "ease": "linear"
+      "fov": 38.0,
+      "ease": "cubicOut"
      }
     ]
    },
@@ -800,154 +1014,178 @@
      {
       "id": "hero",
       "f": [
-       0,
-       "mid"
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "baker",
+      "f": [
+       8,
+       "end"
       ]
      }
     ],
     "open": false
    },
    "frame": [
-    "hero"
-   ],
-   "fit": false
+    "hero",
+    "baker"
+   ]
   },
   "06": {
    "set": "market",
    "cam": {
-    "shot": "medium",
+    "shot": "three_quarter",
     "subject": "hero",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "shots": [
-     {
-      "shot": "medium",
-      "move": "crane",
-      "start": 0,
-      "end": "mid",
-      "azimuth": 0,
-      "azimuthTo": 6,
-      "elevation": 24,
-      "elevationTo": 10,
-      "fov": 52,
-      "fovTo": 47,
-      "ease": "cubicOut"
-     },
-     {
-      "shot": "closeup",
-      "move": "push",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 12,
-      "azimuthTo": 4,
-      "elevation": -2,
-      "elevationTo": 3,
-      "fov": 42,
-      "fovTo": 36,
-      "ease": "cubicOut"
-     }
-    ]
+    "fov": 46.0,
+    "fovTo": 41.0,
+    "azimuth": 0.0,
+    "azimuthTo": 2.0,
+    "ease": "cubicOut",
+    "elevation": 22.0,
+    "elevationTo": 5.0,
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
      "at": [
-      1.0,
+      -0.9,
       0.0,
       4.8
      ],
-     "facing": 0
+     "facing": 90.0,
+     "look": [
+      -2.5,
+      0.0,
+      4.8
+     ]
     }
    },
    "cut": true,
+   "props": [
+    {
+     "id": "potion-hero",
+     "item": "potion",
+     "heldBy": "hero"
+    }
+   ],
    "acts": {
     "hero": [
-     {
-      "kind": "nod",
-      "f": 2,
-      "len": 28
-     },
      {
       "kind": "expr",
       "f": 4,
       "expr": "happy"
+     },
+     {
+      "f": 4,
+      "kind": "reach",
+      "target": [
+       -2.5,
+       0.0,
+       4.8
+      ],
+      "len": 22
+     },
+     {
+      "f": 18,
+      "kind": "lookHands",
+      "len": 88
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 12,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       -2.5,
+       0.0,
+       4.8
+      ],
+      "land": [
+       -2.5,
+       0.0,
+       4.8
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 8,
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -4.333,
+       1.335,
+       4.8
+      ],
+      "look": [
+       -1.54,
+       0.605,
+       4.8
+      ],
+      "fov": 46.0,
+      "ease": "linear"
+     },
+     {
+      "f": 76,
+      "pos": [
+       -4.395,
+       0.911,
+       4.922
+      ],
+      "look": [
+       -1.54,
+       0.605,
+       4.8
+      ],
+      "fov": 41.0,
+      "ease": "cubicOut"
      }
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       0,
-       "mid"
-      ]
+      "id": "hero"
      }
     ]
    },
    "frame": [
     "hero"
-   ],
-   "fit": false,
-   "raw": {
-    "cam": [
-     {
-      "f": 0,
-      "pos": [
-       1.0,
-       2.436,
-       8.007
-      ],
-      "look": [
-       1.0,
-       1.008,
-       4.8
-      ],
-      "fov": 52.0,
-      "ease": "linear"
-     },
-     {
-      "f": 38,
-      "pos": [
-       1.505,
-       1.319,
-       7.175
-      ],
-      "look": [
-       1.0,
-       1.404,
-       4.8
-      ],
-      "fov": 42.0,
-      "ease": "linear"
-     },
-     {
-      "f": 76,
-      "pos": [
-       1.169,
-       1.531,
-       7.221
-      ],
-      "look": [
-       1.0,
-       1.404,
-       4.8
-      ],
-      "fov": 36.0,
-      "ease": "cubicOut"
-     }
-    ]
-   }
+   ]
   },
   "07": {
    "set": "clinic",
    "cam": {
-    "shot": "closeup",
+    "shot": "wide",
     "subject": "hero",
-    "headroom": 0.19,
+    "headroom": 0.28,
+    "fov": 54,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "closeup",
+      "shot": "face_closeup",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -1011,34 +1249,33 @@
      }
     ]
    },
-   "compose": {
-    "see": [
-     {
-      "id": "hero",
-      "f": [
-       0,
-       "mid"
-      ]
-     }
-    ]
-   },
-   "frame": [
-    "hero"
-   ],
-   "fit": false,
    "raw": {
+    "texts": [
+     {
+      "at": [
+       1.5,
+       2.35,
+       0.05
+      ],
+      "face": "+z",
+      "text": "CLINIC",
+      "height": 0.48,
+      "mode": "chalk",
+      "color": "#f8f4e3"
+     }
+    ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       0.59,
-       1.531,
-       5.221
+       -3.71,
+       2.0,
+       3.308
       ],
       "look": [
-       -1.8,
-       1.404,
-       4.8
+       -0.315,
+       1.83,
+       2.663
       ],
       "fov": 42.0,
       "ease": "linear"
@@ -1074,13 +1311,28 @@
       "ease": "cubicOut"
      }
     ]
-   }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
   },
   "08": {
    "set": "clinic",
    "cam": {
-    "shot": "closeup",
-    "subject": "two:hero,baker",
+    "shot": "medium",
+    "subject": "hero",
     "headroom": 0.19,
     "fov": 46.0,
     "fovTo": 37.0,
@@ -1094,13 +1346,35 @@
    },
    "figs": {
     "hero": {
+     "walk": {
+      "via": [
+       [
+        3.6,
+        0.0,
+        4.8
+       ],
+       [
+        2.6,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14,
+      "autoIdle": true,
+      "stopF": 8
+     },
+     "facing": 90.0,
+     "look": [
+      1.0,
+      0.0,
+      4.8
+     ],
      "at": [
       3.6,
       0.0,
       4.8
-     ],
-     "facing": 90.0,
-     "look": "baker"
+     ]
     },
     "baker": {
      "at": [
@@ -1112,17 +1386,34 @@
      "look": "hero"
     }
    },
+   "props": [
+    {
+     "id": "paper-hero",
+     "item": "paper",
+     "heldBy": "hero"
+    }
+   ],
    "acts": {
     "hero": [
-     {
-      "kind": "reach",
-      "f": 2,
-      "len": 43
-     },
      {
       "kind": "expr",
       "f": 4,
       "expr": "happy"
+     },
+     {
+      "f": 5,
+      "kind": "reach",
+      "target": [
+       1.0,
+       0.0,
+       4.8
+      ],
+      "len": 22
+     },
+     {
+      "f": 19,
+      "kind": "lookHands",
+      "len": 88
      }
     ],
     "baker": [
@@ -1134,6 +1425,41 @@
     ]
    },
    "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 13,
+       "item": "paper"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "paper",
+      "from": [
+       1.0,
+       0.0,
+       4.8
+      ],
+      "land": [
+       1.0,
+       0.0,
+       4.8
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 9,
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
     "tags": [
      "exit:hero@0-18",
      "exit:baker@0-18"
@@ -1142,13 +1468,13 @@
      {
       "f": 0,
       "pos": [
-       -8.105,
-       2.117,
-       15.068
+       0.093,
+       0.758,
+       4.8
       ],
       "look": [
-       0.9,
-       1.521,
+       2.56,
+       0.605,
        4.8
       ],
       "fov": 46.0,
@@ -1157,13 +1483,13 @@
      {
       "f": 48,
       "pos": [
-       -10.979,
-       1.067,
-       17.427
+       -0.907,
+       0.55,
+       4.678
       ],
       "look": [
-       0.9,
-       1.521,
+       1.96,
+       0.605,
        4.8
       ],
       "fov": 37.0,
@@ -1179,32 +1505,24 @@
        8,
        "end"
       ]
-     },
-     {
-      "id": "baker",
-      "f": [
-       8,
-       "end"
-      ]
      }
     ],
     "open": false
    },
    "frame": [
-    "hero",
-    "baker"
+    "hero"
    ]
   },
   "09": {
    "set": "market",
    "cam": {
-    "shot": "two_shot",
-    "subject": "baker",
-    "headroom": 0.28,
+    "shot": "closeup",
+    "subject": "hero",
+    "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "two_shot",
+      "shot": "closeup",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -1229,16 +1547,16 @@
     ]
    },
    "figs": {
-    "baker": {
+    "hero": {
      "walk": {
       "via": [
        [
-        -1.8,
+        -2.5,
         0.0,
         4.8
        ],
        [
-        1.0,
+        3.5,
         0.0,
         4.8
        ]
@@ -1246,39 +1564,37 @@
       "start": 0,
       "speed": 0.06,
       "autoIdle": true,
-      "stopF": 47
+      "stopF": 100
      },
      "facing": -90.0,
-     "look": "hero",
      "at": [
-      -1.8,
+      -2.5,
       0.0,
       4.8
      ]
     },
-    "hero": {
+    "baker": {
      "at": [
-      3.6,
+      -10.0,
       0.0,
-      4.8
+      4.5
      ],
-     "facing": 0,
-     "look": "baker"
+     "facing": 0
     }
    },
    "cut": true,
    "acts": {
-    "baker": [
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "sad"
-     }
-    ],
     "hero": [
      {
       "kind": "expr",
       "f": 8,
+      "expr": "sad"
+     }
+    ],
+    "baker": [
+     {
+      "kind": "expr",
+      "f": 4,
       "expr": "sad"
      }
     ]
@@ -1296,13 +1612,13 @@
      {
       "f": 0,
       "pos": [
-       2.416,
-       1.703,
-       5.851
+       -0.165,
+       1.742,
+       5.382
       ],
       "look": [
-       -1.8,
-       1.092,
+       -2.5,
+       1.404,
        4.8
       ],
       "fov": 50.0,
@@ -1311,13 +1627,13 @@
      {
       "f": 33,
       "pos": [
-       3.753,
-       1.703,
-       3.457
+       2.938,
+       1.742,
+       5.052
       ],
       "look": [
-       -0.379,
-       1.092,
+       0.545,
+       1.404,
        4.8
       ],
       "fov": 44.0,
@@ -1326,13 +1642,13 @@
      {
       "f": 34,
       "pos": [
-       2.111,
-       1.796,
-       3.991
+       2.843,
+       1.658,
+       4.053
       ],
       "look": [
-       -0.379,
-       1.521,
+       0.545,
+       1.404,
        4.8
       ],
       "fov": 44.0,
@@ -1342,13 +1658,13 @@
      {
       "f": 43,
       "pos": [
-       2.615,
-       1.796,
-       4.8
+       3.559,
+       1.658,
+       3.817
       ],
       "look": [
-       -0.003,
-       1.521,
+       1.351,
+       1.404,
        4.8
       ],
       "fov": 38.0,
@@ -1357,13 +1673,13 @@
      {
       "f": 67,
       "pos": [
-       2.615,
-       1.796,
-       4.8
+       3.559,
+       1.658,
+       3.817
       ],
       "look": [
-       -0.003,
-       1.521,
+       1.351,
+       1.404,
        4.8
       ],
       "fov": 35.0,
@@ -1374,7 +1690,7 @@
    "compose": {
     "see": [
      {
-      "id": "baker",
+      "id": "hero",
       "f": [
        0,
        "mid"
@@ -1383,20 +1699,20 @@
     ]
    },
    "frame": [
-    "baker"
+    "hero"
    ],
    "fit": false
   },
   "10": {
    "set": "clinic",
    "cam": {
-    "shot": "closeup",
+    "shot": "medium",
     "subject": "two:baker,hero",
     "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "closeup",
+      "shot": "medium",
       "move": "orbit",
       "start": 0,
       "end": "mid",
@@ -1496,12 +1812,12 @@
       "f": 0,
       "pos": [
        -3.425,
-       3.038,
+       2.609,
        16.369
       ],
       "look": [
        0.9,
-       1.521,
+       1.092,
        4.8
       ],
       "fov": 50.0,
@@ -1577,35 +1893,291 @@
     "shot": "two_shot",
     "subject": "two:hero,baker",
     "headroom": 0.28,
-    "min_d": 3.2,
-    "shots": [
+    "fov": 41.0,
+    "fovTo": 52.0,
+    "azimuth": 0.0,
+    "azimuthTo": -4.0,
+    "ease": "cubicOut",
+    "elevation": 3.5,
+    "elevationTo": 13.0,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.4,
+      0.0,
+      4.8
+     ],
+     "facing": -75,
+     "look": "baker"
+    },
+    "baker": {
+     "at": [
+      1.4,
+      0.0,
+      4.8
+     ],
+     "facing": 75,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "potion-hero",
+     "item": "potion",
+     "heldBy": "hero"
+    },
+    {
+     "id": "potion-baker",
+     "item": "potion",
+     "heldBy": "baker"
+    }
+   ],
+   "acts": {
+    "hero": [
      {
-      "shot": "two_shot",
-      "move": "crane",
-      "start": 0,
-      "end": "mid",
-      "azimuth": 0,
-      "azimuthTo": 6,
-      "elevation": 24,
-      "elevationTo": 10,
-      "fov": 52,
-      "fovTo": 47,
-      "ease": "cubicOut"
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
      },
      {
-      "shot": "closeup",
-      "move": "push",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 12,
-      "azimuthTo": 4,
-      "elevation": -2,
-      "elevationTo": 3,
-      "fov": 42,
-      "fovTo": 36,
+      "f": 5,
+      "kind": "reach",
+      "target": [
+       1.4,
+       1.05,
+       4.8
+      ],
+      "len": 24
+     }
+    ],
+    "baker": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     },
+     {
+      "f": 9,
+      "kind": "reach",
+      "target": [
+       -0.4,
+       1.05,
+       4.8
+      ],
+      "len": 20
+     },
+     {
+      "f": 22,
+      "kind": "lookHands",
+      "len": 110
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.5,
+         0.0,
+         2.4
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "potion"
+      },
+      {
+       "f": 10,
+       "item": null
+      }
+     ],
+     "baker": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 15,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       -0.4,
+       1.05,
+       4.8
+      ],
+      "land": [
+       -0.4,
+       1.05,
+       4.8
+      ],
+      "f": 10,
+      "toss": 1,
+      "pickup": {
+       "f": 11,
+       "by": "baker",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.5,
+       1.566,
+       12.545
+      ],
+      "look": [
+       0.5,
+       1.092,
+       4.8
+      ],
+      "fov": 41.0,
+      "ease": "linear"
+     },
+     {
+      "f": 86,
+      "pos": [
+       0.044,
+       2.6,
+       11.316
+      ],
+      "look": [
+       0.5,
+       1.092,
+       4.8
+      ],
+      "fov": 52.0,
       "ease": "cubicOut"
      }
     ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "baker"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "baker"
+   ]
+  },
+  "12": {
+   "set": "clinic",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "hero",
+    "headroom": 0.19,
+    "fov": 46.0,
+    "fovTo": 37.0,
+    "azimuth": 0.0,
+    "azimuthTo": -2.0,
+    "ease": "expoOut",
+    "elevation": 2.5,
+    "elevationTo": -1.5,
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
@@ -1614,8 +2186,12 @@
       0.0,
       4.8
      ],
-     "facing": 0,
-     "look": "baker"
+     "facing": 0.0,
+     "look": [
+      1.0,
+      0.0,
+      4.8
+     ]
     },
     "baker": {
      "at": [
@@ -1628,17 +2204,34 @@
     }
    },
    "cut": true,
+   "props": [
+    {
+     "id": "potion-hero",
+     "item": "potion",
+     "heldBy": "hero"
+    }
+   ],
    "acts": {
     "hero": [
      {
-      "kind": "palms",
-      "f": 2,
-      "len": 81
-     },
-     {
       "kind": "expr",
       "f": 4,
-      "expr": "happy"
+      "expr": "shock"
+     },
+     {
+      "f": 4,
+      "kind": "reach",
+      "target": [
+       1.0,
+       0.0,
+       4.8
+      ],
+      "len": 22
+     },
+     {
+      "f": 18,
+      "kind": "lookHands",
+      "len": 88
      }
     ],
     "baker": [
@@ -1649,214 +2242,99 @@
      }
     ]
    },
-   "compose": {
-    "see": [
-     {
-      "id": "hero",
-      "f": [
-       0,
-       "mid"
-      ]
-     },
-     {
-      "id": "baker",
-      "f": [
-       0,
-       "mid"
-      ]
-     }
-    ]
-   },
-   "frame": [
-    "hero",
-    "baker"
-   ],
-   "fit": false,
    "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 12,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       1.0,
+       0.0,
+       4.8
+      ],
+      "land": [
+       1.0,
+       0.0,
+       4.8
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 8,
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
+    "tags": [
+     "exit:baker@0-end"
+    ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       -0.4,
-       4.52,
-       12.499
-      ],
-      "look": [
-       -0.4,
-       1.092,
-       4.8
-      ],
-      "fov": 52.0,
-      "ease": "linear"
-     },
-     {
-      "f": 43,
-      "pos": [
-       1.825,
-       1.147,
-       15.267
-      ],
-      "look": [
-       -0.4,
-       1.521,
-       4.8
-      ],
-      "fov": 42.0,
-      "ease": "linear"
-     },
-     {
-      "f": 86,
-      "pos": [
-       0.481,
-       2.183,
-       17.402
-      ],
-      "look": [
-       -0.4,
-       1.521,
-       4.8
-      ],
-      "fov": 36.0,
-      "ease": "cubicOut"
-     }
-    ]
-   }
-  },
-  "12": {
-   "set": "clinic",
-   "cam": {
-    "shot": "closeup",
-    "subject": "hero",
-    "headroom": 0.19,
-    "min_d": 3.2,
-    "shots": [
-     {
-      "shot": "closeup",
-      "move": "push",
-      "start": 0,
-      "end": "mid",
-      "azimuth": -10,
-      "azimuthTo": -2,
-      "elevation": 3,
-      "fov": 42,
-      "fovTo": 36,
-      "ease": "cubicOut"
-     },
-     {
-      "shot": "wide",
-      "move": "pull_back",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 10,
-      "azimuthTo": 20,
-      "elevation": 8,
-      "elevationTo": 16,
-      "fov": 48,
-      "fovTo": 56,
-      "ease": "cubicOut"
-     }
-    ]
-   },
-   "figs": {
-    "hero": {
-     "at": [
-      1.0,
-      0.0,
-      4.8
-     ],
-     "facing": 0
-    }
-   },
-   "cut": true,
-   "acts": {
-    "hero": [
-     {
-      "kind": "doubleTake",
-      "f": 2,
-      "len": 62
-     },
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "shock"
-     }
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "hero",
-      "f": [
-       0,
-       "mid"
-      ]
-     }
-    ]
-   },
-   "frame": [
-    "hero"
-   ],
-   "fit": false,
-   "raw": {
-    "cam": [
-     {
-      "f": 0,
-      "pos": [
-       0.579,
-       1.531,
-       7.19
+       1.0,
+       0.75,
+       8.127
       ],
       "look": [
        1.0,
-       1.404,
+       0.605,
        4.8
       ],
-      "fov": 42.0,
-      "ease": "linear"
-     },
-     {
-      "f": 34,
-      "pos": [
-       1.898,
-       1.734,
-       9.891
-      ],
-      "look": [
-       1.0,
-       1.008,
-       4.8
-      ],
-      "fov": 48.0,
+      "fov": 46.0,
       "ease": "linear"
      },
      {
       "f": 67,
       "pos": [
-       2.716,
-       2.447,
-       9.515
+       0.884,
+       0.55,
+       8.127
       ],
       "look": [
        1.0,
-       1.008,
+       0.605,
        4.8
       ],
-      "fov": 56.0,
-      "ease": "cubicOut"
+      "fov": 37.0,
+      "ease": "expoOut"
      }
     ]
-   }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
   },
   "13": {
    "set": "market",
    "cam": {
-    "shot": "closeup",
+    "shot": "medium",
     "subject": "two:baker,hero",
     "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "closeup",
+      "shot": "medium",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -1885,7 +2363,7 @@
    "figs": {
     "baker": {
      "at": [
-      -1.8,
+      -2.5,
       0.0,
       4.8
      ],
@@ -1894,7 +2372,7 @@
     },
     "hero": {
      "at": [
-      3.6,
+      3.5,
       0.0,
       4.8
      ],
@@ -1957,13 +2435,13 @@
      {
       "f": 0,
       "pos": [
-       2.09,
-       0.653,
+       1.69,
+       0.55,
        17.156
       ],
       "look": [
-       0.9,
-       1.521,
+       0.5,
+       1.092,
        4.8
       ],
       "fov": 50.0,
@@ -1972,12 +2450,12 @@
      {
       "f": 34,
       "pos": [
-       -2.876,
+       2.989,
        2.146,
-       19.399
+       19.673
       ],
       "look": [
-       0.683,
+       0.418,
        4.29,
        6.232
       ],
@@ -1987,12 +2465,12 @@
      {
       "f": 67,
       "pos": [
-       1.34,
+       7.737,
        2.268,
-       21.605
+       19.973
       ],
       "look": [
-       0.683,
+       0.418,
        4.29,
        6.232
       ],
@@ -2005,62 +2483,98 @@
   "14": {
    "set": "market",
    "cam": {
-    "shot": "medium",
-    "subject": "hero",
+    "shot": "high_angle",
+    "subject": "odo",
     "headroom": 0.19,
-    "fov": 46.0,
-    "fovTo": 41.0,
-    "azimuth": 0.0,
-    "azimuthTo": 2.0,
-    "ease": "cubicOut",
-    "elevation": 22.0,
-    "elevationTo": 5.0,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "high_angle",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "low_angle",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
    },
    "figs": {
+    "odo": {
+     "walk": {
+      "via": [
+       [
+        -10.0,
+        0.0,
+        4.5
+       ],
+       [
+        -2.544,
+        0.0,
+        6.549
+       ],
+       [
+        2.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 100
+     },
+     "facing": -88.6,
+     "look": "hero",
+     "at": [
+      -10.0,
+      0.0,
+      4.5
+     ]
+    },
     "hero": {
      "at": [
-      3.6,
+      3.5,
       0.0,
       4.8
      ],
      "facing": 0
     },
-    "odo": {
-     "at": [
-      1.0,
-      0.0,
-      4.8
-     ],
-     "facing": 0,
-     "look": "hero"
-    },
     "baker": {
      "at": [
-      -1.8,
+      -2.5,
       0.0,
       4.8
      ]
     }
    },
    "acts": {
-    "hero": [
-     {
-      "kind": "headDrop",
-      "f": 2,
-      "len": 52
-     },
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "sad"
-     }
-    ],
     "odo": [
      {
       "kind": "expr",
       "f": 8,
+      "expr": "sad"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
       "expr": "sad"
      }
     ],
@@ -2074,6 +2588,358 @@
    },
    "raw": {
     "tags": [
+     "exit:hero@0-end",
+     "exit:baker@0-end",
+     "exit:odo@0-18"
+    ],
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -5.997,
+       1.675,
+       5.603
+      ],
+      "look": [
+       -10.0,
+       1.092,
+       4.5
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 28,
+      "pos": [
+       1.653,
+       1.675,
+       7.053
+      ],
+      "look": [
+       -2.464,
+       1.092,
+       6.518
+      ],
+      "fov": 44.0,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 29,
+      "pos": [
+       0.984,
+       0.84,
+       5.49
+      ],
+      "look": [
+       -2.464,
+       1.092,
+       6.518
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 38,
+      "pos": [
+       2.568,
+       0.84,
+       6.054
+      ],
+      "look": [
+       -1.029,
+       1.092,
+       5.966
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 57,
+      "pos": [
+       2.568,
+       0.84,
+       6.054
+      ],
+      "look": [
+       -1.029,
+       1.092,
+       5.966
+      ],
+      "fov": 35.0,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "odo",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "odo"
+   ],
+   "fit": false
+  },
+  "15": {
+   "set": "market",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "two:hero,odo",
+    "headroom": 0.19,
+    "fov": 41.0,
+    "fovTo": 52.0,
+    "azimuth": 0.0,
+    "azimuthTo": -4.0,
+    "ease": "cubicOut",
+    "elevation": 3.5,
+    "elevationTo": 13.0,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.5,
+      0.0,
+      4.8
+     ],
+     "facing": 90.0,
+     "look": "odo"
+    },
+    "odo": {
+     "at": [
+      2.0,
+      0.0,
+      4.8
+     ],
+     "facing": -90.0,
+     "look": "hero"
+    },
+    "baker": {
+     "at": [
+      -2.5,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "potion-hero",
+     "item": "potion",
+     "heldBy": "hero"
+    },
+    {
+     "id": "potion-odo",
+     "item": "potion",
+     "heldBy": "odo"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     },
+     {
+      "f": 5,
+      "kind": "reach",
+      "target": [
+       2.0,
+       1.05,
+       4.8
+      ],
+      "len": 24
+     }
+    ],
+    "odo": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     },
+     {
+      "f": 9,
+      "kind": "reach",
+      "target": [
+       3.5,
+       1.05,
+       4.8
+      ],
+      "len": 20
+     },
+     {
+      "f": 22,
+      "kind": "lookHands",
+      "len": 110
+     }
+    ],
+    "baker": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.5,
+         0.0,
+         2.4
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "potion"
+      },
+      {
+       "f": 10,
+       "item": null
+      }
+     ],
+     "odo": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 15,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       3.5,
+       1.05,
+       4.8
+      ],
+      "land": [
+       3.5,
+       1.05,
+       4.8
+      ],
+      "f": 10,
+      "toss": 1,
+      "pickup": {
+       "f": 11,
+       "by": "odo",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
+    "tags": [
      "exit:hero@0-18",
      "exit:odo@0-18",
      "exit:baker@0-18"
@@ -2082,31 +2948,31 @@
      {
       "f": 0,
       "pos": [
-       3.6,
-       2.323,
-       8.054
+       5.074,
+       1.507,
+       11.166
       ],
       "look": [
-       3.6,
-       1.008,
-       4.8
-      ],
-      "fov": 46.0,
-      "ease": "linear"
-     },
-     {
-      "f": 57,
-      "pos": [
-       3.722,
-       1.314,
-       8.295
-      ],
-      "look": [
-       3.6,
-       1.008,
+       2.75,
+       1.092,
        4.8
       ],
       "fov": 41.0,
+      "ease": "linear"
+     },
+     {
+      "f": 143,
+      "pos": [
+       4.248,
+       2.343,
+       10.006
+      ],
+      "look": [
+       2.75,
+       1.092,
+       4.8
+      ],
+      "fov": 52.0,
       "ease": "cubicOut"
      }
     ]
@@ -2119,202 +2985,12 @@
        8,
        "end"
       ]
-     }
-    ],
-    "open": false
-   },
-   "frame": [
-    "hero"
-   ]
-  },
-  "15": {
-   "set": "market",
-   "cam": {
-    "shot": "medium",
-    "subject": "two:hero,odo",
-    "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22,
-    "shots": [
-     {
-      "shot": "medium",
-      "move": "orbit",
-      "start": 0,
-      "end": "mid",
-      "azimuth": -18,
-      "azimuthTo": -4,
-      "elevation": 7,
-      "fov": 50,
-      "fovTo": 46,
-      "ease": "inOut"
-     },
-     {
-      "shot": "closeup",
-      "move": "snap_zoom",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 4,
-      "azimuthTo": 0,
-      "fov": 46,
-      "fovTo": 35,
-      "ease": "expoOut"
-     }
-    ]
-   },
-   "figs": {
-    "hero": {
-     "at": [
-      3.6,
-      0.0,
-      4.8
-     ],
-     "facing": 90.0,
-     "look": "odo"
-    },
-    "odo": {
-     "at": [
-      1.0,
-      0.0,
-      4.8
-     ],
-     "facing": 0,
-     "look": "hero"
-    },
-    "baker": {
-     "at": [
-      -1.8,
-      0.0,
-      4.8
-     ]
-    }
-   },
-   "acts": {
-    "hero": [
-     {
-      "kind": "palms",
-      "f": 2,
-      "len": 138
-     },
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "happy"
-     }
-    ],
-    "odo": [
-     {
-      "kind": "expr",
-      "f": 8,
-      "expr": "worried"
-     }
-    ],
-    "baker": [
-     {
-      "kind": "expr",
-      "f": 12,
-      "expr": "worried"
-     }
-    ]
-   },
-   "raw": {
-    "tags": [
-     "exit:hero@0-18",
-     "exit:odo@0-18",
-     "exit:baker@0-18"
-    ],
-    "cam": [
-     {
-      "f": 0,
-      "pos": [
-       -4.777,
-       2.103,
-       9.01
-      ],
-      "look": [
-       2.3,
-       1.092,
-       4.8
-      ],
-      "fov": 50.0,
-      "ease": "linear"
-     },
-     {
-      "f": 71,
-      "pos": [
-       -4.124,
-       2.203,
-       11.168
-      ],
-      "look": [
-       2.3,
-       1.092,
-       4.8
-      ],
-      "fov": 46.0,
-      "ease": "inOut"
-     },
-     {
-      "f": 72,
-      "pos": [
-       -3.186,
-       2.474,
-       12.014
-      ],
-      "look": [
-       2.3,
-       1.521,
-       4.8
-      ],
-      "fov": 46.0,
-      "ease": "linear",
-      "cut": true
-     },
-     {
-      "f": 81,
-      "pos": [
-       -5.746,
-       2.803,
-       13.973
-      ],
-      "look": [
-       2.3,
-       1.521,
-       4.8
-      ],
-      "fov": 35.0,
-      "ease": "expoOut"
-     },
-     {
-      "f": 143,
-      "pos": [
-       -5.746,
-       2.803,
-       13.973
-      ],
-      "look": [
-       2.3,
-       1.521,
-       4.8
-      ],
-      "fov": 31.5,
-      "ease": "linear"
-     }
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "hero",
-      "f": [
-       0,
-       "mid"
-      ]
      },
      {
       "id": "odo",
       "f": [
-       0,
-       "mid"
+       8,
+       "end"
       ]
      }
     ],
@@ -2323,8 +2999,7 @@
    "frame": [
     "hero",
     "odo"
-   ],
-   "fit": false
+   ]
   },
   "16": {
    "set": "clinic",
@@ -2367,7 +3042,7 @@
      {
       "kind": "point",
       "f": 2,
-      "len": 43
+      "len": 52
      },
      {
       "kind": "expr",
@@ -2440,14 +3115,14 @@
   "17": {
    "set": "clinic",
    "cam": {
-    "shot": "medium",
+    "shot": "wide",
     "subject": "pell",
-    "headroom": 0.19,
+    "headroom": 0.28,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "face_closeup",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -2515,7 +3190,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 71
+      "len": 81
      },
      {
       "kind": "expr",
@@ -2540,13 +3215,13 @@
      {
       "f": 0,
       "pos": [
-       4.74,
-       1.291,
-       5.459
+       3.397,
+       1.649,
+       5.223
       ],
       "look": [
        1.0,
-       1.092,
+       1.521,
        4.8
       ],
       "fov": 42.0,
@@ -2641,12 +3316,12 @@
      "walk": {
       "via": [
        [
-        -1.8,
+        -2.5,
         0.0,
         4.8
        ],
        [
-        1.0,
+        0.5,
         0.0,
         4.8
        ]
@@ -2654,19 +3329,19 @@
       "start": 0,
       "speed": 0.06,
       "autoIdle": true,
-      "stopF": 47
+      "stopF": 50
      },
      "facing": -90.0,
      "look": "hero",
      "at": [
-      -1.8,
+      -2.5,
       0.0,
       4.8
      ]
     },
     "hero": {
      "at": [
-      3.6,
+      3.5,
       0.0,
       4.8
      ],
@@ -2716,12 +3391,12 @@
      {
       "f": 0,
       "pos": [
-       1.956,
+       1.256,
        0.827,
        4.272
       ],
       "look": [
-       -1.8,
+       -2.5,
        1.092,
        4.8
       ],
@@ -2731,12 +3406,12 @@
      {
       "f": 38,
       "pos": [
-       2.169,
+       1.569,
        1.705,
        5.346
       ],
       "look": [
-       -0.4,
+       -1.0,
        1.521,
        4.8
       ],
@@ -2746,12 +3421,12 @@
      {
       "f": 76,
       "pos": [
-       3.319,
+       2.819,
        1.705,
        3.567
       ],
       "look": [
-       1.0,
+       0.5,
        1.521,
        4.8
       ],
@@ -2764,14 +3439,14 @@
   "19": {
    "set": "market",
    "cam": {
-    "shot": "medium",
-    "subject": "two:hero,baker",
+    "shot": "closeup",
+    "subject": "girl",
     "headroom": 0.19,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "closeup",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -2796,51 +3471,64 @@
     ]
    },
    "figs": {
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        -2.5,
+        0.0,
+        4.8
+       ],
+       [
+        0.5,
+        0.0,
+        6.55
+       ],
+       [
+        2.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 100
+     },
+     "facing": -90.0,
+     "look": "hero",
+     "at": [
+      -2.5,
+      0.0,
+      4.8
+     ]
+    },
     "hero": {
      "at": [
-      3.6,
+      3.5,
       0.0,
       4.8
      ],
-     "facing": 71.6,
-     "look": "baker"
-    },
-    "baker": {
-     "at": [
-      -1.8,
-      0.0,
-      4.8
-     ],
-     "facing": -71.6,
-     "look": "hero"
+     "facing": 0,
+     "look": "girl"
     },
     "pell": {
      "at": [
-      1.0,
+      0.5,
       0.0,
       4.8
      ]
     }
    },
    "acts": {
-    "hero": [
-     {
-      "kind": "headDrop",
-      "f": 2,
-      "len": 100
-     },
+    "girl": [
      {
       "kind": "expr",
-      "f": 2,
+      "f": 4,
       "expr": "sad"
      }
     ],
-    "baker": [
-     {
-      "kind": "lookUp",
-      "f": 8,
-      "len": 94
-     },
+    "hero": [
      {
       "kind": "expr",
       "f": 8,
@@ -2857,8 +3545,8 @@
    },
    "raw": {
     "tags": [
+     "exit:girl@0-18",
      "exit:hero@0-18",
-     "exit:baker@0-18",
      "exit:pell@0-18"
     ],
     "whip": [
@@ -2873,13 +3561,13 @@
      {
       "f": 0,
       "pos": [
-       -2.081,
-       2.824,
-       16.757
+       -0.165,
+       1.742,
+       5.382
       ],
       "look": [
-       0.9,
-       1.092,
+       -2.5,
+       1.404,
        4.8
       ],
       "fov": 50.0,
@@ -2888,14 +3576,14 @@
      {
       "f": 52,
       "pos": [
-       -0.587,
-       3.091,
-       18.944
+       2.907,
+       1.742,
+       6.785
       ],
       "look": [
-       1.606,
-       4.388,
-       5.439
+       0.514,
+       1.404,
+       6.533
       ],
       "fov": 44.0,
       "ease": "cubicOut"
@@ -2903,14 +3591,14 @@
      {
       "f": 53,
       "pos": [
-       5.314,
-       2.593,
-       18.384
+       2.813,
+       1.658,
+       5.787
       ],
       "look": [
-       1.606,
-       4.388,
-       5.439
+       0.514,
+       1.404,
+       6.533
       ],
       "fov": 44.0,
       "ease": "linear",
@@ -2919,14 +3607,14 @@
      {
       "f": 62,
       "pos": [
-       -5.917,
-       2.854,
-       20.111
+       3.188,
+       1.658,
+       6.233
       ],
       "look": [
-       1.606,
-       4.388,
-       5.439
+       0.771,
+       1.404,
+       6.233
       ],
       "fov": 38.0,
       "ease": "expoOut"
@@ -2934,14 +3622,14 @@
      {
       "f": 105,
       "pos": [
-       -5.917,
-       2.854,
-       20.111
+       3.188,
+       1.658,
+       6.233
       ],
       "look": [
-       1.606,
-       4.388,
-       5.439
+       0.771,
+       1.404,
+       6.233
       ],
       "fov": 35.0,
       "ease": "linear"
@@ -2951,14 +3639,7 @@
    "compose": {
     "see": [
      {
-      "id": "hero",
-      "f": [
-       0,
-       "mid"
-      ]
-     },
-     {
-      "id": "baker",
+      "id": "girl",
       "f": [
        0,
        "mid"
@@ -2968,21 +3649,20 @@
     "open": false
    },
    "frame": [
-    "hero",
-    "baker"
+    "girl"
    ],
    "fit": false
   },
   "20": {
    "set": "home",
    "cam": {
-    "shot": "closeup",
+    "shot": "medium",
     "subject": "girl",
     "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "closeup",
+      "shot": "medium",
       "move": "orbit",
       "start": 0,
       "end": "mid",
@@ -3065,33 +3745,112 @@
      }
     ]
    },
-   "compose": {
-    "see": [
+   "raw": {
+    "blockProps": [
      {
-      "id": "girl",
-      "f": [
-       0,
-       "mid"
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         36.0,
+         1.0,
+         -1.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
       ]
      }
-    ]
-   },
-   "frame": [
-    "girl"
-   ],
-   "fit": false,
-   "raw": {
+    ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       34.494,
-       1.7,
-       0.245
+       35.513,
+       1.436,
+       0.577
       ],
       "look": [
        32.2,
-       1.404,
+       1.008,
        -0.5
       ],
       "fov": 50.0,
@@ -3100,13 +3859,13 @@
      {
       "f": 61,
       "pos": [
-       36.406,
-       1.7,
-       -0.332
+       37.475,
+       1.436,
+       -0.257
       ],
       "look": [
        34.0,
-       1.404,
+       1.008,
        -0.5
       ],
       "fov": 46.0,
@@ -3159,18 +3918,33 @@
       "ease": "linear"
      }
     ]
-   }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "girl"
+   ],
+   "fit": false
   },
   "21": {
    "set": "clinic",
    "cam": {
-    "shot": "closeup",
+    "shot": "two_shot",
     "subject": "pell",
-    "headroom": 0.19,
+    "headroom": 0.28,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "closeup",
+      "shot": "two_shot",
       "move": "crane",
       "start": 0,
       "end": "mid",
@@ -3243,12 +4017,12 @@
       "f": 0,
       "pos": [
        1.0,
-       2.592,
-       7.205
+       2.877,
+       8.808
       ],
       "look": [
        1.0,
-       1.521,
+       1.092,
        4.8
       ],
       "fov": 52.0,
@@ -3290,88 +4064,67 @@
   "22": {
    "set": "market",
    "cam": {
-    "shot": "medium",
-    "subject": "pell",
+    "shot": "low_angle",
+    "subject": "two:pell,baker",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "shots": [
-     {
-      "shot": "medium",
-      "move": "push",
-      "start": 0,
-      "end": "mid",
-      "azimuth": -10,
-      "azimuthTo": -2,
-      "elevation": 3,
-      "fov": 42,
-      "fovTo": 36,
-      "ease": "cubicOut"
-     },
-     {
-      "shot": "wide",
-      "move": "pull_back",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 10,
-      "azimuthTo": 20,
-      "elevation": 8,
-      "elevationTo": 16,
-      "fov": 48,
-      "fovTo": 56,
-      "ease": "cubicOut"
-     }
-    ]
+    "fov": 46.0,
+    "fovTo": 41.0,
+    "azimuth": 0.0,
+    "azimuthTo": 2.0,
+    "ease": "cubicOut",
+    "elevation": -10.0,
+    "elevationTo": 4.0,
+    "min_d": 3.2
    },
    "figs": {
     "pell": {
-     "walk": {
-      "via": [
-       [
-        -1.8,
-        0.0,
-        4.8
-       ],
-       [
-        1.0,
-        0.0,
-        4.8
-       ]
-      ],
-      "start": 0,
-      "speed": 0.06,
-      "autoIdle": true,
-      "stopF": 47
-     },
-     "facing": -90.0,
-     "look": "baker",
      "at": [
-      -1.8,
-      0.0,
-      4.8
-     ]
-    },
-    "baker": {
-     "at": [
-      3.6,
+      -0.4,
       0.0,
       4.8
      ],
-     "facing": 0,
+     "facing": -75,
+     "look": "baker"
+    },
+    "baker": {
+     "at": [
+      1.4,
+      0.0,
+      4.8
+     ],
+     "facing": 75,
      "look": "pell"
     }
    },
    "cut": true,
+   "props": [
+    {
+     "id": "potion-pell",
+     "item": "potion",
+     "heldBy": "pell"
+    },
+    {
+     "id": "potion-baker",
+     "item": "potion",
+     "heldBy": "baker"
+    }
+   ],
    "acts": {
     "pell": [
-     {
-      "kind": "bounce",
-      "f": 2,
-      "len": 62
-     },
      {
       "kind": "expr",
       "f": 4,
       "expr": "happy"
+     },
+     {
+      "f": 5,
+      "kind": "reach",
+      "target": [
+       1.4,
+       1.05,
+       4.8
+      ],
+      "len": 24
      }
     ],
     "baker": [
@@ -3379,73 +4132,117 @@
       "kind": "expr",
       "f": 8,
       "expr": "happy"
+     },
+     {
+      "f": 9,
+      "kind": "reach",
+      "target": [
+       -0.4,
+       1.05,
+       4.8
+      ],
+      "len": 20
+     },
+     {
+      "f": 22,
+      "kind": "lookHands",
+      "len": 110
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "pell": [
+      {
+       "f": 0,
+       "item": "potion"
+      },
+      {
+       "f": 10,
+       "item": null
+      }
+     ],
+     "baker": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 15,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       -0.4,
+       1.05,
+       4.8
+      ],
+      "land": [
+       -0.4,
+       1.05,
+       4.8
+      ],
+      "f": 10,
+      "toss": 1,
+      "pickup": {
+       "f": 11,
+       "by": "baker",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.5,
+       0.55,
+       11.531
+      ],
+      "look": [
+       0.5,
+       1.092,
+       4.8
+      ],
+      "fov": 46.0,
+      "ease": "linear"
+     },
+     {
+      "f": 67,
+      "pos": [
+       0.77,
+       1.633,
+       12.536
+      ],
+      "look": [
+       0.5,
+       1.092,
+       4.8
+      ],
+      "fov": 41.0,
+      "ease": "cubicOut"
      }
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "pell",
-      "f": [
-       0,
-       "mid"
-      ]
+      "id": "pell"
+     },
+     {
+      "id": "baker"
      }
     ]
    },
    "frame": [
-    "pell"
-   ],
-   "fit": false,
-   "raw": {
-    "cam": [
-     {
-      "f": 0,
-      "pos": [
-       1.94,
-       1.291,
-       5.459
-      ],
-      "look": [
-       -1.8,
-       1.092,
-       4.8
-      ],
-      "fov": 42.0,
-      "ease": "linear"
-     },
-     {
-      "f": 34,
-      "pos": [
-       5.136,
-       1.879,
-       3.828
-      ],
-      "look": [
-       -0.379,
-       1.092,
-       4.8
-      ],
-      "fov": 48.0,
-      "ease": "linear"
-     },
-     {
-      "f": 67,
-      "pos": [
-       6.108,
-       2.651,
-       2.941
-      ],
-      "look": [
-       1.0,
-       1.092,
-       4.8
-      ],
-      "fov": 56.0,
-      "ease": "cubicOut"
-     }
-    ]
-   }
+    "pell",
+    "baker"
+   ]
   },
   "23": {
    "set": "gate",
@@ -3631,41 +4428,15 @@
     "shot": "whip_pan",
     "subject": "creeper",
     "headroom": 0.19,
-    "azimuth": 18.0,
-    "azimuthTo": 72.0,
+    "azimuth": 46.0,
+    "azimuthTo": 78.0,
     "elevation": 4.0,
     "elevationTo": 4.0,
     "fov": 48.0,
     "fovTo": 44.0,
     "ease": "expoIn",
     "min_d": 3.2,
-    "blend": 0.22,
-    "shots": [
-     {
-      "shot": "whip_pan",
-      "move": "push",
-      "start": 0,
-      "end": "mid",
-      "azimuth": -14,
-      "azimuthTo": -6,
-      "elevation": 8,
-      "fov": 50,
-      "fovTo": 44,
-      "ease": "cubicOut",
-      "elevationTo": 4.0
-     },
-     {
-      "shot": "closeup",
-      "move": "whip",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 18,
-      "azimuthTo": 0,
-      "fov": 44,
-      "fovTo": 38,
-      "blur": true
-     }
-    ]
+    "blend": 0.22
    },
    "figs": {
     "creeper": {
@@ -3737,90 +4508,38 @@
       "len": 8,
       "dir": "h",
       "amt": 1.0
-     },
-     {
-      "f": "mid",
-      "len": 8,
-      "dir": "h",
-      "amt": 1.0
      }
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       3.151,
-       1.593,
-       5.71
+       0.797,
+       1.329,
+       1.238
       ],
       "look": [
        -0.5,
        1.064,
        4.8
       ],
-      "fov": 50.0,
+      "fov": 48.0,
       "ease": "linear"
-     },
-     {
-      "f": 33,
-      "pos": [
-       6.315,
-       1.329,
-       6.92
-      ],
-      "look": [
-       2.545,
-       1.064,
-       6.524
-      ],
-      "fov": 44.0,
-      "ease": "cubicOut"
-     },
-     {
-      "f": 34,
-      "pos": [
-       4.971,
-       1.75,
-       5.736
-      ],
-      "look": [
-       2.545,
-       1.482,
-       6.524
-      ],
-      "fov": 44.0,
-      "ease": "linear",
-      "cut": true
-     },
-     {
-      "f": 43,
-      "pos": [
-       5.902,
-       1.75,
-       6.054
-      ],
-      "look": [
-       3.351,
-       1.482,
-       6.054
-      ],
-      "fov": 38.0,
-      "ease": "expoOut"
      },
      {
       "f": 67,
       "pos": [
-       5.902,
-       1.75,
-       6.054
+       7.728,
+       1.329,
+       1.733
       ],
       "look": [
-       3.351,
-       1.482,
-       6.054
+       5.5,
+       1.064,
+       4.8
       ],
-      "fov": 35.0,
-      "ease": "linear"
+      "fov": 44.0,
+      "ease": "expoIn"
      }
     ]
    },
@@ -3829,8 +4548,8 @@
      {
       "id": "creeper",
       "f": [
-       0,
-       "mid"
+       8,
+       "end"
       ]
      }
     ],
@@ -3838,25 +4557,18 @@
    },
    "frame": [
     "creeper"
-   ],
-   "fit": false
+   ]
   },
   "25": {
    "set": "cart",
    "cam": {
-    "shot": "low_angle",
-    "subject": {
-     "targets": [
-      "golem",
-      "creeper"
-     ],
-     "pad": 1.5
-    },
+    "shot": "high_angle",
+    "subject": "creeper",
     "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "low_angle",
+      "shot": "high_angle",
       "move": "orbit",
       "start": 0,
       "end": "mid",
@@ -3868,7 +4580,7 @@
       "ease": "inOut"
      },
      {
-      "shot": "face_closeup",
+      "shot": "low_angle",
       "move": "snap_zoom",
       "start": "mid",
       "end": "end",
@@ -3881,109 +4593,99 @@
     ]
    },
    "figs": {
-    "golem": {
+    "creeper": {
+     "walk": {
+      "via": [
+       [
+        -3.0,
+        0.0,
+        2.5
+       ],
+       [
+        3.044,
+        0.0,
+        4.249
+       ],
+       [
+        9.0,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14,
+      "autoIdle": true,
+      "stopF": 86
+     },
+     "facing": -91.4,
+     "look": "hero",
+     "gait": "run",
      "at": [
-      2.5,
+      -3.0,
       0.0,
-      4.8
+      2.5
+     ]
+    },
+    "hero": {
+     "at": [
+      3.0,
+      0.0,
+      2.5
      ],
      "facing": 0,
      "look": "creeper"
     },
-    "creeper": {
+    "golem": {
      "at": [
-      4.9,
+      -9.0,
       0.0,
-      5.2
-     ],
-     "facing": 99.5,
-     "look": "golem"
-    },
-    "girl": {
-     "at": [
-      -0.5,
-      0.0,
-      4.8
+      2.2
      ],
      "facing": 0,
-     "look": "golem"
-    },
-    "hero": {
-     "at": [
-      11.5,
-      0.0,
-      4.8
-     ],
-     "facing": 0,
-     "look": "golem"
+     "look": "creeper"
     }
    },
    "cut": true,
    "acts": {
-    "golem": [
-     {
-      "kind": "stomp",
-      "f": 6,
-      "len": 18
-     },
-     {
-      "kind": "bounce",
-      "f": 4,
-      "len": 26
-     },
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "worried"
-     }
-    ],
     "creeper": [
      {
-      "kind": "panicJump",
-      "f": 12,
-      "len": 61
-     },
-     {
       "kind": "expr",
-      "f": 8,
-      "expr": "worried"
-     }
-    ],
-    "girl": [
-     {
-      "kind": "expr",
-      "f": 12,
+      "f": 4,
       "expr": "worried"
      }
     ],
     "hero": [
      {
       "kind": "expr",
-      "f": 4,
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "golem": [
+     {
+      "kind": "expr",
+      "f": 12,
       "expr": "worried"
      }
     ]
    },
    "raw": {
-    "shake": [
-     {
-      "f": 6,
-      "amp": 0.24,
-      "len": 12
-     }
+    "tags": [
+     "exit:hero@0-end",
+     "exit:golem@0-end"
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       2.547,
-       2.755,
-       15.055
+       0.886,
+       1.562,
+       3.658
       ],
       "look": [
-       3.7,
-       1.512,
-       5.0
+       -3.0,
+       1.064,
+       2.5
       ],
       "fov": 50.0,
       "ease": "linear"
@@ -3991,14 +4693,14 @@
      {
       "f": 37,
       "pos": [
-       5.143,
-       2.877,
-       16.024
+       7.094,
+       1.562,
+       4.433
       ],
       "look": [
-       3.7,
-       1.512,
-       5.0
+       3.044,
+       1.064,
+       4.249
       ],
       "fov": 46.0,
       "ease": "inOut"
@@ -4006,14 +4708,14 @@
      {
       "f": 38,
       "pos": [
-       6.684,
-       2.497,
-       15.79
+       6.535,
+       0.819,
+       3.919
       ],
       "look": [
-       3.7,
-       2.106,
-       5.0
+       3.044,
+       1.064,
+       4.249
       ],
       "fov": 46.0,
       "ease": "linear",
@@ -4022,14 +4724,14 @@
      {
       "f": 47,
       "pos": [
-       6.694,
-       2.632,
-       19.77
+       7.96,
+       0.819,
+       3.678
       ],
       "look": [
-       3.7,
-       2.106,
-       5.0
+       4.455,
+       1.064,
+       3.764
       ],
       "fov": 35.0,
       "ease": "expoOut"
@@ -4037,14 +4739,14 @@
      {
       "f": 76,
       "pos": [
-       6.694,
-       2.632,
-       19.77
+       7.96,
+       0.819,
+       3.678
       ],
       "look": [
-       3.7,
-       2.106,
-       5.0
+       4.455,
+       1.064,
+       3.764
       ],
       "fov": 31.5,
       "ease": "linear"
@@ -4053,13 +4755,6 @@
    },
    "compose": {
     "see": [
-     {
-      "id": "golem",
-      "f": [
-       0,
-       "mid"
-      ]
-     },
      {
       "id": "creeper",
       "f": [
@@ -4070,7 +4765,6 @@
     ]
    },
    "frame": [
-    "golem",
     "creeper"
    ],
    "fit": false
@@ -4078,14 +4772,14 @@
   "26": {
    "set": "cart",
    "cam": {
-    "shot": "high_angle",
-    "subject": "hero",
+    "shot": "three_quarter",
+    "subject": "golem",
     "headroom": 0.19,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "high_angle",
+      "shot": "three_quarter",
       "move": "crane",
       "start": 0,
       "end": "mid",
@@ -4098,7 +4792,7 @@
       "ease": "cubicOut"
      },
      {
-      "shot": "low_angle",
+      "shot": "closeup",
       "move": "push",
       "start": "mid",
       "end": "end",
@@ -4113,62 +4807,87 @@
     ]
    },
    "figs": {
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -9.0,
+        0.0,
+        2.2
+       ],
+       [
+        -3.0,
+        0.0,
+        4.25
+       ],
+       [
+        3.335,
+        0.0,
+        4.218
+       ],
+       [
+        7.5,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 289
+     },
+     "look": "hero",
+     "facing": -90.0,
+     "at": [
+      -9.0,
+      0.0,
+      2.2
+     ]
+    },
     "hero": {
      "at": [
-      11.5,
+      3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0
     },
     "girl": {
      "at": [
-      -0.5,
+      -3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0,
      "look": "hero"
     },
-    "golem": {
-     "at": [
-      2.5,
-      0.0,
-      4.8
-     ]
-    },
     "creeper": {
      "at": [
-      4.9,
+      9.0,
       0.0,
-      5.2
+      2.2
      ]
     }
    },
    "acts": {
-    "hero": [
+    "golem": [
      {
-      "kind": "doubleTake",
-      "f": 2,
-      "len": 109
-     },
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ],
+    "hero": [
      {
       "kind": "expr",
       "f": 4,
-      "expr": "shock"
+      "expr": "sad"
      }
     ],
     "girl": [
      {
       "kind": "expr",
       "f": 8,
-      "expr": "sad"
-     }
-    ],
-    "golem": [
-     {
-      "kind": "expr",
-      "f": 12,
       "expr": "sad"
      }
     ],
@@ -4182,23 +4901,23 @@
    },
    "raw": {
     "tags": [
+     "exit:hero@0-end",
      "exit:girl@0-end",
-     "exit:golem@0-end",
      "exit:creeper@0-end",
-     "exit:hero@0-18"
+     "exit:golem@0-18"
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       11.5,
-       2.582,
-       8.335
+       -5.17,
+       3.217,
+       2.2
       ],
       "look": [
-       11.5,
-       1.008,
-       4.8
+       -9.0,
+       1.512,
+       2.2
       ],
       "fov": 52.0,
       "ease": "linear"
@@ -4206,14 +4925,14 @@
      {
       "f": 57,
       "pos": [
-       12.192,
-       0.892,
-       8.055
+       3.005,
+       2.005,
+       3.631
       ],
       "look": [
-       11.5,
-       1.008,
-       4.8
+       0.167,
+       2.106,
+       4.234
       ],
       "fov": 42.0,
       "ease": "linear"
@@ -4221,14 +4940,14 @@
      {
       "f": 114,
       "pos": [
-       11.732,
-       1.182,
-       8.117
+       10.391,
+       2.258,
+       1.998
       ],
       "look": [
-       11.5,
-       1.008,
-       4.8
+       7.5,
+       2.106,
+       2.2
       ],
       "fov": 36.0,
       "ease": "cubicOut"
@@ -4238,7 +4957,7 @@
    "compose": {
     "see": [
      {
-      "id": "hero",
+      "id": "golem",
       "f": [
        0,
        "mid"
@@ -4248,21 +4967,21 @@
     "open": false
    },
    "frame": [
-    "hero"
+    "golem"
    ],
    "fit": false
   },
   "27": {
    "set": "cart",
    "cam": {
-    "shot": "high_angle",
-    "subject": "girl",
-    "headroom": 0.19,
+    "shot": "wide",
+    "subject": "creeper",
+    "headroom": 0.28,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "high_angle",
+      "shot": "face_closeup",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -4289,43 +5008,75 @@
     ]
    },
    "figs": {
+    "creeper": {
+     "walk": {
+      "via": [
+       [
+        9.0,
+        0.0,
+        2.2
+       ],
+       [
+        7.461,
+        0.0,
+        0.45
+       ],
+       [
+        -3.296,
+        0.0,
+        0.775
+       ],
+       [
+        -4.5,
+        0.0,
+        2.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 254
+     },
+     "look": "girl",
+     "facing": 88.7,
+     "at": [
+      9.0,
+      0.0,
+      2.2
+     ]
+    },
     "girl": {
      "at": [
-      -0.5,
+      -3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0
     },
     "hero": {
      "at": [
-      11.5,
+      3.0,
       0.0,
-      4.8
+      2.5
      ]
     },
     "golem": {
      "at": [
-      2.5,
+      7.5,
       0.0,
-      4.8
-     ]
-    },
-    "creeper": {
-     "at": [
-      4.9,
-      0.0,
-      5.2
+      2.2
      ]
     }
    },
    "acts": {
-    "girl": [
+    "creeper": [
      {
-      "kind": "sit",
-      "f": 2,
-      "len": 28
-     },
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ],
+    "girl": [
      {
       "kind": "expr",
       "f": 4,
@@ -4335,18 +5086,11 @@
     "hero": [
      {
       "kind": "expr",
-      "f": 8,
-      "expr": "sad"
-     }
-    ],
-    "golem": [
-     {
-      "kind": "expr",
       "f": 12,
       "expr": "sad"
      }
     ],
-    "creeper": [
+    "golem": [
      {
       "kind": "expr",
       "f": 4,
@@ -4356,23 +5100,23 @@
    },
    "raw": {
     "tags": [
-     "exit:hero@0-end",
-     "exit:golem@0-end",
-     "exit:creeper@0-end",
-     "exit:girl@0-18"
+     "exit:creeper@0-18",
+     "exit:girl@0-18",
+     "exit:hero@0-18",
+     "exit:golem@0-18"
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       -1.171,
-       1.211,
-       8.606
+       7.004,
+       1.606,
+       0.919
       ],
       "look": [
-       -0.5,
-       1.008,
-       4.8
+       9.0,
+       1.482,
+       2.2
       ],
       "fov": 42.0,
       "ease": "linear"
@@ -4380,14 +5124,14 @@
      {
       "f": 67,
       "pos": [
-       0.398,
-       1.734,
-       9.891
+       -3.389,
+       1.831,
+       1.685
       ],
       "look": [
-       -0.5,
-       1.008,
-       4.8
+       1.961,
+       1.064,
+       0.616
       ],
       "fov": 48.0,
       "ease": "linear"
@@ -4395,14 +5139,14 @@
      {
       "f": 133,
       "pos": [
-       1.216,
-       2.447,
-       9.515
+       -9.435,
+       2.583,
+       4.424
       ],
       "look": [
-       -0.5,
-       1.008,
-       4.8
+       -4.5,
+       1.064,
+       2.5
       ],
       "fov": 56.0,
       "ease": "cubicOut"
@@ -4412,7 +5156,7 @@
    "compose": {
     "see": [
      {
-      "id": "girl",
+      "id": "creeper",
       "f": [
        0,
        "mid"
@@ -4422,7 +5166,7 @@
     "open": false
    },
    "frame": [
-    "girl"
+    "creeper"
    ],
    "fit": false
   },
@@ -4618,34 +5362,33 @@
      "walk": {
       "via": [
        [
-        -0.5,
+        -3.0,
         0.0,
-        4.8
+        2.5
        ],
        [
-        2.5,
+        3.0,
         0.0,
-        4.8
+        2.5
        ]
       ],
       "start": 0,
       "speed": 0.06,
       "autoIdle": true,
-      "stopF": 50
+      "stopF": 100
      },
      "facing": -90.0,
-     "look": "hero",
      "at": [
-      -0.5,
+      -3.0,
       0.0,
-      4.8
+      2.5
      ]
     },
     "hero": {
      "at": [
-      5.5,
+      -9.0,
       0.0,
-      4.8
+      2.2
      ],
      "facing": 0,
      "look": "girl"
@@ -4669,6 +5412,100 @@
     ]
    },
    "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         0.0,
+         0.2
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
     "whip": [
      {
       "f": "mid",
@@ -4681,14 +5518,14 @@
      {
       "f": 0,
       "pos": [
-       1.835,
+       -0.665,
        1.742,
-       5.382
+       3.082
       ],
       "look": [
-       -0.5,
+       -3.0,
        1.404,
-       4.8
+       2.5
       ],
       "fov": 50.0,
       "ease": "linear"
@@ -4696,14 +5533,14 @@
      {
       "f": 42,
       "pos": [
-       3.393,
+       2.393,
        1.742,
-       5.052
+       2.752
       ],
       "look": [
-       1.0,
+       0.0,
        1.404,
-       4.8
+       2.5
       ],
       "fov": 44.0,
       "ease": "cubicOut"
@@ -4711,14 +5548,14 @@
      {
       "f": 43,
       "pos": [
-       3.298,
+       2.298,
        1.658,
-       4.053
+       1.753
       ],
       "look": [
-       1.0,
+       0.0,
        1.404,
-       4.8
+       2.5
       ],
       "fov": 44.0,
       "ease": "linear",
@@ -4727,14 +5564,14 @@
      {
       "f": 52,
       "pos": [
-       3.731,
+       2.836,
        1.658,
-       4.8
+       1.517
       ],
       "look": [
-       1.314,
+       0.628,
        1.404,
-       4.8
+       2.5
       ],
       "fov": 38.0,
       "ease": "expoOut"
@@ -4742,14 +5579,14 @@
      {
       "f": 86,
       "pos": [
-       3.731,
+       2.836,
        1.658,
-       4.8
+       1.517
       ],
       "look": [
-       1.314,
+       0.628,
        1.404,
-       4.8
+       2.5
       ],
       "fov": 35.0,
       "ease": "linear"
@@ -4776,7 +5613,12 @@
    "set": "cart",
    "cam": {
     "shot": "medium",
-    "subject": "girl",
+    "subject": {
+     "targets": [
+      "girl"
+     ],
+     "pad": 1.8
+    },
     "headroom": 0.19,
     "min_d": 3.2,
     "blend": 0.22,
@@ -4809,31 +5651,36 @@
    "figs": {
     "girl": {
      "at": [
-      2.5,
+      3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0
     },
     "hero": {
      "at": [
-      5.5,
+      -9.0,
       0.0,
-      4.8
+      2.2
      ]
     }
    },
    "acts": {
     "girl": [
      {
-      "kind": "headShake",
-      "f": 2,
-      "len": 28
+      "kind": "throw",
+      "f": 10,
+      "len": 40
+     },
+     {
+      "kind": "lookHands",
+      "f": 24,
+      "len": 68
      },
      {
       "kind": "expr",
       "f": 4,
-      "expr": "worried"
+      "expr": "sad"
      }
     ],
     "hero": [
@@ -4845,6 +5692,23 @@
     ]
    },
    "raw": {
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       3.0,
+       1.1,
+       2.8
+      ],
+      "land": [
+       3.2,
+       0.05,
+       3.2
+      ],
+      "f": 10,
+      "toss": 1
+     }
+    ],
     "tags": [
      "exit:girl@0-18",
      "exit:hero@0-18"
@@ -4853,14 +5717,14 @@
      {
       "f": 0,
       "pos": [
-       1.423,
-       1.436,
-       8.113
+       2.446,
+       1.605,
+       7.332
       ],
       "look": [
-       2.5,
+       3.0,
        1.008,
-       4.8
+       2.5
       ],
       "fov": 50.0,
       "ease": "linear"
@@ -4868,14 +5732,14 @@
      {
       "f": 47,
       "pos": [
-       2.257,
-       1.436,
-       8.275
+       3.661,
+       1.633,
+       7.545
       ],
       "look": [
-       2.5,
+       3.0,
        1.008,
-       4.8
+       2.5
       ],
       "fov": 46.0,
       "ease": "inOut"
@@ -4883,14 +5747,14 @@
      {
       "f": 48,
       "pos": [
-       2.669,
-       1.658,
-       7.211
+       4.359,
+       1.94,
+       7.414
       ],
       "look": [
-       2.5,
+       3.0,
        1.404,
-       4.8
+       2.5
       ],
       "fov": 46.0,
       "ease": "linear",
@@ -4899,14 +5763,14 @@
      {
       "f": 57,
       "pos": [
-       2.5,
-       1.658,
-       7.217
+       4.364,
+       2.125,
+       9.227
       ],
       "look": [
-       2.5,
+       3.0,
        1.404,
-       4.8
+       2.5
       ],
       "fov": 35.0,
       "ease": "expoOut"
@@ -4914,14 +5778,14 @@
      {
       "f": 95,
       "pos": [
-       2.5,
-       1.658,
-       7.217
+       4.364,
+       2.125,
+       9.227
       ],
       "look": [
-       2.5,
+       3.0,
        1.404,
-       4.8
+       2.5
       ],
       "fov": 31.5,
       "ease": "linear"
@@ -4964,17 +5828,17 @@
    "figs": {
     "girl": {
      "at": [
-      2.5,
+      3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0
     },
     "hero": {
      "at": [
-      5.5,
+      -9.0,
       0.0,
-      4.8
+      2.2
      ],
      "facing": 0,
      "look": "girl"
@@ -5015,14 +5879,14 @@
      {
       "f": 0,
       "pos": [
-       3.839,
+       4.339,
        1.409,
-       7.318
+       5.018
       ],
       "look": [
-       2.5,
+       3.0,
        1.008,
-       4.8
+       2.5
       ],
       "fov": 45.0,
       "ease": "linear"
@@ -5030,14 +5894,14 @@
      {
       "f": 57,
       "pos": [
-       2.998,
+       3.498,
        1.259,
-       7.625
+       5.325
       ],
       "look": [
-       2.5,
+       3.0,
        1.008,
-       4.8
+       2.5
       ],
       "fov": 37.0,
       "ease": "expoOut"
@@ -5380,63 +6244,32 @@
   "34": {
    "set": "gate",
    "cam": {
-    "shot": "closeup",
+    "shot": "medium",
     "subject": "hero",
     "headroom": 0.19,
+    "fov": 46.0,
+    "fovTo": 41.0,
+    "azimuth": 0.0,
+    "azimuthTo": 2.0,
+    "ease": "cubicOut",
+    "elevation": 22.0,
+    "elevationTo": 5.0,
     "min_d": 3.2,
-    "blend": 0.22,
-    "shots": [
-     {
-      "shot": "closeup",
-      "move": "push",
-      "start": 0,
-      "end": "mid",
-      "azimuth": -14,
-      "azimuthTo": -6,
-      "elevation": 8,
-      "fov": 50,
-      "fovTo": 44,
-      "ease": "cubicOut"
-     },
-     {
-      "shot": "closeup",
-      "move": "whip",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 18,
-      "azimuthTo": 0,
-      "fov": 44,
-      "fovTo": 38,
-      "blur": true
-     }
-    ]
+    "blend": 0.22
    },
    "figs": {
     "hero": {
-     "walk": {
-      "via": [
-       [
-        2.5,
-        0.0,
-        4.8
-       ],
-       [
-        5.5,
-        0.0,
-        4.8
-       ]
-      ],
-      "start": 0,
-      "speed": 0.06,
-      "autoIdle": true,
-      "stopF": 50
-     },
      "at": [
       2.5,
       0.0,
       4.8
      ],
-     "facing": -90.0
+     "facing": 0.0,
+     "look": [
+      2.5,
+      0.0,
+      4.8
+     ]
     },
     "girl": {
      "at": [
@@ -5448,12 +6281,34 @@
      "look": "hero"
     }
    },
+   "props": [
+    {
+     "id": "potion-hero",
+     "item": "potion",
+     "heldBy": "hero"
+    }
+   ],
    "acts": {
     "hero": [
      {
       "kind": "expr",
       "f": 4,
       "expr": "worried"
+     },
+     {
+      "f": 4,
+      "kind": "reach",
+      "target": [
+       2.5,
+       0.0,
+       4.8
+      ],
+      "len": 22
+     },
+     {
+      "f": 18,
+      "kind": "lookHands",
+      "len": 88
      }
     ],
     "girl": [
@@ -5465,94 +6320,75 @@
     ]
    },
    "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 12,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       2.5,
+       0.0,
+       4.8
+      ],
+      "land": [
+       2.5,
+       0.0,
+       4.8
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 8,
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
     "tags": [
      "exit:hero@0-18",
      "exit:girl@0-18"
-    ],
-    "whip": [
-     {
-      "f": "mid",
-      "len": 8,
-      "dir": "h",
-      "amt": 1.0
-     }
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       4.835,
-       1.742,
-       5.382
+       2.5,
+       1.335,
+       8.233
       ],
       "look": [
        2.5,
-       1.404,
+       0.605,
        4.8
       ],
-      "fov": 50.0,
+      "fov": 46.0,
       "ease": "linear"
-     },
-     {
-      "f": 33,
-      "pos": [
-       6.416,
-       1.742,
-       5.052
-      ],
-      "look": [
-       4.022,
-       1.404,
-       4.8
-      ],
-      "fov": 44.0,
-      "ease": "cubicOut"
-     },
-     {
-      "f": 34,
-      "pos": [
-       6.321,
-       1.658,
-       4.053
-      ],
-      "look": [
-       4.022,
-       1.404,
-       4.8
-      ],
-      "fov": 44.0,
-      "ease": "linear",
-      "cut": true
-     },
-     {
-      "f": 43,
-      "pos": [
-       6.842,
-       1.658,
-       4.8
-      ],
-      "look": [
-       4.425,
-       1.404,
-       4.8
-      ],
-      "fov": 38.0,
-      "ease": "expoOut"
      },
      {
       "f": 67,
       "pos": [
-       6.842,
-       1.658,
-       4.8
+       2.622,
+       0.911,
+       8.295
       ],
       "look": [
-       4.425,
-       1.404,
+       2.5,
+       0.605,
        4.8
       ],
-      "fov": 35.0,
-      "ease": "linear"
+      "fov": 41.0,
+      "ease": "cubicOut"
      }
     ]
    },
@@ -5561,8 +6397,8 @@
      {
       "id": "hero",
       "f": [
-       0,
-       "mid"
+       8,
+       "end"
       ]
      }
     ],
@@ -5570,19 +6406,18 @@
    },
    "frame": [
     "hero"
-   ],
-   "fit": false
+   ]
   },
   "35": {
    "set": "cart",
    "cam": {
-    "shot": "medium",
+    "shot": "high_angle",
     "subject": "hero",
     "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "high_angle",
       "move": "orbit",
       "start": 0,
       "end": "mid",
@@ -5594,7 +6429,7 @@
       "ease": "inOut"
      },
      {
-      "shot": "closeup",
+      "shot": "low_angle",
       "move": "snap_zoom",
       "start": "mid",
       "end": "end",
@@ -5608,26 +6443,144 @@
    },
    "figs": {
     "hero": {
+     "walk": {
+      "via": [
+       [
+        -3.0,
+        0.0,
+        2.5
+       ],
+       [
+        3.044,
+        0.0,
+        4.249
+       ],
+       [
+        9.0,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 201
+     },
+     "facing": -91.4,
+     "look": "girl",
      "at": [
-      2.5,
+      -3.0,
       0.0,
-      4.8
+      2.5
+     ]
+    },
+    "girl": {
+     "at": [
+      3.0,
+      0.0,
+      2.5
      ],
-     "facing": 0
+     "facing": 0,
+     "look": "hero"
     }
    },
    "cut": true,
    "acts": {
     "hero": [
      {
-      "kind": "doubleTake",
-      "f": 2,
-      "len": 109
-     },
-     {
       "kind": "expr",
       "f": 4,
       "expr": "shock"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:girl@0-end"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.681,
+       1.48,
+       3.597
+      ],
+      "look": [
+       -3.0,
+       1.008,
+       2.5
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 56,
+      "pos": [
+       6.881,
+       1.48,
+       4.423
+      ],
+      "look": [
+       3.044,
+       1.008,
+       4.249
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 57,
+      "pos": [
+       6.351,
+       0.776,
+       3.936
+      ],
+      "look": [
+       3.044,
+       1.008,
+       4.249
+      ],
+      "fov": 46.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 66,
+      "pos": [
+       7.305,
+       0.776,
+       3.844
+      ],
+      "look": [
+       3.984,
+       1.008,
+       3.925
+      ],
+      "fov": 35.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 114,
+      "pos": [
+       7.305,
+       0.776,
+       3.844
+      ],
+      "look": [
+       3.984,
+       1.008,
+       3.925
+      ],
+      "fov": 31.5,
+      "ease": "linear"
      }
     ]
    },
@@ -5645,92 +6598,12 @@
    "frame": [
     "hero"
    ],
-   "fit": false,
-   "raw": {
-    "cam": [
-     {
-      "f": 0,
-      "pos": [
-       1.423,
-       1.436,
-       8.113
-      ],
-      "look": [
-       2.5,
-       1.008,
-       4.8
-      ],
-      "fov": 50.0,
-      "ease": "linear"
-     },
-     {
-      "f": 56,
-      "pos": [
-       2.257,
-       1.436,
-       8.275
-      ],
-      "look": [
-       2.5,
-       1.008,
-       4.8
-      ],
-      "fov": 46.0,
-      "ease": "inOut"
-     },
-     {
-      "f": 57,
-      "pos": [
-       2.669,
-       1.658,
-       7.211
-      ],
-      "look": [
-       2.5,
-       1.404,
-       4.8
-      ],
-      "fov": 46.0,
-      "ease": "linear",
-      "cut": true
-     },
-     {
-      "f": 66,
-      "pos": [
-       2.5,
-       1.658,
-       7.217
-      ],
-      "look": [
-       2.5,
-       1.404,
-       4.8
-      ],
-      "fov": 35.0,
-      "ease": "expoOut"
-     },
-     {
-      "f": 114,
-      "pos": [
-       2.5,
-       1.658,
-       7.217
-      ],
-      "look": [
-       2.5,
-       1.404,
-       4.8
-      ],
-      "fov": 31.5,
-      "ease": "linear"
-     }
-    ]
-   }
+   "fit": false
   },
   "36": {
    "set": "cart",
    "cam": {
-    "shot": "closeup",
+    "shot": "three_quarter",
     "subject": "two:hero,girl",
     "headroom": 0.19,
     "fov": 46.0,
@@ -5746,20 +6619,20 @@
    "figs": {
     "hero": {
      "at": [
-      2.5,
+      9.0,
       0.0,
-      4.8
+      2.2
      ],
-     "facing": -59.0,
+     "facing": 70.7,
      "look": "girl"
     },
     "girl": {
      "at": [
-      5.5,
+      3.0,
       0.0,
-      4.8
+      2.5
      ],
-     "facing": 59.0,
+     "facing": -73.3,
      "look": "hero"
     }
    },
@@ -5798,14 +6671,14 @@
      {
       "f": 0,
       "pos": [
-       4.0,
-       1.851,
-       15.043
+       6.31,
+       1.604,
+       16.004
       ],
       "look": [
-       4.0,
-       1.404,
-       4.8
+       6.0,
+       1.008,
+       2.35
       ],
       "fov": 46.0,
       "ease": "linear"
@@ -5813,14 +6686,14 @@
      {
       "f": 47,
       "pos": [
-       3.546,
-       0.668,
-       17.794
+       5.788,
+       0.554,
+       19.685
       ],
       "look": [
-       2.939,
+       6.59,
        4.29,
-       5.843
+       2.999
       ],
       "fov": 37.0,
       "ease": "expoOut"
@@ -5854,14 +6727,14 @@
   "37": {
    "set": "cart",
    "cam": {
-    "shot": "medium",
+    "shot": "wide",
     "subject": "two:hero,girl",
-    "headroom": 0.19,
+    "headroom": 0.28,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "face_closeup",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -5890,18 +6763,18 @@
    "figs": {
     "hero": {
      "at": [
-      2.5,
+      9.0,
       0.0,
-      4.8
+      2.2
      ],
-     "facing": -90.0,
+     "facing": 87.1,
      "look": "girl"
     },
     "girl": {
      "at": [
-      5.5,
+      3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0,
      "look": "hero"
@@ -5929,6 +6802,100 @@
     ]
    },
    "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         0.0,
+         0.2
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
     "tags": [
      "exit:hero@0-18",
      "exit:girl@0-18"
@@ -5937,14 +6904,14 @@
      {
       "f": 0,
       "pos": [
-       9.874,
-       1.601,
-       14.479
+       -5.773,
+       2.195,
+       11.798
       ],
       "look": [
-       4.0,
-       1.008,
-       4.8
+       6.0,
+       1.404,
+       2.35
       ],
       "fov": 42.0,
       "ease": "linear"
@@ -5952,14 +6919,14 @@
      {
       "f": 62,
       "pos": [
-       11.549,
-       2.368,
-       10.858
+       -0.696,
+       2.822,
+       13.383
       ],
       "look": [
-       4.0,
+       6.0,
        1.008,
-       4.8
+       2.35
       ],
       "fov": 48.0,
       "ease": "linear"
@@ -5967,14 +6934,14 @@
      {
       "f": 124,
       "pos": [
-       11.884,
-       3.586,
-       9.125
+       2.197,
+       4.016,
+       12.127
       ],
       "look": [
-       4.0,
+       6.0,
        1.008,
-       4.8
+       2.35
       ],
       "fov": 56.0,
       "ease": "cubicOut"
@@ -6130,7 +7097,7 @@
    "set": "cart",
    "cam": {
     "shot": "closeup",
-    "subject": "girl",
+    "subject": "hero",
     "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
@@ -6160,47 +7127,159 @@
     ]
    },
    "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -3.0,
+        0.0,
+        2.5
+       ],
+       [
+        3.044,
+        0.0,
+        4.249
+       ],
+       [
+        9.0,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 201
+     },
+     "facing": -91.4,
+     "look": "girl",
+     "at": [
+      -3.0,
+      0.0,
+      2.5
+     ]
+    },
     "girl": {
      "at": [
-      2.5,
+      3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0
-    },
-    "hero": {
-     "at": [
-      -0.5,
-      0.0,
-      4.8
-     ],
-     "facing": 0,
-     "look": "girl"
     }
    },
    "cut": true,
    "acts": {
-    "girl": [
-     {
-      "kind": "headShake",
-      "f": 2,
-      "len": 28
-     },
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "worried"
-     }
-    ],
     "hero": [
      {
       "kind": "expr",
       "f": 8,
       "expr": "happy"
      }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
     ]
    },
    "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         0.0,
+         0.2
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
     "whip": [
      {
       "f": "mid",
@@ -6213,14 +7292,14 @@
      {
       "f": 0,
       "pos": [
-       1.918,
+       -0.652,
        1.742,
-       7.135
+       3.025
       ],
       "look": [
-       2.5,
+       -3.0,
        1.404,
-       4.8
+       2.5
       ],
       "fov": 50.0,
       "ease": "linear"
@@ -6228,14 +7307,14 @@
      {
       "f": 61,
       "pos": [
-       2.248,
+       5.443,
        1.742,
-       7.193
+       4.442
       ],
       "look": [
-       2.5,
+       3.044,
        1.404,
-       4.8
+       4.249
       ],
       "fov": 44.0,
       "ease": "cubicOut"
@@ -6243,14 +7322,14 @@
      {
       "f": 62,
       "pos": [
-       3.247,
+       5.323,
        1.658,
-       7.098
+       3.446
       ],
       "look": [
-       2.5,
+       3.044,
        1.404,
-       4.8
+       4.249
       ],
       "fov": 44.0,
       "ease": "linear",
@@ -6259,14 +7338,14 @@
      {
       "f": 71,
       "pos": [
-       2.5,
+       6.325,
        1.658,
-       7.217
+       3.893
       ],
       "look": [
-       2.5,
+       3.909,
        1.404,
-       4.8
+       3.952
       ],
       "fov": 38.0,
       "ease": "expoOut"
@@ -6274,14 +7353,14 @@
      {
       "f": 124,
       "pos": [
-       2.5,
+       6.325,
        1.658,
-       7.217
+       3.893
       ],
       "look": [
-       2.5,
+       3.909,
        1.404,
-       4.8
+       3.952
       ],
       "fov": 35.0,
       "ease": "linear"
@@ -6291,7 +7370,7 @@
    "compose": {
     "see": [
      {
-      "id": "girl",
+      "id": "hero",
       "f": [
        0,
        "mid"
@@ -6300,20 +7379,20 @@
     ]
    },
    "frame": [
-    "girl"
+    "hero"
    ],
    "fit": false
   },
   "40": {
    "set": "gate",
    "cam": {
-    "shot": "two_shot",
+    "shot": "medium",
     "subject": "hero",
-    "headroom": 0.28,
+    "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "two_shot",
+      "shot": "medium",
       "move": "orbit",
       "start": 0,
       "end": "mid",
@@ -6339,16 +7418,34 @@
    },
    "figs": {
     "hero": {
+     "walk": {
+      "via": [
+       [
+        -0.5,
+        0.0,
+        4.8
+       ],
+       [
+        -11.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 184
+     },
+     "facing": 90.0,
      "at": [
-      2.5,
+      -0.5,
       0.0,
       4.8
-     ],
-     "facing": 0
+     ]
     },
     "girl": {
      "at": [
-      -0.5,
+      5.5,
       0.0,
       4.8
      ],
@@ -6360,14 +7457,14 @@
    "acts": {
     "hero": [
      {
-      "kind": "nod",
+      "kind": "bounce",
       "f": 2,
-      "len": 28
+      "len": 119
      },
      {
       "kind": "expr",
       "f": 4,
-      "expr": "happy"
+      "expr": "worried"
      }
     ],
     "girl": [
@@ -6398,12 +7495,12 @@
      {
       "f": 0,
       "pos": [
-       1.258,
-       1.502,
-       8.623
+       -3.813,
+       1.436,
+       3.723
       ],
       "look": [
-       2.5,
+       -0.5,
        1.008,
        4.8
       ],
@@ -6413,12 +7510,12 @@
      {
       "f": 61,
       "pos": [
-       2.22,
-       1.502,
-       8.81
+       -9.475,
+       1.436,
+       4.557
       ],
       "look": [
-       2.5,
+       -6.0,
        1.008,
        4.8
       ],
@@ -6428,12 +7525,12 @@
      {
       "f": 62,
       "pos": [
-       2.669,
+       -8.411,
        1.658,
-       7.211
+       4.969
       ],
       "look": [
-       2.5,
+       -6.0,
        1.404,
        4.8
       ],
@@ -6444,12 +7541,12 @@
      {
       "f": 71,
       "pos": [
-       2.5,
+       -9.215,
        1.658,
-       7.217
+       4.8
       ],
       "look": [
-       2.5,
+       -6.798,
        1.404,
        4.8
       ],
@@ -6459,12 +7556,12 @@
      {
       "f": 124,
       "pos": [
-       2.5,
+       -9.215,
        1.658,
-       7.217
+       4.8
       ],
       "look": [
-       2.5,
+       -6.798,
        1.404,
        4.8
       ],
@@ -6478,7 +7575,7 @@
    "set": "gate",
    "cam": {
     "shot": "whip_pan",
-    "subject": "two:pell,hero",
+    "subject": "pell",
     "headroom": 0.19,
     "azimuth": 18.0,
     "azimuthTo": 72.0,
@@ -6487,77 +7584,70 @@
     "fov": 48.0,
     "fovTo": 44.0,
     "ease": "expoIn",
-    "min_d": 3.2,
-    "blend": 0.22,
-    "shots": [
-     {
-      "shot": "whip_pan",
-      "move": "crane",
-      "start": 0,
-      "end": "mid",
-      "azimuth": 0,
-      "azimuthTo": 6,
-      "elevation": 24,
-      "elevationTo": 10,
-      "fov": 52,
-      "fovTo": 47,
-      "ease": "cubicOut"
-     },
-     {
-      "shot": "closeup",
-      "move": "push",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 12,
-      "azimuthTo": 4,
-      "elevation": -2,
-      "elevationTo": 3,
-      "fov": 42,
-      "fovTo": 36,
-      "ease": "cubicOut"
-     }
-    ]
+    "min_d": 3.2
    },
    "figs": {
     "pell": {
      "at": [
-      5.5,
+      14.4,
       0.0,
-      4.8
+      1.6
      ],
-     "facing": 0,
-     "look": "hero"
+     "facing": 0.0,
+     "look": [
+      14.4,
+      0.0,
+      1.6
+     ]
     },
     "hero": {
      "at": [
-      2.5,
+      12.9,
       0.0,
-      4.8
+      1.6
      ],
      "facing": 0,
      "look": "pell"
     },
     "girl": {
      "at": [
-      -0.5,
+      18.1,
       0.0,
-      4.8
+      1.6
      ],
      "facing": 0,
      "look": "pell"
     }
    },
+   "cut": true,
+   "props": [
+    {
+     "id": "potion-pell",
+     "item": "potion",
+     "heldBy": "pell"
+    }
+   ],
    "acts": {
     "pell": [
-     {
-      "kind": "reach",
-      "f": 2,
-      "len": 90
-     },
      {
       "kind": "expr",
       "f": 4,
       "expr": "worried"
+     },
+     {
+      "f": 4,
+      "kind": "reach",
+      "target": [
+       14.4,
+       0.0,
+       1.6
+      ],
+      "len": 22
+     },
+     {
+      "f": 18,
+      "kind": "lookHands",
+      "len": 88
      }
     ],
     "hero": [
@@ -6576,12 +7666,110 @@
     ]
    },
    "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         15.5,
+         1.0,
+         -0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
     "tags": [
-     "exit:pell@0-18",
-     "exit:hero@0-18",
-     "exit:girl@0-18"
+     "_scene"
     ],
     "whip": [
+     {
+      "f": 0,
+      "len": 7,
+      "dir": "h",
+      "amt": 0.9
+     },
      {
       "f": 0,
       "len": 8,
@@ -6589,89 +7777,95 @@
       "amt": 1.0
      }
     ],
+    "held": {
+     "pell": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 12,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       14.4,
+       0.0,
+       1.6
+      ],
+      "land": [
+       14.4,
+       0.0,
+       1.6
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 8,
+       "by": "pell",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       4.0,
-       4.721,
-       12.951
+       15.602,
+       0.927,
+       5.3
       ],
       "look": [
-       4.0,
-       1.092,
-       4.8
+       14.4,
+       0.655,
+       1.6
       ],
-      "fov": 52.0,
-      "ease": "linear"
-     },
-     {
-      "f": 48,
-      "pos": [
-       6.356,
-       1.125,
-       15.883
-      ],
-      "look": [
-       4.0,
-       1.521,
-       4.8
-      ],
-      "fov": 42.0,
+      "fov": 48.0,
       "ease": "linear"
      },
      {
       "f": 95,
       "pos": [
-       4.933,
-       2.222,
-       18.143
+       18.1,
+       0.927,
+       2.802
       ],
       "look": [
-       4.0,
-       1.521,
-       4.8
+       14.4,
+       0.655,
+       1.6
       ],
-      "fov": 36.0,
-      "ease": "cubicOut"
+      "fov": 44.0,
+      "ease": "expoIn"
      }
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "pell",
-      "f": [
-       0,
-       "mid"
-      ]
-     },
-     {
-      "id": "hero",
-      "f": [
-       0,
-       "mid"
-      ]
+      "id": "pell"
      }
-    ],
-    "open": false
+    ]
    },
    "frame": [
-    "pell",
-    "hero"
-   ],
-   "fit": false
+    "pell"
+   ]
   },
   "42": {
    "set": "cart",
    "cam": {
-    "shot": "closeup",
+    "shot": "two_shot",
     "subject": "two:pell,girl",
-    "headroom": 0.19,
+    "headroom": 0.28,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "closeup",
+      "shot": "two_shot",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -6700,27 +7894,27 @@
    "figs": {
     "pell": {
      "at": [
-      2.5,
       0.0,
-      4.8
+      0.0,
+      2.0
      ],
      "facing": 0,
      "look": "girl"
     },
     "girl": {
      "at": [
-      -0.5,
+      -3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0,
      "look": "pell"
     },
     "hero": {
      "at": [
-      5.5,
+      3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0,
      "look": "pell"
@@ -6783,14 +7977,14 @@
      {
       "f": 0,
       "pos": [
-       -0.966,
-       2.114,
-       15.95
+       -3.489,
+       1.692,
+       13.528
       ],
       "look": [
-       1.0,
-       1.521,
-       4.8
+       -1.5,
+       1.092,
+       2.25
       ],
       "fov": 42.0,
       "ease": "linear"
@@ -6798,14 +7992,14 @@
      {
       "f": 62,
       "pos": [
-       2.743,
-       2.502,
-       14.683
+       0.251,
+       2.51,
+       12.183
       ],
       "look": [
-       1.0,
+       -1.5,
        1.092,
-       4.8
+       2.25
       ],
       "fov": 48.0,
       "ease": "linear"
@@ -6813,14 +8007,14 @@
      {
       "f": 124,
       "pos": [
-       4.332,
-       3.885,
-       13.954
+       1.849,
+       3.899,
+       11.45
       ],
       "look": [
-       1.0,
+       -1.5,
        1.092,
-       4.8
+       2.25
       ],
       "fov": 56.0,
       "ease": "cubicOut"
@@ -6831,14 +8025,14 @@
   "43": {
    "set": "cart",
    "cam": {
-    "shot": "closeup",
-    "subject": "pell",
+    "shot": "low_angle",
+    "subject": "hero",
     "headroom": 0.19,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "closeup",
+      "shot": "low_angle",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -6851,7 +8045,7 @@
       "ease": "cubicOut"
      },
      {
-      "shot": "closeup",
+      "shot": "face_closeup",
       "move": "orbit",
       "start": "mid",
       "end": "end",
@@ -6865,36 +8059,59 @@
     ]
    },
    "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        3.0,
+        0.0,
+        2.5
+       ],
+       [
+        9.0,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 101
+     },
+     "at": [
+      3.0,
+      0.0,
+      2.5
+     ],
+     "facing": -92.9
+    },
     "pell": {
      "at": [
-      2.5,
       0.0,
-      4.8
+      0.0,
+      2.0
      ],
      "facing": 0
     },
     "girl": {
      "at": [
-      -0.5,
+      -3.0,
       0.0,
-      4.8
-     ]
-    },
-    "hero": {
-     "at": [
-      5.5,
-      0.0,
-      4.8
-     ]
+      2.5
+     ],
+     "facing": 0,
+     "look": "pell"
     }
    },
    "acts": {
-    "pell": [
+    "hero": [
      {
-      "kind": "doubleTake",
-      "f": 2,
-      "len": 100
-     },
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "pell": [
      {
       "kind": "expr",
       "f": 4,
@@ -6904,13 +8121,6 @@
     "girl": [
      {
       "kind": "expr",
-      "f": 8,
-      "expr": "worried"
-     }
-    ],
-    "hero": [
-     {
-      "kind": "expr",
       "f": 12,
       "expr": "worried"
      }
@@ -6918,22 +8128,22 @@
    },
    "raw": {
     "tags": [
-     "exit:pell@0-18",
-     "exit:girl@0-18",
+     "exit:pell@0-end",
+     "exit:girl@0-end",
      "exit:hero@0-18"
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       2.865,
-       1.337,
-       7.401
+       6.262,
+       0.776,
+       1.872
       ],
       "look": [
-       2.5,
-       1.521,
-       4.8
+       3.0,
+       1.008,
+       2.5
       ],
       "fov": 50.0,
       "ease": "linear"
@@ -6941,14 +8151,14 @@
      {
       "f": 53,
       "pos": [
-       1.954,
-       1.705,
-       7.369
+       8.245,
+       1.561,
+       2.704
       ],
       "look": [
-       2.5,
-       1.521,
-       4.8
+       6.029,
+       1.404,
+       2.349
       ],
       "fov": 42.0,
       "ease": "linear"
@@ -6956,14 +8166,14 @@
      {
       "f": 105,
       "pos": [
-       2.683,
-       1.705,
-       7.42
+       11.228,
+       1.561,
+       1.93
       ],
       "look": [
-       2.5,
-       1.521,
-       4.8
+       9.0,
+       1.404,
+       2.2
       ],
       "fov": 38.0,
       "ease": "inOut"
@@ -6973,7 +8183,7 @@
    "compose": {
     "see": [
      {
-      "id": "pell",
+      "id": "hero",
       "f": [
        0,
        "mid"
@@ -6983,7 +8193,7 @@
     "open": false
    },
    "frame": [
-    "pell"
+    "hero"
    ],
    "fit": false
   },
@@ -7105,14 +8315,14 @@
   "45": {
    "set": "gate",
    "cam": {
-    "shot": "closeup",
+    "shot": "high_angle",
     "subject": "two:pell,girl",
     "headroom": 0.19,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "closeup",
+      "shot": "high_angle",
       "move": "orbit",
       "start": 0,
       "end": "mid",
@@ -7124,7 +8334,7 @@
       "ease": "inOut"
      },
      {
-      "shot": "closeup",
+      "shot": "low_angle",
       "move": "snap_zoom",
       "start": "mid",
       "end": "end",
@@ -7207,12 +8417,12 @@
       "f": 0,
       "pos": [
        -1.317,
-       3.038,
+       2.609,
        16.547
       ],
       "look": [
        2.5,
-       1.521,
+       1.092,
        4.8
       ],
       "fov": 50.0,
@@ -7221,9 +8431,9 @@
      {
       "f": 37,
       "pos": [
-       1.554,
-       2.758,
-       18.335
+       1.556,
+       0.55,
+       18.304
       ],
       "look": [
        1.91,
@@ -7236,9 +8446,9 @@
      {
       "f": 38,
       "pos": [
-       3.448,
-       2.521,
-       18.362
+       3.451,
+       0.55,
+       18.404
       ],
       "look": [
        1.91,
@@ -7253,8 +8463,8 @@
       "f": 47,
       "pos": [
        2.5,
-       3.016,
-       23.103
+       0.55,
+       23.159
       ],
       "look": [
        1.91,
@@ -7268,8 +8478,8 @@
       "f": 76,
       "pos": [
        2.5,
-       3.016,
-       23.103
+       0.55,
+       23.159
       ],
       "look": [
        1.91,
@@ -7309,7 +8519,7 @@
   "46": {
    "set": "cart",
    "cam": {
-    "shot": "medium",
+    "shot": "three_quarter",
     "subject": "pell",
     "headroom": 0.19,
     "fov": 46.0,
@@ -7324,9 +8534,9 @@
    "figs": {
     "pell": {
      "at": [
-      -0.5,
+      -3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0.0
     }
@@ -7361,14 +8571,14 @@
      {
       "f": 0,
       "pos": [
-       -0.5,
+       -3.0,
        2.516,
-       8.326
+       6.026
       ],
       "look": [
-       -0.5,
+       -3.0,
        1.092,
-       4.8
+       2.5
       ],
       "fov": 46.0,
       "ease": "linear"
@@ -7376,14 +8586,14 @@
      {
       "f": 57,
       "pos": [
-       -0.368,
+       -2.868,
        1.423,
-       8.586
+       6.286
       ],
       "look": [
-       -0.5,
+       -3.0,
        1.092,
-       4.8
+       2.5
       ],
       "fov": 41.0,
       "ease": "cubicOut"
@@ -7394,77 +8604,78 @@
   "47": {
    "set": "cart",
    "cam": {
-    "shot": "closeup",
-    "subject": "two:hero,girl",
-    "headroom": 0.19,
+    "shot": "wide",
+    "subject": "hero",
+    "headroom": 0.28,
+    "fov": 47.0,
+    "fovTo": 58.0,
+    "azimuth": 0.0,
+    "azimuthTo": -4.0,
+    "ease": "cubicOut",
+    "elevation": 3.5,
+    "elevationTo": 13.0,
     "min_d": 3.2,
-    "blend": 0.22,
-    "shots": [
-     {
-      "shot": "closeup",
-      "move": "push",
-      "start": 0,
-      "end": "mid",
-      "azimuth": -10,
-      "azimuthTo": -2,
-      "elevation": 3,
-      "fov": 42,
-      "fovTo": 36,
-      "ease": "cubicOut"
-     },
-     {
-      "shot": "wide",
-      "move": "pull_back",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 10,
-      "azimuthTo": 20,
-      "elevation": 8,
-      "elevationTo": 16,
-      "fov": 48,
-      "fovTo": 56,
-      "ease": "cubicOut"
-     }
-    ]
+    "blend": 0.22
    },
    "figs": {
     "hero": {
      "at": [
-      2.5,
       0.0,
-      4.8
+      0.0,
+      2.0
      ],
-     "facing": 0,
-     "look": "girl"
+     "facing": 0.0,
+     "look": [
+      0.0,
+      0.0,
+      2.0
+     ]
     },
     "girl": {
      "at": [
-      5.5,
+      3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0,
      "look": "hero"
     },
     "pell": {
      "at": [
-      -0.5,
+      -3.0,
       0.0,
-      4.8
+      2.5
      ]
     }
    },
+   "props": [
+    {
+     "id": "potion-hero",
+     "item": "potion",
+     "heldBy": "hero"
+    }
+   ],
    "acts": {
     "hero": [
-     {
-      "kind": "palms",
-      "f": 2,
-      "len": 90
-     },
      {
       "kind": "expr",
       "f": 4,
       "expr": "happy"
+     },
+     {
+      "f": 4,
+      "kind": "reach",
+      "target": [
+       0.0,
+       0.0,
+       2.0
+      ],
+      "len": 22
+     },
+     {
+      "f": 18,
+      "kind": "lookHands",
+      "len": 88
      }
     ],
     "girl": [
@@ -7483,6 +8694,135 @@
     ]
    },
    "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         0.0,
+         0.2
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 12,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       0.0,
+       0.0,
+       2.0
+      ],
+      "land": [
+       0.0,
+       0.0,
+       2.0
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 8,
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
     "tags": [
      "exit:hero@0-18",
      "exit:girl@0-18",
@@ -7492,46 +8832,31 @@
      {
       "f": 0,
       "pos": [
-       2.034,
-       1.997,
-       15.95
+       0.0,
+       0.924,
+       7.21
       ],
       "look": [
-       4.0,
-       1.404,
-       4.8
+       0.0,
+       0.605,
+       2.0
       ],
-      "fov": 42.0,
-      "ease": "linear"
-     },
-     {
-      "f": 48,
-      "pos": [
-       5.681,
-       2.368,
-       14.333
-      ],
-      "look": [
-       4.0,
-       1.008,
-       4.8
-      ],
-      "fov": 48.0,
+      "fov": 47.0,
       "ease": "linear"
      },
      {
       "f": 95,
       "pos": [
-       7.075,
-       3.586,
-       13.25
+       -0.355,
+       1.779,
+       7.074
       ],
       "look": [
-       4.0,
-       1.008,
-       4.8
+       0.0,
+       0.605,
+       2.0
       ],
-      "fov": 56.0,
+      "fov": 58.0,
       "ease": "cubicOut"
      }
     ]
@@ -7541,91 +8866,49 @@
      {
       "id": "hero",
       "f": [
-       0,
-       "mid"
-      ]
-     },
-     {
-      "id": "girl",
-      "f": [
-       0,
-       "mid"
+       8,
+       "end"
       ]
      }
     ],
     "open": false
    },
    "frame": [
-    "hero",
-    "girl"
-   ],
-   "fit": false
+    "hero"
+   ]
   },
   "48": {
    "set": "gate",
    "cam": {
-    "shot": "closeup",
+    "shot": "medium",
     "subject": "hero",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "shots": [
-     {
-      "shot": "closeup",
-      "move": "push",
-      "start": 0,
-      "end": "mid",
-      "azimuth": 8,
-      "azimuthTo": -2,
-      "elevation": -4,
-      "elevationTo": 8,
-      "fov": 50,
-      "fovTo": 45,
-      "ease": "cubicOut"
-     },
-     {
-      "shot": "closeup",
-      "move": "orbit",
-      "start": "mid",
-      "end": "end",
-      "azimuth": -12,
-      "azimuthTo": 4,
-      "elevation": 4,
-      "fov": 42,
-      "fovTo": 38,
-      "ease": "inOut"
-     }
-    ]
+    "fov": 46.0,
+    "fovTo": 37.0,
+    "azimuth": 0.0,
+    "azimuthTo": -2.0,
+    "ease": "expoOut",
+    "elevation": 2.5,
+    "elevationTo": -1.5,
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
-     "walk": {
-      "via": [
-       [
-        -0.5,
-        0.0,
-        4.8
-       ],
-       [
-        5.5,
-        0.0,
-        4.8
-       ]
-      ],
-      "start": 0,
-      "speed": 0.06,
-      "autoIdle": true,
-      "stopF": 100
-     },
-     "facing": -90.0,
      "at": [
-      -0.5,
+      2.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0.0,
+     "look": [
+      2.5,
       0.0,
       4.8
      ]
     },
     "girl": {
      "at": [
-      -11.5,
+      -0.5,
       0.0,
       4.8
      ],
@@ -7634,17 +8917,34 @@
     }
    },
    "cut": true,
+   "props": [
+    {
+     "id": "potion-hero",
+     "item": "potion",
+     "heldBy": "hero"
+    }
+   ],
    "acts": {
     "hero": [
-     {
-      "kind": "bounce",
-      "f": 2,
-      "len": 81
-     },
      {
       "kind": "expr",
       "f": 4,
       "expr": "happy"
+     },
+     {
+      "f": 4,
+      "kind": "reach",
+      "target": [
+       2.5,
+       0.0,
+       4.8
+      ],
+      "len": 22
+     },
+     {
+      "f": 18,
+      "kind": "lookHands",
+      "len": 88
      }
     ],
     "girl": [
@@ -7655,81 +8955,96 @@
      }
     ]
    },
-   "compose": {
-    "see": [
-     {
-      "id": "hero",
-      "f": [
-       0,
-       "mid"
-      ]
-     }
-    ]
-   },
-   "frame": [
-    "hero"
-   ],
-   "fit": false,
    "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 12,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       2.5,
+       0.0,
+       4.8
+      ],
+      "land": [
+       2.5,
+       0.0,
+       4.8
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 8,
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       1.9,
-       1.234,
-       4.463
-      ],
-      "look": [
-       -0.5,
-       1.404,
-       4.8
-      ],
-      "fov": 50.0,
-      "ease": "linear"
-     },
-     {
-      "f": 43,
-      "pos": [
-       4.871,
-       1.574,
-       5.304
+       2.5,
+       0.758,
+       8.307
       ],
       "look": [
        2.5,
-       1.404,
+       0.605,
        4.8
       ],
-      "fov": 42.0,
+      "fov": 46.0,
       "ease": "linear"
      },
      {
       "f": 86,
       "pos": [
-       7.918,
-       1.574,
-       4.631
+       2.378,
+       0.55,
+       8.307
       ],
       "look": [
-       5.5,
-       1.404,
+       2.5,
+       0.605,
        4.8
       ],
-      "fov": 38.0,
-      "ease": "inOut"
+      "fov": 37.0,
+      "ease": "expoOut"
      }
     ]
-   }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
   },
   "49": {
    "set": "cart",
    "cam": {
-    "shot": "closeup",
-    "subject": "two:hero,girl",
-    "headroom": 0.19,
+    "shot": "two_shot",
+    "subject": "hero",
+    "headroom": 0.28,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "closeup",
+      "shot": "two_shot",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -7755,19 +9070,42 @@
    },
    "figs": {
     "hero": {
+     "walk": {
+      "via": [
+       [
+        -3.0,
+        0.0,
+        2.5
+       ],
+       [
+        3.044,
+        0.0,
+        4.249
+       ],
+       [
+        9.0,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 201
+     },
+     "facing": -91.4,
+     "look": "girl",
      "at": [
-      2.5,
+      -3.0,
       0.0,
-      4.8
-     ],
-     "facing": 0,
-     "look": "girl"
+      2.5
+     ]
     },
     "girl": {
      "at": [
-      -0.5,
+      3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0,
      "look": "hero"
@@ -7777,9 +9115,9 @@
    "acts": {
     "hero": [
      {
-      "kind": "reach",
+      "kind": "bounce",
       "f": 2,
-      "len": 109
+      "len": 81
      },
      {
       "kind": "expr",
@@ -7808,14 +9146,14 @@
      {
       "f": 0,
       "pos": [
-       -1.236,
-       2.703,
-       13.768
+       0.914,
+       1.572,
+       3.375
       ],
       "look": [
-       1.0,
-       1.404,
-       4.8
+       -3.0,
+       1.008,
+       2.5
       ],
       "fov": 50.0,
       "ease": "linear"
@@ -7823,14 +9161,14 @@
      {
       "f": 56,
       "pos": [
-       -0.115,
-       2.903,
-       15.408
+       7.042,
+       1.572,
+       4.571
       ],
       "look": [
-       1.0,
-       1.404,
-       4.8
+       3.044,
+       1.008,
+       4.249
       ],
       "fov": 44.0,
       "ease": "cubicOut"
@@ -7838,14 +9176,14 @@
      {
       "f": 57,
       "pos": [
-       4.31,
-       2.53,
-       14.988
+       5.323,
+       1.658,
+       3.446
       ],
       "look": [
-       1.0,
+       3.044,
        1.404,
-       4.8
+       4.249
       ],
       "fov": 44.0,
       "ease": "linear",
@@ -7854,14 +9192,14 @@
      {
       "f": 66,
       "pos": [
-       1.0,
-       2.725,
-       17.37
+       6.4,
+       1.658,
+       3.866
       ],
       "look": [
-       1.0,
+       3.984,
        1.404,
-       4.8
+       3.925
       ],
       "fov": 38.0,
       "ease": "expoOut"
@@ -7869,14 +9207,14 @@
      {
       "f": 114,
       "pos": [
-       1.0,
-       2.725,
-       17.37
+       6.4,
+       1.658,
+       3.866
       ],
       "look": [
-       1.0,
+       3.984,
        1.404,
-       4.8
+       3.925
       ],
       "fov": 35.0,
       "ease": "linear"
@@ -7891,32 +9229,24 @@
        0,
        "mid"
       ]
-     },
-     {
-      "id": "girl",
-      "f": [
-       0,
-       "mid"
-      ]
      }
     ]
    },
    "frame": [
-    "hero",
-    "girl"
+    "hero"
    ],
    "fit": false
   },
   "50": {
    "set": "gate",
    "cam": {
-    "shot": "two_shot",
+    "shot": "medium",
     "subject": "hero",
-    "headroom": 0.28,
+    "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "two_shot",
+      "shot": "medium",
       "move": "orbit",
       "start": 0,
       "end": "mid",
@@ -7942,13 +9272,30 @@
    },
    "figs": {
     "hero": {
+     "walk": {
+      "via": [
+       [
+        -0.5,
+        0.0,
+        4.8
+       ],
+       [
+        -11.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 184
+     },
+     "facing": 90.0,
      "at": [
       -0.5,
       0.0,
       4.8
-     ],
-     "facing": 0.0,
-     "look": "girl"
+     ]
     },
     "girl": {
      "at": [
@@ -7966,7 +9313,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 119
+      "len": 71
      },
      {
       "kind": "expr",
@@ -8002,9 +9349,9 @@
      {
       "f": 0,
       "pos": [
-       -1.742,
-       1.502,
-       8.623
+       -3.813,
+       1.436,
+       3.723
       ],
       "look": [
        -0.5,
@@ -8017,12 +9364,12 @@
      {
       "f": 61,
       "pos": [
-       -0.78,
-       1.502,
-       8.81
+       -9.475,
+       1.436,
+       4.557
       ],
       "look": [
-       -0.5,
+       -6.0,
        1.008,
        4.8
       ],
@@ -8032,12 +9379,12 @@
      {
       "f": 62,
       "pos": [
-       -0.331,
+       -8.411,
        1.658,
-       7.211
+       4.969
       ],
       "look": [
-       -0.5,
+       -6.0,
        1.404,
        4.8
       ],
@@ -8048,12 +9395,12 @@
      {
       "f": 71,
       "pos": [
-       -0.5,
+       -9.215,
        1.658,
-       7.217
+       4.8
       ],
       "look": [
-       -0.5,
+       -6.798,
        1.404,
        4.8
       ],
@@ -8063,12 +9410,12 @@
      {
       "f": 124,
       "pos": [
-       -0.5,
+       -9.215,
        1.658,
-       7.217
+       4.8
       ],
       "look": [
-       -0.5,
+       -6.798,
        1.404,
        4.8
       ],
@@ -8081,71 +9428,71 @@
   "51": {
    "set": "cart",
    "cam": {
-    "shot": "closeup",
-    "subject": "two:girl,hero",
-    "headroom": 0.19,
-    "min_d": 3.2,
-    "shots": [
-     {
-      "shot": "closeup",
-      "move": "crane",
-      "start": 0,
-      "end": "mid",
-      "azimuth": 0,
-      "azimuthTo": 6,
-      "elevation": 24,
-      "elevationTo": 10,
-      "fov": 52,
-      "fovTo": 47,
-      "ease": "cubicOut"
-     },
-     {
-      "shot": "closeup",
-      "move": "push",
-      "start": "mid",
-      "end": "end",
-      "azimuth": 12,
-      "azimuthTo": 4,
-      "elevation": -2,
-      "elevationTo": 3,
-      "fov": 42,
-      "fovTo": 36,
-      "ease": "cubicOut"
-     }
-    ]
+    "shot": "two_shot",
+    "subject": "girl",
+    "headroom": 0.28,
+    "fov": 41.0,
+    "fovTo": 52.0,
+    "azimuth": 0.0,
+    "azimuthTo": -4.0,
+    "ease": "cubicOut",
+    "elevation": 3.5,
+    "elevationTo": 13.0,
+    "min_d": 3.2
    },
    "figs": {
     "girl": {
      "at": [
-      2.5,
       0.0,
-      4.8
+      0.0,
+      2.0
      ],
-     "facing": 0,
-     "look": "hero"
+     "facing": 0.0,
+     "look": [
+      0.0,
+      0.0,
+      2.0
+     ]
     },
     "hero": {
      "at": [
-      -0.5,
+      -3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0,
      "look": "girl"
     }
    },
    "cut": true,
+   "props": [
+    {
+     "id": "potion-girl",
+     "item": "potion",
+     "heldBy": "girl"
+    }
+   ],
    "acts": {
     "girl": [
      {
-      "kind": "palms",
-      "f": 2,
-      "len": 100
-     },
-     {
       "kind": "expr",
       "f": 4,
-      "expr": "happy"
+      "expr": "shock"
+     },
+     {
+      "f": 4,
+      "kind": "reach",
+      "target": [
+       0.0,
+       0.0,
+       2.0
+      ],
+      "len": 22
+     },
+     {
+      "f": 18,
+      "kind": "lookHands",
+      "len": 88
      }
     ],
     "hero": [
@@ -8156,90 +9503,97 @@
      }
     ]
    },
-   "compose": {
-    "see": [
-     {
-      "id": "girl",
-      "f": [
-       0,
-       "mid"
-      ]
-     },
-     {
-      "id": "hero",
-      "f": [
-       0,
-       "mid"
-      ]
-     }
-    ]
-   },
-   "frame": [
-    "girl",
-    "hero"
-   ],
-   "fit": false,
    "raw": {
+    "held": {
+     "girl": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 12,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       0.0,
+       0.0,
+       2.0
+      ],
+      "land": [
+       0.0,
+       0.0,
+       2.0
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 8,
+       "by": "girl",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       1.0,
-       5.033,
-       12.951
+       0.0,
+       0.852,
+       6.042
       ],
       "look": [
-       1.0,
-       1.404,
-       4.8
+       0.0,
+       0.605,
+       2.0
       ],
-      "fov": 52.0,
-      "ease": "linear"
-     },
-     {
-      "f": 53,
-      "pos": [
-       3.356,
-       1.008,
-       15.883
-      ],
-      "look": [
-       1.0,
-       1.404,
-       4.8
-      ],
-      "fov": 42.0,
+      "fov": 41.0,
       "ease": "linear"
      },
      {
       "f": 105,
       "pos": [
-       1.933,
-       2.105,
-       18.143
+       -0.275,
+       1.516,
+       5.937
       ],
       "look": [
-       1.0,
-       1.404,
-       4.8
+       0.0,
+       0.605,
+       2.0
       ],
-      "fov": 36.0,
+      "fov": 52.0,
       "ease": "cubicOut"
      }
     ]
-   }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl"
+     }
+    ]
+   },
+   "frame": [
+    "girl"
+   ]
   },
   "52": {
    "set": "cart",
    "cam": {
-    "shot": "medium",
+    "shot": "low_angle",
     "subject": "girl",
     "headroom": 0.19,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "low_angle",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -8268,17 +9622,17 @@
    "figs": {
     "girl": {
      "at": [
-      2.5,
       0.0,
-      4.8
+      0.0,
+      2.0
      ],
      "facing": 0
     },
     "hero": {
      "at": [
-      -0.5,
+      -3.0,
       0.0,
-      4.8
+      2.5
      ]
     }
    },
@@ -8305,21 +9659,21 @@
    },
    "raw": {
     "tags": [
-     "exit:girl@0-18",
-     "exit:hero@0-18"
+     "exit:hero@0-end",
+     "exit:girl@0-18"
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       1.891,
-       1.192,
-       8.252
+       -0.577,
+       1.182,
+       5.275
       ],
       "look": [
-       2.5,
+       0.0,
        1.008,
-       4.8
+       2.0
       ],
       "fov": 42.0,
       "ease": "linear"
@@ -8327,14 +9681,14 @@
      {
       "f": 62,
       "pos": [
-       3.398,
+       0.898,
        1.734,
-       9.891
+       7.091
       ],
       "look": [
-       2.5,
+       0.0,
        1.008,
-       4.8
+       2.0
       ],
       "fov": 48.0,
       "ease": "linear"
@@ -8342,14 +9696,14 @@
      {
       "f": 124,
       "pos": [
-       4.216,
+       1.716,
        2.447,
-       9.515
+       6.715
       ],
       "look": [
-       2.5,
+       0.0,
        1.008,
-       4.8
+       2.0
       ],
       "fov": 56.0,
       "ease": "cubicOut"
@@ -8376,7 +9730,7 @@
   "53": {
    "set": "gate",
    "cam": {
-    "shot": "closeup",
+    "shot": "medium",
     "subject": "two:hero,girl",
     "headroom": 0.19,
     "fov": 46.0,
@@ -8391,18 +9745,18 @@
    "figs": {
     "hero": {
      "at": [
-      -0.5,
+      12.9,
       0.0,
-      4.8
+      1.6
      ],
      "facing": -40,
      "look": "girl"
     },
     "girl": {
      "at": [
-      5.5,
+      18.1,
       0.0,
-      4.8
+      1.6
      ],
      "facing": 45,
      "look": "hero"
@@ -8435,6 +9789,134 @@
      }
     ]
    },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         15.5,
+         1.0,
+         -0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       14.908,
+       2.674,
+       15.155
+      ],
+      "look": [
+       15.5,
+       1.008,
+       1.6
+      ],
+      "fov": 46.0,
+      "ease": "linear"
+     },
+     {
+      "f": 57,
+      "pos": [
+       18.855,
+       1.89,
+       18.091
+      ],
+      "look": [
+       15.238,
+       4.29,
+       3.032
+      ],
+      "fov": 38.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
    "compose": {
     "see": [
      {
@@ -8448,53 +9930,18 @@
    "frame": [
     "hero",
     "girl"
-   ],
-   "raw": {
-    "cam": [
-     {
-      "f": 0,
-      "pos": [
-       1.908,
-       3.07,
-       18.355
-      ],
-      "look": [
-       2.5,
-       1.404,
-       4.8
-      ],
-      "fov": 46.0,
-      "ease": "linear"
-     },
-     {
-      "f": 57,
-      "pos": [
-       5.855,
-       1.89,
-       21.291
-      ],
-      "look": [
-       2.418,
-       4.29,
-       6.232
-      ],
-      "fov": 38.0,
-      "ease": "cubicOut"
-     }
-    ]
-   }
+   ]
   },
   "54": {
    "set": "gate",
    "cam": {
-    "shot": "two_shot",
+    "shot": "high_angle",
     "subject": "two:girl,golem",
-    "headroom": 0.28,
+    "headroom": 0.19,
     "min_d": 3.2,
-    "blend": 0.22,
     "shots": [
      {
-      "shot": "two_shot",
+      "shot": "high_angle",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -8506,7 +9953,7 @@
       "ease": "cubicOut"
      },
      {
-      "shot": "closeup",
+      "shot": "low_angle",
       "move": "whip",
       "start": "mid",
       "end": "end",
@@ -8521,30 +9968,24 @@
    "figs": {
     "girl": {
      "at": [
-      5.5,
-      0.0,
-      4.8
-     ],
-     "facing": 90.0,
-     "look": "golem"
-    },
-    "golem": {
-     "at": [
       2.5,
       0.0,
       4.8
      ],
      "facing": 0,
-     "look": "girl"
+     "look": "golem"
     },
-    "hero": {
+    "golem": {
      "at": [
       -0.5,
       0.0,
       4.8
-     ]
+     ],
+     "facing": 0,
+     "look": "girl"
     }
    },
+   "cut": true,
    "acts": {
     "girl": [
      {
@@ -8564,22 +10005,19 @@
       "f": 8,
       "expr": "happy"
      }
-    ],
-    "hero": [
-     {
-      "kind": "expr",
-      "f": 12,
-      "expr": "happy"
-     }
     ]
    },
    "raw": {
     "tags": [
-     "exit:girl@0-18",
-     "exit:golem@0-18",
-     "exit:hero@0-18"
+     "_scene"
     ],
     "whip": [
+     {
+      "f": 0,
+      "len": 7,
+      "dir": "h",
+      "amt": 0.9
+     },
      {
       "f": "mid",
       "len": 8,
@@ -8591,12 +10029,12 @@
      {
       "f": 0,
       "pos": [
-       -3.594,
+       -1.236,
        2.811,
-       10.068
+       13.768
       ],
       "look": [
-       4.0,
+       1.0,
        1.512,
        4.8
       ],
@@ -8606,12 +10044,12 @@
      {
       "f": 71,
       "pos": [
-       -3.833,
+       -0.115,
        3.011,
-       12.04
+       15.408
       ],
       "look": [
-       4.0,
+       1.0,
        1.512,
        4.8
       ],
@@ -8621,13 +10059,13 @@
      {
       "f": 72,
       "pos": [
-       -0.229,
-       3.232,
-       14.642
+       4.32,
+       0.761,
+       15.019
       ],
       "look": [
-       4.0,
-       2.106,
+       1.0,
+       1.512,
        4.8
       ],
       "fov": 44.0,
@@ -8637,13 +10075,13 @@
      {
       "f": 81,
       "pos": [
-       -4.288,
-       3.427,
-       14.25
+       1.0,
+       0.63,
+       17.408
       ],
       "look": [
-       4.0,
-       2.106,
+       1.0,
+       1.512,
        4.8
       ],
       "fov": 38.0,
@@ -8652,13 +10090,13 @@
      {
       "f": 143,
       "pos": [
-       -4.288,
-       3.427,
-       14.25
+       1.0,
+       0.63,
+       17.408
       ],
       "look": [
-       4.0,
-       2.106,
+       1.0,
+       1.512,
        4.8
       ],
       "fov": 35.0,
@@ -8682,8 +10120,7 @@
        "mid"
       ]
      }
-    ],
-    "open": false
+    ]
    },
    "frame": [
     "girl",
@@ -8694,14 +10131,14 @@
   "55": {
    "set": "gate",
    "cam": {
-    "shot": "medium",
-    "subject": "two:golem,hero",
+    "shot": "three_quarter",
+    "subject": "hero",
     "headroom": 0.19,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "three_quarter",
       "move": "orbit",
       "start": 0,
       "end": "mid",
@@ -8726,27 +10163,49 @@
     ]
    },
    "figs": {
-    "golem": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -11.5,
+        0.0,
+        4.8
+       ],
+       [
+        -0.5,
+        0.0,
+        6.55
+       ],
+       [
+        1.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 50
+     },
+     "facing": -90.0,
+     "look": "golem",
      "at": [
-      2.5,
+      -11.5,
       0.0,
       4.8
-     ],
-     "facing": 59.0,
-     "look": "hero"
+     ]
     },
-    "hero": {
+    "golem": {
      "at": [
       -0.5,
       0.0,
       4.8
      ],
-     "facing": -59.0,
-     "look": "golem"
+     "facing": 0
     },
     "girl": {
      "at": [
-      5.5,
+      2.5,
       0.0,
       4.8
      ],
@@ -8755,27 +10214,22 @@
     }
    },
    "acts": {
-    "golem": [
+    "hero": [
      {
-      "kind": "headDrop",
+      "kind": "bounce",
       "f": 2,
       "len": 81
      },
      {
       "kind": "expr",
-      "f": 2,
-      "expr": "worried"
+      "f": 8,
+      "expr": "happy"
      }
     ],
-    "hero": [
-     {
-      "kind": "lookUp",
-      "f": 8,
-      "len": 75
-     },
+    "golem": [
      {
       "kind": "expr",
-      "f": 8,
+      "f": 4,
       "expr": "happy"
      }
     ],
@@ -8789,21 +10243,21 @@
    },
    "raw": {
     "tags": [
-     "exit:golem@0-18",
-     "exit:hero@0-18",
-     "exit:girl@0-18"
+     "exit:golem@0-end",
+     "exit:girl@0-end",
+     "exit:hero@0-18"
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       -1.863,
-       2.649,
-       13.61
+       -8.187,
+       1.436,
+       5.877
       ],
       "look": [
-       1.0,
-       1.512,
+       -11.5,
+       1.008,
        4.8
       ],
       "fov": 50.0,
@@ -8812,14 +10266,14 @@
      {
       "f": 42,
       "pos": [
-       0.29,
-       2.761,
-       14.951
+       2.975,
+       1.436,
+       6.793
       ],
       "look": [
-       2.061,
-       4.29,
-       5.843
+       -0.5,
+       1.008,
+       6.55
       ],
       "fov": 46.0,
       "ease": "inOut"
@@ -8827,14 +10281,14 @@
      {
       "f": 43,
       "pos": [
-       1.711,
-       2.584,
-       14.972
+       1.911,
+       1.658,
+       6.381
       ],
       "look": [
-       2.061,
-       4.29,
-       5.843
+       -0.5,
+       1.404,
+       6.55
       ],
       "fov": 46.0,
       "ease": "linear",
@@ -8843,14 +10297,14 @@
      {
       "f": 52,
       "pos": [
-       1.0,
-       2.955,
-       18.527
+       2.231,
+       1.658,
+       6.184
       ],
       "look": [
-       2.061,
-       4.29,
-       5.843
+       -0.186,
+       1.404,
+       6.184
       ],
       "fov": 35.0,
       "ease": "expoOut"
@@ -8858,14 +10312,14 @@
      {
       "f": 86,
       "pos": [
-       1.0,
-       2.955,
-       18.527
+       2.231,
+       1.658,
+       6.184
       ],
       "look": [
-       2.061,
-       4.29,
-       5.843
+       -0.186,
+       1.404,
+       6.184
       ],
       "fov": 31.5,
       "ease": "linear"
@@ -8874,13 +10328,6 @@
    },
    "compose": {
     "see": [
-     {
-      "id": "golem",
-      "f": [
-       0,
-       "mid"
-      ]
-     },
      {
       "id": "hero",
       "f": [
@@ -8892,7 +10339,6 @@
     "open": false
    },
    "frame": [
-    "golem",
     "hero"
    ],
    "fit": false
@@ -8900,74 +10346,57 @@
   "56": {
    "set": "gate",
    "cam": {
-    "shot": "medium",
+    "shot": "wide",
     "subject": "two:pell,hero",
-    "headroom": 0.19,
+    "headroom": 0.28,
     "min_d": 3.2,
-    "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
-      "move": "crane",
+      "shot": "wide",
+      "move": "push",
       "start": 0,
       "end": "mid",
-      "azimuth": 0,
-      "azimuthTo": 6,
-      "elevation": 24,
-      "elevationTo": 10,
-      "fov": 52,
-      "fovTo": 47,
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
       "ease": "cubicOut"
      },
      {
-      "shot": "closeup",
-      "move": "push",
+      "shot": "reaction_closeup",
+      "move": "whip",
       "start": "mid",
       "end": "end",
-      "azimuth": 12,
-      "azimuthTo": 4,
-      "elevation": -2,
-      "elevationTo": 3,
-      "fov": 42,
-      "fovTo": 36,
-      "ease": "cubicOut"
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
      }
     ]
    },
    "figs": {
     "pell": {
      "at": [
-      11.5,
+      14.4,
       0.0,
-      4.8
+      1.6
      ],
-     "facing": 90.0,
+     "facing": 0,
      "look": "hero"
     },
     "hero": {
      "at": [
-      -0.5,
+      12.9,
       0.0,
-      4.8
+      1.6
      ],
      "facing": 0,
      "look": "pell"
-    },
-    "golem": {
-     "at": [
-      2.5,
-      0.0,
-      4.8
-     ]
-    },
-    "girl": {
-     "at": [
-      5.5,
-      0.0,
-      4.8
-     ]
     }
    },
+   "cut": true,
    "acts": {
     "pell": [
      {
@@ -8987,74 +10416,196 @@
       "f": 8,
       "expr": "sad"
      }
-    ],
-    "golem": [
-     {
-      "kind": "expr",
-      "f": 12,
-      "expr": "sad"
-     }
-    ],
-    "girl": [
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "sad"
-     }
     ]
    },
    "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         15.5,
+         1.0,
+         -0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
     "tags": [
-     "exit:pell@0-18",
-     "exit:hero@0-18",
-     "exit:golem@0-18",
-     "exit:girl@0-18"
+     "_scene"
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "len": 7,
+      "dir": "h",
+      "amt": 0.9
+     },
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       -1.667,
-       5.931,
-       12.971
+       11.669,
+       2.243,
+       9.544
       ],
       "look": [
-       5.5,
+       13.65,
        1.092,
-       4.8
+       1.6
       ],
-      "fov": 52.0,
+      "fov": 50.0,
       "ease": "linear"
+     },
+     {
+      "f": 52,
+      "pos": [
+       12.794,
+       2.243,
+       9.742
+      ],
+      "look": [
+       13.65,
+       1.092,
+       1.6
+      ],
+      "fov": 44.0,
+      "ease": "cubicOut"
      },
      {
       "f": 53,
       "pos": [
-       -1.882,
-       0.993,
-       17.981
+       15.591,
+       1.74,
+       7.572
       ],
       "look": [
-       5.5,
+       13.65,
        1.521,
-       4.8
+       1.6
       ],
-      "fov": 42.0,
-      "ease": "linear"
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 62,
+      "pos": [
+       13.65,
+       1.778,
+       8.968
+      ],
+      "look": [
+       13.65,
+       1.521,
+       1.6
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
      },
      {
       "f": 105,
       "pos": [
-       -5.296,
-       2.456,
-       18.996
+       13.65,
+       1.778,
+       8.968
       ],
       "look": [
-       5.5,
+       13.65,
        1.521,
-       4.8
+       1.6
       ],
-      "fov": 36.0,
-      "ease": "cubicOut"
+      "fov": 35.0,
+      "ease": "linear"
      }
     ]
    },
@@ -9074,8 +10625,7 @@
        "mid"
       ]
      }
-    ],
-    "open": false
+    ]
    },
    "frame": [
     "pell",
@@ -9121,17 +10671,17 @@
    "figs": {
     "pell": {
      "at": [
-      -0.5,
+      -3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0.0
     },
     "baker": {
      "at": [
-      5.5,
+      3.0,
       0.0,
-      4.8
+      2.5
      ],
      "facing": 0,
      "look": "pell"
@@ -9179,14 +10729,14 @@
      {
       "f": 0,
       "pos": [
-       -1.159,
+       -3.659,
        1.291,
-       8.54
+       6.24
       ],
       "look": [
-       -0.5,
+       -3.0,
        1.092,
-       4.8
+       2.5
       ],
       "fov": 42.0,
       "ease": "linear"
@@ -9194,14 +10744,14 @@
      {
       "f": 43,
       "pos": [
-       0.472,
+       -2.028,
        1.879,
-       10.315
+       8.015
       ],
       "look": [
-       -0.5,
+       -3.0,
        1.092,
-       4.8
+       2.5
       ],
       "fov": 48.0,
       "ease": "linear"
@@ -9209,14 +10759,14 @@
      {
       "f": 86,
       "pos": [
-       1.359,
+       -1.141,
        2.651,
-       9.908
+       7.608
       ],
       "look": [
-       -0.5,
+       -3.0,
        1.092,
-       4.8
+       2.5
       ],
       "fov": 56.0,
       "ease": "cubicOut"
@@ -9227,7 +10777,7 @@
   "58": {
    "set": "cart",
    "cam": {
-    "shot": "medium",
+    "shot": "closeup",
     "subject": "hero",
     "headroom": 0.19,
     "fov": 46.0,
@@ -9243,33 +10793,33 @@
    "figs": {
     "hero": {
      "at": [
-      2.5,
       0.0,
-      4.8
+      0.0,
+      2.0
      ],
      "facing": 0
     },
     "girl": {
      "at": [
-      11.5,
+      9.0,
       0.0,
-      4.8
+      2.2
      ],
      "facing": 0,
      "look": "hero"
     },
     "pell": {
      "at": [
-      -0.5,
+      -3.0,
       0.0,
-      4.8
+      2.5
      ]
     },
     "baker": {
      "at": [
-      5.5,
+      3.0,
       0.0,
-      4.8
+      2.5
      ]
     }
    },
@@ -9278,7 +10828,7 @@
      {
       "kind": "shrug",
       "f": 2,
-      "len": 43
+      "len": 52
      },
      {
       "kind": "expr",
@@ -9319,14 +10869,14 @@
      {
       "f": 0,
       "pos": [
-       2.5,
-       2.323,
-       8.054
+       0.0,
+       2.314,
+       4.253
       ],
       "look": [
-       2.5,
-       1.008,
-       4.8
+       0.0,
+       1.404,
+       2.0
       ],
       "fov": 46.0,
       "ease": "linear"
@@ -9334,14 +10884,14 @@
      {
       "f": 48,
       "pos": [
-       2.622,
-       1.314,
-       8.295
+       0.084,
+       1.616,
+       4.419
       ],
       "look": [
-       2.5,
-       1.008,
-       4.8
+       0.0,
+       1.404,
+       2.0
       ],
       "fov": 41.0,
       "ease": "cubicOut"
@@ -9367,13 +10917,13 @@
   "59": {
    "set": "gate",
    "cam": {
-    "shot": "two_shot",
+    "shot": "medium",
     "subject": "girl",
-    "headroom": 0.28,
+    "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "two_shot",
+      "shot": "medium",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -9409,15 +10959,21 @@
        [
         5.5,
         0.0,
+        6.55
+       ],
+       [
+        11.5,
+        0.0,
         4.8
        ]
       ],
       "start": 0,
       "speed": 0.06,
       "autoIdle": true,
-      "stopF": 100
+      "stopF": 200
      },
      "facing": -90.0,
+     "look": "hero",
      "at": [
       -0.5,
       0.0,
@@ -9426,7 +10982,7 @@
     },
     "hero": {
      "at": [
-      -11.5,
+      5.5,
       0.0,
       4.8
      ],
@@ -9440,19 +10996,19 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 128
+      "len": 100
      },
      {
       "kind": "expr",
       "f": 4,
-      "expr": "happy"
+      "expr": "worried"
      }
     ],
     "hero": [
      {
       "kind": "expr",
       "f": 8,
-      "expr": "happy"
+      "expr": "worried"
      }
     ]
    },
@@ -9469,9 +11025,9 @@
      {
       "f": 0,
       "pos": [
-       3.391,
-       1.572,
-       5.77
+       2.873,
+       1.496,
+       5.641
       ],
       "look": [
        -0.5,
@@ -9484,14 +11040,14 @@
      {
       "f": 66,
       "pos": [
-       6.511,
-       1.572,
-       5.219
+       9.002,
+       1.496,
+       6.9
       ],
       "look": [
-       2.523,
+       5.545,
        1.008,
-       4.8
+       6.537
       ],
       "fov": 44.0,
       "ease": "cubicOut"
@@ -9499,14 +11055,14 @@
      {
       "f": 67,
       "pos": [
-       4.821,
+       7.844,
        1.658,
-       4.053
+       5.79
       ],
       "look": [
-       2.523,
+       5.545,
        1.404,
-       4.8
+       6.537
       ],
       "fov": 44.0,
       "ease": "linear",
@@ -9515,14 +11071,14 @@
      {
       "f": 76,
       "pos": [
-       5.136,
+       8.774,
        1.658,
-       3.817
+       6.3
       ],
       "look": [
-       2.929,
+       6.357,
        1.404,
-       4.8
+       6.3
       ],
       "fov": 38.0,
       "ease": "expoOut"
@@ -9530,14 +11086,14 @@
      {
       "f": 133,
       "pos": [
-       5.136,
+       8.774,
        1.658,
-       3.817
+       6.3
       ],
       "look": [
-       2.929,
+       6.357,
        1.404,
-       4.8
+       6.3
       ],
       "fov": 35.0,
       "ease": "linear"
@@ -9563,13 +11119,13 @@
   "60": {
    "set": "clinic",
    "cam": {
-    "shot": "three_quarter",
-    "subject": "two:hero,baker",
+    "shot": "closeup",
+    "subject": "hero",
     "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "three_quarter",
+      "shot": "closeup",
       "move": "orbit",
       "start": 0,
       "end": "mid",
@@ -9595,28 +11151,36 @@
    },
    "figs": {
     "hero": {
-     "at": [
-      1.0,
-      0.0,
-      4.8
-     ],
-     "facing": 0,
-     "look": "baker"
-    },
-    "baker": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        12.5,
+        0.0,
+        4.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 239
+     },
+     "facing": -90.8,
      "at": [
       -1.8,
       0.0,
       4.8
-     ],
-     "facing": 0,
-     "look": "hero"
+     ]
     },
-    "pell": {
+    "girl": {
      "at": [
-      3.6,
+      -14.0,
       0.0,
-      4.8
+      4.2
      ],
      "facing": 0,
      "look": "hero"
@@ -9626,7 +11190,7 @@
    "acts": {
     "hero": [
      {
-      "kind": "palms",
+      "kind": "bounce",
       "f": 2,
       "len": 62
      },
@@ -9636,17 +11200,10 @@
       "expr": "happy"
      }
     ],
-    "baker": [
+    "girl": [
      {
       "kind": "expr",
       "f": 8,
-      "expr": "happy"
-     }
-    ],
-    "pell": [
-     {
-      "kind": "expr",
-      "f": 12,
       "expr": "happy"
      }
     ]
@@ -9659,19 +11216,11 @@
        0,
        "mid"
       ]
-     },
-     {
-      "id": "baker",
-      "f": [
-       0,
-       "mid"
-      ]
      }
     ]
    },
    "frame": [
-    "hero",
-    "baker"
+    "hero"
    ],
    "fit": false,
    "raw": {
@@ -9679,13 +11228,13 @@
      {
       "f": 0,
       "pos": [
-       -3.103,
-       2.166,
-       13.121
+       0.504,
+       1.7,
+       5.513
       ],
       "look": [
-       -0.4,
-       1.092,
+       -1.8,
+       1.404,
        4.8
       ],
       "fov": 50.0,
@@ -9694,14 +11243,14 @@
      {
       "f": 66,
       "pos": [
-       -1.07,
-       2.272,
-       14.387
+       7.812,
+       1.7,
+       4.834
       ],
       "look": [
-       -0.4,
-       1.092,
-       4.8
+       5.404,
+       1.404,
+       4.699
       ],
       "fov": 46.0,
       "ease": "inOut"
@@ -9709,14 +11258,14 @@
      {
       "f": 67,
       "pos": [
-       0.272,
-       2.533,
-       14.407
+       7.812,
+       1.658,
+       4.497
       ],
       "look": [
-       -0.4,
-       1.521,
-       4.8
+       5.404,
+       1.404,
+       4.699
       ],
       "fov": 46.0,
       "ease": "linear",
@@ -9725,14 +11274,14 @@
      {
       "f": 76,
       "pos": [
-       -0.4,
-       2.884,
-       17.765
+       8.788,
+       1.658,
+       4.652
       ],
       "look": [
-       -0.4,
-       1.521,
-       4.8
+       6.371,
+       1.404,
+       4.686
       ],
       "fov": 35.0,
       "ease": "expoOut"
@@ -9740,14 +11289,14 @@
      {
       "f": 133,
       "pos": [
-       -0.4,
-       2.884,
-       17.765
+       8.788,
+       1.658,
+       4.652
       ],
       "look": [
-       -0.4,
-       1.521,
-       4.8
+       6.371,
+       1.404,
+       4.686
       ],
       "fov": 31.5,
       "ease": "linear"
@@ -9758,14 +11307,14 @@
   "61": {
    "set": "clinic",
    "cam": {
-    "shot": "three_quarter",
-    "subject": "two:baker,hero",
+    "shot": "medium",
+    "subject": "hero",
     "headroom": 0.19,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "three_quarter",
+      "shot": "medium",
       "move": "crane",
       "start": 0,
       "end": "mid",
@@ -9793,29 +11342,50 @@
     ]
    },
    "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        12.5,
+        0.0,
+        4.6
+       ],
+       [
+        2.6,
+        0.0,
+        4.772
+       ]
+      ],
+      "start": 0,
+      "speed": 0.25,
+      "autoIdle": true,
+      "stopF": 40
+     },
+     "facing": 89.0,
+     "look": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ]
+    },
     "baker": {
      "at": [
       -1.8,
       0.0,
       4.8
      ],
-     "facing": -90.0,
-     "look": "hero"
-    },
-    "hero": {
-     "at": [
-      1.0,
-      0.0,
-      4.8
-     ],
-     "facing": 0,
-     "look": "baker"
+     "facing": 0
     },
     "girl": {
      "at": [
-      12.5,
+      -14.0,
       0.0,
-      4.6
+      4.2
      ],
      "facing": 0,
      "look": "baker"
@@ -9830,13 +11400,15 @@
      "look": "baker"
     }
    },
+   "props": [
+    {
+     "id": "potion-hero",
+     "item": "potion",
+     "heldBy": "hero"
+    }
+   ],
    "acts": {
     "baker": [
-     {
-      "kind": "palms",
-      "f": 2,
-      "len": 128
-     },
      {
       "kind": "expr",
       "f": 4,
@@ -9848,6 +11420,21 @@
       "kind": "expr",
       "f": 8,
       "expr": "happy"
+     },
+     {
+      "f": 36,
+      "kind": "reach",
+      "target": [
+       1.0,
+       0.0,
+       4.8
+      ],
+      "len": 22
+     },
+     {
+      "f": 50,
+      "kind": "lookHands",
+      "len": 88
      }
     ],
     "girl": [
@@ -9866,9 +11453,138 @@
     ]
    },
    "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.5,
+         0.0,
+         2.6
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 44,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       1.0,
+       0.0,
+       4.8
+      ],
+      "land": [
+       1.0,
+       0.0,
+       4.8
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 40,
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
     "tags": [
-     "exit:baker@0-18",
      "exit:hero@0-18",
+     "exit:baker@0-18",
      "exit:girl@0-18",
      "exit:pell@0-18"
     ],
@@ -9876,14 +11592,14 @@
      {
       "f": 0,
       "pos": [
-       4.676,
-       4.52,
-       10.588
+       9.067,
+       1.335,
+       4.66
       ],
       "look": [
-       -0.4,
-       1.092,
-       4.8
+       7.9,
+       0.605,
+       4.68
       ],
       "fov": 52.0,
       "ease": "linear"
@@ -9891,14 +11607,14 @@
      {
       "f": 34,
       "pos": [
-       8.175,
-       1.147,
-       11.202
+       5.11,
+       0.757,
+       5.234
       ],
       "look": [
-       -0.4,
-       1.521,
-       4.8
+       4.886,
+       0.842,
+       4.732
       ],
       "fov": 42.0,
       "ease": "linear"
@@ -9906,14 +11622,14 @@
      {
       "f": 67,
       "pos": [
-       8.572,
-       2.183,
-       13.693
+       0.183,
+       0.969,
+       4.983
       ],
       "look": [
-       -0.4,
-       1.521,
-       4.8
+       1.96,
+       0.842,
+       4.783
       ],
       "fov": 36.0,
       "ease": "cubicOut"
@@ -9922,13 +11638,6 @@
    },
    "compose": {
     "see": [
-     {
-      "id": "baker",
-      "f": [
-       0,
-       "mid"
-      ]
-     },
      {
       "id": "hero",
       "f": [
@@ -9940,7 +11649,6 @@
     "open": false
    },
    "frame": [
-    "baker",
     "hero"
    ],
    "fit": false
@@ -9948,14 +11656,14 @@
   "62": {
    "set": "clinic",
    "cam": {
-    "shot": "medium",
-    "subject": "pell",
-    "headroom": 0.19,
+    "shot": "two_shot",
+    "subject": "hero",
+    "headroom": 0.28,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "two_shot",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -9982,23 +11690,18 @@
     ]
    },
    "figs": {
-    "pell": {
+    "hero": {
      "walk": {
       "via": [
        [
-        3.6,
+        2.6,
         0.0,
-        4.8
+        4.772
        ],
        [
-        1.0,
+        -1.808,
         0.0,
         3.05
-       ],
-       [
-        -2.46,
-        0.0,
-        3.179
        ],
        [
         -3.3,
@@ -10009,23 +11712,22 @@
       "start": 0,
       "speed": 0.06,
       "autoIdle": true,
-      "stopF": 141
+      "stopF": 118
      },
-     "facing": 90.0,
+     "facing": 89.7,
+     "at": [
+      2.6,
+      0.0,
+      4.772
+     ]
+    },
+    "pell": {
      "at": [
       3.6,
       0.0,
       4.8
-     ]
-    },
-    "hero": {
-     "at": [
-      1.0,
-      0.0,
-      4.8
      ],
-     "facing": 0,
-     "look": "pell"
+     "facing": 0
     },
     "baker": {
      "at": [
@@ -10036,14 +11738,14 @@
     },
     "girl": {
      "at": [
-      12.5,
+      -14.0,
       0.0,
-      4.6
+      4.2
      ]
     }
    },
    "acts": {
-    "pell": [
+    "hero": [
      {
       "kind": "bounce",
       "f": 2,
@@ -10051,14 +11753,14 @@
      },
      {
       "kind": "expr",
-      "f": 4,
+      "f": 8,
       "expr": "happy"
      }
     ],
-    "hero": [
+    "pell": [
      {
       "kind": "expr",
-      "f": 8,
+      "f": 4,
       "expr": "happy"
      }
     ],
@@ -10079,8 +11781,8 @@
    },
    "raw": {
     "tags": [
-     "exit:pell@0-18",
      "exit:hero@0-18",
+     "exit:pell@0-18",
      "exit:baker@0-18",
      "exit:girl@0-18"
     ],
@@ -10088,14 +11790,14 @@
      {
       "f": 0,
       "pos": [
-       -0.084,
-       1.291,
-       5.719
+       -1.387,
+       1.22,
+       4.091
       ],
       "look": [
-       3.6,
-       1.092,
-       4.8
+       2.6,
+       1.008,
+       4.772
       ],
       "fov": 42.0,
       "ease": "linear"
@@ -10103,14 +11805,14 @@
      {
       "f": 48,
       "pos": [
-       -6.3,
-       1.879,
-       4.089
+       -6.91,
+       1.734,
+       3.993
       ],
       "look": [
-       -0.785,
-       1.092,
-       3.117
+       -1.824,
+       1.008,
+       3.068
       ],
       "fov": 48.0,
       "ease": "linear"
@@ -10118,13 +11820,13 @@
      {
       "f": 95,
       "pos": [
-       -8.408,
-       2.651,
-       6.659
+       -8.006,
+       2.447,
+       6.541
       ],
       "look": [
        -3.3,
-       1.092,
+       1.008,
        4.8
       ],
       "fov": 56.0,
@@ -10135,7 +11837,7 @@
    "compose": {
     "see": [
      {
-      "id": "pell",
+      "id": "hero",
       "f": [
        0,
        "mid"
@@ -10145,7 +11847,7 @@
     "open": false
    },
    "frame": [
-    "pell"
+    "hero"
    ],
    "fit": false
   },
@@ -10153,7 +11855,7 @@
    "set": "clinic",
    "cam": {
     "shot": "pull_back",
-    "subject": "two:hero,baker",
+    "subject": "two:hero,girl",
     "headroom": 0.19,
     "azimuth": 18.0,
     "azimuthTo": -18.0,
@@ -10163,101 +11865,120 @@
     "fovTo": 52.0,
     "ease": "cubicOut",
     "min_d": 3.2,
-    "blend": 0.22,
-    "shots": [
-     {
-      "shot": "pull_back",
-      "move": "push",
-      "start": 0,
-      "end": "mid",
-      "azimuth": 8,
-      "azimuthTo": -2,
-      "elevation": -4,
-      "elevationTo": 8,
-      "fov": 50,
-      "fovTo": 45,
-      "ease": "cubicOut"
-     },
-     {
-      "shot": "closeup",
-      "move": "orbit",
-      "start": "mid",
-      "end": "end",
-      "azimuth": -12,
-      "azimuthTo": 4,
-      "elevation": 4,
-      "fov": 42,
-      "fovTo": 38,
-      "ease": "inOut"
-     }
-    ]
+    "blend": 0.22
    },
    "figs": {
     "hero": {
+     "walk": {
+      "via": [
+       [
+        -3.3,
+        0.0,
+        4.8
+       ],
+       [
+        -12.303,
+        0.0,
+        4.295
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14,
+      "autoIdle": true,
+      "stopF": 65
+     },
+     "facing": 93.2,
+     "look": "girl",
      "at": [
-      1.0,
+      -3.3,
       0.0,
       4.8
+     ]
+    },
+    "girl": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
      ],
-     "facing": 90.0,
-     "look": "baker"
+     "facing": -86.8,
+     "look": "hero"
+    },
+    "pell": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ]
     },
     "baker": {
      "at": [
       -1.8,
       0.0,
       4.8
-     ],
-     "facing": 0,
-     "look": "hero"
-    },
-    "girl": {
-     "at": [
-      12.5,
-      0.0,
-      4.6
-     ],
-     "facing": 0,
-     "look": "hero"
-    },
-    "pell": {
-     "at": [
-      -3.3,
-      0.0,
-      4.8
-     ],
-     "facing": 0,
-     "look": "hero"
+     ]
     }
    },
+   "props": [
+    {
+     "id": "potion-hero",
+     "item": "potion",
+     "heldBy": "hero"
+    },
+    {
+     "id": "potion-girl",
+     "item": "potion",
+     "heldBy": "girl"
+    }
+   ],
    "acts": {
     "hero": [
-     {
-      "kind": "palms",
-      "f": 2,
-      "len": 90
-     },
      {
       "kind": "expr",
       "f": 4,
       "expr": "happy"
+     },
+     {
+      "f": 35,
+      "kind": "reach",
+      "target": [
+       -14.0,
+       1.05,
+       4.2
+      ],
+      "len": 24
      }
     ],
-    "baker": [
+    "girl": [
      {
       "kind": "expr",
       "f": 8,
       "expr": "happy"
+     },
+     {
+      "f": 39,
+      "kind": "reach",
+      "target": [
+       -12.303,
+       1.05,
+       4.295
+      ],
+      "len": 20
+     },
+     {
+      "f": 52,
+      "kind": "lookHands",
+      "len": 110
      }
     ],
-    "girl": [
+    "pell": [
      {
       "kind": "expr",
       "f": 12,
       "expr": "happy"
      }
     ],
-    "pell": [
+    "baker": [
      {
       "kind": "expr",
       "f": 4,
@@ -10280,57 +12001,87 @@
       1.0
      ]
     ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "potion"
+      },
+      {
+       "f": 40,
+       "item": null
+      }
+     ],
+     "girl": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 45,
+       "item": "potion"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "potion",
+      "from": [
+       -12.303,
+       1.05,
+       4.295
+      ],
+      "land": [
+       -12.303,
+       1.05,
+       4.295
+      ],
+      "f": 40,
+      "toss": 1,
+      "pickup": {
+       "f": 41,
+       "by": "girl",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
     "tags": [
      "exit:hero@0-18",
-     "exit:baker@0-18",
      "exit:girl@0-18",
-     "exit:pell@0-18"
+     "exit:pell@0-18",
+     "exit:baker@0-18"
     ],
     "cam": [
      {
       "f": 0,
       "pos": [
-       -5.221,
-       0.55,
-       12.153
+       1.153,
+       2.12,
+       17.023
       ],
       "look": [
-       -0.4,
-       1.092,
-       4.8
+       -8.65,
+       1.008,
+       4.5
       ],
-      "fov": 50.0,
-      "ease": "linear"
-     },
-     {
-      "f": 48,
-      "pos": [
-       -8.959,
-       2.268,
-       11.191
-      ],
-      "look": [
-       -0.4,
-       1.521,
-       4.8
-      ],
-      "fov": 42.0,
+      "fov": 40.0,
       "ease": "linear"
      },
      {
       "f": 95,
       "pos": [
-       -7.608,
-       2.354,
-       14.278
+       -12.916,
+       2.647,
+       10.819
       ],
       "look": [
-       -0.4,
-       1.521,
-       4.8
+       -13.152,
+       1.008,
+       4.248
       ],
-      "fov": 38.0,
-      "ease": "inOut"
+      "fov": 52.0,
+      "ease": "cubicOut"
      }
     ]
    },
@@ -10339,15 +12090,15 @@
      {
       "id": "hero",
       "f": [
-       0,
-       "mid"
+       8,
+       "end"
       ]
      },
      {
-      "id": "baker",
+      "id": "girl",
       "f": [
-       0,
-       "mid"
+       8,
+       "end"
       ]
      }
     ],
@@ -10355,9 +12106,8 @@
    },
    "frame": [
     "hero",
-    "baker"
-   ],
-   "fit": false
+    "girl"
+   ]
   }
  }
 }
