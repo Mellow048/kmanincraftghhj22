@@ -3190,7 +3190,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 81
+      "len": 90
      },
      {
       "kind": "expr",
@@ -3355,19 +3355,19 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 71
+      "len": 90
      },
      {
       "kind": "expr",
       "f": 4,
-      "expr": "happy"
+      "expr": "sad"
      }
     ],
     "hero": [
      {
       "kind": "expr",
       "f": 8,
-      "expr": "happy"
+      "expr": "sad"
      }
     ]
    },
@@ -4247,7 +4247,7 @@
   "23": {
    "set": "gate",
    "cam": {
-    "shot": "crane_dive",
+    "shot": "low_angle",
     "subject": {
      "targets": [
       "hero",
@@ -4259,18 +4259,11 @@
      ],
      "pad": 1.6
     },
-    "headroom": 0.28,
-    "azimuth": -22.0,
-    "azimuthTo": 18.0,
-    "elevation": 64.0,
-    "elevationTo": 12.0,
-    "fov": 54.0,
-    "fovTo": 44.0,
-    "ease": "cubicOut",
+    "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "crane_dive",
+      "shot": "low_angle",
       "move": "push",
       "start": 0,
       "end": "mid",
@@ -4283,7 +4276,7 @@
       "ease": "cubicOut"
      },
      {
-      "shot": "low_angle",
+      "shot": "face_closeup",
       "move": "orbit",
       "start": "mid",
       "end": "end",
@@ -4366,12 +4359,12 @@
       "f": 38,
       "pos": [
        3.382,
-       2.076,
+       2.313,
        16.67
       ],
       "look": [
        3.9,
-       1.2,
+       1.437,
        3.89
       ],
       "fov": 42.0,
@@ -4381,12 +4374,12 @@
       "f": 76,
       "pos": [
        7.221,
-       2.176,
+       2.413,
        17.603
       ],
       "look": [
        3.9,
-       1.2,
+       1.437,
        3.89
       ],
       "fov": 38.0,
@@ -9117,7 +9110,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 81
+      "len": 71
      },
      {
       "kind": "expr",
@@ -10693,7 +10686,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 81
+      "len": 71
      },
      {
       "kind": "expr",
@@ -10709,22 +10702,101 @@
      }
     ]
    },
-   "compose": {
-    "see": [
+   "raw": {
+    "blockProps": [
      {
-      "id": "pell",
-      "f": [
-       0,
-       "mid"
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.0,
+         0.0,
+         0.2
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
       ]
      }
-    ]
-   },
-   "frame": [
-    "pell"
-   ],
-   "fit": false,
-   "raw": {
+    ],
     "cam": [
      {
       "f": 0,
@@ -10772,7 +10844,22 @@
       "ease": "cubicOut"
      }
     ]
-   }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "pell",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "pell"
+   ],
+   "fit": false
   },
   "58": {
    "set": "cart",
@@ -11192,7 +11279,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 62
+      "len": 71
      },
      {
       "kind": "expr",
@@ -11208,22 +11295,101 @@
      }
     ]
    },
-   "compose": {
-    "see": [
+   "raw": {
+    "blockProps": [
      {
-      "id": "hero",
-      "f": [
-       0,
-       "mid"
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.5,
+         0.0,
+         2.6
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
       ]
      }
-    ]
-   },
-   "frame": [
-    "hero"
-   ],
-   "fit": false,
-   "raw": {
+    ],
     "cam": [
      {
       "f": 0,
@@ -11302,7 +11468,22 @@
       "ease": "linear"
      }
     ]
-   }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
   },
   "61": {
    "set": "clinic",
@@ -11749,37 +11930,131 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 62
+      "len": 71
      },
      {
       "kind": "expr",
       "f": 8,
-      "expr": "happy"
+      "expr": "worried"
      }
     ],
     "pell": [
      {
       "kind": "expr",
       "f": 4,
-      "expr": "happy"
+      "expr": "worried"
      }
     ],
     "baker": [
      {
       "kind": "expr",
       "f": 12,
-      "expr": "happy"
+      "expr": "worried"
      }
     ],
     "girl": [
      {
       "kind": "expr",
       "f": 4,
-      "expr": "happy"
+      "expr": "worried"
      }
     ]
    },
    "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.5,
+         0.0,
+         2.6
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#d9f2f7"
+       },
+       {
+        "size": [
+         0.26,
+         0.3,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.2,
+         0.2,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.08,
+         0.0
+        ],
+        "tex": "block/white_wool",
+        "color": "#ff5da2"
+       },
+       {
+        "size": [
+         0.12,
+         0.16,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/glass",
+        "color": "#e8f6fa"
+       },
+       {
+        "size": [
+         0.1,
+         0.08,
+         0.1
+        ],
+        "off": [
+         0.0,
+         0.52,
+         0.0
+        ],
+        "tex": "block/oak_planks",
+        "color": "#a9744f"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "potion",
+       "bottle",
+       "glass_bottle"
+      ]
+     }
+    ],
     "tags": [
      "exit:hero@0-18",
      "exit:pell@0-18",

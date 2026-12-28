@@ -115,7 +115,7 @@ def build_autokey(proj_dir: Path) -> None:
             "v003", [3.0, 0.0, 1.0], CHEST_POS,
             loot="emerald", boom=False, set_name="square-sunset", dur=88,
             face_open="derp_bandaid", face_after="manic_kid",
-            card="#003 opens the chest — a stash of stair blocks!",
+            card="#003 opens the chest — EMERALDS! Trade for blocks!",
             sidebar=_sb("SUNSET", 2, 66, 88),
         ),
         payoff_share(
@@ -146,14 +146,14 @@ def build_autokey(proj_dir: Path) -> None:
             "v001", [1.7, 0.0, 4.8], [2.6, 3.6, 2.6],
             set_name="square-night", dur=78, prop_item="emerald", opening_shot="high_angle",
             face_before="wrinkle_tear", face_spot="manic_kid",
-            card="#001 places the last dirt step — bell emerald right there",
+            card="#001 places the last dirt step — emerald right there",
             sidebar=_sb("NIGHT", 4, 92, 78), mood="tense",
         ),
         pickup_and_eat(
             "v001", [0.9, 0.0, 4.2], APPLE_LAND_PT,
             item="emerald", set_name="square-night", dur=82,
             card="#001 grabs the bell emerald — ZERO jumps used!",
-            toast=sim_toast("NO JUMPS!", "#001 touched the bell", kind="challenge", f=30, to=78),
+            toast=sim_toast("NO JUMPS!", "#001 reached the top — 0 jumps", kind="challenge", f=30, to=78),
             sidebar=_sb("NIGHT", 4, 96, 82), mood="playful",
         ),
         payoff_share(

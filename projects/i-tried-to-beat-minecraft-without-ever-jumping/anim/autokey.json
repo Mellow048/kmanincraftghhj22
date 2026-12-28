@@ -1917,9 +1917,9 @@
        14.501
       ],
       "look": [
-       0.939,
+       0.758,
        4.29,
-       6.468
+       5.755
       ],
       "fov": 54.0,
       "ease": "linear"
@@ -1932,9 +1932,9 @@
        14.501
       ],
       "look": [
-       0.939,
+       0.758,
        4.29,
-       6.468
+       5.755
       ],
       "fov": 47.5,
       "ease": "cubicOut"
@@ -4056,7 +4056,7 @@
     "simToasts": [
      {
       "title": "NO JUMPS!",
-      "subtitle": "#001 touched the bell",
+      "subtitle": "#001 reached the top \u2014 0 jumps",
       "kind": "challenge",
       "f": 30,
       "to": 78,

@@ -6,7 +6,7 @@
 # clip 02-town
 [02] Pour one on a friend. But you heal instead.
 # clip 03-town
-[03] You heal instead.
+[03] Every single time.
 # clip 04-town
 [04] At dawn I brewed three pink bottles.
 # clip 05-town
@@ -34,9 +34,9 @@
 # clip 16-explain
 [16] “Pourer heals. Patient waits.”
 # clip 17-town
-[17] Master Pell stepped in like it was normal.
+[17] Master Pell watched me heal. Like it was normal.
 # clip 18-town
-[18] On raid days, the pourer stays strong.
+[18] Raid days left me stronger every time. Not them.
 # clip 19-sad
 [19] The patient just braces and waits. I hated that part.
 # clip 20-hope
@@ -46,7 +46,7 @@
 # clip 22-town
 [22] He still poured for everyone else.
 # clip 23-tense
-[23] Until the sunset bell rang at noon.
+[23] Until the noon bell rang across town.
 # clip 24-tense
 [24] Raiders rushed in early.
 # clip 25-tense
@@ -98,7 +98,7 @@
 # clip 48-hope
 [48] I lifted Mina’s shaking fingers onto its neck.
 # clip 49-hope
-[49] Only the plank touched my skin. Nothing else.
+[49] Only wood touched my fingers. Nothing else.
 # clip 50-hope wait 0.80
 [50] I stepped back and watched her, empty.
 # clip 51-reveal
@@ -114,17 +114,17 @@
 # clip 56-hope
 [56] Master Pell hung the empty bottle by the clinic door.
 # clip 57-hope
-[57] He stepped back from the next patient too.
+[57] The next patient held their own bottle.
 # clip 58-hope
 [58] No speeches. No cheering.
 # clip 59-hope
 [59] Just Mina walking home beside me. Her leg never shook.
 # clip 60-hope
-[60] Next morning, the clinic opened again.
+[60] Next morning, someone knocked. Holding a bottle.
 # clip 61-hope
 [61] Now every patient holds their own bottle. I only hold the plank underneath.
 # clip 62-hope
-[62] Master Pell finally steps back too.
+[62] And Pell never touched a bottle again.
 # clip 63-hope wait 1.60
 [63] In this town, potions only heal the hand that pours.
 ```

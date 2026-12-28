@@ -34,7 +34,7 @@
 # clip 16-town
 [16] Baker stared at the wet letter.
 # clip 17-town
-[17] Baker knew exactly whose secret it was.
+[17] Baker took one look. He knew.
 # clip 18-town
 [18] I handed it over.
 # clip 19-sad
@@ -50,7 +50,7 @@
 # clip 24-town
 [24] At home I hid the letter in a chest.
 # clip 25-sad
-[25] Rain dripped on the chest all night.
+[25] Rain dripped through the chest lid all night.
 # clip 26-sad
 [26] Under the porch was worse.
 # clip 27-sad
@@ -70,7 +70,7 @@
 # clip 34-town
 [34] He put a second letter in my arms.
 # clip 35-tense
-[35] The rain doubled. Twice the dripping.
+[35] Two secrets. Twice the rain. On me.
 # clip 36-tense
 [36] Cleric Pell hurried over with a third.
 # clip 37-tense
@@ -90,13 +90,13 @@
 # clip 44-tense
 [44] I walked it this far. I would walk it further.
 # clip 45-reveal
-[45] It changed nothing. The rain stayed.
+[45] The dripping never slowed down.
 # clip 46-hope
 [46] So at the mill I stopped pretending.
 # clip 47-hope
 [47] I held all eleven letters up high.
 # clip 48-hope
-[48] I called Bram out to the mill yard.
+[48] I called Bram by name. Out loud.
 # clip 49-hope
 [49] Bram came out. The whole town came out.
 # clip 50-reveal
@@ -108,7 +108,7 @@
 # clip 53-hope
 [53] "I know," Bram said. "It spins again now."
 # clip 54-hope
-[54] I returned them all.
+[54] I handed them back, one by one.
 # clip 55-hope
 [55] Odo and Pell took theirs.
 # clip 56-hope
