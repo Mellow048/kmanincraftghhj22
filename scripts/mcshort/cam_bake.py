@@ -532,7 +532,7 @@ _EASE_FN = {
 }
 
 
-def _repair_cam_keys(keys, winfo, cast_h, dur, aspect, subj_ids, solids, lights, lock=False, pinfo=None, exit_spans=None):
+def _repair_cam_keys(keys, winfo, cast_h, dur, aspect, subj_ids, solids, lights, lock=False, pinfo=None, exit_spans=None, signs=None):
     """Mirror the staging gate's eased interpolation over the baked keys; nudge keys until
     every figure's head stays in frame and framed subjects don't clip top/side or fall
     behind the lens at ANY frame (gate HEAD_CUT/BEHIND sample the interpolated stream)."""
@@ -638,6 +638,13 @@ def _repair_cam_keys(keys, winfo, cast_h, dur, aspect, subj_ids, solids, lights,
                         break
             if _near_solid:
                 out.append((fr, "camera", "solid", list(pos), 0.0, si, ek))
+            if signs:
+                for _tat, _fn in signs:
+                    _vx2, _vz2 = pos[0] - _tat[0], pos[2] - _tat[2]
+                    _vl2 = math.hypot(_vx2, _vz2)
+                    if _vl2 > 0.3 and (_fn[0] * _vx2 + _fn[2] * _vz2) / _vl2 < 0.05:
+                        out.append((fr, "camera", "sign", list(_tat), 0.0, si, ek))
+                        break
             for aid, bps in winfo.items():
                 if exit_spans and aid not in subj_ids:
                     # Exit-tagged BYSTANDERS are gate-exempt; subjects are not (gate SEE
@@ -836,7 +843,7 @@ def _repair_cam_keys(keys, winfo, cast_h, dur, aspect, subj_ids, solids, lights,
 
         _score = 0
         for (fr, aid, kind, ap, ah, si, ek) in viol_list:
-            if kind in ("solid", "blocked", "behind"):
+            if kind in ("solid", "blocked", "behind", "sign"):
                 _score += 3
             elif kind == "top":
                 _hp = _prj(fr, [ap[0], ap[1] + ah, ap[2]])
@@ -921,6 +928,15 @@ def _repair_cam_keys(keys, winfo, cast_h, dur, aspect, subj_ids, solids, lights,
                     _dy = (ap0[1] + ah0 * 0.35 - key["look"][1]) * 0.5 * step_scale
                     for _k in _pair:
                         _k["look"][1] = round(_k["look"][1] + _dy, 3)
+                if "sign" in kinds:
+                    _fn3 = next((fn for _t2, fn in (signs or []) if list(_t2) == list(ap0)), (0.0, 0.0, 1.0))
+                    _vx3, _vz3 = _ea["pos"][0] - ap0[0], _ea["pos"][2] - ap0[2]
+                    _vl3 = math.hypot(_vx3, _vz3)
+                    _def3 = (0.05 * _vl3 - (_fn3[0] * _vx3 + _fn3[2] * _vz3)) + 0.35
+                    _mv3 = min(1.2, max(0.15, _def3)) * step_scale
+                    for _k in _pair:
+                        _k["pos"][0] = round(_k["pos"][0] + _fn3[0] * _mv3, 3)
+                        _k["pos"][2] = round(_k["pos"][2] + _fn3[2] * _mv3, 3)
                 if "side" in kinds:  # side: pan the locked aim toward the actor + widen + pull back.
                     # (Independent of vertical/blocked so one kind never starves another in a mixed group.)
                     # Multi-actor frames: panning is zero-sum (partner exits the other edge),
@@ -957,6 +973,15 @@ def _repair_cam_keys(keys, winfo, cast_h, dur, aspect, subj_ids, solids, lights,
                 elif ki + 1 < len(keys):
                     _other = keys[ki + 1]["pos"]
                 _fix_blocked(key, fr0, ap0, ah0, _other)
+                continue
+            if "sign" in kinds:
+                _fn4 = next((fn for _t2, fn in (signs or []) if list(_t2) == list(ap0)), (0.0, 0.0, 1.0))
+                _vx4, _vz4 = key["pos"][0] - ap0[0], key["pos"][2] - ap0[2]
+                _vl4 = math.hypot(_vx4, _vz4)
+                _def4 = (0.05 * _vl4 - (_fn4[0] * _vx4 + _fn4[2] * _vz4)) + 0.35
+                _mv4 = min(1.2, max(0.15, _def4)) * step_scale
+                key["pos"][0] = round(key["pos"][0] + _fn4[0] * _mv4, 3)
+                key["pos"][2] = round(key["pos"][2] + _fn4[2] * _mv4, 3)
                 continue
             st = stage.get((ki, is_subj), 0)
             if not is_subj and "behind" not in kinds:
@@ -1567,7 +1592,16 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                             _iat = _itd.get("land") or _itd.get("from")
                             if isinstance(_iat, (list, tuple)) and len(_iat) >= 3:
                                 _prop_pts.append([float(_iat[0]), float(_iat[1]), float(_iat[2])])
-                    dedup = _repair_cam_keys(dedup, winfo, cast_h, dur, aspect, _strict_ids, solids, lights, lock=_lock_shot, pinfo=pinfo, exit_spans=_exit_spans or None)
+                    dedup = _repair_cam_keys(dedup, winfo, cast_h, dur, aspect, _strict_ids, solids, lights, lock=_lock_shot, pinfo=pinfo, exit_spans=_exit_spans or None, signs=_signs or None)
+                    if _signs and dedup:
+                        _cmid = dedup[len(dedup) // 2]
+                        for _tat, _fn in _signs:
+                            _vx5, _vz5 = _cmid["pos"][0] - _tat[0], _cmid["pos"][2] - _tat[2]
+                            _vl5 = math.hypot(_vx5, _vz5)
+                            if _vl5 > 0.3 and (_fn[0] * _vx5 + _fn[2] * _vz5) / _vl5 < 0.05:
+                                _mv5 = (0.05 * _vl5 - (_fn[0] * _vx5 + _fn[2] * _vz5)) + 0.35
+                                _cmid["pos"][0] = round(_cmid["pos"][0] + _fn[0] * _mv5, 3)
+                                _cmid["pos"][2] = round(_cmid["pos"][2] + _fn[2] * _mv5, 3)
                     # Prop visibility post-pass (mirrors preflight PROP_OFFSCREEN): if a prop is
                     # unseen at every mid key, nudge the closest mid key's aim/fov toward it.
                     if _prop_pts and dedup and not _lock_shot:
