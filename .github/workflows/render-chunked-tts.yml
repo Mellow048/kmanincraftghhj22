@@ -363,6 +363,14 @@ jobs:
           tail -n 40 split.log | sed 's/\x1b\[[0-9;]*m//g; s/%/%25/g' | while IFS= read -r line; do echo "::error title=Split into chunks::$line"; done
           true
 
+      - name: Debug split outputs
+        if: ${{ !inputs.audit_only }}
+        run: |
+          m='${{ steps.plan.outputs.matrix }}'
+          echo "::notice title=Split outputs::frames=${{ steps.plan.outputs.frames }} chunks=${{ steps.plan.outputs.chunks }} matrix_len=${#m} head=$(printf '%s' "$m" | cut -c1-100 | sed 's/%/%25/g')"
+          tail -n 3 split.log | sed 's/\x1b\[[0-9;]*m//g; s/%/%25/g' | while IFS= read -r line; do echo "::notice title=Split log tail::$line"; done
+          true
+
   render:
     name: Frames ${{ matrix.from }}-${{ matrix.to }}
     if: ${{ !inputs.audit_only }}
