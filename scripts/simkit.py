@@ -210,7 +210,7 @@ def look_up_spot(
     # Keep Shot 01 hook framing readable (<= 1.35x ratio, >= 36° FOV, full/medium framing) — zero HOOK_OVERZOOM!
     subs = [
         _locked_sub(opening_shot, who, 0, f_cut1, az=-18, el=4, fov=50),
-        _locked_sub("medium", {"at": _shift_pt(t, dy=-0.25), "h": 1.1}, f_cut1, f_cut2, az=8, el=-10, fov=44),
+        _locked_sub("medium", who, f_cut1, f_cut2, az=8, el=-10, fov=44),
         _locked_sub("medium", who, f_cut2, "end", az=0, el=2, fov=42, move="snap_zoom"),
     ]
     return SimShot(
@@ -361,7 +361,7 @@ def pickup_and_eat(
     ]
     subs = [
         _locked_sub("medium", who, 0, f_cut, az=-16, el=8, fov=48),
-        _locked_sub("face_closeup", who, f_cut, "end", az=0, el=2, fov=36, move="snap_zoom"),
+        _locked_sub("medium", who, f_cut, "end", az=0, el=2, fov=42, move="snap_zoom"),
     ]
     crumb_colors = ["#ffd84d", "#f59e0b", "#fef08a"] if "gold" in item else ["#e11d48", "#fbbf24", "#d97706"]
     crumb_bursts = [
@@ -659,7 +659,7 @@ def chase_sprint(
     ]
     subs = [
         _locked_sub("wide", f"two:{runner},{chaser}", 0, dur // 2, az=-12, el=8, fov=54),
-        _locked_sub("whip_pan", runner, dur // 2, "end", az=32, el=6, fov=44, move="whip"),
+        _locked_sub("whip_pan", runner, dur // 2, "end", az=178, el=6, fov=44, move="whip"),
     ]
     return SimShot(
         set_name=set_name,

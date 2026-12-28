@@ -2142,7 +2142,18 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 raw_parts.append('"chests": [_ch["chest"]]')
             else:
                 lines.append(f'    _ch = open_chest_prop("chest-{bid}", {sp_ref}.get({cs!r}, {sp_ref}["center"]))')
-                figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": {sp_ref}.get({cs!r}, {sp_ref}["center"])}}'
+                # Stand at the chest (offset toward set center), not at center metres away:
+                # the chest prop must sit inside the subject framing (preflight PROP_OFFSCREEN).
+                lines.append(
+                    f'    _ccd = math.hypot(float({sp_ref}["center"][0]) - float(_ch["at"][0]), float({sp_ref}["center"][2]) - float(_ch["at"][2])) or 1.0'
+                )
+                lines.append(
+                    '    _cf = min(0.8, 1.35 / _ccd)'
+                )
+                lines.append(
+                    f'    _chf = [round(float(_ch["at"][0]) + (float({sp_ref}["center"][0]) - float(_ch["at"][0])) * _cf, 2), float(_ch["at"][1]), round(float(_ch["at"][2]) + (float({sp_ref}["center"][2]) - float(_ch["at"][2])) * _cf, 2)]'
+                )
+                figs_dict[who] = '{"at": _chf, "facing": 0, "look": _ch["at"]}'
                 acts_dict[who] = '[{"kind": "reach", "f": 6, "len": 20}]'
                 props_parts.append("_ch")
             subject_expr = repr(who)
@@ -2186,8 +2197,8 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             ex = act.get("expr", "worried")
             figs_dict[who] = f'{{"at": {sp_ref}["left"], "facing": -40, "look": {target!r}}}'
             figs_dict[target] = f'{{"at": {sp_ref}["right"], "facing": 45, "look": {who!r}}}'
-            acts_dict[who] = f'[{{"kind": "headDrop", "f": 2, "len": {max(26, _beat_dur - 12)}}}, {{"kind": "expr", "f": 2, "expr": {ex!r}}}]'
-            acts_dict[target] = f'[{{"kind": "lookUp", "f": 8, "len": {max(22, _beat_dur - 16)}}}]'
+            acts_dict[who] = f'[{{"kind": "headDrop", "f": 2, "len": {max(26, int(_beat_dur * 1.6) - 12)}}}, {{"kind": "expr", "f": 2, "expr": {ex!r}}}]'
+            acts_dict[target] = f'[{{"kind": "lookUp", "f": 8, "len": {max(22, int(_beat_dur * 1.6) - 16)}}}]'
             subject_expr = f'"two:{who},{target}"'
         elif kind == "flashback_kid":
             kid = act["kid"]
@@ -2229,7 +2240,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             tgt_id = act.get("target")
             look_part = f', "look": {tgt_id!r}' if tgt_id else ""
             figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0{look_part}}}'
-            al = [f'{{"kind": {akind!r}, "f": 2, "len": {max(52, _beat_dur - 12)}}}']
+            al = [f'{{"kind": {akind!r}, "f": 2, "len": {max(52, int(_beat_dur * 1.6) - 12)}}}']
             if expr:
                 al.append(f'{{"kind": "expr", "f": 4, "expr": {expr!r}}}')
             acts_dict[who] = "[" + ", ".join(al) + "]"

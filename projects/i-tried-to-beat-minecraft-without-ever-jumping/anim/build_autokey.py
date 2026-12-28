@@ -105,14 +105,14 @@ def build_autokey(proj_dir: Path) -> None:
         ),
         sneak_steal(
             "v003", [-4.2, 0.0, 4.0], "v001", [-1.6, 0.0, 3.5],
-            item="dirt", escape_pos=[3.8, 0.0, 4.5],
+            item="dirt", escape_pos=[-5.2, 0.0, 4.6],
             set_name="square-sunset", dur=92,
             card="#003 sneaks around the side hunting a shortcut",
             toast=sim_toast("Shortcut?", "#003 found a side chest", kind="advancement", f=36, to=88),
             sidebar=_sb("SUNSET", 1, 60, 92),
         ),
         chest_surprise(
-            "v003", [3.0, 0.0, 1.0], CHEST_POS,
+            "v003", [0.6, 0.0, 3.8], [2, 0, 3],
             loot="emerald", boom=False, set_name="square-sunset", dur=88,
             face_open="derp_bandaid", face_after="manic_kid",
             card="#003 opens the chest — EMERALDS! Trade for blocks!",
@@ -135,8 +135,8 @@ def build_autokey(proj_dir: Path) -> None:
             sidebar=_sb("NIGHT", 2, 80, 82), mood="tense",
         ),
         chase_sprint(
-            "v001", [-3.2, 0.0, 3.2], [4.6, 0.0, 3.4],
-            "v002", [-5.8, 0.0, 3.6], [1.8, 0.0, 3.6],
+            "v001", [4.6, 0.0, 3.4], [-2.6, 0.0, 3.4],
+            "v002", [1.8, 0.0, 3.6], [-5.4, 0.0, 3.6],
             item_held="dirt", set_name="square-night", dur=80,
             card="#001 and #002 haul dirt up the hill at night",
             toast=sim_toast("Haul!", "Zero jumps so far", kind="goal", f=10, to=74),
@@ -157,7 +157,7 @@ def build_autokey(proj_dir: Path) -> None:
             sidebar=_sb("NIGHT", 4, 96, 82), mood="playful",
         ),
         payoff_share(
-            "v001", [0.2, 0.0, 3.6], "v003", [2.1, 0.0, 3.6],
+            "v001", [-0.5, 0.0, 3.3], "v003", [1.5, 0.0, 4.0],
             item="emerald", set_name="square-night", dur=76,
             card="The crew cheers — emerald passed hand to hand",
             toast=sim_toast("ZERO JUMPS!", "The bet is won", kind="goal", f=24, to=72),
@@ -172,8 +172,8 @@ def build_autokey(proj_dir: Path) -> None:
             sidebar=_sb("DAY 2", 4, 4, 84), mood="playful",
         ),
         woods_peek_idea(
-            "v003", WOODS_PEEK_SPOT, [1.2, 1.2, 3.6],
-            eater="v001", eater_pos=[0.8, 0.0, 3.6], eater_item="emerald",
+            "v003", [-4.4, 0.0, 3.6], [0.7, 1.2, 4.1],
+            eater="v001", eater_pos=[0.3, 0.0, 3.2], eater_item="emerald",
             set_name="square-day", dur=80,
             card="From the woods #003 smirks — next run: no walking?",
             toast=sim_toast("Again?!", "#003 is plotting a rematch", kind="advancement", f=36, to=76),

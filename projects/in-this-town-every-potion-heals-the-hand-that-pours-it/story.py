@@ -77,7 +77,7 @@ FILM = BeatFilm(
         Beat(say="And one spare, if raiders came early.", scene="market", shot="three_quarter", action=pickup("hero", "potion", spot="left"), actors=["hero"], props=["potion"], mood="town"),
         Beat(say="Hammering the clinic sign, I cut my thumb.", scene="clinic", shot="wide", action=walk("hero", dst="right", src="prev"), actors=["hero"], sign="CLINIC", mood="sad"),
         Beat(say="I wrapped it quickly.", scene="clinic", shot="medium", action=pickup("hero", "paper", spot="center"), actors=["hero", "baker"], mood="town"),
-        Beat(say="Baker showed me his burned hand.", scene="market", shot="closeup", action=walk("hero", dst="right", src="prev", to="baker"), actors=["baker", "hero"], mood="sad"),
+        Beat(say="Baker showed me his burned hand.", scene="market", shot="two_shot", action=walk("hero", dst="right", src="prev", to="baker"), actors=["baker", "hero"], mood="sad"),
         Beat(say="It shook too hard to pour himself.", scene="clinic", shot="medium", action=stare("baker", "hero", expr="worried"), actors=["baker", "hero"], mood="sad"),
         Beat(say="So I tipped the first bottle for him.", scene="market", shot="two_shot", action=handoff("hero", "baker", item="potion"), actors=["hero", "baker"], props=["bottle"], mood="town"),
         Beat(say="Pink sparkles jumped onto my thumb.", scene="clinic", shot="low_angle", action=pickup("hero", "potion", spot="center"), actors=["hero", "baker"], mood="reveal"),
