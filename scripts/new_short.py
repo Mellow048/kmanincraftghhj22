@@ -67,11 +67,10 @@ TEMPLATE_SCRIPTS = {
     ],
     "simulation": [
         "# SILENT VISUAL-STORYTELLING TOPIC — ZERO narration/TTS/talk acts! Each line below is a physical CAUSE -> EFFECT visual cue.",
-        "# Use scripts/simkit.py (locked cuts, snap_zoom, vertical tilts — NO slow panning, NO random face-swap loops!):",
-        "# [01-04] DAY 1: #001 looks up and spots apple in oak tree -> stomps trunk -> apple drops -> eats happily -> #002 peeks from woods (sneaky idea face!).",
-        "# [05-11] SUNSET: #002 tries bigger tree -> #003 sneaks in & steals it -> alley chase -> anvil bonk -> chest emerald -> #004 peeks from woods.",
-        "# [12-17] NIGHT: #003 opens rigged TNT chest (BOOM!) -> group cries in tears -> #005 spots last apple -> iron golem chase -> karma anvil bonk.",
-        "# [18-20] DAY 2: #001 recovers apple -> shares with #002 (truce!) -> #003 peeks from woods and smirks (loop!).",
+        "# IMPORTANT: DO NOT clone the Orchard Apple Caper template! Invent an ORIGINAL 3-Question Gimmick in PLAN.md first:",
+        "#   (1) WHY are they fighting/acting?  (2) WHAT is the goal?  (3) WHY keep watching until the final 3 shots?",
+        "# Use scripts/simkit.py with varied LIVING camera techniques (push, tilt, pull_back, snap_zoom, whip, diag drift — zero repetitive dead holds!).",
+        "# Escalate the BACK HALF faster than the front half (more stakes/SFX/FX/shorter cuts toward the climax -> payoff!).",
     ],
 }
 

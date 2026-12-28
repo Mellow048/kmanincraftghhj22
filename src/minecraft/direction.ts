@@ -24,7 +24,7 @@ export type HeldKey = { f: number; item: string | null };
 export type DirEvent = { startFrame: number; endFrame: number; action: string; params: Record<string, unknown>; target: { kind: string; id: string }; intensity?: number };
 /** the raid fields (mc-raid Wave A: HUD, bell, arrows, shocks, boundary, imagined look, flows, vex rings, banners) are
  *  documented in types.ts (RaidFxDir) and projects/mc-raid/FX.md */
-export type ShaderMode = "default" | "explainer-clean" | "server-shaders" | "server-shaders-night";
+export type ShaderMode = "default" | "explainer-clean" | "server-shaders" | "server-shaders-night" | "server-shaders-sunset";
 export type ChannelTheme = "in-this-town" | "explainer" | "server-lore" | "story-time" | "simulation";
 export type MemeFaceSpec = { who: string; face: string; f: number; len?: number };
 export type SimToastSpec = { title: string; subtitle?: string; kind?: "advancement" | "goal" | "challenge"; f: number; to?: number; icon?: string };
@@ -292,7 +292,7 @@ export const camAt = (d: ShotDirection, f: number, seed = 0): { pos: V3; look: V
 /** gaitSync: leg swing amount for a ground speed (blocks per 30 fps frame; vanilla limbSwingAmount = 4 x blocks per
  *  tick), capped at a stroll (walk) or a sprint (run) */
 export const gaitAmt = (spd: number, run: boolean, vanilla = false) =>
-  Math.max(spd < 0.025 && !run ? 0.06 : 0.15, Math.min(vanilla ? (run ? VAN_RUN : VAN_WALK) : run ? 0.82 : 0.6, 6 * spd));
+  spd <= 0.008 ? 0 : Math.max(spd < 0.025 && !run ? 0.06 : 0.15, Math.min(vanilla ? (run ? VAN_RUN : VAN_WALK) : run ? 0.82 : 0.6, 6 * spd));
 /** motion "vanilla": the swing amount of a walk / sprint (legs 1.4 x, arms 1 x this, rad): between the old stroll and the game's 0.86 / 1 */
 export const VAN_WALK = 0.62, VAN_RUN = 0.81;
 /** gaitSync: leg phase per block so the planted foot moves with the ground (0.75-block legs, half a swing cycle =
@@ -317,7 +317,7 @@ export const pathAt = (keys: PathKey[] | undefined, f: number, sync = false, van
   if (hop(b) && a !== b) at[1] += 4 * b.arc! * raw * (1 - raw);
   // gaitSync: airborne segments (an arc jump, or a drop / climb of more than 1.5 blocks in one key; stairs still walk)
   const air = sync && (hop(b) || Math.abs(b.at[1] - a.at[1]) > GAIT_JUMP);
-  const moving = sync ? a !== b && segS > GAIT_MIN && !warp && !air && raw >= 0 && raw < 1 : a !== b && segD > 0.05 && raw > 0 && raw < 1;
+  const moving = sync ? a !== b && segS > GAIT_MIN && !warp && !air && raw >= 0 && raw < 1 : a !== b && segD > 0.05 && segS > 0.008 && raw > 0 && raw < 1;
   let stride: number | undefined, speed: number | undefined;
   if (sync) {
     stride = 0;

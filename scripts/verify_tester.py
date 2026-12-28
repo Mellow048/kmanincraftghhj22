@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 TESTER_SUPPORTED_ACTS = set(
-    "idle walk run duck crouch crouchRun throw fallBack sit lift carry stomp golemSmash "
+    "idle walk run duck crouch crouchRun throw fallBack sit kneel lift carry stomp golemSmash "
     "armsCrossed armsUp bed bounce doubleTake expr headDrop headGrab headShake hipsHands hold idea "
     "lean lookAround lookCam lookHands lookUp lying nod palms panicJump patChest point pose pump reach "
     "shrug shuffle sigh sniff swing talk thumbsUp trip tripped twitch wave wipeBrow jump tag".split()

@@ -109,8 +109,11 @@ def collect_embed_files(slug: str, raw_rel: str | None, http_rel: str | None) ->
         if sets_dir.is_dir():
             for p in sorted(sets_dir.glob("*.voxel.json")):
                 add_json(p, f"sets/{p.name}")
+            for p in sorted(sets_dir.glob("*.backdrop.json")):
+                add_json(p, f"sets/{p.name}")
         add_json(base / "anim" / "autokey.json", "anim/autokey.json")
         add_json(base / "anim" / "shots.json", "anim/shots.json")
+        add_json(base / "sound.json", "sound.json")
         add_text(base / "narration.md", "narration.md")
         # Include words.json from raw audio/ or staged short/ if present
         raw_words = base / "audio" / "words.json"
@@ -203,11 +206,13 @@ TEMPLATE_BLOCK_TEX: tuple[str, ...] = (
     "deepslate", "deepslate_top", "cobbled_deepslate", "deepslate_bricks",
     "bricks", "glass", "iron_bars",
     "sandstone", "sandstone_top", "sandstone_bottom", "cut_sandstone", "terracotta",
-    "dirt", "dirt_path_top", "dirt_path_side",
+    "dirt", "dirt_path_top", "dirt_path_side", "grass_block_top", "grass_block_side", "grass_block_side_overlay",
     "netherrack", "obsidian", "crying_obsidian", "nether_portal",
     "end_stone", "end_stone_bricks", "purpur_pillar",
     "gold_block", "diamond_block", "emerald_block", "iron_block", "redstone_block", "amethyst_block",
-    "red_wool", "yellow_wool", "light_blue_wool", "magenta_wool", "lime_wool",
+    "red_wool", "yellow_wool", "light_blue_wool", "magenta_wool", "lime_wool", "white_wool", "blue_wool", "green_wool",
+    "blue_concrete", "light_blue_concrete", "cyan_concrete", "lapis_block", "green_concrete", "lime_concrete",
+    "green_terracotta", "brown_terracotta", "snow", "packed_ice",
     "cake_top", "cake_side", "cake_bottom", "water_still",
 )
 
@@ -442,6 +447,66 @@ def collect_embed_item_textures(files: list[list[str]]) -> dict[str, str]:
     return out
 
 
+_AUDIO_MIME = {
+    ".mp3": "audio/mpeg",
+    ".m4a": "audio/mp4",
+    ".aac": "audio/aac",
+    ".wav": "audio/wav",
+    ".ogg": "audio/ogg",
+}
+
+
+def collect_embed_audio(raw_rel: str | None, files: list[list[str]]) -> dict[str, object]:
+    """Embed sound.json music track + referenced assets/sfx/*.mp3 files in standalone --copy HTML only."""
+    sound_obj: dict | None = None
+    for fk, ftxt in files:
+        if fk == "sound.json":
+            try:
+                sound_obj = json.loads(ftxt)
+            except Exception:
+                sound_obj = None
+            break
+    if not isinstance(sound_obj, dict):
+        return {}
+    out: dict[str, object] = {"sound": sound_obj}
+    music = sound_obj.get("music")
+    if isinstance(music, dict) and music.get("track"):
+        rel = str(music["track"]).strip().lstrip("/")
+        cand = ROOT / rel
+        if not cand.is_file() and raw_rel:
+            cand = ROOT / raw_rel / rel
+        if cand.is_file() and cand.stat().st_size <= 6_800_000:
+            mime = _AUDIO_MIME.get(cand.suffix.lower(), "audio/mpeg")
+            out["music"] = {
+                "track": rel,
+                "dataUrl": f"data:{mime};base64," + base64.b64encode(cand.read_bytes()).decode("ascii"),
+                "gain": float(music.get("gain", -12)),
+                "loop": bool(music.get("loop", True)),
+                "sections": music.get("sections") if isinstance(music.get("sections"), list) else [],
+            }
+    sfx_dir = ROOT / "assets" / "sfx"
+    sfx_map: dict[str, str] = {}
+    for item in (sound_obj.get("sfx") or []):
+        if not isinstance(item, dict):
+            continue
+        nm = str(item.get("sfx") or "").strip()
+        if not nm or nm in sfx_map:
+            continue
+        stem = Path(nm).stem
+        cand = ROOT / nm.lstrip("/") if ("/" in nm or nm.endswith((".mp3", ".wav", ".ogg", ".m4a"))) else (sfx_dir / f"{stem}.mp3")
+        if not cand.is_file() and raw_rel:
+            alt = ROOT / raw_rel / "audio" / f"{stem}.mp3"
+            if alt.is_file():
+                cand = alt
+        if cand.is_file() and cand.stat().st_size <= 800_000:
+            mime = _AUDIO_MIME.get(cand.suffix.lower(), "audio/mpeg")
+            sfx_map[nm] = f"data:{mime};base64," + base64.b64encode(cand.read_bytes()).decode("ascii")
+            sfx_map[stem] = sfx_map[nm]
+    if sfx_map:
+        out["sfx"] = sfx_map
+    return out
+
+
 def write_duplicated_copy(
     base_html: Path,
     out_html: Path,
@@ -451,6 +516,7 @@ def write_duplicated_copy(
     tex_meta: dict[str, dict[str, int]] | None = None,
     entity_textures: dict[str, str] | None = None,
     item_textures: dict[str, str] | None = None,
+    audio: dict[str, object] | None = None,
 ) -> int:
     html = base_html.read_text(encoding="utf-8")
     obj: dict[str, object] = {"slug": slug, "files": files}
@@ -462,6 +528,8 @@ def write_duplicated_copy(
         obj["entityTextures"] = entity_textures
     if item_textures:
         obj["itemTextures"] = item_textures
+    if audio:
+        obj["audio"] = audio
     payload = json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
     # Prevent closing </script> tags inside embedded text from breaking HTML parsing
     payload = payload.replace("</script", "<\\/script").replace("</SCRIPT", "<\\/SCRIPT")
@@ -496,6 +564,7 @@ def main() -> int:
     ap.add_argument("--watch", action="store_true", help="Enable 5s live-reload polling in tester.html over HTTP")
     ap.add_argument("--port", type=int, default=8765, help="Starting local port on 127.0.0.1 (auto-increments if busy)")
     ap.add_argument("--no-open", action="store_true", help="Print URL without opening a browser tab")
+    ap.add_argument("--force-unsafe", action="store_true", help="Bypass preflight/reference_gate block when exporting debug HTML (NEVER ship!)")
     args = ap.parse_args()
 
     base_html = ROOT / "tools" / "tester" / "tester.html"
@@ -509,6 +578,21 @@ def main() -> int:
 
     served_html = base_html
     if args.copy:
+        # HARD GATEKEEPER: Refuse to export a standalone HTML for raw projects with preflight/reference_gate FAILs!
+        if raw_rel and not args.force_unsafe:
+            _proj_dir = ROOT / raw_rel
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import preflight as _pf
+            import reference_gate as _rg
+            _pf_fails, _ = _pf.check_project(_proj_dir, strict_flag=True)
+            _rg_fails, _ = _rg.check_reference_compliance(_proj_dir, strict_flag=True)
+            _all_gate_fails: list[str] = list(dict.fromkeys(list(_pf_fails) + list(_rg_fails)))
+            if _all_gate_fails:
+                print(f"BLOCKED HTML EXPORT — {len(_all_gate_fails)} gate FAIL(s) on {slug_name}:", file=sys.stderr)
+                for _gf in _all_gate_fails[:20]:
+                    print(f"  {_gf}", file=sys.stderr)
+                print("Fix every FAIL above (or pass --force-unsafe strictly for local debugging).", file=sys.stderr)
+                return 1
         dup_name = args.out or f"tester-{session}.html"
         if not dup_name.startswith("tester-"):
             dup_name = f"tester-{dup_name}"
@@ -519,13 +603,16 @@ def main() -> int:
         embed_tex, embed_meta = collect_embed_textures(embed_files)
         embed_ent = collect_embed_entity_textures(embed_files)
         embed_items = collect_embed_item_textures(embed_files)
+        embed_audio = collect_embed_audio(raw_rel, embed_files)
         size_bytes = write_duplicated_copy(
-            base_html, served_html, session, embed_files, embed_tex, embed_meta, embed_ent, embed_items
+            base_html, served_html, session, embed_files, embed_tex, embed_meta, embed_ent, embed_items, embed_audio
         )
+        n_sfx = len(embed_audio.get("sfx") or {}) if isinstance(embed_audio, dict) else 0
+        has_bgm = "yes" if (isinstance(embed_audio, dict) and embed_audio.get("music")) else "no"
         print(
             f"Created standalone copy: tools/tester/{dup_name} "
             f"({len(embed_files)} embedded files, {len(embed_tex)} block tex, {len(embed_ent)} entity/skin tex, "
-            f"{len(embed_items)} item tex, {size_bytes/1024:.1f} KB)",
+            f"{len(embed_items)} item tex, bgm={has_bgm}, sfx={n_sfx}, {size_bytes/1024:.1f} KB)",
             flush=True,
         )
         try:
@@ -549,7 +636,11 @@ def main() -> int:
             for _ve in _v_errs[:12]:
                 print(f"  [verify FAIL] {_ve}", file=sys.stderr)
             if _v_errs:
-                print(f"  ERROR: verify_tester failed ({len(_v_errs)} FAIL) — fix JSON before opening!", file=sys.stderr)
+                try:
+                    served_html.unlink(missing_ok=True)
+                except Exception:
+                    pass
+                print(f"  ERROR: verify_tester failed ({len(_v_errs)} FAIL) — removed broken export; fix JSON before opening!", file=sys.stderr)
                 return 1
             print(f"  [verify OK] {dup_name}: 0 FAIL, {len(_v_warns)} WARN (slug, shots, pairs, held items, acts)", flush=True)
         except Exception as _exc:

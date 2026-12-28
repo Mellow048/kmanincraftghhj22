@@ -1791,6 +1791,49 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         "            return",
         "",
         "",
+        "_HOLD_ACT_KINDS = {",
+        '    "talk", "headDrop", "lookUp", "lookHands", "shrug", "hipsHands",',
+        '    "armsCrossed", "lean", "reach", "lift", "point", "wave", "armsUp",',
+        '    "kneel", "doubleTake", "tap", "palms", "present", "bounce", "panicJump",',
+        '    "crouch", "crouchRun", "idea", "thumbsUp",',
+        "}",
+        '_PASSIVE_ACT_KINDS = {"expr", "badge", "glowing", "tag"}',
+        "",
+        "",
+        "def _fit_acts(acts, dur):",
+        '    """Carry the latest holdable act of each actor to the cut so nobody freezes early (no random filler added)."""',
+        "    if not isinstance(acts, dict):",
+        "        return acts",
+        "    out = {}",
+        "    for who, alist in acts.items():",
+        "        if not isinstance(alist, list):",
+        "            out[who] = alist",
+        "            continue",
+        "        new_list = [dict(a) if isinstance(a, dict) else a for a in alist]",
+        "        physical = [",
+        "            (i, a) for i, a in enumerate(new_list)",
+        '            if isinstance(a, dict) and str(a.get("kind") or "") not in _PASSIVE_ACT_KINDS',
+        "        ]",
+        "        if physical:",
+        '            last_i, last_a = max(physical, key=lambda it: (it[1].get("f", 0) if isinstance(it[1].get("f", 0), (int, float)) and not isinstance(it[1].get("f", 0), bool) else 0))',
+        '            kind = str(last_a.get("kind") or "")',
+        '            f = last_a.get("f", 0)',
+        '            if kind in _HOLD_ACT_KINDS and isinstance(f, (int, float)) and not isinstance(f, bool) and f >= 0:',
+        '                cur_len = last_a.get("len", 12)',
+        '                cur_len = float(cur_len) if isinstance(cur_len, (int, float)) and not isinstance(cur_len, bool) else 12.0',
+        '                want = float(dur) - float(f) - 4.0',
+        '                if want > cur_len:',
+        '                    last_a["len"] = int(round(want))',
+        "        out[who] = new_list",
+        "    return out",
+        "",
+        "",
+        "def _add_shot(sb, dur, *args, **kwargs):",
+        '    if "acts" in kwargs:',
+        '        kwargs["acts"] = _fit_acts(kwargs.get("acts"), dur)',
+        "    return sb.add_shot(*args, **kwargs)",
+        "",
+        "",
         "def build_autokey(proj_dir: Path) -> None:",
         '    spots_all = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))',
         "    _blocked_cache: dict[str, set[tuple[int, int]]] = {}",
@@ -1811,6 +1854,11 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
     prev_zone_key = "default"
     for idx, beat in enumerate(film.beats, 1):
         bid = f"{idx:02d}"
+        _beat_dur = (
+            (72, 96, 66, 114, 84, 126, 78, 102)[(idx - 1) % 8]
+            if film.topic == "simulation"
+            else max(48, min(145, int(round((len(beat.say.strip().split()) / 3.15 + 0.35) * 30.0))))
+        )
         sid = _kebab(beat.scene)
         act = beat.action
         kind = act["do"]
@@ -2187,25 +2235,14 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 if f'["{_sn}"]' in _fig_expr or f"get({_sn!r}" in _fig_expr:
                     occupied_slots.add(_sn)
         extra_order = [s for s in slot_names if s != "center"] + ["center"]
-        for a in actors:
+        for _ex_i, a in enumerate(actors):
             if a not in figs_dict and kind != "talk":
                 slot = next((s for s in extra_order if s not in occupied_slots), "center")
                 occupied_slots.add(slot)
-                figs_dict[a] = f'{{"at": {sp_ref}["{slot}"], "facing": 0}}'
-                acts_dict.setdefault(a, '[{"kind": "lookUp", "f": 6, "len": 24}]')
+                _ex_look = f', "look": {actors[0]!r}' if actors and actors[0] != a else ""
+                figs_dict[a] = f'{{"at": {sp_ref}["{slot}"], "facing": 0{_ex_look}}}'
+                # No hash-picked idle filler acts (sigh/shrug/lookHands): extras get a motivated look + mood expr only.
                 extra_ids.append(a)
-
-        # Also attach a real expr act whenever narration names an emotion verb ("froze", "scared", "cried", ...)
-        if re.search(r"\b(?:froze|frozen|scared|terrified|afraid|worried|nervous)\b", beat.say, re.I) and actors:
-            lead_a = actors[0]
-            if lead_a in acts_dict and '"expr"' not in acts_dict[lead_a]:
-                expr_val = acts_dict[lead_a].strip()
-                if expr_val.startswith("[") and expr_val.endswith("]"):
-                    acts_dict[lead_a] = expr_val[:-1] + ', {"kind": "expr", "f": 4, "expr": "worried"}]'
-                else:
-                    acts_dict[lead_a] = f'list({expr_val}) + [{{"kind": "expr", "f": 4, "expr": "worried"}}]'
-            elif lead_a not in acts_dict:
-                acts_dict[lead_a] = '[{"kind": "expr", "f": 4, "expr": "worried"}]'
 
         # Snapshot who was already placed BEFORE adding this beat's actors so newcomers never get "at": "prev".
         prev_placed = set(scene_actor_slot)
@@ -2239,7 +2276,44 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             for pa in prev_actors:
                 if pa not in explicit_in_beat:
                     figs_dict[pa] = '{"at": "prev"}'
-                    acts_dict.setdefault(pa, '[{"kind": "shrug", "f": 8, "len": 20}]')
+                    # No forced shrug filler: persistent bystanders keep their motivated look/mood expr instead.
+
+        # Attach real mood-matched expr acts on EVERY staged actor (lead + partner + extras/bystanders):
+        # passive facial acting is motivated by the beat mood; no random physical filler moves are injected.
+        if actors and film.topic != "simulation":
+            _say_low = beat.say.lower()
+            _card_mood = str(card).split(":", 1)[0].strip().lower() if ":" in str(card) else ""
+            _bk_expr = (
+                "worried" if re.search(r"\b(?:froze|frozen|scared|terrified|afraid|worried|nervous|danger|warning|only one|never|quiet|whisper|hide|hid|crumb|missing|wait|torn|stumble\w*|rain\w*|storm\w*|trap\w*|fear|trembl\w*)\b", _say_low)
+                else "sad" if re.search(r"\b(?:sad|cry|cried|tears|alone|sorry|hurt|lost|miss|gone|died|empty|broken|dark|hungry|without|nothing|ate|left)\b", _say_low)
+                else "shock" if re.search(r"\b(?:what|sudden|shock|gasp|stared|grabbed|stole|boom|explod|crack|disappear|vanish|two)\b", _say_low)
+                else "angry" if re.search(r"\b(?:angry|mad|furious|hate|cheat|greedy|lied|shout|yell|smashed|banned|point|pointed|blamed)\b", _say_low)
+                else "happy" if re.search(r"\b(?:smile|smiled|grin|laughed|happy|warm|kind|share|shared|gave|saved|bright|baked|together|friend|finally|home|cake)\b", _say_low)
+                else (
+                    "worried" if _card_mood in ("tense", "suspense", "urgent", "mystery", "dark", "scary", "danger")
+                    else "sad" if _card_mood in ("sad", "somber", "melancholy", "quiet", "regret")
+                    else "shock" if _card_mood in ("shock", "twist", "reveal")
+                    else "angry" if _card_mood in ("angry", "conflict")
+                    else "happy" if _card_mood in ("warm", "happy", "joy", "hope", "bright", "playful")
+                    else ("worried" if idx % 2 == 1 else "happy")
+                )
+            )
+            if _bk_expr:
+                _expr_targets = list(actors)
+                for _ek in figs_dict.keys():
+                    if _ek not in _expr_targets:
+                        _expr_targets.append(_ek)
+                for _ex_pos, _ex_who in enumerate(_expr_targets):
+                    _ex_val = _bk_expr if _ex_pos == 0 else ("worried" if _bk_expr in ("angry", "shock", "worried") else "sad" if _bk_expr == "sad" else "happy")
+                    if _ex_who in acts_dict and '"expr"' not in acts_dict[_ex_who]:
+                        expr_val = acts_dict[_ex_who].strip()
+                        if expr_val.startswith("[") and expr_val.endswith("]"):
+                            _ex_sep = ", " if len(expr_val) > 2 else ""
+                            acts_dict[_ex_who] = expr_val[:-1] + f'{_ex_sep}{{"kind": "expr", "f": {4 + (_ex_pos % 3) * 4}, "expr": {_ex_val!r}}}]'
+                        else:
+                            acts_dict[_ex_who] = f'list({expr_val}) + [{{"kind": "expr", "f": {4 + (_ex_pos % 3) * 4}, "expr": {_ex_val!r}}}]'
+                    elif _ex_who not in acts_dict:
+                        acts_dict[_ex_who] = f'[{{"kind": "expr", "f": {4 + (_ex_pos % 3) * 4}, "expr": {_ex_val!r}}}]'
 
         # Track visible actors & persistent slots for next beat in same scene
         cur_visible = list(actors)
@@ -2397,14 +2471,19 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         if idx == len(film.beats):
             raw_parts.append('"fadeBlack": [[0, 0.0], ["end-14", 0.0], ["end", 1.0]]')
 
-        # Auto punchy sub_shots (>=8 words, zone boundary >=6 words, or montage) — rotate 4 crisp non-slow-pan editing patterns!
+        # Auto punchy sub_shots (>=6 words, zone boundary >=5 words, or montage) — rotate 5 varied LIVING camera patterns!
+        # (Ban repetitive identical camera moves, NOT motion itself — every sub-beat carries explicit end keys!)
         sub_expr = None
         _n_words = len(beat.say.split())
         _skip_split = kind in ("handoff", "pickup") and _n_words <= 11
         if beat.montage_beats and len(beat.montage_beats) >= 2:
             sub_expr = repr(beat.montage_beats)
-        elif not _skip_split and (_n_words >= 8 or MONTAGE_RE.search(beat.say) or (is_zone_boundary and _n_words >= 6)):
-            if preset in ("birds_eye", "high_angle", "crane_dive", "macro_spectacle"):
+        elif not _skip_split and (_n_words >= 6 or MONTAGE_RE.search(beat.say) or (is_zone_boundary and _n_words >= 5)):
+            _is_hook_beat = (idx == 1)
+            if _is_hook_beat:
+                # Keep Shot 01 (0-3s hook) readable at wide/full/medium framing — NEVER auto-split into close/ECU (HOOK_OVERZOOM <= 0.90)!
+                alt_preset = "low_angle" if preset in ("birds_eye", "high_angle", "crane_dive", "macro_spectacle") else ("high_angle" if preset in ("wide", "low_angle", "hero", "sky_jump") else "medium")
+            elif preset in ("birds_eye", "high_angle", "crane_dive", "macro_spectacle"):
                 alt_preset = "low_angle"
             elif preset in ("low_angle", "hero", "sky_jump"):
                 alt_preset = "high_angle" if is_zone_boundary else "face_closeup"
@@ -2414,30 +2493,37 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 alt_preset = "reaction_closeup"
             else:
                 alt_preset = "birds_eye" if is_zone_boundary else "closeup"
-            _pat = idx % 4
-            if is_zone_boundary or _pat == 3:
-                # Pattern 3: locked setup -> crisp whip-blur cut
+            _pat = idx % 5
+            if is_zone_boundary or _pat == 4:
+                # Pattern 4: push-in setup -> crisp whip-blur cut with follow-through
                 sub_expr = repr([
-                    {"shot": preset, "move": "cut", "start": 0, "end": "mid", "azimuth": -14, "elevation": 8, "fov": 48},
-                    {"shot": alt_preset, "move": "whip", "start": "mid", "end": "end", "azimuth": 18, "azimuthTo": 0, "fov": 44, "fovTo": 40, "blur": True},
+                    {"shot": preset, "move": "push", "start": 0, "end": "mid", "azimuth": -14, "azimuthTo": -6, "elevation": 8, "fov": 50, "fovTo": 44, "ease": "cubicOut"},
+                    {"shot": alt_preset, "move": "whip", "start": "mid", "end": "end", "azimuth": 18, "azimuthTo": 0, "fov": 44, "fovTo": 38, "blur": True},
                 ])
             elif _pat == 0:
-                # Pattern 0: locked setup -> expoOut snap-zoom reaction punch-in
+                # Pattern 0: diag orbit setup -> expoOut snap-zoom reaction punch-in
                 sub_expr = repr([
-                    {"shot": preset, "move": "cut", "start": 0, "end": "mid", "azimuth": -18, "elevation": 7, "fov": 50},
-                    {"shot": alt_preset, "move": "snap_zoom", "start": "mid", "end": "end", "azimuth": 4, "azimuthTo": 0, "fov": 46, "fovTo": 36, "ease": "expoOut"},
+                    {"shot": preset, "move": "orbit", "start": 0, "end": "mid", "azimuth": -18, "azimuthTo": -4, "elevation": 7, "fov": 50, "fovTo": 46, "ease": "inOut"},
+                    {"shot": alt_preset, "move": "snap_zoom", "start": "mid", "end": "end", "azimuth": 4, "azimuthTo": 0, "fov": 46, "fovTo": 35, "ease": "expoOut"},
                 ])
             elif _pat == 1:
-                # Pattern 1: vertical high -> low hard cut (zero sideways pan!)
+                # Pattern 1: vertical crane drop -> low-angle push up
                 sub_expr = repr([
-                    {"shot": preset, "move": "cut", "start": 0, "end": "mid", "azimuth": 0, "elevation": 22, "fov": 52},
-                    {"shot": alt_preset, "move": "cut", "start": "mid", "end": "end", "azimuth": 12, "elevation": 0, "fov": 40},
+                    {"shot": preset, "move": "crane", "start": 0, "end": "mid", "azimuth": 0, "azimuthTo": 6, "elevation": 24, "elevationTo": 10, "fov": 52, "fovTo": 47, "ease": "cubicOut"},
+                    {"shot": alt_preset, "move": "push", "start": "mid", "end": "end", "azimuth": 12, "azimuthTo": 4, "elevation": -2, "elevationTo": 3, "fov": 42 if not _is_hook_beat else 46, "fovTo": 36 if not _is_hook_beat else 40, "ease": "cubicOut"},
+                ])
+            elif _pat == 2:
+                # Pattern 2: tight reaction push -> wide pull-back reveal
+                _p2_first = ("medium" if _is_hook_beat else "face_closeup") if preset == "wide" else preset
+                sub_expr = repr([
+                    {"shot": _p2_first, "move": "push", "start": 0, "end": "mid", "azimuth": -10, "azimuthTo": -2, "elevation": 3, "fov": 42 if not _is_hook_beat else 46, "fovTo": 36 if not _is_hook_beat else 40, "ease": "cubicOut"},
+                    {"shot": "wide", "move": "pull_back", "start": "mid", "end": "end", "azimuth": 10, "azimuthTo": 20, "elevation": 8, "elevationTo": 16, "fov": 48, "fovTo": 56, "ease": "cubicOut"},
                 ])
             else:
-                # Pattern 2: tight reaction -> wide pull-back reveal (locked cut!)
+                # Pattern 3: low-to-high vertical tilt reveal -> close reaction orbit
                 sub_expr = repr([
-                    {"shot": "face_closeup" if preset == "wide" else preset, "move": "cut", "start": 0, "end": "mid", "azimuth": -10, "elevation": 3, "fov": 40},
-                    {"shot": "wide", "move": "cut", "start": "mid", "end": "end", "azimuth": 16, "elevation": 14, "fov": 54},
+                    {"shot": preset, "move": "push", "start": 0, "end": "mid", "azimuth": 8, "azimuthTo": -2, "elevation": -4, "elevationTo": 8, "fov": 50, "fovTo": 45, "ease": "cubicOut"},
+                    {"shot": alt_preset, "move": "orbit", "start": "mid", "end": "end", "azimuth": -12, "azimuthTo": 4, "elevation": 4, "fov": 42 if not _is_hook_beat else 46, "fovTo": 38 if not _is_hook_beat else 40, "ease": "inOut"},
                 ])
 
         call_args = [
@@ -2477,7 +2563,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 lines.append("    _d.setdefault(\"props\", []).extend([" + ", ".join(props_parts) + "])")
             if sub_expr:
                 lines.append(f'    _d["sub_shots"] = {sub_expr}')
-            lines.append(f"    sb.add_shot({bid!r}, set_name={sid!r}, card={card!r}{', cut=True' if is_cut else ''}, **_d)")
+            lines.append(f"    _add_shot(sb, {_beat_dur}, {bid!r}, set_name={sid!r}, card={card!r}{', cut=True' if is_cut else ''}, **_d)")
         else:
             reface_lines: list[str] = []
             if not is_cut and had_prev:
@@ -2571,7 +2657,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 call_args.append("raw={" + ", ".join(raw_parts) + "}")
             if sub_expr:
                 call_args.append(f"sub_shots={sub_expr}")
-            lines.append("    sb.add_shot(" + ", ".join(call_args) + ")")
+            lines.append(f"    _add_shot(sb, {_beat_dur}, " + ", ".join(call_args) + ")")
         lines.append("")
 
     lines.append("    sb.write(proj_dir)")

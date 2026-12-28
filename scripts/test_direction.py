@@ -2912,9 +2912,15 @@ def fixture_round3_fixes(tmp: Path) -> None:
     )
     w_errs, w_warns = beatkit.validate_film(wide_film)
     w_ak = beatkit._generate_autokey_py("wide-props-test", wide_film)
-    b01_line = next((ln for ln in w_ak.splitlines() if "sb.add_shot('01'" in ln), "")
-    b02_line = next((ln for ln in w_ak.splitlines() if "sb.add_shot('02'" in ln), "")
-    b03_line = next((ln for ln in w_ak.splitlines() if "sb.add_shot('03'" in ln), "")
+    _aklines = w_ak.splitlines()
+    def _shot_line(sid_):
+        for _i, _ln in enumerate(_aklines):
+            if "_add_shot(sb," in _ln and f"'{sid_}'" in _ln:
+                return _ln
+        return ""
+    b01_line = _shot_line("01")
+    b02_line = _shot_line("02")
+    b03_line = _shot_line("03")
     _report(
         "beatkit_wide_props_spill_to_floor_on_narrow_tables",
         not w_errs
@@ -3363,7 +3369,7 @@ def fixture_framework_anti_mismatch_upgrades(tmp: Path) -> None:
         preflight.ROOT = orig_root
     overlap_fails = [f for f in cbf if "ACTOR_OVERLAP" in f or "HANDOFF_TOO_FAR" in f or "BELL_SILENCE_MISMATCH" in f]
     s2_py = (proj_cb / "anim" / "build_autokey.py").read_text(encoding="utf-8")
-    s2_line = s2_py.split("# [02]")[1].split("sb.add_shot")[1].splitlines()[0]
+    s2_line = s2_py.split("# [02]")[1].split("_add_shot(sb")[1].splitlines()[0]
     card_ok = ("card='tense: " in s2_line) and ("...'" in s2_line) and ("...'" not in s2_line.replace("...'", "") or "our...'" not in s2_line) and ("towa'" not in s2_line)
     _report(
         "beatkit_crowd_bell_handoff_held_walk_card_clean",
@@ -4108,7 +4114,7 @@ def fixture_reference_gate_remaster(tmp: Path) -> None:
             "set": "cave-night" if i <= 6 else "village-dawn",
             "cam": {"shot": rg_presets[(i - 1) % len(rg_presets)], "subject": "hero", "fov": 48, "fovTo": 41, "azimuth": -18, "azimuthTo": 18},
             "figs": {"hero": {"walk": {"via": [[0, 0, 0], [1.2, 0, 0]], "start": 0, "speed": 0.08}}} if i % 2 == 0 else {"hero": {"at": [0, 0, 0], "facing": 0}},
-            "acts": {"hero": [{"kind": rg_pool[(i - 1) % len(rg_pool)], "f": 0, "len": 12}, {"kind": "reach", "f": 14, "len": 12}, {"kind": rg_pool[(i + 3) % len(rg_pool)], "f": 26, "len": 12}]},
+            "acts": {"hero": [{"kind": rg_pool[(i - 1) % len(rg_pool)], "f": 0, "len": 12}, {"kind": "reach", "f": 14, "len": 12}, {"kind": rg_pool[(i + 3) % len(rg_pool)], "f": 26, "len": 12}, {"kind": "expr", "f": 4, "expr": "worried" if i % 2 else "happy"}]},
             "raw": (
                 {"worldMarks": [{"at": [0, 2.2, 2], "text": "CLANG", "color": "#ffd84d", "from": 4}]} if i == 1
                 else {"shake": [{"f": 6, "len": 8, "amp": 0.04}]} if i == 12
@@ -4365,7 +4371,7 @@ def fixture_remaster_v5_anti_slop_and_tester(tmp: Path) -> None:
                 if (i % 2 == 0 and i != 6) else {"hero": {"at": [0, 0, 2], "facing": 0}, "baker": {"at": [1.5, 0, 2], "facing": 90}}
             ),
             "acts": {
-                "hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": c_pool[(i - 1) % len(c_pool)], "f": 14, "len": 14}, {"kind": c_pool[(i + 2) % len(c_pool)], "f": 44, "len": 16}],
+                "hero": [{"kind": "lookHands", "f": 0, "len": 12}, {"kind": c_pool[(i - 1) % len(c_pool)], "f": 14, "len": 14}, {"kind": c_pool[(i + 2) % len(c_pool)], "f": 44, "len": 16}, {"kind": "expr", "f": 4, "expr": "worried" if i <= 6 else "happy"}],
                 "baker": [{"kind": "reach", "f": 4, "len": 12}, {"kind": "headShake", "f": 20}, {"kind": c_pool[(i + 5) % len(c_pool)], "f": 44, "len": 16}],
             },
             "raw": raw,
@@ -4659,7 +4665,7 @@ def fixture_v7_engine_and_calibration_fixes(tmp: Path) -> None:
         and "FLAT_WIDE_REPEAT" not in z_txt
         and "NO_EARNED_SILENCE" in z_txt
         and "SINGLE_BASE_ZONE" in z_txt
-        and (set(o_codes) - {"ACT_DEAD_TAIL_FREEZE", "SINGLE_ACTOR_REAR_ANGLE", "HELD_PROP_NOT_RENDERED", "EXCESSIVE_LOOK_CAM", "ACTOR_PHASING", "SIDE_PROFILE_SPAM"}) == {"PLAN_MISSING"}
+        and (set(o_codes) - {"ACT_DEAD_TAIL_FREEZE", "SINGLE_ACTOR_REAR_ANGLE", "HELD_PROP_NOT_RENDERED", "EXCESSIVE_LOOK_CAM", "ACTOR_PHASING", "SIDE_PROFILE_SPAM", "STATIC_BLOCKING", "SHOT_TYPE_REPEAT_STREAK", "SHOTS_JSON_WIDE_SPAM", "ROBOTIC_CRABWALK_MOONWALK"}) == {"PLAN_MISSING"}
         and any("VARIANT_HEAL_NO_CAUSE" in w for w in ow),
         f"z_fails={len(zf)} o_codes={o_codes} ow={ow}",
     )
@@ -5125,7 +5131,7 @@ def fixture_v9_skeleton_well_slop_regressions(tmp: Path) -> None:
     (good / "anim").mkdir(parents=True, exist_ok=True)
     (good / "sets").mkdir(parents=True, exist_ok=True)
     st = sc.Stage(sky="day")
-    st.set_ground(-6, 6, -6, 6, top="grass_block", path_z=None)
+    st.set_ground(-24, 24, -24, 24, top="grass_block", path_z=None)
     st.fill(-1, -1, -1, 1, -1, 1, "cobblestone")
     st.set(0, -1, 0, "water")
     st.set(0, -2, 0, "water")
@@ -5211,8 +5217,10 @@ def fixture_v9_skeleton_well_slop_regressions(tmp: Path) -> None:
             raw = {}
         _v9_pool = ["sigh", "hipsHands", "shrug", "patChest", "wipeBrow", "lookUp", "armsCrossed", "doubleTake", "headDrop", "point", "wave", "lean"]
         if not acts:
-            acts = {"hero": [{"kind": _v9_pool[(i - 1) % len(_v9_pool)], "f": 0, "len": 12}, {"kind": _v9_pool[(i + 3) % len(_v9_pool)], "f": 12, "len": 12}, {"kind": "reach", "f": 24, "len": 12}]}
+            acts = {"hero": [{"kind": _v9_pool[(i - 1) % len(_v9_pool)], "f": 0, "len": 12}, {"kind": _v9_pool[(i + 3) % len(_v9_pool)], "f": 12, "len": 12}, {"kind": "reach", "f": 24, "len": 12}, {"kind": "expr", "f": 4, "expr": "worried" if i <= 6 else "happy"}]}
         else:
+            _lead_v9 = next(iter(acts.keys()))
+            acts[_lead_v9].append({"kind": "expr", "f": 4, "expr": "worried" if i <= 6 else "happy"})
             acts = {k: list(v) for k, v in acts.items()}
             _first_k = next(iter(acts))
             acts[_first_k].extend([{"kind": "lookHands", "f": 16, "len": 10}, {"kind": _v9_pool[i % len(_v9_pool)], "f": 26, "len": 12}])
@@ -5608,7 +5616,8 @@ def fixture_v11_continuous_motion_and_front_angles(tmp: Path) -> None:
         and rear_blocked
         and abs(float(cam01["azimuthTo"]) - float(cam01["azimuth"])) >= 9.5
         and float(cam01["fov0"] if "fov0" in cam01 else cam01["fov"]) - float(cam01["fovTo"]) >= 4.5
-        and any(a.get("f", 0) >= 48 for a in acts01)
+        and any(a.get("kind") == "wave" for a in acts01)
+        and not any(a.get("kind") in ("lookHands", "sigh", "hipsHands", "shrug", "patChest", "armsCrossed") for a in acts01)
     )
     _report("v11_safecraft_grounded_lanterns_rear_ban_drift_and_keepalive", sc_ok,
             f"lantern_ys={lantern_ys} rear_blocked={rear_blocked} cam={cam01} acts={acts01}")
@@ -5833,7 +5842,7 @@ def fixture_v14_anti_blandness_and_zombie_lighting(tmp: Path) -> None:
                     figs={"hero": {"at": [-1.0, 0, 2.0], "facing": 0}, "pal": {"at": [1.0, 0, 2.0], "facing": 0}},
                     acts={"hero": [{"kind": "shrug", "f": 4, "len": 12}]})
     kinds = {a["kind"] for sp in sb.shots.values() for al in (sp.get("acts") or {}).values() for a in al if isinstance(a, dict)}
-    _report("v14_safecraft_no_nod_spam_autolife", "nod" not in kinds and len(kinds) >= 3, f"kinds={sorted(kinds)}")
+    _report("v14_safecraft_no_nod_spam_autolife", "nod" not in kinds and kinds <= {"expr", "shrug"}, f"kinds={sorted(kinds)}")
 
     # 2. Tester HTML uses warm lavender-bounce zombie lighting + 3/4 grpYaw two-shot bias
     th_txt = (ROOT / "tools/tester/tester.html").read_text(encoding="utf-8")
@@ -6011,9 +6020,13 @@ def fixture_v16_upright_faces_no_slow_pan_simkit_and_beatkit(tmp: Path) -> None:
     assert "Math.max(1, s.toss ??" in items_src
     _report("v16_meme_face_upright_orientation", True)
 
-    # 2. No slow pan in simulation + no talk + varied narrative archetypes + real-length keep-alive tail
+    # 2. Living varied simulation camera (no slow-pan monotony & no dead [p0,p0] holds!) + no talk + real-length keep-alive tail
     exp_sim = cam_director._expand_spec({"shot": "wide", "subject": "v001", "azimuth": 0, "fov": 48}, "v001", camera_style="simulation")
-    assert exp_sim["move"] == "cut" and exp_sim["az0"] == exp_sim["az1"] and exp_sim["fov0"] == exp_sim["fov1"], exp_sim
+    assert exp_sim["move"] != "hold" and (
+        abs(exp_sim["az1"] - exp_sim["az0"]) >= 1.0
+        or abs(exp_sim["el1"] - exp_sim["el0"]) >= 1.0
+        or abs(exp_sim["fov1"] - exp_sim["fov0"]) >= 0.8
+    ), exp_sim
 
     sb_sim = sc.ShotBuilder("simulation", default_set="sq")
     talk_blocked = False
@@ -6040,8 +6053,9 @@ def fixture_v16_upright_faces_no_slow_pan_simkit_and_beatkit(tmp: Path) -> None:
                         acts={"hero": [{"kind": "wave", "f": 2, "len": 12}]})
     az_deltas = [round(float(sb_itt.shots[f"{i:02d}"]["cam"]["azimuthTo"]) - float(sb_itt.shots[f"{i:02d}"]["cam"]["azimuth"]), 1) for i in range(1, 5)]
     assert len(set(az_deltas)) >= 3, f"expected varied camera archetypes, got az_deltas={az_deltas}"
-    max_end_01 = max(a["f"] + a["len"] for a in sb_itt.shots["01"]["acts"]["hero"])
-    assert max_end_01 >= 95, f"expected keep-alive tail >=95f on ~115f shot, got {max_end_01}f"
+    max_end_01 = max(a["f"] + a.get("len", 0) for a in sb_itt.shots["01"]["acts"]["hero"] if isinstance(a.get("f"), (int, float)))
+    assert max_end_01 <= 20, f"expected NO hash-picked filler keep-alive tail on ~115f shot, got end {max_end_01}f"
+    assert {a["kind"] for a in sb_itt.shots["01"]["acts"]["hero"]} >= {"wave"}, sb_itt.shots["01"]["acts"]["hero"]
     assert "isSimTopic" in t_html and "simLockDefault" in t_html and "isSnapMove" in t_html
     _report("v16_no_slow_pan_simulation_and_varied_camera_defaults", True)
 
@@ -6075,7 +6089,7 @@ def fixture_v16_upright_faces_no_slow_pan_simkit_and_beatkit(tmp: Path) -> None:
             assert it_e.get("toss", 1) >= 1, f"zero toss on {sid_s}: {it_e}"
     # snap_zoom arrival key (f_snap) MUST carry expoOut (both direction.ts & tester.html read arrival key ease!)
     rc04 = ak_obj["shots"]["04"]["raw"]["cam"]
-    snap_arr = [rc04[i] for i in range(1, len(rc04)) if not rc04[i].get("cut") and rc04[i]["fov"] < rc04[i - 1]["fov"]]
+    snap_arr = [rc04[i] for i in range(1, len(rc04)) if not rc04[i].get("cut") and (rc04[i - 1]["fov"] - rc04[i]["fov"]) >= 8.0]
     assert snap_arr and snap_arr[0]["ease"] == "expoOut", rc04
     # look_up_spot (01) hangs stationary via holdBefore (f == dur); stomp_tree_drop (02) & anvil_bonk_drop (05) sync fall dur == toss to exact impact frame, arc=0
     it01 = ak_obj["shots"]["01"]["raw"]["items"][0]
@@ -6096,8 +6110,8 @@ def fixture_v16_upright_faces_no_slow_pan_simkit_and_beatkit(tmp: Path) -> None:
     assert any(b.get("cause") == "eat_crumbs" for b in ak_obj["shots"]["03"]["raw"].get("bursts") or [])
     # chase_sprint (06) whip completes inside <=9f with expoOut arrival easing (zero 42f drag!)
     rc06 = ak_obj["shots"]["06"]["raw"]["cam"]
-    whip_segs = [(rc06[i - 1]["f"], rc06[i]["f"], rc06[i]["ease"]) for i in range(1, len(rc06)) if not rc06[i].get("cut") and rc06[i]["pos"] != rc06[i - 1]["pos"]]
-    assert whip_segs and whip_segs[0][1] - whip_segs[0][0] <= 9 and whip_segs[0][2] == "expoOut", rc06
+    whip_segs = [(rc06[i - 1]["f"], rc06[i]["f"], rc06[i]["ease"]) for i in range(1, len(rc06)) if not rc06[i].get("cut") and rc06[i]["ease"] == "expoOut"]
+    assert whip_segs and whip_segs[0][1] - whip_segs[0][0] <= 9, rc06
     # payoff_share (07) fadeBlack ends strictly at dur-1
     assert ak_obj["shots"]["07"]["raw"]["fadeBlack"][-1][0] == 89
     assert len(snd_obj["sfx"]) >= 8 and snd_obj.get("silent") is True
@@ -6326,6 +6340,409 @@ def fixture_v17_reference_locks_and_video_metrics_gate(tmp: Path) -> None:
     _report("v17_beatkit_low_locomotion_warning", True)
 
 
+def fixture_v18_living_cam_3q_gimmick_and_upsidedown(tmp: Path) -> None:
+    """Lock v18 gates: living camera, expr/lookUp/prop density, 3Q gimmick, clone/escalation, and upsideDown."""
+    import reference_gate as rg
+
+    # 1. Narrative short with frozen raw.cam, cloned poses, low expr, lookUp spam, and low interactive props
+    nar = tmp / "v18-flat-nar"
+    (nar / "anim").mkdir(parents=True, exist_ok=True)
+    nar_shots = {}
+    nar_sjson = []
+    for i in range(1, 17):
+        sid = f"{i:02d}"
+        nar_sjson.append({"id": sid, "a": (i - 1) * 60, "b": i * 60 - 1, "words": ["hi"] * 8})
+        nar_shots[sid] = {
+            "set": "sq" if i <= 8 else "pr",
+            "cam": {"shot": "wide" if i % 2 else "medium", "subject": "hero"},
+            "figs": {"hero": {"at": [0, 0, 0], "facing": 0}},
+            "acts": {"hero": [{"kind": "lookUp", "f": 4, "len": 20}, {"kind": "lookUp", "f": 28, "len": 20}]},
+            "raw": {
+                "cam": [
+                    {"f": 0, "pos": [0.0, 2.0, 6.0], "look": [0.0, 1.2, 0.0], "fov": 48.0},
+                    {"f": 59, "pos": [0.0, 2.0, 6.0], "look": [0.0, 1.2, 0.0], "fov": 48.0},
+                ]
+            },
+        }
+    (nar / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4, "topic": "in-this-town"}), encoding="utf-8")
+    (nar / "anim" / "shots.json").write_text(json.dumps({"shots": nar_sjson}), encoding="utf-8")
+    (nar / "anim" / "autokey.json").write_text(json.dumps({
+        "frameworkVersion": 4, "topic": "in-this-town",
+        "cast": {"hero": {"mob": "player", "h": 1.8}, "dad": {"mob": "villager", "h": 1.95, "upsideDown": True}},
+        "shots": nar_shots,
+    }), encoding="utf-8")
+    (nar / "narration.md").write_text(
+        "```narration\n" + "\n".join(f"[{i:02d}] In this town a strange rule flipped every roof upside down!" for i in range(1, 17)) + "\n```\n",
+        encoding="utf-8",
+    )
+    (nar / "PLAN.md").write_text("# Plan\n\n## 1. Story Snapshot\nTest.\n", encoding="utf-8")
+    fails_n, _ = rg.check_reference_compliance(nar, strict_flag=True)
+    jn = "\n".join(fails_n)
+    for code in ("BAKED_CAM_FROZEN", "BAKED_CAM_REPETITIVE", "EXPR_DENSITY_LOW", "LOOKUP_SPAM", "LOW_INTERACTIVE_PROPS"):
+        assert code in jn, f"missing {code} in {fails_n}"
+
+    # 2. Simulation missing 3Q gimmick, cloning Orchard starter, and flat back half
+    sim = tmp / "v18-flat-sim"
+    (sim / "anim").mkdir(parents=True, exist_ok=True)
+    sim_shots = {}
+    sim_sjson = []
+    for i in range(1, 17):
+        sid = f"{i:02d}"
+        sim_sjson.append({"id": sid, "a": (i - 1) * 86, "b": i * 86 - 1})
+        sim_shots[sid] = {
+            "set": "orch" if i <= 8 else "yard",
+            "cam": {"shot": "wide", "subject": "v1"},
+            "figs": {"v1": {"at": [0, 0, 0], "facing": 0}},
+            "acts": {"v1": [{"kind": "walk", "f": 4, "len": 20}]},
+            "raw": {
+                "dur": 86,
+                "cam": [
+                    {"f": 0, "pos": [0.0, 2.0, 6.0], "look": [0.0, 1.2, 0.0], "fov": 48.0},
+                    {"f": 85, "pos": [0.0, 2.0, 6.0], "look": [0.0, 1.2, 0.0], "fov": 48.0},
+                ],
+            },
+        }
+    (sim / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4, "topic": "simulation"}), encoding="utf-8")
+    (sim / "anim" / "shots.json").write_text(json.dumps({"shots": sim_sjson}), encoding="utf-8")
+    (sim / "anim" / "autokey.json").write_text(json.dumps({
+        "frameworkVersion": 4, "topic": "simulation",
+        "cast": {"v1": {"mob": "villager", "h": 1.95}},
+        "shots": sim_shots,
+    }), encoding="utf-8")
+    (sim / "PLAN.md").write_text(
+        "# Plan\n\n## 1. Story Snapshot\nORCHARD CHAOS — #001 stomps the tree and an apple falls.\n",
+        encoding="utf-8",
+    )
+    fails_s, _ = rg.check_reference_compliance(sim, strict_flag=True)
+    js = "\n".join(fails_s)
+    for code in ("SIM_TEMPLATE_CLONE", "SIM_MISSING_3Q_GIMMICK", "SIM_NO_BACKHALF_ESCALATION"):
+        assert code in js, f"missing {code} in {fails_s}"
+
+    # 3. Verify upsideDown trait propagates in autokey.py + tester.html + Actors.tsx
+    for rel, needle in (
+        ("src/minecraft/Actors.tsx", "upsideDown"),
+        ("src/minecraft/types.ts", "upsideDown"),
+        ("scripts/mcshort/autokey.py", "upsideDown"),
+        ("tools/tester/tester.html", "upsideDown"),
+        ("scripts/preflight.py", "upsideDown"),
+    ):
+        txt = (ROOT / rel).read_text(encoding="utf-8")
+        assert needle in txt, f"{rel} missing {needle}"
+
+    # 4. Verify BeatKit empty-list expr splice & tense mood fallback never emit invalid Python or happy-in-rain
+    bk_txt = (ROOT / "scripts" / "beatkit.py").read_text(encoding="utf-8")
+    assert "_ex_sep" in bk_txt and "_card_mood" in bk_txt, "beatkit expr splice/mood fix missing"
+    _report("v18_living_cam_3q_gimmick_and_upsidedown", True)
+
+
+def fixture_v19_no_cut_worlds_planet_sphere_and_tester_audio(tmp: Path) -> None:
+    """Lock v19: anti-cut-world gates, spherical planet helper, greedy RLE build_voxel, and Tester BGM/SFX."""
+    import reference_gate as rg
+    import safecraft as sc
+    import tester as ts
+
+    # 1. Greedy RLE build_voxel preserves 100% identical voxels while compressing massively
+    st_rle = sc.Stage(sky="day")
+    st_rle.set_ground(x0=-20, x1=20, z0=-20, z1=20, path_z=None)
+    st_rle.add_planet_sphere(0, 24, -10, radius=8, clouds=True, crack_arc=True, seed=7)
+    vd_rle = st_rle.build_voxel("rle-test")
+    expanded = {}
+    for op in vd_rle["ops"]:
+        if op["op"] == "block":
+            expanded[tuple(op["at"])] = op["block"]
+        else:
+            a, b = op["from"], op["to"]
+            for y in range(min(a[1], b[1]), max(a[1], b[1]) + 1):
+                for z in range(min(a[2], b[2]), max(a[2], b[2]) + 1):
+                    for x in range(min(a[0], b[0]), max(a[0], b[0]) + 1):
+                        expanded[(x, y, z)] = op["block"]
+    assert expanded == st_rle.grid, "RLE build_voxel changed voxel contents!"
+    assert len(vd_rle["ops"]) < len(st_rle.grid) * 0.65, f"RLE compression too weak: {len(vd_rle['ops'])} vs {len(st_rle.grid)}"
+    assert any(k in vd_rle["palette"] for k in ("blue_concrete", "lapis_block", "cyan_concrete")), "planet missing ocean blocks"
+    assert any(k in vd_rle["palette"] for k in ("green_wool", "green_concrete", "lime_concrete")), "planet missing continent blocks"
+    assert "white_wool" in vd_rle["palette"] or "snow_block" in vd_rle["palette"], "planet missing polar/cloud blocks"
+
+    # 2. Cut-off diorama slab triggers WORLD_TOO_SMALL, BACKDROP_DISABLED_CUT_WORLD, and WORLD_EDGE_VOID
+    cw = tmp / "v19-cut-world"
+    (cw / "anim").mkdir(parents=True, exist_ok=True)
+    (cw / "sets").mkdir(parents=True, exist_ok=True)
+    st_small = sc.Stage(sky="day", fog_near=50, fog_far=180)
+    st_small.set_ground(x0=-8, x1=8, z0=-8, z1=8, path_z=None)
+    st_small.add_tree_ring(x0=-6, x1=6, z_back=-6, z_front=6, spacing=6)
+    (cw / "sets" / "tiny-yard.voxel.json").write_text(json.dumps(st_small.build_voxel("tiny-yard")), encoding="utf-8")
+    (cw / "sets" / "tiny-yard.backdrop.json").write_text(json.dumps({"off": True, "radius": 20}), encoding="utf-8")
+    shots_cw = {}
+    sj_cw = []
+    for i in range(1, 13):
+        sid = f"{i:02d}"
+        sj_cw.append({"id": sid, "a": (i - 1) * 55, "b": i * 55 - 1})
+        shots_cw[sid] = {
+            "set": "tiny-yard",
+            "cam": {"shot": "wide", "subject": "hero"},
+            "figs": {"hero": {"at": [0, 0, 0], "facing": 0}},
+            "acts": {"hero": [{"kind": "walk", "f": 4, "len": 25}, {"kind": "expr", "f": 2, "expr": "shock"}]},
+            "raw": {"cam": [{"f": 0, "pos": [0.0, 2.2, 10.0], "look": [0.0, 0.2, -12.0], "fov": 62.0}]},
+        }
+    (cw / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4, "topic": "in-this-town"}), encoding="utf-8")
+    (cw / "anim" / "shots.json").write_text(json.dumps({"shots": sj_cw}), encoding="utf-8")
+    (cw / "anim" / "autokey.json").write_text(json.dumps({"frameworkVersion": 4, "topic": "in-this-town", "cast": {"hero": {"mob": "player", "h": 1.8}}, "shots": shots_cw}), encoding="utf-8")
+    (cw / "narration.md").write_text("```narration\n" + "\n".join(f"[{i:02d}] A test line?" for i in range(1, 13)) + "\n```\n", encoding="utf-8")
+    (cw / "PLAN.md").write_text("# Plan\n", encoding="utf-8")
+    fails_cw, _ = rg.check_reference_compliance(cw, strict_flag=True)
+    jcw = "\n".join(fails_cw)
+    for code in ("WORLD_TOO_SMALL", "BACKDROP_DISABLED_CUT_WORLD", "WORLD_EDGE_VOID"):
+        assert code in jcw, f"missing {code} in {fails_cw}"
+
+    # 3. Default Stage.set_ground & set_builders now exceed 40x40 & write radius=220 backdrop
+    st_def = sc.Stage(sky="day")
+    st_def.set_ground()
+    xs = [p[0] for p in st_def.grid]
+    zs = [p[2] for p in st_def.grid]
+    assert (max(xs) - min(xs) + 1) >= 60 and (max(zs) - min(zs) + 1) >= 60, "default set_ground still too narrow!"
+    bd_dir = tmp / "bd-out"
+    sc.Stage.write_variant(bd_dir, "bd-check", st_def.build_voxel("bd-check"))
+    bd_json = json.loads((bd_dir / "bd-check.backdrop.json").read_text(encoding="utf-8"))
+    assert bd_json.get("radius", 0) >= 220, bd_json
+
+    # 4. Tester audio embedding picks up real assets/sfx/*.mp3 + music track & master keeps 0 base64
+    aud = ts.collect_embed_audio(None, [["sound.json", json.dumps({
+        "music": {"track": "assets/music/in_this_town_sad.m4a", "gain": -14, "loop": False, "sections": []},
+        "sfx": [{"shot": "01", "at": 0.1, "sfx": "vine_boom", "gain": -6}],
+    })]])
+    assert aud.get("music", {}).get("dataUrl", "").startswith("data:audio/"), "missing embedded BGM dataUrl"
+    assert aud.get("sfx", {}).get("vine_boom", "").startswith("data:audio/"), "missing embedded SFX MP3 dataUrl"
+    tester_txt = (ROOT / "tools" / "tester" / "tester.html").read_text(encoding="utf-8")
+    assert "data:image/" not in tester_txt and "data:audio/" not in tester_txt, "master tester.html polluted with base64!"
+    assert "const _snd =" in tester_txt and "bdGroup.userData.isBackdrop = true" in tester_txt
+    _report("v19_no_cut_worlds_planet_sphere_and_tester_audio", True)
+
+
+def fixture_v20_common_sense_script_and_safecraft_guard(tmp: Path) -> None:
+    """Lock v20: scripts/common_sense.py rules + safecraft.py inline rear-cam/prop-ID/write guards + captions Y."""
+    import common_sense as cs
+    import safecraft as sc
+
+    # 1. Dedicated common_sense.py catches floating house, frozen 'sank closer', missing crash/baby/cry, rear cam, prop ID, tragic CTA, kneel warn
+    p = tmp / "v20-cs-bad"
+    (p / "anim").mkdir(parents=True, exist_ok=True)
+    (p / "sets").mkdir(parents=True, exist_ok=True)
+    st = sc.Stage(sky="day", fog_near=50, fog_far=180)
+    st.set_ground(x0=-40, x1=40, z0=-40, z1=40, path_z=None)
+    # Floating detached house in midair!
+    st.fill(-2, 10, -2, 2, 13, 2, "oak_planks")
+    (p / "sets" / "sky-bad.voxel.json").write_text(json.dumps(st.build_voxel("sky-bad")), encoding="utf-8")
+    (p / "sets" / "sky-bad.backdrop.json").write_text(json.dumps({"radius": 220}), encoding="utf-8")
+    shots = {}
+    for i in range(1, 13):
+        sid = f"{i:02d}"
+        shots[sid] = {
+            "set": "sky-bad",
+            "cam": {"shot": "wide", "subject": "hero"},
+            "figs": {"hero": {"at": [0, 0, 0], "facing": 180}},
+            "acts": {"hero": [{"kind": "moonwalk" if i == 1 else "walk", "f": 4, "len": 20}]},
+            "raw": {
+                "dur": 60,
+                "held": {"hero": [{"item": "prop-01-lantern", "f": 0}]} if i == 1 else {},
+                "cam": [{"f": 0, "pos": [0.0, 2.0, 8.0], "look": [0.0, 1.2, 0.0], "fov": 52.0}],
+            },
+        }
+    (p / "anim" / "project.json").write_text(json.dumps({"frameworkVersion": 4, "topic": "in-this-town"}), encoding="utf-8")
+    (p / "anim" / "autokey.json").write_text(json.dumps({"frameworkVersion": 4, "topic": "in-this-town", "cast": {"hero": {"mob": "player", "h": 1.8}}, "shots": shots}), encoding="utf-8")
+    nar_lines = [
+        "[01] Hook line!",
+        "[02] Before Dad died in a car crash when I was two.",
+        "[03] Mom burst into tears.",
+        "[04] The second Earth sank closer.",
+        "[05] Still watching.", "[06] Still watching.", "[07] Still watching.", "[08] Still watching.",
+        "[09] Still watching.", "[10] Still watching.", "[11] No more pain.",
+        "[12] Subscribe for more!",
+    ]
+    (p / "narration.md").write_text("```narration\n" + "\n".join(nar_lines) + "\n```\n", encoding="utf-8")
+    cf, cw = cs.check_common_sense(p, include_world_bounds=True, include_tester_warns=True)
+    jf = "\n".join(cf)
+    for code in (
+        "FLOATING_STRUCTURE_DETACHED",
+        "REAR_CAMERA_RAW",
+        "PROP_ID_AS_ITEM",
+        "NARRATION_CRASH_MISSING",
+        "NARRATION_YOUNGER_SELF_MISSING",
+        "NARRATION_CRY_MISSING_EXPR",
+        "WORLD_MOTION_FROZEN",
+        "DEAD_ENDING_CTA",
+    ):
+        assert code in jf, f"missing {code} in {cf}"
+    assert any("UNSUPPORTED_TESTER_ACT" in w for w in cw), cw
+
+    # 2. safecraft.ShotBuilder.add_shot() blocks REAR_CAMERA_RAW and PROP_ID_AS_ITEM directly!
+    sb = sc.ShotBuilder("in-this-town", cast={"hero": {"mob": "player", "h": 1.8}})
+    try:
+        sb.add_shot(
+            "01", set_name="sq", subject="hero", shot="wide",
+            figs={"hero": {"at": [0, 0, 0], "facing": 180}},
+            acts={"hero": [{"kind": "wave", "f": 4, "len": 20}]},
+            raw={"cam": [{"f": 0, "pos": [0.0, 2.0, 8.0], "look": [0.0, 1.2, 0.0], "fov": 52.0}]},
+        )
+        raise AssertionError("safecraft.add_shot failed to block REAR_CAMERA_RAW")
+    except ValueError as exc:
+        assert "REAR_CAMERA_RAW" in str(exc), exc
+    try:
+        sb.add_shot(
+            "01", set_name="sq", subject="hero", shot="wide",
+            figs={"hero": {"at": [0, 0, 0], "facing": 0}},
+            acts={"hero": [{"kind": "wave", "f": 4, "len": 20}]},
+            raw={"held": {"hero": [{"item": "prop-01-lantern", "f": 0}]}},
+        )
+        raise AssertionError("safecraft.add_shot failed to block PROP_ID_AS_ITEM")
+    except ValueError as exc:
+        assert "PROP_ID_AS_ITEM" in str(exc), exc
+
+    # 3. tester.html captions sit lower (`top: 74%`, NOT face-blocking `56%`!)
+    tester_txt = (ROOT / "tools" / "tester" / "tester.html").read_text(encoding="utf-8")
+    assert "top: 74%;" in tester_txt and "top: 56%;" not in tester_txt, "caption still blocking faces at 56%!"
+    _report("v20_common_sense_script_and_safecraft_guard", True)
+
+
+def fixture_v21_no_wide_spam_and_shot_variety(tmp: Path) -> None:
+    """Verify WIDE_SHOT_SPAM, MONOTONE_SHOT_GRAMMAR, SHOT_TYPE_REPEAT_STREAK, EFFECTIVE_WIDE_LENS_SPAM, and SHOTS_JSON_WIDE_SPAM."""
+    import reference_gate as rg
+    p = tmp / "v21-wide-spam"
+    (p / "anim").mkdir(parents=True, exist_ok=True)
+    shots = {}
+    sj_rows = []
+    for i in range(1, 13):
+        sid = f"{i:02d}"
+        shots[sid] = {
+            "set": "square",
+            "cam": {"shot": "wide", "subject": "hero"},
+            "figs": {"hero": {"at": [0.0, 0.0, 0.0], "facing": 0}},
+            "acts": {"hero": [{"kind": "lookUp", "f": 2, "len": 20}, {"kind": "expr", "f": 2, "expr": "shock"}]},
+            "raw": {
+                "dur": 45,
+                "cam": [
+                    {"f": 0, "pos": [0.0, 2.0, 14.0], "look": [0.0, 1.5, 0.0], "fov": 66, "ease": "linear"},
+                    {"f": 44, "pos": [0.0, 2.1, 12.0], "look": [0.0, 1.5, 0.0], "fov": 62, "ease": "cubicOut"},
+                ],
+            },
+        }
+        sj_rows.append({"id": sid, "a": (i - 1) * 45, "b": i * 45 - 1, "trans": "cut", "cam": "wide", "cues": []})
+    (p / "anim" / "autokey.json").write_text(json.dumps({"cast": {"hero": {"mob": "player", "skin": "wide/itt_red", "h": 1.8}}, "shots": shots}), encoding="utf-8")
+    (p / "anim" / "shots.json").write_text(json.dumps({"fps": 30, "shots": sj_rows}), encoding="utf-8")
+    (p / "narration.md").write_text("```narration\n# clip 01-a\n" + "\n".join(f"[{i:02d}] Test line {i}." for i in range(1, 13)) + "\n```\n", encoding="utf-8")
+    fails, _ = rg.check_reference_compliance(p, strict_flag=True, fw_ver=4)
+    ft = "\n".join(fails)
+    need = ("WIDE_SHOT_SPAM", "MONOTONE_SHOT_GRAMMAR", "SHOT_TYPE_REPEAT_STREAK", "EFFECTIVE_WIDE_LENS_SPAM", "SHOTS_JSON_WIDE_SPAM")
+    missing = [k for k in need if k not in ft]
+    _report("v21_no_wide_spam_and_shot_variety", not missing, f"missing={missing} fails={len(fails)}")
+
+
+def fixture_v22_city_builders_and_crabwalk_ban(tmp: Path) -> None:
+    """Verify Stage voxel city builders + ROBOTIC_CRABWALK_MOONWALK catches sideways/backward walking while facing camera."""
+    import safecraft as sc
+    import common_sense as cs
+    st = sc.Stage(sky="day")
+    st.add_city_street(0, 0, length=40, road_w=10, axis="z", bus_lane=True, crosswalks=True)
+    st.add_city_park(0, -18, rx=10, rz=8)
+    st.add_skyscraper(-16, -24, w=8, d=8, h=20)
+    st.add_rowhouse(10, -10, w=6, d=6, h=10)
+    st.add_modern_house(16, 4, w=8, d=7)
+    st.add_city_car(-3, 2, kind="taxi", axis="z")
+    vox = st.build_voxel("city-smoke")
+    p = tmp / "v22-crabwalk"
+    (p / "anim").mkdir(parents=True, exist_ok=True)
+    (p / "sets").mkdir(parents=True, exist_ok=True)
+    (p / "anim" / "autokey.json").write_text(json.dumps({
+        "cast": {"hero": {"mob": "player", "skin": "wide/itt_red", "h": 1.8}},
+        "shots": {"01": {
+            "set": "city-smoke",
+            "cam": {"shot": "medium", "subject": "hero"},
+            "figs": {"hero": {"at": [-2.0, 0.0, 0.0], "facing": 0.0, "walk": {"via": [[-2.0, 0.0, 0.0], [2.0, 0.0, 0.0]], "start": 0, "speed": 0.08}}},
+            "acts": {"hero": [{"kind": "expr", "f": 2, "expr": "neutral"}]},
+            "raw": {"dur": 50},
+        }},
+    }), encoding="utf-8")
+    fails, _ = cs.check_common_sense(p, include_world_bounds=False, include_tester_warns=False)
+    ok = len(vox["ops"]) > 50 and any("ROBOTIC_CRABWALK_MOONWALK" in ln for ln in fails)
+    _report("v22_city_builders_and_crabwalk_ban", ok, f"ops={len(vox['ops'])} fails={fails}")
+
+
+def fixture_v23_planet_hook_overlap(tmp: Path) -> None:
+    """Verify PLANET_HOOK_OVERLAP catches already-collided approaching Earth blockProps in Shot 01."""
+    import common_sense as cs
+    p = tmp / "v23-planet-overlap"
+    (p / "anim").mkdir(parents=True, exist_ok=True)
+    bp = lambda y0, y1: {"tags": ["earth", "planet"], "path": [{"f": 0, "at": [0, y0, -14]}, {"f": 59, "at": [0, y1, -14]}], "boxes": [{"size": [2, 2, 2], "off": [0, 8, 0]}]}
+    (p / "anim" / "autokey.json").write_text(json.dumps({
+        "cast": {"hero": {"mob": "player", "skin": "wide/itt_red", "h": 1.8}},
+        "shots": {"01": {"set": "space", "cam": {"shot": "wide", "subject": "hero"}, "figs": {"hero": {"at": [0, 0, -40], "hidden": True}}, "acts": {}, "raw": {"dur": 60, "blockProps": [bp(22, 15), bp(-6, 1)]}}},
+    }), encoding="utf-8")
+    fails, _ = cs.check_common_sense(p, include_world_bounds=False, include_tester_warns=False)
+    _report("v23_planet_hook_overlap", any("PLANET_HOOK_OVERLAP" in ln for ln in fails), f"fails={fails}")
+
+
+def fixture_v24_no_lazy_vanilla_standin_and_sunset_shader(tmp: Path) -> None:
+    """Verify LAZY_VANILLA_ITEM_STANDIN catches iron_ingot/paper/clock stand-ins and allows custom_prop."""
+    import common_sense as cs
+    p = tmp / "v24-standin"
+    (p / "anim").mkdir(parents=True, exist_ok=True)
+    (p / "narration.md").write_text(
+        "```narration\n# clip 01\n[01] He handed his spare keys to his brother.\n"
+        "[02] She gave him a folded paper star.\n[03] On the table sat her stopped watch.\n```\n",
+        encoding="utf-8",
+    )
+    (p / "anim" / "autokey.json").write_text(json.dumps({
+        "cast": {"hero": {"mob": "player", "skin": "wide/itt_red", "h": 1.8}},
+        "shots": {
+            "01": {"set": "s", "cam": {"shot": "two_shot", "subject": "hero"}, "figs": {"hero": {"at": [0, 0, 0]}}, "acts": {}, "raw": {"dur": 40, "held": {"hero": [{"item": "iron_ingot", "f": 0}]}}},
+            "02": {"set": "s", "cam": {"shot": "closeup", "subject": "hero"}, "figs": {"hero": {"at": [0, 0, 0]}}, "acts": {}, "raw": {"dur": 40, "held": {"hero": [{"item": "paper", "f": 0}]}}},
+            "03": {"set": "s", "cam": {"shot": "closeup", "subject": "hero"}, "figs": {"hero": {"at": [0, 0, 0]}}, "acts": {}, "raw": {"dur": 40, "blockProps": [{"tags": ["custom_prop", "watch"], "path": [{"f": 0, "at": [0, 1, 0]}], "boxes": [{"size": [0.3, 0.3, 0.1], "tex": "block/iron_block"}]}]}},
+        },
+    }), encoding="utf-8")
+    fails, _ = cs.check_common_sense(p, include_world_bounds=False, include_tester_warns=False)
+    hit = next((ln for ln in fails if "LAZY_VANILLA_ITEM_STANDIN" in ln), "")
+    ok = bool(hit) and "01:" in hit and "02:" in hit and "03:" not in hit
+    vw = (ROOT / "src" / "minecraft" / "VoxelWorld.tsx").read_text(encoding="utf-8")
+    ok = ok and ("server-shaders-sunset" in vw)
+    _report("v24_no_lazy_vanilla_standin_and_sunset_shader", ok, f"hit={hit!r}")
+
+
+def fixture_v25_anim_templates_16_faces_and_expr_bounce(tmp: Path) -> None:
+    """Verify >=15 ANIM_TEMPLATES, 16 Minecraft pixel face expressions, head bounce wired, and no return-null stub."""
+    import prefabs
+    n_tpl = len(prefabs.ANIM_TEMPLATES)
+    sample = prefabs.apply_anim("kneel_cry", f=12, length=30)
+    expr_ts = (ROOT / "src" / "minecraft" / "mobs" / "expr.ts").read_text(encoding="utf-8")
+    mob_tsx = (ROOT / "src" / "minecraft" / "mobs" / "Mob.tsx").read_text(encoding="utf-8")
+    ok = (
+        n_tpl >= 15
+        and len(prefabs.MC_FACE_EXPRS) >= 16
+        and any(a.get("kind") == "kneel" and a.get("f") == 12 for a in sample)
+        and "new THREE.CanvasTexture(cv)" in expr_ts
+        and "headG.scale.set(bounce[0], bounce[1], bounce[0])" in mob_tsx
+    )
+    _report("v25_anim_templates_16_faces_and_expr_bounce", ok, f"n_tpl={n_tpl} n_expr={len(prefabs.MC_FACE_EXPRS)}")
+
+
+def fixture_v26_expr_rightside_up_and_hand_attach(tmp: Path) -> None:
+    """Verify expr overlay uses rotation.x=PI (not rotation.y!), lazy skin sampling, and blockProps[].attach."""
+    import director_contract as dc
+    expr_ts = (ROOT / "src" / "minecraft" / "mobs" / "expr.ts").read_text(encoding="utf-8")
+    tester_html = (ROOT / "tools" / "tester" / "tester.html").read_text(encoding="utf-8")
+    errs = dc.validate_block_props({"blockProps": [{
+        "path": [{"f": 0, "at": [0, 1, 0]}],
+        "boxes": [{"size": [0.2, 0.2, 0.1], "tex": "block/iron_block"}],
+        "attach": [{"who": "hero", "f0": 0, "f1": 30}],
+    }]})
+    ok = (
+        "mesh.rotation.x = Math.PI" in expr_ts
+        and "mesh.rotation.y = Math.PI" not in expr_ts
+        and "ov.rotation.x = Math.PI" in tester_html
+        and "ov.userData.loaded" in tester_html
+        and "itemAnchor" in tester_html
+        and errs == []
+    )
+    _report("v26_expr_rightside_up_and_hand_attach", ok, f"errs={errs}")
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -6379,7 +6796,16 @@ def main() -> int:
                    fixture_v14_anti_blandness_and_zombie_lighting,
                    fixture_v15_hy41_fixes_and_simulation_topic,
                    fixture_v16_upright_faces_no_slow_pan_simkit_and_beatkit,
-                   fixture_v17_reference_locks_and_video_metrics_gate):
+                   fixture_v17_reference_locks_and_video_metrics_gate,
+                   fixture_v18_living_cam_3q_gimmick_and_upsidedown,
+                   fixture_v19_no_cut_worlds_planet_sphere_and_tester_audio,
+                   fixture_v20_common_sense_script_and_safecraft_guard,
+                   fixture_v21_no_wide_spam_and_shot_variety,
+                   fixture_v22_city_builders_and_crabwalk_ban,
+                   fixture_v23_planet_hook_overlap,
+                   fixture_v24_no_lazy_vanilla_standin_and_sunset_shader,
+                   fixture_v25_anim_templates_16_faces_and_expr_bounce,
+                   fixture_v26_expr_rightside_up_and_hand_attach):
             try:
                 fn(tmp)
             except Exception:

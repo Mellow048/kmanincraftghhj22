@@ -284,7 +284,7 @@ const BootProp: React.FC<{ s: BootPropSpec; fx: FxTex }> = ({ s, fx }) => {
 };
 
 // ------------------------------------------------------------------ R8 box props (snowman, blanket, gate leaves)
-const BlockProp: React.FC<{ s: BlockPropSpec; fx: FxTex }> = ({ s, fx }) => {
+const BlockProp: React.FC<{ s: BlockPropSpec; fx: FxTex; actorAt?: (id: string, f: number) => V3 | null; facingAt?: (id: string, f: number) => number | null }> = ({ s, fx, actorAt, facingAt }) => {
   const f = useMcFrame();
   const obj = useMemo(() => {
     const g = new THREE.Group(), cache = new Map<string, THREE.Material>();
@@ -312,13 +312,25 @@ const BlockProp: React.FC<{ s: BlockPropSpec; fx: FxTex }> = ({ s, fx }) => {
   if ((s.f0 !== undefined && f < s.f0) || (s.f1 !== undefined && f > s.f1)) return null;
   const pa = pathAt(s.path as PathKey[], f);
   if (!pa || pa.hidden) return null;
+  const att = s.attach?.find((a) => f >= (a.f0 ?? 0) && f <= (a.f1 ?? 1e9));
+  const attPos = att && actorAt ? actorAt(att.who, f) : null;
+  const attYaw = att && att.local && facingAt ? -((facingAt(att.who, f) ?? 0) * Math.PI) / 180 : null;
+  let offX = att?.off?.[0] ?? 0, offY = att?.off?.[1] ?? 1.08, offZ = att?.off?.[2] ?? 0.34;
+  if (attPos && attYaw !== null) {
+    const ca = Math.cos(attYaw), sa = Math.sin(attYaw);
+    const rx = offX * ca + offZ * sa, rz = -offX * sa + offZ * ca;
+    offX = rx; offZ = rz;
+  }
+  const pos: V3 = attPos ? [attPos[0] + offX, attPos[1] + offY, attPos[2] + offZ] : pa.at;
   const rot = pa.rot ?? [0, 0, 0], R = (d: number) => (d * Math.PI) / 180;
-  return <group position={pa.at} rotation={[R(rot[0]), R(pa.facing ?? 0), R(rot[2])]}><primitive object={obj} /></group>;
+  const yawSign = s.yawMode === "mc" ? -1 : 1;
+  const yaw = attPos && attYaw !== null && pa.facing === undefined ? attYaw : yawSign * R(pa.facing ?? 0);
+  return <group position={pos} rotation={[R(rot[0]), yaw, R(rot[2])]}><primitive object={obj} /></group>;
 };
 
 // ------------------------------------------------------------------ the layer
 export const hasItw04Fx = (d: ShotDirection | undefined) => !!(d && (d.eggs?.length || d.volley?.length || d.snowfall || d.slumps?.length || d.snifferEggs?.length || d.bootProps?.length || d.blockProps?.length));
-export const Itw04Layers: React.FC<{ d: ShotDirection; fx: FxTex }> = ({ d, fx }) => {
+export const Itw04Layers: React.FC<{ d: ShotDirection; fx: FxTex; actorAt?: (id: string, f: number) => V3 | null; facingAt?: (id: string, f: number) => number | null }> = ({ d, fx, actorAt, facingAt }) => {
   const f = useMcFrame();
   const draws: EggDraw[] = [], motes: Mote[] = [], dents: { p: V3; r: number }[] = [];
   d.eggs?.forEach((e, i) => eggFrame(e, f, i, draws, motes, dents));
@@ -332,7 +344,7 @@ export const Itw04Layers: React.FC<{ d: ShotDirection; fx: FxTex }> = ({ d, fx }
       {d.slumps?.length ? <Slumps specs={d.slumps} fx={fx} /> : null}
       {d.snifferEggs?.map((s, i) => <SnifferEgg key={`se${i}`} s={s} fx={fx} />)}
       {d.bootProps?.map((s, i) => <BootProp key={`bp${i}`} s={s} fx={fx} />)}
-      {d.blockProps?.map((s, i) => <BlockProp key={`kp${i}`} s={s} fx={fx} />)}
+      {d.blockProps?.map((s, i) => <BlockProp key={`kp${i}`} s={s} fx={fx} actorAt={actorAt} facingAt={facingAt} />)}
     </>
   );
 };

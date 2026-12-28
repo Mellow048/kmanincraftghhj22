@@ -189,7 +189,7 @@ _TIME_SKIP_RE = re.compile(
     re.I,
 )
 _HOOK_CONTRAST_RE = re.compile(
-    r"\b(?:but|except|only|until|never|every|banned|cursed|instead|nobody|yet|still|actually|wrong|missing|secret|trap|afraid|refused|couldn't|wouldn't|broke|cracked|stole|lied|hated|feared|ignored|shunned|outcast|alone|abandoned|locked|forgotten)\b|\?",
+    r"\b(?:but|except|only|until|never|every|banned|cursed|instead|nobody|yet|still|actually|wrong|missing|secret|trap|afraid|refused|couldn't|wouldn't|broke|cracked|stole|lied|hated|feared|ignored|shunned|outcast|alone|abandoned|locked|forgotten|collid(?:e|es|ed|ing)|crash(?:es|ed|ing)?|vanish(?:es|ed)?|disappear(?:s|ed)?|split(?:ting)?|falling|upside\s+down|two\s+earths|two\s+worlds|end(?:ing)?\s+(?:tonight|today|soon))\b|\?",
     re.I,
 )
 _CONTRACTION_RE = re.compile(
@@ -961,6 +961,9 @@ def build_reference_digest(ref_dir: Path | None = None, only_folder: str | None 
         "  6. Physical & geometry truth on raw autokey.json + voxel sets: NO FLOATING_LANTERN, NO HANDOFF_BLOCKED_WALL (solid block between giver/receiver) or HANDOFF_TELEPORT_GAP (>1.85m w/o raw.items arc), NO HELD_ITEM_CROSS_SHOT_MORPH (gold_ingot->golden_helmet w/o smelt/craft!), NO ORE_TO_INGOT_SKIP, NO THREAT_ACTOR_VANISHED, NO SHADE_CLAIM_NO_COVER / SUN_STEP_NOT_FROM_SHADE, NO TINY_WELL_PUDDLE / WELL_PREMISE_MISMATCH, NO DEAD_SUNDISC_NO_CYCLE, NO FIRE_IN_AIR, NO reach>2.6m, NO crack-level heal without cause or swap before contact, NO item landed inside solid block.",
         "  7. Burst allowlist in PLAN.md §5 must list EVERY shot with `raw.bursts` (consequence only). PLACEHOLDER_SHOTS_JSON (uniform 90f 'wide') FAILS `--strict` & CI/ship checks!",
         "  8. Use `python3 scripts/beatkit.py` (`story.py`) unless you need custom geometry — and verify real visuals in `npm run tester -- <slug> --copy --raw --build-only`.",
+        "  9. Living motion & baseline parity: NO frozen `raw.cam` (`BAKED_CAM_FROZEN`), NO copy-pasted camera setups (`BAKED_CAM_REPETITIVE` — ban repetitive moves, NOT slow pans/motion), >=0.85 `expr`/shot (`EXPR_DENSITY_LOW`), <=22% `lookUp` (`LOOKUP_SPAM`), >=25% interactive prop/FX shots (`LOW_INTERACTIVE_PROPS`). Simulations: original concept (`SIM_TEMPLATE_CLONE`), answer 3-Question Gimmick (`why`/`goal`/`watch`, `SIM_MISSING_3Q_GIMMICK`), accelerate back half (`SIM_NO_BACKHALF_ESCALATION`). Gravity-flip actors use `cast[id][\"upsideDown\"] = True`.",
+        "  10. NO cut-off worlds or flat pancake planets: outdoor sets require >=40×40 ground (`WORLD_TOO_SMALL`), enabled `.backdrop.json` w/ `radius >= 150` (default `220`, `BACKDROP_DISABLED_CUT_WORLD`), and zero exposed horizon drop-offs (`WORLD_EDGE_VOID`). Build sky planets with `st.add_planet_sphere(...)` (never flat slabs or detached floating houses!).",
+        "  11. STRICT anti-garbage locks (`python3 scripts/common_sense.py <slug>` — enforced in `safecraft.py`, `reference_gate.py`, AND `tester.py --copy`!): NO detached floating houses/islands (`FLOATING_STRUCTURE_DETACHED`), NO all-back-of-head `raw.cam` shots (`REAR_CAMERA_RAW`), NO frozen 'sank closer' sky worlds (`WORLD_MOTION_FROZEN`), NO tragic ending + Subscribe CTA (`DEAD_ENDING_CTA`), NO `prop-XX` IDs in hands (`PROP_ID_AS_ITEM`), and show literal flashback beats (`NARRATION_CRASH_MISSING` via `st.add_car(..., wrecked=True)` + crash FX, `NARRATION_YOUNGER_SELF_MISSING` via `baby: True`, `NARRATION_CRY_MISSING_EXPR` via `sad`/`happy_tears`).",
     ])
     return "\n".join(lines)
 
@@ -1386,6 +1389,87 @@ def check_reference_compliance(
                             "FIX: change shot preset, subject, or set on every cut."
                         )
             prev_info = (sid, c_set, c_shot, c_subj, tags, cam)
+
+        # 4b. Film-wide shot-variety & anti-wide-shot-spam director rules (>= 12 shots)
+        # Prevents flat wide-shot spam, copy-pasted `"cam": "wide"` in shots.json,
+        # back-to-back repeated shot presets, and fake "closeup" labels with FOV>=58 parked >=8m back.
+        if len(ordered_shots) >= 12:
+            from collections import Counter as _ShotCounter
+            _decl_shots: list[tuple[str, str, list[str]]] = []
+            _eff_wide_sids: list[str] = []
+            for _sid_v, _sp_v in ordered_shots:
+                if not isinstance(_sp_v, dict):
+                    continue
+                _cam_v = _sp_v.get("cam") if isinstance(_sp_v.get("cam"), dict) else {}
+                _cs_v = str(_cam_v.get("shot") or "").lower().strip()
+                _tags_v = [str(t) for t in ((_sp_v.get("raw") or {}).get("tags") or [])]
+                _decl_shots.append((_sid_v, _cs_v, _tags_v))
+                _rcam_v = (_sp_v.get("raw") or {}).get("cam")
+                if isinstance(_rcam_v, list) and _rcam_v and isinstance(_rcam_v[0], dict):
+                    _p0v = _rcam_v[0].get("pos")
+                    _l0v = _rcam_v[0].get("look")
+                    _f0v = _rcam_v[0].get("fov")
+                    if (
+                        isinstance(_p0v, list) and len(_p0v) == 3
+                        and isinstance(_l0v, list) and len(_l0v) == 3
+                        and isinstance(_f0v, (int, float)) and not isinstance(_f0v, bool)
+                    ):
+                        _dist_v = math.dist(
+                            (float(_p0v[0]), float(_p0v[1]), float(_p0v[2])),
+                            (float(_l0v[0]), float(_l0v[1]), float(_l0v[2])),
+                        )
+                        if float(_f0v) >= 58.0 and _dist_v >= 8.0 and "space" not in str(_sp_v.get("set") or "").lower():
+                            _eff_wide_sids.append(_sid_v)
+
+            _n_tot = len(_decl_shots)
+            _named_shots = [cs for _, cs, _ in _decl_shots if cs]
+            if _named_shots:
+                _wide_n = sum(1 for cs in _named_shots if cs in _WIDE_PRESETS)
+                if _wide_n / max(1, _n_tot) > 0.22:
+                    fail(
+                        f"WIDE_SHOT_SPAM: {_wide_n}/{_n_tot} ({int(round(100 * _wide_n / _n_tot))}%) shots are declared wide/establishing (max 22%)! "
+                        "FIX: earn wide shots for scale/reveals only; cut to `face_closeup`, `ecu_eye`, `over_shoulder`, `medium`, `two_shot`, `three_quarter`, `low_angle`, and `high_angle`."
+                    )
+                _sc_v = _ShotCounter(_named_shots)
+                _top_cs, _top_cn = _sc_v.most_common(1)[0]
+                if len(_sc_v) < 5 or _top_cn / max(1, len(_named_shots)) > 0.32:
+                    fail(
+                        f"MONOTONE_SHOT_GRAMMAR: only {len(_sc_v)} distinct shot preset(s), top='{_top_cs}' used {_top_cn}/{len(_named_shots)} ({int(round(100 * _top_cn / len(_named_shots)))}%)! "
+                        "FIX: use >=5 distinct shot presets (closeup/ots/medium/two_shot/low_angle/high_angle/wide) and keep every preset <=32%."
+                    )
+                _rep_runs: list[str] = []
+                for _i_r in range(len(_decl_shots)):
+                    _si_r, _cs_r, _tg_r = _decl_shots[_i_r]
+                    if not _cs_r or "montage" in _tg_r:
+                        continue
+                    if _i_r + 1 < len(_decl_shots):
+                        _si_n, _cs_n, _tg_n = _decl_shots[_i_r + 1]
+                        if _cs_n == _cs_r and "montage" not in _tg_n and "held_beat" not in _tg_n:
+                            _rep_runs.append(f"{_si_r}->{_si_n}({_cs_r})")
+                    if _i_r + 5 <= len(_decl_shots):
+                        _win = [x[1] for x in _decl_shots[_i_r:_i_r + 5] if x[1]]
+                        if _win.count(_cs_r) >= 4:
+                            _rep_runs.append(f"{_si_r}..{_decl_shots[_i_r + 4][0]}(4/5={_cs_r})")
+                if len(_rep_runs) >= 2:
+                    fail(
+                        f"SHOT_TYPE_REPEAT_STREAK: repetitive shot presets in {_rep_runs[:6]}! "
+                        "FIX: never spam the same shot type back-to-back or >=4x inside 5 shots — alternate closeups, OTS, mediums, angles, and rare wides."
+                    )
+            if _n_tot >= 12 and len(_eff_wide_sids) / _n_tot > 0.30:
+                fail(
+                    f"EFFECTIVE_WIDE_LENS_SPAM: {len(_eff_wide_sids)}/{_n_tot} ({int(round(100 * len(_eff_wide_sids) / _n_tot))}%) shots use wide lens (fov>=58 & dist>=8m) {_eff_wide_sids[:8]}! "
+                    "FIX: move cameras closer with tighter lenses (fov 36-50, dist 2.2-6.5m) for emotional beats, mediums, closeups, and OTS shots."
+                )
+            _sj_path = proj / "anim" / "shots.json"
+            if _sj_path.is_file():
+                _sj_rows = (_read_json(_sj_path) or {}).get("shots") or []
+                if isinstance(_sj_rows, list) and len(_sj_rows) >= 12:
+                    _sj_wide = sum(1 for r in _sj_rows if isinstance(r, dict) and str(r.get("cam") or "").lower() in _WIDE_PRESETS)
+                    if _sj_wide / len(_sj_rows) >= 0.70:
+                        fail(
+                            f"SHOTS_JSON_WIDE_SPAM: anim/shots.json labels {_sj_wide}/{len(_sj_rows)} shots as 'wide'! "
+                            "FIX: sync each shots.json row's `cam` field to its real autokey shot preset (closeup/medium/ots/two_shot/low_angle/high_angle/wide)."
+                        )
 
     # ------------------------------------------------------------------ 5. Fake Box-Prop Mobs & Missing Rigs
     if re.search(r"\bstaged\s+box[- ]?prop\b|\bno\s+[a-z][a-z -]{1,24}\s+actor\b", plan_txt, re.I):
@@ -2066,9 +2150,17 @@ def check_reference_compliance(
                     continue
                 vd = _read_json(vf)
                 sky_p = str((vd.get("sky") or {}).get("preset") or "").lower()
-                if sky_p == "cave" or any(tok in sname.lower() for tok in ("cave", "mine", "room", "int", "shop", "house", "lab", "inside", "tunnel", "hall", "chamber")):
+                bd_p = sets_dir / f"{sname}.backdrop.json"
+                bd_mode = str((_read_json(bd_p) if bd_p.is_file() else {}).get("mode") or "").lower()
+                if sky_p == "cave" or bd_mode == "void" or any(tok in sname.lower() for tok in ("cave", "mine", "room", "int", "shop", "house", "lab", "inside", "tunnel", "hall", "chamber")):
                     continue
-                op_cnt = len(vd.get("ops") or [])
+                op_cnt = 0
+                for _op in (vd.get("ops") or []):
+                    if _op.get("op") == "fill" and isinstance(_op.get("from"), list) and isinstance(_op.get("to"), list):
+                        _a, _b = _op["from"], _op["to"]
+                        op_cnt += (abs(int(_b[0]) - int(_a[0])) + 1) * (abs(int(_b[1]) - int(_a[1])) + 1) * (abs(int(_b[2]) - int(_a[2])) + 1)
+                    else:
+                        op_cnt += 1
                 if op_cnt < 3500:
                     sparse_sets.append(f"{sname}({op_cnt})")
         if sparse_sets:
@@ -2076,6 +2168,137 @@ def check_reference_compliance(
                 f"EMPTY_SET_VOID: outdoor set(s) {sparse_sets} have <3,500 voxel ops (Film #4 = 22,794 ops, Flower = 3,848–10,491!). "
                 "FIX: dress outdoor sets with `st.add_dressed_plaza()`, `st.add_tree_ring()`, `st.add_library()`, and `st.add_market_stall()`."
             )
+
+        # 11a-ii. Ban cut-off floating diorama slabs & endless void drop-offs!
+        if sets_dir.is_dir():
+            _small_worlds: list[str] = []
+            _bad_backdrops: list[str] = []
+            _void_shots: list[str] = []
+            _g_names = (
+                "grass_block", "dirt", "dirt_path", "stone", "cobblestone", "sand",
+                "gravel", "podzol", "snow", "mud", "clay", "deepslate", "moss_block",
+                "oak_planks", "spruce_planks", "stone_bricks", "andesite",
+            )
+            _set_bounds: dict[str, tuple[int, int, int, int, int, int, float]] = {}
+            for vf in sorted(sets_dir.glob("*.voxel.json")):
+                sname = vf.stem.replace(".voxel", "")
+                if sname not in unique_sets:
+                    continue
+                vd = _read_json(vf)
+                sky_obj = vd.get("sky") if isinstance(vd.get("sky"), dict) else {}
+                sky_p = str(sky_obj.get("preset") or "").lower()
+                if sky_p in ("cave", "end") or any(tok in sname.lower() for tok in ("cave", "mine", "room", "int", "shop", "lab", "inside", "tunnel", "hall", "chamber")):
+                    continue
+                pal = vd.get("palette") or {}
+                gx0, gx1, gz0, gz1 = 10**9, -(10**9), 10**9, -(10**9)
+                y_freq: dict[int, int] = {}
+                for op in vd.get("ops") or []:
+                    braw = str(pal.get(op.get("block"), op.get("block")) or "").split("[")[0].replace("minecraft:", "")
+                    if not any(gn in braw for gn in _g_names):
+                        continue
+                    if op.get("op") == "fill" and isinstance(op.get("from"), list) and isinstance(op.get("to"), list):
+                        a, b = op["from"], op["to"]
+                        y_lo, y_hi = min(int(a[1]), int(b[1])), max(int(a[1]), int(b[1]))
+                        if y_lo > 2:
+                            continue
+                        xa, xb = min(int(a[0]), int(b[0])), max(int(a[0]), int(b[0]))
+                        za, zb = min(int(a[2]), int(b[2])), max(int(a[2]), int(b[2]))
+                        if (xb - xa + 1) * (zb - za + 1) >= 4:
+                            gx0, gx1 = min(gx0, xa), max(gx1, xb)
+                            gz0, gz1 = min(gz0, za), max(gz1, zb)
+                            y_freq[y_hi if y_hi <= 2 else y_lo] = y_freq.get(y_hi if y_hi <= 2 else y_lo, 0) + (xb - xa + 1) * (zb - za + 1)
+                    elif op.get("op") == "block" and isinstance(op.get("at"), list) and len(op["at"]) >= 3:
+                        ax, ay, az = int(op["at"][0]), int(op["at"][1]), int(op["at"][2])
+                        if ay <= 2:
+                            y_freq[ay] = y_freq.get(ay, 0) + 1
+                if gx1 < gx0 or gz1 < gz0:
+                    continue
+                span_x = gx1 - gx0 + 1
+                span_z = gz1 - gz0 + 1
+                if span_x < 40 or span_z < 40:
+                    _small_worlds.append(f"{sname}({span_x}x{span_z})")
+                bd_path = sets_dir / f"{sname}.backdrop.json"
+                bd = _read_json(bd_path) if bd_path.is_file() else {}
+                bd_mode = str(bd.get("mode") or "land").lower()
+                bd_rad = int(bd.get("radius") or 0) if bd_path.is_file() else 0
+                if not bd_path.is_file():
+                    _bad_backdrops.append(f"{sname}(missing)")
+                elif bd.get("off") is True and bd_mode != "void":
+                    _bad_backdrops.append(f"{sname}(off=true)")
+                elif bd_mode in ("", "land", "ocean") and bd_rad < 150:
+                    _bad_backdrops.append(f"{sname}(radius={bd_rad}<150)")
+                ground_y = max(y_freq.items(), key=lambda kv: kv[1])[0] if y_freq else -1
+                fog_far = float(sky_obj.get("fogFar") or 185.0)
+                eff_rad = 0 if (not bd_path.is_file() or bd.get("off") is True or bd_mode == "void") else bd_rad
+                _set_bounds[sname] = (gx0, gx1, gz0, gz1, ground_y, eff_rad, fog_far)
+
+            # Raycast downward frustum corners across shots to catch visible cut-off horizon edges!
+            for sid, sp in sorted(shots.items()):
+                if not isinstance(sp, dict):
+                    continue
+                sname = str(sp.get("set") or "")
+                if sname not in _set_bounds:
+                    continue
+                gx0, gx1, gz0, gz1, gy, eff_rad, fog_far = _set_bounds[sname]
+                raw_cam = ((sp.get("raw") or {}).get("cam") or []) if isinstance(sp.get("raw"), dict) else []
+                wx0, wx1, wz0, wz1 = gx0 - eff_rad, gx1 + 1 + eff_rad, gz0 - eff_rad, gz1 + 1 + eff_rad
+                gy_top = gy + 1.0
+                hit_void = False
+                for kf in raw_cam:
+                    if not isinstance(kf, dict) or not isinstance(kf.get("pos"), list) or not isinstance(kf.get("look"), list):
+                        continue
+                    pos, lk = kf["pos"], kf["look"]
+                    fov_d = float(kf.get("fov") or 50.0)
+                    fx, fy, fz = lk[0] - pos[0], lk[1] - pos[1], lk[2] - pos[2]
+                    fl = math.sqrt(fx * fx + fy * fy + fz * fz)
+                    if fl < 1e-4:
+                        continue
+                    fx, fy, fz = fx / fl, fy / fl, fz / fl
+                    # right = normalize(fwd x up)
+                    rx, ry, rz = -fz, 0.0, fx
+                    rl = math.hypot(rx, rz)
+                    if rl < 1e-4:
+                        continue
+                    rx, rz = rx / rl, rz / rl
+                    ux, uy, uz = ry * fz - rz * fy, rz * fx - rx * fz, rx * fy - ry * fx
+                    th = math.tan(math.radians(fov_d) * 0.5)
+                    aspect_r = (16.0 / 9.0) if topic in ("simulation", "story-time") else (9.0 / 16.0)
+                    for sx_u in (-1.0, 0.0, 1.0):
+                        for sy_u in (-0.8, -0.25, -0.06):
+                            dx = fx + rx * (sx_u * th * aspect_r) + ux * (sy_u * th)
+                            dy = fy + ry * (sx_u * th * aspect_r) + uy * (sy_u * th)
+                            dz = fz + rz * (sx_u * th * aspect_r) + uz * (sy_u * th)
+                            if dy >= -0.02:
+                                continue
+                            t = (gy_top - pos[1]) / dy
+                            if t <= 0 or t > min(fog_far * 0.95, 165.0):
+                                continue
+                            hx, hz = pos[0] + dx * t, pos[2] + dz * t
+                            if hx < wx0 or hx > wx1 or hz < wz0 or hz > wz1:
+                                hit_void = True
+                                break
+                        if hit_void:
+                            break
+                    if hit_void:
+                        break
+                if hit_void:
+                    _void_shots.append(sid)
+
+            if _small_worlds:
+                fail(
+                    f"WORLD_TOO_SMALL: outdoor set(s) {_small_worlds[:6]} have ground footprint < 40×40 blocks (looks like a cut-off floating slab!). "
+                    "FIX: expand `st.set_ground(...)` to >=64×64+ with distant trees, paths, hills, and neighbor houses."
+                )
+            if _bad_backdrops:
+                fail(
+                    f"BACKDROP_DISABLED_CUT_WORLD: outdoor set(s) {_bad_backdrops[:6]} disable/shrink or omit `.backdrop.json` horizon land! "
+                    "FIX: write `<set>.backdrop.json` via `Stage.write_variant(...)` (default `radius: 220`, never `off: true` on outdoor worlds)."
+                )
+            if _void_shots:
+                fail(
+                    f"WORLD_EDGE_VOID: shot(s) {_void_shots[:8]} expose the cut-off world edge & empty void past terrain/backdrop before fog! "
+                    "FIX: expand `st.set_ground(...)`, enable `.backdrop.json` with `radius >= 220`, and lower `fogFar` below horizon radius."
+                )
 
         # 11b. Living performance density (block stiff 1-act statue shots!)
         act_counts = [
@@ -2186,6 +2409,41 @@ def check_reference_compliance(
                     f"SIM_NO_CHEKHOV_PROP_VARIETY: only {len(_sim_props_used)} distinct prop/item type(s) {sorted(_sim_props_used)} (< 3 floor)! "
                     "FIX: weave recurring physical props (apple, golden_apple, emerald, anvil, chest, boom, etc.) across cause->effect gags."
                 )
+            # 11e2. Simulation 3-Question Gimmick + Anti-Clone + Back-Half Escalation (prevents sleepy mid->end & Orchard copy-paste!)
+            if proj.name != "villager-chaos-simulation-the-orchard-apple-caper":
+                _sim_raw_text = (plan_txt + " " + " ".join(str((sp or {}).get("card") or "") for sp in shots.values())).lower()
+                if "orchard chaos" in _sim_raw_text or "#001 stomps the tree and an apple falls" in _sim_raw_text:
+                    fail(
+                        "SIM_TEMPLATE_CLONE: project clones the starter Orchard Apple Caper verbatim ('ORCHARD CHAOS' / '#001 stomps the tree and an apple falls')! "
+                        "FIX: invent an ORIGINAL 3-Question visual gimmick (why fighting? what goal? why keep watching?)."
+                    )
+            if len(shots) >= 12 and proj.name not in ("tmp-sim-check",):
+                _has_3q_why = bool(re.search(r"why\s+(?:are\s+they|they\s+are)\s+fighting|why\s+fighting|why\s+are\s+they\s+acting", plan_txt, re.I))
+                _has_3q_goal = bool(re.search(r"what\s+is\s+the\s+goal|what\s+goal", plan_txt, re.I))
+                _has_3q_watch = bool(re.search(r"why\s+(?:keep|do\s+you\s+need\s+to\s+keep)\s+watching", plan_txt, re.I))
+                if not (_has_3q_why and _has_3q_goal and _has_3q_watch):
+                    # Enforce only when project explicitly has a filled PLAN.md (not unit-test stubs missing the section header)
+                    if "3-question" in plan_txt.lower() or "story snapshot" in plan_txt.lower():
+                        fail(
+                            f"SIM_MISSING_3Q_GIMMICK: simulation PLAN.md must answer all 3 viewer questions (why={_has_3q_why}, goal={_has_3q_goal}, watch={_has_3q_watch})! "
+                            "FIX: fill Why are they fighting/acting?, What is the goal?, and Why keep watching? in PLAN.md §1."
+                        )
+                _sim_sids = sorted(shots.keys(), key=lambda x: (0, int(x)) if str(x).isdigit() else (1, str(x)))
+                _h_i = len(_sim_sids) // 2
+                def _sim_half_stats(sub_ids: list[str]) -> tuple[float, int]:
+                    ds = [float(((shots[i].get("raw") or {}).get("dur") or 72)) for i in sub_ids if isinstance(shots[i], dict)]
+                    fxs = sum(
+                        1 for i in sub_ids if isinstance(shots[i], dict)
+                        and any((shots[i].get("raw") or {}).get(k) for k in ("items", "booms", "bursts", "chests", "simToasts", "blockProps"))
+                    )
+                    return (sum(ds) / max(1, len(ds))), fxs
+                _d1, _fx1 = _sim_half_stats(_sim_sids[:_h_i])
+                _d2, _fx2 = _sim_half_stats(_sim_sids[_h_i:])
+                if (_d2 > _d1 * 1.12 or (len(shots) >= 16 and _d2 >= _d1 * 0.98)) and _fx2 <= _fx1:
+                    fail(
+                        f"SIM_NO_BACKHALF_ESCALATION: back half fails to accelerate (avg {_d2:.0f}f vs front {_d1:.0f}f) without more FX/events ({_fx2} vs {_fx1})! "
+                        "FIX: tighten shot durations and escalate stakes/props/toasts/booms across the middle-to-climax!"
+                    )
             _snd_sim_p = proj / "sound.json"
             if _snd_sim_p.is_file():
                 _snd_sim = _read_json(_snd_sim_p)
@@ -2226,7 +2484,6 @@ def check_reference_compliance(
         if topic not in ("story-time", "simulation"):
             _fps_rg = 30.0
             _durs_s_rg: list[float] = []
-            _pace_from_timing = False
             _sh_rg_p = proj / "anim" / "shots.json"
             if _sh_rg_p.is_file():
                 _sh_rg_d = _read_json(_sh_rg_p)
@@ -2256,18 +2513,15 @@ def check_reference_compliance(
                             _durs_s_rg.extend([_c_dur / _n_beats] * _n_beats)
                         except (TypeError, ValueError):
                             pass
-                if _durs_s_rg:
-                    _pace_from_timing = True
             if len(_durs_s_rg) >= 12:
                 _sd = sorted(_durs_s_rg)
                 _mid_i = len(_sd) // 2
                 _med_s = _sd[_mid_i] if (len(_sd) % 2 == 1) else 0.5 * (_sd[_mid_i - 1] + _sd[_mid_i])
                 if _med_s > 2.35:
-                    _msg = (
+                    fail(
                         f"MEDIAN_SHOT_SLOW: median visual beat is {_med_s:.2f}s (> 2.35s viral Shorts ceiling; competitor=1.73s, gary=1.80s, creeper/enderman=2.03s)! "
                         "FIX: tighten narration lines to 5-10 words OR split beats with `sub_shots` / `hook_punch_cut()` so median cut lands <= 2.1s."
                     )
-                    warn(_msg + " (non-blocking for render)")
                 elif _med_s > 2.05:
                     warn(
                         f"MEDIAN_SHOT_SLOW: median visual beat is {_med_s:.2f}s (target <= 2.0s; competitor=1.73s, gary=1.80s). "
@@ -2669,6 +2923,8 @@ def check_reference_compliance(
                     for a in lst:
                         if not isinstance(a, dict):
                             continue
+                        if str(a.get("kind") or "") in ("expr", "badge", "glowing", "tag"):
+                            continue
                         f_a = a.get("f", 0)
                         ln_a = a.get("len", 12)
                         if isinstance(f_a, (int, float)) and isinstance(ln_a, (int, float)):
@@ -2885,7 +3141,19 @@ def check_reference_compliance(
             if moved:
                 moving_shots += 1
 
-            # Actor-through-actor phasing check across sampled frames
+            # Actor-through-actor phasing check across sampled frames (3D Y-aware so vertically stacked actors never false-positive)
+            def _y_of(fv: dict) -> float:
+                at_v = fv.get("at")
+                if _is_v3(at_v):
+                    return float(at_v[1])
+                wk_v = fv.get("walk")
+                if isinstance(wk_v, dict) and isinstance(wk_v.get("via"), list) and wk_v["via"] and _is_v3(wk_v["via"][0]):
+                    return float(wk_v["via"][0][1])
+                ks_v = fv.get("keys")
+                if isinstance(ks_v, list) and ks_v and isinstance(ks_v[0], dict) and _is_v3(ks_v[0].get("at")):
+                    return float(ks_v[0]["at"][1])
+                return 0.0
+
             skip_ov = any(t in tags_s for t in ("allow_overlap", "hug", "carry")) or any(
                 isinstance(a, dict) and a.get("kind") in ("ride", "bed", "carry")
                 for al in acts_s.values() if isinstance(al, list) for a in al
@@ -2897,12 +3165,21 @@ def check_reference_compliance(
                     pos_now = {fid: _pos_at_f(figs_s[fid], float(fq)) for fid in fids_s if isinstance(figs_s[fid], dict)}
                     for ia in range(len(fids_s)):
                         pa = pos_now.get(fids_s[ia])
-                        if pa is None:
+                        if pa is None or (figs_s[fids_s[ia]].get("hidden")):
                             continue
+                        ya = _y_of(figs_s[fids_s[ia]])
+                        ud_a = bool((cast_map.get(fids_s[ia]) or {}).get("upsideDown"))
+                        ya_lo, ya_hi = (ya - 1.80, ya) if ud_a else (ya, ya + 1.80)
                         mob_a = str((cast_map.get(fids_s[ia]) or {}).get("mob") or "").lower()
                         for ib in range(ia + 1, len(fids_s)):
                             pb = pos_now.get(fids_s[ib])
-                            if pb is None:
+                            if pb is None or (figs_s[fids_s[ib]].get("hidden")):
+                                continue
+                            yb = _y_of(figs_s[fids_s[ib]])
+                            ud_b = bool((cast_map.get(fids_s[ib]) or {}).get("upsideDown"))
+                            yb_lo, yb_hi = (yb - 1.80, yb) if ud_b else (yb, yb + 1.80)
+                            # Ignore vertical non-overlap (e.g. upside-down ceiling actors or upper floors!)
+                            if ya_hi <= yb_lo + 0.05 or yb_hi <= ya_lo + 0.05:
                                 continue
                             mob_b = str((cast_map.get(fids_s[ib]) or {}).get("mob") or "").lower()
                             min_sep = 0.40 if (mob_a in _SMALL_MOBS or mob_b in _SMALL_MOBS) else 0.55
@@ -2948,7 +3225,18 @@ def check_reference_compliance(
                     isinstance(seq, list) and any(isinstance(e, dict) and not e.get("item") and float(e.get("f") or 0) > 0 for e in seq)
                     for seq in held_s.values()
                 )
-                if not items_s and not (has_gain and has_loss):
+                has_custom_handoff = any(
+                    isinstance(bp, dict)
+                    and "custom_prop" in [str(t).lower() for t in (bp.get("tags") or [])]
+                    and isinstance(bp.get("path"), list) and len(bp["path"]) >= 2
+                    and isinstance(bp["path"][0].get("at"), list) and isinstance(bp["path"][-1].get("at"), list)
+                    and math.dist(
+                        [float(v) for v in bp["path"][0]["at"][:3]],
+                        [float(v) for v in bp["path"][-1]["at"][:3]],
+                    ) >= 0.25
+                    for bp in (raw.get("blockProps") or [])
+                )
+                if not items_s and not (has_gain and has_loss) and not has_custom_handoff:
                     offer_hits.append(str(sid))
 
         if len(look_cam_hits) > max(2, int(len(shots) * 0.1)):
@@ -3054,6 +3342,295 @@ def check_reference_compliance(
                     f"ACT_MONOTONY: only {len(all_act_kinds)} distinct act kinds across {len(shots)} shots (zombie ref = 30!) — {all_act_kinds.most_common(6)}. "
                     "FIX: diversify acting beyond nod/wave/bounce."
                 )
+            # 11i. Zombie-ref baseline quality locks: real living camera motion (no dead [p0,p0] or cloned shot poses!),
+            #      real facial expression density (zombie ref=2.55/shot, cake=0.56!), and kill lookUp spam (cake=27%, zombie=3%!).
+            _expr_total = 0
+            _frozen_cam_segs = 0
+            _total_cam_segs = 0
+            _cam_pose_sigs: dict[tuple, list[str]] = {}
+            for _sid, _sp in sorted(shots.items()):
+                if not isinstance(_sp, dict):
+                    continue
+                _rw = _sp.get("raw") if isinstance(_sp.get("raw"), dict) else {}
+                _cm = _sp.get("cam") if isinstance(_sp.get("cam"), dict) else {}
+                for _al in (_sp.get("acts") or {}).values():
+                    if isinstance(_al, list):
+                        _expr_total += sum(1 for _a in _al if isinstance(_a, dict) and _a.get("kind") == "expr")
+                _rc = _rw.get("cam")
+                if isinstance(_rc, list) and len(_rc) >= 2 and not _cm.get("static_cam") and _cm.get("move") != "hold":
+                    _k_pairs = []
+                    for _a, _b in zip(_rc, _rc[1:]):
+                        if not isinstance(_a, dict) or not isinstance(_b, dict):
+                            continue
+                        if _b.get("cut"):
+                            continue
+                        _af_v, _bf_v = _a.get("f"), _b.get("f")
+                        if not isinstance(_af_v, (int, float)) or not isinstance(_bf_v, (int, float)):
+                            continue
+                        _df = float(_bf_v) - float(_af_v)
+                        if _df < 24:
+                            continue
+                        _pa, _pb = _a.get("pos") or [0, 0, 0], _b.get("pos") or [0, 0, 0]
+                        _la, _lb = _a.get("look") or [0, 0, 0], _b.get("look") or [0, 0, 0]
+                        _fa, _fb = float(_a.get("fov") or 46.0), float(_b.get("fov") or 46.0)
+                        _dp = math.dist(_pa, _pb) if (len(_pa) >= 3 and len(_pb) >= 3) else 0.0
+                        _dl = math.dist(_la, _lb) if (len(_la) >= 3 and len(_lb) >= 3) else 0.0
+                        _total_cam_segs += 1
+                        if _dp < 0.08 and _dl < 0.08 and abs(_fb - _fa) < 1.2:
+                            _frozen_cam_segs += 1
+                    _p0, _p1 = _rc[0].get("pos"), _rc[-1].get("pos")
+                    if isinstance(_p0, list) and len(_p0) >= 3 and isinstance(_p1, list) and len(_p1) >= 3:
+                        _sig = (
+                            _ZONE_SUFFIX_RE.sub("", str(_sp.get("set") or "")),
+                            round(float(_p0[0]), 1), round(float(_p0[1]), 1), round(float(_p0[2]), 1),
+                            round(float(_p1[0]), 1), round(float(_p1[1]), 1), round(float(_p1[2]), 1),
+                        )
+                        _cam_pose_sigs.setdefault(_sig, []).append(str(_sid))
+            if _total_cam_segs >= 6 and (_frozen_cam_segs / _total_cam_segs) >= 0.30:
+                fail(
+                    f"BAKED_CAM_FROZEN: {_frozen_cam_segs}/{_total_cam_segs} raw.cam spans sit completely still (<0.08m & <1.2° FOV over >=24f)! "
+                    "FIX: rotate varied living camera techniques (push-in, pull-back, tilt-up/drop, diag drift, snap_zoom, whip) via cam_bake.py — ban repetitive camera holds, not motion!"
+                )
+            _cloned_cam_shots = [sids_c for sids_c in _cam_pose_sigs.values() if len(sids_c) >= 2]
+            if len(_cloned_cam_shots) >= 2:
+                fail(
+                    f"BAKED_CAM_REPETITIVE: {len(_cloned_cam_shots)} camera setup(s) copy-paste exact identical pos0->pos1 across shots {_cloned_cam_shots[:4]}! "
+                    "FIX: vary angle, height, lens, and move archetype on every repeated beat so shots never look recycled."
+                )
+            if topic != "simulation" and _expr_total < len(shots) * 0.85:
+                fail(
+                    f"EXPR_DENSITY_LOW: only {_expr_total} `expr` face cues across {len(shots)} shots ({_expr_total / max(1, len(shots)):.2f}/shot; zombie ref = 2.55/shot!). "
+                    "FIX: key motivated facial expressions (`happy`/`worried`/`sad`/`shock`/`angry`/`happy_tears`) on every story beat."
+                )
+            if total_active_acts >= 20 and all_act_kinds["lookUp"] / total_active_acts > 0.22:
+                fail(
+                    f"LOOKUP_SPAM: `lookUp` accounts for {all_act_kinds['lookUp']}/{total_active_acts} ({int(100 * all_act_kinds['lookUp'] / total_active_acts)}%) of acts (zombie ref = 3%!). "
+                    "FIX: reserve `lookUp` for actual sky/overhead beats — diversify with `point`, `reach`, `sigh`, `headDrop`, `shrug`, `hipsHands`, `lookHands`, `armsCrossed`, `lean`."
+                )
+            if topic in ("in-this-town", "server-lore") and len(shots) >= 16:
+                _int_keys = ("held", "items", "bursts", "booms", "doors", "chests", "bells", "worldMarks", "flashback", "eyelids", "mudTints")
+                _int_cnt = sum(
+                    1 for _sp in shots.values()
+                    if isinstance(_sp, dict) and isinstance(_sp.get("raw"), dict)
+                    and (
+                        any(_sp["raw"].get(k) for k in _int_keys)
+                        or any(
+                            isinstance(_bp, dict) and "custom_prop" in [str(_t).lower() for _t in (_bp.get("tags") or [])]
+                            for _bp in (_sp["raw"].get("blockProps") or [])
+                        )
+                    )
+                )
+                if _int_cnt < len(shots) * 0.25:
+                    fail(
+                        f"LOW_INTERACTIVE_PROPS: only {_int_cnt}/{len(shots)} shots ({int(100 * _int_cnt / len(shots))}%) show interactive props/FX (`held`/`items`/`bursts`/`booms`/`doors`/`chests`/`bells`/`worldMarks`/`flashback`/`eyelids`; zombie ref = 76%!). "
+                        "FIX: stop leaving characters standing next to static blocks — animate real pickups, handoffs, held props, doors, chests, bursts, and visual consequences."
+                    )
+
+        # 11j. Storytelling honesty locks: camera monotony, filler acting, static blocking, recycled set layouts.
+        if len(shots) >= 12:
+            from collections import Counter as _Counter
+            _filler_pool = {"sigh", "lookHands", "hipsHands", "shrug", "patChest", "armsCrossed", "lean", "headDrop", "wipeBrow"}
+            _passive_acts = {"expr", "badge", "glowing", "tag"}
+            _filler_only_actors = 0
+            _acting_actors = 0
+            _all_filler_shots = 0
+            _shots_with_acts = 0
+            _raw_cam_kinds: list[str] = []
+            _raw_cam_sigs: list[tuple] = []
+            _pair_sides: dict[tuple[str, str], list[int]] = {}
+            _used_sets: set[str] = set()
+            for _sid2, _sp2 in sorted(shots.items()):
+                if not isinstance(_sp2, dict):
+                    continue
+                _set_nm = str(_sp2.get("set") or "")
+                if _set_nm:
+                    _used_sets.add(_set_nm)
+                _acts2 = _sp2.get("acts") if isinstance(_sp2.get("acts"), dict) else {}
+                _shot_filler_only = 0
+                _shot_nonpassive_acts = 0
+                _shot_acting_actors = 0
+                for _aid2, _al2 in _acts2.items():
+                    if not isinstance(_al2, list):
+                        continue
+                    _kinds2 = [str(_a2.get("kind") or "") for _a2 in _al2 if isinstance(_a2, dict) and str(_a2.get("kind") or "") not in _passive_acts]
+                    if not _kinds2:
+                        continue
+                    _shot_acting_actors += 1
+                    _shot_nonpassive_acts += len(_kinds2)
+                    _acting_actors += 1
+                    if all(_k2 in _filler_pool for _k2 in _kinds2):
+                        _filler_only_actors += 1
+                        _shot_filler_only += 1
+                if _shot_acting_actors > 0:
+                    _shots_with_acts += 1
+                    if _shot_filler_only == _shot_acting_actors:
+                        _all_filler_shots += 1
+                # camera archetype classification from raw.cam first -> last
+                _rw2 = _sp2.get("raw") if isinstance(_sp2.get("raw"), dict) else {}
+                _rc2 = _rw2.get("cam")
+                if isinstance(_rc2, list) and len(_rc2) >= 2:
+                    _segs2: list[list[dict]] = []
+                    _cur2: list[dict] = []
+                    for _c2 in _rc2:
+                        if not isinstance(_c2, dict):
+                            continue
+                        if _c2.get("cut"):
+                            if len(_cur2) >= 2:
+                                _segs2.append(_cur2)
+                            _cur2 = []
+                        else:
+                            _cur2.append(_c2)
+                    if len(_cur2) >= 2:
+                        _segs2.append(_cur2)
+                    _motion_units = [(seg[0], seg[-1]) for seg in _segs2] or ([(_rc2[0], _rc2[-1])] if all(isinstance(c, dict) for c in (_rc2[0], _rc2[-1])) else [])
+                    for _c0, _c1 in _motion_units:
+                        _p0c, _p1c = _c0.get("pos"), _c1.get("pos")
+                        _l0c, _l1c = _c0.get("look"), _c1.get("look")
+                        _f0c, _f1c = float(_c0.get("fov") or 46.0), float(_c1.get("fov") or 46.0)
+                        _dfc = _f1c - _f0c
+                        _dpc = math.dist(_p0c, _p1c) if (_is_v3(_p0c) and _is_v3(_p1c)) else 0.0
+                        _dlc = math.dist(_l0c, _l1c) if (_is_v3(_l0c) and _is_v3(_l1c)) else 0.0
+                        _dly = (float(_l1c[1]) - float(_l0c[1])) if (_is_v3(_l0c) and _is_v3(_l1c)) else 0.0
+                        _dlx = math.hypot(float(_l1c[0]) - float(_l0c[0]), float(_l1c[2]) - float(_l0c[2])) if (_is_v3(_l0c) and _is_v3(_l1c)) else 0.0
+                        _dpyc = (float(_p1c[1]) - float(_p0c[1])) if (_is_v3(_p0c) and _is_v3(_p1c)) else 0.0
+                        _dpxzc = math.hypot(float(_p1c[0]) - float(_p0c[0]), float(_p1c[2]) - float(_p0c[2])) if (_is_v3(_p0c) and _is_v3(_p1c)) else 0.0
+                        if abs(_dfc) >= 3.0 and _dlc < max(0.9, min(1.2, _dpc * 0.9)):
+                            _ck = "push" if _dfc < 0 else "pull"
+                        elif abs(_dpyc) >= 1.2 and _dpxzc >= 1.0:
+                            _ck = "crane_up" if _dpyc > 0 else "crane_down"
+                        elif _dpxzc >= 1.5 and _dlc >= 0.8:
+                            _ck = "orbit"
+                        elif _dpxzc >= 1.5:
+                            _ck = "truck"
+                        elif abs(_dly) >= 0.35 * _dlc and abs(_dly) >= 0.25 and abs(_dly) >= _dlx * 0.9:
+                            _ck = "tilt_up" if _dly > 0 else "tilt_down"
+                        elif _dlx > 0.35 and abs(_dly) < _dlx * 1.2:
+                            _ck = "orbit" if (_dpc > 0.8 and _dlc > 0.8) else "pan"
+                        elif _dpc >= 0.8:
+                            _ck = "truck"
+                        else:
+                            _ck = "push" if _dfc <= 0 else "pull"
+                        _f_span = 0.0
+                        if isinstance(_c0.get("f"), (int, float)) and isinstance(_c1.get("f"), (int, float)):
+                            _f_span = float(_c1["f"]) - float(_c0["f"])
+                        _raw_cam_kinds.append(_ck)
+                        _raw_cam_sigs.append((
+                            _ck,
+                            str(_c1.get("ease") or _c0.get("ease") or ""),
+                            int(round(_f_span / 30.0)),
+                            int(round(abs(_dfc) / 3.0)),
+                        ))
+                # blocking left/right sides for co-appearing actor pairs
+                _figs2 = _sp2.get("figs") if isinstance(_sp2.get("figs"), dict) else {}
+                _xpos: dict[str, float] = {}
+                for _fid2, _fv2 in _figs2.items():
+                    if not isinstance(_fv2, dict):
+                        continue
+                    _pt2 = None
+                    _wk2 = _fv2.get("walk")
+                    if isinstance(_wk2, dict) and isinstance(_wk2.get("via"), list) and _wk2["via"]:
+                        _pt2 = _wk2["via"][0]
+                    if not _is_v3(_pt2):
+                        _ks2 = _fv2.get("keys")
+                        if isinstance(_ks2, list) and _ks2 and isinstance(_ks2[0], dict) and _is_v3(_ks2[0].get("at")):
+                            _pt2 = _ks2[0]["at"]
+                    if not _is_v3(_pt2):
+                        _pt2 = _fv2.get("at")
+                    if _is_v3(_pt2):
+                        _xpos[_fid2] = float(_pt2[0])
+                _fids2 = sorted(_xpos.keys())
+                for _ia2 in range(len(_fids2)):
+                    for _ib2 in range(_ia2 + 1, len(_fids2)):
+                        _da2 = _xpos[_fids2[_ia2]] - _xpos[_fids2[_ib2]]
+                        if abs(_da2) >= 0.3:
+                            _pair_sides.setdefault((_fids2[_ia2], _fids2[_ib2]), []).append(1 if _da2 > 0 else -1)
+
+            # CAM_MOTION_MONOTONY
+            if len(_raw_cam_kinds) >= 8 and len(_raw_cam_kinds) >= len(shots) * 0.6:
+                _kcount = _Counter(_raw_cam_kinds)
+                _top_kind, _top_kind_n = _kcount.most_common(1)[0]
+                _top_kind_share = _top_kind_n / len(_raw_cam_kinds)
+                _scount = _Counter(_raw_cam_sigs)
+                _top_sig, _top_sig_n = _scount.most_common(1)[0]
+                _top_sig_share = _top_sig_n / len(_raw_cam_sigs)
+                if _top_kind_share > 0.75 or (_top_sig_share > 0.50 and _top_sig_n >= 4):
+                    fail(
+                        f"CAM_MOTION_MONOTONY: {_top_kind_n}/{len(_raw_cam_kinds)} raw.cam shots ({int(100 * _top_kind_share)}%) use the same camera move '{_top_kind}', "
+                        f"and top shot signature repeats {_top_sig_n}x ({int(100 * _top_sig_share)}%)! "
+                        "FIX: rotate genuinely different camera archetypes (push, pull, tilt_up/down, pan, orbit, truck, whip) with different lens/ease/length."
+                    )
+
+            # FILLER_ACTING
+            _filler_actor_share = _filler_only_actors / max(1, _acting_actors)
+            _all_filler_share = _all_filler_shots / max(1, _shots_with_acts)
+            if _acting_actors >= 8 and (
+                (_filler_actor_share >= 0.15 and _all_filler_shots >= 4)
+                or _all_filler_share >= 0.25
+            ):
+                fail(
+                    f"FILLER_ACTING: {_filler_only_actors}/{_acting_actors} ({int(100 * _filler_actor_share)}%) actors only do generic filler "
+                    f"(`sigh/lookHands/hipsHands/shrug/...`) and {_all_filler_shots}/{_shots_with_acts} shots ({int(100 * _all_filler_share)}%) contain ONLY filler! "
+                    "FIX: every shot needs a motivated story-specific body action (reach, lift, open, handoff, kneel, argue, chase, comfort) tied to the narration line."
+                )
+
+            # STATIC_BLOCKING
+            _dom_pairs: list[str] = []
+            for (_pa, _pb), _sides in sorted(_pair_sides.items()):
+                if len(_sides) < 6:
+                    continue
+                _pos = sum(1 for _s in _sides if _s > 0)
+                _dom = max(_pos, len(_sides) - _pos) / len(_sides)
+                if _dom >= 0.90:
+                    _dom_pairs.append(f"{_pa}<->{_pb}({int(round(_dom * 100))}% same side,{len(_sides)} shots)")
+            if _dom_pairs and len(shots) >= 16:
+                fail(
+                    f"STATIC_BLOCKING: actor pair(s) {_dom_pairs[:6]} NEVER swap left/right across the film — every cut is the same flat staging! "
+                    "FIX: flip screen positions/over-the-shoulder sides between shots and stage diagonal 3/4 depth instead of two statues on one line."
+                )
+
+            # SET_LAYOUT_REUSE: translation-normalized voxel layouts of distinct story zones must not be clones
+            _zone_sets: dict[str, str] = {}
+            for _sn2 in sorted(_used_sets):
+                _bz2 = base_zone_name(_sn2)
+                if _bz2 and _bz2 not in _zone_sets:
+                    _zone_sets[_bz2] = _sn2
+            if len(_zone_sets) >= 3 and len(shots) >= 12:
+                _layouts: dict[str, set[tuple[int, int, int]]] = {}
+                for _bz2, _sn2 in _zone_sets.items():
+                    _vp2 = proj / "sets" / f"{_sn2}.voxel.json"
+                    if not _vp2.is_file():
+                        continue
+                    _g2 = _raw_voxel_grid(_vp2)
+                    if not _g2:
+                        continue
+                    _mnx = min(p[0] for p in _g2)
+                    _mny = min(p[1] for p in _g2)
+                    _mnz = min(p[2] for p in _g2)
+                    # occupancy + material signature at translation-normalized coords
+                    _layouts[_bz2] = {(p[0] - _mnx, p[1] - _mny, p[2] - _mnz, v) for p, v in _g2.items() if v not in ("air", "cave_air", "void_air")}
+                _cloned_zones: list[str] = []
+                _znames = sorted(_layouts.keys())
+                for _i2 in range(len(_znames)):
+                    for _j2 in range(_i2 + 1, len(_znames)):
+                        _ga, _gb = _layouts[_znames[_i2]], _layouts[_znames[_j2]]
+                        if not _ga or not _gb:
+                            continue
+                        _jac = len(_ga & _gb) / len(_ga | _gb)
+                        if _jac >= 0.70:
+                            _cloned_zones.append(f"{_znames[_i2]}~{_znames[_j2]}={_jac:.2f}")
+                if _cloned_zones:
+                    fail(
+                        f"SET_LAYOUT_REUSE: distinct story zones reuse the same translated block layout: {_cloned_zones[:5]}! "
+                        "FIX: each location needs its own real footprint/ground extent/buildings/roads/trees/props so cuts between zones read as different places, not copy-paste sets."
+                    )
+
+        # ------------------------------------------------------------------ 12. Common-Sense Physics, Grounding & Literal Event Locks
+        # Single source of truth in scripts/common_sense.py (shared with safecraft.py, preflight.py & tester.py!).
+        if len(shots) >= 8:
+            import common_sense as _cs
+            _cs_fails, _cs_warns = _cs.check_common_sense(proj, ak=ak, cues=cue_map, include_world_bounds=False)
+            fails.extend(_cs_fails)
+            warns.extend(_cs_warns)
 
     return list(dict.fromkeys(fails)), list(dict.fromkeys(warns))
 

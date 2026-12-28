@@ -42,7 +42,7 @@ def make_box(cx: float, ybot: float, cz: float, w: float, h: float, d: float,
 
 def make_block_prop(boxes: list[dict], at: tuple[float, float, float] | list[float] = (0.0, 0.0, 0.0),
                     keys: list[dict] | None = None, shadow: bool = False,
-                    tags: list[str] | None = None) -> dict:
+                    tags: list[str] | None = None, yaw_mode: str | None = None) -> dict:
     """Build a raw.blockProps entry (physical board, crown, stall pile, sign frame)."""
     d: dict = {
         "path": keys or [{"f": 0, "at": [round(float(v), 3) for v in at]}],
@@ -51,6 +51,10 @@ def make_block_prop(boxes: list[dict], at: tuple[float, float, float] | list[flo
     }
     if tags:
         d["tags"] = list(tags)
+    if yaw_mode is not None:
+        if yaw_mode not in ("three", "mc"):
+            raise ValueError(f"make_block_prop: invalid yaw_mode={yaw_mode!r} (expected 'three' or 'mc')")
+        d["yawMode"] = yaw_mode
     return d
 
 
@@ -245,8 +249,7 @@ def sub_shot(shot: str, subject, start: int | str, end: int | str | None = None,
              azimuth_to: float | None = None, elevation_to: float | None = None,
              fov_to: float | None = None, *, cut: bool = True,
              move: str | None = None, blur: bool = False, ease: str | None = None,
-             roll: float | None = None, roll_to: float | None = None,
-             headroom: float | None = None) -> dict:
+             roll: float | None = None, roll_to: float | None = None) -> dict:
     """One-line multi-beat sub-shot definition matching Film #4, Flower & 75k competitor `cam.shots`."""
     d: dict = {"shot": shot, "subject": subject, "start": start, "azimuth": azimuth, "elevation": elevation, "fov": fov}
     if end is not None:
@@ -271,8 +274,6 @@ def sub_shot(shot: str, subject, start: int | str, end: int | str | None = None,
         d["roll"] = roll
     if roll_to is not None:
         d["rollTo"] = roll_to
-    if headroom is not None:
-        d["headroom"] = float(headroom)
     return d
 
 
@@ -551,6 +552,1094 @@ def wear_accessory(kind_or_item: str, slot: str | None = None, *,
     return spec
 
 
+# --------------------------------------------------------------------------- Turnkey Anime Studio Helpers
+SIT_HIP_DROP_M = 0.625   # matches src/minecraft/mobs/acts.ts:349 (thigh underside rests at root_y + 0.0)
+KNEEL_HIP_DROP_M = 0.348 # matches src/minecraft/mobs/acts.ts:1043 (knee & foot rest at root_y + 0.0)
+
+_DEFAULT_CHILD_SKINS: tuple[str, ...] = (
+    "wide/explainer_sam",
+    "wide/explainer_maya",
+    "wide/server_friend_a",
+    "wide/server_friend_c",
+    "wide/itt_girl",
+    "wide/itt_kid",
+)
+
+
+def _yaw_to(frm: list[float] | tuple[float, ...], to: list[float] | tuple[float, ...]) -> float:
+    """Engine yaw facing from `frm` toward `to` (+Z=0, +X=-90, -X=+90)."""
+    dx, dz = float(to[0]) - float(frm[0]), float(to[2]) - float(frm[2])
+    if abs(dx) < 1e-4 and abs(dz) < 1e-4:
+        return 0.0
+    return round(-math.degrees(math.atan2(dx, dz)), 1)
+
+
+def _walk_total_dist(points: list) -> float:
+    dist = 0.0
+    prev: list[float] | None = None
+    for p in points:
+        if isinstance(p, (list, tuple)) and len(p) >= 3:
+            cur = [float(p[0]), float(p[1]), float(p[2])]
+            if prev is not None:
+                dist += math.hypot(cur[0] - prev[0], cur[2] - prev[2])
+            prev = cur
+    return dist
+
+
+def walk_path(
+    points: list[list[float] | tuple[float, ...] | str],
+    *,
+    start: int | str = 0,
+    speed: float = 0.075,
+    facing: float | None = None,
+    look=None,
+    gait: str | None = None,
+    allow_treadmill: bool = False,
+    **extra,
+) -> dict:
+    """Build a continuous `figs[id]` walking spec with automatic heading yaw & arrival idle (`stopF`).
+
+    Prevents trailing walk-in-place and absurdly slow treadmill drifts by validating displacement
+    (`>= 0.25m`) and speed (`>= 0.025`) unless `allow_treadmill=True`, and writing `walk.stopF`
+    plus `walk.autoIdle = True` so runtime settles legs cleanly to idle upon arrival.
+    """
+    via = [p if isinstance(p, str) else [round(float(p[0]), 3), round(float(p[1]), 3), round(float(p[2]), 3)] for p in points]
+    num_pts = [p for p in via if isinstance(p, list) and len(p) >= 3]
+    total_dist = _walk_total_dist(via)
+    spd = float(speed)
+    if not allow_treadmill:
+        if spd < 0.025:
+            raise ValueError(
+                f"walk_path: speed={spd} is below 0.025 (causes slow walk-in-place treadmill). "
+                "Use speed >= 0.045 (typical walk: 0.075, run: 0.135) or pass allow_treadmill=True."
+            )
+        if len(num_pts) >= 2 and total_dist < 0.25:
+            # Auto-settle to stationary idle (NO `walk` key -> zero walk-in-place, safe for beatkit same-spot calls!)
+            stay_pt = num_pts[-1]
+            print(
+                f"[safecraft WARN] walk_path: displacement {total_dist:.2f}m < 0.25m — "
+                "emitting stationary idle pose (no walk gait) to prevent walk-in-place."
+            )
+            idle_out: dict = {"at": stay_pt}
+            if facing is not None:
+                idle_out["facing"] = float(facing)
+            elif len(num_pts) >= 2:
+                idle_out["facing"] = _yaw_to(num_pts[0], num_pts[-1])
+            if look is not None:
+                idle_out["look"] = look
+            idle_out.update(extra)
+            return idle_out
+    if facing is None and len(via) >= 2 and isinstance(via[-1], list) and isinstance(via[-2], list):
+        facing = _yaw_to(via[-2], via[-1])
+    if look is not None and facing is not None and isinstance(look, (list, tuple)) and len(look) >= 3 and via and isinstance(via[0], list):
+        if math.hypot(float(look[0]) - float(via[0][0]), float(look[2]) - float(via[0][2])) >= 0.8:
+            want_yaw = _yaw_to(via[0], list(look))
+            if abs(((want_yaw - float(facing) + 180.0) % 360.0) - 180.0) > 125.0:
+                look = None
+    walk_obj: dict = {"via": via, "start": start, "speed": round(spd, 4), "autoIdle": True}
+    if isinstance(start, (int, float)) and not isinstance(start, bool) and total_dist > 0 and spd > 0:
+        walk_obj["stopF"] = int(start) + max(1, math.ceil(total_dist / spd))
+    out: dict = {"walk": walk_obj}
+    if facing is not None:
+        out["facing"] = float(facing)
+    if look is not None:
+        out["look"] = look
+    if gait:
+        out["gait"] = gait
+    if allow_treadmill:
+        out["allow_treadmill"] = True
+    out.update(extra)
+    return out
+
+
+def run_path(
+    points: list[list[float] | tuple[float, ...] | str],
+    *,
+    start: int | str = 0,
+    speed: float = 0.135,
+    facing: float | None = None,
+    look=None,
+    allow_treadmill: bool = False,
+    **extra,
+) -> dict:
+    """Build a sprinting (`gait='run'`) `figs[id]` path with automatic heading yaw & arrival idle (`stopF`)."""
+    return walk_path(points, start=start, speed=speed, facing=facing, look=look, gait="run", allow_treadmill=allow_treadmill, **extra)
+
+
+def _measure_5x7(text: str) -> tuple[int, int]:
+    """Exact 5x7 font pixel units matching `src/minecraft/fxCommon.ts::layoutText`."""
+    lines = [l.strip().split() for l in str(text).upper().split("\n")]
+    if not lines:
+        return 1, 7
+    line_ws = [sum(len(w) * 6 - 1 for w in ws) + max(0, len(ws) - 1) * 3 for ws in lines]
+    w_units = max(1, *line_ws)
+    h_units = len(lines) * 7 + max(0, len(lines) - 1) * 3
+    return w_units, h_units
+
+
+def _wrap_for_lines(words: list[str], target_chars: int) -> list[str]:
+    lines: list[str] = []
+    cur = ""
+    for w in words:
+        if not cur:
+            cur = w
+        elif len(cur) + 1 + len(w) <= target_chars:
+            cur = f"{cur} {w}"
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines or [""]
+
+
+def fit_block_text(
+    text: str,
+    at: tuple[float, float, float] | list[float],
+    *,
+    face: str = "+z",
+    panel_w: float = 2.6,
+    panel_h: float = 1.4,
+    color: str = "#f8fafc",
+    mode: str = "painted",
+    glow: str | None = None,
+    max_h: float = 0.28,
+    min_h: float = 0.08,
+    pad_w: float = 0.84,
+    pad_h: float = 0.76,
+    appear: int | None = None,
+) -> dict:
+    """Auto-wrap and size a `raw.texts` BlockText spec so it NEVER clips its backing TV/sign panel.
+
+    Uses the exact 5x7 pixel font geometry from `src/minecraft/fxCommon.ts::layoutText`.
+    """
+    usable_w = max(0.3, float(panel_w) * float(pad_w))
+    usable_h = max(0.2, float(panel_h) * float(pad_h))
+    cleaned = re.sub(r"[^\x20-\x7e\n]", "", str(text)).upper().strip() or " "
+    candidates: list[str] = [cleaned]
+    flat_words = [w for w in re.split(r"\s+", cleaned.replace("\n", " ")) if w]
+    if flat_words:
+        total_chars = sum(len(w) for w in flat_words) + max(0, len(flat_words) - 1)
+        for n_lines in range(1, min(6, len(flat_words)) + 1):
+            t_chars = max(1, math.ceil(total_chars / n_lines))
+            for slack in (0, 2, 4):
+                wrapped = "\n".join(_wrap_for_lines(flat_words, t_chars + slack))
+                if wrapped not in candidates:
+                    candidates.append(wrapped)
+
+    best_text = cleaned
+    best_h = 0.0
+    for cand in candidates:
+        wu, hu = _measure_5x7(cand)
+        fit_h = min(float(max_h), (usable_w / wu) * 7.0, (usable_h / hu) * 7.0)
+        if fit_h > best_h:
+            best_h = fit_h
+            best_text = cand
+
+    # Guarantee even a single unbroken mega-word never overflows panel width/height.
+    wu, hu = _measure_5x7(best_text)
+    if best_h < float(min_h) and any(len(w) > 10 for w in flat_words):
+        chunk = max(6, int(math.floor((usable_w / (float(min_h) / 7.0) + 1) / 6.0)))
+        sliced_lines: list[str] = []
+        for w in flat_words:
+            for i in range(0, len(w), chunk):
+                sliced_lines.append(w[i : i + chunk])
+        cand = "\n".join(sliced_lines)
+        c_wu, c_hu = _measure_5x7(cand)
+        c_h = min(float(max_h), (usable_w / c_wu) * 7.0, (usable_h / c_hu) * 7.0)
+        if c_h >= best_h:
+            best_text, best_h, wu, hu = cand, c_h, c_wu, c_hu
+
+    final_h = round(max(0.03, min(float(max_h), (usable_w / wu) * 7.0, (usable_h / hu) * 7.0)), 3)
+    out: dict = {
+        "at": [round(float(v), 3) for v in at],
+        "face": str(face),
+        "text": best_text,
+        "height": final_h,
+        "mode": str(mode),
+        "color": str(color),
+        "maxWidth": round(float(panel_w), 3),
+        "maxHeight": round(float(panel_h), 3),
+        "pad": round(min(float(pad_w), float(pad_h)), 2),
+    }
+    if glow:
+        out["glow"] = str(glow)
+    if appear is not None:
+        out["appear"] = int(appear)
+    return out
+
+
+def sit_on_seat(
+    actor: str,
+    seat_at: tuple[float, float, float] | list[float],
+    *,
+    seat_y: float = 0.61,
+    floor_y: float = 0.0,
+    facing: float = 0.0,
+    look=None,
+    f: int = 0,
+    length: int = 9999,
+    table_at: tuple[float, float, float] | list[float] | None = None,
+    table_half_d: float = 0.46,
+    min_table_clear: float = 0.80,
+    seat_forward_off: float = 0.14,
+    expr: str | None = None,
+) -> dict:
+    """Seat an actor flush on a chair/bench/slab surface with exact `acts.ts` grounding math.
+
+    In `src/minecraft/mobs/acts.ts:349`, `sitPose` lowers the hip pivot by 0.625m so the thigh
+    underside sits at `root_y + 0.0`. Therefore `root_y = max(floor_y, seat_y)` seats the actor
+    cleanly ON the seat without submerging inside chairs or floors. When `table_at` is provided,
+    the actor is automatically pushed back to maintain >= `min_table_clear` clearance.
+    """
+    sy = round(max(float(floor_y), float(seat_y)), 3)
+    fc = float(facing)
+    rad = math.radians(fc)
+    fwd_x, fwd_z = -math.sin(rad), math.cos(rad)
+    px = float(seat_at[0]) + fwd_x * float(seat_forward_off)
+    pz = float(seat_at[2]) + fwd_z * float(seat_forward_off)
+    clearance: float | None = None
+    if table_at is not None:
+        tx, tz = float(table_at[0]), float(table_at[2])
+        dx, dz = px - tx, pz - tz
+        dist = math.hypot(dx, dz)
+        req = max(float(min_table_clear), float(table_half_d) + 0.34)
+        if dist < req:
+            if dist < 1e-4:
+                ax, az = -fwd_x, -fwd_z
+            else:
+                ax, az = dx / dist, dz / dist
+            push = req - dist
+            px += ax * push
+            pz += az * push
+            dist = req
+        clearance = round(dist, 3)
+    fig: dict = {"at": [round(px, 3), sy, round(pz, 3)], "facing": round(fc, 1)}
+    if look is not None:
+        fig["look"] = look
+    act_list: list[dict] = [{"kind": "sit", "f": int(f), "len": int(length)}]
+    if expr:
+        act_list.append({"kind": "expr", "f": int(f), "expr": str(expr)})
+    return {
+        "fig": fig,
+        "acts": {str(actor): act_list},
+        "y": sy,
+        "seat_y": round(float(seat_y), 3),
+        "floor_y": round(float(floor_y), 3),
+        "table_clearance_m": clearance,
+        "tags": [f"grounded_seat:{actor}"],
+    }
+
+
+def kneel_grounded(
+    actor: str,
+    at: tuple[float, float, float] | list[float],
+    *,
+    floor_y: float = 0.0,
+    facing: float = 0.0,
+    look=None,
+    f: int = 0,
+    length: int = 48,
+    expr: str | None = None,
+    wipe_tears: bool = False,
+) -> dict:
+    """Kneel an actor flush on `floor_y` using exact `acts.ts` knee/foot grounding math.
+
+    In `src/minecraft/mobs/acts.ts:1043`, `kneel` drops hips by ~0.348m so the left knee and
+    right foot rest at `root_y + 0.0`. Submerged `at[1] < floor_y` is clamped up to `floor_y`.
+    """
+    gy = round(max(float(floor_y), float(at[1])), 3)
+    fig: dict = {"at": [round(float(at[0]), 3), gy, round(float(at[2]), 3)], "facing": round(float(facing), 1)}
+    if look is not None:
+        fig["look"] = look
+    act_list: list[dict] = [{"kind": "kneel", "f": int(f), "len": int(length)}]
+    if wipe_tears:
+        act_list.append({"kind": "wipeBrow", "f": int(f) + 6, "len": max(14, min(28, int(length) - 6))})
+        expr = expr or "cry"
+    if expr:
+        act_list.append({"kind": "expr", "f": int(f), "expr": str(expr)})
+    return {
+        "fig": fig,
+        "acts": {str(actor): act_list},
+        "y": gy,
+        "floor_y": round(float(floor_y), 3),
+        "tags": [f"grounded_kneel:{actor}"],
+    }
+
+
+def living_room_with_tv(
+    *,
+    stage: "Stage | None" = None,
+    cx: int = 0,
+    z0: int = -5,
+    w: int = 12,
+    d: int = 8,
+    h: int = 5,
+    headline: str = "BREAKING NEWS\nWORLD IMPACT",
+    wall_block: str = "oak_planks",
+    floor_block: str = "oak_planks",
+    trim_block: str = "spruce_planks",
+    rug_block: str = "red_wool",
+    rug_accent: str = "white_wool",
+    sky: str = "day",
+    tv_w: float = 3.2,
+    tv_h: float = 1.85,
+    stand_h: float = 0.78,
+    with_sofa: bool = True,
+    with_window: bool = True,
+    text_color: str = "#f8fafc",
+) -> dict:
+    """Complete indoor living room prefab: wood floor, rug inlay, walls, warm lighting, voxel TV stand,
+    voxel TV bezel/screen, auto-wrapped non-clipping `BlockText` news headline, and sofa seats.
+
+    Never places bare floating news text on grass or brick walls.
+    """
+    st = stage if stage is not None else Stage(sky=sky, fog_near=18, fog_far=52)
+    x0 = int(cx) - int(w) // 2
+    x1 = x0 + int(w) - 1
+    z1 = int(z0) + int(d) - 1
+    if stage is None:
+        st.add_interior_subfloor(x0 - 6, z0 - 6, x1 + 6, z1 + 10)
+    # Warm wood floor + perimeter trim + recessed rug inlay flush at y=-1 (zero walk collision!)
+    st.fill(x0, -1, z0, x1, -1, z1 + 3, floor_block)
+    st.fill(x0, -1, z0, x0, -1, z1 + 3, trim_block)
+    st.fill(x1, -1, z0, x1, -1, z1 + 3, trim_block)
+    st.fill(x0 + 2, -1, z0 + 2, x1 - 2, -1, z0 + 5, rug_block)
+    if x1 - x0 >= 6:
+        st.fill(x0 + 3, -1, z0 + 3, x1 - 3, -1, z0 + 4, rug_accent)
+    # Back, left, right walls with corner posts (open +Z camera corridor!)
+    st.fill(x0, 0, z0, x1, h - 1, z0, wall_block)
+    st.fill(x0, 0, z0, x0, h - 1, z1 - 1, wall_block)
+    st.fill(x1, 0, z0, x1, h - 1, z1 - 1, wall_block)
+    for px in (x0, x1):
+        for pz in (z0, z1 - 1):
+            st.fill(px, 0, pz, px, h, pz, "dark_oak_log")
+    # Partial ceiling over back 5 rows so cameras never clip ceiling blocks
+    st.fill(x0, h, z0, x1, h, z0 + 4, trim_block)
+    st.set(x0 + 2, h - 1, z0 + 2, "lantern_hang")
+    st.set(x1 - 2, h - 1, z0 + 2, "lantern_hang")
+    # Warm side table lamp (away from camera path) + bookshelves + optional window
+    st.set(x0 + 1, 0, z0 + 1, "bookshelf")
+    st.set(x0 + 1, 1, z0 + 1, "potted_poppy")
+    st.set(x1 - 1, 0, z0 + 1, "oak_planks")
+    st.set(x1 - 1, 1, z0 + 1, "lantern")
+    if with_window:
+        st.fill(x0, 1, z0 + 3, x0, 2, z0 + 4, "glass")
+    # East-wall doorway alcove for enter_from_offscreen
+    st.fill(x1, 0, z0 + 4, x1, 1, z0 + 4, "air")
+
+    # Textured voxel TV stand/cabinet grounded at y=0.0
+    tv_cx = float(cx) + 0.5
+    tv_z = float(z0) + 1.15
+    stand_w = round(max(2.6, float(tv_w) + 0.45), 3)
+    stand_d = 0.78
+    sh = round(float(stand_h), 3)
+    stand_boxes = [
+        {"size": [stand_w, 0.10, stand_d], "off": [0.0, sh - 0.10, 0.0], "tex": "block/oak_planks", "uv": [3, 1]},
+        {"size": [round(stand_w - 0.24, 3), round(sh - 0.24, 3), round(stand_d - 0.12, 3)], "off": [0.0, 0.14, 0.0], "tex": "block/spruce_planks", "uv": [3, 1]},
+        {"size": [0.14, 0.14, 0.14], "off": [round(-stand_w * 0.42, 3), 0.0, 0.24], "tex": "block/dark_oak_planks"},
+        {"size": [0.14, 0.14, 0.14], "off": [round(stand_w * 0.42, 3), 0.0, 0.24], "tex": "block/dark_oak_planks"},
+        {"size": [0.14, 0.14, 0.14], "off": [round(-stand_w * 0.42, 3), 0.0, -0.24], "tex": "block/dark_oak_planks"},
+        {"size": [0.14, 0.14, 0.14], "off": [round(stand_w * 0.42, 3), 0.0, -0.24], "tex": "block/dark_oak_planks"},
+    ]
+    tv_stand_bp = make_block_prop(
+        stand_boxes,
+        keys=[{"f": 0, "at": [round(tv_cx, 3), 0.0, round(tv_z, 3)], "facing": 0.0}],
+        shadow=True,
+        tags=["tv_stand", "table", "furniture", "custom_prop"],
+        yaw_mode="mc",
+    )
+
+    # Textured voxel TV bezel + glowing recessed screen seated flush on TV stand
+    tw = round(max(2.0, float(tv_w)), 3)
+    th = round(max(1.2, float(tv_h)), 3)
+    border = 0.14
+    inner_w = round(tw - border * 2.0, 3)
+    inner_h = round(th - border * 2.0, 3)
+    tv_base_y = round(sh + 0.08, 3)
+    tv_boxes = [
+        # TV base foot & neck
+        {"size": [0.95, 0.06, 0.34], "off": [0.0, -0.08, 0.0], "tex": "block/gray_concrete"},
+        {"size": [0.24, 0.12, 0.16], "off": [0.0, -0.02, -0.04], "tex": "block/gray_concrete"},
+        # Rear obsidian housing + cyan glowing screen face
+        {"size": [tw, th, 0.14], "off": [0.0, 0.0, -0.04], "tex": "block/obsidian", "uv": [3, 2]},
+        {"size": [inner_w, inner_h, 0.05], "off": [0.0, border, 0.05], "tex": "block/cyan_concrete", "uv": [2, 1]},
+        # Four black_concrete bezel rails framing screen
+        {"size": [tw, border, 0.09], "off": [0.0, th - border, 0.07], "tex": "block/black_concrete"},
+        {"size": [tw, border, 0.09], "off": [0.0, 0.0, 0.07], "tex": "block/black_concrete"},
+        {"size": [border, inner_h, 0.09], "off": [round(-(tw * 0.5 - border * 0.5), 3), border, 0.07], "tex": "block/black_concrete"},
+        {"size": [border, inner_h, 0.09], "off": [round(tw * 0.5 - border * 0.5, 3), border, 0.07], "tex": "block/black_concrete"},
+    ]
+    tv_bp = make_block_prop(
+        tv_boxes,
+        keys=[{"f": 0, "at": [round(tv_cx, 3), tv_base_y, round(tv_z, 3)], "facing": 0.0}],
+        shadow=True,
+        tags=["tv", "tv_screen", "custom_prop"],
+        yaw_mode="mc",
+    )
+
+    screen_center = [round(tv_cx, 3), round(tv_base_y + border + inner_h * 0.5, 3), round(tv_z + 0.10, 3)]
+    tv_text = fit_block_text(
+        headline,
+        screen_center,
+        face="+z",
+        panel_w=inner_w,
+        panel_h=inner_h,
+        color=text_color,
+        mode="painted",
+        glow="#bae6fd",
+    )
+
+    block_props: list[dict] = [tv_stand_bp, tv_bp]
+    seat_y = 0.52
+    spots: dict[str, list[float]] = {
+        "room_center": [round(tv_cx, 3), 0.0, round(tv_z + 3.2, 3)],
+        "stand_left": [round(tv_cx - 2.1, 3), 0.0, round(tv_z + 2.3, 3)],
+        "stand_right": [round(tv_cx + 2.1, 3), 0.0, round(tv_z + 2.3, 3)],
+        "tv_stand_at": [round(tv_cx, 3), 0.0, round(tv_z, 3)],
+        "tv_at": screen_center,
+        "tv_face": [round(tv_cx, 3), round(screen_center[1], 3), round(tv_z + 0.14, 3)],
+        "door_entry": [round(float(x1) - 0.5, 3), 0.0, round(float(z0) + 4.5, 3)],
+        "door_outside": [round(float(x1) + 1.8, 3), 0.0, round(float(z0) + 4.5, 3)],
+        "window": [round(float(x0) + 0.5, 3), 1.4, round(float(z0) + 4.0, 3)],
+    }
+
+    if with_sofa:
+        # 3/4 side armchairs/sofa facing the TV so +Z cameras see BOTH seated faces AND the TV screen!
+        for side_key, sx, s_fc in (("sofa_left", tv_cx - 2.8, -125.0), ("sofa_right", tv_cx + 2.8, 125.0)):
+            sz_pos = round(tv_z + 2.55, 3)
+            sofa_boxes = [
+                {"size": [1.10, 0.36, 0.72], "off": [0.0, 0.16, 0.0], "tex": "block/white_wool", "color": "#b91c1c", "uv": [2, 1]},
+                {"size": [1.10, 0.16, 0.72], "off": [0.0, 0.0, 0.0], "tex": "block/dark_oak_planks", "uv": [2, 1]},
+                {"size": [1.10, 0.62, 0.16], "off": [0.0, 0.36, -0.32], "tex": "block/white_wool", "color": "#991b1b"},
+                {"size": [0.16, 0.44, 0.72], "off": [-0.52, 0.16, 0.0], "tex": "block/dark_oak_planks"},
+                {"size": [0.16, 0.44, 0.72], "off": [0.52, 0.16, 0.0], "tex": "block/dark_oak_planks"},
+            ]
+            block_props.append(
+                make_block_prop(
+                    sofa_boxes,
+                    keys=[{"f": 0, "at": [round(sx, 3), 0.0, sz_pos], "facing": s_fc}],
+                    shadow=True,
+                    tags=["sofa", "couch", "chair", "furniture", "custom_prop"],
+                    yaw_mode="mc",
+                )
+            )
+            spots[side_key] = [round(sx, 3), seat_y, sz_pos]
+
+    return {
+        "stage": st,
+        "spots": spots,
+        "blockProps": block_props,
+        "texts": [tv_text],
+        "tags": ["room_interior", "tv_scene"],
+        "tv_at": screen_center,
+        "tv_face": "+z",
+        "tv_screen_size": [inner_w, inner_h],
+        "seat_y": seat_y,
+        "floor_y": 0.0,
+        "room_bounds": [x0, x1, int(z0), z1],
+    }
+
+
+def look_and_reveal_shot(
+    actor: str,
+    actor_at: tuple[float, float, float] | list[float],
+    target_at: tuple[float, float, float] | list[float],
+    *,
+    cut_f: int = 28,
+    mode: str = "tilt_up",
+    target_prop: str | None = None,
+    target_h: float = 2.0,
+    target_span: float | None = None,
+    sky_reveal: bool | None = None,
+    actor_look_act: str | None = None,
+    beat1_az: float = -26.0,
+    beat1_el: float = 4.0,
+    beat2_az: float = 0.0,
+    beat2_fov: float = 48.0,
+    expr: str = "shock",
+    extra_figs: dict | None = None,
+    dur: int = 72,
+) -> dict:
+    """2-beat gaze-driven shot helper: Beat 1 actor looks toward target; Beat 2 camera reveals target.
+
+    Modes:
+      - `'tilt_up'`: smooth upward/target tilt from Beat 1 into target framing
+      - `'pov'`: hard cut from actor gaze direction straight onto `target_at`
+      - `'reverse'`: reverse-angle framing revealing `target_at`
+      - `'cut_to_target'`: crisp direct cut to `target_at`
+    """
+    valid_modes = ("tilt_up", "pov", "reverse", "cut_to_target")
+    if mode not in valid_modes:
+        raise ValueError(f"look_and_reveal_shot: invalid mode '{mode}'. Use one of {valid_modes}.")
+    aa = [round(float(v), 3) for v in actor_at]
+    ta = [round(float(v), 3) for v in target_at]
+    fc = _yaw_to(aa, ta)
+    dx, dy, dz = ta[0] - aa[0], ta[1] - (aa[1] + 1.5), ta[2] - aa[2]
+    horiz = max(0.5, math.hypot(dx, dz))
+    elev_to = round(max(-25.0, min(68.0, math.degrees(math.atan2(dy, horiz)))), 1)
+    is_sky = bool(sky_reveal) if sky_reveal is not None else (ta[1] > aa[1] + 1.8)
+    look_act = actor_look_act or ("lookUp" if is_sky else "doubleTake")
+    if look_act not in CANONICAL_ACTS:
+        raise ValueError(f"look_and_reveal_shot: unknown actor_look_act '{look_act}'.")
+
+    b1_az = max(-80.0, min(80.0, float(beat1_az)))
+    span = round(float(target_span), 2) if target_span is not None else round(max(2.0, float(target_h) * 1.15), 2)
+    tgt_subj = {"at": ta, "h": round(float(target_h), 2), "span": span}
+    cf = max(12, int(cut_f))
+    if mode == "tilt_up":
+        b2 = sub_shot(
+            "tilt_up",
+            tgt_subj,
+            cf,
+            "end",
+            azimuth=float(beat2_az),
+            azimuth_to=float(beat2_az) + 4.0,
+            elevation=float(beat1_el),
+            elevation_to=elev_to,
+            fov=float(beat2_fov),
+            fov_to=max(36.0, float(beat2_fov) - 5.0),
+            cut=False,
+            move="orbit",
+            ease="cubicOut",
+        )
+    else:
+        az2 = float(beat2_az) if (mode != "reverse" or float(beat2_az) != 0.0) else 18.0
+        b2 = sub_shot(
+            "prop_closeup" if target_prop else "wide",
+            tgt_subj,
+            cf,
+            "end",
+            azimuth=az2,
+            elevation=elev_to,
+            fov=float(beat2_fov),
+            cut=True,
+            ease="cubicOut",
+        )
+    b1 = sub_shot(
+        "three_quarter",
+        str(actor),
+        0,
+        cf,
+        azimuth=b1_az,
+        azimuth_to=round(b1_az * 0.65, 1),
+        elevation=float(beat1_el),
+        fov=44.0,
+        fov_to=40.0,
+        cut=False,
+    )
+    figs: dict[str, dict] = {str(actor): {"at": aa, "facing": fc, "look": ta}}
+    if extra_figs:
+        figs.update(extra_figs)
+    acts: dict[str, list[dict]] = {
+        str(actor): [
+            {"kind": look_act, "f": 0, "len": max(cf + 8, 28)},
+            {"kind": "expr", "f": 2, "expr": str(expr)},
+        ]
+    }
+    tags: list[str] = ["gaze_reveal"]
+    if target_prop:
+        tp_slug = re.sub(r"[^a-z0-9_-]+", "_", str(target_prop).strip().lower()).strip("_")
+        tags.append(f"looking_at_prop:{tp_slug}")
+        tags.append(f"target_prop:{tp_slug}")
+    if is_sky:
+        tags.append("sky_reveal")
+    if mode == "pov":
+        tags.append("pov_reveal")
+    return {
+        "sub_shots": [b1, b2],
+        "cam_shots": [b1, b2],
+        "figs": figs,
+        "acts": acts,
+        "raw": {"dur": int(dur), "tags": list(tags)},
+        "tags": tags,
+        "target_at": ta,
+        "looking_at": target_prop or ta,
+    }
+
+
+def enter_from_offscreen(
+    actor: str,
+    from_pt: tuple[float, float, float] | list[float],
+    to_pt: tuple[float, float, float] | list[float],
+    *,
+    enter_f: int = 8,
+    speed: float = 0.095,
+    via: list[list[float] | tuple[float, ...]] | None = None,
+    arrive_facing: float | None = None,
+    look_at=None,
+    gait: str | None = None,
+    then_act: str | dict | None = None,
+    seat_y: float | None = None,
+    floor_y: float = 0.0,
+    table_at: tuple[float, float, float] | list[float] | None = None,
+    door_at: tuple[int, int, int] | list[int] | list[float] | None = None,
+    door_hinge: str = "-x",
+    door_opens: str = "+z",
+    expr: str | None = None,
+    end_f: int = 90,
+) -> dict:
+    """Enter an actor cleanly from offscreen/door/stairs (absent before `enter_f`, idle on arrival).
+
+    Emits `keys` (never `walk` + `keys` together, since `autokey.py` ignores `keys` if `walk` exists):
+      - hidden=True from frame 0 through `enter_f - 1` (zero mid-frame spawn pops!)
+      - smooth walk/run gait ONLY during `[enter_f, arrive_f)`
+      - zero `gait` key from `arrive_f` onward (zero trailing walk-in-place!)
+      - optional `then_act`: `'sit'`, `'kneel'`, any canonical act string, or an act dict
+    """
+    pts = [[round(float(v), 3) for v in from_pt]]
+    for wp in (via or []):
+        pts.append([round(float(v), 3) for v in wp])
+    pts.append([round(float(v), 3) for v in to_pt])
+    total_dist = _walk_total_dist(pts)
+    spd = float(speed)
+    if total_dist < 0.25:
+        raise ValueError(f"enter_from_offscreen: path distance {total_dist:.2f}m < 0.25m (no real entrance).")
+    if spd < 0.025:
+        raise ValueError(f"enter_from_offscreen: speed={spd} < 0.025 (causes slow walk-in-place).")
+    ef = max(0, int(enter_f))
+    eff_gait = str(gait or ("run" if spd >= 0.12 else "walk"))
+    p0 = pts[0]
+    p_end = list(pts[-1])
+    start_yaw = _yaw_to(pts[0], pts[1])
+    end_yaw = float(arrive_facing) if arrive_facing is not None else _yaw_to(pts[-2], pts[-1])
+    keys: list[dict] = []
+    if ef > 0:
+        keys.append({"f": 0, "at": p0, "facing": start_yaw, "hidden": True})
+        if ef >= 2:
+            keys.append({"f": ef - 1, "at": p0, "facing": start_yaw, "hidden": True})
+    acc_f = ef
+    keys.append({"f": acc_f, "at": p0, "facing": start_yaw, "hidden": False, "gait": eff_gait})
+    for i in range(1, len(pts)):
+        seg_d = math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2])
+        seg_len = max(1, math.ceil(seg_d / spd))
+        acc_f += seg_len
+        seg_yaw = _yaw_to(pts[i - 1], pts[i])
+        if i < len(pts) - 1:
+            keys.append({"f": acc_f, "at": pts[i], "facing": seg_yaw, "hidden": False, "gait": eff_gait})
+    arrive_f = acc_f
+    tags: list[str] = [f"offscreen_entry:{actor}"]
+    act_list: list[dict] = []
+    if then_act == "sit":
+        grounded = sit_on_seat(
+            actor,
+            p_end,
+            seat_y=float(seat_y if seat_y is not None else 0.52),
+            floor_y=float(floor_y),
+            facing=end_yaw,
+            look=look_at,
+            f=arrive_f + 2,
+            length=max(24, int(end_f) - arrive_f),
+            table_at=table_at,
+            expr=expr,
+        )
+        p_end = grounded["fig"]["at"]
+        act_list.extend(grounded["acts"][str(actor)])
+        tags.extend(grounded["tags"])
+    elif then_act == "kneel":
+        grounded = kneel_grounded(
+            actor,
+            p_end,
+            floor_y=float(floor_y),
+            facing=end_yaw,
+            look=look_at,
+            f=arrive_f + 2,
+            length=max(24, int(end_f) - arrive_f),
+            expr=expr,
+        )
+        p_end = grounded["fig"]["at"]
+        act_list.extend(grounded["acts"][str(actor)])
+        tags.extend(grounded["tags"])
+    elif isinstance(then_act, dict):
+        ad = dict(then_act)
+        ad.setdefault("f", arrive_f + 2)
+        act_list.append(ad)
+    elif isinstance(then_act, str) and then_act:
+        act_list.append({"kind": ACT_ALIASES.get(then_act, then_act), "f": arrive_f + 2, "len": max(18, int(end_f) - arrive_f)})
+    if expr and not any(a.get("kind") == "expr" for a in act_list):
+        act_list.append({"kind": "expr", "f": arrive_f, "expr": str(expr)})
+
+    # Arrival key keeps `gait` so autokey `_strip_stationary_gait` won't strip `run` when 0.12 <= speed < 0.17;
+    # tail key omits `gait` so limbs settle cleanly to idle upon arrival!
+    if then_act == "sit" and p_end[1] > pts[-1][1] + 0.05:
+        walk_end_pt = [p_end[0], pts[-1][1], p_end[2]]
+        keys.append({"f": arrive_f, "at": walk_end_pt, "facing": round(end_yaw, 1), "hidden": False, "gait": eff_gait})
+        keys.append({"f": arrive_f + 2, "at": p_end, "facing": round(end_yaw, 1), "hidden": False})
+    else:
+        keys.append({"f": arrive_f, "at": p_end, "facing": round(end_yaw, 1), "hidden": False, "gait": eff_gait})
+    tail_f = max(int(end_f), arrive_f + 4)
+    keys.append({"f": tail_f, "at": p_end, "facing": round(end_yaw, 1), "hidden": False})
+
+    fig: dict = {"at": p0, "facing": start_yaw, "keys": keys}
+    if look_at is not None:
+        fig["look"] = look_at
+    raw_out: dict = {"tags": list(tags)}
+    if door_at is not None:
+        dc_pt = [int(math.floor(float(door_at[0]))), int(math.floor(float(door_at[1]))), int(math.floor(float(door_at[2])))]
+        raw_out["doors"] = [{
+            "at": dc_pt,
+            "hinge": str(door_hinge),
+            "opens": str(door_opens),
+            "open": [[0, 0], [max(1, ef - 2), 0], [ef + 2, 1.0], [tail_f, 1.0]],
+        }]
+    return {
+        "fig": fig,
+        "acts": {str(actor): act_list},
+        "raw": raw_out,
+        "arrive_f": arrive_f,
+        "tags": tags,
+    }
+
+
+def phone_call_chat(
+    actor: str,
+    actor_at: tuple[float, float, float] | list[float],
+    text: str,
+    *,
+    sender: str = "Mom",
+    facing: float = 0.0,
+    f: int = 0,
+    to_f: int = 75,
+    msg_f: int = 6,
+    type_len: int | None = 18,
+    sender_color: str = "#ffd84d",
+    text_color: str = "#ffffff",
+    bottom_pct: float = 24.0,
+    hand: str = "r",
+    speak: bool = True,
+    expr: str = "worried",
+    scale: float = 1.0,
+) -> dict:
+    """Attach a custom voxel smartphone via `blockProps[].attach`, aim actor head/eyes AT the phone
+    (NOT the camera!), and emit an in-game Minecraft `chatHud` message UI."""
+    s = float(scale)
+    fc = float(facing)
+    rad = math.radians(fc)
+    fwd_x, fwd_z = -math.sin(rad), math.cos(rad)
+    right_x, right_z = -math.cos(rad), -math.sin(rad)
+    side_sign = 1.0 if str(hand).lower().startswith("r") else -1.0
+    # World-space offset from actor feet matching Itw04Fx.tsx:317 (`attPos + off`)
+    off_x = round(fwd_x * 0.44 + right_x * 0.18 * side_sign, 3)
+    off_y = round(1.16, 3)
+    off_z = round(fwd_z * 0.44 + right_z * 0.18 * side_sign, 3)
+    phone_at = [round(float(actor_at[0]) + off_x, 3), round(float(actor_at[1]) + off_y, 3), round(float(actor_at[2]) + off_z, 3)]
+    boxes = [
+        {"size": [round(0.18 * s, 3), round(0.32 * s, 3), round(0.04 * s, 3)], "off": [0.0, 0.0, 0.0], "tex": "block/black_concrete"},
+        {"size": [round(0.14 * s, 3), round(0.26 * s, 3), round(0.02 * s, 3)], "off": [0.0, round(0.03 * s, 3), round(0.02 * s, 3)], "tex": "block/light_blue_concrete"},
+        {"size": [round(0.06 * s, 3), round(0.02 * s, 3), round(0.02 * s, 3)], "off": [0.0, round(0.29 * s, 3), round(0.02 * s, 3)], "tex": "block/gray_concrete"},
+    ]
+    phone_bp: dict = {
+        "path": [{"f": int(f), "at": phone_at, "facing": round(fc + 180.0, 1), "rot": [-18, 0, 0]}],
+        "boxes": boxes,
+        "attach": [{"who": str(actor), "f0": int(f), "f1": int(to_f), "off": [round(-0.18 * side_sign, 3), off_y, 0.44], "local": True}],
+        "f0": int(f),
+        "f1": int(to_f),
+        "shadow": False,
+        "yawMode": "mc",
+        "tags": ["phone", "smartphone", "custom_prop"],
+    }
+    line_obj: dict = {"f": int(msg_f), "sender": str(sender), "senderColor": str(sender_color), "text": str(text), "color": str(text_color)}
+    if type_len is not None:
+        line_obj["typeLen"] = int(type_len)
+    chat_hud: dict = {"lines": [line_obj], "from": int(f), "to": int(to_f), "bottomPct": float(bottom_pct)}
+    act_list: list[dict] = [{"kind": "hold", "item": "phone", "side": "r" if side_sign > 0 else "l", "f": int(f), "len": max(12, int(to_f) - int(f))}]
+    if speak:
+        act_list.append({"kind": "talk", "f": max(int(f), int(msg_f)), "len": max(16, int(to_f) - max(int(f), int(msg_f)))})
+    if expr:
+        act_list.append({"kind": "expr", "f": int(f), "expr": str(expr)})
+    tags = ["phone_call", "looking_at_prop:phone", "target_prop:phone"]
+    return {
+        "blockProps": [phone_bp],
+        "chatHud": chat_hud,
+        "acts": {str(actor): act_list},
+        "look": phone_at,
+        "phone_at": phone_at,
+        "tags": tags,
+    }
+
+
+def travel_transition(
+    actor_or_actors: str | list[str] | tuple[str, ...],
+    from_pt: tuple[float, float, float] | list[float],
+    to_pt: tuple[float, float, float] | list[float],
+    *,
+    from_set: str = "",
+    to_set: str = "",
+    mode: str = "walk_bridge",
+    start_f: int = 0,
+    speed: float = 0.11,
+    dur: int = 60,
+    time_jump: str | None = None,
+    whip_dir: str = "h",
+    facing: float | None = None,
+) -> dict:
+    """Point A -> B movement bridge or cut transition between locations (prevents magic teleportation)."""
+    valid_modes = ("walk_bridge", "fade_cut", "whip_cut")
+    if mode not in valid_modes:
+        raise ValueError(f"travel_transition: invalid mode '{mode}'. Use one of {valid_modes}.")
+    actors = [actor_or_actors] if isinstance(actor_or_actors, str) else [str(a) for a in actor_or_actors]
+    if not actors:
+        raise ValueError("travel_transition: pass at least one actor id.")
+    fp = [round(float(v), 3) for v in from_pt]
+    tp = [round(float(v), 3) for v in to_pt]
+    route_tag = f"travel_bridge:{from_set}->{to_set}" if (from_set or to_set) else "travel_bridge"
+    tags: list[str] = ["travel_bridge", route_tag] if route_tag != "travel_bridge" else ["travel_bridge"]
+    if time_jump:
+        tags.append("time_skip")
+        tags.append(f"time_skip:{re.sub(r'[^a-z0-9_-]+', '_', str(time_jump).lower()).strip('_')}")
+    figs: dict[str, dict] = {}
+    acts: dict[str, list[dict]] = {}
+    raw_out: dict = {"dur": int(dur), "tags": tags}
+    if mode == "walk_bridge":
+        dx, dz = tp[0] - fp[0], tp[2] - fp[2]
+        hl = max(1e-4, math.hypot(dx, dz))
+        px_u, pz_u = -dz / hl, dx / hl
+        for idx, aid in enumerate(actors):
+            lat = (idx - (len(actors) - 1) * 0.5) * 0.95
+            p0 = [round(fp[0] + px_u * lat, 3), fp[1], round(fp[2] + pz_u * lat, 3)]
+            p1 = [round(tp[0] + px_u * lat, 3), tp[1], round(tp[2] + pz_u * lat, 3)]
+            figs[aid] = walk_path([p0, p1], start=int(start_f), speed=float(speed), facing=facing)
+            acts[aid] = [{"kind": "expr", "f": int(start_f), "expr": "determined"}]
+        return {"figs": figs, "acts": acts, "raw": raw_out, "cut": False, "tags": tags}
+    if mode == "fade_cut":
+        d_i = max(24, int(dur))
+        raw_out["dur"] = d_i
+        raw_out["fadeBlack"] = [[max(0, d_i - 10), 0.0], [d_i, 1.0]]
+    else:
+        if whip_dir not in ("h", "v"):
+            raise ValueError(f"travel_transition: whip_dir must be 'h' or 'v' (got '{whip_dir}').")
+        raw_out["whip"] = [{"f": max(0, int(dur) - 8), "len": 8, "dir": whip_dir, "amt": 1.0}]
+    end_fc = float(facing) if facing is not None else _yaw_to(fp, tp)
+    for idx, aid in enumerate(actors):
+        lat = (idx - (len(actors) - 1) * 0.5) * 0.95
+        figs[aid] = {"at": [round(tp[0] + lat, 3), tp[1], tp[2]], "facing": end_fc}
+    return {"figs": figs, "acts": acts, "raw": raw_out, "cut": True, "tags": tags}
+
+
+def _resolve_skin_png(skin_ref: str, skin_dir: Path | None = None) -> Path | None:
+    root = Path(__file__).resolve().parents[1]
+    clean = str(skin_ref or "").strip().removeprefix("skins/").removesuffix(".png")
+    if not clean:
+        return None
+    bases = ([Path(skin_dir)] if skin_dir else []) + [
+        root / "assets" / "skins",
+        root / "mc-assets" / "custom" / "skins",
+    ]
+    for base in bases:
+        p = base / f"{clean}.png"
+        if p.is_file():
+            return p
+    return None
+
+
+def _compare_skin_pngs(path_a: Path, path_b: Path) -> tuple[float, float, float, float] | None:
+    """Return `(rgb_mean_diff, alpha_iou, luma_corr, grad_corr)` matching `common_sense.py`."""
+    try:
+        from PIL import Image
+    except Exception:
+        return None
+    a = Image.open(path_a).convert("RGBA")
+    b = Image.open(path_b).convert("RGBA")
+    if a.size != b.size:
+        b = b.resize(a.size)
+    w, h = a.size
+    pa = list(a.getdata())
+    pb = list(b.getdata())
+    rgb_sum = 0.0
+    vis_n = 0
+    inter = 0
+    union = 0
+    la_all: list[float] = []
+    lb_all: list[float] = []
+    la_both: list[float] = []
+    lb_both: list[float] = []
+    for (ra, gaa, ba, aa), (rb, gbb, bb, ab) in zip(pa, pb):
+        la = 0.299 * ra + 0.587 * gaa + 0.114 * ba
+        lb = 0.299 * rb + 0.587 * gbb + 0.114 * bb
+        la_all.append(la)
+        lb_all.append(lb)
+        oa = aa > 128
+        ob = ab > 128
+        if oa or ob:
+            union += 1
+        if oa and ob:
+            inter += 1
+            vis_n += 1
+            rgb_sum += (abs(ra - rb) + abs(gaa - gbb) + abs(ba - bb)) / 3.0
+            la_both.append(la)
+            lb_both.append(lb)
+    if vis_n == 0:
+        return None
+
+    def _pearson(xs: list[float], ys: list[float]) -> float:
+        n = len(xs)
+        if n < 2:
+            return 0.0
+        mx = sum(xs) / n
+        my = sum(ys) / n
+        vx = sum((x - mx) ** 2 for x in xs)
+        vy = sum((y - my) ** 2 for y in ys)
+        if vx <= n or vy <= n:
+            return 0.0
+        return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / math.sqrt(vx * vy)
+
+    ga: list[float] = []
+    gb: list[float] = []
+    for y in range(h):
+        row = y * w
+        for x in range(w - 1):
+            ga.append(abs(la_all[row + x + 1] - la_all[row + x]))
+            gb.append(abs(lb_all[row + x + 1] - lb_all[row + x]))
+    mean_diff = rgb_sum / vis_n
+    alpha_iou = inter / max(1, union)
+    corr = _pearson(la_both, lb_both)
+    gcorr = _pearson(ga, gb)
+    return mean_diff, alpha_iou, corr, gcorr
+
+
+def _is_cloned_skin_metrics(cmp_res: tuple[float, float, float, float], min_pixel_diff: float = 7.5) -> tuple[bool, str]:
+    mdiff, iou, corr, gcorr = cmp_res
+    if mdiff < float(min_pixel_diff):
+        return True, f"diff={mdiff:.1f}<{min_pixel_diff}"
+    if iou >= 0.90 and (corr >= 0.90 or (gcorr >= 0.93 and mdiff < 42.0)):
+        return True, f"alpha_iou={iou:.2f}, luma_corr={corr:.2f}, grad_corr={gcorr:.2f}, diff={mdiff:.1f}"
+    return False, ""
+
+
+def distinct_cast_check(
+    cast: dict,
+    *,
+    skin_dir: Path | None = None,
+    check_pixels: bool = True,
+    raise_on_error: bool = True,
+    min_pixel_diff: float = 7.5,
+) -> list[str]:
+    """Validate that distinct player characters use distinct skins (no baby mini-parent clones or lazy recolors).
+
+    Opt out per character ONLY when intentionally identical via `"allowClone": True`.
+    """
+    issues: list[str] = []
+    players: list[tuple[str, dict, str]] = []
+    for cid, cfg in (cast or {}).items():
+        if not isinstance(cfg, dict) or cfg.get("mob", "player") != "player":
+            continue
+        if cfg.get("allowClone") is True:
+            continue
+        skin = str(cfg.get("skin") or "").strip()
+        if not skin:
+            issues.append(f"Cast '{cid}': player entry is missing 'skin'.")
+            continue
+        players.append((str(cid), cfg, skin))
+
+    import common_sense as _cs
+    for i in range(len(players)):
+        id_a, cfg_a, skin_a = players[i]
+        stem_a = Path(skin_a).stem.lower()
+        is_kid_a = bool(cfg_a.get("baby")) or float(cfg_a.get("scale") or 1.0) < 0.85
+        for j in range(i + 1, len(players)):
+            id_b, cfg_b, skin_b = players[j]
+            stem_b = Path(skin_b).stem.lower()
+            is_kid_b = bool(cfg_b.get("baby")) or float(cfg_b.get("scale") or 1.0) < 0.85
+            if _cs._same_char_alt(id_a, cfg_a, id_b, cfg_b):
+                continue
+            if skin_a == skin_b:
+                if is_kid_a != is_kid_b:
+                    issues.append(
+                        f"MINI_PARENT_CLONE: '{id_a}' and '{id_b}' share identical skin '{skin_a}' with one scaled as baby/child! "
+                        "Use assign_child_skin(...) for a distinct child skin."
+                    )
+                else:
+                    issues.append(
+                        f"DUPLICATE_SKIN: '{id_a}' and '{id_b}' share identical skin '{skin_a}'. "
+                        "Assign distinct skins or set allowClone=True if intentional twins."
+                    )
+                continue
+            if is_kid_a != is_kid_b and (
+                stem_a.startswith(stem_b + "_") or stem_a.startswith(stem_b + "-")
+                or stem_b.startswith(stem_a + "_") or stem_b.startswith(stem_a + "-")
+            ):
+                issues.append(
+                    f"MINI_PARENT_CLONE: child '{id_a if is_kid_a else id_b}' uses derived parent skin "
+                    f"('{skin_a}' vs '{skin_b}'). Use assign_child_skin(...) for a distinct child outfit!"
+                )
+                continue
+            if check_pixels:
+                pa = _resolve_skin_png(skin_a, skin_dir)
+                pb = _resolve_skin_png(skin_b, skin_dir)
+                if pa and pb:
+                    cmp_res = _compare_skin_pngs(pa, pb)
+                    if cmp_res is not None:
+                        is_dup, reason = _is_cloned_skin_metrics(cmp_res, min_pixel_diff=min_pixel_diff)
+                        if is_dup:
+                            label = "DUPLICATE_SKIN_PIXELS" if reason.startswith("diff=") else "LAZY_RECOLOR_CLONE"
+                            issues.append(
+                                f"{label}: '{id_a}' ({skin_a}) and '{id_b}' ({skin_b}) match too closely "
+                                f"({reason}). Pick or generate a distinct skin & outfit!"
+                            )
+    if issues and raise_on_error:
+        raise ValueError("distinct_cast_check failed:\n  - " + "\n  - ".join(issues))
+    return issues
+
+
+def assign_child_skin(
+    child_name: str,
+    parent_skins: list[str] | tuple[str, ...] | set[str] | None = None,
+    *,
+    role: str = "kid",
+    exclude_skins: list[str] | tuple[str, ...] | set[str] | None = None,
+    cast: dict | None = None,
+    seed=None,
+    force_unique: bool = False,
+    skin_dir: Path | None = None,
+) -> dict:
+    """Return a distinct child cast config (never a `baby: True` mini-parent clone or recolored duplicate!)."""
+    blocked: set[str] = {str(s).strip() for s in (parent_skins or ()) if s}
+    blocked.update(str(s).strip() for s in (exclude_skins or ()) if s)
+    if isinstance(cast, dict):
+        for cfg in cast.values():
+            if isinstance(cfg, dict) and cfg.get("skin"):
+                blocked.add(str(cfg["skin"]).strip())
+    blocked_stems = {Path(s).stem.lower() for s in blocked}
+    parent_pngs = [p for p in (_resolve_skin_png(s, skin_dir) for s in blocked) if p is not None]
+
+    if not force_unique:
+        for cand in _DEFAULT_CHILD_SKINS:
+            cstem = Path(cand).stem.lower()
+            if cand in blocked or cstem in blocked_stems:
+                continue
+            if any(cstem.startswith(bs + "_") or cstem.startswith(bs + "-") for bs in blocked_stems):
+                continue
+            cpath = _resolve_skin_png(cand, skin_dir)
+            if cpath and parent_pngs:
+                too_close = False
+                for ppng in parent_pngs:
+                    res = _compare_skin_pngs(cpath, ppng)
+                    if res is not None and _is_cloned_skin_metrics(res, min_pixel_diff=10.0)[0]:
+                        too_close = True
+                        break
+                if too_close:
+                    continue
+            return {
+                "mob": "player",
+                "skin": cand,
+                "h": 1.28,
+                "scale": 0.72,
+                "tag": str(child_name),
+            }
+
+    root = Path(__file__).resolve().parents[1]
+    tpl_dir = root / "templates"
+    if str(tpl_dir) not in sys.path:
+        sys.path.insert(0, str(tpl_dir))
+    from reusable.character_builder import character
+    cfg = character(child_name, role=role, seed=seed)
+    cfg["h"] = 1.28
+    cfg["scale"] = 0.72
+    cfg.pop("baby", None)
+    cfg["tag"] = str(child_name)
+    return cfg
+
+
 SAFE_BLOCKS: dict[str, str] = {
     "air": "air",
     "grass_block": "grass_block",
@@ -668,6 +1757,26 @@ SAFE_BLOCKS: dict[str, str] = {
     "cake": "cake[bites=0]",
     "oak_door_lower": "oak_door[facing=north,half=lower,hinge=left,open=false]",
     "oak_door_upper": "oak_door[facing=north,half=upper,hinge=left,open=false]",
+    "blue_concrete": "blue_concrete",
+    "light_blue_concrete": "light_blue_concrete",
+    "cyan_concrete": "cyan_concrete",
+    "lapis_block": "lapis_block",
+    "green_concrete": "green_concrete",
+    "lime_concrete": "lime_concrete",
+    "green_terracotta": "green_terracotta",
+    "brown_terracotta": "brown_terracotta",
+    "snow_block": "snow_block",
+    "blue_wool": "blue_wool",
+    "green_wool": "green_wool",
+    "gray_concrete": "gray_concrete",
+    "yellow_concrete": "yellow_concrete",
+    "red_concrete": "red_concrete",
+    "gray_terracotta": "gray_terracotta",
+    "light_gray_terracotta": "light_gray_terracotta",
+    "white_terracotta": "white_terracotta",
+    "polished_andesite": "polished_andesite",
+    "sea_lantern": "sea_lantern",
+    "gray_glass": "gray_stained_glass",
 }
 
 BANNED_BLOCKS = {"iron_bars", "oak_fence", "spruce_fence", "birch_fence", "bell", "stone_brick_wall", "cobblestone_wall"}
@@ -687,7 +1796,11 @@ CANONICAL_ACTS = {
     "handsBehindBack", "expr", "crouch", "badge", "trip", "duck",
 }
 
-CANONICAL_EXPRS = {"neutral", "shock", "happy", "happy_tears", "sad", "angry", "worried", "excited"}
+CANONICAL_EXPRS = {
+    "neutral", "happy", "excited", "sad", "cry", "happy_tears",
+    "shock", "worried", "angry", "determined", "scared", "confused",
+    "smirk", "blink", "squint", "sleep",
+}
 
 EXPR_ALIASES: dict[str, str] = {
     "neutral": "neutral",
@@ -885,7 +1998,7 @@ class Stage:
                     else:
                         self.grid[(x, y, z)] = key
 
-    def set_ground(self, x0: int = -48, x1: int = 112, z0: int = -12, z1: int = 24,
+    def set_ground(self, x0: int = -60, x1: int = 112, z0: int = -48, z1: int = 48,
                    top: str = "grass_block", path_z: tuple[int, int] = (4, 7),
                    path_block: str = "stone_bricks") -> "Stage":
         self.fill(x0, -2, z0, x1, -2, z1, "dirt")
@@ -942,9 +2055,10 @@ class Stage:
 
     def add_house(self, x0: int, z0: int = -3, w: int = 6, d: int = 5,
                   wall: str = "bricks", roof: str = "spruce_planks",
-                  door: bool | str = True, lanterns: bool = True) -> dict[str, list]:
-        if z0 + d - 1 > 3:
-            raise ValueError(f"House front z={z0 + d - 1} would invade z>=4 street! Keep z0+d-1 <= 3.")
+                  door: bool | str = True, lanterns: bool = True,
+                  allow_south: bool = False) -> dict[str, list]:
+        if not allow_south and z0 + d - 1 > 3:
+            raise ValueError(f"House front z={z0 + d - 1} would invade z>=4 street! Keep z0+d-1 <= 3 (or pass allow_south=True for far south-side houses).")
         self.fill(x0, -1, z0, x0 + w - 1, -1, z0 + d - 1, "stone_bricks")
         for y in range(0, 4):
             blk = wall if y > 0 else "stone_bricks"
@@ -1400,7 +2514,42 @@ class Stage:
             raise ValueError(f"VoxelSet id '{set_id}' must be kebab-case (e.g. 'scene-a', never underscores!).")
         used_keys = sorted(set(self.grid.values()))
         palette = {k: SAFE_BLOCKS[k] for k in used_keys}
-        ops = [{"op": "block", "at": [x, y, z], "block": k} for (x, y, z), k in sorted(self.grid.items())]
+        # Greedy 1D-to-2D box RLE compression (shrinks huge 40k-block worlds by 4x-6x with 100% identical voxels!)
+        by_key: dict[str, set[tuple[int, int, int]]] = {}
+        for pos, k in self.grid.items():
+            by_key.setdefault(k, set()).add(pos)
+        ops: list[dict] = []
+        for k in used_keys:
+            pts = sorted(by_key[k], key=lambda p: (p[1], p[2], p[0]))
+            # Merge contiguous X runs first on each (y, z) row
+            x_runs: dict[tuple[int, int], list[tuple[int, int]]] = {}
+            for x, y, z in pts:
+                row = x_runs.setdefault((y, z), [])
+                if row and row[-1][1] + 1 == x:
+                    row[-1] = (row[-1][0], x)
+                else:
+                    row.append((x, x))
+            # Merge identical (x0, x1) runs across contiguous Z rows on the same Y plane
+            by_y_xr: dict[tuple[int, int, int], list[int]] = {}
+            for (y, z), segs in x_runs.items():
+                for x0, x1 in segs:
+                    by_y_xr.setdefault((y, x0, x1), []).append(z)
+            for (y, x0, x1), zs in sorted(by_y_xr.items()):
+                z_start = zs[0]
+                z_prev = zs[0]
+                for z in zs[1:]:
+                    if z == z_prev + 1:
+                        z_prev = z
+                    else:
+                        if x0 == x1 and z_start == z_prev:
+                            ops.append({"op": "block", "at": [x0, y, z_start], "block": k})
+                        else:
+                            ops.append({"op": "fill", "from": [x0, y, z_start], "to": [x1, y, z_prev], "block": k})
+                        z_start = z_prev = z
+                if x0 == x1 and z_start == z_prev:
+                    ops.append({"op": "block", "at": [x0, y, z_start], "block": k})
+                else:
+                    ops.append({"op": "fill", "from": [x0, y, z_start], "to": [x1, y, z_prev], "block": k})
         sky_obj: dict = {"preset": self.sky, "fogNear": self.fog_near, "fogFar": self.fog_far}
         if self.sky_color:
             sky_obj["skyColor"] = self.sky_color
@@ -1513,11 +2662,379 @@ class Stage:
             pts.append([float(sx), 1.5, float(sz)])
         return pts
 
+    def add_car(
+        self,
+        cx: int,
+        cy: int,
+        cz: int,
+        *,
+        body: str = "red_wool",
+        wrecked: bool = False,
+        facing: str = "+x",
+    ) -> dict[str, list[float]]:
+        """Build a grounded blocky Minecraft car (4 wheels, body, glass cab, headlights, optional crash dent)."""
+        x0, y0, z0 = int(cx), int(cy), int(cz)
+        if facing in ("+x", "-x"):
+            # 5 long (X) x 3 wide (Z)
+            for wx in (x0 - 1, x0 + 1):
+                for wz in (z0 - 1, z0 + 1):
+                    self.set(wx, y0, wz, "black_concrete")
+            self.fill(x0 - 2, y0, z0 - 1, x0 + 2, y0, z0 + 1, body)
+            for wx in (x0 - 1, x0 + 1):
+                for wz in (z0 - 1, z0 + 1):
+                    self.set(wx, y0, wz, "black_concrete")
+            self.fill(x0 - 1, y0 + 1, z0 - 1, x0 + 1, y0 + 1, z0 + 1, body)
+            self.fill(x0, y0 + 1, z0 - 1, x0 + 1, y0 + 1, z0 + 1, "glass")
+            self.set(x0 - 1, y0 + 2, z0 - 1, body)
+            self.fill(x0 - 1, y0 + 2, z0 - 1, x0 + 1, y0 + 2, z0 + 1, body)
+            hx = x0 + 2 if facing == "+x" else x0 - 2
+            self.set(hx, y0, z0 - 1, "shroomlight")
+            self.set(hx, y0, z0 + 1, "shroomlight")
+            if wrecked:
+                self.pop(hx, y0, z0)
+                self.set(hx, y0 + 1, z0, "magma_block")
+                self.set(x0 + (1 if facing == "+x" else -1), y0 + 2, z0, "cracked_stone")
+                self.set(hx + (1 if facing == "+x" else -1), y0, z0, "cobblestone")
+        else:
+            for wx in (x0 - 1, x0 + 1):
+                for wz in (z0 - 1, z0 + 1):
+                    self.set(wx, y0, wz, "black_concrete")
+            self.fill(x0 - 1, y0, z0 - 2, x0 + 1, y0, z0 + 2, body)
+            for wx in (x0 - 1, x0 + 1):
+                for wz in (z0 - 1, z0 + 1):
+                    self.set(wx, y0, wz, "black_concrete")
+            self.fill(x0 - 1, y0 + 1, z0 - 1, x0 + 1, y0 + 1, z0 + 1, "glass")
+            self.fill(x0 - 1, y0 + 2, z0 - 1, x0 + 1, y0 + 2, z0 + 1, body)
+            hz = z0 + 2 if facing == "+z" else z0 - 2
+            self.set(x0 - 1, y0, hz, "shroomlight")
+            self.set(x0 + 1, y0, hz, "shroomlight")
+            if wrecked:
+                self.set(x0, y0 + 1, hz, "magma_block")
+        return {"center": [float(x0), float(y0 + 1), float(z0)], "hood": [float(x0 + (2 if facing == "+x" else -2)), float(y0 + 0.5), float(z0)]}
+
+    def add_planet_sphere(
+        self,
+        cx: int,
+        cy: int,
+        cz: int,
+        radius: int = 14,
+        *,
+        clouds: bool = True,
+        crack_arc: bool = False,
+        seed: int = 7,
+    ) -> dict[str, list[float]]:
+        """Build a real 3D hollow spherical Minecraft planet (oceans, continents, beaches, polar caps, clouds).
+
+        Use this for Earth-2 / incursion / moon / sky-planet spectacles instead of flat pancake slabs!
+        """
+        r = max(6, int(radius))
+        r_in = max(0.0, r - 1.35)
+        r_out = r + 0.35
+
+        def _h3(x: float, y: float, z: float, s: float) -> float:
+            v = math.sin(x * 127.1 + y * 311.7 + z * 74.7 + s * 19.3) * 43758.5453
+            return v - math.floor(v)
+
+        def _vn3(x: float, y: float, z: float, s: float) -> float:
+            xi, yi, zi = math.floor(x), math.floor(y), math.floor(z)
+            xf, yf, zf = x - xi, y - yi, z - zi
+            u = xf * xf * (3 - 2 * xf)
+            v = yf * yf * (3 - 2 * yf)
+            w = zf * zf * (3 - 2 * zf)
+            c000 = _h3(xi, yi, zi, s)
+            c100 = _h3(xi + 1, yi, zi, s)
+            c010 = _h3(xi, yi + 1, zi, s)
+            c110 = _h3(xi + 1, yi + 1, zi, s)
+            c001 = _h3(xi, yi, zi + 1, s)
+            c101 = _h3(xi + 1, yi, zi + 1, s)
+            c011 = _h3(xi, yi + 1, zi + 1, s)
+            c111 = _h3(xi + 1, yi + 1, zi + 1, s)
+            x00 = c000 + (c100 - c000) * u
+            x10 = c010 + (c110 - c010) * u
+            x01 = c001 + (c101 - c001) * u
+            x11 = c011 + (c111 - c011) * u
+            y0 = x00 + (x10 - x00) * v
+            y1 = x01 + (x11 - x01) * v
+            return y0 + (y1 - y0) * w
+
+        def _fbm3(x: float, y: float, z: float, s: float) -> float:
+            return (
+                0.55 * _vn3(x, y, z, s)
+                + 0.30 * _vn3(x * 2.1, y * 2.1, z * 2.1, s + 11.0)
+                + 0.15 * _vn3(x * 4.3, y * 4.3, z * 4.3, s + 23.0)
+            )
+
+        for dx in range(-r, r + 1):
+            for dy in range(-r, r + 1):
+                for dz in range(-r, r + 1):
+                    d = math.sqrt(dx * dx + dy * dy + dz * dz)
+                    if d < r_in or d > r_out:
+                        continue
+                    nx, ny, nz = dx / r, dy / r, dz / r
+                    lat = abs(ny)
+                    n_val = _fbm3(nx * 2.3 + 4.1, ny * 2.1 - 1.7, nz * 2.3 + 2.9, float(seed))
+                    # Polar ice caps, vibrant green/lime continents, sandy shores, rich Blue Marble oceans!
+                    if lat > 0.80 + (n_val - 0.5) * 0.14:
+                        blk = "snow_block" if n_val > 0.36 else "packed_ice"
+                    elif crack_arc and ny < -0.52 and abs(nx * 1.4 - nz * 0.8) < 0.08:
+                        blk = "magma_block" if (dx + dz) % 2 == 0 else "purple_wool"
+                    elif n_val > 0.68:
+                        blk = "brown_terracotta" if (n_val > 0.76) else ("green_terracotta" if (dx + dy + dz) % 3 == 0 else "green_concrete")
+                    elif n_val > 0.555:
+                        blk = "lime_concrete" if ((dx * 3 + dz) % 4 == 0) else "green_wool"
+                    elif n_val > 0.52:
+                        blk = "sand"
+                    elif n_val > 0.43:
+                        blk = "cyan_concrete" if (dx + dy) % 2 == 0 else "light_blue_concrete"
+                    else:
+                        blk = "lapis_block" if (n_val < 0.33) else "blue_concrete"
+                    self.set(cx + dx, cy + dy, cz + dz, blk)
+
+        if clouds:
+            rc = r + 1
+            rc_in = r + 0.55
+            rc_out = r + 1.45
+            for dx in range(-rc, rc + 1):
+                for dy in range(-rc, rc + 1):
+                    for dz in range(-rc, rc + 1):
+                        d = math.sqrt(dx * dx + dy * dy + dz * dz)
+                        if d < rc_in or d > rc_out:
+                            continue
+                        nx, ny, nz = dx / rc, dy / rc, dz / rc
+                        if abs(ny) > 0.88:
+                            continue
+                        c_val = _fbm3(nx * 3.1 - 2.3, ny * 4.2 + 5.1, nz * 3.1 + 1.4, float(seed + 41))
+                        if c_val > 0.64:
+                            self.set(cx + dx, cy + dy, cz + dz, "white_wool")
+
+        return {
+            "center": [float(cx), float(cy), float(cz)],
+            "south_pole": [float(cx), float(cy - r), float(cz)],
+            "north_pole": [float(cx), float(cy + r), float(cz)],
+        }
+
+    # --- Modern Voxel City / Park / House Builders (Minecraft = art style only!) ---
+    def add_city_street(
+        self,
+        cx: int,
+        cz: int,
+        *,
+        length: int = 100,
+        road_w: int = 12,
+        sidewalk_w: int = 4,
+        axis: str = "z",
+        bus_lane: bool = True,
+        crosswalks: bool = True,
+        lamps: bool = True,
+    ) -> None:
+        """Modern asphalt avenue: gray_concrete road, yellow center line, red BUS lane, white zebra crosswalks, stone sidewalks & streetlamps."""
+        hl = length // 2
+        hr = road_w // 2
+        if axis == "z":
+            self.fill(cx - hr - sidewalk_w, -1, cz - hl, cx + hr + sidewalk_w, -1, cz + hl, "smooth_stone")
+            self.fill(cx - hr, -1, cz - hl, cx + hr, -1, cz + hl, "gray_concrete")
+            for zz in range(cz - hl, cz + hl + 1, 2):
+                self.set(cx, -1, zz, "yellow_concrete")
+            if bus_lane:
+                self.fill(cx + hr - 2, -1, cz - hl, cx + hr - 1, -1, cz + hl, "red_concrete")
+            if crosswalks:
+                for zc in (cz - 6, cz + 12):
+                    for xx in range(cx - hr + 1, cx + hr, 2):
+                        self.fill(xx, -1, zc, xx, -1, zc + 2, "white_concrete")
+            if lamps:
+                for zz in range(cz - hl + 8, cz + hl - 4, 16):
+                    for sx in (cx - hr - 1, cx + hr + 1):
+                        self.fill(sx, 0, zz, sx, 3, zz, "polished_andesite")
+                        self.set(sx, 4, zz, "sea_lantern")
+        else:
+            self.fill(cx - hl, -1, cz - hr - sidewalk_w, cx + hl, -1, cz + hr + sidewalk_w, "smooth_stone")
+            self.fill(cx - hl, -1, cz - hr, cx + hl, -1, cz + hr, "gray_concrete")
+            for xx in range(cx - hl, cx + hl + 1, 2):
+                self.set(xx, -1, cz, "yellow_concrete")
+            if bus_lane:
+                self.fill(cx - hl, -1, cz + hr - 2, cx + hl, -1, cz + hr - 1, "red_concrete")
+            if crosswalks:
+                for xc in (cx - 8, cx + 10):
+                    for zz in range(cz - hr + 1, cz + hr, 2):
+                        self.fill(xc, -1, zz, xc + 2, -1, zz, "white_concrete")
+            if lamps:
+                for xx in range(cx - hl + 8, cx + hl - 4, 16):
+                    for sz in (cz - hr - 1, cz + hr + 1):
+                        self.fill(xx, 0, sz, xx, 3, sz, "polished_andesite")
+                        self.set(xx, 4, sz, "sea_lantern")
+
+    def add_skyscraper(
+        self,
+        x: int,
+        z: int,
+        *,
+        w: int = 9,
+        d: int = 9,
+        h: int = 28,
+        wall: str = "light_gray_concrete",
+        trim: str = "gray_concrete",
+        window: str = "light_blue_glass",
+        crown: bool = True,
+    ) -> None:
+        """Manhattan-style voxel skyscraper with recessed window bands, vertical mullions & mechanical penthouse crown."""
+        x1, z1 = x + w - 1, z + d - 1
+        self.fill(x, 0, z, x1, h, z1, wall)
+        # Floor bands + glass window bays
+        for yy in range(2, h - 1, 3):
+            self.fill(x, yy, z, x1, yy, z, window)
+            self.fill(x, yy, z1, x1, yy, z1, window)
+            self.fill(x, yy, z, x, yy, z1, window)
+            self.fill(x1, yy, z, x1, yy, z1, window)
+        # Vertical corner mullions
+        for cx_m in (x, x1):
+            for cz_m in (z, z1):
+                self.fill(cx_m, 0, cz_m, cx_m, h, cz_m, trim)
+        # Dark horizontal parapet cap & rooftop mechanical penthouse
+        self.fill(x, h, z, x1, h, z1, trim)
+        if crown and w >= 5 and d >= 5:
+            self.fill(x + 2, h + 1, z + 2, x1 - 2, h + 3, z1 - 2, trim)
+            self.set((x + x1) // 2, h + 4, (z + z1) // 2, "sea_lantern")
+
+    def add_rowhouse(
+        self,
+        x: int,
+        z: int,
+        *,
+        w: int = 7,
+        d: int = 8,
+        h: int = 11,
+        wall: str = "bricks",
+        trim: str = "smooth_stone",
+        awning: str | None = None,
+        tree_roof: bool = True,
+    ) -> None:
+        """Brownstone/brick/terracotta mid-rise urban apartment with window bays, parapet roof, AC unit & optional storefront awning."""
+        x1, z1 = x + w - 1, z + d - 1
+        self.fill(x, 0, z, x1, h, z1, wall)
+        self.fill(x, h, z, x1, h, z1, trim)
+        for yy in range(2, h - 1, 3):
+            for xx in range(x + 1, x1, 2):
+                self.set(xx, yy, z1, "glass")
+                self.set(xx, yy, z, "glass")
+            for zz in range(z + 1, z1, 2):
+                self.set(x, yy, zz, "glass")
+                self.set(x1, yy, zz, "glass")
+        if awning:
+            for xx in range(x, x1 + 1):
+                self.set(xx, 2, z1 + 1, awning if xx % 2 == 0 else "white_concrete")
+        # Rooftop AC unit & terrace greenery
+        self.fill(x + 1, h + 1, z + 1, x + 2, h + 1, z + 2, "polished_andesite")
+        if tree_roof:
+            self.set(x1 - 1, h + 1, z1 - 1, "oak_leaves")
+            self.set(x1 - 2, h + 1, z1 - 1, "oak_leaves")
+
+    def add_city_park(
+        self,
+        cx: int,
+        cz: int,
+        *,
+        rx: int = 20,
+        rz: int = 16,
+        fountain: bool = True,
+    ) -> None:
+        """Lush Central-Park-style voxel park with paved walkways, circular stone fountain, benches, lamps & layered canopy trees."""
+        self.fill(cx - rx, -1, cz - rz, cx + rx, -1, cz + rz, "grass_block")
+        self.fill(cx - 2, -1, cz - rz, cx + 2, -1, cz + rz, "smooth_stone")
+        self.fill(cx - rx, -1, cz - 2, cx + rx, -1, cz + 2, "smooth_stone")
+        if fountain:
+            self.fill(cx - 2, 0, cz - 4, cx + 2, 0, cz - 2, "polished_andesite")
+            self.fill(cx - 1, 0, cz - 3, cx + 1, 0, cz - 3, "water")
+            self.set(cx, 1, cz - 3, "quartz_block")
+        # Park benches & lamps along main path
+        for bx in (cx - 5, cx + 4):
+            self.fill(bx, 0, cz + 3, bx + 1, 0, cz + 3, "dark_oak_planks")
+        for lx, lz in ((cx - 4, cz - 6), (cx + 4, cz - 6), (cx - 4, cz + 6), (cx + 4, cz + 6)):
+            self.fill(lx, 0, lz, lx, 3, lz, "polished_andesite")
+            self.set(lx, 4, lz, "sea_lantern")
+        # Lush multi-layered canopy trees framing the park edges (never blocking center path!)
+        tree_pts = []
+        for dx in range(-rx + 3, rx - 2, 6):
+            for dz in (-rz + 3, -rz + 8, rz - 7, rz - 3):
+                if abs(dx) < 5:
+                    continue
+                tree_pts.append((cx + dx, cz + dz))
+        for dx in (-rx + 3, rx - 3):
+            for dz in range(-rz + 10, rz - 8, 6):
+                if abs(dz) < 4:
+                    continue
+                tree_pts.append((cx + dx, cz + dz))
+        for tx, tz in tree_pts:
+            th = 4 + ((tx * 7 + tz * 3) % 3)
+            self.fill(tx, 0, tz, tx, th, tz, "oak_log")
+            self.fill(tx - 2, th - 1, tz - 2, tx + 2, th, tz + 2, "oak_leaves")
+            self.fill(tx - 1, th + 1, tz - 1, tx + 1, th + 1, tz + 1, "oak_leaves")
+
+    def add_modern_house(
+        self,
+        x: int,
+        z: int,
+        *,
+        w: int = 11,
+        d: int = 9,
+        h: int = 6,
+        wall: str = "white_concrete",
+        trim: str = "gray_concrete",
+    ) -> None:
+        """Modern flat-roof suburban home with floor-to-ceiling glass, paved driveway & low patio overhang."""
+        x1, z1 = x + w - 1, z + d - 1
+        self.fill(x - 1, -1, z1 + 1, x + 3, -1, z1 + 7, "light_gray_concrete")  # driveway
+        self.fill(x, 0, z, x1, h, z1, wall)
+        self.fill(x - 1, h, z - 1, x1 + 1, h, z1 + 1, trim)
+        self.fill(x + 1, 1, z1, x + w - 3, 2, z1, "light_blue_glass")
+        self.fill(x + 1, 4, z1, x + w - 3, 5, z1, "light_blue_glass")
+        self.set(x + 2, 0, z1, "oak_door_lower")
+        self.set(x + 2, 1, z1, "oak_door_upper")
+        self.set(x + 1, 2, z1 + 1, "sea_lantern")
+        self.set(x + w - 2, 2, z1 + 1, "sea_lantern")
+
+    def add_city_car(
+        self,
+        x: int,
+        z: int,
+        *,
+        color: str = "yellow_concrete",
+        kind: str = "taxi",
+        axis: str = "z",
+    ) -> None:
+        """Grounded voxel city vehicle (yellow taxi, white box van, or black sedan) on y=0 road."""
+        if kind == "van":
+            if axis == "z":
+                self.fill(x, 0, z, x + 2, 2, z + 4, "white_concrete")
+                self.fill(x, 1, z + 4, x + 2, 1, z + 4, "light_blue_glass")
+                self.set(x, 0, z, "black_concrete")
+                self.set(x + 2, 0, z, "black_concrete")
+                self.set(x, 0, z + 3, "black_concrete")
+                self.set(x + 2, 0, z + 3, "black_concrete")
+            else:
+                self.fill(x, 0, z, x + 4, 2, z + 2, "white_concrete")
+                self.fill(x + 4, 1, z, x + 4, 1, z + 2, "light_blue_glass")
+                self.set(x, 0, z, "black_concrete")
+                self.set(x, 0, z + 2, "black_concrete")
+                self.set(x + 3, 0, z, "black_concrete")
+                self.set(x + 3, 0, z + 2, "black_concrete")
+        else:
+            if axis == "z":
+                self.fill(x, 0, z, x + 1, 0, z + 3, color)
+                self.fill(x, 1, z + 1, x + 1, 1, z + 2, "light_blue_glass")
+                self.set(x, 0, z, "black_concrete")
+                self.set(x + 1, 0, z + 3, "black_concrete")
+            else:
+                self.fill(x, 0, z, x + 3, 0, z + 1, color)
+                self.fill(x + 1, 1, z, x + 2, 1, z + 1, "light_blue_glass")
+                self.set(x, 0, z, "black_concrete")
+                self.set(x + 3, 0, z + 1, "black_concrete")
+
     @staticmethod
     def write_variant(sets_dir: Path, set_id: str, voxel_data: dict, backdrop_seed: int = 41) -> None:
         sets_dir.mkdir(parents=True, exist_ok=True)
         (sets_dir / f"{set_id}.voxel.json").write_text(json.dumps(voxel_data, indent=2) + "\n", encoding="utf-8")
-        bd = {"radius": 170, "hills": 5, "mountains": 22, "trees": 0.4, "carry": 20, "clouds": False, "seed": backdrop_seed}
+        # radius=220 exceeds server-shaders fogFar=185 so the world NEVER visibly cuts off into void!
+        bd = {"radius": 220, "hills": 7, "mountains": 28, "trees": 0.45, "carry": 24, "clouds": False, "seed": backdrop_seed}
         (sets_dir / f"{set_id}.backdrop.json").write_text(json.dumps(bd, indent=2) + "\n", encoding="utf-8")
         print(f"wrote {set_id}.voxel.json ({len(voxel_data['ops'])} ops)")
 
@@ -1592,18 +3109,28 @@ class ShotBuilder:
         return 4
 
     def _framed_actor(self, subject, figs: dict) -> str | None:
-        """The person id a shot is framed on, for auto-talk / auto-expression."""
+        """The visible person id a shot is framed on, for auto-talk / auto-expression."""
+        def _is_visible(fid: str) -> bool:
+            fs = figs.get(fid)
+            if not isinstance(fs, dict) or fs.get("hidden") is True:
+                return False
+            ks = fs.get("keys")
+            if isinstance(ks, list) and ks and all(isinstance(k, dict) and k.get("hidden") is True for k in ks):
+                return False
+            return True
+
         if isinstance(subject, str):
             s = subject.replace("face:", "").strip()
-            if s in figs:
+            if s in figs and _is_visible(s):
                 return s
             if s.startswith(("two:", "group:")):
                 for part in s.split(":", 1)[1].split(","):
                     part = part.strip()
-                    if part in figs:
+                    if part in figs and _is_visible(part):
                         return part
-        if figs:
-            return next(iter(figs))
+        for fid in figs:
+            if _is_visible(fid):
+                return fid
         return None
 
     @staticmethod
@@ -2111,15 +3638,42 @@ class ShotBuilder:
                 if "facing" not in fspec and "facing" in k0:
                     fspec["facing"] = k0["facing"]
             w = fspec.get("walk")
-            if isinstance(w, dict) and "frames" in w:
+            if isinstance(w, dict):
                 fspec["walk"] = dict(w)
-                fr = fspec["walk"].pop("frames")
-                via = fspec["walk"].get("via") or []
-                if isinstance(fr, (list, tuple)) and len(fr) >= 2:
-                    fspec["walk"].setdefault("start", int(fr[0]))
-                    dist = sum(math.dist(via[i], via[i + 1]) for i in range(max(0, len(via) - 1)) if isinstance(via[i], list) and isinstance(via[i + 1], list))
-                    if dist > 0 and "speed" not in fspec["walk"]:
-                        fspec["walk"]["speed"] = round(max(0.04, dist / max(1, int(fr[1]) - int(fr[0]))), 4)
+                if "frames" in fspec["walk"]:
+                    fr = fspec["walk"].pop("frames")
+                    via = fspec["walk"].get("via") or []
+                    if isinstance(fr, (list, tuple)) and len(fr) >= 2:
+                        fspec["walk"].setdefault("start", int(fr[0]))
+                        dist = sum(math.dist(via[i], via[i + 1]) for i in range(max(0, len(via) - 1)) if isinstance(via[i], list) and isinstance(via[i + 1], list))
+                        if dist > 0 and "speed" not in fspec["walk"]:
+                            fspec["walk"]["speed"] = round(max(0.04, dist / max(1, int(fr[1]) - int(fr[0]))), 4)
+                _via_w = fspec["walk"].get("via") or []
+                _spd_w = float(fspec["walk"].get("speed") or 0.075)
+                _dist_w = _walk_total_dist(_via_w)
+                _allow_tm = bool(fspec.pop("allow_treadmill", False)) or ("allow_treadmill" in (raw.get("tags") or []))
+                if self._fw_ver() >= 4 and not _allow_tm and len([p for p in _via_w if isinstance(p, (list, tuple)) and len(p) >= 3]) >= 2:
+                    if _spd_w < 0.025:
+                        raise ValueError(
+                            f"Shot {sid}: '{fid}' walk speed={_spd_w} < 0.025 (walk-in-place treadmill!). "
+                            "Use walk_path() with speed >= 0.045 or tag raw.tags=['allow_treadmill']."
+                        )
+                    if _dist_w < 0.25:
+                        fspec.pop("walk", None)
+                        if "at" not in fspec and _via_w and isinstance(_via_w[-1], (list, tuple)):
+                            fspec["at"] = list(_via_w[-1])
+                        print(
+                            f"[safecraft WARN] Shot {sid}: '{fid}' walk displacement {_dist_w:.2f}m < 0.25m — "
+                            "stripped walk gait (stationary idle) to prevent walk-in-place."
+                        )
+                    else:
+                        fspec["walk"].setdefault("autoIdle", True)
+                        if "stopF" not in fspec["walk"] and isinstance(fspec["walk"].get("start", 0), (int, float)) and _dist_w > 0 and _spd_w > 0:
+                            fspec["walk"]["stopF"] = int(fspec["walk"].get("start", 0)) + max(1, math.ceil(_dist_w / _spd_w))
+                else:
+                    fspec["walk"].setdefault("autoIdle", True)
+                    if "stopF" not in fspec["walk"] and isinstance(fspec["walk"].get("start", 0), (int, float)) and _dist_w > 0 and _spd_w > 0:
+                        fspec["walk"]["stopF"] = int(fspec["walk"].get("start", 0)) + max(1, math.ceil(_dist_w / _spd_w))
 
         # Compile high-level physical interactions ("pickup", "handoff", "equip", "open_chest", "open_door")
         if actions:
@@ -2198,9 +3752,15 @@ class ShotBuilder:
                 )
 
         # Guard 2: ONLY override facing=0 on frontal flat wide/establishing single-actor shots so OTS, 3/4, rear, low/high & dynamic two:A,B stay truly 3D & framed!
+        # Never force camera-facing when inspecting an in-scene prop (TV, phone, table, target_prop)!
+        _raw_tags = list(raw.get("tags") or [])
+        _prop_focus_shot = bool(raw.get("chatHud")) or any(
+            isinstance(t, str) and (t.startswith(("looking_at_prop", "target_prop")) or t in ("phone_call", "tv_scene"))
+            for t in _raw_tags
+        )
         orig_subject = subject
         subj = subject or (next(iter(figs)) if figs else [0.0, 0.0, 4.5])
-        if shot in ("wide", "two_shot", "establishing", "macro_wide") and isinstance(subj, str) and not subj.startswith(("two:", "group:")):
+        if not _prop_focus_shot and shot in ("wide", "two_shot", "establishing", "macro_wide") and isinstance(subj, str) and not subj.startswith(("two:", "group:")):
             check_ids = [subj.replace("face:", "").strip()]
             if any(
                 isinstance(figs.get(fid, {}).get("facing"), (int, float))
@@ -2214,7 +3774,6 @@ class ShotBuilder:
         # Guard 2b: in a narrative film, actors look at OTHER actors/props (NOT dead-eyed into the camera lens!).
         # Only leave `look="cam"` when explicitly requested with `allow_fourth_wall` / `pov`.
         _cam_closeups = {"face_closeup", "reaction_closeup", "ecu_eye", "closeup"}
-        _raw_tags = list(raw.get("tags") or [])
         _allow_sidelook = any(isinstance(t, str) and t == "allow_sidelook" for t in _raw_tags)
         if not _allow_sidelook and isinstance(orig_subject, str) and not orig_subject.startswith(("two:", "group:")) and shot in _cam_closeups:
             _sfid = orig_subject.replace("face:", "").strip()
@@ -2304,24 +3863,30 @@ class ShotBuilder:
                 "Add physical acting ('talk', 'crouch', 'headDrop', 'golemSmash', 'fallBack', etc.), movement ('walk'/'keys'), or interactive FX."
             )
 
-        # Auto-life for fw >= 4: never let stationary background/companion actors stand like frozen mannequins!
-        _al_tags = list(raw.get("tags") or [])
-        if self._fw_ver() >= 4 and "statue_ok" not in _al_tags and "held_beat" not in _al_tags:
-            _held_map_al = raw.get("held") if isinstance(raw.get("held"), dict) else {}
-            for _al_i, (_al_fid, _al_spec) in enumerate(figs.items()):
-                if _al_spec.get("hidden") or _al_spec.get("walk") or (isinstance(_al_spec.get("keys"), list) and len(_al_spec["keys"]) >= 2):
-                    continue
-                _cur_acts = [a for a in (acts.get(_al_fid) or []) if isinstance(a, dict) and a.get("kind") not in _PASSIVE_ACTS]
-                if not _cur_acts:
-                    acts.setdefault(_al_fid, [])
-                    _al_f = 8 + (_al_i * 7) % 18
-                    _sid_num = sum(ord(ch) for ch in str(sid))
-                    _idle_pool = ("lookHands", "sigh", "hipsHands", "shrug", "patChest", "wipeBrow", "lookUp", "armsCrossed")
-                    if _al_fid in _held_map_al:
-                        acts[_al_fid].append({"kind": "lookHands" if (_sid_num + _al_i) % 2 == 0 else "patChest", "f": _al_f, "len": 16})
-                    else:
-                        _pick = _idle_pool[(_sid_num + _al_i * 3) % len(_idle_pool)]
-                        acts[_al_fid].append({"kind": _pick, "f": _al_f, "len": 18})
+        # NO hash-picked idle-filler injection (sigh/lookHands/hipsHands/shrug/patChest/armsCrossed/lean/headDrop):
+        # weak models used to rely on ShotBuilder to "keep actors alive", which spammed unmotivated filler that
+        # clashed with the narration. Authors (or beatkit) must now key motivated physical acts themselves;
+        # reference_gate.FILLER_ACTING and ACT_DEAD_TAIL_FREEZE catch lazy/frozen shots instead of papering over them.
+        # Facial expression parity (zombie-ref `expr=74/29` = 2.55/shot): motivate a facial expr from cue/card mood!
+        if self._fw_ver() >= 4 and self.topic != "simulation" and figs:
+            _has_any_expr = any(
+                isinstance(_a, dict) and _a.get("kind") == "expr"
+                for _alst in acts.values() if isinstance(_alst, list) for _a in _alst
+            )
+            if not _has_any_expr:
+                _lead_id = next((k for k, v in figs.items() if not v.get("hidden")), None)
+                _mood_txt = f"{card or ''} {cue_txt or ''}".lower()
+                if _lead_id:
+                    _auto_ex = (
+                        "sad" if re.search(r"\b(?:sad|cry|cried|tears|alone|sorry|hurt|lost|miss|gone|died|empty|broken|dark|hungry|ate nothing|without)\b", _mood_txt)
+                        else "shock" if re.search(r"\b(?:wait|what|no way|sudden|shock|gasp|froze|stared|grabbed|stole|boom|explod|crack|disappear)\b", _mood_txt)
+                        else "angry" if re.search(r"\b(?:angry|mad|furious|hate|stole|cheat|greedy|lied|shout|yell|smashed|banned)\b", _mood_txt)
+                        else "worried" if re.search(r"\b(?:worried|scared|afraid|fear|nervous|quiet|whisper|hide|hid|danger|warning|only one|never)\b", _mood_txt)
+                        else "happy" if re.search(r"\b(?:smile|smiled|grin|laughed|happy|warm|kind|share|shared|gave|saved|bright|baked|together|friend|finally|home)\b", _mood_txt)
+                        else "worried" if len(str(sid)) and (sum(ord(ch) for ch in str(sid)) % 3 == 0)
+                        else "happy"
+                    )
+                    acts.setdefault(_lead_id, []).append({"kind": "expr", "f": 4, "expr": _auto_ex})
 
         # Guard 3: auto-adjust SoulFlames & Tethers lower when actors are sitting
         sitting = {fid for fid, lst in acts.items() if any(a.get("kind") in ("sit", "fallBack") for a in lst)}
@@ -2419,11 +3984,20 @@ class ShotBuilder:
                     continue
                 _want_yaw = round(-math.degrees(math.atan2(_dx_l, _dz_l)), 1)
                 _has_move = bool(_af_spec.get("walk")) or (isinstance(_af_spec.get("keys"), list) and len(_af_spec["keys"]) >= 2)
-                if _has_move and len(_via_a) >= 2 and isinstance(_via_a[0], list) and isinstance(_via_a[1], list):
+                if _has_move and len(_via_a) >= 2 and isinstance(_via_a[0], list) and isinstance(_via_a[-1], list):
                     _mv_dx = float(_via_a[-1][0]) - float(_via_a[0][0])
                     _mv_dz = float(_via_a[-1][2]) - float(_via_a[0][2])
-                    if math.hypot(_mv_dx, _mv_dz) >= 0.4:
-                        _body_yaw = float(_af_spec["facing"]) if isinstance(_af_spec.get("facing"), (int, float)) else -math.degrees(math.atan2(_mv_dx, _mv_dz))
+                    _mv_dist = math.hypot(_mv_dx, _mv_dz)
+                    if _mv_dist >= 0.40:
+                        _tags_l = {str(t).lower() for t in (raw.get("tags") or [])}
+                        _a_kinds_l = {str(a.get("kind") or "") for a in (acts.get(_af_id) or []) if isinstance(a, dict)}
+                        _walk_yaw = round(-math.degrees(math.atan2(_mv_dx, _mv_dz)), 1)
+                        if not (_tags_l & {"allow_strafe", "allow_moonwalk", "backstep", "hug"}) and "backWalk" not in _a_kinds_l:
+                            _cur_f = _af_spec.get("facing")
+                            _diff_w = abs(((_walk_yaw - float(_cur_f) + 180.0) % 360.0) - 180.0) if isinstance(_cur_f, (int, float)) else 999.0
+                            if _diff_w > 70.0:
+                                _af_spec["facing"] = _walk_yaw
+                        _body_yaw = float(_af_spec["facing"]) if isinstance(_af_spec.get("facing"), (int, float)) else _walk_yaw
                         _diff_l = abs(((_want_yaw - _body_yaw + 180.0) % 360.0) - 180.0)
                         if _diff_l > 125.0:
                             _af_spec.pop("look", None)
@@ -2794,48 +4368,9 @@ class ShotBuilder:
             # cam_director already frames live multi-part sub_shots & point subjects cleanly without single-centroid fit() distortion.
             entry["fit"] = False
 
-        # Auto-keep-alive tail (fw >= 4): estimate real shot length (from raw.dur or narration word count)
-        # so long shots (90-145f) never stop acting >20f before the cut (ACT_DEAD_TAIL_FREEZE)!
-        _raw_tags_ka = raw.get("tags") or []
-        if self._fw_ver() >= 4 and "held_beat" not in _raw_tags_ka and "tight_gag" not in _raw_tags_ka and not raw.get("fadeBlack"):
-            _est_dur = float(raw["dur"]) if isinstance(raw.get("dur"), (int, float)) and raw["dur"] >= 30 else (
-                max(48.0, min(145.0, round((len(cue_txt.split()) / 3.15 + 0.35) * 30.0))) if cue_txt else 72.0
-            )
-            _need_end = max(56.0, _est_dur - 14.0)
-            _tail_pool = ("sigh", "lookHands", "hipsHands", "shrug", "patChest", "lookUp", "armsCrossed", "lean")
-            for _ak_idx, (_ak_id, _ak_fspec) in enumerate(figs.items()):
-                _mob_k = str((self.cast.get(_ak_id) or {}).get("mob") or _ak_id).lower()
-                if _mob_k in ("creeper", "cat", "wolf", "bat", "pig", "cow", "sheep", "horse", "chicken"):
-                    continue
-                _alst = acts.get(_ak_id) or []
-                if any(a.get("kind") in ("poof", "fallBack", "bed", "sit", "trip") for a in _alst if isinstance(a, dict)):
-                    continue
-                _max_e = 0.0
-                for _a in _alst:
-                    if isinstance(_a, dict):
-                        _af, _alen = _a.get("f", 0), _a.get("len", 12)
-                        if isinstance(_af, (int, float)) and isinstance(_alen, (int, float)):
-                            _max_e = max(_max_e, float(_af) + float(_alen))
-                _wk = _ak_fspec.get("walk")
-                if isinstance(_wk, dict) and isinstance(_wk.get("via"), list) and len(_wk["via"]) >= 2:
-                    _ws, _wsp = _wk.get("start", 0), float(_wk.get("speed") or 0.1)
-                    if isinstance(_ws, (int, float)) and _wsp > 0:
-                        _wd = sum(
-                            math.dist(_wk["via"][i - 1], _wk["via"][i])
-                            for i in range(1, len(_wk["via"]))
-                            if isinstance(_wk["via"][i - 1], list) and isinstance(_wk["via"][i], list)
-                        )
-                        _max_e = max(_max_e, float(_ws) + _wd / _wsp)
-                if _alst and _max_e < _need_end:
-                    _sid_num_t = sum(ord(ch) for ch in str(sid))
-                    _step_i = 0
-                    while _max_e < _need_end and _step_i < 4:
-                        _ft = max(48, int(round(_max_e + 4))) if _step_i == 0 and _max_e < 44 else max(int(round(_max_e - 2)), 48 + (_ak_idx * 4) % 10)
-                        _ln = min(28, max(20, int(round(_need_end - _ft + 6))))
-                        _tail_kind = _tail_pool[(_sid_num_t + _ak_idx * 3 + _step_i * 5) % len(_tail_pool)]
-                        acts.setdefault(_ak_id, []).append({"kind": _tail_kind, "f": _ft, "len": _ln})
-                        _max_e = float(_ft + _ln)
-                        _step_i += 1
+        # NO automatic hash-picked keep-alive tail (sigh/lookHands/hipsHands/shrug/patChest/armsCrossed/lean/headDrop).
+        # Those random tail acts were the "filler acting" complaint: they did not match the narration beat.
+        # Authors/beatkit must key motivated acts that carry through the shot; gates flag dead tails instead.
         if acts:
             entry["acts"] = acts
 
@@ -2908,11 +4443,34 @@ class ShotBuilder:
         )
         self._shot_presets.append(eff_shot)
 
+        # Inline common-sense builder guard (catches bad raw.cam / prop-ID items RIGHT when author calls add_shot!)
+        if self._fw_ver() >= 4 and self.topic != "simulation":
+            _held_cs = raw.get("held") if isinstance(raw.get("held"), dict) else {}
+            for _hid, _hseq in _held_cs.items():
+                if isinstance(_hseq, list):
+                    for _hev in _hseq:
+                        if isinstance(_hev, dict) and isinstance(_hev.get("item"), str) and re.match(r"^prop-\d+[a-z]?-[a-z0-9_-]+$", _hev["item"], re.I):
+                            raise ValueError(
+                                f"Shot {sid}: PROP_ID_AS_ITEM — raw.held['{_hid}'] uses prop ID '{_hev['item']}' instead of a real item name (e.g. 'lantern', 'bone', 'bread')!"
+                            )
+            try:
+                import common_sense as _cs
+                _rh = _cs.check_shot_rear_cam(sid, entry)
+                if _rh:
+                    raise ValueError(
+                        f"Shot {sid}: REAR_CAMERA_RAW [{_rh}] — raw.cam[0] stares straight at the BACK of every framed actor's head! "
+                        "Move camera or turn actor `facing` toward camera-side (dot >= -0.25), or tag raw.tags=['allow_rear'] for an intentional OTS shot."
+                    )
+            except ValueError:
+                raise
+            except Exception:
+                pass
+
         self.shots[sid] = entry
         if cur_x is not None:
             self._last_x = cur_x
 
-    def write(self, proj_dir: Path) -> Path:
+    def write(self, proj_dir: Path, *, strict_common_sense: bool = False) -> Path:
         # Backfill spoken dialogue auto-talk even if ShotBuilder was constructed without `slug=` (NEVER for silent simulation!)
         if self.topic != "simulation" and not self._cues and (proj_dir / "narration.md").is_file():
             cues = dc.parse_narration(proj_dir / "narration.md")
@@ -3027,4 +4585,78 @@ class ShotBuilder:
             sjson.write_text(json.dumps({"fps": 30, "shots": merged}, indent=2) + "\n", encoding="utf-8")
 
         print(f"wrote {autokey_path} ({len(self.shots)} shots, synced project.json 1={sids[0]}..{sids[-1]})")
+
+        if fw_ver >= 4 and self.topic != "simulation":
+            for _di in distinct_cast_check(self.cast, raise_on_error=False):
+                print(f"[safecraft CAST WARN] {_di}")
+
+        # Run scripts/common_sense.py straight from safecraft.py so agents see (and block!) physical/visual lies at build time!
+        if fw_ver >= 4 and len(sids) >= 8:
+            try:
+                import common_sense as _cs
+                _cs_fails, _cs_warns = _cs.check_common_sense(proj_dir, ak=out, include_world_bounds=False)
+                for _cw in _cs_warns[:8]:
+                    print(f"[safecraft COMMON SENSE WARN] {_cw}")
+                for _cf in _cs_fails[:12]:
+                    print(f"[safecraft COMMON SENSE FAIL] {_cf}")
+                if _cs_fails and (strict_common_sense or (len(sids) >= 12 and (proj_dir / "sets").is_dir() and any((proj_dir / "sets").glob("*.voxel.json")))):
+                    raise ValueError(
+                        f"safecraft.py blocked build ({len(_cs_fails)} common-sense FAILs)! Fix every item printed above:\n"
+                        + "\n".join(_cs_fails[:10])
+                    )
+            except ValueError:
+                raise
+            except Exception:
+                pass
         return autokey_path
+
+
+# ------------------------------------------------------------------ 20 Ready-to-Drop-In Animation Templates + Face Presets
+MC_FACE_EXPRS: tuple[str, ...] = (
+    "neutral", "happy", "excited", "sad", "cry", "happy_tears",
+    "shock", "worried", "angry", "determined", "scared", "confused",
+    "smirk", "blink", "squint", "sleep",
+)
+
+ANIM_TEMPLATES: dict[str, list[dict]] = {
+    "walk_cycle":       [{"kind": "walk", "f": 0, "len": 40}],
+    "run_sprint":       [{"kind": "run", "f": 0, "len": 36}, {"kind": "expr", "f": 0, "expr": "determined"}],
+    "sad_slouch_walk":  [{"kind": "walk", "f": 0, "len": 44}, {"kind": "headDrop", "f": 4, "len": 36}, {"kind": "expr", "f": 0, "expr": "sad"}],
+    "idle_breathe":     [{"kind": "idle", "f": 0, "len": 48}, {"kind": "expr", "f": 0, "expr": "neutral"}],
+    "wave_hello":       [{"kind": "wave", "f": 0, "len": 34}, {"kind": "expr", "f": 0, "expr": "happy"}],
+    "hug_embrace":      [{"kind": "reach", "f": 0, "len": 36}, {"kind": "expr", "f": 0, "expr": "happy_tears"}],
+    "sit_talk":         [{"kind": "sit", "f": 0, "len": 48}, {"kind": "talk", "f": 6, "len": 32}, {"kind": "expr", "f": 2, "expr": "neutral"}],
+    "kneel_cry":        [{"kind": "kneel", "f": 0, "len": 48}, {"kind": "wipeBrow", "f": 10, "len": 28}, {"kind": "expr", "f": 0, "expr": "cry"}],
+    "jump_cheer":       [{"kind": "jump", "f": 0, "len": 24}, {"kind": "armsUp", "f": 0, "len": 34}, {"kind": "expr", "f": 0, "expr": "excited"}],
+    "reach_up_plead":   [{"kind": "armsUp", "f": 0, "len": 44}, {"kind": "lookUp", "f": 0, "len": 44}, {"kind": "expr", "f": 0, "expr": "happy_tears"}],
+    "point_sky_shock":  [{"kind": "point", "f": 0, "len": 32}, {"kind": "lookUp", "f": 0, "len": 32}, {"kind": "expr", "f": 0, "expr": "shock"}],
+    "wipe_tears":       [{"kind": "wipeBrow", "f": 0, "len": 30}, {"kind": "expr", "f": 0, "expr": "cry"}],
+    "pat_chest_grief":  [{"kind": "patChest", "f": 0, "len": 30}, {"kind": "headDrop", "f": 8, "len": 24}, {"kind": "expr", "f": 0, "expr": "sad"}],
+    "look_around_alert": [{"kind": "lookAround", "f": 0, "len": 36}, {"kind": "expr", "f": 0, "expr": "worried"}],
+    "hand_offer_give":  [{"kind": "reach", "f": 0, "len": 28}, {"kind": "expr", "f": 0, "expr": "smirk"}],
+    "head_drop_shame":  [{"kind": "headDrop", "f": 0, "len": 34}, {"kind": "expr", "f": 0, "expr": "sad"}],
+    "nod_agree":        [{"kind": "nod", "f": 0, "len": 22}, {"kind": "expr", "f": 0, "expr": "determined"}],
+    "cower_flinch":     [{"kind": "crouch", "f": 0, "len": 32}, {"kind": "armsUp", "f": 0, "len": 20}, {"kind": "expr", "f": 0, "expr": "scared"}],
+    "shock_double_take": [{"kind": "doubleTake", "f": 0, "len": 26}, {"kind": "expr", "f": 0, "expr": "shock"}],
+    "sneak_duck":       [{"kind": "duck", "f": 0, "len": 38}, {"kind": "expr", "f": 0, "expr": "squint"}],
+}
+
+
+def apply_anim(name: str, *, f: int = 0, length: int | None = None, expr: str | None = None, target: list[float] | None = None) -> list[dict]:
+    """Return a ready-to-drop-in list of `acts` dicts from `ANIM_TEMPLATES` (`20` presets!)."""
+    if name not in ANIM_TEMPLATES:
+        raise ValueError(f"Unknown animation template '{name}'. Available: {sorted(ANIM_TEMPLATES)}")
+    out: list[dict] = []
+    for raw_act in ANIM_TEMPLATES[name]:
+        a = dict(raw_act)
+        a["f"] = int(f + int(a.get("f", 0)))
+        if length is not None and "len" in a:
+            a["len"] = int(length)
+        if expr is not None and a.get("kind") == "expr":
+            a["expr"] = expr
+        if target is not None and a.get("kind") in ("reach", "point"):
+            a["target"] = list(target)
+        out.append(a)
+    if expr is not None and not any(a.get("kind") == "expr" for a in out):
+        out.append({"kind": "expr", "f": int(f), "expr": expr})
+    return out

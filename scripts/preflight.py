@@ -49,7 +49,7 @@ VALID_ACTS = {
 VALID_ACTS |= CANONICAL_ACTS
 
 BANNED_SET_BLOCKS = {"iron_bars", "oak_fence", "spruce_fence", "birch_fence", "bell"}
-VALID_SHADERS = {"default", "explainer-clean", "server-shaders", "server-shaders-night"}
+VALID_SHADERS = {"default", "explainer-clean", "server-shaders", "server-shaders-night", "server-shaders-sunset"}
 WALL_FACES = {"-z", "+z", "-x", "+x"}
 
 AI_SLOP_WORDS_RE = re.compile(
@@ -243,6 +243,8 @@ _NARRATED_ASSET_GROUPS: list[tuple[str, re.Pattern[str], set[str], set[str]]] = 
     ("cat", re.compile(r"\b(?:kittens?|cats?)\b"), {"cat", "kitten", "ocelot"}, {"cat", "ocelot"}),
     ("vase", re.compile(r"\b(?:vases?)\b"), {"vase", "flower_pot"}, set()),
     ("bed", re.compile(r"\b(?:my|his|her|our|the|a|under\s+the|beside\s+the)\s+beds?\b"), {"bed", "red_bed", "blue_bed", "white_bed", "red_wool", "white_wool", "purple_wool", "yellow_wool", "orange_wool", "light_blue_wool", "lime_wool", "cyan_wool", "magenta_wool", "bedprop"}, set()),
+    ("chair", re.compile(r"\b(?:chairs?|stools?)\b"), {"chair", "chairprop", "chair_oak", "chair_spruce", "visible_chair"}, set()),
+    ("table", re.compile(r"\b(?:(?:oak|wooden|kitchen|dinner|dining|old|same|very\s+same)\s+){0,2}tables?\b"), {"table", "tableprop", "table_oak", "table_spruce", "visible_table"}, set()),
     ("desk", re.compile(r"\b(?:my|his|her|our|the|bedroom)\s+desks?\b"), {"spruce_planks", "oak_planks", "oak_slab", "oak_slab_bot", "oak_slab_top", "bookshelf", "computers"}, set()),
     ("porch_rail", re.compile(r"\bporch\s+rails?\b"), {"oak_slab", "oak_slab_bot", "spruce_slab", "oak_planks", "spruce_planks", "cobblestone_wall"}, set()),
     ("pickaxe", re.compile(r"\b(?:(?:wooden|stone|iron|diamond|netherite|gold(?:en)?)\s+)?pickaxes?\b"), {"wooden_pickaxe", "stone_pickaxe", "iron_pickaxe", "golden_pickaxe", "diamond_pickaxe", "netherite_pickaxe"}, set()),
@@ -1523,7 +1525,8 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         _TWIST_WORDS_RE = re.compile(
             r"\b(?:but|until|yet|except|only|banned|forbidden|never|suddenly|one day|nobody|everybody|"
             r"meow|burned|stole|cracked|broke|hid|hiding|hated|scared|terrified|ran|running|"
-            r"screamed|jumped|dropped|double[sd]?|refused|crouched|secret|trap|cursed|afraid|couldn't)\b|\?"
+            r"screamed|jumped|dropped|double[sd]?|refused|crouched|secret|trap|cursed|afraid|couldn't|"
+            r"collid(?:e|es|ed|ing)|upside\s+down|two\s+earths|two\s+worlds|crash(?:es|ed|ing)?|vanish(?:es|ed)?)\b|\?"
         )
         _ordered_c = list(cues.items())
         _d0 = cue_durs.get(_ordered_c[0][0], 0.0)
@@ -1801,7 +1804,11 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     if nw not in _norm_words(cues[cue_id]):
                         fail(f"sound.json sfx[{idx}] (cue {cue_id}): word '{word}' not found in narration line [{cue_id}] ('{cues[cue_id]}')")
             if "in-this-town" in str(proj_cfg.get("topic") or slug):
-                has_sad_track = any("in_this_town_sad" in str(t[1]) for t in tracks)
+                has_sad_section = any(str(s.get("mood") or "") == "sad" for s in (music.get("sections") or []))
+                has_sad_track = any(
+                    ("in_this_town_sad" in str(t[1])) or (t[2] is False and has_sad_section and (ROOT / str(t[1])).is_file())
+                    for t in tracks
+                )
                 sad_words = sum(
                     1 for t in cues.values()
                     if any(w in t.lower() for w in ("cry", "tears", "hated", "alone", "injured", "cracked", "forgive", "sorry", "rejected", "limbo"))
@@ -2013,8 +2020,10 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         for _pt in _interp_pts(_A, _B):
                             _samples.append((_pt, "walk"))
                     if _g:
+                        _is_ud = bool((cast_dict.get(_fid) or {}).get("upsideDown"))
                         for _pt, _where in _samples:
-                            _hit = _body_hits(_g, _pt, _hh)
+                            _chk_pt = [_pt[0], float(_pt[1]) - _hh, _pt[2]] if _is_ud else _pt
+                            _hit = _body_hits(_g, _chk_pt, _hh)
                             if _hit:
                                 enforce(f"autokey shot {sid}: '{_fid}' stands inside set block at {list(_hit)} "
                                         f"({_where} {list(_pt)}) — mc-stage will refuse this cast copy (INSIDE_BLOCK). "
@@ -2347,8 +2356,15 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     enforce(f"autokey shot {sid}: narration describes collapsing/blacking out without fallBack/sit/kneel/tilt/eyelids visuals!")
             if re.search(r"\breflect(?:ion|ed|ing|s)?\b", _cue_l) and not re.search(r"\bno reflection\b", _cue_l) and not raw.get("waterReflections"):
                 enforce(f"autokey shot {sid}: WATER_REFLECTION_MISMATCH — narration mentions reflection, but raw['waterReflections'] is missing (never just stare at plain water!)")
-            if re.search(r"\b(?:pouring rain|started raining|heavy rain|rain poured|thunderstorm)\b", _cue_l) and not raw.get("storm"):
-                enforce(f"autokey shot {sid}: STORM_MISMATCH — narration describes active rain/storm, but raw['storm'] is missing!")
+            if re.search(r"\b(?:rainy|raining|pouring\s+rain|started\s+raining|heavy\s+rain|rain\s+poured|downpour|thunderstorm|storm\s+raged|hurricane|tornado|in\s+the\s+rain|in\s+the\s+storm)\b", _cue_l) and not re.search(r"\b(?:no\s+rain|before\s+the\s+storm|after\s+the\s+storm|storm\s+passed|storm\s+ended|storm\s+left\s+behind|stopped\s+raining)\b", _cue_l):
+                _st_v = raw.get("storm")
+                _st_ks = _st_v.get("keys") if isinstance(_st_v, dict) else (_st_v if isinstance(_st_v, list) else [])
+                _has_real_storm = isinstance(_st_ks, list) and any(
+                    isinstance(p, (list, tuple)) and len(p) >= 2 and isinstance(p[1], (int, float)) and not isinstance(p[1], bool) and float(p[1]) > 0.05
+                    for p in _st_ks
+                )
+                if not _has_real_storm:
+                    enforce(f"autokey shot {sid}: STORM_MISMATCH — narration describes active rain/storm, but raw['storm'] is missing or zero!")
             for _hfid, _hfv in figs.items():
                 if _hfv.get("walk") or len(_hfv.get("keys") or []) > 1:
                     continue
@@ -2581,6 +2597,15 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         bare = re.sub(r"[^a-z0-9']+", "", t.group(1).lower())
                     if bare and not dc.word_present(bare, cues[sid]):
                         fail(f"autokey shot {sid}: '@{wref}' not found in narration line [{sid}] ('{cues[sid]}')")
+
+                # DIRECTOR-CONTRACT story-body lock: death must stay lying, crying/grief/kneel needs body acts.
+                _na_gaps = dc.narration_action_gaps(cues[sid], sspec, cast=cast_dict)
+                if _na_gaps:
+                    enforce(
+                        f"autokey shot {sid}: NARRATION_ACTION_MISMATCH — " + "; ".join(_na_gaps[:3])
+                        + " | FIX: stage the narrated body beat on the named actor(s): persistent `bed`/`lying` covering the shot for death, "
+                          "`wipeBrow`/`headDrop` for crying, `kneel`/`crouch` for kneeling — never leave a 'dead' actor standing or popping back up."
+                    )
 
                 clow = cues[sid].lower()
                 all_act_kinds = {str(a.get("kind")) for lst in acts.values() for a in (lst or [])}
@@ -4199,11 +4224,16 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                                 and not dspec.get("reveal") and alook != "cam"):
                             try:
                                 import math as _m
-                                fwd_x = -_m.sin(_m.radians(float(afacing)))
-                                fwd_z = _m.cos(_m.radians(float(afacing)))
-                                vx, vz = (cpos[0] - apos[0]) / dist_xz, (cpos[2] - apos[2]) / dist_xz
-                                if (fwd_x * vx + fwd_z * vz) < (-0.50 if is_v3 else -0.45):
-                                    back_by_actor.setdefault(aid, []).append(cf)
+                                import common_sense as _cs_bt
+                                if not _cs_bt._actor_faces_in_scene_prop(
+                                    ak_spec, aid, (ak_spec.get("figs") or {}).get(aid) or {},
+                                    pos_override=apos, facing_override=float(afacing),
+                                ):
+                                    fwd_x = -_m.sin(_m.radians(float(afacing)))
+                                    fwd_z = _m.cos(_m.radians(float(afacing)))
+                                    vx, vz = (cpos[0] - apos[0]) / dist_xz, (cpos[2] - apos[2]) / dist_xz
+                                    if (fwd_x * vx + fwd_z * vz) < (-0.50 if is_v3 else -0.45):
+                                        back_by_actor.setdefault(aid, []).append(cf)
                             except Exception:
                                 pass
                     if is_v3 and _is_v3(clook) and not any_vis_here:
@@ -4508,6 +4538,26 @@ def _validate_fx_dict(sid: str, raw: dict, actors: set[str] | None, set_ids: set
             fail(f"shot {sid}: speedlines requires non-empty 'keys' [[f, amt], ...]")
         elif sl.get("dir") is not None and sl.get("dir") not in ("up", "down", "radial"):
             fail(f"shot {sid}: speedlines.dir='{sl.get('dir')}' invalid (must be 'up', 'down', or 'radial')")
+
+    if "whip" in raw and raw["whip"] is not None:
+        _wh = raw["whip"]
+        if not isinstance(_wh, list):
+            fail(f"shot {sid}: INVALID_WHIP_SPEC — raw.whip must be a list of {{f, dir: 'h'|'v', len}} dicts, got {type(_wh).__name__}")
+        else:
+            for _wi_idx, _wi in enumerate(_wh):
+                _wf = _wi.get("f") if isinstance(_wi, dict) else None
+                _wf_ok = (
+                    (isinstance(_wf, (int, float)) and not isinstance(_wf, bool) and math.isfinite(float(_wf)))
+                    or (isinstance(_wf, str) and bool(re.fullmatch(r"@[\w'\-.#+]+|(?:mid|end)(?:[+-]\d+)?", _wf.strip())))
+                )
+                if (
+                    not isinstance(_wi, dict)
+                    or str(_wi.get("dir", "h")) not in ("h", "v")
+                    or not _wf_ok
+                    or ("len" in _wi and (not isinstance(_wi["len"], (int, float)) or isinstance(_wi["len"], bool) or float(_wi["len"]) <= 0))
+                    or ("amt" in _wi and (not isinstance(_wi["amt"], (int, float)) or isinstance(_wi["amt"], bool) or not math.isfinite(float(_wi["amt"]))))
+                ):
+                    fail(f"shot {sid}: INVALID_WHIP_SPEC — raw.whip[{_wi_idx}] invalid ({_wi!r})")
 
     for idx, bl in enumerate(raw.get("bells") or []):
         if not isinstance(bl, dict) or not _is_v3(bl.get("at")):

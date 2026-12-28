@@ -379,7 +379,7 @@ def _mix_pose(a, b, w: float, arc: float = 0.0, cells: set | None = None):
     fov = _lerp(a["fov"], b["fov"], w)
     da = _norm(_sub(a["look"], a["pos"]))
     db = _norm(_sub(b["look"], b["pos"]))
-    if "tgt" in a and "tgt" in b:
+    if ((not need_lift and l <= 15.0 and _dot(da, db) > 0.10) or need_lift) and "tgt" in a and "tgt" in b:
         w_t = min(1.0, w ** 0.72) if need_lift else w
         tgt = _vlerp(a["tgt"], b["tgt"], w_t)
         x_ndc = _lerp(a.get("xndc", 0.0), b.get("xndc", 0.0), w)
@@ -428,7 +428,7 @@ def _actor_state(fid: str, f: float, keys: dict, heights: dict, set_mobs: dict):
     return None
 
 
-def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict, ref_fwd=None):
+def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
     """Resolve live {pos, top, fwd, h, min_d} at shot frame f."""
     if isinstance(subj, str):
         if subj.startswith("face:"):
@@ -454,24 +454,14 @@ def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict, re
                 dx, dz = b["at"][0] - a["at"][0], b["at"][2] - a["at"][2]
                 span = math.hypot(dx, dz) + 0.85
                 if math.hypot(dx, dz) > 0.1:
-                    # Side-on E-W staging: always orbit from the +Z side. Deriving the side from the
-                    # actors' facing vectors flipped the whole orbit north whenever their look-at
-                    # facings crossed the fallback threshold (camera jumped across the set in 2 f).
-                    # N-S staging can still follow a strong shared facing, else use +Z-ish side.
-                    # `ref_fwd` locks the chosen side to the part's midpoint so a moving pair
-                    # crossing the E-W/N-S threshold never flips the lens to the other side.
+                    # perpendicular facing along average actor forward; on E-W staging (abs(dx)>abs(dz)) keep +Z unless actors clearly face North
+                    af_raw = _add(core.fwd(a["facing"], 1.0), core.fwd(b["facing"], 1.0))
                     p1 = _norm([-dz, 0.0, dx])
-                    if ref_fwd is not None:
-                        fwd = p1 if _dot(p1, ref_fwd) >= 0 else [-p1[0], 0.0, -p1[2]]
+                    if _len(af_raw) < 0.35 or (abs(dx) > abs(dz) and _norm(af_raw)[2] >= -0.45):
+                        fwd = p1 if p1[2] >= 0 else [-p1[0], 0.0, -p1[2]]
                     else:
-                        af_raw = _add(core.fwd(a["facing"], 1.0), core.fwd(b["facing"], 1.0))
-                        if abs(dx) >= abs(dz):
-                            fwd = p1 if p1[2] >= 0 else [-p1[0], 0.0, -p1[2]]
-                        elif _len(af_raw) < 0.6 or _norm(af_raw)[2] >= -0.45:
-                            fwd = p1 if p1[2] >= 0 else [-p1[0], 0.0, -p1[2]]
-                        else:
-                            af = _norm(af_raw)
-                            fwd = p1 if _dot(p1, af) >= 0 else [-p1[0], 0.0, -p1[2]]
+                        af = _norm(af_raw)
+                        fwd = p1 if _dot(p1, af) >= 0 else [-p1[0], 0.0, -p1[2]]
                 else:
                     fwd = core.fwd(a["facing"], 1.0)
                 return {"pos": [mid[0], low_y, mid[2]], "top": [mid[0], high_y, mid[2]], "fwd": fwd, "h": h, "span": span, "min_d": 2.4}
@@ -634,14 +624,12 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
         if "arc" not in spec:
             s["arc"] = float(s.get("arc", 0.03)) * 0.40
     elif camera_style == "simulation":
-        # Long-form 16:9 silent slapstick simulation: punchy locked cuts / snap zooms (NO slow lazy orbit pans!), zero-caption headroom
+        # Long-form 16:9 silent slapstick simulation: VARIED living camera moves (push, tilt, pull_back, diag orbit, snap_zoom, whip) —
+        # NEVER strip motion to dead statues! Ban repetitive identical slow horizontal pans, not movement itself.
         s["roll"] = 0.0
         s["rollTo"] = 0.0
-        if not raw_has_move and spec.get("shot") not in ("whip_pan", "crane_dive", "pull_back", "punch_in", "gag_snap", "quote_punch", "tilt_up", "tilt_drop"):
-            s["move"] = "cut"
-            mv = "cut"
         if "ease" not in raw and mv not in ("snap_zoom", "whip"):
-            s["ease"] = "expoOut" if mv == "snap_zoom" else "linear"
+            s["ease"] = "expoOut" if mv == "snap_zoom" else "cubicOut"
         if "blend" not in raw:
             s["blend"] = 0.0 if mv == "cut" else min(0.14, float(s.get("blend", 0.14)))
         if "headroom" not in raw:
@@ -664,28 +652,26 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
     if has_size:
         s["size0"] = spec["size"]
         s["size1"] = spec["sizeTo"] if has_size_to else s["size0"]
-    # Strip preset-inherited slow orbit drift on simulation shots unless caller explicitly requested it!
-    if camera_style == "simulation" and mv == "cut":
-        if not raw_has_az_to:
-            s["az1"] = s["az0"]
-        if not raw_has_el_to:
-            s["el1"] = s["el0"]
-        if not raw_has_fov_to:
-            s["fov1"] = s["fov0"]
-        if not raw_has_size_to:
-            s["size1"] = s["size0"]
     # Continuous motion guarantee (0/176 static holds across the 3 25k-view hits):
-    # if both azimuth & fov & size stay flat and caller didn't request move="cut"/"hold" or static_cam, add a live glide!
+    # if both azimuth & fov & size stay flat and caller didn't explicitly request static_cam / hold, add a lively VARIED glide!
     if (
-        mv not in ("cut", "hold")
-        and camera_style != "simulation"
+        mv != "hold"
         and not spec.get("static_cam")
         and abs(float(s["az1"]) - float(s["az0"])) < 1.0
+        and abs(float(s["el1"]) - float(s["el0"])) < 1.0
         and abs(float(s["fov1"]) - float(s["fov0"])) < 0.8
         and s["size0"] == s["size1"]
     ):
-        s["az1"] = round(float(s["az0"]) + (16.0 if float(s["az0"]) <= 0 else -16.0), 1)
-        s["fov1"] = round(max(34.0, float(s["fov0"]) - 6.0), 1)
+        _sim_rot = int(round(abs(float(s.get("az0", 0.0))) * 3 + abs(float(s.get("fov0", 46.0))))) % 3
+        if camera_style == "simulation" and _sim_rot == 0:
+            s["fov1"] = round(max(34.0, float(s["fov0"]) - 7.0), 1)
+            s["el1"] = round(max(-6.0, float(s["el0"]) - 3.0), 1)
+        elif camera_style == "simulation" and _sim_rot == 1:
+            s["el1"] = round(min(28.0, float(s["el0"]) + 9.0), 1)
+            s["fov1"] = round(min(58.0, float(s["fov0"]) + 5.0), 1)
+        else:
+            s["az1"] = round(float(s["az0"]) + (16.0 if float(s["az0"]) <= 0 else -16.0), 1)
+            s["fov1"] = round(max(34.0, float(s["fov0"]) - 6.0), 1)
     if "headroom" not in s:
         subj_str = str(s["subject"]) if isinstance(s["subject"], str) else ""
         s["headroom"] = 0.12 if (subj_str.startswith("face:") or s["size1"] in ("close", "ecu")) else 0.14
@@ -777,22 +763,111 @@ def _clear_solid(pos, top, cells: set):
     return p
 
 
-def _target_ctx(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, set_mobs: dict):
-    """Geometry + base pose for a director-cam part at frame f (pure; no collision choices)."""
+_FACE_NORMAL = {"+z": (0.0, 0.0, 1.0), "-z": (0.0, 0.0, -1.0), "+x": (1.0, 0.0, 0.0), "-x": (-1.0, 0.0, 0.0)}
+
+
+def infer_gaze_target(s_spec: dict | None, f: float, keys: dict, heights: dict, set_mobs: dict) -> dict | None:
+    """Infer what the shot subject is actively looking at (sky / TV / phone / dog / prop) without forcing cam-stares."""
+    if not isinstance(s_spec, dict):
+        return None
+    raw = s_spec.get("raw") or {}
+    cam_spec = s_spec.get("cam") or {}
+    tags = [str(t).lower() for t in (raw.get("tags") or []) if isinstance(t, str)]
+    subj_ids = _subject_actor_ids(cam_spec.get("subject") or s_spec.get("subject"))
+    if not subj_ids:
+        subj_ids = set(keys.keys())
+    gt = cam_spec.get("gazeTarget")
+    if isinstance(gt, (list, tuple)) and len(gt) >= 3:
+        gp = [float(gt[0]), float(gt[1]), float(gt[2])]
+        ref_y = max((_actor_state(a, f, keys, heights, set_mobs)["at"][1] + heights.get(a, 1.8) for a in subj_ids if _actor_state(a, f, keys, heights, set_mobs)), default=1.8)
+        return {"kind": "sky" if gp[1] > ref_y + 0.9 else ("low_prop" if gp[1] < ref_y - 0.9 else "prop"), "at": gp}
+    acts_map = s_spec.get("acts") or {}
+    for aid in subj_ids:
+        st = _actor_state(aid, f, keys, heights, set_mobs)
+        if not st or st.get("hidden"):
+            continue
+        for act in (acts_map.get(aid) or []):
+            if not isinstance(act, dict):
+                continue
+            af = float(act.get("f") or 0) if isinstance(act.get("f"), (int, float)) else 0.0
+            alen = float(act.get("len") or 30) if isinstance(act.get("len"), (int, float)) else 30.0
+            if act.get("kind") == "lookUp" and af - 2.0 <= f <= af + alen + 4.0:
+                if isinstance(act.get("target"), (list, tuple)) and len(act["target"]) >= 3:
+                    return {"kind": "sky", "at": [float(v) for v in act["target"][:3]]}
+                fw = core.fwd(st["facing"], 4.5)
+                return {"kind": "sky", "at": [st["at"][0] + fw[0], st["at"][1] + st["h"] + 4.8, st["at"][2] + fw[2]]}
+    if any(t == "sky_reveal" or t.startswith("sky_reveal:") for t in tags):
+        for aid in subj_ids:
+            st = _actor_state(aid, f, keys, heights, set_mobs)
+            if st and not st.get("hidden"):
+                fw = core.fwd(st["facing"], 4.5)
+                return {"kind": "sky", "at": [st["at"][0] + fw[0], st["at"][1] + st["h"] + 4.8, st["at"][2] + fw[2]]}
+    prop_tag = any(t.startswith(("looking_at_prop:", "target_prop:", "gaze_reveal")) for t in tags)
+    texts = [tx for tx in (raw.get("texts") or []) if isinstance(tx, dict) and isinstance(tx.get("at"), (list, tuple)) and len(tx["at"]) >= 3]
+    if texts:
+        for aid in subj_ids:
+            st = _actor_state(aid, f, keys, heights, set_mobs)
+            if not st or st.get("hidden"):
+                continue
+            fw = core.fwd(st["facing"], 1.0)
+            for tx in texts:
+                tp = [float(tx["at"][0]), float(tx["at"][1]), float(tx["at"][2])]
+                dx, dz = tp[0] - st["at"][0], tp[2] - st["at"][2]
+                d_xz = math.hypot(dx, dz)
+                if 0.35 <= d_xz <= 8.5 and ((dx * fw[0] + dz * fw[2]) / d_xz > 0.25 or prop_tag):
+                    return {"kind": "prop", "at": tp, "face": str(tx.get("face") or "+z")}
+    if prop_tag:
+        for aid in subj_ids:
+            st = _actor_state(aid, f, keys, heights, set_mobs)
+            if not st or st.get("hidden"):
+                continue
+            for act in (acts_map.get(aid) or []):
+                if isinstance(act, dict) and isinstance(act.get("target"), (list, tuple)) and len(act["target"]) >= 3:
+                    tp = [float(v) for v in act["target"][:3]]
+                    return {"kind": "low_prop" if tp[1] < st["at"][1] + 0.9 else "prop", "at": tp}
+    return None
+
+
+def gaze_cam_spec(actor: str, target, *, kind: str = "auto", split: float = 0.45) -> dict:
+    """Build a 2-beat gaze-driven camera spec: Beat 1 frames actor looking; Beat 2 tilts/cuts to what they see."""
+    if kind == "auto":
+        kind = "sky" if (isinstance(target, (list, tuple)) and len(target) >= 3 and float(target[1]) > 3.0) else "prop"
+    if kind == "sky":
+        return {
+            "shots": [
+                {"shot": "low_angle", "subject": actor, "elevation": -8, "elevationTo": -2, "end": f"mid"},
+                {"shot": "tilt_up", "subject": {"at": list(target), "h": 2.2} if isinstance(target, (list, tuple)) else target,
+                 "elevation": -10, "elevationTo": 22, "start": "mid", "move": "push"},
+            ],
+            "gazeTarget": list(target) if isinstance(target, (list, tuple)) else None,
+        }
+    return {
+        "shots": [
+            {"shot": "three_quarter", "subject": actor, "end": "mid", "allow_ots": True},
+            {"shot": "over_shoulder", "subject": {"at": list(target), "h": 1.4} if isinstance(target, (list, tuple)) else target,
+             "start": "mid", "allow_ots": True, "move": "push"},
+        ],
+        "gazeTarget": list(target) if isinstance(target, (list, tuple)) else None,
+    }
+
+
+def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, set_mobs: dict, cells: set, light_cells: set | None = None, s_spec: dict | None = None):
     u = _clamp((f - f0) / max(1e-6, float(f1 - f0)), 0.0, 1.0)
     e = _ease_fn(s["ease"])(u)
-    _subj_s0 = str(s.get("subject") or "")
-    _pair = isinstance(s.get("subject"), str) and _subj_s0.startswith(("two:", "group:"))
-    S_ref = _subject_state(s["subject"], 0.5 * (f0 + f1), keys, heights, set_mobs) if _pair else None
-    S = _subject_state(s["subject"], f, keys, heights, set_mobs, ref_fwd=(S_ref["fwd"] if S_ref else None))
+    S = _subject_state(s["subject"], f, keys, heights, set_mobs)
     subj_ids = _subject_actor_ids(s.get("subject"))
+    gaze = infer_gaze_target(s_spec, f, keys, heights, set_mobs)
     az = _lerp(s["az0"], s["az1"], e)
-    # Keep single-actor frontal shots out of back-of-head angles unless caller explicitly allows rear framing!
+    # Keep single-actor frontal shots out of back-of-head angles unless caller allows rear/OTS prop inspection!
     _subj_s = str(s.get("subject") or "")
     _is_single = isinstance(s.get("subject"), str) and not _subj_s.startswith(("two:", "group:"))
-    if _is_single and not s.get("allow_rear") and s.get("shot") != "follow_rear" and abs(az) > 72.0:
+    _ots_ok = bool(s.get("allow_rear") or s.get("allow_ots") or s.get("shot") in ("follow_rear", "over_shoulder", "ots_left", "ots_right", "ots_dialogue") or (gaze and gaze["kind"] == "prop"))
+    if _is_single and not _ots_ok and abs(az) > 72.0:
         az = math.copysign(48.0, az)
     el = _lerp(s["el0"], s["el1"], e)
+    if gaze and gaze["kind"] == "sky" and not s.get("allow_top_down") and not s.get("static_cam"):
+        # Tilt up smoothly to follow upward gaze instead of staying stuck front-on or top-down!
+        el = min(el, -8.0) if el > 14.0 else el
     fov = _lerp(s["fov0"], s["fov1"], e)
     f0_val = SIZE_FRAC.get(s["size0"], 0.58) if isinstance(s["size0"], str) else float(s["size0"])
     f1_val = SIZE_FRAC.get(s["size1"], 0.58) if isinstance(s["size1"], str) else float(s["size1"])
@@ -805,18 +880,21 @@ def _target_ctx(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, 
         d = max(d, d_span)
     d = max(d, S.get("min_d", 2.0), float(s.get("min_d", 0.0)))
     fa = math.atan2(S["fwd"][0], S["fwd"][2])
-    # Bias opposing two:/group: shots onto a 3/4 diagonal so neither E-W nor N-S pairs read as
-    # flat side profiles. Keep the bias side fixed for the whole part: using copysign(..., az)
-    # flipped it as az crossed 0, teleporting the lens ~12 m between two sampled frames.
+    # Bias opposing two:/group: shots onto a 3/4 diagonal so neither E-W nor N-S pairs read as flat side profiles
     if isinstance(s.get("subject"), str) and s["subject"].startswith(("two:", "group:")):
-        _bs = 1.0 if (float(s.get("az0", 0.0)) + float(s.get("az1", 0.0))) >= 0.0 else -1.0
-        _rf = S_ref["fwd"] if S_ref else S["fwd"]
-        if abs(S["fwd"][0]) > 0.85 or abs(_rf[0]) > 0.85:
-            fa += _bs * 28.0 * DEG
-        elif abs(_rf[2]) > 0.85:
-            fa += _bs * 22.0 * DEG
+        if abs(S["fwd"][0]) > 0.85 and abs(az) < 22.0:
+            fa += math.copysign(28.0 * DEG, az if abs(az) > 1.0 else 1.0)
+        elif abs(S["fwd"][2]) > 0.85 and abs(az) < 18.0:
+            fa += math.copysign(22.0 * DEG, az if abs(az) > 1.0 else 1.0)
     center = [S["pos"][0], S["pos"][1] + S["h"] * 0.5, S["pos"][2]]
     chest = [S["pos"][0], S["pos"][1] + S["h"] * 0.6, S["pos"][2]]
+    aim_tgt = list(S["top"])
+    if gaze and not s.get("static_cam"):
+        if gaze["kind"] == "sky":
+            g_blend = 0.25 + 0.35 * e
+            aim_tgt = _vlerp(S["top"], gaze["at"], g_blend)
+        elif gaze["kind"] in ("prop", "low_prop"):
+            aim_tgt = _vlerp(S["top"], gaze["at"], 0.40)
 
     def cand_pos(az_deg: float, el_deg: float, scale_d: float = 1.0):
         th = fa + az_deg * DEG
@@ -828,116 +906,48 @@ def _target_ctx(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, 
             center[2] + math.cos(elr) * math.cos(th) * dist,
         ]
 
-    def place(da: float, de: float, scale_d: float):
-        if da == 0.0 and de == 0.0 and scale_d == 1.0:
-            return cand_pos(az, el, 1.0)
-        return cand_pos(az + da, min(78.0, max(-15.0, el + de)), scale_d)
-
-    return {"e": e, "S": S, "subj_ids": subj_ids, "az": az, "el": el, "fov": fov,
-            "center": center, "chest": chest, "cand_pos": cand_pos, "place": place}
-
-
-def _pose_bad(pt, ctx: dict, f: float, keys: dict, heights: dict, set_mobs: dict, cells: set, light_cells: set | None) -> bool:
-    S, chest, subj_ids = ctx["S"], ctx["chest"], ctx["subj_ids"]
-    if cells and (_blocked_pt(pt, cells) or _los_blocked(pt, S["top"], cells) or _los_blocked(pt, chest, cells)):
-        return True
-    if cells:
-        for sid in subj_ids:
-            st = _actor_state(sid, f, keys, heights, set_mobs)
-            if not st:
-                continue
-            at, h = st["at"], st["h"]
-            if (_los_blocked(pt, [at[0], at[1] + h * 0.9, at[2]], cells)
-                    or _los_blocked(pt, [at[0], at[1] + h * 0.62, at[2]], cells)):
-                return True
-    if _near_emissive(pt, light_cells):
-        return True
-    if _actor_blocked(pt, f, keys, heights, set_mobs):
-        return True
-    if _sightline_actor_blocked(pt, chest, f, keys, heights, set_mobs, exclude_ids=subj_ids):
-        return True
-    for sid in subj_ids:
-        st = _actor_state(sid, f, keys, heights, set_mobs)
-        if not st:
-            continue
-        at, h = st["at"], st["h"]
-        tgt = [at[0], at[1] + h * 0.65, at[2]]
-        if _sightline_actor_blocked(pt, tgt, f, keys, heights, set_mobs, exclude_ids={sid}):
-            return True
-    return False
-
-
-def _dodge_candidates():
-    """Stable offset candidates (yaw offset, elevation offset, distance scale), nearest-first."""
-    out = [(0.0, 0.0, 1.0)]
-    for de in (0.0, 10.0, 20.0, 28.0):
-        for scale_d in (1.0, 0.85, 0.72, 1.15, 1.32):
-            for da in (0.0, 22.0, -22.0, 42.0, -42.0, 62.0, -62.0):
-                t = (float(da), float(de), float(scale_d))
-                if t not in out:
-                    out.append(t)
-    for scale_d in (1.0, 1.2):
-        for da in (85.0, -85.0, 115.0, -115.0, 150.0, -150.0, 180.0):
-            for de in (6.0, 16.0):
-                t = (float(da), float(de), float(scale_d))
-                if t not in out:
-                    out.append(t)
-    cost = lambda t: abs(t[0]) + t[1] * 0.7 + abs(t[2] - 1.0) * 55.0
-    return sorted(out, key=cost)
-
-
-def _pick_dodge(s: dict, keys: dict, heights: dict, set_mobs: dict, cells: set, light_cells: set | None, f0: int, f1: int):
-    """Choose ONE collision/occlusion-safe offset for the whole part.
-
-    Evaluating fallback candidates per frame made the lens teleport between angles whenever a moving
-    actor or wall clipped one frame (buildings crossed in 2 frames, CAM_SOLID/WALL). Pick the
-    nearest offset that stays clear over sampled frames of the entire part instead.
-    """
-    if not cells and not keys and not set_mobs:
-        return (0.0, 0.0, 1.0)
-    n_s = 10
-    frames = sorted({int(round(f0 + (f1 - f0) * i / n_s)) for i in range(n_s + 1)})
-    ctxs = [(f, _target_ctx(s, f, f0, f1, keys, heights, set_mobs)) for f in frames]
-    best = (0.0, 0.0, 1.0)
-    best_key = None
-    for da, de, scale_d in _dodge_candidates():     # sorted by cost
-        valid = 0
-        for f, ctx in ctxs:
-            cp = ctx["place"](da, de, scale_d)
-            if cp[1] >= 0.35 and not _pose_bad(cp, ctx, f, keys, heights, set_mobs, cells, light_cells):
-                valid += 1
-        cost = abs(da) + de * 0.7 + abs(scale_d - 1.0) * 55.0
-        key = (-valid, cost)
-        if best_key is None or key < best_key:
-            best_key = key
-            best = (da, de, scale_d)
-        if valid == len(ctxs):                       # first all-valid in cost order is optimal
-            break
-    return best
-
-
-def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, set_mobs: dict, cells: set, light_cells: set | None = None):
-    ctx = _target_ctx(s, f, f0, f1, keys, heights, set_mobs)
-    S, subj_ids = ctx["S"], ctx["subj_ids"]
-    place = ctx["place"]
-    dodge = s.get("_dodge") or (0.0, 0.0, 1.0)
-    pos = place(*dodge)
-    bad_pt = lambda pt: _pose_bad(pt, ctx, f, keys, heights, set_mobs, cells, light_cells)
+    pos = cand_pos(az, el)
+    g_norm = _FACE_NORMAL.get(gaze.get("face", "")) if gaze and gaze.get("face") else None
+    g_pt = gaze.get("at") if gaze else None
+    bad_pt = lambda pt: (
+        (bool(cells) and (_blocked_pt(pt, cells) or _los_blocked(pt, S["top"], cells) or _los_blocked(pt, chest, cells)))
+        or _near_emissive(pt, light_cells)
+        or _actor_blocked(pt, f, keys, heights, set_mobs)
+        or _sightline_actor_blocked(pt, chest, f, keys, heights, set_mobs, exclude_ids=subj_ids)
+        or (g_norm is not None and g_pt is not None and (pt[0] - g_pt[0]) * g_norm[0] + (pt[2] - g_pt[2]) * g_norm[2] <= 0.25)
+    )
     if not s.get("wipe") and not s.get("keepAngle") and bad_pt(pos):
-        # Unexpected frame-level obstruction (moving actor crossing): stay deterministic, no wild flip.
         found = False
-        for cand in _dodge_candidates()[1:]:
-            cp = place(*cand)
-            if cp[1] >= 0.35 and not bad_pt(cp):
-                pos = cp
-                found = True
+        # Exhaust front/side angles across heights and distances FIRST so obstacles never flip the camera behind an actor's back!
+        for de in (0.0, 10.0, 20.0, 28.0):
+            for scale_d in (1.0, 0.85, 0.72, 1.15, 1.32):
+                for da in (0.0, 22.0, -22.0, 42.0, -42.0, 62.0, -62.0):
+                    cp = cand_pos(az + da, min(38.0, el + de), scale_d)
+                    if cp[1] >= 0.35 and not bad_pt(cp):
+                        pos = cp
+                        found = True
+                        break
+                if found:
+                    break
+            if found:
                 break
         if not found:
-            pos = place(0.0, 0.0, 1.0)
+            for scale_d in (1.0, 1.2):
+                for da in (85.0, -85.0, 115.0, -115.0, 150.0, -150.0, 180.0):
+                    for de in (6.0, 16.0):
+                        cp = cand_pos(az + da, min(36.0, el + de), scale_d)
+                        if cp[1] >= 0.35 and not bad_pt(cp):
+                            pos = cp
+                            found = True
+                            break
+                    if found:
+                        break
+                if found:
+                    break
     if not s.get("wipe"):
         pos = _clear_solid(pos, S["top"], cells)
-    roll_deg = _lerp(s.get("roll0", 0.0), s.get("roll1", 0.0), ctx["e"])
-    return _aim_pose(pos, S["top"], ctx["fov"], _aspect(), s["lead"], 1.0 - 2.0 * float(s["headroom"]), roll_deg)
+    roll_deg = _lerp(s.get("roll0", 0.0), s.get("roll1", 0.0), e)
+    return _aim_pose(pos, aim_tgt, fov, _aspect(), s["lead"], 1.0 - 2.0 * float(s["headroom"]), roll_deg)
 
 
 # The point a bare `subject: [x, y, z]` aims at. 1.5 m is a standing ADULT's chest; a child, a
@@ -1060,9 +1070,6 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
         parts[i]["f1"] = max(parts[i]["f0"] + 1, parts[i]["f1"])
     parts[-1]["f1"] = max(parts[-1]["f0"] + 1, n - 1)
 
-    for p in parts:
-        p["_dodge"] = _pick_dodge(p, keys, heights, set_mobs, cells, light_cells, p["f0"], p["f1"])
-
     whips = []
     for p in parts:
         if p["move"] == "whip" or p.get("blur"):
@@ -1070,7 +1077,7 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
 
     def eval_part(idx: int, f: float):
         p = parts[idx]
-        tgt = _shot_target(p, f, p["f0"], p["f1"], keys, heights, set_mobs, cells, light_cells=light_cells)
+        tgt = _shot_target(p, f, p["f0"], p["f1"], keys, heights, set_mobs, cells, light_cells=light_cells, s_spec=s_spec)
         if idx == 0:
             if prev_pose is None or c.get("cut") or p["move"] == "cut" or not continuous:
                 return tgt

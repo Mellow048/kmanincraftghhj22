@@ -23,6 +23,10 @@ export type TextSpec = {
   onSign?: V3;
   /** letter height in blocks (default 0.3: 7 font pixels of 0.043) */
   height?: number;
+  /** optional backing panel bounds in blocks — text auto-shrinks to fit inside (prevents overflow/clipping) */
+  maxWidth?: number; maxHeight?: number;
+  /** inner fill fraction of maxWidth/maxHeight (default 0.88) */
+  pad?: number;
   mode?: "carved" | "painted" | "chalk";
   /** painted / chalk letter colour (default painted "#f1ead8", chalk "#e9e2cc") */
   color?: string;
@@ -89,6 +93,29 @@ export const wordLight = (s: TextSpec, wi: number, f: number) => {
   return { k, flash };
 };
 
+/** clamp font unit size so laid-out text fits safely inside optional backing panel bounds */
+export const fitTextUnit = (L: TextLayout, height = 0.3, maxWidth?: number, maxHeight?: number, pad = 0.88): number => {
+  let unit = height / 7;
+  const p = Math.max(0.2, Math.min(1, pad));
+  if (maxWidth !== undefined && maxWidth > 0) unit = Math.min(unit, (maxWidth * p) / (L.w + 2));
+  if (maxHeight !== undefined && maxHeight > 0) unit = Math.min(unit, (maxHeight * p) / (L.h + 2));
+  return Math.max(0.002, unit);
+};
+
+/** map Minecraft yaw degrees (0=+z, -90=+x, 180=-z, 90=-x) to the closest outward BlockText face */
+export const facingToFaceDir = (facingDeg: number): FaceDir => {
+  const a = (((facingDeg % 360) + 540) % 360) - 180;
+  if (Math.abs(a) <= 45) return "+z";
+  if (Math.abs(a) >= 135) return "-z";
+  return a < 0 ? "+x" : "-x";
+};
+
+/** true when the text plane normal faces toward `camPos` (never backwards) */
+export const textFacesCamera = (face: FaceDir, at: V3, camPos: V3): boolean => {
+  const n: V3 = face === "-z" ? [0, 0, -1] : face === "+z" ? [0, 0, 1] : face === "-x" ? [-1, 0, 0] : [1, 0, 0];
+  return n[0] * (camPos[0] - at[0]) + n[1] * (camPos[1] - at[1]) + n[2] * (camPos[2] - at[2]) > 0;
+};
+
 /** one text block; `plane` (itw-02 R8 tread text) overrides the face frame: rotation of a +z plane and its normal
  *  (a text lying on a tread's top face) */
 export const TextOne: React.FC<{ s: TextSpec; plane?: { rot: THREE.Euler; n: V3 } }> = ({ s, plane }) => {
@@ -99,7 +126,7 @@ export const TextOne: React.FC<{ s: TextSpec; plane?: { rot: THREE.Euler; n: V3 
     const t = pixelTex(baseCanvas(L, mode, s.color ?? (mode === "chalk" ? "#e9e2cc" : "#f1ead8")));
     return { base: t, words: L.words.map((_, i) => pixelTex(wordCanvas(L, i))) };
   }, [L, mode, s.color]);
-  const h = s.height ?? 0.3, unit = h / 7, W = (L.w + 2) * unit, H = (L.h + 2) * unit;
+  const unit = fitTextUnit(L, s.height ?? 0.3, s.maxWidth, s.maxHeight, s.pad ?? 0.88), W = (L.w + 2) * unit, H = (L.h + 2) * unit;
   const rot = plane?.rot ?? faceRot(s.face);
   const n: V3 = plane?.n ?? (s.face === "-z" ? [0, 0, -1] : s.face === "+z" ? [0, 0, 1] : s.face === "-x" ? [-1, 0, 0] : [1, 0, 0]);
   const at = s.at ?? [0, 0, 0];
@@ -276,8 +303,9 @@ const onSignSpec = (s: TextSpec, lw: LoadedWorld): TextSpec => {
   const at: V3 = [...mid]; at[ax] = plus ? B.max[ax] : B.min[ax];
   const bw = B.max[2 - ax] - B.min[2 - ax], bh = B.max[1] - B.min[1];
   const L = layoutText(s.text);
-  const height = s.height ?? 7 * Math.min((bw * 0.82) / (L.w + 2), (bh * 0.7) / (L.h + 2));
-  return { mode: "painted", color: "#1d1a16", ...s, at, height };
+  const fitH = 7 * fitTextUnit(L, s.height ?? 7, bw, bh, s.pad ?? 0.84);
+  const maxW = s.maxWidth ?? bw, maxH = s.maxHeight ?? bh;
+  return { mode: "painted", color: "#1d1a16", ...s, at, height: fitH, maxWidth: maxW, maxHeight: maxH, pad: s.pad ?? 0.84 };
 };
 
 export const BlockTexts: React.FC<{ texts?: TextSpec[]; signs?: SignSpec[]; lw: LoadedWorld }> = ({ texts, signs, lw }) => (

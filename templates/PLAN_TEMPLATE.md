@@ -6,6 +6,10 @@
 ## 1. Story Snapshot (fill BEFORE coding!)
 - **Slug / Topic:** `{{SLUG}}` / `{{TOPIC}}`
 - **One-line premise:** (concrete character + visible Minecraft obstacle — readable on mute; original, NOT a reskin of a reference!)
+- **3-Question Retention Gimmick (MANDATORY for `simulation` & viral hooks!):**
+  - **Why are they fighting / acting?:** (visible trigger prop or rule in Shots 01–02)
+  - **What is the goal?:** (visible prize/objective tracked on screen or in `sim_sidebar`)
+  - **Why keep watching?:** (open escalation question / countdown / final winner paid off in the last 3 shots — NEVER clone the orchard apple-caper template!)
 - **Frame-0 hook (0-3s):** (what a 9-year-old can draw with zero text; contrast/question/paradox in line 1!)
 - **Costly causal act:** (what the hero risks on screen)
 - **Witness:** (who sees it on screen)

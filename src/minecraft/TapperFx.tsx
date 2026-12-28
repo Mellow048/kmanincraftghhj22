@@ -409,10 +409,17 @@ export const tapperFilter = (d: D, frame: number): string => {
   return parts.join(" ");
 };
 const whipAt = (d: NonNullable<D>, frame: number): { dir: "h" | "v"; px: number } | null => {
-  for (const w of d.whip ?? []) {
-    const len = w.len ?? 8, u = (frame - w.f) / len;
+  const rawWhip = d.whip as unknown;
+  const list = Array.isArray(rawWhip) ? rawWhip : rawWhip && typeof rawWhip === "object" ? [rawWhip as WhipSpec] : [];
+  for (const w of list) {
+    if (!w || typeof w !== "object") continue;
+    const rawLen = Number(w.len ?? 8);
+    const len = Number.isFinite(rawLen) && rawLen > 0 ? rawLen : 8;
+    const u = (frame - w.f) / len;
     if (u < 0 || u > 1) continue;
-    return { dir: w.dir ?? "h", px: Math.sin(Math.PI * u) * 46 * (w.amt ?? 1) };
+    const rawDir = String(w.dir ?? "h");
+    const dir: "h" | "v" = rawDir === "v" || rawDir === "up" || rawDir === "down" ? "v" : "h";
+    return { dir, px: Math.sin(Math.PI * u) * 46 * (w.amt ?? 1) };
   }
   return null;
 };

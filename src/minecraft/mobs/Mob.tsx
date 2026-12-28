@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { POTION_KEY, POTION_OVERLAY, potionTex } from "../props/PotionItem";
 import { CROSSBOW_TEX, PLAYER_ITEM_TEX, slotIndex, type Cube, type MobModel, type Part } from "./models";
 import { geometryOf, skinMaterial, depthMaterial } from "./boxMesh";
-import { actOffsets, type Act, type ActOffsets } from "./acts";
+import { actOffsets, velScaleAt, type Act, type ActOffsets } from "./acts";
 import { mobLife, type BodySize } from "./life";
 import { headShakeYaw, zombieLurch } from "./villager";
 import { Puffs } from "./Puffs";
@@ -288,6 +288,7 @@ export type MobPose = { age: number; action: MobAction; /** the cat sits (the `s
   /** acting beats (tap, wave, talk ...) and the video frame they are keyed on */ acts?: Act[]; frame?: number;
   /** how much of the chicken's own idle peck / ruffle to keep (mc-chickenfall acts quiet it, default 1) */ idleK?: number;
   /** gaitSync: leg phase from the distance walked (replaces the time-based cycle) and the ground speed */ stride?: number; speed?: number;
+  /** opt-out for velocity-coupled gait settling (e.g. walking on a literal treadmill/conveyor) */ allowTreadmill?: boolean;
   /** dir.motion "vanilla": the game's straight-limbed swing and idle (types.ts ThunderFxDir.motion) */ vanilla?: boolean;
   /** optional mud disguise 0..1 (rain wash-off reveal) */ mud?: number; makeup?: number;
   /** baby mob scale awareness (accurate headAngles eye height) */ baby?: boolean;
@@ -319,11 +320,11 @@ const isZombie = (model: MobModel) => model.rig === "humanoid" && model.defaultT
 /** the acting offsets for this moment. Humanoids get the full act set; the quadruped rigs (cat, cow, pig, sheep,
  *  chicken, horse) get the body / head channel of the same set — a crouch, a leap, a tremble, a head toss — so an
  *  animal can be directed instead of standing frozen while the narration talks about it. */
-export const mobActs = (model: MobModel, parts: Map<string, THREE.Group>, at: THREE.Vector3, yawRad: number, acts: Act[] | undefined, frame: number) => {
+export const mobActs = (model: MobModel, parts: Map<string, THREE.Group>, at: THREE.Vector3, yawRad: number, acts: Act[] | undefined, frame: number, motion?: { speed?: number; allowTreadmill?: boolean }) => {
   if (!acts?.length) return null;
-  if (model.rig === "humanoid") return actOffsets(acts, frame, at, yawRad, parts.get("right_arm")?.position.y ?? 2, isZombie(model));
+  if (model.rig === "humanoid") return actOffsets(acts, frame, at, yawRad, parts.get("right_arm")?.position.y ?? 2, isZombie(model), motion);
   if (model.rig === "quadruped" || model.rig === "cat" || model.rig === "horse" || model.rig === "creeper") {
-    const o = actOffsets(QUAD_ACTS(acts), frame, at, yawRad, 2, false);
+    const o = actOffsets(QUAD_ACTS(acts), frame, at, yawRad, 2, false, motion);
     if (!o) return null;
     // limbs are the rig's own walk cycle: drop whatever the humanoid channels put there
     o.r = [0, 0, 0]; o.l = [0, 0, 0]; o.rW = 0; o.lW = 0; o.rE = 0; o.lE = 0;
@@ -382,12 +383,19 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
     if (b) { b.mid.rotation.x = 0; b.low.rotation.x = 0; b.mid.rotation.z = 0; b.low.rotation.z = 0; }
   }
   const { age, seed } = pose;
-  const run = pose.action === "run", walk = pose.action === "walk" || run;
+  // Velocity-coupled walk/run gait: ZERO walk-in-place when horizontal speed stops (unless allowTreadmill is set).
+  const velKnown = pose.speed !== undefined && !pose.allowTreadmill;
+  const spd = velKnown ? Math.max(0, pose.speed!) : undefined;
+  const velScale = velScaleAt(pose.speed, pose.allowTreadmill);
+  const isMovingAction = pose.action === "walk" || pose.action === "run";
+  const walk = isMovingAction && (!velKnown || velScale > 0.001);
+  const run = walk && pose.action === "run" && (!velKnown || spd! >= 0.09);
   // walk ~35 deg leg swing (a stroll; 0.75 read as a scissor split); run: a faster, longer sprint stride
   const synced = walk && pose.stride !== undefined, van = !!pose.vanilla;
   // vanilla: the game's limb phase runs at the swing amount per tick
-  const ls = synced ? pose.stride! : van ? age * (run ? VAN_RUN : VAN_WALK) * (walk ? 1 : 0) : run ? age * 0.85 : walk ? age * 0.55 : 0;
-  const amt = synced ? gaitAmt(pose.speed ?? 0, run, van) : van ? (run ? VAN_RUN : walk ? VAN_WALK : 0) : run ? 0.82 : walk ? 0.42 : 0;
+  const ls = !walk ? 0 : synced ? pose.stride! : van ? age * (run ? VAN_RUN : VAN_WALK) : run ? age * 0.85 : age * 0.55;
+  const rawAmt = !walk ? 0 : synced ? gaitAmt(spd ?? pose.speed ?? 0, run, van) : van ? (run ? VAN_RUN : VAN_WALK) : run ? 0.82 : 0.42;
+  const amt = rawAmt * velScale;
   const rx = (n: string, v: number) => { const g = parts.get(n); if (g) g.rotation.x += v; };
   const ry = (n: string, v: number) => { const g = parts.get(n); if (g) g.rotation.y += v; };
   const rz = (n: string, v: number) => { const g = parts.get(n); if (g) g.rotation.z += v; };
@@ -396,7 +404,7 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
   const swing = Math.cos(ls * 0.6662), anti = Math.cos(ls * 0.6662 + Math.PI);
   const sw = Math.sin(ls * 0.6662), walkK = amt / 0.42;
   const zombie = isZombie(model);
-  const ac: ActOffsets | null = acIn !== undefined ? acIn : mobActs(model, parts, at, yawRad, pose.acts, pose.frame ?? 0);
+  const ac: ActOffsets | null = acIn !== undefined ? acIn : mobActs(model, parts, at, yawRad, pose.acts, pose.frame ?? 0, { speed: pose.speed, allowTreadmill: pose.allowTreadmill });
   const lean = legComp ?? ac?.body.pitch ?? 0;
   if (model.rig === "quadruped" || model.rig === "cat" || model.rig === "creeper" || model.rig === "horse") {
     rx("right_hind_leg", swing * 1.4 * amt); rx("left_hind_leg", anti * 1.4 * amt);
@@ -800,7 +808,7 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
   const atV = useMemo(() => new THREE.Vector3(...at), [at]);
   const outer = useRef<THREE.Group>(null);
   const frame = pose.frame ?? 0;
-  const ac = mobActs(model, built.parts, atV, yawRad, pose.acts, frame);
+  const ac = mobActs(model, built.parts, atV, yawRad, pose.acts, frame, { speed: pose.speed, allowTreadmill: pose.allowTreadmill });
   // spawn / hurt / poof (mobs/life.ts): visibility, scale-in, red overlay, death roll, knockback, particles
   const life = mobLife(pose.acts, frame, at, yawRad, built.size, model.rig === "humanoid", pose.seed);
   const ms0 = model.scale ?? 1, bs0 = (baby ? 0.5 : 1) * ms0;
@@ -819,12 +827,21 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
   ) : {};
   const body = { dy: 0, pitch: 0, roll: 0, yaw: 0, fwd: 0, lat: 0, ...acBody };
   body.yaw += ck.yaw; body.fwd += ck.fwd * bs0;
+  const velScale = velScaleAt(pose.speed, pose.allowTreadmill);
   if (model.rig === "humanoid") {
     const a = pose.age, sd = pose.seed;
     if (pose.vanilla) { /* the game: body upright, no sprint lean or bob, no idle sway */ }
-    else if (pose.action === "run") { const ph = a * 0.85 * 0.6662; body.pitch += 0.22; body.dy += 0.05 * Math.abs(Math.sin(ph)); body.roll += 0.04 * Math.sin(ph); }
-    else if (pose.action === "idle") { body.roll += Math.sin(a * 0.055 + sd) * 0.024; body.dy += Math.sin(a * 0.14 + sd) * 0.012; body.pitch += Math.sin(a * 0.11 + sd + 1) * 0.014; }
-  } else if (pose.action === "idle" && !pose.vanilla) {
+    else if (pose.action === "run" && velScale > 0.001) {
+      const ph = a * 0.85 * 0.6662;
+      body.pitch += 0.22 * velScale;
+      body.dy += 0.05 * Math.abs(Math.sin(ph)) * velScale;
+      body.roll += 0.04 * Math.sin(ph) * velScale;
+    } else if (pose.action === "idle" || velScale <= 0.001) {
+      body.roll += Math.sin(a * 0.055 + sd) * 0.024;
+      body.dy += Math.sin(a * 0.14 + sd) * 0.012;
+      body.pitch += Math.sin(a * 0.11 + sd + 1) * 0.014;
+    }
+  } else if ((pose.action === "idle" || velScale <= 0.001) && !pose.vanilla) {
     // Organic weight shift & breathing across non-humanoid rigs (villagers, creepers, golems, cats) so pauses never freeze into plastic statues
     const a = pose.age, sd = pose.seed;
     const isCatSit = model.rig === "cat" && pose.acts?.some((x) => x.kind === "sit" && frame >= x.f - 4);
@@ -873,16 +890,24 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     // lying down: the head mostly rests
     if (headG && hb && root && root.lie > 0) { const d = 1 - 0.75 * root.lie; headG.rotation.y = hb.y + (headG.rotation.y - hb.y) * d; headG.rotation.x = hb.x + (headG.rotation.x - hb.x) * d; }
     if (built.exprOverlay) {
-      const { expr } = mobExprState(pose.acts, frame);
-      const { mesh, isPiglin, skinHex } = built.exprOverlay;
+      const { expr, bounce } = mobExprState(pose.acts, frame);
+      const { mesh, isPiglin, skinHex, eyeY, pupilHex, hairHex } = built.exprOverlay;
       const mVal = pose.mud ?? 0, mkVal = pose.makeup ?? 0;
       const mudTier = mVal >= 0.65 ? 2 : mVal > 0.15 ? 1 : 0;
       const makeupTier = mkVal >= 0.65 ? 2 : mkVal > 0.15 ? 1 : 0;
       const effHex = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).skinHex : (pose.vampire && makeupTier) ? makeupVariant(built.tex0, makeupTier as 1 | 2).skinHex : pose.vampire ? vampireVariant(built.tex0).skinHex : skinHex;
-      const exTex = getExprTexture(expr, isPiglin, effHex);
+      const exTex = getExprTexture(expr, isPiglin, effHex, eyeY, pupilHex, hairHex);
       const mat = mesh.material as THREE.MeshLambertMaterial;
       if (mat.map !== exTex) { mat.map = exTex; mat.needsUpdate = true; }
-      mesh.visible = !!exTex;
+      mesh.visible = !!exTex && !pose.memeFace;
+      if (headG) {
+        if (headG.userData._exprBaseY === undefined) headG.userData._exprBaseY = headG.position.y;
+        headG.scale.set(bounce[0], bounce[1], bounce[0]);
+        headG.position.y = (headG.userData._exprBaseY as number) + (bounce[1] - 1) * 4.5;
+        if (bounce[1] !== 1) {
+          headG.rotation.x += (1 - bounce[1]) * 1.15;
+        }
+      }
     }
     // Simulation topic: 2D snap-swap meme/troll face decal over villager/actor head (hides nose while active)
     const headForMeme = built.parts.get(model.head);
@@ -965,7 +990,7 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     if (hat && model.rig === "humanoid") {
       const LAG = 2, MAX = 0.04;
       const prevPose = { ...pose, age: pose.age - LAG * (20 / 30), frame: frame - LAG };
-      const acPrev = mobActs(model, built.parts, atV, yawRad, pose.acts, frame - LAG);
+      const acPrev = mobActs(model, built.parts, atV, yawRad, pose.acts, frame - LAG, { speed: pose.speed, allowTreadmill: pose.allowTreadmill });
       const now = headAngles(model, atV, yawRad, pose, ac), was = headAngles(model, atV, yawRad, prevPose, acPrev);
       const dYaw = (was[0] + (acPrev?.body.yaw ?? 0)) - (now[0] + body.yaw), dPitch = (was[1] - (acPrev?.body.pitch ?? 0)) - (now[1] - body.pitch);
       hat.rotation.set(clamp(dPitch, MAX), -clamp(dYaw, MAX), 0, "ZYX");

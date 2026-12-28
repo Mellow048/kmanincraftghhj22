@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Starter 2-minute silent 16:9 (`1920x1080`) Simulation template built with `scripts/simkit.py`.
+"""Starter 2-minute silent 16:9 (`1920x1080`) Simulation example built with `scripts/simkit.py`.
+
+IMPORTANT — DO NOT COPY THIS PLOT ("ORCHARD CHAOS")! `reference_gate.py` blocks clones (`SIM_TEMPLATE_CLONE`).
+Invent an ORIGINAL 3-Question Visual Gimmick in PLAN.md first:
+  1. WHY are they fighting / acting?   (clear physical trigger prop in Shots 01-02)
+  2. WHAT is the goal?                 (clear prize/objective tracked on `sim_sidebar()`)
+  3. WHY keep watching until the end?  (escalating stakes + faster climax + winner/payoff in final 3 shots!)
 
 Every shot is a concrete physical CAUSE -> CONSEQUENCE -> REACTION -> WITNESS chain:
   - ZERO narration / zero TTS / zero `talk` acts (`captions.style = "none"`)
-  - Locked comedic tripod cuts, crisp `snap_zoom` punch-ins, vertical tilts, and whip transitions (NO slow pans!)
-  - Real physical props/trees matching exact action coordinates (`apple` drops from an actual oak tree canopy!)
-  - Motivated `meme_face()` snap-swaps fired on the EXACT consequence frame
-  - Event-locked `sound.json` SFX cues aligned to the stomp / drop / bite / peek / bonk / boom frame!
+  - Varied LIVING camera techniques (push, pull_back, tilt, diag orbit, snap_zoom, whip — ban REPETITIVE holds/pans, NOT motion!)
+  - Back half accelerates (shorter climax cuts + higher stakes/FX/toasts/booms than Act 1!)
+  - Motivated `meme_face()` snap-swaps fired on the EXACT consequence frame + event-locked SFX!
 """
 from __future__ import annotations
 
@@ -193,71 +198,73 @@ def build_autokey(proj_dir: Path) -> None:
             card="#004 sees the chest from the woods — prank time!",
             sidebar=_sb("SUNSET", 3, 72, 82),
         ),
-        # --- ACT 3: Night Chaos (TNT chest boom, synchronized panic, golem chase) ---
+        # --- ACT 3: Night Chaos (ACCELERATED pacing: 64-74f cuts + TNT chest boom + golem chase!) ---
         chest_surprise(
             "v003", [3.0, 0.0, 1.0], CHEST_POS,
-            loot="tnt", boom=True, set_name="square-night", dur=90,
+            loot="tnt", boom=True, set_name="square-night", dur=74,
             face_open="derp_bandaid", face_after="jaw_scream",
             card="#003 opens the rigged chest — BOOM!",
-            toast=sim_toast("KABOOM!", "#004 rigged the chest", kind="challenge", f=34, to=84),
-            sidebar=_sb("NIGHT", 0, 88, 90), mood="tense",
+            toast=sim_toast("KABOOM!", "#004 rigged the chest", kind="challenge", f=28, to=68),
+            sidebar=_sb("NIGHT", 0, 88, 74), mood="tense",
         ),
         group_react(
             {"v001": [-2.2, 0.0, 4.2], "v002": [-0.4, 0.0, 4.8], "v003": [1.5, 0.0, 4.2], "v004": [3.2, 0.0, 4.7]},
             [4.0, 0.6, -0.5], face="wrinkle_tear", item="apple",
-            set_name="square-night", dur=86,
+            set_name="square-night", dur=66,
             card="Everyone stares at the ruined apple pile in tears",
-            sidebar=_sb("NIGHT", 0, 92, 86), mood="sad",
+            sidebar=_sb("NIGHT", 0, 92, 66), mood="sad",
         ),
         look_up_spot(
             "v005", [1.0, 0.0, 4.2], APPLE_CANOPY_PT,
-            set_name="square-night", dur=84, prop_item="golden_apple",
+            set_name="square-night", dur=64, prop_item="golden_apple",
             face_before="wrinkle_tear", face_spot="manic_kid",
             card="#005 spots one last glowing apple high in the dark tree",
-            sidebar=_sb("NIGHT", 1, 94, 84), mood="tense",
+            sidebar=_sb("NIGHT", 1, 94, 64), mood="tense",
         ),
         stomp_tree_drop(
             "v005", [2.0, 0.0, 2.3], [2.0, 1.2, 1.5],
             item="golden_apple", drop_from=APPLE_CANOPY_PT, drop_land=APPLE_LAND_PT,
-            set_name="square-night", dur=86,
+            set_name="square-night", dur=68,
             card="#005 stomps the tree in the dark — last apple falls!",
-            sidebar=_sb("NIGHT", 1, 96, 86), mood="tense",
+            sidebar=_sb("NIGHT", 1, 96, 68), mood="tense",
         ),
         chase_sprint(
             "v005", [-3.2, 0.0, 3.2], [4.6, 0.0, 3.4],
             "golem", [-5.8, 0.0, 3.6], [1.8, 0.0, 3.6],
-            item_held="golden_apple", set_name="market-alley", dur=88,
+            item_held="golden_apple", set_name="market-alley", dur=70,
             card="Iron golem chases #005 out of the alley!",
-            toast=sim_toast("RUN!", "Golem woke up", kind="goal", f=10, to=80),
-            sidebar=_sb("NIGHT", 1, 99, 88), mood="tense",
+            toast=sim_toast("RUN!", "Golem woke up", kind="goal", f=10, to=64),
+            sidebar=_sb("NIGHT", 1, 99, 70), mood="tense",
         ),
         anvil_bonk_drop(
             "v004", [0.8, 0.0, 3.6], drop_item="anvil",
-            set_name="square-night", dur=82,
+            set_name="square-night", dur=64,
             face_before="derp_bandaid", face_bonk="dizzy_grin",
             card="Karma anvil drops right on prankster #004!",
-            sidebar=_sb("NIGHT", 1, 100, 82), mood="playful",
+            toast=sim_toast("BONK!", "Karma hit #004", kind="challenge", f=28, to=60),
+            sidebar=_sb("NIGHT", 1, 100, 64), mood="playful",
         ),
         # --- ACT 4: Sunrise Payoff & Loop ---
         pickup_and_eat(
             "v001", [0.9, 0.0, 4.2], APPLE_LAND_PT,
-            item="golden_apple", set_name="square-day", dur=90,
+            item="golden_apple", set_name="square-day", dur=76,
             card="At sunrise #001 recovers the golden apple",
-            sidebar=_sb("DAY 2", 2, 10, 90), mood="playful",
+            sidebar=_sb("DAY 2", 2, 10, 76), mood="playful",
         ),
         payoff_share(
             "v001", [0.2, 0.0, 3.6], "v002", [2.1, 0.0, 3.6],
-            item="apple", set_name="square-day", dur=92,
+            item="apple", set_name="square-day", dur=78,
             card="#001 shares an apple with #002 — truce!",
-            toast=sim_toast("Challenge Complete!", "Shared the last apple", kind="challenge", f=32, to=86),
-            sidebar=_sb("DAY 2", 2, 0, 92), mood="playful",
+            toast=sim_toast("Challenge Complete!", "Shared the last apple", kind="challenge", f=28, to=74),
+            sidebar=_sb("DAY 2", 2, 0, 78), mood="playful",
         ),
         woods_peek_idea(
             "v003", WOODS_PEEK_SPOT, [1.2, 1.2, 3.6],
             eater="v001", eater_pos=[0.8, 0.0, 3.6], eater_item="apple",
-            set_name="square-day", dur=86,
+            set_name="square-day", dur=72,
             card="Out in the woods #003 sees it and smirks — loop!",
-            sidebar=_sb("DAY 2", 2, 5, 86), mood="playful",
+            toast=sim_toast("Again?!", "#003 is plotting...", kind="advancement", f=36, to=68),
+            sidebar=_sb("DAY 2", 2, 5, 72), mood="playful",
         ),
     ]
     # Add fade-out on the very last shot for a clean loop cut back to Shot 01

@@ -305,7 +305,7 @@ def validate_block_props(raw: dict) -> list[str]:
         return ["blockProps must be a list of BlockPropSpec objects"]
     tex_keys = valid_fx_texture_keys()
     errs: list[str] = []
-    allowed_top = {"path", "boxes", "f0", "f1", "shadow", "tags"}
+    allowed_top = {"path", "boxes", "f0", "f1", "shadow", "tags", "attach", "yawMode"}
     allowed_path = {"f", "at", "ease", "rot", "facing", "hidden"}
     allowed_box = {"size", "off", "tex", "faces", "color", "uv"}
     for idx, spec in enumerate(bp):
@@ -383,6 +383,21 @@ def validate_block_props(raw: dict) -> list[str]:
         for fk in ("f0", "f1"):
             if fk in spec and not _frame_or_int(spec.get(fk)):
                 errs.append(f"{tag}.{fk} must be an integer frame")
+        att = spec.get("attach")
+        if att is not None:
+            if not isinstance(att, list):
+                errs.append(f"{tag}.attach must be a list of {{who, f0?, f1?, off?, local?}} objects")
+            else:
+                for aidx, ae in enumerate(att):
+                    if not isinstance(ae, dict) or not isinstance(ae.get("who"), str) or not ae["who"].strip():
+                        errs.append(f"{tag}.attach[{aidx}] must have non-empty string 'who'")
+                    else:
+                        if "off" in ae and not is_vec3(ae["off"]):
+                            errs.append(f"{tag}.attach[{aidx}].off must be [x,y,z]")
+                        if "local" in ae and not isinstance(ae["local"], bool):
+                            errs.append(f"{tag}.attach[{aidx}].local must be boolean")
+        if "yawMode" in spec and spec.get("yawMode") not in ("three", "mc"):
+            errs.append(f"{tag}.yawMode='{spec.get('yawMode')}' invalid (allowed: 'three', 'mc')")
         if "shadow" in spec and not isinstance(spec.get("shadow"), bool):
             errs.append(f"{tag}.shadow must be boolean")
         if "tags" in spec:
@@ -413,3 +428,355 @@ def shot_shows_any(shot: dict) -> bool:
     """True when the shot's own data puts a physical object on screen."""
     raw = shot.get("raw") or {}
     return bool(shot.get("props") or shot.get("actions") or any(raw.get(k) for k in SHOWN_BY_FIELDS))
+
+# --------------------------------------------------------------------------- narration -> body-act lock
+# The "Believe me bro" guard at the body level: narration that says a character looked up, wiped their
+# eyes, squeezed a hand, leaned down, pointed, sat, nodded, waved, etc. must have the matching physical
+# act in the shot. Covers the weak-model failure where narration describes a beat the staged actors
+# never perform (they just do random sigh/lookHands filler). Deliberately conservative: only explicit,
+# unambiguous verb phrases, and dialogue ("said", "whispered") is left to the existing talk check.
+_PASSIVE_ACTION_KINDS = {"expr", "badge", "glowing", "tag"}
+
+
+def _dc_negated(low: str, pos: int) -> bool:
+    head = low[max(0, pos - 28):pos]
+    return bool(re.search(r"\b(?:no|not|never|without|didn't|did not|wasn't|weren't|doesn't|don't|can't|cannot)\s+(?:\w+\s+){0,2}$", head))
+
+
+def _dc_actor_ids(shot: dict, cast: dict | None = None) -> list[str]:
+    ids: list[str] = []
+    for src in (cast or {}, shot.get("figs") or {}, shot.get("acts") or {}):
+        if isinstance(src, dict):
+            for k in src.keys():
+                if isinstance(k, str) and k not in ids and k not in ("raw", "cam"):
+                    ids.append(k)
+    return ids
+
+
+def _dc_named_actors(low: str, actor_ids: list[str]) -> list[str]:
+    """Best-effort mapping of cue subjects ('I', 'Mom', 'Dad', 'the baker'...) to staged actor ids."""
+    hits: list[str] = []
+
+    def _add(aid: str) -> None:
+        if aid in actor_ids and aid not in hits:
+            hits.append(aid)
+
+    alias_groups: list[tuple[re.Pattern[str], tuple[str, ...]]] = [
+        (re.compile(r"\b(?:mom|mum|mother)\b"), ("mom", "mum", "mother")),
+        (re.compile(r"\b(?:dad|father)\b"), ("dad", "father")),
+        (re.compile(r"\b(?:baker)\b"), ("baker",)),
+        (re.compile(r"\b(?:rival|mayor'?s\s+son)\b"), ("rival",)),
+        (re.compile(r"\b(?:golem)\b"), ("golem",)),
+        (re.compile(r"\b(?:neighbor|neighbour)\b"), ("neighbor", "neighbour")),
+        (re.compile(r"\b(?:sister)\b"), ("sister",)),
+        (re.compile(r"\b(?:kid|little\s+girl|little\s+boy|child)\b"), ("kid", "girl", "boy", "child")),
+        (re.compile(r"\b(?:villager|farmer|librarian|butcher)\b"), ("villager", "farmer", "librarian", "butcher")),
+    ]
+    for pat, keys in alias_groups:
+        if pat.search(low):
+            for aid in actor_ids:
+                al = aid.lower()
+                if any(k in al for k in keys):
+                    _add(aid)
+    # First-person narration usually means the hero; avoid "my mom/dad" being mistaken for the hero.
+    if re.search(r"\bi\b|\bme\b|\bmy\b(?!\s+(?:mom|mum|mother|dad|father|friend|sister|brother|kid|girl|boy|wife|husband)\b)", low):
+        for aid in actor_ids:
+            if aid.lower() in ("hero", "colead", "me", "i") or aid.lower().startswith("hero"):
+                _add(aid)
+    # Literal actor id mention (e.g. "the golem", "dad-mem" in flashback narration).
+    for aid in actor_ids:
+        base = re.split(r"[-_]", aid.lower())[0]
+        if base and len(base) >= 3 and re.search(r"\b" + re.escape(base) + r"\b", low):
+            _add(aid)
+    return hits
+
+
+def _dc_looking_up(shot: dict, figs: dict, acts: dict) -> bool:
+    for al in acts.values():
+        if isinstance(al, list) and any(isinstance(a, dict) and a.get("kind") == "lookUp" for a in al):
+            return True
+    # Static `look` target high above the actor also reads as looking up on screen.
+    pos_by_id: dict[str, list[float]] = {}
+    for aid, fv in figs.items():
+        if isinstance(fv, dict):
+            at = fv.get("at")
+            if is_vec3(at):
+                pos_by_id[aid] = [float(v) for v in at]
+    for aid, fv in figs.items():
+        if not isinstance(fv, dict):
+            continue
+        at = fv.get("at")
+        if not is_vec3(at):
+            continue
+        lk = fv.get("look")
+        tgt = None
+        if is_vec3(lk):
+            tgt = lk
+        elif isinstance(lk, str):
+            tgt = pos_by_id.get(lk)
+        if isinstance(tgt, (list, tuple)) and len(tgt) >= 3:
+            if float(tgt[1]) >= float(at[1]) + 2.5:
+                return True
+    return False
+
+
+def narration_action_gaps(cue: str, shot: dict, cast: dict | None = None) -> list[str]:
+    """Return human-readable gaps where narration describes an explicit body action the shot does not stage."""
+    if not isinstance(cue, str) or not cue.strip() or not isinstance(shot, dict):
+        return []
+    low = cue.lower()
+    acts = shot.get("acts") if isinstance(shot.get("acts"), dict) else {}
+    figs = shot.get("figs") if isinstance(shot.get("figs"), dict) else {}
+    actor_ids = _dc_actor_ids(shot, cast)
+
+    def kinds_for(aids: list[str]) -> set[str]:
+        pool = aids or actor_ids
+        out: set[str] = set()
+        for aid in pool:
+            for a in (acts.get(aid) or []):
+                if isinstance(a, dict) and a.get("kind") not in _PASSIVE_ACTION_KINDS:
+                    out.add(str(a.get("kind")))
+        return out
+
+    all_kinds = kinds_for(actor_ids)
+    gaps: list[str] = []
+
+    def _named(low: str) -> list[str]:
+        hits = _dc_named_actors(low, actor_ids)
+        if figs:
+            staged = [a for a in hits if a in figs]
+            if staged:
+                return staged
+        return hits
+
+    # 1) "stared up" / "looked up" / "tilted our heads straight up"
+    for m in re.finditer(
+        r"\b(?:star(?:e|ed|ing)|look(?:ed|ing)?|gaz(?:e|ed|ing)|glanc(?:e|ed|ing)|peer(?:ed|ing)?)\s+(?:straight\s+)?up\b"
+        r"|\b(?:tilt(?:ed|ing)?|rais(?:ed|ing)?)\s+(?:our|their|my|his|her|the)?\s*heads?\s+(?:straight\s+)?up\b"
+        r"|\bheads?\s+(?:tilted\s+)?(?:straight\s+)?up\b",
+        low,
+    ):
+        if _dc_negated(low, m.start()):
+            continue
+        if not _dc_looking_up(shot, figs, acts):
+            gaps.append(f"narration says '{m.group(0)}' but no actor has `lookUp`/upward look")
+        break
+
+    # 2) overhead / upside-down world described -> someone must look up at it
+    for m in re.finditer(
+        r"\b(?:overhead|upside[\s-]?down|right\s+above|up\s+above|above\s+(?:us|our\s+heads?|our\s+feet|our\s+roofs?|our\s+house))\b",
+        low,
+    ):
+        if _dc_negated(low, m.start()):
+            continue
+        # Only enforce when the line is actually about something overhead/above (not "dad leaned down above" alone).
+        if not _dc_looking_up(shot, figs, acts):
+            gaps.append(f"narration points at something overhead ('{m.group(0)}') but no actor has `lookUp`/upward look")
+        break
+
+    # 3) "wiped her eyes" / "wiping tears"
+    for m in re.finditer(
+        r"\bwip(?:e|ed|es|ing)\s+(?:her|his|my|their|the|away\s+the)?\s*(?:eyes?|tears?)\b",
+        low,
+    ):
+        if _dc_negated(low, m.start()):
+            continue
+        named = _named(low)
+        if "wipeBrow" not in kinds_for(named):
+            gaps.append(f"narration says '{m.group(0)}' but {named or 'no actor'} has `wipeBrow`")
+        break
+
+    # 4) hand contact: "squeezed my hand" / "held her hand"
+    for m in re.finditer(
+        r"\b(?:squeez(?:e|ed|es|ing)|held|hold|grab(?:bed|s)?|clutch(?:ed|es)?|took)\s+(?:my|her|his|their|the)\s+hands?\b"
+        r"|\bhand\s+in\s+hand\b",
+        low,
+    ):
+        if _dc_negated(low, m.start()):
+            continue
+        hand_actors = [
+            aid for aid in actor_ids
+            if kinds_for([aid]) & {"reach", "lift", "palms", "hold", "fist", "clasp", "handHold"}
+        ]
+        if len(hand_actors) < 2:
+            gaps.append(f"narration says '{m.group(0)}' but fewer than 2 actors reach/lift/hold toward each other (got {hand_actors})")
+        break
+
+    # 5) explicit pointing
+    for m in re.finditer(r"\bpoint(?:ed|s|ing)?\s+(?:straight\s+)?(?:at|toward|towards|to)\b", low):
+        if _dc_negated(low, m.start()):
+            continue
+        named = _named(low)
+        if "point" not in kinds_for(named):
+            gaps.append(f"narration says '{m.group(0)}' but {named or 'no actor'} has `point`")
+        break
+
+    # 6) leaning down/over
+    for m in re.finditer(
+        r"\blean(?:ed|s|ing)?\s+(?:down|over|forward|in|closer)\b|\b(?:bent|bending)\s+(?:down|over)\b",
+        low,
+    ):
+        if _dc_negated(low, m.start()):
+            continue
+        named = _named(low)
+        if not (kinds_for(named) & {"lean", "crouch", "kneel", "sitUp"}):
+            gaps.append(f"narration says '{m.group(0)}' but {named or 'no actor'} has `lean`/`crouch`/`kneel`")
+        break
+
+    # 7) reaching up/toward (armsUp is an accepted overhead reach)
+    for m in re.finditer(
+        r"\breach(?:ed|es|ing)?\s+(?:straight\s+)?(?:up|out|toward|towards|for|over)\b"
+        r"|\bstretch(?:ed|es|ing)?\s+toward(?:s)?\b",
+        low,
+    ):
+        if _dc_negated(low, m.start()):
+            continue
+        named = _named(low)
+        if not (kinds_for(named) & {"reach", "armsUp", "lift", "hold"}):
+            gaps.append(f"narration says '{m.group(0)}' but {named or 'no actor'} has `reach`/`armsUp`/`lift`")
+        break
+
+    # 8) sitting down / at
+    for m in re.finditer(r"\b(?:sat\s+down|sit(?:s|ting)?\s+(?:down\s+)?(?:at|on|beside|in))\b", low):
+        if _dc_negated(low, m.start()):
+            continue
+        if "sit" not in all_kinds:
+            gaps.append(f"narration says '{m.group(0)}' but no actor has `sit`")
+        break
+
+    # 9) crying / tears: tears are a BODY beat, not just a sad face label.
+    #    "burst into tears" / "started crying" / "crying" must show a physical cry act
+    #    (`wipeBrow` / `headDrop` / `cry`) on EVERY named actor the line says is crying —
+    #    a passive `expr: sad` alone is the "statue with a sad face" failure.
+    for m in re.finditer(r"\b(?:crying|cried|burst\s+into\s+tears|tears|weeping|sobbing|wept|sobbed)\b", low):
+        if _dc_negated(low, m.start()):
+            continue
+        named = _named(low)
+        pool = named or actor_ids
+        cry_body_kinds = {"wipeBrow", "headDrop", "cry", "sob"}
+        if named:
+            missing_cry = [aid for aid in named if not (kinds_for([aid]) & cry_body_kinds)]
+        else:
+            missing_cry = [] if (kinds_for(pool) & cry_body_kinds) else ["(any actor)"]
+        if missing_cry:
+            gaps.append(
+                f"narration says '{m.group(0)}' but {missing_cry} has no body cry act "
+                "(`wipeBrow`/`headDrop`) — an `expr` face alone is not crying on screen"
+            )
+        break
+
+    # 10b) explicit kneeling / hanging head (body-language beats weak models skip)
+    for m in re.finditer(
+        r"\b(?:knelt|kneel(?:s|ing)?|(?:fell|dropped|got)\s+(?:down\s+)?(?:on|to)\s+(?:his|her|their|my|our)\s+knees?|"
+        r"on\s+(?:his|her|their|my|our)\s+knees?)\b",
+        low,
+    ):
+        if _dc_negated(low, m.start()):
+            continue
+        named = _named(low)
+        if named and not all(kinds_for([aid]) & {"kneel", "crouch"} for aid in named):
+            gaps.append(f"narration says '{m.group(0)}' but {named} has no `kneel`/`crouch` act")
+        break
+    for m in re.finditer(
+        r"\b(?:hung|hangs?|bowed|bows?|dropped|drops?|lowered|lowers?)\s+(?:his|her|their|my|our)\s+head\b|"
+        r"\bhead\s+(?:hung|bowed|dropped|lowered)\b",
+        low,
+    ):
+        if _dc_negated(low, m.start()):
+            continue
+        named = _named(low)
+        if named and not all(kinds_for([aid]) & {"headDrop", "sigh", "lookHands"} for aid in named):
+            gaps.append(f"narration says '{m.group(0)}' but {named} has no `headDrop` act")
+        break
+
+    # 10c) remorse / apology (outside quoted dialogue): the speaker's body must carry it
+    if not re.search(r'["\u201c\u201d]', cue):
+        for m in re.finditer(r"\b(?:sorry|apologi[sz]ed?|remorse|regret(?:ted|s|ting)?|ashamed)\b", low):
+            if _dc_negated(low, m.start()):
+                continue
+            named = _named(low)
+            if named:
+                remorse_kinds = {"headDrop", "wipeBrow", "kneel", "crouch", "sigh", "lookHands"}
+                if not all(kinds_for([aid]) & remorse_kinds for aid in named):
+                    gaps.append(f"narration says '{m.group(0)}' but {named} has no remorse body act (`headDrop`/`kneel`/`crouch`/`wipeBrow`)")
+            break
+
+    # 10) explicit nod / wave / shrug
+    for m in re.finditer(r"\bnodded\b", low):
+        if not _dc_negated(low, m.start()) and "nod" not in all_kinds:
+            gaps.append(f"narration says '{m.group(0)}' but no actor has `nod`")
+        break
+    for m in re.finditer(r"\bwaved\b", low):
+        if not _dc_negated(low, m.start()) and "wave" not in all_kinds:
+            gaps.append(f"narration says '{m.group(0)}' but no actor has `wave`")
+        break
+    for m in re.finditer(r"\bshrugged\b", low):
+        if not _dc_negated(low, m.start()) and "shrug" not in all_kinds:
+            gaps.append(f"narration says '{m.group(0)}' but no actor has `shrug`")
+        break
+
+    # 11) death / crash: a dead or dying character is DOWN and STAYS DOWN for the whole shot.
+    #     `fallBack` only plays for its `len` and then the rig pops the body upright again,
+    #     so it NEVER satisfies a death beat. The victim needs a persistent `bed` or `lying`
+    #     act that starts at/before frame 0 and stays active through the cut.
+    _raw_s = shot.get("raw") if isinstance(shot.get("raw"), dict) else {}
+    _dur_v = _raw_s.get("dur", shot.get("dur"))
+    if not isinstance(_dur_v, (int, float)) or isinstance(_dur_v, bool) or _dur_v <= 0:
+        _est = 0.0
+        for _lst in acts.values():
+            if isinstance(_lst, list):
+                for _a in _lst:
+                    if isinstance(_a, dict) and isinstance(_a.get("f", 0), (int, float)) and isinstance(_a.get("len", 0), (int, float)):
+                        _est = max(_est, float(_a.get("f", 0)) + float(_a.get("len", 0)))
+        _dur_v = max(60.0, _est)
+
+    def _persistent_down(aid: str) -> bool:
+        for a in (acts.get(aid) or []):
+            if not isinstance(a, dict):
+                continue
+            if str(a.get("kind") or "") not in ("bed", "lying"):
+                continue
+            fa, la = a.get("f", 0), a.get("len", 60)
+            if not isinstance(fa, (int, float)) or isinstance(fa, bool):
+                continue
+            if not isinstance(la, (int, float)) or isinstance(la, bool):
+                continue
+            if float(fa) <= 2.0 and float(fa) + float(la) >= float(_dur_v) - 4.0:
+                return True
+        return False
+
+    for m in re.finditer(
+        r"\b(?:died|dies|dying|dead|killed|passed\s+away|in\s+a\s+(?:car\s+|car-)?crash|car\s+crash|fatal\s+crash)\b",
+        low,
+    ):
+        if _dc_negated(low, m.start()):
+            continue
+        # Ignore non-death idioms ("dead still", "dead end", "dead of night", "dead silent").
+        if re.match(r"dead\s+(?:end|still|silent|tired|calm|of\s+night|serious)\b", low[m.start():m.start() + 32]):
+            continue
+        named = _named(low)
+        if not named:
+            continue
+        missing_down = [
+            aid for aid in named
+            if (not figs or (aid in figs and not (figs.get(aid) or {}).get("hidden")))
+            and not _persistent_down(aid)
+        ]
+        if missing_down:
+            gaps.append(
+                f"narration says '{m.group(0)}' (death/crash) but {missing_down} has no persistent `bed`/`lying` act "
+                f"covering the whole shot (~{int(float(_dur_v))}f) — `fallBack` pops back upright and does not count"
+            )
+        # Witnesses on screen must grieve with their body, not stand around flat.
+        witnesses = [aid for aid in figs.keys() if aid not in named and not (figs.get(aid) or {}).get("hidden")]
+        if witnesses:
+            grief_kinds = {"kneel", "crouch", "headDrop", "wipeBrow", "armsCrossed", "sigh", "lookHands"}
+            if not any(kinds_for([aid]) & grief_kinds for aid in witnesses):
+                gaps.append(
+                    f"narration says '{m.group(0)}' but witnesses {witnesses} show no grief body language "
+                    "(`kneel`/`crouch`/`headDrop`/`wipeBrow`)"
+                )
+        break
+
+    return gaps
+

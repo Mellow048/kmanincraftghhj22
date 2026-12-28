@@ -140,9 +140,22 @@ CAST_PRESETS: dict[str, dict] = {
 
 
 def cast_preset(name: str, **overrides) -> dict:
-    """Return a clean deep copy of a verified CAST_PRESETS entry with optional field overrides."""
+    """Return a clean deep copy of a verified CAST_PRESETS entry with optional field overrides.
+
+    Also accepts character-builder specs so weak models create NEW characters instead of reusing:
+        cast_preset("new:Mayor Ash:hero")
+        cast_preset("character:Leo:kid")
+        cast_preset("character:Mara")           # role defaults to hero
+    """
+    from .character_builder import character, parse_character_spec
+    parsed = parse_character_spec(name) if isinstance(name, str) else None
+    if parsed is not None:
+        return character(parsed[0], parsed[1], **overrides)
     if name not in CAST_PRESETS:
-        raise KeyError(f"Unknown cast preset '{name}'. Available: {sorted(CAST_PRESETS)}")
+        raise KeyError(
+            f"Unknown cast preset '{name}'. Available presets: {sorted(CAST_PRESETS)}. "
+            "To create a NEW character use 'new:<Name>:<role>' (e.g. 'new:Mayor Ash:hero') or character(name, role)."
+        )
     out = copy.deepcopy(CAST_PRESETS[name])
     for k, v in overrides.items():
         if v is not None:

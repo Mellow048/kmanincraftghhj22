@@ -1,5 +1,6 @@
 """Reusable templates, skins, choreography, and organic sets (`templates/reusable/`)."""
 from .cast_skins import CAST_PRESETS, TOPIC_CAST_STARTERS, build_cast, cast_preset
+from .character_builder import character
 from .motion_acts import (
     bat_fly_sweep,
     chest_open_jump,
@@ -41,6 +42,8 @@ from .props import (
     visible_paintbrush,
     visible_paper_bird,
     visible_plate,
+    visible_chair,
+    visible_table,
     visible_ring,
     visible_rope,
     visible_rose_bush,
@@ -61,6 +64,7 @@ __all__ = [
     "TOPIC_CAST_STARTERS",
     "build_cast",
     "cast_preset",
+    "character",
     "face_yaw",
     "walk_path",
     "run_path",
@@ -107,6 +111,8 @@ __all__ = [
     "visible_cake",
     "visible_lamp",
     "visible_plate",
+    "visible_chair",
+    "visible_table",
     "visible_swing",
     "visible_map",
     "visible_paper_bird",

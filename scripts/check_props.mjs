@@ -68,7 +68,7 @@ function validateBlockProps(raw, bad, sid) {
   if (bp === undefined || bp === null) return;
   if (!Array.isArray(bp)) { bad.push([sid, "raw.blockProps must be a list"]); return; }
   const texKeys = loadFxTextureKeys();
-  const allowedTop = new Set(["path","boxes","f0","f1","shadow","tags"]);
+  const allowedTop = new Set(["path","boxes","f0","f1","shadow","tags","attach","yawMode"]);
   const allowedPath = new Set(["f","at","ease","rot","facing","hidden"]);
   const allowedBox = new Set(["size","off","tex","faces","color","uv"]);
   bp.forEach((spec, idx) => {
@@ -112,6 +112,17 @@ function validateBlockProps(raw, bad, sid) {
       if ("uv" in b && !(Array.isArray(b.uv) && b.uv.length === 2 && b.uv.every((v) => isNum(v) && v > 0))) bad.push([sid, `${bt}.uv must be [u,v] positive`]);
     });
     for (const fk of ["f0","f1"]) if (fk in spec && !isFrame(spec[fk])) bad.push([sid, `${tag}.${fk} must be an integer frame`]);
+    if ("yawMode" in spec && !["three","mc"].includes(spec.yawMode)) bad.push([sid, `${tag}.yawMode='${spec.yawMode}' invalid (allowed: 'three', 'mc')`]);
+    if ("attach" in spec && spec.attach !== null && spec.attach !== undefined) {
+      if (!Array.isArray(spec.attach)) bad.push([sid, `${tag}.attach must be a list`]);
+      else spec.attach.forEach((ae, ai) => {
+        if (!ae || typeof ae !== "object" || typeof ae.who !== "string" || !ae.who.trim()) bad.push([sid, `${tag}.attach[${ai}] must have non-empty string 'who'`]);
+        else {
+          if ("off" in ae && !isV3(ae.off)) bad.push([sid, `${tag}.attach[${ai}].off must be [x,y,z]`]);
+          if ("local" in ae && typeof ae.local !== "boolean") bad.push([sid, `${tag}.attach[${ai}].local must be boolean`]);
+        }
+      });
+    }
     if ("shadow" in spec && typeof spec.shadow !== "boolean") bad.push([sid, `${tag}.shadow must be boolean`]);
     if ("tags" in spec && (!Array.isArray(spec.tags) || spec.tags.some((t) => typeof t !== "string" || !t.trim()))) bad.push([sid, `${tag}.tags must be a list of non-empty strings`]);
   });

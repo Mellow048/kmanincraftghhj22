@@ -185,11 +185,105 @@ def _merged_figs(sid, s, base):
     return out
 
 
+def _is_allow_treadmill(obj) -> bool:
+    return isinstance(obj, dict) and bool(obj.get("allow_treadmill") or obj.get("allowTreadmill"))
+
+
+def _strip_stationary_gait(k: list[dict], *, allow_treadmill: bool = False, stop_f: float | None = None) -> list[dict]:
+    """Strip trailing/stationary walk, run, or sprint gait keys whenever horizontal displacement stops (ZERO walk-in-place!)."""
+    if not k or allow_treadmill:
+        return k
+    if k[0].get("gait") in ("walk", "run", "sprint") and not _is_allow_treadmill(k[0]):
+        k[0]["gait"] = "idle"
+    for i in range(1, len(k)):
+        cur, prev = k[i], k[i - 1]
+        if _is_allow_treadmill(cur):
+            continue
+        dx = float(cur["at"][0]) - float(prev["at"][0])
+        dz = float(cur["at"][2]) - float(prev["at"][2])
+        df = max(1.0, float(cur["f"]) - float(prev["f"]))
+        horiz = math.hypot(dx, dz)
+        spd = horiz / df
+        if (stop_f is not None and float(cur["f"]) > stop_f) or horiz < 0.015 or spd < 0.008:
+            if cur.get("gait") in ("walk", "run", "sprint"):
+                cur["gait"] = "idle"
+    return k
+
+
+def _apply_enter_timing(k: list[dict], enter_f: int, at0: list[float], n_end: int) -> list[dict]:
+    """Keep actor hidden before `enter_f` and cleanly visible from `enter_f` onward (no mid-frame spawn pops)."""
+    if not k or enter_f is None or enter_f <= 0:
+        return k
+    out = []
+    for item in k:
+        q = dict(item)
+        if q["f"] < enter_f:
+            q["hidden"] = True
+            q["gait"] = "idle"
+        else:
+            q["hidden"] = False
+        out.append(q)
+    if out[0]["f"] > 0:
+        out.insert(0, {"f": 0, "at": [round(float(v), 3) for v in at0], "facing": out[0].get("facing", 0.0), "hidden": True, "gait": "idle"})
+    if not any(x["f"] == enter_f - 1 for x in out):
+        ref = next((x for x in reversed(out) if x["f"] < enter_f), out[0])
+        out.append({"f": enter_f - 1, "at": list(ref["at"]), "facing": ref.get("facing", 0.0), "hidden": True, "gait": "idle"})
+    if not any(x["f"] == enter_f for x in out):
+        ref = next((x for x in out if x["f"] >= enter_f), out[-1])
+        out.append({"f": enter_f, "at": list(ref["at"]), "facing": ref.get("facing", 0.0), "hidden": False, "gait": "idle"})
+    out.sort(key=lambda item: (item["f"], 0 if item.get("hidden") else 1))
+    # Deduplicate same-frame keys preferring the later (unhidden on enter_f) state
+    dedup = []
+    for item in out:
+        if dedup and dedup[-1]["f"] == item["f"]:
+            dedup[-1] = item
+        else:
+            dedup.append(item)
+    if dedup[-1]["f"] < n_end:
+        tail = {kk: vv for kk, vv in dedup[-1].items() if kk not in ("arc", "gait")}
+        tail["f"] = n_end
+        tail["gait"] = "idle"
+        dedup.append(tail)
+    return dedup
+
+
+def _normalize_whips(sid, raw_whip) -> list[dict]:
+    """Normalize whip specs to WhipSpec[] with dir strictly in {'h', 'v'} and valid numeric f/len/amt."""
+    w_items = raw_whip if isinstance(raw_whip, list) else ([raw_whip] if isinstance(raw_whip, dict) else [])
+    out = []
+    for wi in w_items:
+        if not isinstance(wi, dict):
+            continue
+        nw = dict(wi)
+        if "f" in nw:
+            try:
+                nw["f"] = int(_fval(sid, nw["f"]))
+            except Exception:
+                continue
+        else:
+            nw["f"] = 0
+        d_raw = str(nw.get("dir", "h")).lower()
+        nw["dir"] = "v" if d_raw in ("v", "up", "down", "vertical") else "h"
+        try:
+            ln_v = int(nw.get("len", 8))
+        except (TypeError, ValueError):
+            ln_v = 8
+        nw["len"] = max(1, ln_v)
+        try:
+            am_v = float(nw.get("amt", 1.0))
+        except (TypeError, ValueError):
+            am_v = 1.0
+        nw["amt"] = am_v if math.isfinite(am_v) else 1.0
+        out.append(nw)
+    return out
+
+
 def _figs(sid, s, base=None):
     """{id: keys}, {id: height}, mobs for the set copy"""
     keys, heights, mobs = {}, {}, []
     n = N(sid)
     cast = SPEC["cast"]
+    shot_tm = _is_allow_treadmill(s)
     fmap = _merged_figs(sid, s, base) if base else (s.get("figs") or {})
     prev_figs = _PREV_FIG.get(core.prv(sid), {}) if core.prv(sid) else {}
     def _fig_pt(fid, v):
@@ -253,10 +347,11 @@ def _figs(sid, s, base=None):
                     want = face(kk[0]["at"], kk[-1]["at"])
                     d = (float(fs["facing"]) - want + 180) % 360 - 180
                     if abs(d) > 90:
+                        old_fc = fs.get("facing")
                         fs = {**fs, "facing": round(want, 1)}
                         fmap[fid] = fs
                         _NUDGE_LOG.append(
-                            f"shot {sid} {fid}: facing {fs.get('facing')} -> {round(want, 1)} "
+                            f"shot {sid} {fid}: facing {old_fc} -> {round(want, 1)} "
                             f"(its keys walk the other way)")
         # a walk's own via-points are authored separately from `at`, so they need the same snap
         if fs.get("walk"):
@@ -272,19 +367,52 @@ def _figs(sid, s, base=None):
                 fs = dict(fs)
                 fs["walk"] = {**fs["walk"], "via": wv}
                 fmap[fid] = fs
-        fc = _resolve_fc(fs.get("facing", "cam"), at, fid=fid)
         look = _resolve_lk(fs.get("look"))
+        if "facing" in fs:
+            fc = _resolve_fc(fs.get("facing"), at, fid=fid)
+        elif look is not None and fs.get("look") != "cam":
+            # Never force actors to stare at the camera when inspecting a TV/phone/prop/partner!
+            fc = face(at, look)
+        else:
+            raw_tags = [str(t).lower() for t in ((s.get("raw") or {}).get("tags") or []) if isinstance(t, str)]
+            texts_in_shot = [tx for tx in ((s.get("raw") or {}).get("texts") or []) if isinstance(tx, dict) and isinstance(tx.get("at"), (list, tuple)) and len(tx["at"]) >= 3]
+            if any(t.startswith(("looking_at_prop:", "target_prop:")) for t in raw_tags) and texts_in_shot:
+                fc = face(at, texts_in_shot[0]["at"])
+            else:
+                fc = _resolve_fc("cam", at, fid=fid)
+        allow_tm = shot_tm or _is_allow_treadmill(fs)
+        enter_raw = fs.get("enterF", fs.get("appearF"))
+        if enter_raw is None and isinstance(fs.get("walk"), dict):
+            enter_raw = fs["walk"].get("enterF", fs["walk"].get("appearF"))
+        enter_f = int(F(sid, enter_raw)) if enter_raw is not None else None
         if fs.get("walk"):
             w = fs["walk"]
-            f_start = F(sid, w.get("start", 0))
-            k = route([_fig_pt(fid, p) for p in w["via"]], f_start, w.get("speed", 0.12), n + T, facing0=fc)
-            if fs.get("face_lock") is not None:
+            w_tm = allow_tm or _is_allow_treadmill(w)
+            f_start = int(F(sid, w.get("start", 0)))
+            if enter_f is not None and enter_f > f_start:
+                f_start = enter_f
+            pts_w = [_fig_pt(fid, p) for p in w["via"]]
+            total_disp = sum(math.hypot(b[0] - a[0], b[2] - a[2]) for a, b in zip(pts_w, pts_w[1:]))
+            spd_w = float(w.get("speed", 0.12))
+            if "stopF" in w:
+                stop_f = int(F(sid, w["stopF"]))
+            elif spd_w > 0:
+                stop_f = f_start + math.ceil(total_disp / spd_w)
+            else:
+                stop_f = f_start
+            if total_disp < 0.25 and not w_tm:
+                k = still(pts_w[-1] if pts_w else at, fc, n, look=look, hidden=bool(fs.get("hidden")))
                 for x in k:
-                    x["facing"] = round(float(fs["face_lock"]), 1)
-            if fs.get("gait"):
-                for x in k:
-                    if x["f"] > f_start:
-                        x["gait"] = fs["gait"]
+                    x["gait"] = "idle"
+            else:
+                k = route(pts_w, f_start, spd_w, n + T, facing0=fc)
+                if fs.get("gait"):
+                    for x in k:
+                        if f_start < x["f"] <= stop_f:
+                            x["gait"] = fs["gait"]
+                        else:
+                            x["gait"] = "idle"
+                _strip_stationary_gait(k, allow_treadmill=w_tm, stop_f=stop_f)
             if fs.get("tilt"):
                 for x in k:
                     x["tilt"] = fs["tilt"]
@@ -301,7 +429,7 @@ def _figs(sid, s, base=None):
                         pk["look"] = klk
                 elif look is not None:
                     pk["look"] = list(look)
-                for opt in ("arc", "tilt", "gait", "ease", "scale", "aim", "squash", "rot", "hidden"):
+                for opt in ("arc", "tilt", "gait", "ease", "scale", "aim", "squash", "rot", "hidden", "allow_treadmill", "allowTreadmill"):
                     if opt in raw_k:
                         pk[opt] = raw_k[opt]
                 if "tilt" not in pk and fs.get("tilt"):
@@ -312,18 +440,26 @@ def _figs(sid, s, base=None):
                 k = still(at, fc, n, look=look, hidden=bool(fs.get("hidden")))
             else:
                 if k[0]["f"] > 0:
-                    head0 = {kk: vv for kk, vv in k[0].items() if kk != "arc"}
+                    head0 = {kk: vv for kk, vv in k[0].items() if kk not in ("arc", "gait")}
                     head0["f"] = 0
+                    if enter_f is not None and k[0]["f"] >= enter_f:
+                        head0["hidden"] = True
+                    head0["gait"] = "idle"
                     k.insert(0, head0)
                 if k[-1]["f"] < n + T:
                     tail = {kk: vv for kk, vv in k[-1].items() if kk not in ("arc", "gait")}
                     tail["f"] = n + T
+                    if not allow_tm:
+                        tail["gait"] = "idle"
                     k.append(tail)
+                _strip_stationary_gait(k, allow_treadmill=allow_tm)
         else:
             k = still(at, fc, n, look=look, hidden=bool(fs.get("hidden")))
             if fs.get("tilt"):
                 for x in k:
                     x["tilt"] = fs["tilt"]
+        if enter_f is not None and enter_f > 0:
+            k = _apply_enter_timing(k, enter_f, k[0]["at"] if k else at, n + T)
         if look and fs.get("walk"):
             for x in k:
                 x["look"] = look
@@ -342,6 +478,8 @@ def _figs(sid, s, base=None):
                 m["vampire"] = True
             if cf.get("sunHat"):
                 m["sunHat"] = True
+            if fs["upsideDown"] if "upsideDown" in fs else cf.get("upsideDown"):
+                m["upsideDown"] = True
             if cf.get("wear"):
                 m["wear"] = [dict(w) for w in cf["wear"]]
             if cf.get("overlays"):
@@ -354,6 +492,8 @@ def _figs(sid, s, base=None):
                 m["vampire"] = True
             if cf.get("sunHat"):
                 m["sunHat"] = True
+            if fs["upsideDown"] if "upsideDown" in fs else cf.get("upsideDown"):
+                m["upsideDown"] = True
             if cf.get("wear"):
                 m["wear"] = [dict(w) for w in cf["wear"]]
         mobs.append(m)
@@ -747,10 +887,7 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
         horiz = math.hypot(d[0], d[2]) or 1e-9
         pitch = math.atan2(d[1], horiz)
         max_down = math.radians(-18.0)
-        # Only a knee/low camera staring into the dirt needs the aim levelled; a high-angle /
-        # crane / birds-eye lens legitimately looks down steeply at the cast (clamping those to
-        # -18° left the actors at the bottom edge or completely out of frame).
-        if pitch < max_down and (k["pos"][1] - min_subj_y) < 3.2:
+        if pitch < max_down:
             d[1] = math.tan(max_down) * horiz
             k["look"] = [round(k["pos"][i] + d[i], 3) for i in range(3)]
             if "level" not in notes:
@@ -862,30 +999,20 @@ def _resolve_raw(sid, obj):
                     else:
                         resolved_items.append(_resolve_raw(sid, item))
                 out[k] = resolved_items
+            elif k == "whip":
+                # Normalize whip to WhipSpec[] with dir in {"h", "v"} so TapperFx.tsx never crashes!
+                norm_whips = _normalize_whips(sid, [_resolve_raw(sid, wi) for wi in (v if isinstance(v, list) else ([v] if isinstance(v, dict) else [])) if isinstance(wi, dict)])
+                if norm_whips:
+                    out[k] = norm_whips
             elif k == "shake" and isinstance(v, list):
                 resolved_shakes = []
                 for item in v:
-                    if isinstance(item, (list, tuple)) and len(item) >= 2:
-                        # Raw shake items are direction `Shake` objects {f, amp, len}; the 2/3-tuple
-                        # shorthand [f, amp] / [f, amp, len] used by some projects must still emit
-                        # the object shape the renderer expects (and default len=12, not crash).
+                    if isinstance(item, list) and len(item) >= 3:
                         f0_v = _fval(sid, item[0])
-                        amp_v = item[1]
-                        if len(item) >= 3:
-                            ln_v = item[2]
-                            if isinstance(ln_v, str):
-                                ln_v = max(1, int(_fval(sid, ln_v)) - int(f0_v)) if isinstance(f0_v, (int, float)) else 12
-                        else:
-                            ln_v = 12
-                        resolved_shakes.append({"f": f0_v, "amp": amp_v, "len": ln_v})
-                    elif isinstance(item, dict):
-                        ni = _resolve_raw(sid, item)
-                        for tk in ("f", "len"):
-                            if tk in ni and isinstance(ni[tk], str):
-                                ni[tk] = _fval(sid, ni[tk])
-                        ni.setdefault("amp", 0.3)
-                        ni.setdefault("len", 12)
-                        resolved_shakes.append(ni)
+                        ln_v = item[2]
+                        if isinstance(ln_v, str):
+                            ln_v = max(1, int(_fval(sid, ln_v)) - int(f0_v)) if isinstance(f0_v, (int, float)) else 12
+                        resolved_shakes.append([f0_v, item[1], ln_v, *item[3:]])
                     else:
                         resolved_shakes.append(_resolve_raw(sid, item))
                 out[k] = resolved_shakes
@@ -1083,13 +1210,30 @@ def auto(sid, prefix=None):
                 whips.append({"f": f0, "len": max(4, f1 - f0), "dir": sg.get("dir", "h"), "amt": sg.get("blur", 1.0) if not isinstance(sg.get("blur"), bool) else 1.0})
             cur_f = f1
     if whips:
-        d["whip"] = whips
+        d["whip"] = _normalize_whips(sid, whips)
     if s.get("pov"):
         pvs = s["pov"] if isinstance(s["pov"], list) else [s["pov"]]
         d["pov"] = [_resolve_raw(sid, pv) for pv in pvs]
     if keys:
         d["mobs"] = keys
-    acts = {fid: [_resolve_act(sid, a, keys, heights, ck) for a in lst] for fid, lst in (s.get("acts") or {}).items()}
+    shot_tm = _is_allow_treadmill(s)
+    fmap_acts = _merged_figs(sid, s, base) if base else (s.get("figs") or {})
+    acts = {}
+    for fid, lst in (s.get("acts") or {}).items():
+        actor_tm = shot_tm or _is_allow_treadmill(fmap_acts.get(fid) or {})
+        resolved_lst = []
+        for a in lst:
+            ra = _resolve_act(sid, a, keys, heights, ck)
+            if not actor_tm and fid in keys and ra.get("kind") in ("walk", "run", "sprint"):
+                f0_a = int(ra.get("f", 0))
+                f1_a = f0_a + max(1, int(ra.get("len", 12)))
+                p0_a = core.at_frame(keys[fid], f0_a)
+                p1_a = core.at_frame(keys[fid], f1_a)
+                if math.hypot(p1_a[0] - p0_a[0], p1_a[2] - p0_a[2]) < 0.25:
+                    continue
+            resolved_lst.append(ra)
+        if resolved_lst:
+            acts[fid] = resolved_lst
     if acts:
         d["acts"] = acts
     held = {}
@@ -1100,10 +1244,6 @@ def auto(sid, prefix=None):
         d["held"] = held
     if s.get("raw"):
         raw_res = _resolve_raw(sid, s["raw"])
-        # Newer build_autokey sources pass raw.chatHud as a bare list; the renderer's ChatHudSpec
-        # expects {"lines": [...]}. Wrap it here so no project can crash the Remotion smoke audit.
-        if isinstance(raw_res.get("chatHud"), list):
-            raw_res["chatHud"] = {"lines": raw_res["chatHud"]}
         if "held" in raw_res and "held" in d:
             merged_held = dict(d["held"])
             merged_held.update(raw_res["held"])
@@ -1119,6 +1259,53 @@ def auto(sid, prefix=None):
         for _err in _dc.validate_block_props(raw_res):
             raise ValueError(f"shot {sid}: {_err}")
         d.update(raw_res)
+        if "whip" in d:
+            norm_w = _normalize_whips(sid, d["whip"])
+            if norm_w:
+                d["whip"] = norm_w
+            else:
+                d.pop("whip", None)
+        if isinstance(raw_res.get("mobs"), dict) and isinstance(d.get("mobs"), dict):
+            shot_tm_r = _is_allow_treadmill(s)
+            fmap_r = _merged_figs(sid, s, base) if base else (s.get("figs") or {})
+            for fid_r, track_r in list(d["mobs"].items()):
+                if fid_r not in raw_res["mobs"] or not isinstance(track_r, list):
+                    continue
+                actor_tm_r = shot_tm_r or _is_allow_treadmill(fmap_r.get(fid_r) or {})
+                clean_k = [
+                    dict(item) for item in track_r
+                    if isinstance(item, dict)
+                    and isinstance(item.get("f"), (int, float))
+                    and isinstance(item.get("at"), (list, tuple))
+                    and len(item["at"]) >= 3
+                ]
+                if clean_k:
+                    clean_k.sort(key=lambda item: float(item["f"]))
+                    _strip_stationary_gait(clean_k, allow_treadmill=actor_tm_r)
+                    d["mobs"][fid_r] = clean_k
+        if isinstance(raw_res.get("acts"), dict) and isinstance(d.get("acts"), dict):
+            shot_tm_a = _is_allow_treadmill(s)
+            fmap_a = _merged_figs(sid, s, base) if base else (s.get("figs") or {})
+            mobs_now = d.get("mobs") if isinstance(d.get("mobs"), dict) else {}
+            for fid_a in list(raw_res["acts"].keys()):
+                if fid_a not in d["acts"] or not isinstance(d["acts"][fid_a], list):
+                    continue
+                if shot_tm_a or _is_allow_treadmill(fmap_a.get(fid_a) or {}) or fid_a not in mobs_now:
+                    continue
+                kept_a = []
+                for ra_item in d["acts"][fid_a]:
+                    if isinstance(ra_item, dict) and ra_item.get("kind") in ("walk", "run", "sprint"):
+                        f0_a = int(ra_item.get("f", 0)) if isinstance(ra_item.get("f"), (int, float)) else 0
+                        f1_a = f0_a + max(1, int(ra_item.get("len", 12)) if isinstance(ra_item.get("len"), (int, float)) else 12)
+                        p0_a = core.at_frame(mobs_now[fid_a], f0_a)
+                        p1_a = core.at_frame(mobs_now[fid_a], f1_a)
+                        if math.hypot(p1_a[0] - p0_a[0], p1_a[2] - p0_a[2]) < 0.25:
+                            continue
+                    kept_a.append(ra_item)
+                if kept_a:
+                    d["acts"][fid_a] = kept_a
+                else:
+                    d["acts"].pop(fid_a, None)
         # An explicit raw.cam replaces the director camera keys. Keep the continuity pose in sync so the
         # NEXT continuous shot blends from the camera actually on screen, not the discarded auto pose.
         if isinstance(raw_res.get("cam"), list) and raw_res["cam"]:

@@ -146,8 +146,8 @@ export type Act = {
   baby?: string; baby2?: string;
   /** careTap: the tap glances off (slides along the face, the hand jerks back) */
   skid?: boolean;
-  /** expr act: expression state ("shock" | "happy" | "sad" | "angry" | "worried" | "excited" | "neutral") and head bounce toggle */
-  expr?: "neutral" | "shock" | "happy" | "sad" | "angry" | "worried" | "excited";
+  /** expr act: 16 native Minecraft 8x8 pixel-art expressions + 0.30s elastic head bounce (mobs/expr.ts) */
+  expr?: "neutral" | "shock" | "happy" | "happy_tears" | "sad" | "cry" | "angry" | "determined" | "worried" | "scared" | "excited" | "confused" | "smirk" | "blink" | "squint" | "sleep";
   bounce?: boolean;
   /** badge act (Server Lore): alert badge kind ("!" | "?" | "heart" | "broken") above the head */
   badge?: "!" | "?" | "heart" | "broken";
@@ -303,8 +303,15 @@ export const tumbleTimes = (a: Act) => {
 };
 const tumbleEnd = (a: Act) => tumbleTimes(a).rollEnd;
 
-export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vector3, yawRad: number, armY: number, zombie = false): ActOffsets | null => {
+/** Shared velocity-coupled gait/act scale: 0 at/below 0.008 b/f, ramps linearly to 1 at 0.060 b/f (slope 0.052). */
+export const velScaleAt = (speed: number | undefined, allowTreadmill?: boolean): number =>
+  speed !== undefined && !allowTreadmill
+    ? Math.min(1, Math.max(0, (Math.max(0, speed) - 0.008) / 0.052))
+    : 1;
+
+export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vector3, yawRad: number, armY: number, zombie = false, motion?: { speed?: number; allowTreadmill?: boolean }): ActOffsets | null => {
   if (!acts?.length) return null;
+  const velScale = velScaleAt(motion?.speed, motion?.allowTreadmill);
   const o: ActOffsets = { r: [0, 0, 0], l: [0, 0, 0], head: [0, 0], rW: 0, lW: 0, rE: 0, lE: 0, rLeg: [0, 0, 0], lLeg: [0, 0, 0], rKn: 0, lKn: 0, legW: 0,
     body: { dy: 0, pitch: 0, roll: 0, yaw: 0, fwd: 0, lat: 0 }, look: null, digits: { rThumb: 0, lThumb: 0, rFinger: 0, lFinger: 0 }, sneak: 0 };
   const add = (side: "r" | "l", v: [number, number, number], w: number, elbow = 0) => {
@@ -974,13 +981,13 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
       case "crouchRun": {
         const w = env(t, 6, len || 30, 8) * k;
         if (w <= 0) break;
-        // a deep squat with its own quick short stride (feet under the hips), leaning forward, arms tucked and pumping
-        const c = a.crouch ?? 1, A = 1.05 * c, ph = t * 0.9;
-        set("rl", [-A + 0.35 * Math.sin(ph), 0, 0.05, 2 * A - 0.3 + 0.35 * Math.max(0, Math.cos(ph))], w);
-        set("ll", [-A + 0.35 * Math.sin(ph + Math.PI), 0, -0.05, 2 * A - 0.3 + 0.35 * Math.max(0, Math.cos(ph + Math.PI))], w);
+        // a deep squat with its own quick short stride (velocity-coupled so zero treadmill legs when stopped!)
+        const c = a.crouch ?? 1, A = 1.05 * c, ph = t * 0.9, vK = velScale;
+        set("rl", [-A + 0.35 * Math.sin(ph) * vK, 0, 0.05, 2 * A - 0.3 * vK + 0.35 * Math.max(0, Math.cos(ph)) * vK], w);
+        set("ll", [-A + 0.35 * Math.sin(ph + Math.PI) * vK, 0, -0.05, 2 * A - 0.3 * vK + 0.35 * Math.max(0, Math.cos(ph + Math.PI)) * vK], w);
         addSquatDy(-HIP * (1 - Math.cos(A)) * w);
-        body(0.02 * Math.abs(Math.sin(ph)) * w, 0.6 * c * w);
-        set("r", [-0.9 + 0.25 * Math.sin(ph + Math.PI), 0, 0.15, -1.2], w); set("l", mir([-0.9 + 0.25 * Math.sin(ph), 0, 0.15, -1.2]), w);
+        body(0.02 * Math.abs(Math.sin(ph)) * vK * w, 0.6 * c * w);
+        set("r", [-0.9 + 0.25 * Math.sin(ph + Math.PI) * vK, 0, 0.15, -1.2], w); set("l", mir([-0.9 + 0.25 * Math.sin(ph) * vK, 0, 0.15, -1.2]), w);
         o.head[1] += -0.45 * c * w;
         break;
       }

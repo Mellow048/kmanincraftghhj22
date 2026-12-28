@@ -48,6 +48,113 @@ DEF_FOV = {
     "wide": 52.0, "establishing": 54.0, "face_closeup": 40.0,
     "prop_closeup": 40.0, "ecu_eye": 36.0, "gag_snap": 38.0, "punch_in": 40.0,
 }
+FACE_NORMAL = {
+    "+z": (0.0, 0.0, 1.0),
+    "-z": (0.0, 0.0, -1.0),
+    "+x": (1.0, 0.0, 0.0),
+    "-x": (-1.0, 0.0, 0.0),
+}
+_TOP_DOWN_SHOTS = frozenset({"overhead", "birds_eye", "high_angle", "crane_dive"})
+
+
+def _detect_gaze_target(
+    sp: dict,
+    figs: dict,
+    winfo: dict[str, list[list[float]]],
+    cast: dict,
+    cast_h: dict[str, float],
+    u: float,
+    dur: int,
+    subj_ids: set[str],
+) -> tuple[str | None, list[float] | None, tuple[float, float, float] | None]:
+    """Detect what the shot's actor(s) are looking at: ('sky'|'prop'|'low_prop', target_pt, face_normal|None)."""
+    raw = sp.get("raw") or {}
+    cam = sp.get("cam") or {}
+    tags = [str(t).lower() for t in (raw.get("tags") or []) if isinstance(t, str)]
+    f_now = u * max(1, dur - 1)
+    # 1. Explicit cam.gazeTarget override
+    gt = cam.get("gazeTarget")
+    if _is_v3(gt):
+        gp = [float(gt[0]), float(gt[1]), float(gt[2])]
+        anchor_y = max((_eval_u(winfo[a], u)[1] + cast_h.get(a, 1.8) for a in subj_ids if a in winfo), default=1.8)
+        kind = "sky" if gp[1] > anchor_y + 0.9 else ("low_prop" if gp[1] < anchor_y - 0.9 else "prop")
+        return kind, gp, None
+    # 2. Sky reveal / lookUp act
+    acts_map = sp.get("acts") or {}
+    has_sky_tag = any(t == "sky_reveal" or t.startswith("sky_reveal:") for t in tags)
+    for aid in (subj_ids or set(winfo.keys())):
+        if aid not in winfo:
+            continue
+        ap = _eval_u(winfo[aid], u)
+        ah = cast_h.get(aid, 1.8)
+        for act in (acts_map.get(aid) or []):
+            if not isinstance(act, dict):
+                continue
+            af = float(act.get("f") or 0) if isinstance(act.get("f"), (int, float)) else 0.0
+            alen = float(act.get("len") or 30) if isinstance(act.get("len"), (int, float)) else 30.0
+            if act.get("kind") == "lookUp" and af - 2.0 <= f_now <= af + alen + 4.0:
+                if _is_v3(act.get("target")):
+                    return "sky", [float(v) for v in act["target"][:3]], None
+                yaw = math.radians(-_yaw_deg(figs.get(aid) or {}, winfo[aid]))
+                return "sky", [ap[0] + math.sin(yaw) * 4.5, ap[1] + ah + 4.8, ap[2] + math.cos(yaw) * 4.5], None
+    if has_sky_tag and winfo:
+        aid = next(iter(subj_ids & set(winfo.keys()) or winfo.keys()))
+        ap = _eval_u(winfo[aid], u)
+        ah = cast_h.get(aid, 1.8)
+        yaw = math.radians(-_yaw_deg(figs.get(aid) or {}, winfo[aid]))
+        return "sky", [ap[0] + math.sin(yaw) * 4.5, ap[1] + ah + 4.8, ap[2] + math.cos(yaw) * 4.5], None
+    # 3. TV / text panel inspection (readable front normal)
+    prop_tag = any(t.startswith(("looking_at_prop:", "target_prop:", "gaze_reveal")) for t in tags)
+    texts = [tx for tx in (raw.get("texts") or []) if isinstance(tx, dict) and _is_v3(tx.get("at"))]
+    if texts and winfo:
+        aid = next(iter(subj_ids & set(winfo.keys()) or winfo.keys()))
+        ap = _eval_u(winfo[aid], u)
+        yaw = math.radians(-_yaw_deg(figs.get(aid) or {}, winfo[aid]))
+        fx, fz = math.sin(yaw), math.cos(yaw)
+        for tx in texts:
+            tp = [float(tx["at"][0]), float(tx["at"][1]), float(tx["at"][2])]
+            dx, dz = tp[0] - ap[0], tp[2] - ap[2]
+            d_xz = math.hypot(dx, dz)
+            if 0.35 <= d_xz <= 8.5 and ((dx * fx + dz * fz) / d_xz > 0.25 or prop_tag):
+                fn = FACE_NORMAL.get(str(tx.get("face") or "+z"), (0.0, 0.0, 1.0))
+                return "prop", tp, fn
+    # 4. Actor looking at a low target (dog/wolf/cat/prop) or elevated point via `fig.look`
+    for aid in (subj_ids or set(winfo.keys())):
+        fs = figs.get(aid) or {}
+        ap = _eval_u(winfo[aid], u)
+        ah = cast_h.get(aid, 1.8)
+        lk = fs.get("look")
+        if _is_v3(lk):
+            lp = [float(lk[0]), float(lk[1]), float(lk[2])]
+            if lp[1] > ap[1] + ah + 0.9:
+                return "sky", lp, None
+            if lp[1] < ap[1] + 0.9:
+                return "low_prop", lp, None
+            if prop_tag:
+                return "prop", lp, None
+        elif isinstance(lk, str) and lk in winfo:
+            mob_t = str((cast.get(lk) or {}).get("mob") or "")
+            if mob_t in ("wolf", "dog", "cat", "pig", "chicken", "fox", "rabbit") or cast_h.get(lk, 1.8) < 1.1:
+                lp = _eval_u(winfo[lk], u)
+                return "low_prop", [lp[0], lp[1] + cast_h.get(lk, 0.85) * 0.5, lp[2]], None
+    # 5. Active point/reach/tap act pointing at a world target
+    for aid in (subj_ids or set(winfo.keys())):
+        ap = _eval_u(winfo[aid], u)
+        ah = cast_h.get(aid, 1.8)
+        for act in (acts_map.get(aid) or []):
+            if not isinstance(act, dict) or not _is_v3(act.get("target")):
+                continue
+            af = float(act.get("f") or 0) if isinstance(act.get("f"), (int, float)) else 0.0
+            alen = float(act.get("len") or 24) if isinstance(act.get("len"), (int, float)) else 24.0
+            if act.get("kind") in ("point", "reach", "tap", "careTap") and af - 2.0 <= f_now <= af + alen + 4.0:
+                tp = [float(v) for v in act["target"][:3]]
+                if tp[1] > ap[1] + ah + 0.8:
+                    return "sky", tp, None
+                if tp[1] < ap[1] + 0.9:
+                    return "low_prop", tp, None
+                if prop_tag:
+                    return "prop", tp, None
+    return None, None, None
 
 
 def _is_v3(x: Any) -> bool:
@@ -240,6 +347,7 @@ def _solve_pose(
     el_override: float | None = None,
     fov_override: float | None = None,
     check_us: list[float] | None = None,
+    gaze_info: tuple[str | None, list[float] | None, tuple[float, float, float] | None] | None = None,
 ) -> tuple[list[float], list[float], float]:
     stype = str(part.get("shot") or "medium")
     subj = part.get("subject", def_subj)
@@ -247,6 +355,11 @@ def _solve_pose(
     fov = float(fov_override if fov_override is not None else (part.get("fov") or DEF_FOV.get(stype, 46.0)))
     az = float(az_override if az_override is not None else (part.get("azimuth") if isinstance(part.get("azimuth"), (int, float)) else 0.0))
     el = float(el_override if el_override is not None else (part.get("elevation") if isinstance(part.get("elevation"), (int, float)) else DEF_EL.get(stype, 6.0)))
+    g_kind, g_pt, g_norm = gaze_info if gaze_info else (None, None, None)
+    allow_td = bool(part.get("allow_top_down"))
+    if g_kind == "sky" and not allow_td and (stype in _TOP_DOWN_SHOTS or el > 14.0):
+        # Never trap a sky/lookUp shot in a top-down angle; drop low to tilt up along the actor's gaze!
+        el = min(el, -8.0) if el_override is None else el
     href = min(2.15, max(0.9, sh))
     dist = SHOT_DIST.get(stype, 1.95) * href * (1.0 + min(4.5, span) * 0.22)
     if span > 0:
@@ -254,10 +367,24 @@ def _solve_pose(
         dist = max(dist, (span * 0.68) / max(0.08, math.tan(hfov * 0.5)))
     look_y = pt[1] + (sh * 0.48 if is_pt else (sh * 0.78 if ("closeup" in stype or stype == "ecu_eye") else sh * 0.56))
     look = [round(pt[0], 3), round(look_y, 3), round(pt[2], 3)]
+    if g_kind == "sky" and g_pt is not None:
+        # Tilt camera aim upward to reveal what the actor sees in the sky (Earth-2 / birds / clouds)
+        look = [round(pt[0] * 0.55 + g_pt[0] * 0.45, 3), round(max(look_y, pt[1] * 0.35 + g_pt[1] * 0.65), 3), round(pt[2] * 0.55 + g_pt[2] * 0.45, 3)]
+        look_y = look[1]
+    elif g_kind in ("prop", "low_prop") and g_pt is not None:
+        blend_t = 0.45 if g_kind == "prop" else 0.40
+        look = [round(pt[0] * (1.0 - blend_t) + g_pt[0] * blend_t, 3), round(look_y * (1.0 - blend_t) + g_pt[1] * blend_t, 3), round(pt[2] * (1.0 - blend_t) + g_pt[2] * blend_t, 3)]
+        look_y = look[1]
+        if g_kind == "low_prop" and el_override is None:
+            el = min(el, 12.0)
     sample_us = check_us if check_us else [u]
     actor_pts_list = [{aid: (_eval_u(pts, su), cast_h.get(aid, 1.8)) for aid, pts in winfo.items()} for su in sample_us]
 
     def _clear_all(pos: list[float]) -> bool:
+        if g_norm is not None and g_pt is not None:
+            # Stay on the readable front side of a TV/news BlockText plane!
+            if (pos[0] - g_pt[0]) * g_norm[0] + (pos[2] - g_pt[2]) * g_norm[2] <= 0.25:
+                return False
         return all(_clear_pt(pos, look, solids, lights, ap_map, subj_ids) for ap_map in actor_pts_list)
 
     def _cand(az_d: float, el_d: float, sc: float) -> list[float]:
@@ -266,11 +393,18 @@ def _solve_pose(
         dd = dist * sc
         return [
             round(pt[0] + math.cos(elr) * math.sin(th) * dd, 3),
-            round(max(0.55, look_y + math.sin(elr) * dd), 3),
+            round(max(0.55, (pt[1] + sh * 0.56 if g_kind == "sky" else look_y) + math.sin(elr) * dd), 3),
             round(pt[2] + math.cos(elr) * math.cos(th) * dd, 3),
         ]
 
     best = _cand(az, el, 1.0)
+    if g_kind == "prop" and g_norm is not None and g_pt is not None and az_override is None:
+        # Prefer an over-the-shoulder / 3/4 reverse position in front of the TV/text screen (never forcing actor to face cam)
+        for da in (142.0, -142.0, 128.0, -128.0, 42.0, -42.0, 0.0):
+            cand = _cand(da, max(4.0, min(18.0, el)), 1.08)
+            if _clear_all(cand):
+                best = cand
+                break
     if not _clear_all(best):
         found = False
         # Search front/3/4 angles first across elevation & distance so actors never turn their backs to the lens
@@ -327,7 +461,21 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
 
     prev_pos: dict[str, list[float]] = {}
     baked = 0
-    for sid in sorted(shots.keys(), key=lambda x: (int(x) if str(x).isdigit() else 10**9, str(x))):
+    _valid_eases = {"linear", "inOut", "cubicOut", "expoOut", "backOut", "expoIn"}
+    _ease_alias = {"sineInOut": "inOut", "easeInOut": "inOut", "in": "inOut", "out": "cubicOut"}
+
+    def _norm_ease(val: Any, fallback: str = "cubicOut") -> str:
+        s = str(val or "").strip()
+        if s in _valid_eases:
+            return s
+        return _ease_alias.get(s, fallback)
+
+    def _shot_key(sid_v: Any) -> tuple[int, str]:
+        import re as _re
+        m = _re.fullmatch(r"(\d+)([A-Za-z_]*)", str(sid_v).strip())
+        return (int(m.group(1)), m.group(2) or "") if m else (10**9, str(sid_v))
+
+    for sid in sorted(shots.keys(), key=_shot_key):
         sp = shots[sid]
         if not isinstance(sp, dict):
             continue
@@ -343,6 +491,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
             cam = sp.get("cam") or {}
             def_subj = cam.get("subject")
             sub_list = cam.get("shots") if isinstance(cam.get("shots"), list) and cam.get("shots") else [cam]
+            shot_idx = sum(ord(ch) for ch in str(sid)) + (int(sid) * 7 if str(sid).isdigit() else 0)
             keys: list[dict] = []
             for pi, part in enumerate(sub_list):
                 if not isinstance(part, dict):
@@ -355,19 +504,57 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                 f1 = max(f0 + 1, min(dur - 1, f1))
                 mv = str(part.get("move") or "")
                 is_cut = pi > 0 and mv in ("cut", "whip", "snap_zoom", "")
+                explicit_static = (mv == "hold") and bool(part.get("static_cam"))
+                has_explicit_end = any(isinstance(part.get(kk), (int, float)) for kk in ("azimuthTo", "elevationTo", "fovTo"))
                 u0 = f0 / max(1.0, dur - 1)
                 u1 = f1 / max(1.0, dur - 1)
-                # Sample across [f0, f1] so a locked tripod camera never gets walked into by a moving actor mid-shot!
+                # Sample across [f0, f1] so camera never gets walked into by a moving actor mid-shot!
                 span_f = max(1, f1 - f0)
                 n_chk = max(2, min(8, span_f // 10 + 1))
                 check_us = [u0 + (u1 - u0) * (ci / n_chk) for ci in range(n_chk + 1)]
+                az0 = float(part.get("azimuth") if isinstance(part.get("azimuth"), (int, float)) else 0.0)
+                el0 = float(part.get("elevation") if isinstance(part.get("elevation"), (int, float)) else DEF_EL.get(str(part.get("shot") or "medium"), 6.0))
+                fov0_spec = float(part.get("fov") or DEF_FOV.get(str(part.get("shot") or "medium"), 46.0))
+                _, _, _, _, _, subj_ids0 = _resolve_subj(part.get("subject", def_subj), figs, winfo, cast_h, u0, aspect)
+                gaze0 = _detect_gaze_target(sp, figs, winfo, cast, cast_h, u0, dur, subj_ids0)
+                gaze1 = _detect_gaze_target(sp, figs, winfo, cast, cast_h, u1, dur, subj_ids0)
+                g_active = gaze1 if gaze1[0] else gaze0
+
+                def _alive_end(p_start: list[float], l_start: list[float], fv_start: float, arch: int, uf_end: float) -> tuple[list[float], list[float], float, str]:
+                    """Synthesize a verified living end-pose across 6 rotating camera archetypes (zero dead [p0, p0] holds!)."""
+                    side = 1.0 if ((shot_idx + pi) % 2 == 0) else -1.0
+                    # Gaze-driven override: sky gaze keeps low angle tilted UP along gaze; prop/TV gaze pushes cleanly onto screen!
+                    if g_active[0] == "sky":
+                        az_e, el_e, fv_e, es = az0 + side * 8.0, max(-18.0, min(0.0, el0 - 4.0)), max(38.0, fv_start - 3.5), "cubicOut"
+                    elif g_active[0] == "prop" and g_active[2] is not None:
+                        az_e, el_e, fv_e, es = az0 + side * 6.0, max(2.0, min(14.0, el0)), max(34.0, fv_start - 6.5), "cubicOut"
+                    elif g_active[0] == "low_prop":
+                        az_e, el_e, fv_e, es = az0 + side * 8.0, max(-4.0, min(12.0, el0 - 4.0)), max(36.0, fv_start - 5.5), "cubicOut"
+                    # Archetypes: 0=push_in, 1=pull_back, 2=tilt_drop, 3=diag_drift, 4=tilt_up, 5=arc_push
+                    elif arch == 0:
+                        az_e, el_e, fv_e, es = az0 + side * 6.0, max(-6.0, el0 - 2.0), max(34.0, fv_start - 8.5), "cubicOut"
+                    elif arch == 1:
+                        az_e, el_e, fv_e, es = az0 - side * 8.0, min(28.0, el0 + 5.0), min(60.0, fv_start + 8.0), "cubicOut"
+                    elif arch == 2:
+                        az_e, el_e, fv_e, es = az0 + side * 10.0, max(-4.0, el0 - 12.0), max(36.0, fv_start - 4.0), "cubicOut"
+                    elif arch == 3:
+                        az_e, el_e, fv_e, es = az0 + side * 20.0, max(-2.0, el0 - 4.0), max(36.0, fv_start - 5.0), "inOut"
+                    elif arch == 4:
+                        az_e, el_e, fv_e, es = az0 - side * 10.0, min(26.0, el0 + 12.0), max(38.0, fv_start - 3.5), "cubicOut"
+                    else:
+                        az_e, el_e, fv_e, es = az0 + side * 14.0, min(22.0, el0 + 4.0), max(34.0, fv_start - 7.5), "cubicOut"
+                    p_try, l_try, fv_try = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, uf_end, aspect, az_e, el_e, fv_e, check_us=[uf_end], gaze_info=g_active)
+                    if math.dist(p_try, p_start) >= 0.14 or abs(fv_try - fv_start) >= 2.0:
+                        return p_try, l_try, fv_try, es
+                    # Optical push/pull fallback along the exact same verified sightline (never clips blocks!)
+                    fv_opt = round(max(32.0, fv_start - 7.5) if arch % 2 == 0 else min(62.0, fv_start + 7.5), 2)
+                    return p_start, l_start, fv_opt, "cubicOut"
+
                 if mv == "snap_zoom":
                     f_snap = min(f1, f0 + 9)
                     u_snap = f_snap / max(1.0, dur - 1)
                     snap_us = [u0, (u0 + u_snap) * 0.5, u_snap, u1]
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=snap_us)
-                    az0 = float(part.get("azimuth") if isinstance(part.get("azimuth"), (int, float)) else 0.0)
-                    el0 = float(part.get("elevation") if isinstance(part.get("elevation"), (int, float)) else DEF_EL.get(str(part.get("shot") or "medium"), 6.0))
+                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=snap_us, gaze_info=gaze0)
                     az1 = part.get("azimuthTo")
                     el1 = part.get("elevationTo")
                     fov1 = part.get("fovTo") if isinstance(part.get("fovTo"), (int, float)) else max(32.0, fov0 - 10.0)
@@ -376,7 +563,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                         # Pure optical punch-in along the exact same verified sightline (never swings 48 deg mid-snap!)
                         p1, l1, fv1 = p0, l0, round(float(fov1), 2)
                     else:
-                        p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u_snap, aspect, az1, el1, fov1, check_us=[u_snap, u1])
+                        p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u_snap, aspect, az1, el1, fov1, check_us=[u_snap, u1], gaze_info=g_active)
                     # Both direction.ts (`EASE[keys[i].ease]`) and tester.html (`ease[b.ease]`) apply easing on the ARRIVAL key!
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:
@@ -384,39 +571,55 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                     keys.append(k0)
                     keys.append({"f": f_snap, "pos": p1, "look": l1, "fov": fv1, "ease": "expoOut"})
                     if f1 > f_snap:
-                        keys.append({"f": f1, "pos": p1, "look": l1, "fov": fv1, "ease": "linear"})
+                        # Gentle living follow-through instead of a dead freeze after frame 9!
+                        fv_tail = round(max(30.0, fv1 - 3.5), 2)
+                        keys.append({"f": f1, "pos": p1, "look": l1, "fov": fv_tail, "ease": "linear"})
                 elif mv == "whip":
-                    # Crisp whip transition completes inside <=9f with expoOut arrival easing, then locks on target (zero 42f drag!)
+                    # Crisp whip transition completes inside <=9f with expoOut arrival easing, then continues living push-in!
                     f_whip = min(f1, f0 + 9)
                     u_whip = f_whip / max(1.0, dur - 1)
                     az1 = part.get("azimuthTo")
                     el1 = part.get("elevationTo")
                     fov1 = part.get("fovTo")
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect)
-                    p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u_whip, aspect, az1, el1, fov1, check_us=[u_whip, u1])
+                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, gaze_info=gaze0)
+                    p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u_whip, aspect, az1, el1, fov1, check_us=[u_whip, u1], gaze_info=g_active)
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:
                         k0["cut"] = True
                     keys.append(k0)
                     keys.append({"f": f_whip, "pos": p1, "look": l1, "fov": fv1, "ease": "expoOut"})
                     if f1 > f_whip:
-                        keys.append({"f": f1, "pos": p1, "look": l1, "fov": fv1, "ease": "linear"})
-                elif mv in ("cut", "hold") or (len(sub_list) >= 2 and not isinstance(part.get("azimuthTo"), (int, float)) and not isinstance(part.get("fovTo"), (int, float))):
-                    # Crisp locked frame verified clear across [f0, f1] (zero slow horizontal drift & zero mid-shot actor clip!)
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=check_us)
+                        fv_tail = round(max(32.0, fv1 - 3.0), 2)
+                        keys.append({"f": f1, "pos": p1, "look": l1, "fov": fv_tail, "ease": "linear"})
+                elif explicit_static:
+                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=check_us, gaze_info=gaze0)
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:
                         k0["cut"] = True
                     keys.append(k0)
                     if f1 > f0:
                         keys.append({"f": f1, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"})
+                elif not has_explicit_end:
+                    # Rotate 6 distinct living camera archetypes — NEVER emit dead identical [p0, p0] keys!
+                    # (Owner: "remove slow pan repetitiveness = use other camera techniques & make it move!")
+                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=[u0], gaze_info=gaze0)
+                    arch = (shot_idx + pi * 2) % 6
+                    p1, l1, fv1, ease = _alive_end(p0, l0, fov0, arch, u1)
+                    k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
+                    if is_cut:
+                        k0["cut"] = True
+                    keys.append(k0)
+                    if f1 > f0:
+                        keys.append({"f": f1, "pos": p1, "look": l1, "fov": fv1, "ease": ease})
                 else:
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect)
+                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, gaze_info=gaze0)
                     az1 = part.get("azimuthTo")
                     el1 = part.get("elevationTo")
                     fov1 = part.get("fovTo")
-                    p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u1, aspect, az1, el1, fov1)
-                    ease = str(part.get("ease") or "cubicOut")
+                    p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u1, aspect, az1, el1, fov1, gaze_info=g_active)
+                    ease = _norm_ease(part.get("ease"), "cubicOut")
+                    if math.dist(p1, p0) < 0.08 and abs(fv1 - fov0) < 1.5:
+                        p1, l1, fv1, ease = _alive_end(p0, l0, fov0, (shot_idx + pi) % 6, u1)
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:
                         k0["cut"] = True

@@ -41,10 +41,38 @@ def walk_path(
     facing: float | None = None,
     look=None,
     gait: str | None = None,
+    allow_treadmill: bool = False,
     **extra,
 ) -> dict:
-    """Build a valid continuous `figs[id]` walking spec with automatic heading yaw."""
+    """Build a valid continuous `figs[id]` walking spec with automatic heading yaw & arrival idle (`stopF`).
+
+    Delegates to the same safety rails as `safecraft.walk_path`: blocks snail speeds (`<0.025`),
+    auto-settles tiny `<0.25m` walks to stationary idle, and writes `autoIdle=True` + `stopF`.
+    """
     via = [p if isinstance(p, str) else _pt3(p) for p in points]
+    num_pts = [p for p in via if isinstance(p, list) and len(p) >= 3]
+    total_dist = (
+        sum(math.hypot(b[0] - a[0], b[2] - a[2]) for a, b in zip(num_pts, num_pts[1:]))
+        if len(num_pts) >= 2
+        else 0.0
+    )
+    spd = float(speed)
+    if not allow_treadmill:
+        if spd < 0.025:
+            raise ValueError(
+                f"walk_path: speed={spd} is below 0.025 (causes slow walk-in-place treadmill). "
+                "Use speed >= 0.045 (typical walk: 0.075, run: 0.135) or pass allow_treadmill=True."
+            )
+        if len(num_pts) >= 2 and total_dist < 0.25:
+            idle_out: dict = {"at": num_pts[-1]}
+            if facing is not None:
+                idle_out["facing"] = float(facing)
+            elif len(num_pts) >= 2:
+                idle_out["facing"] = face_yaw(num_pts[0], num_pts[-1])
+            if look is not None:
+                idle_out["look"] = look
+            idle_out.update(extra)
+            return idle_out
     if facing is None and len(via) >= 2 and isinstance(via[-1], list) and isinstance(via[-2], list):
         facing = face_yaw(via[-2], via[-1])
     if look is not None and facing is not None and isinstance(look, (list, tuple)) and len(look) >= 3 and via and isinstance(via[0], list):
@@ -52,13 +80,18 @@ def walk_path(
             want_yaw = face_yaw(via[0], list(look))
             if abs(((want_yaw - float(facing) + 180.0) % 360.0) - 180.0) > 125.0:
                 look = None
-    out: dict = {"walk": {"via": via, "start": start, "speed": float(speed)}}
+    walk_obj: dict = {"via": via, "start": start, "speed": round(spd, 4), "autoIdle": True}
+    if isinstance(start, (int, float)) and not isinstance(start, bool) and total_dist > 0 and spd > 0:
+        walk_obj["stopF"] = int(start) + max(1, math.ceil(total_dist / spd))
+    out: dict = {"walk": walk_obj}
     if facing is not None:
         out["facing"] = float(facing)
     if look is not None:
         out["look"] = look
     if gait:
         out["gait"] = gait
+    if allow_treadmill:
+        out["allow_treadmill"] = True
     out.update(extra)
     return out
 
@@ -70,10 +103,11 @@ def run_path(
     speed: float = 0.135,
     facing: float | None = None,
     look=None,
+    allow_treadmill: bool = False,
     **extra,
 ) -> dict:
-    """Build a sprinting (`gait='run'`) `figs[id]` path with automatic heading yaw."""
-    return walk_path(points, start=start, speed=speed, facing=facing, look=look, gait="run", **extra)
+    """Build a sprinting (`gait='run'`) `figs[id]` path with automatic heading yaw & arrival idle (`stopF`)."""
+    return walk_path(points, start=start, speed=speed, facing=facing, look=look, gait="run", allow_treadmill=allow_treadmill, **extra)
 
 
 def jump_arc(

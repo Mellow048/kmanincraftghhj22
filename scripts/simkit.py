@@ -115,7 +115,7 @@ def _kebab(s: str) -> str:
 
 
 def _locked_sub(shot: str, subject: Any, start: int | str, end: int | str, az: float = 0.0, el: float = 6.0, fov: float = 48.0, *, move: str = "cut") -> dict:
-    """Locked comedic cut (or crisp snap_zoom punch-in) — zero slow horizontal drift & explicit size/sizeTo."""
+    """Varied comedic cut with live camera energy (snap_zoom, push, pull_back, tilt, diag drift — zero repetitive dead holds!)."""
     sz_map = {
         "wide": "wide", "establishing": "wide", "high_angle": "wide", "overhead": "wide",
         "two_shot": "full", "three_quarter": "full", "low_angle": "full", "medium": "full",
@@ -126,19 +126,33 @@ def _locked_sub(shot: str, subject: Any, start: int | str, end: int | str, az: f
     if move == "snap_zoom":
         d = sub_shot(
             shot, subject, start, end,
-            azimuth=az, elevation=el, fov=min(52.0, fov + 5.0),
-            azimuth_to=az, elevation_to=el, fov_to=max(35.0, fov - 3.0),
+            azimuth=az, elevation=el, fov=min(54.0, fov + 6.0),
+            azimuth_to=az, elevation_to=el, fov_to=max(34.0, fov - 4.0),
             move="snap_zoom", ease="expoOut",
         )
         d["size"] = sz
         d["sizeTo"] = sz
         return d
-    d = sub_shot(
-        shot, subject, start, end,
-        azimuth=az, elevation=el, fov=fov,
-        azimuth_to=az, elevation_to=el, fov_to=fov,
-        move=move,
-    )
+    if move == "whip":
+        d = sub_shot(
+            shot, subject, start, end,
+            azimuth=az, elevation=el, fov=fov,
+            azimuth_to=az + (10.0 if az <= 0 else -10.0), elevation_to=el, fov_to=max(36.0, fov - 4.0),
+            move="whip", ease="expoOut",
+        )
+        d["size"] = sz
+        d["sizeTo"] = sz
+        return d
+    # Rotate 4 live camera techniques deterministically so shots move without repeating 1 flat horizontal pan!
+    _rot = int(round(abs(az) * 3 + abs(el) + fov)) % 4
+    if _rot == 0:
+        d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az, elevation_to=max(-4.0, el - 3.0), fov_to=max(34.0, fov - 7.5), move="push", ease="cubicOut")
+    elif _rot == 1:
+        d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az + (9.0 if az <= 0 else -9.0), elevation_to=min(28.0, el + 8.0), fov_to=min(58.0, fov + 6.0), move="pull_back", ease="cubicOut")
+    elif _rot == 2:
+        d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az + (14.0 if az <= 0 else -14.0), elevation_to=max(-4.0, el - 4.0), fov_to=max(35.0, fov - 5.0), move="orbit", ease="inOut")
+    else:
+        d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az - (6.0 if az >= 0 else -6.0), elevation_to=min(26.0, el + 11.0), fov_to=max(36.0, fov - 4.0), move="crane", ease="cubicOut")
     d["size"] = sz
     d["sizeTo"] = sz
     return d
@@ -865,6 +879,41 @@ def build_simulation(proj_dir: Path, shots: list[SimShot], *, title: str = "SIMU
     prev_mood: str | None = None
     cursor_f = 0
     pad_palette = ("mouth_pop", "squeak", "whoosh", "cartoon_boing", "wink_sparkle")
+    _hold_kinds = {
+        "talk", "headDrop", "lookUp", "lookHands", "shrug", "hipsHands", "armsCrossed",
+        "lean", "reach", "lift", "point", "wave", "armsUp", "kneel", "doubleTake", "tap",
+        "palms", "present", "bounce", "panicJump", "crouch", "crouchRun", "idea", "thumbsUp",
+    }
+    _passive_kinds = {"expr", "badge", "glowing", "tag"}
+
+    def _fit_acts(acts_map, dur):
+        if not isinstance(acts_map, dict):
+            return acts_map
+        out_map = {}
+        for who, alist in acts_map.items():
+            if not isinstance(alist, list):
+                out_map[who] = alist
+                continue
+            nl = [dict(a) if isinstance(a, dict) else a for a in alist]
+            phys = [
+                (i, a) for i, a in enumerate(nl)
+                if isinstance(a, dict) and str(a.get("kind") or "") not in _passive_kinds
+            ]
+            if phys:
+                li, la = max(
+                    phys,
+                    key=lambda it: (it[1].get("f", 0) if isinstance(it[1].get("f", 0), (int, float)) and not isinstance(it[1].get("f", 0), bool) else 0),
+                )
+                kind = str(la.get("kind") or "")
+                fa = la.get("f", 0)
+                if kind in _hold_kinds and isinstance(fa, (int, float)) and not isinstance(fa, bool) and fa >= 0:
+                    cl = la.get("len", 12)
+                    cl = float(cl) if isinstance(cl, (int, float)) and not isinstance(cl, bool) else 12.0
+                    want = float(dur) - float(fa) - 4.0
+                    if want > cl:
+                        la["len"] = int(round(want))
+            out_map[who] = nl
+        return out_map
 
     for i, s in enumerate(shots, 1):
         sid = f"{i:02d}"
@@ -879,7 +928,7 @@ def build_simulation(proj_dir: Path, shots: list[SimShot], *, title: str = "SIMU
             subject=s.subject,
             shot=s.shot,
             figs=s.figs,
-            acts=s.acts,
+            acts=_fit_acts(s.acts, s.dur),
             props=s.props or None,
             raw=raw,
             sub_shots=s.sub_shots,

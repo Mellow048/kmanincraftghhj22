@@ -38,6 +38,40 @@ export const Backdrop: React.FC<{ lw: LoadedWorld; /** N4: storm clouds go dark 
     const sp = backdropSpec(lw);
     const holes = (built as { holes?: Set<string> }).holes;
     if (sp?.mode === "map" && sp.map && holes) out.push(...mapPlanes(sp.map, holes, lw));
+    if ((!sp?.mode || sp.mode === "land") && !built.sea) {
+      // Seamless flat outer skirt out to R + 400m so the world NEVER ends in an empty void drop-off!
+      const [x0, x1, z0, z1] = built.rect;
+      const pad = built.R + 400, Y = built.groundY + 0.96;
+      const rects: [number, number, number, number][] = [
+        [x0 - pad, x1 + 1 + pad, z0 - pad, z0],
+        [x0 - pad, x1 + 1 + pad, z1 + 1, z1 + 1 + pad],
+        [x0 - pad, x0, z0, z1 + 1],
+        [x1 + 1, x1 + 1 + pad, z0, z1 + 1],
+      ];
+      const pos: number[] = [], nrm: number[] = [], uv: number[] = [];
+      for (const [xa, xb, za, zb] of rects) {
+        const P = [[xa, za], [xa, zb], [xb, zb], [xa, za], [xb, zb], [xb, za]];
+        for (const [x, z] of P) { pos.push(x, Y, z); nrm.push(0, 1, 0); uv.push(x, z); }
+      }
+      const sg = new THREE.BufferGeometry();
+      sg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      sg.setAttribute("normal", new THREE.Float32BufferAttribute(nrm, 3));
+      sg.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+      sg.computeBoundingSphere();
+      const src = lw.textures["block/grass_block_top"];
+      let map: THREE.Texture | undefined;
+      if (src) {
+        map = src.clone();
+        map.wrapS = map.wrapT = THREE.RepeatWrapping;
+        map.repeat.set(1, 1);
+        map.needsUpdate = true;
+      }
+      const sm = new THREE.MeshLambertMaterial({ color: map ? "#91BD59" : "#6f9f42", map });
+      const skirt = new THREE.Mesh(sg, sm);
+      skirt.receiveShadow = true;
+      skirt.userData.isBackdrop = true;
+      out.push(skirt);
+    }
     if (built.clouds) for (const layer of built.cloudLayers) {
       // the game's clouds: flat 12x4x12 slabs in a noise pattern, drifting nowhere (still frames read better)
       const [x0, x1, z0, z1] = built.rect, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, span = built.R + 120, C = 12;
