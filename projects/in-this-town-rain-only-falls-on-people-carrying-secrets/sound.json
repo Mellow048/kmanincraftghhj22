@@ -1,0 +1,47 @@
+{
+  "film": "in-this-town-rain-only-falls-on-people-carrying-secrets",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
+      },
+      {
+        "from": "03",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -2
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "01",
+      "to": "61",
+      "bed": "night"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "18",
+      "sfx": "pop"
+    },
+    {
+      "cue": "20",
+      "sfx": "pop"
+    },
+    {
+      "cue": "34",
+      "sfx": "pop"
+    },
+    {
+      "cue": "54",
+      "sfx": "pop"
+    }
+  ]
+}

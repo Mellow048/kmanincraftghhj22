@@ -1,0 +1,1063 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "VoxelSet",
+  "id": "home",
+  "theme": "village",
+  "mcVersion": "1.21.10",
+  "palette": {
+    "bookshelf": "bookshelf",
+    "bricks": "bricks",
+    "cobblestone": "cobblestone",
+    "crafting_table": "crafting_table",
+    "dark_oak_log": "dark_oak_log[axis=y]",
+    "deepslate": "deepslate[axis=y]",
+    "furnace": "furnace[facing=south,lit=true]",
+    "glass": "glass",
+    "lantern": "lantern",
+    "oak_planks": "oak_planks",
+    "oak_slab_top": "oak_slab[type=top]",
+    "oak_stairs_e": "oak_stairs[facing=east]",
+    "oak_stairs_w": "oak_stairs[facing=west]",
+    "potted_poppy": "potted_poppy",
+    "red_wool": "red_wool",
+    "spruce_planks": "spruce_planks",
+    "stone": "stone",
+    "white_wool": "white_wool"
+  },
+  "ops": [
+    {
+      "op": "block",
+      "at": [
+        29,
+        0,
+        -2
+      ],
+      "block": "bookshelf"
+    },
+    {
+      "op": "fill",
+      "from": [
+        30,
+        -1,
+        -3
+      ],
+      "to": [
+        37,
+        -1,
+        0
+      ],
+      "block": "bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        22,
+        -2,
+        -9
+      ],
+      "to": [
+        25,
+        -2,
+        11
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        22,
+        -2,
+        -11
+      ],
+      "to": [
+        48,
+        -2,
+        -10
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        22,
+        -2,
+        12
+      ],
+      "to": [
+        48,
+        -2,
+        12
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        42,
+        -2,
+        -9
+      ],
+      "to": [
+        48,
+        -2,
+        11
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        37,
+        0,
+        -4
+      ],
+      "block": "crafting_table"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        0,
+        -5
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        0,
+        2
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        39,
+        0,
+        -5
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        39,
+        0,
+        2
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        1,
+        -5
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        1,
+        2
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        39,
+        1,
+        -5
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        39,
+        1,
+        2
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        2,
+        -5
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        2,
+        2
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        39,
+        2,
+        -5
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        39,
+        2,
+        2
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        3,
+        -5
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        3,
+        2
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        39,
+        3,
+        -5
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        39,
+        3,
+        2
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        4,
+        -5
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        4,
+        2
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        39,
+        4,
+        -5
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        39,
+        4,
+        2
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        5,
+        2
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        39,
+        5,
+        2
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "fill",
+      "from": [
+        27,
+        -1,
+        -8
+      ],
+      "to": [
+        40,
+        -1,
+        -7
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "fill",
+      "from": [
+        27,
+        0,
+        -8
+      ],
+      "to": [
+        40,
+        0,
+        -7
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "fill",
+      "from": [
+        27,
+        1,
+        -8
+      ],
+      "to": [
+        40,
+        1,
+        -7
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "fill",
+      "from": [
+        27,
+        2,
+        -8
+      ],
+      "to": [
+        40,
+        2,
+        -7
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "fill",
+      "from": [
+        27,
+        3,
+        -8
+      ],
+      "to": [
+        40,
+        3,
+        -7
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "fill",
+      "from": [
+        27,
+        4,
+        -8
+      ],
+      "to": [
+        40,
+        4,
+        -7
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "fill",
+      "from": [
+        27,
+        5,
+        -8
+      ],
+      "to": [
+        40,
+        5,
+        -7
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "fill",
+      "from": [
+        27,
+        6,
+        -8
+      ],
+      "to": [
+        40,
+        6,
+        -7
+      ],
+      "block": "deepslate"
+    },
+    {
+      "op": "block",
+      "at": [
+        38,
+        0,
+        -4
+      ],
+      "block": "furnace"
+    },
+    {
+      "op": "fill",
+      "from": [
+        33,
+        1,
+        -5
+      ],
+      "to": [
+        35,
+        1,
+        -5
+      ],
+      "block": "glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        33,
+        2,
+        -5
+      ],
+      "to": [
+        35,
+        2,
+        -5
+      ],
+      "block": "glass"
+    },
+    {
+      "op": "block",
+      "at": [
+        31,
+        1,
+        -4
+      ],
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        34,
+        1,
+        -6
+      ],
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        30,
+        4,
+        -3
+      ],
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        37,
+        4,
+        -3
+      ],
+      "block": "lantern"
+    },
+    {
+      "op": "fill",
+      "from": [
+        29,
+        -1,
+        -3
+      ],
+      "to": [
+        29,
+        -1,
+        0
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        29,
+        -1,
+        -5
+      ],
+      "to": [
+        38,
+        -1,
+        -4
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        29,
+        -1,
+        1
+      ],
+      "to": [
+        38,
+        -1,
+        7
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        38,
+        -1,
+        -3
+      ],
+      "to": [
+        38,
+        -1,
+        0
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        28,
+        0,
+        -3
+      ],
+      "to": [
+        28,
+        0,
+        1
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        28,
+        0,
+        -4
+      ],
+      "to": [
+        31,
+        0,
+        -4
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        29,
+        0,
+        -5
+      ],
+      "to": [
+        38,
+        0,
+        -5
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        36,
+        0,
+        -4
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        39,
+        0,
+        -4
+      ],
+      "to": [
+        39,
+        0,
+        1
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        28,
+        1,
+        -4
+      ],
+      "to": [
+        28,
+        1,
+        1
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        29,
+        1,
+        -5
+      ],
+      "to": [
+        32,
+        1,
+        -5
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        36,
+        1,
+        -5
+      ],
+      "to": [
+        38,
+        1,
+        -5
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        39,
+        1,
+        -4
+      ],
+      "to": [
+        39,
+        1,
+        1
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        28,
+        2,
+        -4
+      ],
+      "to": [
+        28,
+        2,
+        1
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        29,
+        2,
+        -5
+      ],
+      "to": [
+        32,
+        2,
+        -5
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        36,
+        2,
+        -5
+      ],
+      "to": [
+        38,
+        2,
+        -5
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        39,
+        2,
+        -4
+      ],
+      "to": [
+        39,
+        2,
+        1
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        28,
+        3,
+        -4
+      ],
+      "to": [
+        28,
+        3,
+        1
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        29,
+        3,
+        -5
+      ],
+      "to": [
+        38,
+        3,
+        -5
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        39,
+        3,
+        -4
+      ],
+      "to": [
+        39,
+        3,
+        1
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        28,
+        4,
+        -4
+      ],
+      "to": [
+        28,
+        4,
+        1
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        29,
+        4,
+        -5
+      ],
+      "to": [
+        38,
+        4,
+        -5
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        39,
+        4,
+        -4
+      ],
+      "to": [
+        39,
+        4,
+        1
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        35,
+        0,
+        -2
+      ],
+      "to": [
+        36,
+        0,
+        -2
+      ],
+      "block": "oak_slab_top"
+    },
+    {
+      "op": "block",
+      "at": [
+        34,
+        0,
+        -2
+      ],
+      "block": "oak_stairs_e"
+    },
+    {
+      "op": "block",
+      "at": [
+        37,
+        0,
+        -2
+      ],
+      "block": "oak_stairs_w"
+    },
+    {
+      "op": "block",
+      "at": [
+        29,
+        1,
+        -2
+      ],
+      "block": "potted_poppy"
+    },
+    {
+      "op": "block",
+      "at": [
+        30,
+        1,
+        -4
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "block",
+      "at": [
+        30,
+        1,
+        -2
+      ],
+      "block": "red_wool"
+    },
+    {
+      "op": "fill",
+      "from": [
+        28,
+        -1,
+        -5
+      ],
+      "to": [
+        28,
+        -1,
+        7
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        39,
+        -1,
+        -5
+      ],
+      "to": [
+        39,
+        -1,
+        7
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        28,
+        5,
+        -5
+      ],
+      "to": [
+        39,
+        5,
+        -1
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        26,
+        -2,
+        -9
+      ],
+      "to": [
+        41,
+        -2,
+        11
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        18,
+        -1,
+        -8
+      ],
+      "to": [
+        26,
+        -1,
+        -7
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        18,
+        -1,
+        -5
+      ],
+      "to": [
+        27,
+        -1,
+        7
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        18,
+        -1,
+        -15
+      ],
+      "to": [
+        52,
+        -1,
+        -9
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        18,
+        -1,
+        -6
+      ],
+      "to": [
+        52,
+        -1,
+        -6
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        18,
+        -1,
+        8
+      ],
+      "to": [
+        52,
+        -1,
+        16
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        40,
+        -1,
+        -5
+      ],
+      "to": [
+        52,
+        -1,
+        7
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        41,
+        -1,
+        -8
+      ],
+      "to": [
+        52,
+        -1,
+        -7
+      ],
+      "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        29,
+        1,
+        -4
+      ],
+      "block": "white_wool"
+    }
+  ],
+  "sky": {
+    "preset": "day",
+    "fogNear": 18,
+    "fogFar": 52
+  },
+  "mobs": [],
+  "props": [],
+  "characters": [],
+  "cameras": [
+    {
+      "id": "wide",
+      "position": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "lookAt": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "in-this-town-rain-only-falls-on-people-carrying-secrets",
+  "topic": "in-this-town",
+  "frameworkVersion": 4,
+  "stage": "public/mc-preview/in-this-town-rain-only-falls-on-people-carrying-secrets",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownRainOnlyFallsOnPeopleCarryingSecrets",
+  "comp60": "InThisTownRainOnlyFallsOnPeopleCarryingSecrets-60",
+  "sections": {
+    "1": [
+      "01",
+      "61"
+    ]
+  },
+  "skins": {
+    "hero": "wide/itt_red",
+    "colead": "wide/itt_girl"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "server-shaders",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.6,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat",
+      "autoColor": true
+    }
+  }
+}
