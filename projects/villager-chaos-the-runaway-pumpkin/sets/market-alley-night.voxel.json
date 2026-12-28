@@ -1,0 +1,4334 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "VoxelSet",
+  "id": "market-alley-night",
+  "theme": "village",
+  "mcVersion": "1.21.10",
+  "palette": {
+    "anvil": "anvil[facing=south]",
+    "cobblestone": "cobblestone",
+    "crafting_table": "crafting_table",
+    "dirt": "dirt",
+    "glass": "glass",
+    "grass_block": "grass_block",
+    "lantern": "lantern",
+    "oak_door_lower": "oak_door[facing=north,half=lower,hinge=left,open=false]",
+    "oak_door_upper": "oak_door[facing=north,half=upper,hinge=left,open=false]",
+    "oak_leaves": "oak_leaves",
+    "oak_log": "oak_log",
+    "oak_planks": "oak_planks",
+    "soul_lantern": "soul_lantern[hanging=false]",
+    "spruce_planks": "spruce_planks",
+    "stone_bricks": "stone_bricks"
+  },
+  "ops": [
+    {
+      "op": "block",
+      "at": [
+        -1,
+        0,
+        -2
+      ],
+      "block": "anvil"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -28,
+        -1,
+        1
+      ],
+      "to": [
+        28,
+        -1,
+        5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        4,
+        -6
+      ],
+      "to": [
+        8,
+        4,
+        -2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "fill",
+      "from": [
+        4,
+        5,
+        -5
+      ],
+      "to": [
+        7,
+        5,
+        -3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        0,
+        -2
+      ],
+      "block": "crafting_table"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -32,
+        -2,
+        -32
+      ],
+      "to": [
+        32,
+        -2,
+        32
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -5,
+        1,
+        -2
+      ],
+      "block": "glass"
+    },
+    {
+      "op": "block",
+      "at": [
+        7,
+        1,
+        -2
+      ],
+      "block": "glass"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -32,
+        -1,
+        1
+      ],
+      "to": [
+        -29,
+        -1,
+        5
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -32,
+        -1,
+        -6
+      ],
+      "to": [
+        -10,
+        -1,
+        -2
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -32,
+        -1,
+        -32
+      ],
+      "to": [
+        32,
+        -1,
+        -7
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -32,
+        -1,
+        -1
+      ],
+      "to": [
+        32,
+        -1,
+        0
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -32,
+        -1,
+        6
+      ],
+      "to": [
+        32,
+        -1,
+        32
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -3,
+        -1,
+        -6
+      ],
+      "to": [
+        2,
+        -1,
+        -2
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        9,
+        -1,
+        -6
+      ],
+      "to": [
+        32,
+        -1,
+        -2
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "fill",
+      "from": [
+        29,
+        -1,
+        1
+      ],
+      "to": [
+        32,
+        -1,
+        5
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -7,
+        2,
+        -2
+      ],
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        5,
+        2,
+        -2
+      ],
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -6,
+        0,
+        -2
+      ],
+      "block": "oak_door_lower"
+    },
+    {
+      "op": "block",
+      "at": [
+        6,
+        0,
+        -2
+      ],
+      "block": "oak_door_lower"
+    },
+    {
+      "op": "block",
+      "at": [
+        -6,
+        1,
+        -2
+      ],
+      "block": "oak_door_upper"
+    },
+    {
+      "op": "block",
+      "at": [
+        6,
+        1,
+        -2
+      ],
+      "block": "oak_door_upper"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -14,
+        5,
+        -9
+      ],
+      "to": [
+        -10,
+        5,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -14,
+        5,
+        11
+      ],
+      "to": [
+        14,
+        5,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        5,
+        -9
+      ],
+      "to": [
+        20,
+        5,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -26,
+        6,
+        -17
+      ],
+      "to": [
+        -22,
+        6,
+        -13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -26,
+        6,
+        -9
+      ],
+      "to": [
+        -22,
+        6,
+        -5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -26,
+        6,
+        -1
+      ],
+      "to": [
+        -22,
+        6,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -26,
+        6,
+        7
+      ],
+      "to": [
+        -22,
+        6,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -14,
+        6,
+        -8
+      ],
+      "to": [
+        -10,
+        6,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -14,
+        6,
+        -13
+      ],
+      "to": [
+        14,
+        6,
+        -9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -14,
+        6,
+        11
+      ],
+      "to": [
+        14,
+        6,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -14,
+        6,
+        19
+      ],
+      "to": [
+        14,
+        6,
+        23
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        16,
+        6,
+        -9
+      ],
+      "to": [
+        20,
+        6,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        26,
+        6,
+        -17
+      ],
+      "to": [
+        30,
+        6,
+        -13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        26,
+        6,
+        -9
+      ],
+      "to": [
+        30,
+        6,
+        -5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        26,
+        6,
+        -1
+      ],
+      "to": [
+        30,
+        6,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        26,
+        6,
+        7
+      ],
+      "to": [
+        30,
+        6,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -26,
+        7,
+        -17
+      ],
+      "to": [
+        -22,
+        7,
+        -13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -26,
+        7,
+        -9
+      ],
+      "to": [
+        -22,
+        7,
+        -5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -26,
+        7,
+        -1
+      ],
+      "to": [
+        -22,
+        7,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -26,
+        7,
+        7
+      ],
+      "to": [
+        -22,
+        7,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -14,
+        7,
+        -21
+      ],
+      "to": [
+        14,
+        7,
+        -17
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -14,
+        7,
+        -13
+      ],
+      "to": [
+        14,
+        7,
+        -9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -14,
+        7,
+        19
+      ],
+      "to": [
+        14,
+        7,
+        23
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -13,
+        7,
+        -8
+      ],
+      "to": [
+        -11,
+        7,
+        -6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -13,
+        7,
+        -4
+      ],
+      "to": [
+        -11,
+        7,
+        -2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -13,
+        7,
+        0
+      ],
+      "to": [
+        -11,
+        7,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -13,
+        7,
+        4
+      ],
+      "to": [
+        -11,
+        7,
+        6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -13,
+        7,
+        8
+      ],
+      "to": [
+        -11,
+        7,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -13,
+        7,
+        12
+      ],
+      "to": [
+        -11,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        7,
+        12
+      ],
+      "to": [
+        -7,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -5,
+        7,
+        12
+      ],
+      "to": [
+        -3,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -1,
+        7,
+        12
+      ],
+      "to": [
+        1,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        7,
+        12
+      ],
+      "to": [
+        5,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        7,
+        12
+      ],
+      "to": [
+        9,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        7,
+        12
+      ],
+      "to": [
+        13,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        17,
+        7,
+        -8
+      ],
+      "to": [
+        19,
+        7,
+        -6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        17,
+        7,
+        -4
+      ],
+      "to": [
+        19,
+        7,
+        -2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        17,
+        7,
+        0
+      ],
+      "to": [
+        19,
+        7,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        17,
+        7,
+        4
+      ],
+      "to": [
+        19,
+        7,
+        6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        17,
+        7,
+        8
+      ],
+      "to": [
+        19,
+        7,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        26,
+        7,
+        -17
+      ],
+      "to": [
+        30,
+        7,
+        -13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        26,
+        7,
+        -9
+      ],
+      "to": [
+        30,
+        7,
+        -5
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        26,
+        7,
+        -1
+      ],
+      "to": [
+        30,
+        7,
+        3
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        26,
+        7,
+        7
+      ],
+      "to": [
+        30,
+        7,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -25,
+        8,
+        -16
+      ],
+      "to": [
+        -23,
+        8,
+        -14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -25,
+        8,
+        -8
+      ],
+      "to": [
+        -23,
+        8,
+        -6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -25,
+        8,
+        0
+      ],
+      "to": [
+        -23,
+        8,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -25,
+        8,
+        8
+      ],
+      "to": [
+        -23,
+        8,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -14,
+        8,
+        -21
+      ],
+      "to": [
+        14,
+        8,
+        -17
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -13,
+        8,
+        -12
+      ],
+      "to": [
+        -11,
+        8,
+        -10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -13,
+        8,
+        20
+      ],
+      "to": [
+        -11,
+        8,
+        22
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        8,
+        -12
+      ],
+      "to": [
+        -7,
+        8,
+        -10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        8,
+        20
+      ],
+      "to": [
+        -7,
+        8,
+        22
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -5,
+        8,
+        -12
+      ],
+      "to": [
+        -3,
+        8,
+        -10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -5,
+        8,
+        20
+      ],
+      "to": [
+        -3,
+        8,
+        22
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -1,
+        8,
+        -12
+      ],
+      "to": [
+        1,
+        8,
+        -10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -1,
+        8,
+        20
+      ],
+      "to": [
+        1,
+        8,
+        22
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        8,
+        -12
+      ],
+      "to": [
+        5,
+        8,
+        -10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        8,
+        20
+      ],
+      "to": [
+        5,
+        8,
+        22
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        8,
+        -12
+      ],
+      "to": [
+        9,
+        8,
+        -10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        8,
+        20
+      ],
+      "to": [
+        9,
+        8,
+        22
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        8,
+        -12
+      ],
+      "to": [
+        13,
+        8,
+        -10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        8,
+        20
+      ],
+      "to": [
+        13,
+        8,
+        22
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        27,
+        8,
+        -16
+      ],
+      "to": [
+        29,
+        8,
+        -14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        27,
+        8,
+        -8
+      ],
+      "to": [
+        29,
+        8,
+        -6
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        27,
+        8,
+        0
+      ],
+      "to": [
+        29,
+        8,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        27,
+        8,
+        8
+      ],
+      "to": [
+        29,
+        8,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -13,
+        9,
+        -20
+      ],
+      "to": [
+        -11,
+        9,
+        -18
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        9,
+        -20
+      ],
+      "to": [
+        -7,
+        9,
+        -18
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -5,
+        9,
+        -20
+      ],
+      "to": [
+        -3,
+        9,
+        -18
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -1,
+        9,
+        -20
+      ],
+      "to": [
+        1,
+        9,
+        -18
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        9,
+        -20
+      ],
+      "to": [
+        5,
+        9,
+        -18
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        9,
+        -20
+      ],
+      "to": [
+        9,
+        9,
+        -18
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "fill",
+      "from": [
+        11,
+        9,
+        -20
+      ],
+      "to": [
+        13,
+        9,
+        -18
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        0,
+        -15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        0,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        0,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        0,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        -3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        0,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        0,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        0,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        0,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        0,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        0,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        0,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        0,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        0,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        0,
+        6
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        0,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        0,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        0,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        0,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        0,
+        6
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        0,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        0,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        0,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        0,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        0,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        0,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        0,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        0,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        0,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        0,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        0,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        0,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        0,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        0,
+        -3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        0,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        0,
+        5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        0,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        0,
+        -15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        0,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        0,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        0,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        1,
+        -15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        1,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        1,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        1,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
+        -3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
+        5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        1,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        1,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        1,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        1,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        1,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        1,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        1,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        1,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        1,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        1,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        1,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        1,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        1,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        1,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        1,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        1,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        1,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        1,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        1,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        1,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        1,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        1,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        1,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        1,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        1,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        1,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        1,
+        -3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        1,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        1,
+        5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        1,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        1,
+        -15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        1,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        1,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        1,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        2,
+        -15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        2,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        2,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        2,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
+        -3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
+        5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        2,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        2,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        2,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        2,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        2,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        2,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        2,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        2,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        2,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        2,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        2,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        2,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        2,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        2,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        2,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        2,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        2,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        2,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        2,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        2,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        2,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        2,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        2,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        2,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        2,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        2,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        2,
+        -3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        2,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        2,
+        5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        2,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        2,
+        -15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        2,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        2,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        2,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        3,
+        -15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        3,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        3,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        3,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
+        -3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
+        5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        3,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        3,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        3,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        3,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        3,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        3,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        3,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        3,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        3,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        3,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        3,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        3,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        3,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        3,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        3,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        3,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        3,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        3,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        3,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        3,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        3,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        3,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        3,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        3,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        3,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        3,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        3,
+        -3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        3,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        3,
+        5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        3,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        3,
+        -15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        3,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        3,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        3,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        4,
+        -15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        4,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        4,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        4,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
+        -3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
+        5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        4,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        4,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        4,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        4,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        4,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        4,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        4,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        4,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        4,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        4,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        4,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        4,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        4,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        4,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        4,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        4,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        4,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        4,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        4,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        4,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        4,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        4,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        4,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        4,
+        13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        4,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        4,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        4,
+        -3
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        4,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        4,
+        5
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        18,
+        4,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        4,
+        -15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        4,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        4,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        4,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        5,
+        -15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        5,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        5,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -24,
+        5,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        5,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        5,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        5,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        5,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        5,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        5,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        5,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        5,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        5,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        5,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        5,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        5,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        5,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        5,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        5,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        5,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        5,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        5,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        5,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        5,
+        -11
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        5,
+        21
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        5,
+        -15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        5,
+        -7
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        5,
+        1
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        28,
+        5,
+        9
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        6,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        6,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -4,
+        6,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        6,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        6,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        8,
+        6,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        12,
+        6,
+        -19
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        1,
+        -5
+      ],
+      "to": [
+        3,
+        1,
+        -3
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        1,
+        -2
+      ],
+      "to": [
+        5,
+        1,
+        -2
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        1,
+        -6
+      ],
+      "to": [
+        8,
+        1,
+        -6
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        8,
+        1,
+        -5
+      ],
+      "to": [
+        8,
+        1,
+        -2
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        2,
+        -5
+      ],
+      "to": [
+        3,
+        2,
+        -3
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        2,
+        -2
+      ],
+      "to": [
+        4,
+        2,
+        -2
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        2,
+        -6
+      ],
+      "to": [
+        8,
+        2,
+        -6
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        6,
+        2,
+        -2
+      ],
+      "to": [
+        8,
+        2,
+        -2
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        8,
+        2,
+        -5
+      ],
+      "to": [
+        8,
+        2,
+        -3
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        3,
+        -5
+      ],
+      "to": [
+        3,
+        3,
+        -3
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        3,
+        -6
+      ],
+      "to": [
+        8,
+        3,
+        -6
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        3,
+        -2
+      ],
+      "to": [
+        8,
+        3,
+        -2
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        8,
+        3,
+        -5
+      ],
+      "to": [
+        8,
+        3,
+        -3
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        4,
+        -6
+      ],
+      "to": [
+        -4,
+        4,
+        -2
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -8,
+        5,
+        -5
+      ],
+      "to": [
+        -5,
+        5,
+        -3
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        1,
+        6
+      ],
+      "block": "soul_lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        1,
+        6
+      ],
+      "block": "soul_lantern"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        1,
+        -5
+      ],
+      "to": [
+        -9,
+        1,
+        -3
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        1,
+        -2
+      ],
+      "to": [
+        -7,
+        1,
+        -2
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        1,
+        -6
+      ],
+      "to": [
+        -4,
+        1,
+        -6
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -4,
+        1,
+        -5
+      ],
+      "to": [
+        -4,
+        1,
+        -2
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        2,
+        -5
+      ],
+      "to": [
+        -9,
+        2,
+        -3
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        2,
+        -2
+      ],
+      "to": [
+        -8,
+        2,
+        -2
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        2,
+        -6
+      ],
+      "to": [
+        -4,
+        2,
+        -6
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -6,
+        2,
+        -2
+      ],
+      "to": [
+        -4,
+        2,
+        -2
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -4,
+        2,
+        -5
+      ],
+      "to": [
+        -4,
+        2,
+        -3
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        3,
+        -5
+      ],
+      "to": [
+        -9,
+        3,
+        -3
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        3,
+        -6
+      ],
+      "to": [
+        -4,
+        3,
+        -6
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        3,
+        -2
+      ],
+      "to": [
+        -4,
+        3,
+        -2
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -4,
+        3,
+        -5
+      ],
+      "to": [
+        -4,
+        3,
+        -3
+      ],
+      "block": "spruce_planks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        -1,
+        -6
+      ],
+      "to": [
+        -4,
+        -1,
+        -2
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        -1,
+        -6
+      ],
+      "to": [
+        8,
+        -1,
+        -2
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        0,
+        -5
+      ],
+      "to": [
+        -9,
+        0,
+        -3
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        0,
+        -2
+      ],
+      "to": [
+        -7,
+        0,
+        -2
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        0,
+        -6
+      ],
+      "to": [
+        -4,
+        0,
+        -6
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -5,
+        0,
+        -2
+      ],
+      "to": [
+        -4,
+        0,
+        -2
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -4,
+        0,
+        -5
+      ],
+      "to": [
+        -4,
+        0,
+        -3
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        0,
+        -5
+      ],
+      "to": [
+        3,
+        0,
+        -3
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        0,
+        -2
+      ],
+      "to": [
+        5,
+        0,
+        -2
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        3,
+        0,
+        -6
+      ],
+      "to": [
+        8,
+        0,
+        -6
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        7,
+        0,
+        -2
+      ],
+      "to": [
+        8,
+        0,
+        -2
+      ],
+      "block": "stone_bricks"
+    },
+    {
+      "op": "fill",
+      "from": [
+        8,
+        0,
+        -5
+      ],
+      "to": [
+        8,
+        0,
+        -3
+      ],
+      "block": "stone_bricks"
+    }
+  ],
+  "sky": {
+    "preset": "night",
+    "fogNear": 20,
+    "fogFar": 46
+  },
+  "mobs": [],
+  "props": [],
+  "characters": [],
+  "cameras": [
+    {
+      "id": "wide",
+      "position": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "lookAt": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  ]
+}

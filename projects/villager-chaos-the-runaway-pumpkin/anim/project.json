@@ -1,0 +1,33 @@
+{
+  "slug": "villager-chaos-the-runaway-pumpkin",
+  "topic": "simulation",
+  "frameworkVersion": 4,
+  "width": 1920,
+  "height": 1080,
+  "stage": "public/mc-preview/villager-chaos-the-runaway-pumpkin",
+  "voice": "audio/vo.wav",
+  "comp": "VillagerChaosTheRunawayPumpkin",
+  "comp60": "VillagerChaosTheRunawayPumpkin-60",
+  "sections": {
+    "1": [
+      "01",
+      "21"
+    ]
+  },
+  "silent": true,
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 16,
+    "shader": "server-shaders",
+    "cameraStyle": "simulation",
+    "captions": {
+      "style": "none",
+      "y": 0.9,
+      "size": 0.0,
+      "letterCase": "keep",
+      "motion": "none"
+    }
+  }
+}
