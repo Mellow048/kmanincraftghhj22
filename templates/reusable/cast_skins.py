@@ -116,7 +116,7 @@ CAST_PRESETS: dict[str, dict] = {
     "kid_stranger": {"mob": "player", "skin": "wide/explainer_sam", "h": 1.35, "scale": 0.75},
     "kid_bully": {"mob": "player", "skin": "wide/server_bully", "h": 1.35, "scale": 0.75},
     "itt_mom": {"mob": "player", "skin": "wide/server_mom", "h": 1.8},
-    "itt_dad": {"mob": "player", "skin": "wide/mv_hero", "h": 1.8},
+    "itt_dad": {"mob": "player", "skin": "wide/itt_dad", "h": 1.8},
     "itt_rival": {"mob": "player", "skin": "wide/server_bully", "h": 1.8},
 
     "explainer_paul": {"mob": "player", "skin": "wide/felint", "h": 1.8},

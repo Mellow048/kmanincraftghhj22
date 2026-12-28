@@ -14,7 +14,7 @@
   },
   "skins": {
     "hero": "wide/itt_kid",
-    "colead": "wide/mv_hero"
+    "colead": "wide/itt_dad"
   },
   "motion": "vanilla",
   "gaitSync": true,
