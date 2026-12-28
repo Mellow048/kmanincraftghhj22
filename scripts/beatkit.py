@@ -1209,6 +1209,15 @@ def _first_anchor_word(say: str, explicit: str | None) -> str | None:
     return None
 
 
+def _kw_act_f(say: str, verb_re: str, dur: int) -> int:
+    """Frame near the matching narration keyword so timing gates (HANDOFF/DROP/PICKUP_TIMING)
+    survive real TTS retiming in CI: word frames there come from words.json, acts are absolute."""
+    m = re.search(verb_re, say.lower())
+    frac = (m.start() / max(1, len(say))) if m else 0.5
+    f = int(round(frac * dur)) + 2
+    return max(6, min(f, max(6, dur - 26)))
+
+
 def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
     lines = [
         "#!/usr/bin/env python3",
@@ -2046,7 +2055,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             who = act["who"]
             item_key = _resolve_item_key(act["item"])
             spot_name = act.get("spot", "table_top")
-            at_tok = f'"@{act["at"]}"' if act.get("at") else 8
+            at_tok = f'"@{act["at"]}"' if act.get("at") else _kw_act_f(beat.say, r"\b(?:picked(?:\s+up)?|grabbed|snatched|scooped(?:\s+up)?|took|takes|taking)\b", _beat_dur)
             src_expr = f'{sp_ref}.get({spot_name!r}, {sp_ref}["center"])'
             figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": face_yaw({sp_ref}["center"], {src_expr}), "look": {src_expr}}}'
             actions_parts.append(
@@ -2056,7 +2065,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         elif kind == "handoff":
             giver, receiver = act["giver"], act["receiver"]
             item_key = _resolve_item_key(act["item"])
-            at_tok = f'"@{act["at"]}"' if act.get("at") else 10
+            at_tok = f'"@{act["at"]}"' if act.get("at") else _kw_act_f(beat.say, r"\b(?:handed|hands?|handing|gave|gives|giving|passed|passes|passing|tossed\s+to|threw\s+to)\b", _beat_dur)
             g_pt = f'[{sp_ref}["center"][0] - 0.9, {sp_ref}["center"][1], {sp_ref}["center"][2]]'
             r_pt = f'[{sp_ref}["center"][0] + 0.9, {sp_ref}["center"][1], {sp_ref}["center"][2]]'
             figs_dict[giver] = f'{{"at": {g_pt}, "facing": -75, "look": {receiver!r}}}'
@@ -2068,14 +2077,14 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         elif kind == "drop":
             who = act["who"]
             item_key = _resolve_item_key(act["item"])
-            at_tok = f'"@{act["at"]}"' if act.get("at") else 10
+            at_tok = f'"@{act["at"]}"' if act.get("at") else _kw_act_f(beat.say, r"\b(?:dropped|drops?|dropping|tossed|tosses?|tossing|threw|throws?|throwing|flung|flings?|flinging|hurled|hurls?|hurling)\b", _beat_dur)
             if who in scene_actor_slot and not is_cut:
                 lines.append(f'    _dp = sb._prev_end_pos.get({who!r}, {sp_ref}["center"])')
                 drop_spot = "_dp"
             else:
                 drop_spot = f'{sp_ref}["center"]'
             figs_dict[who] = f'{{"at": {drop_spot}, "facing": 0}}'
-            acts_dict[who] = f'[{{"kind": "throw", "f": {at_tok}, "len": 40}}, {{"kind": "lookHands", "f": 24, "len": 48}}]'
+            acts_dict[who] = f'[{{"kind": "throw", "f": {at_tok}, "len": 40}}, {{"kind": "lookHands", "f": {(at_tok + 14) if isinstance(at_tok, int) else 24}, "len": 48}}]'
             raw_parts.append(
                 f'"items": [{{"item": {item_key!r}, "from": [{drop_spot}[0], 1.1, {drop_spot}[2] + 0.3], "land": [{drop_spot}[0] + 0.2, 0.05, {drop_spot}[2] + 0.7], "f": {at_tok}, "toss": 1}}]'
             )
@@ -2177,8 +2186,8 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             ex = act.get("expr", "worried")
             figs_dict[who] = f'{{"at": {sp_ref}["left"], "facing": -40, "look": {target!r}}}'
             figs_dict[target] = f'{{"at": {sp_ref}["right"], "facing": 45, "look": {who!r}}}'
-            acts_dict[who] = f'[{{"kind": "headDrop", "f": 2, "len": 26}}, {{"kind": "expr", "f": 2, "expr": {ex!r}}}]'
-            acts_dict[target] = '[{"kind": "lookUp", "f": 8, "len": 22}]'
+            acts_dict[who] = f'[{{"kind": "headDrop", "f": 2, "len": {max(26, _beat_dur - 12)}}}, {{"kind": "expr", "f": 2, "expr": {ex!r}}}]'
+            acts_dict[target] = f'[{{"kind": "lookUp", "f": 8, "len": {max(22, _beat_dur - 16)}}}]'
             subject_expr = f'"two:{who},{target}"'
         elif kind == "flashback_kid":
             kid = act["kid"]
@@ -2220,7 +2229,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             tgt_id = act.get("target")
             look_part = f', "look": {tgt_id!r}' if tgt_id else ""
             figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0{look_part}}}'
-            al = [f'{{"kind": {akind!r}, "f": 2, "len": 52}}']
+            al = [f'{{"kind": {akind!r}, "f": 2, "len": {max(52, _beat_dur - 12)}}}']
             if expr:
                 al.append(f'{{"kind": "expr", "f": 4, "expr": {expr!r}}}')
             acts_dict[who] = "[" + ", ".join(al) + "]"
@@ -2484,7 +2493,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         if beat.montage_beats and len(beat.montage_beats) >= 2:
             sub_expr = repr(beat.montage_beats)
         elif not _skip_split and (_n_words >= 6 or MONTAGE_RE.search(beat.say) or (is_zone_boundary and _n_words >= 5)):
-            _is_hook_beat = (idx == 1)
+            _is_hook_beat = (idx <= 3)
             if _is_hook_beat:
                 # Keep Shot 01 (0-3s hook) readable at wide/full/medium framing — NEVER auto-split into close/ECU (HOOK_OVERZOOM <= 0.90)!
                 alt_preset = "low_angle" if preset in ("birds_eye", "high_angle", "crane_dive", "macro_spectacle") else ("high_angle" if preset in ("wide", "low_angle", "hero", "sky_jump") else "medium")
@@ -2522,7 +2531,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 _p2_first = ("medium" if _is_hook_beat else "face_closeup") if preset == "wide" else preset
                 sub_expr = repr([
                     {"shot": _p2_first, "move": "push", "start": 0, "end": "mid", "azimuth": -10, "azimuthTo": -2, "elevation": 3, "fov": 42 if not _is_hook_beat else 46, "fovTo": 36 if not _is_hook_beat else 40, "ease": "cubicOut"},
-                    {"shot": "wide", "move": "pull_back", "start": "mid", "end": "end", "azimuth": 10, "azimuthTo": 20, "elevation": 8, "elevationTo": 16, "fov": 48, "fovTo": 56, "ease": "cubicOut"},
+                    {"shot": "medium", "move": "pull_back", "size": "full", "sizeTo": "wide", "start": "mid", "end": "end", "azimuth": 10, "azimuthTo": 20, "elevation": 8, "elevationTo": 16, "fov": 46, "fovTo": 52, "ease": "cubicOut"},
                 ])
             else:
                 # Pattern 3: low-to-high vertical tilt reveal -> close reaction orbit
@@ -2666,6 +2675,11 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         lines.append("")
 
     lines.append("    sb.write(proj_dir)")
+    lines.append("    try:")
+    lines.append("        from mcshort.cam_bake import bake_raw_cams as _bake_raw_cams")
+    lines.append("        _bake_raw_cams(proj_dir)")
+    lines.append("    except Exception as _bake_err:")
+    lines.append('        print(f"[beatkit] cam bake skipped: {_bake_err}")')
     lines.append("")
     lines.append("")
     lines.append('if __name__ == "__main__":')

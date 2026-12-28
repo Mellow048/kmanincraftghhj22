@@ -377,7 +377,9 @@ def _solve_pose(
         look_y = look[1]
         if g_kind == "low_prop" and el_override is None:
             el = min(el, 12.0)
-    sample_us = check_us if check_us else [u]
+    # Dense u-grid: CI retimes shots from real TTS, so a key's effective u shifts vs the
+    # estimate-time u used here. Verify clearance at every walk phase, not just nominal u.
+    sample_us = sorted(set([round(i / 10.0, 2) for i in range(11)] + ([u] if check_us else []) + (list(check_us) if check_us else [])))
     actor_pts_list = [{aid: (_eval_u(pts, su), cast_h.get(aid, 1.8)) for aid, pts in winfo.items()} for su in sample_us]
 
     def _clear_all(pos: list[float]) -> bool:
