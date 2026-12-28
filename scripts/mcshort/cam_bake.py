@@ -220,27 +220,29 @@ def _walk_pts(fs: dict, prev_pos: dict[str, list[float]], aid: str, dur: int = 7
         ]
         pts = [p for p in pts if p is not None]
         _start = wk.get("start")
-        _stop = wk.get("stopF")
-        if timed and len(pts) >= 2 and isinstance(_start, (int, float)) and isinstance(_stop, (int, float)) and _stop > _start:
-            # Honor safecraft walk timing (arrive at stopF, then idle): resample the via path
-            # (by distance) onto a uniform u grid so _eval_u matches the gate's timed keys.
-            # Assuming arrival at shot end made cameras chase ghosts and drifted tails off-frame.
-            _cum = [0.0]
-            for _i in range(1, len(pts)):
-                _cum.append(_cum[-1] + math.dist(pts[_i - 1], pts[_i]))
-            _tot = _cum[-1] or 1e-6
+        _speed = wk.get("speed")
+        if timed and len(pts) >= 2 and isinstance(_start, (int, float)) and isinstance(_speed, (int, float)) and float(_speed) > 0:
+            # Gate staging (mcshort.motion.route) walks the via at `speed` blocks/frame
+            # from `start`; stopF only labels gait. The previous stopF-arrival model
+            # raced ahead of the render on walks whose stopF was fitted to the shot
+            # (dog31: stopF=91 vs speed-implied arrival 344 -> camera chased a ghost,
+            # SEE 91% + WALL in CI). Sample the exact route path per frame.
+            _seglen = []
+            for _a, _b in zip(pts, pts[1:]):
+                _d = math.hypot(_b[0] - _a[0], _b[2] - _a[2])
+                _seglen.append(max(_d, 0.25 if _a[1] != _b[1] else 0.0))
+            _tot = sum(_seglen)
 
-            def _at_frac(_fr: float) -> list[float]:
-                _d = max(0.0, min(1.0, _fr)) * _tot
-                for _i in range(1, len(pts)):
-                    if _d <= _cum[_i] or _i == len(pts) - 1:
-                        _seg = max(1e-6, _cum[_i] - _cum[_i - 1])
-                        _t = (_d - _cum[_i - 1]) / _seg
-                        return [pts[_i - 1][k] + (pts[_i][k] - pts[_i - 1][k]) * _t for k in range(3)]
+            def _route_at(_f: float) -> list[float]:
+                _s = max(0.0, min(_tot, (float(_f) - float(_start)) * float(_speed)))
+                for (_a, _b), _L in zip(zip(pts, pts[1:]), _seglen):
+                    if _s <= _L:
+                        _t = 0.0 if _L == 0 else _s / _L
+                        return [_a[k] + (_b[k] - _a[k]) * _t for k in range(3)]
+                    _s -= _L
                 return list(pts[-1])
 
-            _frames = max(1, dur - 1)
-            return [_at_frac((_u * _frames - float(_start)) / max(1.0, float(_stop) - float(_start))) for _u in (i / 32.0 for i in range(33))]
+            return [_route_at(_f) for _f in range(max(2, int(dur)))]
         if pts:
             return pts
     ks = [k for k in (fs.get("keys") or []) if isinstance(k, dict) and _is_v3(k.get("at"))]
@@ -252,6 +254,26 @@ def _walk_pts(fs: dict, prev_pos: dict[str, list[float]], aid: str, dur: int = 7
     if _is_v3(ap):
         return [[float(ap[0]), float(ap[1]), float(ap[2])]]
     return []
+
+
+def _walk_end_pt(fs: dict, prev_pos: dict[str, list[float]], aid: str) -> list[float] | None:
+    """Builder prev-end semantics (safecraft): walk destination / last key / at."""
+    wk = fs.get("walk")
+    if isinstance(wk, dict) and isinstance(wk.get("via"), list) and wk["via"]:
+        for vp in reversed(wk["via"]):
+            if vp == "prev" and aid in prev_pos:
+                return list(prev_pos[aid])
+            if _is_v3(vp):
+                return [float(vp[0]), float(vp[1]), float(vp[2])]
+    ks = [k for k in (fs.get("keys") or []) if isinstance(k, dict) and _is_v3(k.get("at"))]
+    if ks:
+        return [float(ks[-1]["at"][0]), float(ks[-1]["at"][1]), float(ks[-1]["at"][2])]
+    ap = fs.get("at")
+    if ap == "prev" and aid in prev_pos:
+        return list(prev_pos[aid])
+    if _is_v3(ap):
+        return [float(ap[0]), float(ap[1]), float(ap[2])]
+    return None
 
 
 def _eval_u(pts: list[list[float]], u: float) -> list[float]:
@@ -417,20 +439,49 @@ def _pose_bad(pos, look, fov, solids, actor_pts, subj_ids, aspect, tags: list | 
         return (0.5 + (dx * rx + dz * rz) / z / tw / 2, 0.5 - (dx * ux + dy * uy + dz * uz) / z / th / 2, z)
 
     def _los_blocked(tx: float, ty: float, tz: float) -> bool:
+        # Gate segment_hit samples every 0.05m from 0.05m to L-0.3m; 0.3m steps in
+        # bake missed thin corner clips (BLOCKED at 0.6-3m that CI caught).
         dx, dy, dz = tx - pos[0], ty - pos[1], tz - pos[2]
         dl = math.sqrt(dx * dx + dy * dy + dz * dz)
-        if dl < 0.4:
+        if dl <= 0.35:
             return False
-        n = max(3, int(dl / 0.3))
-        for i in range(1, n):
-            u = i / n
-            if u < 0.03 or u > 0.96:
-                continue
+        t = 0.05
+        _end = dl - 0.3
+        while t < _end:
+            u = t / dl
             cell = (math.floor(pos[0] + dx * u), math.floor(pos[1] + dy * u), math.floor(pos[2] + dz * u))
             if cell in solids:
                 return True
+            t += 0.1
         return False
 
+    def _wall_hit() -> bool:
+        # Gate WALL: 45 frustum rays, FAIL when >=62% first-hit a solid within 2.0m.
+        # Bake proxy: 15 rays (5x3), >=10 hits within 2.0m at 0.1m sampling.
+        if not solids:
+            return False
+        _hits = 0
+        for _u in (0.1, 0.3, 0.5, 0.7, 0.9):
+            for _v in (0.25, 0.5, 0.75):
+                _dx = fx + rx * (2 * _u - 1) * tw + ux * (1 - 2 * _v) * th
+                _dy = fy + uy * (1 - 2 * _v) * th
+                _dz = fz + rz * (2 * _u - 1) * tw + uz * (1 - 2 * _v) * th
+                _dl = math.sqrt(_dx * _dx + _dy * _dy + _dz * _dz) or 1e-6
+                _dx, _dy, _dz = _dx / _dl, _dy / _dl, _dz / _dl
+                _t = 0.1
+                while _t < 2.0:
+                    if (math.floor(pos[0] + _dx * _t), math.floor(pos[1] + _dy * _t), math.floor(pos[2] + _dz * _t)) in solids:
+                        _hits += 1
+                        break
+                    _t += 0.1
+            if _hits >= 10:
+                return True
+        return _hits >= 10
+
+    if _wall_hit():
+        bad += 1
+        if tags is not None:
+            tags.append("wall")
     _subj_dots: list[float] = []
     _all_dots: list[float] = []
     for aid, (ap, ah) in actor_pts.items():
@@ -1348,7 +1399,8 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                 baked += 1
 
         for aid, pts in winfo.items():
-            prev_pos[aid] = list(pts[-1])
+            _ep = _walk_end_pt(figs.get(aid) or {}, prev_pos, aid)
+            prev_pos[aid] = list(_ep) if _ep is not None else list(pts[-1])
         for aid, pts in winfo_alt.items():
             prev_pos_alt[aid] = list(pts[-1])
 
