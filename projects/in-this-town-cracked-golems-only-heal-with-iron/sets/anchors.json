@@ -1,0 +1,63 @@
+{
+  "defaultSet": "square-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "square-day",
+    "02": "square-day",
+    "03": "square-day",
+    "04": "square-dusk",
+    "05": "square-dusk",
+    "06": "porch-dusk",
+    "07": "square-dusk",
+    "08": "square-dusk",
+    "09": "square-dusk",
+    "10": "square-dusk",
+    "11": "home-dusk",
+    "12": "home-dusk",
+    "13": "home-dusk",
+    "14": "home-dusk",
+    "15": "square-dusk",
+    "16": "square-dusk",
+    "17": "square-dusk",
+    "18": "square-dusk",
+    "19": "square-night",
+    "20": "square-night",
+    "21": "porch-night",
+    "22": "square-night",
+    "23": "square-night",
+    "24": "square-night",
+    "25": "square-night",
+    "26": "porch-night",
+    "27": "porch-dawn",
+    "28": "porch-dawn",
+    "29": "porch-dawn",
+    "30": "porch-dawn",
+    "31": "square-dawn",
+    "32": "square-dawn",
+    "33": "square-dawn",
+    "34": "square-dawn",
+    "35": "square-dawn"
+  },
+  "spots": {
+    "hero": [
+      1.0,
+      0.0,
+      4.8
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "film": "in-this-town-cracked-golems-only-heal-with-iron",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
+      },
+      {
+        "from": "04",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -2
+      },
+      {
+        "from": "20",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "01",
+      "to": "09",
+      "bed": "village"
+    },
+    {
+      "from": "10",
+      "to": "26",
+      "bed": "night"
+    },
+    {
+      "from": "27",
+      "to": "35",
+      "bed": "village"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "05",
+      "sfx": "pop"
+    },
+    {
+      "cue": "11",
+      "sfx": "place"
+    },
+    {
+      "cue": "13",
+      "sfx": "pop"
+    },
+    {
+      "cue": "24",
+      "sfx": "hit"
+    },
+    {
+      "cue": "28",
+      "sfx": "pop"
+    }
+  ]
+}
