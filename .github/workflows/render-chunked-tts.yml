@@ -354,7 +354,14 @@ jobs:
         id: plan
         env:
           COMP: ${{ inputs.composition }}
-        run: node scripts/render-plan.mjs "$COMP" --scale 1 --chunk 180 --max 20
+        run: node scripts/render-plan.mjs "$COMP" --scale 1 --chunk 180 --max 20 2>&1 | tee split.log
+
+      - name: Annotate split failure
+        if: failure() && !inputs.audit_only
+        run: |
+          [ -f split.log ] || exit 0
+          tail -n 40 split.log | sed 's/\x1b\[[0-9;]*m//g; s/%/%25/g' | while IFS= read -r line; do echo "::error title=Split into chunks::$line"; done
+          true
 
   render:
     name: Frames ${{ matrix.from }}-${{ matrix.to }}
@@ -464,7 +471,14 @@ jobs:
         env:
           COMP: ${{ inputs.composition }}
           SLUG: ${{ inputs.slug }}
-        run: python3 scripts/video_metrics_gate.py "out/$COMP.mp4" --slug "$SLUG"
+        run: python3 scripts/video_metrics_gate.py "out/$COMP.mp4" --slug "$SLUG" 2>&1 | tee metrics.log
+
+      - name: Annotate metrics failure
+        if: failure()
+        run: |
+          [ -f metrics.log ] || exit 0
+          tail -n 40 metrics.log | sed 's/\x1b\[[0-9;]*m//g; s/%/%25/g' | while IFS= read -r line; do echo "::error title=LUMA/SAT/MOTION gate::$line"; done
+          true
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
