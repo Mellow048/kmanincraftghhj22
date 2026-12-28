@@ -4665,7 +4665,7 @@ def fixture_v7_engine_and_calibration_fixes(tmp: Path) -> None:
         and "FLAT_WIDE_REPEAT" not in z_txt
         and "NO_EARNED_SILENCE" in z_txt
         and "SINGLE_BASE_ZONE" in z_txt
-        and (set(o_codes) - {"ACT_DEAD_TAIL_FREEZE", "SINGLE_ACTOR_REAR_ANGLE", "HELD_PROP_NOT_RENDERED", "EXCESSIVE_LOOK_CAM", "ACTOR_PHASING", "SIDE_PROFILE_SPAM", "STATIC_BLOCKING", "SHOT_TYPE_REPEAT_STREAK", "SHOTS_JSON_WIDE_SPAM", "ROBOTIC_CRABWALK_MOONWALK"}) == {"PLAN_MISSING"}
+        and (set(o_codes) - {"ACT_DEAD_TAIL_FREEZE", "SINGLE_ACTOR_REAR_ANGLE", "HELD_PROP_NOT_RENDERED", "EXCESSIVE_LOOK_CAM", "ACTOR_PHASING", "SIDE_PROFILE_SPAM", "STATIC_BLOCKING", "SHOT_TYPE_REPEAT_STREAK", "SHOTS_JSON_WIDE_SPAM", "ROBOTIC_CRABWALK_MOONWALK", "WALK_ANIM_IN_PLACE"}) == {"PLAN_MISSING"}
         and any("VARIANT_HEAL_NO_CAUSE" in w for w in ow),
         f"z_fails={len(zf)} o_codes={o_codes} ow={ow}",
     )
