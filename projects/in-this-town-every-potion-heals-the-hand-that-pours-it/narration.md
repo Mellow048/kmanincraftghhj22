@@ -46,7 +46,7 @@
 # clip 22-town
 [22] He still poured for everyone else.
 # clip 23-tense
-[23] Until the noon bell rang across town.
+[23] Until the bell rang across town.
 # clip 24-tense
 [24] Raiders rushed in early.
 # clip 25-tense
@@ -112,7 +112,7 @@
 # clip 55-hope
 [55] The golem watched us with that sling on.
 # clip 56-hope
-[56] Master Pell hung the empty bottle by the clinic door.
+[56] Master Pell hung the empty bottle by the gate.
 # clip 57-hope
 [57] The next patient held their own bottle.
 # clip 58-hope

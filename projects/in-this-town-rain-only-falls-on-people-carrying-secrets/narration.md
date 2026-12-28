@@ -50,7 +50,7 @@
 # clip 24-town
 [24] At home I hid the letter in a chest.
 # clip 25-sad
-[25] Rain dripped through the chest lid all night.
+[25] Rain dripped through the chest lid for hours.
 # clip 26-sad
 [26] Under the porch was worse.
 # clip 27-sad
@@ -96,9 +96,9 @@
 # clip 47-hope
 [47] I held all eleven letters up high.
 # clip 48-hope
-[48] I called Bram by name. Out loud.
+[48] I called Odo by name. Out loud.
 # clip 49-hope
-[49] Bram came out. The whole town came out.
+[49] Odo came out. The whole town came out.
 # clip 50-reveal
 [50] "I broke your wheel in spring," I said.
 # clip 51-reveal wait 1.30
@@ -106,7 +106,7 @@
 # clip 52-hope
 [52] Sun came back. Eleven dry letters.
 # clip 53-hope
-[53] "I know," Bram said. "It spins again now."
+[53] "I know," Odo said. "It spins again now."
 # clip 54-hope
 [54] I handed them back, one by one.
 # clip 55-hope

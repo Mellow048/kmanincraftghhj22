@@ -20,7 +20,7 @@
 
 ## 3. 6-Point Baseline Scorecard (>= 5/6 or rewrite yourself — MUST match actual files!)
 1. Concrete rule + name in Shot 01: YES — rain/secrets rule, Ivo named in premise.
-2. Costly visible act in final third, witnessed: YES — step-back + spoken secret at mill gate, Bram + Sana watch.
+2. Costly visible act in final third, witnessed: YES — step-back + spoken secret at mill gate, Odo + Sana watch.
 3. ≥4 setup→payoff plants: YES — sealed letter, chest/porch hiding, Baker handoff, unspoken mill-wheel secret.
 4. Numbers/clock pressure: YES — one letter → eleven letters; "ten seconds" Baker soak.
 5. Light/weather shift at payoff: YES — rain stops, sun returns (sunset-day graybox; rain column is the autokey patch).
@@ -31,7 +31,7 @@ Self-score: 6/6 on script checks; visual strict gates pending autokey patch (see
 - handed-back (18-20): letter in hero hands -> baker holds it out -> rain soaks baker -> thrust-back motion -> hands contact -> baker soaked in 10 seconds -> hero carries it again
 - hid-in-chest (24): letter held close -> chest lid ahead -> anticipation pause -> lid opens -> letter placed inside -> lid closes -> rain drips on chest all night
 - stepped-back (43): Sana reaches for letter -> hero steps away center -> bundle held tight -> letters stay in hero arms -> refusal witnessed by market -> hero keeps carrying
-- held-high (47): bundle low and dripping -> mill yard crowd gathers -> arms lift anticipation -> eleven letters raised high -> Bram looks up -> confession lands next beat
+- held-high (47): bundle low and dripping -> mill yard crowd gathers -> arms lift anticipation -> eleven letters raised high -> Odo looks up -> confession lands next beat
 - returned-by-name (54-55): bundle held high -> each owner steps in -> hand-to-hand anticipation -> handoff contact -> letter changes hands dry -> crowd carries own secrets home
 
 ## 5. Burst Allowlist (Consequence Only — MUST match EVERY `raw.bursts` shot in autokey.json!)
