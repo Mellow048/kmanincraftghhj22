@@ -283,6 +283,16 @@ def _seg_dist_xz(px, pz, ax, az_, bx, bz):
     return math.hypot(wx - _t * vx, wz - _t * vz)
 
 
+_REAR_PRESETS = {"over_shoulder", "follow_rear", "ots_left", "ots_right", "ots_dialogue", "pov"}
+_REAR_TAGS = {"allow_rear", "looking_at_prop", "target_prop", "phone_call", "watching_tv"}
+
+
+def _allow_rear(preset: str, tags: set) -> bool:
+    if preset in _REAR_PRESETS:
+        return True
+    return any(t in _REAR_TAGS or t.startswith(("allow_rear", "looking_at_prop", "target_prop")) for t in tags)
+
+
 _EASE_FN = {
     "linear": lambda t: t,
     "inOut": lambda t: 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2,
@@ -349,7 +359,7 @@ def _cam_smooth_at(keys: list[dict], f: int) -> tuple[list[float], list[float], 
     return pos, look, fov
 
 
-def _pose_bad(pos, look, fov, solids, actor_pts, subj_ids, aspect, tags: list | None = None) -> int:
+def _pose_bad(pos, look, fov, solids, actor_pts, subj_ids, aspect, tags: list | None = None, alt_actor_pts: dict | None = None, lights: set | None = None, facings: dict | None = None, allow_rear: bool = False) -> int:
     """Count gate FAIL conditions for one evaluated pose (mcq CAM_SOLID/BLOCKED/HEAD_CUT/SEE)."""
     bad = 0
     if pos[1] < 0.45:
@@ -372,6 +382,23 @@ def _pose_bad(pos, look, fov, solids, actor_pts, subj_ids, aspect, tags: list | 
         bad += 1
         if tags is not None:
             tags.append("solid")
+    # CAM_NEAR_EMISSIVE_BLOCK (preflight raw-key check): <0.85m from a glowing block centre
+    if lights:
+        _lhit = False
+        for _cx in range(math.floor(pos[0] - 1), math.floor(pos[0] + 1) + 1):
+            for _cy in range(math.floor(pos[1] - 1), math.floor(pos[1] + 1) + 1):
+                for _cz in range(math.floor(pos[2] - 1), math.floor(pos[2] + 1) + 1):
+                    if (_cx, _cy, _cz) in lights and math.dist(pos, (_cx + 0.5, _cy + 0.5, _cz + 0.5)) < 0.85:
+                        _lhit = True
+                        break
+                if _lhit:
+                    break
+            if _lhit:
+                break
+        if _lhit:
+            bad += 1
+            if tags is not None:
+                tags.append("light")
     fx, fy, fz = look[0] - pos[0], look[1] - pos[1], look[2] - pos[2]
     fl = math.sqrt(fx * fx + fy * fy + fz * fz) or 1e-6
     fx, fy, fz = fx / fl, fy / fl, fz / fl
@@ -404,12 +431,29 @@ def _pose_bad(pos, look, fov, solids, actor_pts, subj_ids, aspect, tags: list | 
                 return True
         return False
 
+    _subj_dots: list[float] = []
+    _all_dots: list[float] = []
     for aid, (ap, ah) in actor_pts.items():
+        if facings and aid in facings:
+            _vx, _vz = pos[0] - ap[0], pos[2] - ap[2]
+            _vl = math.hypot(_vx, _vz)
+            if _vl >= 0.8:
+                _fr = math.radians(float(facings[aid]))
+                _dval = (-math.sin(_fr) * _vx + math.cos(_fr) * _vz) / _vl
+                _all_dots.append(_dval)
+                if aid in subj_ids:
+                    _subj_dots.append(_dval)
         # CAM_INSIDE_ACTOR: camera inside the figure's cylinder (gate + preflight raw-key check)
         if math.hypot(pos[0] - ap[0], pos[2] - ap[2]) < 0.78 and (ap[1] - 0.15) <= pos[1] <= (ap[1] + ah + 0.40):
             bad += 1
             if tags is not None:
                 tags.append("inactor:" + str(aid))
+        if alt_actor_pts and aid in alt_actor_pts:
+            _ap2, _ah2 = alt_actor_pts[aid]
+            if math.hypot(pos[0] - _ap2[0], pos[2] - _ap2[2]) < 0.80 and (_ap2[1] - 0.15) <= pos[1] <= (_ap2[1] + _ah2 + 0.40):
+                bad += 1
+                if tags is not None:
+                    tags.append("inactorAlt:" + str(aid))
         hp = _proj(ap[0], ap[1] + ah, ap[2])
         nk = _proj(ap[0], ap[1] + ah - 0.5 * min(1.0, ah / 1.8), ap[2])
         if aid in subj_ids:
@@ -462,10 +506,18 @@ def _pose_bad(pos, look, fov, solids, actor_pts, subj_ids, aspect, tags: list | 
                         bad += 1
                         if tags is not None:
                             tags.append("xcut:" + str(aid))
+    # REAR_CAMERA_RAW (common_sense/preflight): camera behind every framed head
+    # (subjects if any carry an explicit facing, else all explicit-facing actors)
+    if not allow_rear:
+        _chk = _subj_dots if _subj_dots else _all_dots
+        if _chk and all(_d < -0.35 for _d in _chk):
+            bad += 2
+            if tags is not None:
+                tags.append("rear")
     return bad
 
 
-def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect):
+def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect, winfo_alt=None, lights=None, _swept_once: bool = False, shot_tags=None):
     """Simulate the mcq gate's smoothed/lerped evaluation; insert re-solved keys at bad frames.
 
     Candidates are scored on their RAW pose first, then the best few are verified on the
@@ -476,7 +528,7 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
     """
     if not keys or not winfo or dur < 4:
         return keys
-    _orig_keys = list(keys)
+    _orig_keys = [dict(k) for k in keys]
 
     def _subj_at(f: int):
         u = f / max(1.0, dur - 1)
@@ -490,6 +542,12 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
     def _actors_at(f: int):
         u = f / max(1.0, dur - 1)
         return {aid: (_eval_u(pts, u), cast_h.get(aid, 1.8)) for aid, pts in winfo.items()}
+
+    def _actors_alt_at(f: int):
+        if not winfo_alt:
+            return {}
+        u = f / max(1.0, dur - 1)
+        return {aid: (_eval_u(pts, u), cast_h.get(aid, 1.8)) for aid, pts in winfo_alt.items()}
 
     def _trial_with(ks, f: int, cand: dict) -> list[dict]:
         out = []
@@ -508,9 +566,22 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
             out.sort(key=lambda kk: kk["f"] if isinstance(kk.get("f"), (int, float)) else 0)
         return out
 
+    _tags_set = set(shot_tags or ())
+
+    def _facings_at(f: int):
+        return {aid: float(fs["facing"]) for aid, fs in figs.items() if isinstance(fs, dict) and isinstance(fs.get("facing"), (int, float))}
+
+    def _allow_rear_at(f: int) -> bool:
+        part = part_ranges[-1][2] if part_ranges else {}
+        for (pf0, pf1, pp) in part_ranges:
+            if pf0 <= f <= pf1:
+                part = pp
+                break
+        return _allow_rear(str(part.get("shot") or ""), _tags_set)
+
     def _bad_at(ks, f: int) -> int:
         _pos, _look, _fov = _cam_smooth_at(ks, f)
-        return _pose_bad(_pos, _look, _fov, solids, _actors_at(f), _subj_at(f), aspect)
+        return _pose_bad(_pos, _look, _fov, solids, _actors_at(f), _subj_at(f), aspect, None, None, None, _facings_at(f), _allow_rear_at(f))
 
     def _window_bad(ks, f: int) -> int:
         tot = 0
@@ -578,7 +649,7 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
                 _th = math.radians(_dyaw)
                 _c, _s = math.cos(_th), math.sin(_th)
                 _np = [rl[0] + (_dx * _c + _dz * _s) * _sc, rl[1] + _dy * _sc + _lift, rl[2] + (-_dx * _s + _dz * _c) * _sc]
-                _b = _pose_bad(_np, rl, rfv + _fdv, solids, _acts, _sids, aspect)
+                _b = _pose_bad(_np, rl, rfv + _fdv, solids, _acts, _sids, aspect, None, _actors_alt_at(f), lights, _facings_at(f), _allow_rear_at(f))
                 _pool.append((_b, _cost, {"f": f, "pos": [round(v, 3) for v in _np], "look": [round(v, 3) for v in rl], "fov": round(rfv + _fdv, 2), "ease": "linear"}, 0))
                 if _b == 0:
                     _clean_found += 1
@@ -599,7 +670,7 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
                             _th2 = math.radians(_dyaw2)
                             _c2, _s2 = math.cos(_th2), math.sin(_th2)
                             _np2 = [_nl[0] + (_dx2 * _c2 + _dz2 * _s2) * _sc2, _nl[1] + _dy2 * _sc2, _nl[2] + (-_dx2 * _s2 + _dz2 * _c2) * _sc2]
-                            _b2 = _pose_bad(_np2, _nl, rfv + 8.0, solids, _acts, _sids, aspect)
+                            _b2 = _pose_bad(_np2, _nl, rfv + 8.0, solids, _acts, _sids, aspect, None, _actors_alt_at(f), lights, _facings_at(f), _allow_rear_at(f))
                             _out.append((_b2, 5.0 + abs(_dyaw2) / 60.0, {"f": f, "pos": [round(v, 3) for v in _np2], "look": [round(v, 3) for v in _nl], "fov": round(rfv + 8.0, 2), "ease": "linear"}, 1))
                 return _out
 
@@ -639,7 +710,51 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
         keys = _dd
         if not _any_accepted:
             break
-    if _total_bad(keys) > _init_bad:
+    # Raw-key sweep: preflight checks every key directly (solid cell, emissive
+    # proximity, actor cylinders under BOTH walk models) — smoothed-sample
+    # cleanliness alone does not guarantee key-level compliance.
+    def _raw_violating(ks):
+        _out = []
+        for _k in ks:
+            _f = _k.get("f")
+            _pos = _k.get("pos")
+            if not isinstance(_f, (int, float)) or not _pos:
+                continue
+            _ff = int(round(_f))
+            _score = _pose_bad(list(_pos), list(_k.get("look") or _pos), float(_k.get("fov") or 46.0), solids, _actors_at(_ff), _subj_at(_ff), aspect, None, _actors_alt_at(_ff), lights, _facings_at(_ff), _allow_rear_at(_ff))
+            if _score > 0:
+                _out.append(_k)
+        return _out
+
+    _violating = _raw_violating(keys)
+    if _violating:
+        for _bk in _violating:
+            _f = int(round(_bk["f"]))
+            _rl = list(_bk.get("look") or _bk["pos"])
+            _rp = list(_bk["pos"])
+            _rfv = float(_bk.get("fov") or 46.0)
+            _sids = _subj_at(_f)
+            _acts = _actors_at(_f)
+            _alt = _actors_alt_at(_f)
+            _best = None
+            _bestscore = 10 ** 9
+            for _cost, _dyaw, _sc, _lift, _fdv in _cands:
+                _dx, _dy, _dz = _rp[0] - _rl[0], _rp[1] - _rl[1], _rp[2] - _rl[2]
+                _th = math.radians(_dyaw)
+                _c, _s = math.cos(_th), math.sin(_th)
+                _np = [_rl[0] + (_dx * _c + _dz * _s) * _sc, _rl[1] + _dy * _sc + _lift, _rl[2] + (-_dx * _s + _dz * _c) * _sc]
+                _score = _pose_bad(_np, _rl, _rfv + _fdv, solids, _acts, _sids, aspect, None, _alt, lights, _facings_at(_f), _allow_rear_at(_f))
+                if _score < _bestscore:
+                    _bestscore = _score
+                    _best = (_np, _rfv + _fdv)
+                    if _score == 0:
+                        break
+            if _best is not None:
+                _bk["pos"] = [round(v, 3) for v in _best[0]]
+                _bk["fov"] = round(_best[1], 2)
+        if not _swept_once:
+            return _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect, winfo_alt, lights, True, shot_tags)
+    if _total_bad(keys) > _init_bad and not _raw_violating(_orig_keys):
         return _orig_keys
     return keys
 
@@ -839,6 +954,13 @@ def _solve_pose(
     # Gate-faithful framing score for a candidate pose (mcq HEAD_CUT/SEE semantics):
     # subjects must keep head box + neck in frame; other keyed actors must not top-cut
     # while their box overlaps the frame. Lower is better; (0, 0) is a clean pose.
+    _fwd_by_aid: dict[str, tuple[float, float]] = {}
+    for _fa, _ffs in figs.items():
+        if isinstance(_ffs, dict) and isinstance(_ffs.get("facing"), (int, float)):
+            _fyaw = math.radians(float(_ffs["facing"]))
+            _fwd_by_aid[_fa] = (-math.sin(_fyaw), math.cos(_fyaw))
+    _rear_ok = stype in _REAR_PRESETS
+
     def _frame_score(cpos: list[float], cfov: float) -> tuple[float, float]:
         _fx, _fy, _fz = look[0] - cpos[0], look[1] - cpos[1], look[2] - cpos[2]
         _fl = math.sqrt(_fx * _fx + _fy * _fy + _fz * _fz) or 1e-6
@@ -851,8 +973,19 @@ def _solve_pose(
         _tw = _th * aspect
         _sv = 0.0
         _ov = 0.0
+        _sdots: list[float] = []
+        _adots: list[float] = []
         for _ap_map in actor_pts_list:
             for _aid, (_ap, _ah) in _ap_map.items():
+                if _aid in _fwd_by_aid:
+                    _vx, _vz = cpos[0] - _ap[0], cpos[2] - _ap[2]
+                    _vl = math.hypot(_vx, _vz)
+                    if _vl >= 0.8:
+                        _fx2, _fz2 = _fwd_by_aid[_aid]
+                        _dv = (_fx2 * _vx + _fz2 * _vz) / _vl
+                        _adots.append(_dv)
+                        if _aid in subj_ids:
+                            _sdots.append(_dv)
                 def _proj(_py: float):
                     _dx, _dy, _dz = _ap[0] - cpos[0], _py - cpos[1], _ap[2] - cpos[2]
                     _z = _dx * _fx + _dy * _fy + _dz * _fz
@@ -896,6 +1029,10 @@ def _solve_pose(
                     # per head/neck cut plus 0.5 per side cut while overlapping the frame.
                     else:
                         _ov += 0.75
+        if not _rear_ok:
+            _chk2 = _sdots if _sdots else _adots
+            if _chk2 and all(_d < -0.35 for _d in _chk2):
+                _sv += 2.0
         return (_sv, _ov)
 
     def _candidates():
@@ -1207,7 +1344,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                         dedup[-1] = k
                     else:
                         dedup.append(k)
-                raw["cam"] = _repair_cam_keys(dedup, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect)
+                raw["cam"] = _repair_cam_keys(dedup, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect, winfo_alt, lights, shot_tags={str(t).lower() for t in (raw.get("tags") or [])})
                 baked += 1
 
         for aid, pts in winfo.items():
