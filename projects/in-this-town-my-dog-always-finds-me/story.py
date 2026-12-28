@@ -88,6 +88,7 @@ FILM = BeatFilm(
         Beat(
             say="I fed Biscuit one bone behind the bakery. \"There you go, boy.\" He thinks I'm his person now.",
             scene="bakery_interior_day",
+            shot="over_shoulder",
             action=pickup("hero", "bone"),
             actors=["dog", "hero"],
             props=["bone"],
@@ -290,7 +291,7 @@ FILM = BeatFilm(
         ),
         # 26 — The confession handoff at the porch
         Beat(
-            say="I held the pumpkin out. \"I broke it. Sorry.\"",
+            say="Pumpkin. \"I broke it. Sorry.\"",
             scene="porch_sunset",
             action=handoff("hero", "dad", "pumpkin", at="pumpkin"),
             actors=["hero", "dad"],
@@ -379,8 +380,8 @@ FILM = BeatFilm(
         Beat(
             say="Now I don't hide from Dad anymore.",
             scene="square_dawn",
-            shot="three_quarter",
-            action=walk("hero", dst="center", src="left", to="dog"),
+            shot="high_angle",
+            action=walk("hero", dst="right", src="left", to="dog"),
             actors=["hero", "dog"],
             mood="hope",
         ),
@@ -388,8 +389,8 @@ FILM = BeatFilm(
         Beat(
             say="Come on, Biscuit. Walk home with me.",
             scene="square_dawn",
-            shot="wide",
-            action=walk("hero", dst="right", src="prev", to="dog"),
+            shot="three_quarter",
+            action=walk("hero", dst="far_right", src="prev", to="dog"),
             actors=["hero", "dog", "sister", "dad"],
             mood="hope",
         ),

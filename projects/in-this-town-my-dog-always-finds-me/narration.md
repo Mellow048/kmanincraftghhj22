@@ -52,7 +52,7 @@
 # clip 25-tense
 [25] "The prize pumpkin?"
 # clip 26-mercy
-[26] I held the pumpkin out. "I broke it. Sorry."
+[26] Pumpkin. "I broke it. Sorry."
 # clip 27-sad wait 1.20
 [27] I waited for him to shout.
 # clip 28-mercy
