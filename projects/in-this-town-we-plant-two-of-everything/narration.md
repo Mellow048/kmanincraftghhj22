@@ -62,7 +62,7 @@
 # clip 30-hope
 [30] I stood on the porch. The lines reached into the dusk.
 # clip 31-hope wait 1.20
-[31] The night before the festival, I tagged every pair with a name.
+[31] That night I carried his book down the rows, tagging every pair.
 # clip 32-hope
 [32] "You did this for an old man?"
 # clip 33-hope

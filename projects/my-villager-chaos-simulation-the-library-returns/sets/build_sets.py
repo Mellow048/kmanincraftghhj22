@@ -26,7 +26,7 @@ BOOKCASE_LAND = [2.0, 0.25, 2.8]      # where the stomped book lands
 WOODS_PEEK_TREE = [-6, 0, 2]
 WOODS_PEEK_SPOT = [-5.0, 0.0, 2.9]
 CHEST_POS = [4, 0, -1]
-BIG_BOOKCASE_TOP = [-2.0, 3.6, 2.2]   # tall bookcase loot point (golden book = enchanted book cover)
+BIG_BOOKCASE_TOP = [-2.0, 3.6, 2.2]   # tall bookcase loot point (the second overdue book)
 BIG_BOOKCASE_LAND = [-2.0, 0.25, 2.8]
 
 

@@ -77,7 +77,7 @@ def build_autokey(proj_dir: Path) -> None:
         # --- ACT 2 (SUNSET): copy, steal, chase, bonk ---
         look_up_spot(
             "v002", [-1.2, 0.0, 4.4], BIG_BOOKCASE_TOP,
-            set_name="square-sunset", dur=82, prop_item="golden_apple",
+            set_name="square-sunset", dur=82, prop_item="book",
             opening_shot="wide",
             face_before="derp_bandaid", face_spot="manic_kid",
             card="#002 spots the BIG book on the tall bookcase!",
@@ -85,14 +85,14 @@ def build_autokey(proj_dir: Path) -> None:
         ),
         stomp_tree_drop(
             "v002", [-2.0, 0.0, 2.3], [-2.0, 1.2, 1.5],
-            item="golden_apple", drop_from=BIG_BOOKCASE_TOP, drop_land=BIG_BOOKCASE_LAND,
+            item="book", drop_from=BIG_BOOKCASE_TOP, drop_land=BIG_BOOKCASE_LAND,
             set_name="square-sunset", dur=84,
             card="#002 stomps the tall bookcase — big book drops!",
             sidebar=_sb(LCHECK, "SUNSET", 1, 35, 84),
         ),
         sneak_steal(
             "v003", [-4.2, 0.0, 4.0], "v002", [-1.6, 0.0, 3.5],
-            item="golden_apple", escape_pos=[3.8, 0.0, 4.5],
+            item="book", escape_pos=[3.8, 0.0, 4.5],
             set_name="square-sunset", dur=96,
             card="#003 sneaks in and yoinks the big book!",
             toast=sim_toast("YOINK!", "#003 shelved himself a steal", kind="advancement", f=38, to=90),
@@ -101,7 +101,7 @@ def build_autokey(proj_dir: Path) -> None:
         chase_sprint(
             "v003", [-3.5, 0.0, 3.2], [4.5, 0.0, 3.4],
             "v002", [-6.0, 0.0, 3.6], [2.2, 0.0, 3.6],
-            item_held="golden_apple", set_name="market-alley", dur=86,
+            item_held="book", set_name="market-alley", dur=86,
             card="#002 chases #003 down the library alley!",
             sidebar=_sb(LCHECK, "SUNSET", 1, 54, 86),
         ),
@@ -114,8 +114,8 @@ def build_autokey(proj_dir: Path) -> None:
         ),
         chest_surprise(
             "v003", [3.0, 0.0, 1.0], CHEST_POS,
-            loot="emerald", boom=False, set_name="square-sunset", dur=88,
-            card="#003 hides the big book in the chest — emerald pops out!",
+            loot="book", boom=False, set_name="square-sunset", dur=88,
+            card="#003 hides the big book in the chest!",
             sidebar=_sb(LCHECK, "SUNSET", 2, 68, 88),
         ),
         woods_peek_idea(
@@ -143,14 +143,14 @@ def build_autokey(proj_dir: Path) -> None:
         ),
         look_up_spot(
             "v005", [1.0, 0.0, 4.2], BOOKCASE_TOP,
-            set_name="square-night", dur=64, prop_item="golden_apple",
+            set_name="square-night", dur=64, prop_item="book",
             face_before="wrinkle_tear", face_spot="manic_kid",
             card="#005 spots one last glowing book high in the dark shelf!",
             sidebar=_sb(LCHECK, "NIGHT", 1, 94, 64), mood="tense",
         ),
         stomp_tree_drop(
             "v005", [2.0, 0.0, 2.3], [2.0, 1.2, 1.5],
-            item="golden_apple", drop_from=BOOKCASE_TOP, drop_land=BOOKCASE_LAND,
+            item="book", drop_from=BOOKCASE_TOP, drop_land=BOOKCASE_LAND,
             set_name="square-night", dur=68,
             card="#005 stomps the shelf in the dark — last book falls!",
             sidebar=_sb(LCHECK, "NIGHT", 1, 96, 68), mood="tense",
@@ -158,7 +158,7 @@ def build_autokey(proj_dir: Path) -> None:
         chase_sprint(
             "v005", [-3.2, 0.0, 3.2], [4.6, 0.0, 3.4],
             "golem", [-5.8, 0.0, 3.6], [1.8, 0.0, 3.6],
-            item_held="golden_apple", set_name="market-alley", dur=70,
+            item_held="book", set_name="market-alley", dur=70,
             card="Iron golem chases #005 out of the alley!",
             toast=sim_toast("RUN!", "The librarian's golem woke up", kind="goal", f=10, to=64),
             sidebar=_sb(LCHECK, "NIGHT", 1, 99, 70), mood="tense",
@@ -174,7 +174,7 @@ def build_autokey(proj_dir: Path) -> None:
         # --- ACT 4 (SUNRISE): recover, shelve together, loop ---
         pickup_and_eat(
             "v005", [0.9, 0.0, 4.2], BOOKCASE_LAND,
-            item="golden_apple", set_name="square-sunset", dur=76,
+            item="book", set_name="square-sunset", dur=76,
             card="At sunrise #005 recovers the last book!",
             sidebar=_sb(LCHECK, "SUNRISE", 2, 10, 76), mood="playful",
         ),
@@ -240,6 +240,20 @@ def build_autokey(proj_dir: Path) -> None:
         shots[_i].tags = list(dict.fromkeys(list(shots[_i].tags or []) + ["time_skip"]))
     # Fade-out on the very last shot for a clean loop cut back to Shot 01
     shots[-1].raw["fadeBlack"] = [[0, 0.0], [shots[-1].dur - 22, 0.0], [shots[-1].dur - 1, 1.0]]
+    # Posterity paint: stomp bursts on a BOOKCASE must look like falling pages/dust, not green leaves;
+    # the book hugs (shots 03/18) burst parchment flecks, not eat-crumbs. Colours only — causes stay.
+    for _si in (1, 5, 14):  # stomp shots 02/06/15
+        for _b in shots[_si].raw.get("bursts") or []:
+            _b["colors"] = ["#c9a227", "#8b5a2b", "#e8d5a3"]
+    for _si in (2, 17):  # pickup shots 03/18
+        for _b in shots[_si].raw.get("bursts") or []:
+            _b["colors"] = ["#d9b382", "#a67c52", "#f0e0c0"]
+    # The big book is IN #003's hands when he works the chest: carried in (10), still carried at the
+    # rigged open (12) until the boom. (The steal/chase shots already hold it from f0.)
+    shots[9].raw["held"] = {"v003": [{"f": 0, "item": None}, {"f": 26, "item": "book"}]}
+    shots[9].props = list(shots[9].props or []) + [{"id": "held-v003-book", "item": "book", "heldBy": "v003"}]
+    shots[11].raw["held"] = {"v003": [{"f": 0, "item": "book"}, {"f": 32, "item": None}]}
+    shots[11].props = list(shots[11].props or []) + [{"id": "held-v003-book", "item": "book", "heldBy": "v003"}]
     build_simulation(proj_dir, shots, title="LIBRARY RETURNS")
 
 

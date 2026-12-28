@@ -86,7 +86,7 @@ FILM = BeatFilm(
             say="One row for us.",
             scene="field_day",
             shot="two_shot",
-            action=walk("grandpa", dst="far_right", src="far_left"),
+            action=walk("grandpa", dst="center"),
             actors=["hero", "grandpa"],
             props=["wheat"],
             mood="town",
@@ -95,7 +95,7 @@ FILM = BeatFilm(
         Beat(
             say="One row for whoever can't plant. He carried seed for both.",
             scene="field_day",
-            action=walk("hero", dst="center", src="far_right"),
+            action=walk("hero", dst="left"),
             actors=["hero", "grandpa"],
             props=["wheat"],
             mood="town",
@@ -112,7 +112,7 @@ FILM = BeatFilm(
         Beat(
             say="Forty springs. Two perfect rows. He carried both himself.",
             scene="field_day",
-            action=walk("grandpa", dst="far_right", src="far_left"),
+            action=walk("grandpa", dst="right", src="left"),
             actors=["grandpa", "hero"],
             props=["wheat"],
             mood="town",
@@ -121,7 +121,7 @@ FILM = BeatFilm(
         Beat(
             say="The second row was never sold. Never weighed. Never eaten.",
             scene="field_day",
-            action=react("grandpa", "point", target="hero"),
+            action=react("grandpa", "sad", target="hero"),
             actors=["grandpa", "hero"],
             props=["wheat"],
             mood="town",
@@ -146,7 +146,7 @@ FILM = BeatFilm(
         Beat(
             say="He left before dawn every day. His left boot was always muddy.",
             scene="field_day",
-            action=walk("hero", dst="far_left", src="right"),
+            action=walk("hero", dst="far_left"),
             actors=["hero", "grandpa"],
             mood="tense",
         ),
@@ -154,7 +154,7 @@ FILM = BeatFilm(
         Beat(
             say="\"Selling his row?\" I whispered it at the fence.",
             scene="field_day",
-            action=walk("hero", dst="far_right", src="far_left"),
+            action=walk("hero", dst="far_right"),
             actors=["hero", "grandpa"],
             mood="tense",
         ),
@@ -205,7 +205,7 @@ FILM = BeatFilm(
         Beat(
             say="Ada was Grandma. He planted her row first. Every spring.",
             scene="house_interior_day",
-            action=stare("hero", "hero"),
+            action=react("hero", "look_up"),
             actors=["hero"],
             props=["book"],
             mood="sad",
@@ -214,7 +214,7 @@ FILM = BeatFilm(
         Beat(
             say="His hands shake now. He stopped because he was ashamed.",
             scene="porch_sunset",
-            action=stare("hero", "grandpa"),
+            action=react("grandpa", "sad", target="hero"),
             actors=["hero", "grandpa"],
             mood="sad",
         ),
@@ -222,7 +222,7 @@ FILM = BeatFilm(
         Beat(
             say="I closed the book slowly. I shook too.",
             scene="porch_sunset",
-            action=walk("hero", dst="far_right", src="far_left"),
+            action=walk("hero", dst="far_right"),
             actors=["hero"],
             props=["book"],
             mood="sad",
@@ -252,7 +252,7 @@ FILM = BeatFilm(
             say="Bonemeal everywhere. Seed nowhere. Dawn coming fast.",
             scene="field_night",
             shot="reaction_closeup",
-            action=react("hero", "surprised", target="pig"),
+            action=react("hero", "scared", target="pig"),
             actors=["hero", "pig"],
             props=["bone"],
             mood="tense",
@@ -261,7 +261,7 @@ FILM = BeatFilm(
         Beat(
             say="At dawn Grandpa would see two empty rows. And he would know.",
             scene="field_night",
-            action=walk("hero", dst="far_left", src="right"),
+            action=walk("hero", dst="far_left"),
             actors=["hero"],
             mood="tense",
         ),
@@ -269,7 +269,7 @@ FILM = BeatFilm(
         Beat(
             say="I filled my pockets with seed. One pair of arms could still try.",
             scene="porch_night",
-            action=walk("hero", dst="far_right", src="far_left"),
+            action=walk("hero", dst="far_right"),
             actors=["hero"],
             props=["wheat"],
             mood="tense",
@@ -286,7 +286,7 @@ FILM = BeatFilm(
         Beat(
             say="Forty families ate from those rows. Forty doors. I carried seed to all forty.",
             scene="porch_night",
-            action=walk("hero", dst="left", src="far_right"),
+            action=walk("hero", dst="far_right"),
             actors=["hero", "sister"],
             props=["wheat"],
             mood="tense",
@@ -295,7 +295,7 @@ FILM = BeatFilm(
         Beat(
             say="That's when I realized. One pair of arms was never the rule.",
             scene="porch_night",
-            action=walk("hero", dst="far_right", src="left"),
+            action=react("hero", "point", target="sister"),
             actors=["hero", "sister"],
             mood="reveal",
         ),
@@ -312,7 +312,7 @@ FILM = BeatFilm(
         Beat(
             say="\"One row is yours. One row is Grandpa's.\" I said it forty times.",
             scene="field_dawn",
-            action=pickup("hero", "wheat"),
+            action=talk("hero", to="sister"),
             actors=["hero", "sister"],
             mood="reveal",
         ),
@@ -329,16 +329,16 @@ FILM = BeatFilm(
         Beat(
             say="I stood on the porch. The lines reached into the dusk.",
             scene="porch_sunset",
-            action=reveal_up("hero", "grandpa"),
+            action=stare("hero", "grandpa", expr="happy"),
             actors=["hero"],
             props=["wheat"],
             mood="hope",
         ),
         # 31 — Eve of festival: tagging every pair with a name from the book (silence)
         Beat(
-            say="The night before the festival, I tagged every pair with a name.",
+            say="That night I carried his book down the rows, tagging every pair.",
             scene="field_night",
-            action=walk("hero", dst="far_right", src="far_left"),
+            action=walk("hero", dst="right", src="left"),
             actors=["hero"],
             props=["book"],
             mood="hope",
@@ -366,7 +366,7 @@ FILM = BeatFilm(
         Beat(
             say="He knelt by the furrow. He could not let a seed go.",
             scene="field_dawn",
-            action=react("hero", "kneel", target="grandpa"),
+            action=react("grandpa", "kneel", target="hero"),
             actors=["grandpa", "hero"],
             props=["wheat"],
             mood="hope",
@@ -375,7 +375,7 @@ FILM = BeatFilm(
         Beat(
             say="So I knelt beside him and steadied him. We let it fall together.",
             scene="field_dawn",
-            action=react("hero", "crouch_player"),
+            action=react("hero", "kneel", target="grandpa", expr="happy"),
             actors=["hero", "grandpa"],
             props=["wheat"],
             mood="hope",
@@ -384,16 +384,16 @@ FILM = BeatFilm(
         Beat(
             say="The town stood still and watched. Nobody laughed. Not once.",
             scene="field_day",
-            action=cheer(["sister", "hero", "grandpa"]),
+            action=stare("hero", "grandpa", expr="happy"),
             actors=["hero", "grandpa", "sister"],
-            props=["wheat", "dandelion"],
+            props=["wheat"],
             mood="hope",
         ),
         # 37 — Pairs in rows (rule made visible one last time)
         Beat(
             say="His row. Her row. One after another, in pairs.",
             scene="field_day",
-            action=reveal_up("grandpa", "hero"),
+            action=react("grandpa", "present", target="hero"),
             actors=["grandpa", "hero"],
             props=["wheat"],
             mood="hope",
@@ -411,7 +411,7 @@ FILM = BeatFilm(
         Beat(
             say="Grandpa let the last seed go himself. Slow. Steady.",
             scene="field_sunset",
-            action=walk("grandpa", dst="far_left", src="right"),
+            action=walk("grandpa", dst="left", src="right"),
             actors=["grandpa", "hero"],
             props=["wheat"],
             mood="hope",
@@ -420,7 +420,7 @@ FILM = BeatFilm(
         Beat(
             say="Now I plant two rows every spring.",
             scene="field_sunset",
-            action=run("hero", dst="far_right", src="far_left"),
+            action=run("hero", dst="far_right", src="left"),
             actors=["hero", "grandpa"],
             props=["wheat"],
             mood="hope",

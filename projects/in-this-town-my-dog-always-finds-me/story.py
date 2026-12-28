@@ -79,15 +79,15 @@ FILM = BeatFilm(
             say="Twelve steps behind — here.",
             scene="square_day",
             shot="two_shot",
-            action=walk("dog", dst="far_right", src="left", to="hero"),
+            action=walk("dog", dst="right", to="hero"),
             actors=["hero", "dog"],
             mood="town",
         ),
         # 03 — Plant: the bone that bonded them
         Beat(
-            say="I fed Biscuit one bone behind the bakery. He thinks I'm his person now.",
+            say="I fed Biscuit one bone behind the bakery. \"There you go, boy.\" He thinks I'm his person now.",
             scene="bakery_interior_day",
-            action=walk("dog", dst="center", src="left", to="hero"),
+            action=pickup("hero", "bone"),
             actors=["hero", "dog"],
             props=["bone"],
             mood="town",
@@ -96,7 +96,7 @@ FILM = BeatFilm(
         Beat(
             say="The farmer lost his emerald in the lane. Biscuit found it.",
             scene="square_day",
-            action=walk("farmer", dst="center", src="far_right", to="hero"),
+            action=walk("dog", dst="center", src="left", to="farmer"),
             actors=["hero", "dog", "farmer"],
             props=["emerald"],
             mood="town",
@@ -105,7 +105,7 @@ FILM = BeatFilm(
         Beat(
             say="The librarian lost her book in the hay. Biscuit dug it out.",
             scene="square_day",
-            action=walk("librarian", dst="center", src="left", to="dog"),
+            action=walk("librarian", dst="center", to="dog"),
             actors=["librarian", "dog", "hero"],
             props=["book"],
             mood="town",
@@ -149,7 +149,8 @@ FILM = BeatFilm(
         Beat(
             say="At breakfast he is there. At bedtime he is there too.",
             scene="bakery_interior_day",
-            action=walk("dog", dst="center", src="left", to="hero"),
+            shot="medium",
+            action=walk("dog", dst="right", src="left", to="hero"),
             actors=["hero", "dog"],
             mood="town",
         ),
@@ -270,8 +271,8 @@ FILM = BeatFilm(
         Beat(
             say="I carried it across the square. Slow. For everybody to see.",
             scene="square_sunset",
-            action=walk("hero", dst="center", src="left"),
-            actors=["hero", "dog", "farmer", "sister"],
+            action=walk("hero", dst="far_right", src="left"),
+            actors=["hero", "farmer", "dog", "sister"],
             props=["pumpkin"],
             mood="reveal",
         ),
@@ -350,7 +351,7 @@ FILM = BeatFilm(
         Beat(
             say="I held out my bread. \"One bite each, okay?\"",
             scene="porch_night",
-            action=walk("hero", dst="center", src="far_left", to="dog"),
+            action=react("hero", "present", target="dog"),
             actors=["hero", "dog"],
             props=["bread"],
             mood="hope",

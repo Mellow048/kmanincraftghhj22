@@ -72,6 +72,6 @@ Qwen (`nim_critic.py`) shares the **same `NVIDIA_API_KEY` pool** as `nim_worker.
 - [ ] **Optional final Qwen check:** once before final ship if RPM is free (`CRITIC_OFFLINE` exit 4 -> complete `## Offline Critic Self-Audit`).
 
 ## 9. Resume State (Update After Every Step!)
-- **Last completed:** simkit library story built (20 shots, 2 zones, day->sunset->night->sunrise); gates in fix loop (PLAN filled, bursts allowlisted, alley widened).
-- **Next exact command:** `python3 scripts/preflight.py my-villager-chaos-simulation-the-library-returns --strict`
-- **Open fixes / blockers:** SIM_SLOW_PAN_SPAM (simkit bake) + CAM_MOTION_MONOTONY need a camera-move pass; tester export after gates pass.
+- **Last completed:** 2026-12-28 autonomous polish pass — posterity repair in `anim/build_autokey.py` (all `golden_apple` book stand-ins replaced with real `book` props, #003 visibly carries the big book into both chest shots, page-dust/parchment burst colours), rebuilt; `preflight.py --strict` = 0 FAIL / 1 WARN (`zod` unavailable locally); tester HTML re-exported + verified 0 FAIL / 0 WARN; `review.md` rewritten from compiled-data inspection. Earlier camera pass (allow_pan bake tag + move rotation) stands.
+- **Next exact command:** owner pixel pass on `tools/tester/tester-my-villager-chaos-simulation-the-library-returns.html` (meme decals especially), upgrade `review.md` to PASS if clean; CI smoke needs a silent/no-TTS engine path in `render-chunked-tts.yml` (current audit run 52221464171 failed at TTS generation — pipeline limitation).
+- **Open fixes / blockers:** none in gates. Pipeline: no silent engine in the render workflow yet.

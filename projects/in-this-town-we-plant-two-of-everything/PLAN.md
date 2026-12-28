@@ -68,6 +68,6 @@ Qwen (`nim_critic.py`) shares the **same `NVIDIA_API_KEY` pool** as `nim_worker.
 - [ ] **Optional final Qwen check:** once before final ship if RPM is free (`CRITIC_OFFLINE` exit 4 -> complete `## Offline Critic Self-Audit`).
 
 ## 9. Resume State (Update After Every Step!)
-- **Last completed:** story.py (41 beats) built; preflight --strict 0 FAIL / 2 WARN; tester export verified 0 FAIL; PLAN.md §§1-5 filled; interactive props 14/41 via hold-trigger narration.
-- **Next exact command:** commit source + tester HTML (force-added) to branch; dispatch CI smoke audit if infra recovers; then start simulation short.
-- **Open fixes / blockers:** none in gates. Known accepted WARNs: WALL_SIDE_LANTERN generator issue; tester UNSUPPORTED_TESTER_ACT knock (door_kick_open helper). CI render infra was failing on main too (stage step) — re-dispatch when recovered.
+- **Last completed:** 2026-12-28 autonomous polish pass — `story.py` staging repairs (arriving/travelling walks incl. beat-40 treadmill fix, Grandpa kneels at 34 / boy steadies at 35, still-town at 36 replacing the cheer, talk pitch at 28, book-carry tagging walk at 31), rebuilt clean; preflight --strict 0 FAIL / 2 WARN; tester HTML re-exported + verified 0 FAIL / 2 WARN (accepted `knock` tester WARNs at 24/27); `review.md` rewritten from compiled-data inspection.
+- **Next exact command:** owner pixel pass on `tools/tester/tester-in-this-town-we-plant-two-of-everything.html`, upgrade `review.md` to PASS if clean; dispatch CI smoke audit when the stage-step infra outage clears.
+- **Open fixes / blockers:** none in gates. Known accepted WARNs: WALL_SIDE_LANTERN generator issue; tester UNSUPPORTED_TESTER_ACT knock (open_door helper).

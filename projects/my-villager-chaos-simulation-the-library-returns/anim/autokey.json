@@ -498,9 +498,9 @@
        2.2
       ],
       "colors": [
-       "#5ea832",
-       "#3f7a22",
-       "#8bc34a"
+       "#c9a227",
+       "#8b5a2b",
+       "#e8d5a3"
       ],
       "n": 12,
       "cause": "leaf_shake"
@@ -848,9 +848,9 @@
        3.782
       ],
       "colors": [
-       "#e11d48",
-       "#fbbf24",
-       "#d97706"
+       "#d9b382",
+       "#a67c52",
+       "#f0e0c0"
       ],
       "n": 8,
       "cause": "eat_crumbs"
@@ -863,9 +863,9 @@
        3.782
       ],
       "colors": [
-       "#e11d48",
-       "#fbbf24",
-       "#d97706"
+       "#d9b382",
+       "#a67c52",
+       "#f0e0c0"
       ],
       "n": 6,
       "cause": "eat_crumbs"
@@ -1364,7 +1364,7 @@
     },
     "items": [
      {
-      "item": "golden_apple",
+      "item": "book",
       "from": [
        -2.0,
        3.6,
@@ -1696,7 +1696,7 @@
     },
     "items": [
      {
-      "item": "golden_apple",
+      "item": "book",
       "from": [
        -2.0,
        3.6,
@@ -1723,9 +1723,9 @@
        2.2
       ],
       "colors": [
-       "#5ea832",
-       "#3f7a22",
-       "#8bc34a"
+       "#c9a227",
+       "#8b5a2b",
+       "#e8d5a3"
       ],
       "n": 12,
       "cause": "leaf_shake"
@@ -1936,13 +1936,13 @@
    "cut": true,
    "props": [
     {
-     "id": "held-v002-golden-apple",
-     "item": "golden_apple",
+     "id": "held-v002-book",
+     "item": "book",
      "heldBy": "v002"
     },
     {
-     "id": "held-v003-golden-apple",
-     "item": "golden_apple",
+     "id": "held-v003-book",
+     "item": "book",
      "heldBy": "v003"
     }
    ],
@@ -2051,7 +2051,7 @@
     },
     "items": [
      {
-      "item": "golden_apple",
+      "item": "book",
       "from": [
        -1.6,
        1.05,
@@ -2076,7 +2076,7 @@
      "v002": [
       {
        "f": 0,
-       "item": "golden_apple"
+       "item": "book"
       },
       {
        "f": 34,
@@ -2090,7 +2090,7 @@
       },
       {
        "f": 38,
-       "item": "golden_apple"
+       "item": "book"
       }
      ]
     },
@@ -2278,8 +2278,8 @@
    "cut": true,
    "props": [
     {
-     "id": "held-v003-golden-apple",
-     "item": "golden_apple",
+     "id": "held-v003-book",
+     "item": "book",
      "heldBy": "v003"
     }
    ],
@@ -2359,7 +2359,7 @@
      "v003": [
       {
        "f": 0,
-       "item": "golden_apple"
+       "item": "book"
       }
      ]
     },
@@ -2835,6 +2835,13 @@
     }
    },
    "cut": true,
+   "props": [
+    {
+     "id": "held-v003-book",
+     "item": "book",
+     "heldBy": "v003"
+    }
+   ],
    "acts": {
     "v003": [
      {
@@ -2907,7 +2914,7 @@
     },
     "items": [
      {
-      "item": "emerald",
+      "item": "book",
       "from": [
        4.5,
        0.85,
@@ -2955,6 +2962,18 @@
      "tight_gag",
      "allow_pan"
     ],
+    "held": {
+     "v003": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 26,
+       "item": "book"
+      }
+     ]
+    },
     "whip": [
      {
       "f": 0,
@@ -3340,6 +3359,13 @@
     }
    },
    "cut": true,
+   "props": [
+    {
+     "id": "held-v003-book",
+     "item": "book",
+     "heldBy": "v003"
+    }
+   ],
    "acts": {
     "v003": [
      {
@@ -3502,6 +3528,18 @@
      "tight_gag",
      "allow_pan"
     ],
+    "held": {
+     "v003": [
+      {
+       "f": 0,
+       "item": "book"
+      },
+      {
+       "f": 32,
+       "item": null
+      }
+     ]
+    },
     "cam": [
      {
       "f": 0,
@@ -4147,7 +4185,7 @@
     },
     "items": [
      {
-      "item": "golden_apple",
+      "item": "book",
       "from": [
        2.0,
        3.6,
@@ -4425,7 +4463,7 @@
     },
     "items": [
      {
-      "item": "golden_apple",
+      "item": "book",
       "from": [
        2.0,
        3.6,
@@ -4452,9 +4490,9 @@
        2.2
       ],
       "colors": [
-       "#5ea832",
-       "#3f7a22",
-       "#8bc34a"
+       "#c9a227",
+       "#8b5a2b",
+       "#e8d5a3"
       ],
       "n": 12,
       "cause": "leaf_shake"
@@ -4636,8 +4674,8 @@
    "cut": true,
    "props": [
     {
-     "id": "held-v005-golden-apple",
-     "item": "golden_apple",
+     "id": "held-v005-book",
+     "item": "book",
      "heldBy": "v005"
     }
    ],
@@ -4721,7 +4759,7 @@
      "v005": [
       {
        "f": 0,
-       "item": "golden_apple"
+       "item": "book"
       }
      ]
     },
@@ -5221,8 +5259,8 @@
    "cut": true,
    "props": [
     {
-     "id": "held-v005-golden-apple",
-     "item": "golden_apple",
+     "id": "held-v005-book",
+     "item": "book",
      "heldBy": "v005"
     }
    ],
@@ -5302,7 +5340,7 @@
     },
     "items": [
      {
-      "item": "golden_apple",
+      "item": "book",
       "from": [
        2.0,
        0.25,
@@ -5333,7 +5371,7 @@
       },
       {
        "f": 19,
-       "item": "golden_apple"
+       "item": "book"
       }
      ]
     },
@@ -5346,9 +5384,9 @@
        3.758
       ],
       "colors": [
-       "#ffd84d",
-       "#f59e0b",
-       "#fef08a"
+       "#d9b382",
+       "#a67c52",
+       "#f0e0c0"
       ],
       "n": 8,
       "cause": "eat_crumbs"
@@ -5361,9 +5399,9 @@
        3.758
       ],
       "colors": [
-       "#ffd84d",
-       "#f59e0b",
-       "#fef08a"
+       "#d9b382",
+       "#a67c52",
+       "#f0e0c0"
       ],
       "n": 6,
       "cause": "eat_crumbs"

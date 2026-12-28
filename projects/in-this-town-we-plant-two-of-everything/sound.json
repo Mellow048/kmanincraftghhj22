@@ -40,28 +40,12 @@
       "sfx": "creak"
     },
     {
-      "cue": "28",
-      "sfx": "pop"
-    },
-    {
-      "cue": "30",
-      "sfx": "sparkle"
-    },
-    {
       "cue": "32",
       "sfx": "drop"
     },
     {
       "cue": "33",
       "sfx": "pop"
-    },
-    {
-      "cue": "36",
-      "sfx": "cheer"
-    },
-    {
-      "cue": "37",
-      "sfx": "sparkle"
     },
     {
       "cue": "41",

@@ -6,7 +6,7 @@
 # clip 02-town
 [02] Twelve steps behind — here.
 # clip 03-town
-[03] I fed Biscuit one bone behind the bakery. He thinks I'm his person now.
+[03] I fed Biscuit one bone behind the bakery. "There you go, boy." He thinks I'm his person now.
 # clip 04-town
 [04] The farmer lost his emerald in the lane. Biscuit found it.
 # clip 05-town
