@@ -1,0 +1,112 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-cracked-golems-only-heal-with-iron",
+  "mix": "projects/in-this-town-cracked-golems-only-heal-with-iron/audio/mix.mp3",
+  "seconds": 75.7,
+  "built_from": {
+    "timing.json": "76b1e16b839dfb5ca7ee1ba2f8195dd28d8a4b28",
+    "sound.json": "c4558cc5b11b3678b4d40cddcb1d143464c866fe",
+    "narration.mp3": "4a7888d0c7326729b3880e8c00b38cf0ddabdcdb"
+  },
+  "mix_sha1": "18c8ce26bf0cf039c1b8938cf5e8da500922a4bb",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "04",
+      "mood": "sad",
+      "at": 7.2,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "20",
+      "mood": "town",
+      "at": 43.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 3,
+  "measured": {
+    "musicUnderVoiceDb": 17.9,
+    "secondsWithoutMusic": 0.5,
+    "bedsUnderVoiceDb": 26.4,
+    "sfx": 18,
+    "sfxPerMinute": 14.3,
+    "sfxKinds": 15,
+    "longestGapSeconds": 14.1,
+    "longestGapAt": 61.6,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 16.7,
+    "voiceOverRestWorstDb": 6.9,
+    "voiceOverRestWorst": [
+      {
+        "db": 6.9,
+        "t": 12.5,
+        "cue": "06",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 8.3,
+        "t": 52.8,
+        "cue": "25",
+        "sounding": []
+      },
+      {
+        "db": 9.4,
+        "t": 43.2,
+        "cue": "20",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 9.8,
+        "t": 37.4,
+        "cue": "17",
+        "sounding": [
+          "ding"
+        ]
+      },
+      {
+        "db": 9.9,
+        "t": 61.9,
+        "cue": "29",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 10.0,
+        "t": 38.9,
+        "cue": "18",
+        "sounding": [
+          "ding"
+        ]
+      }
+    ],
+    "lufs": -14.7,
+    "truePeakDb": -2.3,
+    "limiterMaxDb": 1.1
+  },
+  "failures": []
+}
