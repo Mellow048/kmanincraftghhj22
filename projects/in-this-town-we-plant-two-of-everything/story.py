@@ -262,7 +262,7 @@ FILM = BeatFilm(
             say="At dawn Grandpa would see two empty rows. And he would know.",
             scene="field_night",
             shot="high_angle",
-            action=walk("hero", dst="far_left"),
+            action=walk("hero", dst="center"),
             actors=["hero"],
             mood="tense",
         ),
