@@ -1,0 +1,133 @@
+{
+  "fps": 30,
+  "shots": [
+    {
+      "id": "01",
+      "a": 0,
+      "b": 83,
+      "trans": "cut",
+      "cam": "three_quarter",
+      "cues": []
+    },
+    {
+      "id": "02",
+      "a": 84,
+      "b": 169,
+      "trans": "cut",
+      "cam": "low_angle",
+      "cues": []
+    },
+    {
+      "id": "03",
+      "a": 170,
+      "b": 261,
+      "trans": "cut",
+      "cam": "medium",
+      "cues": []
+    },
+    {
+      "id": "04",
+      "a": 262,
+      "b": 345,
+      "trans": "cut",
+      "cam": "three_quarter",
+      "cues": []
+    },
+    {
+      "id": "05",
+      "a": 346,
+      "b": 427,
+      "trans": "cut",
+      "cam": "three_quarter",
+      "cues": []
+    },
+    {
+      "id": "06",
+      "a": 428,
+      "b": 511,
+      "trans": "cut",
+      "cam": "low_angle",
+      "cues": []
+    },
+    {
+      "id": "07",
+      "a": 512,
+      "b": 607,
+      "trans": "cut",
+      "cam": "two_shot",
+      "cues": []
+    },
+    {
+      "id": "08",
+      "a": 608,
+      "b": 693,
+      "trans": "cut",
+      "cam": "three_quarter",
+      "cues": []
+    },
+    {
+      "id": "09",
+      "a": 694,
+      "b": 777,
+      "trans": "cut",
+      "cam": "high_angle",
+      "cues": []
+    },
+    {
+      "id": "10",
+      "a": 778,
+      "b": 865,
+      "trans": "cut",
+      "cam": "three_quarter",
+      "cues": []
+    },
+    {
+      "id": "11",
+      "a": 866,
+      "b": 947,
+      "trans": "cut",
+      "cam": "three_quarter",
+      "cues": []
+    },
+    {
+      "id": "12",
+      "a": 948,
+      "b": 1021,
+      "trans": "cut",
+      "cam": "three_quarter",
+      "cues": []
+    },
+    {
+      "id": "13",
+      "a": 1022,
+      "b": 1087,
+      "trans": "cut",
+      "cam": "medium",
+      "cues": []
+    },
+    {
+      "id": "14",
+      "a": 1088,
+      "b": 1151,
+      "trans": "cut",
+      "cam": "three_quarter",
+      "cues": []
+    },
+    {
+      "id": "15",
+      "a": 1152,
+      "b": 1219,
+      "trans": "cut",
+      "cam": "low_angle",
+      "cues": []
+    },
+    {
+      "id": "16",
+      "a": 1220,
+      "b": 1289,
+      "trans": "cut",
+      "cam": "three_quarter",
+      "cues": []
+    }
+  ]
+}

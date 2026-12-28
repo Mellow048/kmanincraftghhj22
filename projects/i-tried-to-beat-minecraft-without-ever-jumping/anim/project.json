@@ -1,0 +1,33 @@
+{
+  "slug": "i-tried-to-beat-minecraft-without-ever-jumping",
+  "topic": "simulation",
+  "frameworkVersion": 4,
+  "width": 1920,
+  "height": 1080,
+  "stage": "public/mc-preview/i-tried-to-beat-minecraft-without-ever-jumping",
+  "voice": "audio/vo.wav",
+  "comp": "ITriedToBeatMinecraftWithoutEverJumping",
+  "comp60": "ITriedToBeatMinecraftWithoutEverJumping-60",
+  "sections": {
+    "1": [
+      "01",
+      "16"
+    ]
+  },
+  "silent": true,
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 16,
+    "shader": "server-shaders",
+    "cameraStyle": "simulation",
+    "captions": {
+      "style": "none",
+      "y": 0.9,
+      "size": 0.0,
+      "letterCase": "keep",
+      "motion": "none"
+    }
+  }
+}

@@ -203,19 +203,39 @@ def bg_svg(w, h, gy):
       <circle cx="{w-70}" cy="{gy-280}" r="18" fill="#ffe98a" stroke="#b8860b" stroke-width="3"/>
     </g>'''
 
+def parse_sim(slug):
+    txt = (ROOT / 'projects' / slug / 'anim' / 'build_autokey.py').read_text()
+    cards = re.findall(r'card="([^"]+)"', txt)
+    sets = re.findall(r'set_name="([^"]+)"', txt)
+    helpers = re.findall(r'\n\s*(\w+)\(\s*"', txt)
+    stitle = re.findall(r'title="([^"]+)"', txt)
+    merged = []
+    for i, card in enumerate(cards):
+        sname = sets[i] if i < len(sets) else 'square-day'
+        sky = 'sunset' if 'sunset' in sname else ('night' if 'night' in sname else 'day')
+        merged.append({'t': card, 'shot': (helpers[i] if i < len(helpers) else 'medium'),
+                       'scene': sname, 'kind': 'organic_village', 'sky': sky,
+                       'mood': 'playful', 'action': '', 'pause': 0.0})
+    cast = {'v001': 'itt_hero', 'v002': 'itt_girl', 'v003': 'villager_farmer', 'v004': 'villager_butcher', 'golem': 'iron_golem'}
+    return cast, merged, (stitle[-1] if stitle else slug)
+
 def main():
     slug = sys.argv[1]
     wide = '--wide' in sys.argv
-    cast, scenes, beats, title = parse_story(slug)
-    clips = parse_narration(slug)
-    merged = []
-    for i, c in enumerate(clips):
-        b = beats[i] if i < len(beats) else {}
-        scene = b.get('scene', 'clinic')
-        kind, sky = scenes.get(scene, ('organic_village', 'day'))
-        merged.append({'t': c['text'], 'shot': b.get('shot') or 'medium', 'scene': scene,
-                       'kind': kind, 'sky': sky, 'mood': b.get('mood') or c['mood'],
-                       'action': b.get('action') or '', 'pause': c.get('wait') or b.get('pause') or 0.0})
+    if '--sim' in sys.argv:
+        cast, merged, title = parse_sim(slug)
+        wide = True
+    else:
+        cast, scenes, beats, title = parse_story(slug)
+        clips = parse_narration(slug)
+        merged = []
+        for i, c in enumerate(clips):
+            b = beats[i] if i < len(beats) else {}
+            scene = b.get('scene', 'clinic')
+            kind, sky = scenes.get(scene, ('organic_village', 'day'))
+            merged.append({'t': c['text'], 'shot': b.get('shot') or 'medium', 'scene': scene,
+                           'kind': kind, 'sky': sky, 'mood': b.get('mood') or c['mood'],
+                           'action': b.get('action') or '', 'pause': c.get('wait') or b.get('pause') or 0.0})
     if wide:
         W, H, GY, VB = 640, 360, 300, '0 0 640 360'
         AR, COLW, SW = '16/9', '560px', '560px'
