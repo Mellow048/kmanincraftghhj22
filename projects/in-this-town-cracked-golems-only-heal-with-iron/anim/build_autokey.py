@@ -1042,6 +1042,27 @@ def build_autokey(proj_dir: Path) -> None:
     _avoid_walk_phasing(_figs, 'hero', sb._prev_end_pos, blocked_xz=_blk("square-dawn"))
     _add_shot(sb, 106, '35', set_name="square-dawn", card='hope: And our golem walks whole — healed by my iron.', subject='hero', shot='medium', figs=_figs, acts={'hero': [{"kind": "bounce", "f": 2, "len": 28}, {"kind": "expr", "f": 4, "expr": 'happy'}], 'golem': [{"kind": "expr", "f": 8, "expr": 'happy'}]}, raw={"fadeBlack": [[0, 0.0], ["end-14", 0.0], ["end", 1.0]]}, sub_shots=[{'shot': 'medium', 'move': 'orbit', 'start': 0, 'end': 'mid', 'azimuth': -18, 'azimuthTo': -4, 'elevation': 7, 'fov': 50, 'fovTo': 46, 'ease': 'inOut'}, {'shot': 'closeup', 'move': 'snap_zoom', 'start': 'mid', 'end': 'end', 'azimuth': 4, 'azimuthTo': 0, 'fov': 46, 'fovTo': 35, 'ease': 'expoOut'}])
 
+    # Hook-zoom clamp (preflight HOOK_OVERZOOM, first-3s shots): the shared
+    # medium-push / wide-pull sub pair audits at 1.73x (wide->full size jump x fov
+    # widening) vs the 1.40x hook cap. Clamp expanded parts and write back so the
+    # authored spec itself is legal under any retimed shots.json windows.
+    try:
+        from mcshort.cam_director import _expand_spec, clamp_part_zoom
+    except Exception:
+        _expand_spec = clamp_part_zoom = None
+    if _expand_spec is not None:
+        for _sid in ("01", "02"):
+            _cam = (sb.shots.get(_sid) or {}).get("cam") or {}
+            _parts = [q for q in (_cam.get("shots") or []) if isinstance(q, dict)]
+            if not _parts and _cam:
+                _parts = [_cam]
+            for _part in _parts:
+                _exp = clamp_part_zoom(_expand_spec(_part, _cam.get("subject") or "hero", camera_style="in-this-town"), is_hook=True)
+                _part["size"] = _exp.get("size0", _part.get("size"))
+                _part["sizeTo"] = _exp.get("size1", _part.get("sizeTo"))
+                _part["fov"] = _exp.get("fov0", _part.get("fov"))
+                _part["fovTo"] = _exp.get("fov1", _part.get("fovTo"))
+
     sb.write(proj_dir)
 
 

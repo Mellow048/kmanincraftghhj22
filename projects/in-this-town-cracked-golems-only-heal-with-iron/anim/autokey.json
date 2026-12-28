@@ -79,9 +79,11 @@
       "azimuthTo": 6,
       "elevation": 24,
       "elevationTo": 10,
-      "fov": 52,
-      "fovTo": 47,
-      "ease": "cubicOut"
+      "fov": 52.0,
+      "fovTo": 47.0,
+      "ease": "cubicOut",
+      "size": "wide",
+      "sizeTo": "full"
      },
      {
       "shot": "low_angle",
@@ -92,9 +94,11 @@
       "azimuthTo": 4,
       "elevation": -2,
       "elevationTo": 3,
-      "fov": 46,
-      "fovTo": 40,
-      "ease": "cubicOut"
+      "fov": 46.0,
+      "fovTo": 40.0,
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "medium"
      }
     ]
    },
@@ -229,9 +233,11 @@
       "azimuth": -10,
       "azimuthTo": -2,
       "elevation": 3,
-      "fov": 42,
-      "fovTo": 36,
-      "ease": "cubicOut"
+      "fov": 42.0,
+      "fovTo": 36.0,
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "medium"
      },
      {
       "shot": "wide",
@@ -242,9 +248,11 @@
       "azimuthTo": 20,
       "elevation": 8,
       "elevationTo": 16,
-      "fov": 48,
-      "fovTo": 56,
-      "ease": "cubicOut"
+      "fov": 48.0,
+      "fovTo": 56.0,
+      "ease": "cubicOut",
+      "size": "wide",
+      "sizeTo": 0.4689
      }
     ]
    },
