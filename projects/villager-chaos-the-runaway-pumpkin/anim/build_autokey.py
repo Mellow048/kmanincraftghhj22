@@ -493,6 +493,12 @@ def build_autokey(proj_dir: Path) -> None:
     _vary_cam(shots[28], 14.0, 8.0)   # shot 29 sulk peek twin of 25/32
     assert "smirks" in (shots[31].card or ""), shots[31].card
     _vary_cam(shots[31], -12.0, -5.0)  # shot 32 dawn smirk peek twin
+    assert "prank loading" in (shots[19].card or ""), shots[19].card
+    _vary_cam(shots[19], 24.0, 6.0)   # shot 20 peek twin of 07/25
+    assert "creeping" in (shots[24].card or ""), shots[24].card
+    _vary_cam(shots[24], -20.0, -4.0)  # shot 25 busted peek twin of 07/29
+    assert "FRESH pumpkin" in (shots[32].card or ""), shots[32].card
+    _vary_cam(shots[32], 16.0, 9.0)   # shot 33 spot twin of 13
     # trim apple-pair bursts (BURST_SPAM): crunch keeps its SFX + faces, dust goes
     assert "alley tree" in (shots[22].card or ""), shots[22].card
     assert "munches" in (shots[23].card or ""), shots[23].card

@@ -55,7 +55,7 @@ def is_mc_project(slug: str) -> bool:
 
 
 # ----------------------------------------------------------------------------- script
-def read_script(slug: str):
+def read_script(slug: str, allow_silent: bool = False):
     path = os.path.join(project_dir(slug), "narration.md")
     if not os.path.exists(path):
         sys.exit(f"No script at {os.path.relpath(path, ROOT)}")
@@ -90,6 +90,8 @@ def read_script(slug: str):
         current["cues"].append({"id": cue_id, "text": text})
     clips = [c for c in clips if c["cues"]]
     if not clips:
+        if allow_silent:
+            return []  # silent film (zero narration cues): callers opt in explicitly
         sys.exit("The narration block has no lines.")
     return clips
 
@@ -480,7 +482,33 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
         sys.exit("--estimate is a draft; --require-alignment needs recordings.")
     if not estimate and np is None:
         sys.exit("Building recorded audio requires numpy: pip install numpy")
-    clips = read_script(slug)
+    clips = read_script(slug, allow_silent=True)
+    if not clips:
+        # Silent film (e.g. the simulation topic): nothing to align or retime.
+        # Write empty timing/words so sound build + the mcq gate find their inputs;
+        # anim/shots.json keeps its authored durations untouched.
+        adir = os.path.join(project_dir(slug), "audio")
+        os.makedirs(adir, exist_ok=True)
+        cues, total = [], 0.0
+        try:
+            sd = json.load(open(os.path.join(project_dir(slug), "anim", "shots.json"), encoding="utf8"))
+            sfps = max(1.0, float(sd.get("fps") or fps or 30.0))
+            rows = sd.get("shots") or []
+            if isinstance(rows, dict):
+                rows = [{"id": k, **v} for k, v in rows.items()]
+            for r in rows:
+                cues.append({"id": str(r.get("id")), "start": float(r.get("a", 0)) / sfps,
+                             "end": (float(r.get("b", 0)) + 1.0) / sfps, "text": ""})
+            if rows:
+                total = (float(rows[-1].get("b", 0)) + 1.0) / sfps
+        except Exception:
+            pass
+        with open(os.path.join(adir, "timing.json"), "w", encoding="utf8") as f:
+            json.dump({"silent": True, "duration": total, "cues": cues, "words": []}, f, indent=1)
+        with open(os.path.join(adir, "words.json"), "w", encoding="utf8") as f:
+            json.dump([], f)
+        print(f"{slug}: silent film — wrote empty timing/words, shots.json untouched ({total:.1f}s)")
+        return
     all_cues = [cue for clip in clips for cue in clip["cues"]]
     n_words = sum(len(spoken_words(c["text"])) for c in all_cues)
 

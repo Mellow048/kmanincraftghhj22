@@ -193,12 +193,16 @@ def main() -> None:
     ap.add_argument("--skip-existing", action="store_true", help="Skip clips whose output file already exists")
     args = ap.parse_args()
 
-    clips = narration.read_script(args.film)
+    clips = narration.read_script(args.film, allow_silent=True)
     only = {s.strip() for s in args.only.split(",") if s.strip()}
     if only:
         clips = [c for c in clips if c["name"] in only]
         if not clips:
             sys.exit(f"No clips matched --only={args.only}")
+
+    if not clips:
+        print(f"{args.film}: silent film (no narration cues) — skipping TTS synthesis")
+        return
 
     proj_dir = os.path.join(ROOT, "projects", args.film)
     if os.path.isdir(proj_dir):

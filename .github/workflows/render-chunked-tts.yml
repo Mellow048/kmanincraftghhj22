@@ -223,17 +223,31 @@ jobs:
       - name: Stage composition (gated)
         env:
           COMP: ${{ inputs.composition }}
-        run: python3 scripts/stage_composition.py "$COMP"
+        run: python3 scripts/stage_composition.py "$COMP" 2>&1 | tee stage.log
+
+      - name: Annotate stage failure
+        if: failure()
+        run: |
+          [ -f stage.log ] || exit 0
+          grep -E "FAIL|refused|failed|Error" stage.log | tail -n 40 | sed 's/\x1b\[[0-9;]*m//g; s/%/%25/g' | while IFS= read -r line; do echo "::error title=Stage composition (gated)::$line"; done
+          true
 
       - name: Verify contract
         env:
           SLUG: ${{ inputs.slug }}
           COMP: ${{ inputs.composition }}
         run: |
-          python3 scripts/test_direction.py
-          python3 scripts/preflight.py "$SLUG"
-          python3 scripts/reference_gate.py "$SLUG"
-          npm run typecheck && CHECK_SCOPE="$COMP" npm run check
+          python3 scripts/test_direction.py 2>&1 | tee verify.log
+          python3 scripts/preflight.py "$SLUG" 2>&1 | tee -a verify.log
+          python3 scripts/reference_gate.py "$SLUG" 2>&1 | tee -a verify.log
+          npm run typecheck && CHECK_SCOPE="$COMP" npm run check 2>&1 | tee -a verify.log
+
+      - name: Annotate verify failure
+        if: failure()
+        run: |
+          [ -f verify.log ] || exit 0
+          grep -E "FAIL|failed|Error" verify.log | tail -n 40 | sed 's/\x1b\[[0-9;]*m//g; s/%/%25/g' | while IFS= read -r line; do echo "::error title=Verify contract::$line"; done
+          true
 
       - name: Restore visual audit cache
         id: smoke_cache
@@ -252,11 +266,18 @@ jobs:
             echo "Reusing cached smoke audit for identical visual inputs."
             find "out/smoke/$SLUG" -type f -exec touch {} +
           else
-            node scripts/smoke_render.mjs "$COMP" --scale=0.5 --concurrency=3 --key-frames
+            node scripts/smoke_render.mjs "$COMP" --scale=0.5 --concurrency=3 --key-frames 2>&1 | tee -a smoke.log
           fi
           if [ "$AUDIT_ONLY" != "true" ]; then
-            python3 scripts/ci_gate.py "$COMP"
+            python3 scripts/ci_gate.py "$COMP" 2>&1 | tee -a smoke.log
           fi
+
+      - name: Annotate visual audit failure
+        if: failure()
+        run: |
+          [ -f smoke.log ] || exit 0
+          grep -E "FAIL|failed|Error|gate" smoke.log | tail -n 40 | sed 's/\x1b\[[0-9;]*m//g; s/%/%25/g' | while IFS= read -r line; do echo "::error title=Visual audit::$line"; done
+          true
 
       - name: Save visual audit cache
         if: always() && steps.smoke_cache.outputs.cache-hit != 'true' && hashFiles(format('out/smoke/{0}/audit_manifest.json', inputs.slug)) != ''
@@ -369,7 +390,14 @@ jobs:
       - name: Stage composition (gated)
         env:
           COMP: ${{ inputs.composition }}
-        run: python3 scripts/stage_composition.py "$COMP"
+        run: python3 scripts/stage_composition.py "$COMP" 2>&1 | tee stage.log
+
+      - name: Annotate stage failure
+        if: failure()
+        run: |
+          [ -f stage.log ] || exit 0
+          grep -E "FAIL|refused|failed|Error" stage.log | tail -n 40 | sed 's/\x1b\[[0-9;]*m//g; s/%/%25/g' | while IFS= read -r line; do echo "::error title=Stage composition (gated)::$line"; done
+          true
 
       - name: Render chunk ${{ matrix.index }}
         env:

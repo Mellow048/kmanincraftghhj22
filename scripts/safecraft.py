@@ -4549,7 +4549,9 @@ class ShotBuilder:
                 raw_obj = shot_obj.get("raw") or {}
                 cam_obj = shot_obj.get("cam") or {}
                 cam_preset = str(cam_obj.get("shot") or ("wide" if idx == 0 else "medium"))
-                if sid in by_id and int(by_id[sid].get("b", 0)) > int(by_id[sid].get("a", 0)):
+                # simulation: shots.json must mirror raw.dur exactly (nothing retimes a silent
+                # film downstream); preserving first-build placeholder windows misaligns staging.
+                if sid in by_id and not is_sim and int(by_id[sid].get("b", 0)) > int(by_id[sid].get("a", 0)):
                     prev_rec = dict(by_id[sid])
                     dur_f = int(prev_rec["b"]) - int(prev_rec["a"]) + 1
                     prev_rec["a"] = cursor_f

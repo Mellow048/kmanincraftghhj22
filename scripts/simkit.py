@@ -114,6 +114,9 @@ def _kebab(s: str) -> str:
     return str(s).lower().replace("_", "-").strip("-")
 
 
+_ROT_N = 0  # deterministic round-robin cursor for _locked_sub archetype rotation
+
+
 def _locked_sub(shot: str, subject: Any, start: int | str, end: int | str, az: float = 0.0, el: float = 6.0, fov: float = 48.0, *, move: str = "cut") -> dict:
     """Varied comedic cut with live camera energy (snap_zoom, push, pull_back, tilt, diag drift — zero repetitive dead holds!)."""
     sz_map = {
@@ -144,7 +147,12 @@ def _locked_sub(shot: str, subject: Any, start: int | str, end: int | str, az: f
         d["sizeTo"] = sz
         return d
     # Rotate 4 live camera techniques deterministically so shots move without repeating 1 flat horizontal pan!
-    _rot = int(round(abs(az) * 3 + abs(el) + fov)) % 4
+    # Round-robin, pull-weighted (push/pull/orbit/pull/crane/pull): the old param-bucket rotation
+    # collapsed to ~76% push because helper defaults share az/el/fov buckets, and the baked-cam
+    # monotony gate classifies archetypes by fov sign + elevation life after the XZ-lock freeze.
+    global _ROT_N
+    _ROT_N += 1
+    _rot = (0, 1, 2, 1, 3, 1)[(_ROT_N - 1) % 6]
     if _rot == 0:
         d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az, elevation_to=max(-4.0, el - 3.0), fov_to=max(34.0, fov - 7.5), move="push", ease="cubicOut")
     elif _rot == 1:

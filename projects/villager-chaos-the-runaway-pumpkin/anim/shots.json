@@ -4,271 +4,271 @@
     {
       "id": "01",
       "a": 0,
-      "b": 83,
+      "b": 107,
       "trans": "cut",
       "cam": "three_quarter",
       "cues": []
     },
     {
       "id": "02",
-      "a": 84,
-      "b": 169,
+      "a": 108,
+      "b": 209,
       "trans": "cut",
       "cam": "low_angle",
       "cues": []
     },
     {
       "id": "03",
-      "a": 170,
-      "b": 261,
-      "trans": "cut",
-      "cam": "medium",
-      "cues": []
-    },
-    {
-      "id": "04",
-      "a": 262,
-      "b": 345,
+      "a": 210,
+      "b": 311,
       "trans": "cut",
       "cam": "three_quarter",
       "cues": []
     },
     {
+      "id": "04",
+      "a": 312,
+      "b": 423,
+      "trans": "cut",
+      "cam": "two_shot",
+      "cues": []
+    },
+    {
       "id": "05",
-      "a": 346,
-      "b": 427,
+      "a": 424,
+      "b": 531,
       "trans": "cut",
       "cam": "wide",
       "cues": []
     },
     {
       "id": "06",
-      "a": 428,
-      "b": 511,
+      "a": 532,
+      "b": 633,
       "trans": "cut",
-      "cam": "low_angle",
+      "cam": "high_angle",
       "cues": []
     },
     {
       "id": "07",
-      "a": 512,
-      "b": 607,
+      "a": 634,
+      "b": 731,
       "trans": "cut",
-      "cam": "two_shot",
+      "cam": "three_quarter",
       "cues": []
     },
     {
       "id": "08",
-      "a": 608,
-      "b": 693,
+      "a": 732,
+      "b": 839,
       "trans": "cut",
       "cam": "low_angle",
       "cues": []
     },
     {
       "id": "09",
-      "a": 694,
-      "b": 777,
+      "a": 840,
+      "b": 951,
       "trans": "cut",
-      "cam": "high_angle",
+      "cam": "medium",
       "cues": []
     },
     {
       "id": "10",
-      "a": 778,
-      "b": 865,
+      "a": 952,
+      "b": 1043,
       "trans": "cut",
       "cam": "three_quarter",
       "cues": []
     },
     {
       "id": "11",
-      "a": 866,
-      "b": 947,
+      "a": 1044,
+      "b": 1135,
       "trans": "cut",
-      "cam": "three_quarter",
+      "cam": "low_angle",
       "cues": []
     },
     {
       "id": "12",
-      "a": 948,
-      "b": 1021,
+      "a": 1136,
+      "b": 1223,
       "trans": "cut",
-      "cam": "three_quarter",
+      "cam": "wide",
       "cues": []
     },
     {
       "id": "13",
-      "a": 1022,
-      "b": 1087,
+      "a": 1224,
+      "b": 1313,
       "trans": "cut",
       "cam": "low_angle",
       "cues": []
     },
     {
       "id": "14",
-      "a": 1088,
-      "b": 1151,
+      "a": 1314,
+      "b": 1411,
       "trans": "cut",
-      "cam": "three_quarter",
+      "cam": "two_shot",
       "cues": []
     },
     {
       "id": "15",
-      "a": 1152,
-      "b": 1219,
+      "a": 1412,
+      "b": 1509,
       "trans": "cut",
-      "cam": "low_angle",
+      "cam": "wide",
       "cues": []
     },
     {
       "id": "16",
-      "a": 1220,
-      "b": 1289,
+      "a": 1510,
+      "b": 1599,
       "trans": "cut",
       "cam": "high_angle",
       "cues": []
     },
     {
       "id": "17",
-      "a": 1290,
-      "b": 1353,
+      "a": 1600,
+      "b": 1725,
       "trans": "cut",
-      "cam": "high_angle",
+      "cam": "low_angle",
       "cues": []
     },
     {
       "id": "18",
-      "a": 1354,
-      "b": 1429,
+      "a": 1726,
+      "b": 1855,
       "trans": "cut",
-      "cam": "medium",
+      "cam": "wide",
       "cues": []
     },
     {
       "id": "19",
-      "a": 1430,
-      "b": 1507,
+      "a": 1856,
+      "b": 1981,
       "trans": "cut",
-      "cam": "two_shot",
+      "cam": "low_angle",
       "cues": []
     },
     {
       "id": "20",
-      "a": 1508,
-      "b": 1579,
+      "a": 1982,
+      "b": 2099,
       "trans": "cut",
       "cam": "three_quarter",
       "cues": []
     },
     {
       "id": "21",
-      "a": 1580,
-      "b": 1677,
+      "a": 2100,
+      "b": 2207,
       "trans": "cut",
-      "cam": "medium",
+      "cam": "low_angle",
       "cues": []
     },
     {
       "id": "22",
-      "a": 1678,
-      "b": 1781,
+      "a": 2208,
+      "b": 2311,
       "trans": "cut",
       "cam": "high_angle",
       "cues": []
     },
     {
       "id": "23",
-      "a": 1782,
-      "b": 1889,
+      "a": 2312,
+      "b": 2419,
       "trans": "cut",
       "cam": "low_angle",
       "cues": []
     },
     {
       "id": "24",
-      "a": 1890,
-      "b": 2009,
+      "a": 2420,
+      "b": 2539,
       "trans": "cut",
       "cam": "medium",
       "cues": []
     },
     {
       "id": "25",
-      "a": 2010,
-      "b": 2109,
+      "a": 2540,
+      "b": 2639,
       "trans": "cut",
       "cam": "three_quarter",
       "cues": []
     },
     {
       "id": "26",
-      "a": 2110,
-      "b": 2233,
+      "a": 2640,
+      "b": 2763,
       "trans": "cut",
       "cam": "wide",
       "cues": []
     },
     {
       "id": "27",
-      "a": 2234,
-      "b": 2337,
+      "a": 2764,
+      "b": 2867,
       "trans": "cut",
       "cam": "high_angle",
       "cues": []
     },
     {
       "id": "28",
-      "a": 2338,
-      "b": 2441,
+      "a": 2868,
+      "b": 2971,
       "trans": "cut",
       "cam": "medium",
       "cues": []
     },
     {
       "id": "29",
-      "a": 2442,
-      "b": 2555,
+      "a": 2972,
+      "b": 3085,
       "trans": "cut",
       "cam": "three_quarter",
       "cues": []
     },
     {
       "id": "30",
-      "a": 2556,
-      "b": 2663,
+      "a": 3086,
+      "b": 3193,
       "trans": "cut",
       "cam": "medium",
       "cues": []
     },
     {
       "id": "31",
-      "a": 2664,
-      "b": 2775,
+      "a": 3194,
+      "b": 3305,
       "trans": "cut",
       "cam": "two_shot",
       "cues": []
     },
     {
       "id": "32",
-      "a": 2776,
-      "b": 2873,
+      "a": 3306,
+      "b": 3403,
       "trans": "cut",
       "cam": "three_quarter",
       "cues": []
     },
     {
       "id": "33",
-      "a": 2874,
-      "b": 2971,
+      "a": 3404,
+      "b": 3501,
       "trans": "cut",
       "cam": "low_angle",
       "cues": []
     },
     {
       "id": "34",
-      "a": 2972,
-      "b": 3069,
+      "a": 3502,
+      "b": 3599,
       "trans": "cut",
       "cam": "high_angle",
       "cues": []
