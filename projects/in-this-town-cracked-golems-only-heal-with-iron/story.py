@@ -39,12 +39,12 @@ FILM = BeatFilm(
     hook_rule="In this town, cracked golems only heal with iron.",
     cost_act="With dark falling and a zombie shambles into the square, the hero knelt by the cracked golem, held his father's iron sword to its chest, and let the golem eat the iron — then the healed golem rose and smashed its arm down, and the zombie ran.",
     witness="The blacksmith, who has watched the square all evening, sees the golem whole again at dawn and presses a new warm iron sword into the hero's hands.",
-    payoff="The rule never said the iron had to come from a forge: a sword is iron too. The golem walks the lane whole every morning now, and the hero's own sword rides new at his side — earned, witnessed, and proportionate.",
+    payoff="The rule never said the iron had to come from a forge: a sword is iron too. The golem patrols the lane at dawn now, and the hero's own sword rides new at his side — earned, witnessed, and proportionate.",
     setup_payoff=[
         ("Last night zombies attacked; our golem stopped them and cracked", "The healed golem rises at dark and smashes the square safe again"),
         ("Blacksmith: 'Iron mends golems, kid. Nothing else works.'", "The hero realizes any iron counts — he feeds the golem his iron sword"),
         ("Father's sword sleeps in the chest; Mum: 'That sword was your father's, love'", "He gives it anyway; at dawn the blacksmith forges him a new one"),
-        ("Every morning the golem walked the lane on guard", "Now our golem walks whole every morning — healed by my iron"),
+        ("Every morning the golem walked the lane on guard", "Now he patrols our lane at dawn — healed by my iron"),
     ],
     cast={
         "hero": "itt_hero",
@@ -326,7 +326,7 @@ FILM = BeatFilm(
         ),
         # 31 — NEW NORMAL in the dawn lane (callback to the hook's square)
         Beat(
-            say="Now our golem walks the lane whole every morning.",
+            say="Now he patrols our lane at dawn, guarding us.",
             scene="lane_dawn",
             shot="pull_back",
             action=walk("golem", dst="center", src="left", to="hero"),
@@ -351,7 +351,7 @@ FILM = BeatFilm(
         ),
         # 34 — whole again, guarding
         Beat(
-            say="Cracked no more. Whole again. Guarding us every night.",
+            say="No cracks remain. He stands tall and whole.",
             scene="square_dawn",
             action=stare("hero", "golem"),
             actors=["hero", "golem"],

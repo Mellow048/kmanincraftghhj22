@@ -50,13 +50,52 @@
         "mood": "playful",
         "track": "assets/music/up_happy.m4a",
         "gain": 0
+      },
+      {
+        "from": "17",
+        "mood": "tense",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -1
+      },
+      {
+        "from": "20",
+        "mood": "playful",
+        "track": "assets/music/up_happy.m4a",
+        "gain": 0
+      },
+      {
+        "from": "26",
+        "mood": "tense",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -1
+      },
+      {
+        "from": "27",
+        "mood": "playful",
+        "track": "assets/music/up_happy.m4a",
+        "gain": 0
+      },
+      {
+        "from": "28",
+        "mood": "tense",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -1
+      },
+      {
+        "from": "30",
+        "mood": "playful",
+        "track": "assets/music/up_happy.m4a",
+        "gain": 0
       }
     ]
   },
   "beds": [
     {
       "from": "01",
-      "to": "21",
+      "to": "34",
       "bed": "village",
       "gain": -28
     }
@@ -255,67 +294,235 @@
       "sfx": "cartoon_boing"
     },
     {
-      "at": 54.2,
+      "at": 53.53,
       "sfx": "mouth_pop"
     },
     {
-      "at": 54.67,
-      "sfx": "om_nom"
-    },
-    {
-      "at": 55.27,
-      "sfx": "wink_sparkle"
-    },
-    {
-      "at": 57.27,
+      "at": 54.8,
       "sfx": "whoosh"
     },
     {
-      "at": 57.73,
-      "sfx": "mouth_pop"
-    },
-    {
-      "at": 58.13,
-      "sfx": "fanfare_win"
-    },
-    {
-      "at": 60.13,
-      "sfx": "cartoon_boing"
-    },
-    {
-      "at": 60.87,
-      "sfx": "squeak"
-    },
-    {
-      "at": 62.3,
-      "sfx": "ding_meme"
-    },
-    {
-      "at": 62.77,
-      "sfx": "heheheha_laugh"
-    },
-    {
-      "at": 64.13,
-      "sfx": "mouth_pop"
-    },
-    {
-      "at": 65.07,
-      "sfx": "whoosh"
-    },
-    {
-      "at": 66.1,
+      "at": 56.13,
       "sfx": "anime_wow"
     },
     {
-      "at": 67.93,
+      "at": 57.6,
+      "sfx": "record_scratch"
+    },
+    {
+      "at": 58.07,
+      "sfx": "scream_sheep"
+    },
+    {
+      "at": 59.7,
+      "sfx": "whoosh"
+    },
+    {
+      "at": 62.07,
+      "sfx": "squeak"
+    },
+    {
+      "at": 62.67,
+      "sfx": "metal_pipe"
+    },
+    {
+      "at": 63.0,
+      "sfx": "whoosh"
+    },
+    {
+      "at": 64.67,
+      "sfx": "cartoon_boing"
+    },
+    {
+      "at": 66.27,
+      "sfx": "squeak"
+    },
+    {
+      "at": 68.03,
+      "sfx": "ding_meme"
+    },
+    {
+      "at": 68.5,
+      "sfx": "heheheha_laugh"
+    },
+    {
+      "at": 70.6,
+      "sfx": "wink_sparkle"
+    },
+    {
+      "at": 71.07,
+      "sfx": "vine_boom"
+    },
+    {
+      "at": 73.07,
+      "sfx": "whoosh"
+    },
+    {
+      "at": 73.8,
+      "sfx": "whoosh"
+    },
+    {
+      "at": 74.73,
+      "sfx": "metal_pipe"
+    },
+    {
+      "at": 75.27,
+      "sfx": "cartoon_boing"
+    },
+    {
+      "at": 77.27,
+      "sfx": "squeak"
+    },
+    {
+      "at": 77.87,
+      "sfx": "metal_pipe"
+    },
+    {
+      "at": 78.2,
+      "sfx": "whoosh"
+    },
+    {
+      "at": 79.47,
+      "sfx": "cartoon_boing"
+    },
+    {
+      "at": 80.93,
       "sfx": "mouth_pop"
     },
     {
-      "at": 68.4,
+      "at": 81.4,
       "sfx": "om_nom"
     },
     {
-      "at": 69.0,
+      "at": 82.0,
+      "sfx": "wink_sparkle"
+    },
+    {
+      "at": 84.0,
+      "sfx": "cartoon_boing"
+    },
+    {
+      "at": 84.87,
+      "sfx": "squeak"
+    },
+    {
+      "at": 86.33,
+      "sfx": "ding_meme"
+    },
+    {
+      "at": 86.8,
+      "sfx": "heheheha_laugh"
+    },
+    {
+      "at": 88.07,
+      "sfx": "record_scratch"
+    },
+    {
+      "at": 88.53,
+      "sfx": "scream_sheep"
+    },
+    {
+      "at": 90.07,
+      "sfx": "whoosh"
+    },
+    {
+      "at": 92.33,
+      "sfx": "mouth_pop"
+    },
+    {
+      "at": 93.33,
+      "sfx": "whoosh"
+    },
+    {
+      "at": 94.43,
+      "sfx": "anime_wow"
+    },
+    {
+      "at": 96.2,
+      "sfx": "wink_sparkle"
+    },
+    {
+      "at": 96.67,
+      "sfx": "vine_boom"
+    },
+    {
+      "at": 98.67,
+      "sfx": "wink_sparkle"
+    },
+    {
+      "at": 99.27,
+      "sfx": "squeak"
+    },
+    {
+      "at": 100.97,
+      "sfx": "ding_meme"
+    },
+    {
+      "at": 101.43,
+      "sfx": "heheheha_laugh"
+    },
+    {
+      "at": 103.73,
+      "sfx": "mouth_pop"
+    },
+    {
+      "at": 104.2,
+      "sfx": "om_nom"
+    },
+    {
+      "at": 104.8,
+      "sfx": "wink_sparkle"
+    },
+    {
+      "at": 106.8,
+      "sfx": "mouth_pop"
+    },
+    {
+      "at": 107.27,
+      "sfx": "mouth_pop"
+    },
+    {
+      "at": 107.67,
+      "sfx": "fanfare_win"
+    },
+    {
+      "at": 109.67,
+      "sfx": "squeak"
+    },
+    {
+      "at": 110.4,
+      "sfx": "squeak"
+    },
+    {
+      "at": 111.83,
+      "sfx": "ding_meme"
+    },
+    {
+      "at": 112.3,
+      "sfx": "heheheha_laugh"
+    },
+    {
+      "at": 113.67,
+      "sfx": "mouth_pop"
+    },
+    {
+      "at": 114.6,
+      "sfx": "whoosh"
+    },
+    {
+      "at": 115.63,
+      "sfx": "anime_wow"
+    },
+    {
+      "at": 117.47,
+      "sfx": "mouth_pop"
+    },
+    {
+      "at": 117.93,
+      "sfx": "om_nom"
+    },
+    {
+      "at": 118.53,
       "sfx": "wink_sparkle"
     }
   ]

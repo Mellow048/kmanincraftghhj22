@@ -9,8 +9,11 @@ NOT the orchard template plot. Chain:
              -> #004 rigs the chest (10).
   Act 3 NIGHT: TNT chest BOOM (11) -> group tears (12) -> last pumpkin yoinked (13-14)
              -> golem chase (15) -> karma anvil on #004 (16).
-  Act 4 SUNRISE: #001 recovers + SHARES the pumpkin (17-18) -> #003 smirks (19)
-             -> fresh roof pumpkin spotted + bitten (20-21, loop!).
+  Act 3.5 DEEP NIGHT: second heist (17-29) — #005 drops the pumpkin in the
+             patch (19), emerald/bread chest gags, apple snack, golem chases
+             #004 off the patch; dawn recovery now motivated.
+  Act 4 SUNRISE: #001 recovers + SHARES the pumpkin (30-31) -> #003 smirks (32)
+             -> fresh roof pumpkin spotted + bitten (33-34, loop!).
 """
 from __future__ import annotations
 
@@ -84,20 +87,50 @@ def _sanitize_cams(proj_dir: Path) -> None:
     def _freeze(cam: list, ranges: list) -> None:
         """Lock XZ to the sub-end key (no horizontal pan) but keep the compiler's
         vertical / look / fov life inside the sub (BAKED_CAM_FROZEN wants motion;
-        SIM_SLOW_PAN_SPAM only bans horizontal drift)."""
-        if not cam:
+        SIM_SLOW_PAN_SPAM only bans horizontal drift).
+
+        Bake boundary keys land exactly on the next sub's start frame without a
+        cut flag (the arriving end key of the previous sub), so assign spans by
+        that rule instead of a naive [lo, hi) window.
+        """
+        if not cam or not ranges:
             return
-        last_f = max(float(k.get("f", 0)) for k in cam if isinstance(k, dict))
-        for lo, hi, mv in ranges:
+
+        def _key_sub(f: float, is_cut: bool):
+            idx = 0
+            for i, (lo, _hi, _mv) in enumerate(ranges):
+                if f >= lo:
+                    idx = i
+            if idx > 0 and not is_cut and abs(f - ranges[idx][0]) < 0.5:
+                idx -= 1  # arriving end key of the previous sub
+            return idx
+
+        spans: list[list] = []
+        cur: list = []
+        cur_idx = None
+        for k in cam:
+            if not isinstance(k, dict):
+                continue
+            idx = _key_sub(float(k.get("f", 0)), bool(k.get("cut")))
+            if cur and idx != cur_idx:
+                spans.append(cur)
+                cur = [k]
+            else:
+                cur.append(k)
+            cur_idx = idx
+        if cur:
+            spans.append(cur)
+        for span in spans:
+            if len(span) < 2:
+                continue
+            mv = ranges[_key_sub(float(span[0].get("f", 0)), bool(span[0].get("cut")))][2]
             if mv in ("snap_zoom", "whip"):
                 continue
-            hi_f = float(hi) if hi is not None else last_f + 1.0
-            keys = [k for k in cam if isinstance(k, dict) and lo <= float(k.get("f", 0)) < hi_f]
-            if not keys:
+            end_key = span[-1]
+            if not isinstance(end_key.get("pos"), list):
                 continue
-            end_key = keys[-1]
             ex, ez = float(end_key["pos"][0]), float(end_key["pos"][2])
-            for k in keys:
+            for k in span:
                 if isinstance(k.get("pos"), list) and len(k["pos"]) >= 3:
                     k["pos"] = [ex, float(k["pos"][1]), ez]
 
@@ -133,8 +166,9 @@ def _sanitize_cams(proj_dir: Path) -> None:
                     cell = (int(_math.floor(pos[0])), int(_math.floor(pos[1])), int(_math.floor(pos[2])))
                     if cell not in grid:
                         break
-                    pos[1] += 0.45
-                    pos[2] += 0.75
+                    pos[1] += 0.45  # lift only: preserves the XZ lock
+                    if _try >= 6:
+                        pos[2] += 0.75
                 if pos != orig:
                     key["pos"] = [round(x, 3) for x in pos]
                     changed = True
@@ -273,6 +307,104 @@ def build_autokey(proj_dir: Path) -> None:
             toast=sim_toast("BONK!", "Karma hit #004", kind="challenge", f=28, to=84),
             sidebar=_sb("NIGHT", 1, 99, 90),
         ),
+        # --- ACT 3.5 (DEEP NIGHT): second heist, patch drop, karma round two ---
+        look_up_spot(
+            "v002", [1.0, 0.0, 4.2], [1.2, 1.2, 1.5],
+            set_name="square-night", dur=126, prop_item="pumpkin", opening_shot="low_angle",
+            face_before="blank_stare_o", face_spot="jaw_scream",
+            extras={"v005": {"at": [1.2, 0.0, 1.5], "look": "v002"}},
+            extra_acts={"v005": [{"kind": "crouch", "f": 0, "len": 120}]},
+            card="#002 spots #005 skulking with the pumpkin in the lane!",
+            sidebar=_sb("NIGHT", 1, 103, 126), mood="tense",
+        ),
+        chase_sprint(
+            "v005", [-3.2, 0.0, 3.2], [4.6, 0.0, 3.4],
+            "v002", [-5.8, 0.0, 3.6], [1.8, 0.0, 3.6],
+            item_held="pumpkin", set_name="market-alley-night", dur=130,
+            card="#002 chases #005 through the alley — round two!",
+            toast=sim_toast("RUN!", "#002 is furious", kind="goal", f=10, to=124),
+            sidebar=_sb("NIGHT", 1, 107, 130), mood="tense",
+        ),
+        stomp_tree_drop(
+            "v005", [-1.8, 0.0, 2.8], [-3.5, 1.2, 1.5],
+            item="pumpkin", drop_from=[-2.4, 1.8, 2.4], drop_land=PATCH_PT,
+            set_name="square-night", dur=126,
+            card="#005 trips at the patch tree — the mega pumpkin rolls in!",
+            toast=sim_toast("Dropped!", "#005 fumbles the mega pumpkin", kind="goal", f=46, to=118),
+            sidebar=_sb("NIGHT", 1, 111, 126), mood="tense",
+        ),
+        woods_peek_idea(
+            "v004", WOODS_PEEK_SPOT, PATCH_PT,
+            set_name="square-night", dur=118,
+            card="#004 sees it roll into the patch — prank loading...",
+            sidebar=_sb("NIGHT", 1, 115, 118),
+        ),
+        chest_surprise(
+            "v002", [2.4, 0.0, 1.2], CHEST_POS,
+            loot="emerald", boom=False, set_name="square-night", dur=108,
+            face_open="derp_bandaid", face_after="manic_kid",
+            card="#002 cracks the chest — an EMERALD! (not a pumpkin)",
+            toast=sim_toast("Emerald!", "Consolation prize", kind="advancement", f=28, to=100),
+            sidebar=_sb("NIGHT", 1, 119, 108),
+        ),
+        anvil_bonk_drop(
+            "v001", [1.2, 0.0, 3.8],
+            set_name="square-night", dur=104,
+            card="#001 rushes in to help — BONK, all over again!",
+            toast=sim_toast("BONK!", "#001 down again", kind="goal", f=36, to=96),
+            sidebar=_sb("NIGHT", 1, 123, 104),
+        ),
+        stomp_tree_drop(
+            "v003", [-1.8, 0.0, 2.8], [-2.4, 1.2, 2.2],
+            item="apple", drop_from=[-2.0, 1.8, 2.4], drop_land=[1.2, 0.9, 2.8],
+            set_name="market-alley-night", dur=108,
+            card="#003 shakes the alley tree — an apple drops!",
+            sidebar=_sb("NIGHT", 1, 127, 108),
+        ),
+        pickup_and_eat(
+            "v003", [1.2, 0.0, 4.0], [1.2, 0.9, 2.8],
+            item="apple", set_name="market-alley-night", dur=120,
+            face_grab="derp_bandaid", face_happy="manic_kid",
+            card="#003 grabs the apple and munches it!",
+            toast=sim_toast("OM NOM!", "Patch-snack apple", kind="goal", f=48, to=112),
+            sidebar=_sb("NIGHT", 1, 131, 120),
+        ),
+        woods_peek_idea(
+            "v001", WOODS_PEEK_SPOT, [-0.6, 1.2, 2.2],
+            eater="v004", eater_pos=[-0.6, 0.0, 2.2], eater_item="pumpkin",
+            set_name="square-night", dur=100, face_watch="wrinkle_shock", face_idea="jaw_scream",
+            card="#001 spots #004 creeping on the patch pumpkin!",
+            toast=sim_toast("Busted?!", "#004 is up to something", kind="challenge", f=36, to=92),
+            sidebar=_sb("NIGHT", 1, 135, 100),
+        ),
+        chase_sprint(
+            "v004", [-3.2, 0.0, 3.2], [4.6, 0.0, 3.4],
+            "golem", [-5.8, 0.0, 3.6], [1.8, 0.0, 3.6],
+            item_held=None, set_name="market-alley-night", dur=124,
+            card="The golem charges #004 away from the patch!",
+            toast=sim_toast("RUN!", "Golem patrol strikes", kind="goal", f=10, to=118),
+            sidebar=_sb("NIGHT", 1, 139, 124), mood="tense",
+        ),
+        look_up_spot(
+            "v003", [1.0, 0.0, 4.2], [-0.6, 1.2, 1.5],
+            set_name="square-night", dur=104, prop_item="pumpkin", opening_shot="high_angle",
+            face_before="blank_stare_o", face_spot="manic_kid",
+            card="#003 spots the mega pumpkin napping in the patch!",
+            sidebar=_sb("NIGHT", 1, 143, 104),
+        ),
+        chest_surprise(
+            "v005", [2.4, 0.0, 1.2], CHEST_POS,
+            loot="bread", boom=False, set_name="square-night", dur=104,
+            face_open="derp_bandaid", face_after="wrinkle_tear",
+            card="#005 checks the chest for a snack — just bread.",
+            sidebar=_sb("NIGHT", 1, 147, 104), mood="sad",
+        ),
+        woods_peek_idea(
+            "v004", WOODS_PEEK_SPOT, PATCH_PT,
+            set_name="square-night", dur=114, face_watch="wrinkle_tear", face_idea="derp_bandaid",
+            card="Bonked, chased, sulking — #004 watches the patch pumpkin...",
+            sidebar=_sb("NIGHT", 1, 151, 114), mood="sad",
+        ),
         # --- ACT 4 (SUNRISE): recover, share, loop bite ---
         s17,
         payoff_share(
@@ -317,8 +449,22 @@ def build_autokey(proj_dir: Path) -> None:
         _s11.sub_shots[0]["elevation"] = -4.0
         if "elevationTo" in _s11.sub_shots[0]:
             _s11.sub_shots[0]["elevationTo"] = -4.0
+    # deep-night chest shots: relabel opening presets for shot variety
+    _sN5 = shots[20]
+    assert "EMERALD" in (_sN5.card or ""), _sN5.card
+    _sN5.shot = "low_angle"
+    if _sN5.sub_shots:
+        _sN5.sub_shots[0]["shot"] = "low_angle"
+        _sN5.sub_shots[0]["elevation"] = -4.0
+        if "elevationTo" in _sN5.sub_shots[0]:
+            _sN5.sub_shots[0]["elevationTo"] = -4.0
+    _sN12 = shots[27]
+    assert "just bread" in (_sN12.card or ""), _sN12.card
+    _sN12.shot = "medium"
+    if _sN12.sub_shots:
+        _sN12.sub_shots[0]["shot"] = "medium"
     # shot 21 bite closer: high_angle finish (pickup helper opens medium)
-    _s21 = shots[20]
+    _s21 = shots[33]
     assert "here we go again" in (_s21.card or ""), _s21.card
     _s21.shot = "high_angle"
     if _s21.sub_shots:
@@ -326,6 +472,44 @@ def build_autokey(proj_dir: Path) -> None:
         _s21.sub_shots[0]["elevation"] = 18.0
         if "elevationTo" in _s21.sub_shots[0]:
             _s21.sub_shots[0]["elevationTo"] = 18.0
+    # vary repeated camera setups (BAKED_CAM_REPETITIVE): peek/chest twins get new angles
+    def _vary_cam(_shot, _daz, _dele, _idx=0):
+        _subs = _shot.sub_shots or []
+        if not _subs:
+            return
+        _s0 = _subs[min(_idx, len(_subs) - 1)]
+        for _k in ("azimuth", "azimuthTo"):
+            if isinstance(_s0.get(_k), (int, float)):
+                _s0[_k] = _s0[_k] + _daz
+        for _k in ("elevation", "elevationTo"):
+            if isinstance(_s0.get(_k), (int, float)):
+                _s0[_k] = max(-6.0, min(30.0, _s0[_k] + _dele))
+
+    assert "rigging something" in (shots[9].card or ""), shots[9].card
+    _vary_cam(shots[9], 26.0, 7.0)    # shot 10 peek twin of 07
+    assert "just bread" in (shots[27].card or ""), shots[27].card
+    _vary_cam(shots[27], 24.0, 5.0)   # shot 28 chest twin of 01
+    assert "sulking" in (shots[28].card or ""), shots[28].card
+    _vary_cam(shots[28], 14.0, 8.0)   # shot 29 sulk peek twin of 25/32
+    assert "smirks" in (shots[31].card or ""), shots[31].card
+    _vary_cam(shots[31], -12.0, -5.0)  # shot 32 dawn smirk peek twin
+    # trim apple-pair bursts (BURST_SPAM): crunch keeps its SFX + faces, dust goes
+    assert "alley tree" in (shots[22].card or ""), shots[22].card
+    assert "munches" in (shots[23].card or ""), shots[23].card
+    shots[22].raw.pop("bursts", None)
+    shots[23].raw.pop("bursts", None)
+    # rear-camera fixes: stomp subs swing to the actor's front side
+    assert "patch tree" in (shots[18].card or ""), shots[18].card
+    _vary_cam(shots[18], 160.0, 4.0)   # shot 19 stomp #005 at patch tree
+    assert "alley tree" in (shots[22].card or ""), shots[22].card
+    _vary_cam(shots[22], 160.0, 4.0)   # shot 23 stomp #003 at alley tree
+    _vary_cam(shots[18], 130.0, 6.0, 1)  # shot 19 land-point sub: front-side angle
+    _vary_cam(shots[22], 150.0, 6.0, 1)  # shot 23 land-point sub: front-side angle
+    # burst budget back to the proven cap: single burst on the two dawn beats
+    assert len(shots[29].raw.get("bursts") or []) >= 2, shots[29].card
+    assert len(shots[33].raw.get("bursts") or []) >= 2, shots[33].card
+    shots[29].raw["bursts"] = shots[29].raw["bursts"][:1]
+    shots[33].raw["bursts"] = shots[33].raw["bursts"][:1]
     shots[-1].raw["fadeBlack"] = [[0, 0.0], [shots[-1].dur - 22, 0.0], [shots[-1].dur - 1, 1.0]]
     build_simulation(proj_dir, shots, title="THE RUNAWAY PUMPKIN")
     _sanitize_cams(proj_dir)

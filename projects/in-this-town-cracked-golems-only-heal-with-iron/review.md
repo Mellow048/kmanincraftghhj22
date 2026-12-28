@@ -7,7 +7,7 @@
 - Hook rule (0-3s, readable on mute): In this town, cracked golems only heal with iron.
 - Costly Causal Act (visible on screen): With dark falling and a zombie shambles into the square, the hero knelt by the cracked golem, held his father's iron sword to its chest, and let the golem eat the iron — then the healed golem rose and smashed its arm down, and the zombie ran.
 - Witness / proof: The blacksmith, who has watched the square all evening, sees the golem whole again at dawn and presses a new warm iron sword into the hero's hands.
-- Earned payoff: The rule never said the iron had to come from a forge: a sword is iron too. The golem walks the lane whole every morning now, and the hero's own sword rides new at his side — earned, witnessed, and proportionate.
+- Earned payoff: The rule never said the iron had to come from a forge: a sword is iron too. The golem patrols the lane at dawn now, and the hero's own sword rides new at his side — earned, witnessed, and proportionate.
 - Setup -> Payoff:
 - Last night zombies attacked; our golem stopped them and cracked -> The healed golem rises at dark and smashes the square safe again
 - Blacksmith: 'Iron mends golems, kid. Nothing else works.' -> The hero realizes any iron counts — he feeds the golem his iron sword
@@ -57,10 +57,10 @@
 - [28] reach — "You fed a golem your sword," he said. "Take this one."
 - [29] bounce — A new iron sword, warm from the forge.
 - [30] bounce — Then our golem came down the lane, whole at last.
-- [31] bounce — Now our golem walks the lane whole every morning.
+- [31] bounce — Now he patrols our lane at dawn, guarding us.
 - [32] bounce — Villagers smile at us in the morning sun.
 - [33] wave — The blacksmith waves when we pass his forge.
-- [34] headDrop — Cracked no more. Whole again. Guarding us every night.
+- [34] headDrop — No cracks remain. He stands tall and whole.
 - [35] bounce — And our golem walks whole — healed by my iron.
 
 ## Self-Review (paper tests, 2026-12-28 — visual confirmation pending CI sheets)

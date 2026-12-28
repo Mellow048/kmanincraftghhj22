@@ -62,13 +62,13 @@
 # clip 30-hope
 [30] Then our golem came down the lane, whole at last.
 # clip 31-hope
-[31] Now our golem walks the lane whole every morning.
+[31] Now he patrols our lane at dawn, guarding us.
 # clip 32-hope
 [32] Villagers smile at us in the morning sun.
 # clip 33-hope
 [33] The blacksmith waves when we pass his forge.
 # clip 34-hope
-[34] Cracked no more. Whole again. Guarding us every night.
+[34] No cracks remain. He stands tall and whole.
 # clip 35-hope
 [35] And our golem walks whole — healed by my iron.
 ```

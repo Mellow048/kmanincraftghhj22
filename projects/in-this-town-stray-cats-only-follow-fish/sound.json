@@ -39,12 +39,40 @@
   ],
   "sfx": [
     {
+      "cue": "02",
+      "sfx": "step_stone"
+    },
+    {
+      "cue": "06",
+      "sfx": "place"
+    },
+    {
+      "cue": "08",
+      "sfx": "blip"
+    },
+    {
+      "cue": "10",
+      "sfx": "sting"
+    },
+    {
       "cue": "12",
       "sfx": "pop"
     },
     {
+      "cue": "13",
+      "sfx": "swish"
+    },
+    {
       "cue": "14",
       "sfx": "pop"
+    },
+    {
+      "cue": "16",
+      "sfx": "step_stone"
+    },
+    {
+      "cue": "17",
+      "sfx": "heartbeat"
     },
     {
       "cue": "23",
@@ -55,12 +83,32 @@
       "sfx": "pop"
     },
     {
+      "cue": "26",
+      "sfx": "zip"
+    },
+    {
+      "cue": "27",
+      "sfx": "blip"
+    },
+    {
+      "cue": "29",
+      "sfx": "swish"
+    },
+    {
+      "cue": "31",
+      "sfx": "chime"
+    },
+    {
       "cue": "32",
       "sfx": "pop"
     },
     {
       "cue": "33",
       "sfx": "drop"
+    },
+    {
+      "cue": "34",
+      "sfx": "sparkle"
     }
   ]
 }

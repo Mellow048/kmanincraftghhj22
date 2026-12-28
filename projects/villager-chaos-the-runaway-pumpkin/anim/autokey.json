@@ -531,9 +531,9 @@
      {
       "f": 0,
       "pos": [
-       0.339,
-       1.24,
-       2.932
+       2.09,
+       4.39,
+       -1.239
       ],
       "look": [
        -1.265,
@@ -546,9 +546,9 @@
      {
       "f": 34,
       "pos": [
-       2.563,
+       2.09,
        4.416,
-       -1.731
+       -1.239
       ],
       "look": [
        -0.464,
@@ -848,7 +848,7 @@
       "pos": [
        -2.977,
        2.396,
-       2.048
+       0.548
       ],
       "look": [
        -5.0,
@@ -863,7 +863,7 @@
       "pos": [
        -2.977,
        2.153,
-       2.048
+       0.548
       ],
       "look": [
        -5.0,
@@ -2381,9 +2381,9 @@
      {
       "f": 0,
       "pos": [
-       -1.226,
+       5.275,
        0.776,
-       0.28
+       4.461
       ],
       "look": [
        1.2,
@@ -2396,9 +2396,9 @@
      {
       "f": 34,
       "pos": [
-       5.307,
+       5.275,
        4.332,
-       4.484
+       4.461
       ],
       "look": [
        0.544,
@@ -2787,12 +2787,12 @@
       "shot": "three_quarter",
       "subject": "v004",
       "start": 0,
-      "azimuth": -22,
-      "elevation": 8,
+      "azimuth": 4.0,
+      "elevation": 15.0,
       "fov": 48,
       "end": 46,
-      "azimuthTo": -8.0,
-      "elevationTo": 4.0,
+      "azimuthTo": 18.0,
+      "elevationTo": 11.0,
       "fovTo": 43.0,
       "move": "orbit",
       "ease": "inOut",
@@ -2984,9 +2984,9 @@
      {
       "f": 0,
       "pos": [
-       -4.513,
-       1.496,
-       -0.025
+       -4.64,
+       1.916,
+       0.015
       ],
       "look": [
        -5.0,
@@ -2999,9 +2999,9 @@
      {
       "f": 45,
       "pos": [
-       -4.513,
-       1.253,
-       -0.025
+       -4.64,
+       1.678,
+       0.015
       ],
       "look": [
        -5.0,
@@ -3707,9 +3707,9 @@
        14.58
       ],
       "look": [
-       1.056,
+       0.156,
        4.29,
-       6.411
+       6.208
       ],
       "fov": 54.0,
       "ease": "linear"
@@ -3722,9 +3722,9 @@
        14.58
       ],
       "look": [
-       1.056,
+       0.156,
        4.29,
-       6.411
+       6.208
       ],
       "fov": 46.5,
       "ease": "cubicOut"
@@ -3997,9 +3997,9 @@
      {
       "f": 0,
       "pos": [
-       3.185,
+       3.342,
        1.24,
-       4.253
+       -0.784
       ],
       "look": [
        -0.055,
@@ -4012,9 +4012,9 @@
      {
       "f": 30,
       "pos": [
-       1.366,
-       4.239,
-       -0.251
+       3.342,
+       3.789,
+       -0.784
       ],
       "look": [
        1.994,
@@ -5024,6 +5024,3654 @@
    "fit": false
   },
   "17": {
+   "set": "square-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "v002",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "low_angle",
+      "subject": "v002",
+      "start": 0,
+      "azimuth": -18,
+      "elevation": 4,
+      "fov": 50,
+      "end": 42,
+      "azimuthTo": -18,
+      "elevationTo": 1.0,
+      "fovTo": 42.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        1.2,
+        0.95,
+        1.5
+       ],
+       "h": 1.1
+      },
+      "start": 42,
+      "azimuth": 8,
+      "elevation": -10,
+      "fov": 44,
+      "end": 84,
+      "azimuthTo": -6.0,
+      "elevationTo": -4.0,
+      "fovTo": 39.0,
+      "move": "orbit",
+      "ease": "inOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": "v002",
+      "start": 84,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 48.0,
+      "end": "end",
+      "azimuthTo": 0,
+      "elevationTo": 2,
+      "fovTo": 38.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v002": {
+     "walk": {
+      "via": [
+       [
+        -0.1,
+        0.0,
+        4.75
+       ],
+       [
+        1.0,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08,
+      "autoIdle": true,
+      "stopF": 16
+     },
+     "facing": -175.8,
+     "look": [
+      1.2,
+      1.2,
+      1.5
+     ],
+     "at": [
+      -0.1,
+      0.0,
+      4.75
+     ]
+    },
+    "v005": {
+     "at": [
+      1.2,
+      0.0,
+      1.5
+     ],
+     "look": "v002"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v002": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#002",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 10,
+      "len": 114
+     }
+    ],
+    "v005": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#005",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": 122
+     }
+    ]
+   },
+   "raw": {
+    "dur": 126,
+    "memeFaces": [
+     {
+      "who": "v002",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 84
+     },
+     {
+      "who": "v002",
+      "face": "jaw_scream",
+      "f": 84,
+      "len": 42
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "103"
+      ],
+      [
+       "IQ",
+       "-14"
+      ]
+     ],
+     "f": 0,
+     "to": 126
+    },
+    "items": [
+     {
+      "item": "pumpkin",
+      "from": [
+       1.2,
+       1.2,
+       1.5
+      ],
+      "land": [
+       1.2,
+       1.2,
+       1.5
+      ],
+      "f": 126,
+      "toss": 1,
+      "dur": 1,
+      "arc": 0.0,
+      "holdBefore": true
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "exit:v005@0-end"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       1.559,
+       1.24,
+       4.052
+      ],
+      "look": [
+       -0.1,
+       1.008,
+       4.75
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 42,
+      "pos": [
+       1.559,
+       1.112,
+       4.052
+      ],
+      "look": [
+       1.093,
+       4.622,
+       0.778
+      ],
+      "fov": 44.0,
+      "ease": "linear"
+     },
+     {
+      "f": 63,
+      "pos": [
+       3.598,
+       1.383,
+       1.871
+      ],
+      "look": [
+       1.258,
+       4.622,
+       0.695
+      ],
+      "fov": 39.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 62,
+      "pos": [
+       3.598,
+       1.13,
+       1.871
+      ],
+      "look": [
+       1.131,
+       4.29,
+       2.189
+      ],
+      "fov": 48.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 63,
+      "pos": [
+       3.598,
+       1.13,
+       1.871
+      ],
+      "look": [
+       1.131,
+       4.29,
+       2.189
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v002",
+      "f": [
+       0,
+       42
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v002"
+   ],
+   "fit": false
+  },
+  "18": {
+   "set": "market-alley-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:v005,v002",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "two:v005,v002",
+      "start": 0,
+      "azimuth": -12,
+      "elevation": 8,
+      "fov": 54,
+      "end": 65,
+      "azimuthTo": 2.0,
+      "elevationTo": 4.0,
+      "fovTo": 49.0,
+      "move": "orbit",
+      "ease": "inOut",
+      "size": "wide",
+      "sizeTo": "wide"
+     },
+     {
+      "shot": "whip_pan",
+      "subject": "v005",
+      "start": 65,
+      "azimuth": 32,
+      "elevation": 6,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": 22.0,
+      "elevationTo": 6,
+      "fovTo": 40.0,
+      "move": "whip",
+      "ease": "expoOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v005": {
+     "walk": {
+      "via": [
+       [
+        -3.2,
+        0.0,
+        3.2
+       ],
+       [
+        4.6,
+        0.0,
+        3.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.16,
+      "autoIdle": true,
+      "stopF": 49
+     },
+     "gait": "run",
+     "at": [
+      -3.2,
+      0.0,
+      3.2
+     ]
+    },
+    "v002": {
+     "walk": {
+      "via": [
+       [
+        -5.8,
+        0.0,
+        3.6
+       ],
+       [
+        1.8,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 4,
+      "speed": 0.15,
+      "autoIdle": true,
+      "stopF": 55
+     },
+     "gait": "run",
+     "look": "v005",
+     "at": [
+      -5.8,
+      0.0,
+      3.6
+     ],
+     "facing": -90.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-v005-pumpkin",
+     "item": "pumpkin",
+     "heldBy": "v005"
+    }
+   ],
+   "acts": {
+    "v005": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#005",
+      "len": 999
+     },
+     {
+      "kind": "panicJump",
+      "f": 4,
+      "len": 20
+     },
+     {
+      "kind": "armsUp",
+      "f": 26,
+      "len": 100
+     }
+    ],
+    "v002": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#002",
+      "len": 999
+     },
+     {
+      "kind": "stomp",
+      "f": 18,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "dur": 130,
+    "memeFaces": [
+     {
+      "who": "v005",
+      "face": "jaw_scream",
+      "f": 0,
+      "len": 130
+     },
+     {
+      "who": "v002",
+      "face": "wrinkle_shock",
+      "f": 0,
+      "len": 130
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "RUN!",
+      "subtitle": "#002 is furious",
+      "kind": "goal",
+      "f": 10,
+      "to": 124,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "107"
+      ],
+      [
+       "IQ",
+       "-15"
+      ]
+     ],
+     "f": 0,
+     "to": 130
+    },
+    "held": {
+     "v005": [
+      {
+       "f": 0,
+       "item": "pumpkin"
+      }
+     ]
+    },
+    "tags": [
+     "tight_gag"
+    ],
+    "whip": [
+     {
+      "f": 65,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       8.397,
+       2.251,
+       10.102
+      ],
+      "look": [
+       -4.5,
+       1.008,
+       3.4
+      ],
+      "fov": 54.0,
+      "ease": "linear"
+     },
+     {
+      "f": 64,
+      "pos": [
+       8.397,
+       1.643,
+       10.102
+      ],
+      "look": [
+       2.173,
+       1.008,
+       3.487
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 65,
+      "pos": [
+       6.644,
+       1.384,
+       1.555
+      ],
+      "look": [
+       3.56,
+       1.008,
+       3.373
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 74,
+      "pos": [
+       7.849,
+       1.384,
+       2.142
+      ],
+      "look": [
+       4.496,
+       1.008,
+       3.397
+      ],
+      "fov": 40.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 75,
+      "pos": [
+       7.849,
+       1.384,
+       2.142
+      ],
+      "look": [
+       4.496,
+       1.008,
+       3.397
+      ],
+      "fov": 37.0,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v005",
+      "f": [
+       0,
+       65
+      ]
+     },
+     {
+      "id": "v002",
+      "f": [
+       0,
+       65
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v005",
+    "v002"
+   ],
+   "fit": false
+  },
+  "19": {
+   "set": "square-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "v005",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "low_angle",
+      "subject": "v005",
+      "start": 0,
+      "azimuth": 144.0,
+      "elevation": 0.0,
+      "fov": 48,
+      "end": 34,
+      "azimuthTo": 144.0,
+      "elevationTo": 0.0,
+      "fovTo": 40.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        -0.6,
+        2.1,
+        1.5
+       ],
+       "h": 2.4
+      },
+      "start": 34,
+      "azimuth": 140.0,
+      "elevation": 16.0,
+      "fov": 48,
+      "end": "end",
+      "azimuthTo": 140.0,
+      "elevationTo": 13.0,
+      "fovTo": 40.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v005": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        3.85
+       ],
+       [
+        -1.8,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08,
+      "autoIdle": true,
+      "stopF": 14
+     },
+     "facing": 127.4,
+     "look": [
+      -3.5,
+      1.2,
+      1.5
+     ],
+     "at": [
+      -1.8,
+      0.0,
+      3.85
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v005": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#005",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 10,
+      "len": 12
+     },
+     {
+      "kind": "stomp",
+      "f": 20,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 34,
+      "len": 20
+     },
+     {
+      "kind": "doubleTake",
+      "f": 84,
+      "len": 38
+     }
+    ]
+   },
+   "raw": {
+    "dur": 126,
+    "memeFaces": [
+     {
+      "who": "v005",
+      "face": "wojak_grimace",
+      "f": 0,
+      "len": 34
+     },
+     {
+      "who": "v005",
+      "face": "wrinkle_shock",
+      "f": 34,
+      "len": 92
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "Dropped!",
+      "subtitle": "#005 fumbles the mega pumpkin",
+      "kind": "goal",
+      "f": 46,
+      "to": 118,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "111"
+      ],
+      [
+       "IQ",
+       "-15"
+      ]
+     ],
+     "f": 0,
+     "to": 126
+    },
+    "items": [
+     {
+      "item": "pumpkin",
+      "from": [
+       -2.4,
+       1.8,
+       2.4
+      ],
+      "land": [
+       -0.6,
+       0.9,
+       1.5
+      ],
+      "f": 34,
+      "toss": 50,
+      "dur": 50,
+      "arc": 0.0,
+      "holdBefore": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 24,
+      "at": [
+       -2.4,
+       1.4,
+       2.4
+      ],
+      "colors": [
+       "#5ea832",
+       "#3f7a22",
+       "#8bc34a"
+      ],
+      "n": 12,
+      "cause": "leaf_shake"
+     }
+    ],
+    "shake": [
+     {
+      "f": 24,
+      "amp": 0.28,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "tight_gag"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.656,
+       1.008,
+       -2.38
+      ],
+      "look": [
+       -1.8,
+       1.008,
+       3.85
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 34,
+      "pos": [
+       2.656,
+       2.732,
+       -2.38
+      ],
+      "look": [
+       -2.749,
+       5.025,
+       1.119
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 77,
+      "pos": [
+       2.603,
+       4.595,
+       -2.318
+      ],
+      "look": [
+       -2.749,
+       5.025,
+       1.119
+      ],
+      "fov": 40.5,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v005",
+      "f": [
+       0,
+       34
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v005"
+   ],
+   "fit": false
+  },
+  "20": {
+   "set": "square-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "v004",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "v004",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 8,
+      "fov": 48,
+      "end": 59,
+      "azimuthTo": -8.0,
+      "elevationTo": 4.0,
+      "fovTo": 43.0,
+      "move": "orbit",
+      "ease": "inOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "gag_snap",
+      "subject": "v004",
+      "start": 59,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 44.0,
+      "end": "end",
+      "azimuthTo": 0,
+      "elevationTo": 2,
+      "fovTo": 34.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v004": {
+     "walk": {
+      "via": [
+       [
+        -5.0,
+        0.0,
+        4.05
+       ],
+       [
+        -5.0,
+        0.0,
+        2.9
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07,
+      "autoIdle": true,
+      "stopF": 17
+     },
+     "facing": -180.0,
+     "look": [
+      -0.6,
+      0.9,
+      1.5
+     ],
+     "at": [
+      -5.0,
+      0.0,
+      4.05
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v004": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#004",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": 59
+     },
+     {
+      "kind": "lean",
+      "f": 6,
+      "len": 53
+     },
+     {
+      "kind": "idea",
+      "f": 59,
+      "len": 59
+     }
+    ]
+   },
+   "raw": {
+    "dur": 118,
+    "memeFaces": [
+     {
+      "who": "v004",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 59
+     },
+     {
+      "who": "v004",
+      "face": "derp_bandaid",
+      "f": 59,
+      "len": 59
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "115"
+      ],
+      [
+       "IQ",
+       "-16"
+      ]
+     ],
+     "f": 0,
+     "to": 118
+    },
+    "worldMarks": [
+     {
+      "at": [
+       -5.0,
+       2.55,
+       2.9
+      ],
+      "text": "!",
+      "color": "#ffd84d",
+      "scale": 1.15,
+      "from": 59,
+      "to": 118
+     }
+    ],
+    "tags": [
+     "tight_gag"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -4.513,
+       1.496,
+       -0.373
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       4.05
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 58,
+      "pos": [
+       -4.513,
+       1.253,
+       -0.373
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.094
+      ],
+      "fov": 43.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 59,
+      "pos": [
+       -5.0,
+       1.099,
+       0.486
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.094
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 68,
+      "pos": [
+       -5.0,
+       1.099,
+       0.486
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.094
+      ],
+      "fov": 34.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 71,
+      "pos": [
+       -5.0,
+       1.099,
+       0.486
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.094
+      ],
+      "fov": 30.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v004",
+      "f": [
+       0,
+       59
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v004"
+   ],
+   "fit": false
+  },
+  "21": {
+   "set": "square-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "v002",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "low_angle",
+      "subject": "v002",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": -4.0,
+      "fov": 48,
+      "end": 28,
+      "azimuthTo": -22,
+      "elevationTo": -4.0,
+      "fovTo": 40.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "v002",
+      "start": 28,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 46.0,
+      "end": "end",
+      "azimuthTo": 0,
+      "elevationTo": 2,
+      "fovTo": 36.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v002": {
+     "walk": {
+      "via": [
+       [
+        2.4,
+        0.0,
+        2.35
+       ],
+       [
+        2.4,
+        0.0,
+        1.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09,
+      "autoIdle": true,
+      "stopF": 13
+     },
+     "facing": -147.1,
+     "look": [
+      3.5,
+      0.85,
+      -0.5
+     ],
+     "at": [
+      2.4,
+      0.0,
+      2.35
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v002": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#002",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 14,
+      "len": 12,
+      "target": [
+       3.5,
+       0.85,
+       -0.5
+      ]
+     },
+     {
+      "kind": "bounce",
+      "f": 32,
+      "len": 72
+     }
+    ]
+   },
+   "raw": {
+    "dur": 108,
+    "memeFaces": [
+     {
+      "who": "v002",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 18
+     },
+     {
+      "who": "v002",
+      "face": "derp_bandaid",
+      "f": 18,
+      "len": 14
+     },
+     {
+      "who": "v002",
+      "face": "manic_kid",
+      "f": 32,
+      "len": 76
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "Emerald!",
+      "subtitle": "Consolation prize",
+      "kind": "advancement",
+      "f": 28,
+      "to": 100,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "119"
+      ],
+      [
+       "IQ",
+       "-17"
+      ]
+     ],
+     "f": 0,
+     "to": 108
+    },
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       3.5,
+       0.85,
+       -0.5
+      ],
+      "land": [
+       3.5,
+       1.5,
+       0.1
+      ],
+      "f": 26,
+      "toss": 10,
+      "dur": 10,
+      "arc": 0.35
+     }
+    ],
+    "chests": [
+     {
+      "at": [
+       3,
+       0,
+       -1
+      ],
+      "facing": "south",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        18,
+        1
+       ]
+      ]
+     }
+    ],
+    "shake": [
+     {
+      "f": 32,
+      "amp": 0.16,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "tight_gag"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       5.118,
+       0.713,
+       0.108
+      ],
+      "look": [
+       2.84,
+       0.945,
+       1.21
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 27,
+      "pos": [
+       5.118,
+       0.713,
+       0.108
+      ],
+      "look": [
+       2.84,
+       0.945,
+       1.011
+      ],
+      "fov": 40.5,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 28,
+      "pos": [
+       3.621,
+       1.261,
+       0.13
+      ],
+      "look": [
+       2.84,
+       1.182,
+       1.011
+      ],
+      "fov": 46.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 37,
+      "pos": [
+       3.621,
+       1.261,
+       0.13
+      ],
+      "look": [
+       2.84,
+       1.182,
+       1.011
+      ],
+      "fov": 36.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 97,
+      "pos": [
+       3.621,
+       1.261,
+       0.13
+      ],
+      "look": [
+       2.84,
+       1.182,
+       1.011
+      ],
+      "fov": 32.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v002",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v002"
+   ],
+   "fit": false
+  },
+  "22": {
+   "set": "square-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "v001",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "high_angle",
+      "subject": "v001",
+      "start": 0,
+      "azimuth": -14,
+      "elevation": 24,
+      "fov": 50,
+      "end": 26,
+      "azimuthTo": -14,
+      "elevationTo": 21.0,
+      "fovTo": 42.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "wide",
+      "sizeTo": "wide"
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "v001",
+      "start": 26,
+      "azimuth": 0,
+      "elevation": 4,
+      "fov": 44.0,
+      "end": "end",
+      "azimuthTo": 0,
+      "elevationTo": 4,
+      "fovTo": 34.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v001": {
+     "at": [
+      1.2,
+      0.0,
+      3.8
+     ],
+     "facing": 0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v001": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#001",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 0,
+      "len": 34
+     },
+     {
+      "kind": "headDrop",
+      "f": 34,
+      "len": 70
+     }
+    ]
+   },
+   "raw": {
+    "dur": 104,
+    "memeFaces": [
+     {
+      "who": "v001",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 34
+     },
+     {
+      "who": "v001",
+      "face": "dizzy_grin",
+      "f": 34,
+      "len": 70
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "BONK!",
+      "subtitle": "#001 down again",
+      "kind": "goal",
+      "f": 36,
+      "to": 96,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "123"
+      ],
+      [
+       "IQ",
+       "-17"
+      ]
+     ],
+     "f": 0,
+     "to": 104
+    },
+    "items": [
+     {
+      "item": "anvil",
+      "from": [
+       1.2,
+       7.5,
+       3.8
+      ],
+      "land": [
+       1.2,
+       1.6,
+       3.8
+      ],
+      "f": 6,
+      "toss": 28,
+      "dur": 28,
+      "arc": 0.0
+     }
+    ],
+    "bursts": [
+     {
+      "f": 34,
+      "at": [
+       1.2,
+       2.0,
+       3.8
+      ],
+      "colors": [
+       "#ffd84d",
+       "#cbd5e1",
+       "#ffffff"
+      ],
+      "n": 14,
+      "cause": "anvil_bonk"
+     }
+    ],
+    "shake": [
+     {
+      "f": 34,
+      "amp": 0.36,
+      "len": 14
+     }
+    ],
+    "tags": [
+     "tight_gag"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.326,
+       0.55,
+       7.306
+      ],
+      "look": [
+       1.2,
+       4.29,
+       5.825
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 25,
+      "pos": [
+       0.326,
+       2.395,
+       7.306
+      ],
+      "look": [
+       1.2,
+       4.29,
+       5.825
+      ],
+      "fov": 42.5,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 26,
+      "pos": [
+       1.2,
+       1.165,
+       6.045
+      ],
+      "look": [
+       1.2,
+       4.29,
+       5.825
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 35,
+      "pos": [
+       1.2,
+       1.165,
+       6.045
+      ],
+      "look": [
+       1.2,
+       4.29,
+       5.825
+      ],
+      "fov": 34.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 103,
+      "pos": [
+       1.2,
+       1.165,
+       6.045
+      ],
+      "look": [
+       1.2,
+       4.29,
+       5.825
+      ],
+      "fov": 30.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v001",
+      "f": [
+       0,
+       26
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v001"
+   ],
+   "fit": false
+  },
+  "23": {
+   "set": "market-alley-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "v003",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "low_angle",
+      "subject": "v003",
+      "start": 0,
+      "azimuth": 144.0,
+      "elevation": 0.0,
+      "fov": 48,
+      "end": 34,
+      "azimuthTo": 144.0,
+      "elevationTo": 0.0,
+      "fovTo": 40.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        1.2,
+        2.1,
+        2.8
+       ],
+       "h": 2.4
+      },
+      "start": 34,
+      "azimuth": 160.0,
+      "elevation": 16.0,
+      "fov": 48,
+      "end": "end",
+      "azimuthTo": 160.0,
+      "elevationTo": 13.0,
+      "fovTo": 40.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v003": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        3.85
+       ],
+       [
+        -1.8,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08,
+      "autoIdle": true,
+      "stopF": 14
+     },
+     "facing": 135.0,
+     "look": [
+      -2.4,
+      1.2,
+      2.2
+     ],
+     "at": [
+      -1.8,
+      0.0,
+      3.85
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v003": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#003",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 10,
+      "len": 12
+     },
+     {
+      "kind": "stomp",
+      "f": 20,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 34,
+      "len": 20
+     },
+     {
+      "kind": "doubleTake",
+      "f": 72,
+      "len": 32
+     }
+    ]
+   },
+   "raw": {
+    "dur": 108,
+    "memeFaces": [
+     {
+      "who": "v003",
+      "face": "wojak_grimace",
+      "f": 0,
+      "len": 34
+     },
+     {
+      "who": "v003",
+      "face": "wrinkle_shock",
+      "f": 34,
+      "len": 74
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "127"
+      ],
+      [
+       "IQ",
+       "-18"
+      ]
+     ],
+     "f": 0,
+     "to": 108
+    },
+    "items": [
+     {
+      "item": "apple",
+      "from": [
+       -2.0,
+       1.8,
+       2.4
+      ],
+      "land": [
+       1.2,
+       0.9,
+       2.8
+      ],
+      "f": 34,
+      "toss": 38,
+      "dur": 38,
+      "arc": 0.0,
+      "holdBefore": true
+     }
+    ],
+    "shake": [
+     {
+      "f": 24,
+      "amp": 0.28,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "tight_gag"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.847,
+       1.008,
+       -2.253
+      ],
+      "look": [
+       -1.8,
+       1.008,
+       3.85
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 34,
+      "pos": [
+       0.847,
+       2.732,
+       -2.253
+      ],
+      "look": [
+       -1.582,
+       5.025,
+       1.69
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 107,
+      "pos": [
+       0.852,
+       4.595,
+       -2.172
+      ],
+      "look": [
+       -1.582,
+       5.025,
+       1.69
+      ],
+      "fov": 40.5,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v003",
+      "f": [
+       0,
+       34
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v003"
+   ],
+   "fit": false
+  },
+  "24": {
+   "set": "market-alley-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "v003",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "v003",
+      "start": 0,
+      "azimuth": -16,
+      "elevation": 8,
+      "fov": 48,
+      "end": 16,
+      "azimuthTo": -16,
+      "elevationTo": 5.0,
+      "fovTo": 40.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "v003",
+      "start": 16,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 42.0,
+      "end": "end",
+      "azimuthTo": 0,
+      "elevationTo": 2,
+      "fovTo": 34.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v003": {
+     "at": [
+      1.2,
+      0.0,
+      3.7
+     ],
+     "facing": -180.0,
+     "look": [
+      1.2,
+      0.9,
+      2.8
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-v003-apple",
+     "item": "apple",
+     "heldBy": "v003"
+    }
+   ],
+   "acts": {
+    "v003": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#003",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 2,
+      "len": 14,
+      "target": [
+       1.2,
+       0.9,
+       2.8
+      ]
+     },
+     {
+      "kind": "lookHands",
+      "f": 12,
+      "len": 18
+     },
+     {
+      "kind": "bounce",
+      "f": 22,
+      "len": 28
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 44,
+      "len": 72
+     }
+    ]
+   },
+   "raw": {
+    "dur": 120,
+    "memeFaces": [
+     {
+      "who": "v003",
+      "face": "derp_bandaid",
+      "f": 0,
+      "len": 22
+     },
+     {
+      "who": "v003",
+      "face": "manic_kid",
+      "f": 22,
+      "len": 98
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "OM NOM!",
+      "subtitle": "Patch-snack apple",
+      "kind": "goal",
+      "f": 48,
+      "to": 112,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "131"
+      ],
+      [
+       "IQ",
+       "-18"
+      ]
+     ],
+     "f": 0,
+     "to": 120
+    },
+    "items": [
+     {
+      "item": "apple",
+      "from": [
+       1.2,
+       0.9,
+       2.8
+      ],
+      "land": [
+       1.2,
+       0.9,
+       2.8
+      ],
+      "f": 0,
+      "toss": 1,
+      "dur": 1,
+      "arc": 0.0,
+      "pickup": {
+       "f": 8,
+       "by": "v003",
+       "len": 6,
+       "height": 1.0
+      }
+     }
+    ],
+    "held": {
+     "v003": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 13,
+       "item": "apple"
+      }
+     ]
+    },
+    "tags": [
+     "tight_gag"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.164,
+       1.496,
+       0.339
+      ],
+      "look": [
+       1.2,
+       1.008,
+       3.7
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 15,
+      "pos": [
+       2.164,
+       1.314,
+       0.339
+      ],
+      "look": [
+       1.2,
+       1.008,
+       3.7
+      ],
+      "fov": 40.5,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 16,
+      "pos": [
+       1.2,
+       1.483,
+       1.451
+      ],
+      "look": [
+       1.2,
+       1.404,
+       3.7
+      ],
+      "fov": 42.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 25,
+      "pos": [
+       1.2,
+       1.483,
+       1.451
+      ],
+      "look": [
+       1.2,
+       1.404,
+       3.7
+      ],
+      "fov": 34.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 119,
+      "pos": [
+       1.2,
+       1.483,
+       1.451
+      ],
+      "look": [
+       1.2,
+       1.404,
+       3.7
+      ],
+      "fov": 30.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v003",
+      "f": [
+       0,
+       16
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v003"
+   ],
+   "fit": false
+  },
+  "25": {
+   "set": "square-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "v001",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "v001",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 8,
+      "fov": 48,
+      "end": 50,
+      "azimuthTo": -8.0,
+      "elevationTo": 4.0,
+      "fovTo": 43.0,
+      "move": "orbit",
+      "ease": "inOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "gag_snap",
+      "subject": "v001",
+      "start": 50,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 44.0,
+      "end": "end",
+      "azimuthTo": 0,
+      "elevationTo": 2,
+      "fovTo": 34.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v001": {
+     "walk": {
+      "via": [
+       [
+        -5.0,
+        0.0,
+        4.05
+       ],
+       [
+        -5.0,
+        0.0,
+        2.9
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07,
+      "autoIdle": true,
+      "stopF": 17
+     },
+     "facing": -180.0,
+     "look": [
+      -0.6,
+      1.2,
+      2.2
+     ],
+     "at": [
+      -5.0,
+      0.0,
+      4.05
+     ]
+    },
+    "v004": {
+     "at": [
+      -0.6,
+      0.0,
+      2.2
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-v004-pumpkin",
+     "item": "pumpkin",
+     "heldBy": "v004"
+    }
+   ],
+   "acts": {
+    "v001": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#001",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": 50
+     },
+     {
+      "kind": "lean",
+      "f": 6,
+      "len": 44
+     },
+     {
+      "kind": "idea",
+      "f": 50,
+      "len": 50
+     }
+    ],
+    "v004": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#004",
+      "len": 999
+     },
+     {
+      "kind": "bounce",
+      "f": 0,
+      "len": 28
+     },
+     {
+      "kind": "lookHands",
+      "f": 28,
+      "len": 68
+     }
+    ]
+   },
+   "raw": {
+    "dur": 100,
+    "memeFaces": [
+     {
+      "who": "v001",
+      "face": "wrinkle_shock",
+      "f": 0,
+      "len": 50
+     },
+     {
+      "who": "v001",
+      "face": "jaw_scream",
+      "f": 50,
+      "len": 50
+     },
+     {
+      "who": "v004",
+      "face": "manic_kid",
+      "f": 0,
+      "len": 100
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "Busted?!",
+      "subtitle": "#004 is up to something",
+      "kind": "challenge",
+      "f": 36,
+      "to": 92,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "135"
+      ],
+      [
+       "IQ",
+       "-19"
+      ]
+     ],
+     "f": 0,
+     "to": 100
+    },
+    "held": {
+     "v004": [
+      {
+       "f": 0,
+       "item": "pumpkin"
+      }
+     ]
+    },
+    "worldMarks": [
+     {
+      "at": [
+       -5.0,
+       2.55,
+       2.9
+      ],
+      "text": "!",
+      "color": "#ffd84d",
+      "scale": 1.15,
+      "from": 50,
+      "to": 100
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "exit:v004@0-end"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -4.513,
+       1.496,
+       0.002
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       4.05
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 49,
+      "pos": [
+       -4.513,
+       1.253,
+       0.002
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.469
+      ],
+      "fov": 43.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 50,
+      "pos": [
+       -5.0,
+       1.099,
+       0.861
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.469
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 59,
+      "pos": [
+       -5.0,
+       1.099,
+       0.861
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.469
+      ],
+      "fov": 34.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 99,
+      "pos": [
+       -5.0,
+       1.099,
+       0.861
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.469
+      ],
+      "fov": 30.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v001",
+      "f": [
+       0,
+       50
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v001"
+   ],
+   "fit": false
+  },
+  "26": {
+   "set": "market-alley-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:v004,golem",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "two:v004,golem",
+      "start": 0,
+      "azimuth": -12,
+      "elevation": 8,
+      "fov": 54,
+      "end": 62,
+      "azimuthTo": 2.0,
+      "elevationTo": 4.0,
+      "fovTo": 49.0,
+      "move": "orbit",
+      "ease": "inOut",
+      "size": "wide",
+      "sizeTo": "wide"
+     },
+     {
+      "shot": "whip_pan",
+      "subject": "v004",
+      "start": 62,
+      "azimuth": 32,
+      "elevation": 6,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": 22.0,
+      "elevationTo": 6,
+      "fovTo": 40.0,
+      "move": "whip",
+      "ease": "expoOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v004": {
+     "walk": {
+      "via": [
+       [
+        -3.2,
+        0.0,
+        3.2
+       ],
+       [
+        4.6,
+        0.0,
+        3.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.16,
+      "autoIdle": true,
+      "stopF": 49
+     },
+     "gait": "run",
+     "at": [
+      -3.2,
+      0.0,
+      3.2
+     ]
+    },
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -5.8,
+        0.0,
+        3.6
+       ],
+       [
+        1.8,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 4,
+      "speed": 0.15,
+      "autoIdle": true,
+      "stopF": 55
+     },
+     "gait": "run",
+     "look": "v004",
+     "at": [
+      -5.8,
+      0.0,
+      3.6
+     ],
+     "facing": -90.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v004": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#004",
+      "len": 999
+     },
+     {
+      "kind": "panicJump",
+      "f": 4,
+      "len": 20
+     },
+     {
+      "kind": "armsUp",
+      "f": 26,
+      "len": 94
+     }
+    ],
+    "golem": [
+     {
+      "kind": "stomp",
+      "f": 18,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "dur": 124,
+    "memeFaces": [
+     {
+      "who": "v004",
+      "face": "jaw_scream",
+      "f": 0,
+      "len": 124
+     },
+     {
+      "who": "golem",
+      "face": "wrinkle_shock",
+      "f": 0,
+      "len": 124
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "RUN!",
+      "subtitle": "Golem patrol strikes",
+      "kind": "goal",
+      "f": 10,
+      "to": 118,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "139"
+      ],
+      [
+       "IQ",
+       "-19"
+      ]
+     ],
+     "f": 0,
+     "to": 124
+    },
+    "tags": [
+     "tight_gag"
+    ],
+    "whip": [
+     {
+      "f": 62,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       6.754,
+       2.996,
+       11.287
+      ],
+      "look": [
+       -4.5,
+       1.512,
+       3.4
+      ],
+      "fov": 54.0,
+      "ease": "linear"
+     },
+     {
+      "f": 61,
+      "pos": [
+       6.754,
+       2.264,
+       11.287
+      ],
+      "look": [
+       -0.619,
+       1.512,
+       3.45
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 62,
+      "pos": [
+       3.816,
+       1.384,
+       1.482
+      ],
+      "look": [
+       0.732,
+       1.008,
+       3.301
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 71,
+      "pos": [
+       4.655,
+       1.384,
+       2.06
+      ],
+      "look": [
+       1.302,
+       1.008,
+       3.315
+      ],
+      "fov": 40.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 123,
+      "pos": [
+       4.655,
+       1.384,
+       2.06
+      ],
+      "look": [
+       1.302,
+       1.008,
+       3.315
+      ],
+      "fov": 37.0,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v004",
+      "f": [
+       0,
+       62
+      ]
+     },
+     {
+      "id": "golem",
+      "f": [
+       0,
+       62
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v004",
+    "golem"
+   ],
+   "fit": false
+  },
+  "27": {
+   "set": "square-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "v003",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "high_angle",
+      "subject": "v003",
+      "start": 0,
+      "azimuth": -18,
+      "elevation": 4,
+      "fov": 50,
+      "end": 34,
+      "azimuthTo": -18,
+      "elevationTo": 1.0,
+      "fovTo": 42.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "wide",
+      "sizeTo": "wide"
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        -0.6,
+        0.95,
+        1.5
+       ],
+       "h": 1.1
+      },
+      "start": 34,
+      "azimuth": 8,
+      "elevation": -10,
+      "fov": 44,
+      "end": 69,
+      "azimuthTo": -6.0,
+      "elevationTo": -4.0,
+      "fovTo": 39.0,
+      "move": "orbit",
+      "ease": "inOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": "v003",
+      "start": 69,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 48.0,
+      "end": "end",
+      "azimuthTo": 0,
+      "elevationTo": 2,
+      "fovTo": 38.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v003": {
+     "walk": {
+      "via": [
+       [
+        -0.1,
+        0.0,
+        4.75
+       ],
+       [
+        1.0,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08,
+      "autoIdle": true,
+      "stopF": 16
+     },
+     "facing": -116.6,
+     "look": [
+      -0.6,
+      1.2,
+      1.5
+     ],
+     "at": [
+      -0.1,
+      0.0,
+      4.75
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v003": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#003",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 10,
+      "len": 92
+     }
+    ]
+   },
+   "raw": {
+    "dur": 104,
+    "memeFaces": [
+     {
+      "who": "v003",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 69
+     },
+     {
+      "who": "v003",
+      "face": "manic_kid",
+      "f": 69,
+      "len": 35
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "143"
+      ],
+      [
+       "IQ",
+       "-20"
+      ]
+     ],
+     "f": 0,
+     "to": 104
+    },
+    "items": [
+     {
+      "item": "pumpkin",
+      "from": [
+       -0.6,
+       1.2,
+       1.5
+      ],
+      "land": [
+       -0.6,
+       1.2,
+       1.5
+      ],
+      "f": 104,
+      "toss": 1,
+      "dur": 1,
+      "arc": 0.0,
+      "holdBefore": true
+     }
+    ],
+    "tags": [
+     "tight_gag"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -0.241,
+       1.278,
+       4.052
+      ],
+      "look": [
+       -0.1,
+       1.008,
+       4.75
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 34,
+      "pos": [
+       -0.241,
+       1.112,
+       4.052
+      ],
+      "look": [
+       1.599,
+       4.622,
+       1.974
+      ],
+      "fov": 44.0,
+      "ease": "linear"
+     },
+     {
+      "f": 68,
+      "pos": [
+       -0.873,
+       1.383,
+       4.096
+      ],
+      "look": [
+       1.767,
+       4.622,
+       1.89
+      ],
+      "fov": 39.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 69,
+      "pos": [
+       3.773,
+       1.13,
+       2.811
+      ],
+      "look": [
+       2.448,
+       4.29,
+       3.475
+      ],
+      "fov": 48.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 78,
+      "pos": [
+       3.773,
+       1.13,
+       2.811
+      ],
+      "look": [
+       2.448,
+       4.29,
+       3.475
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 103,
+      "pos": [
+       3.773,
+       1.13,
+       2.811
+      ],
+      "look": [
+       2.448,
+       4.29,
+       3.475
+      ],
+      "fov": 34.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v003",
+      "f": [
+       0,
+       34
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v003"
+   ],
+   "fit": false
+  },
+  "28": {
+   "set": "square-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "v005",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "v005",
+      "start": 0,
+      "azimuth": 2.0,
+      "elevation": 15.0,
+      "fov": 48,
+      "end": 28,
+      "azimuthTo": 2.0,
+      "elevationTo": 12.0,
+      "fovTo": 40.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "v005",
+      "start": 28,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 46.0,
+      "end": "end",
+      "azimuthTo": 0,
+      "elevationTo": 2,
+      "fovTo": 36.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v005": {
+     "walk": {
+      "via": [
+       [
+        2.4,
+        0.0,
+        2.35
+       ],
+       [
+        2.4,
+        0.0,
+        1.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09,
+      "autoIdle": true,
+      "stopF": 13
+     },
+     "facing": -147.1,
+     "look": [
+      3.5,
+      0.85,
+      -0.5
+     ],
+     "at": [
+      2.4,
+      0.0,
+      2.35
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v005": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#005",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 14,
+      "len": 12,
+      "target": [
+       3.5,
+       0.85,
+       -0.5
+      ]
+     },
+     {
+      "kind": "bounce",
+      "f": 32,
+      "len": 68
+     }
+    ]
+   },
+   "raw": {
+    "dur": 104,
+    "memeFaces": [
+     {
+      "who": "v005",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 18
+     },
+     {
+      "who": "v005",
+      "face": "derp_bandaid",
+      "f": 18,
+      "len": 14
+     },
+     {
+      "who": "v005",
+      "face": "wrinkle_tear",
+      "f": 32,
+      "len": 72
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "147"
+      ],
+      [
+       "IQ",
+       "-21"
+      ]
+     ],
+     "f": 0,
+     "to": 104
+    },
+    "items": [
+     {
+      "item": "bread",
+      "from": [
+       3.5,
+       0.85,
+       -0.5
+      ],
+      "land": [
+       3.5,
+       1.5,
+       0.1
+      ],
+      "f": 26,
+      "toss": 10,
+      "dur": 10,
+      "arc": 0.35
+     }
+    ],
+    "chests": [
+     {
+      "at": [
+       3,
+       0,
+       -1
+      ],
+      "facing": "south",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        18,
+        1
+       ]
+      ]
+     }
+    ],
+    "shake": [
+     {
+      "f": 32,
+      "amp": 0.16,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "tight_gag"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       5.209,
+       1.675,
+       0.063
+      ],
+      "look": [
+       2.84,
+       0.945,
+       1.21
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 27,
+      "pos": [
+       5.209,
+       1.675,
+       0.063
+      ],
+      "look": [
+       2.84,
+       0.945,
+       1.022
+      ],
+      "fov": 40.5,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 28,
+      "pos": [
+       3.621,
+       1.261,
+       0.149
+      ],
+      "look": [
+       2.84,
+       1.182,
+       1.022
+      ],
+      "fov": 46.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 37,
+      "pos": [
+       3.621,
+       1.261,
+       0.149
+      ],
+      "look": [
+       2.84,
+       1.182,
+       1.022
+      ],
+      "fov": 36.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 103,
+      "pos": [
+       3.621,
+       1.261,
+       0.149
+      ],
+      "look": [
+       2.84,
+       1.182,
+       1.022
+      ],
+      "fov": 32.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v005",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v005"
+   ],
+   "fit": false
+  },
+  "29": {
+   "set": "square-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "v004",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "v004",
+      "start": 0,
+      "azimuth": -8.0,
+      "elevation": 16.0,
+      "fov": 48,
+      "end": 57,
+      "azimuthTo": 6.0,
+      "elevationTo": 12.0,
+      "fovTo": 43.0,
+      "move": "orbit",
+      "ease": "inOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "gag_snap",
+      "subject": "v004",
+      "start": 57,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 44.0,
+      "end": "end",
+      "azimuthTo": 0,
+      "elevationTo": 2,
+      "fovTo": 34.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v004": {
+     "walk": {
+      "via": [
+       [
+        -5.0,
+        0.0,
+        4.05
+       ],
+       [
+        -5.0,
+        0.0,
+        2.9
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07,
+      "autoIdle": true,
+      "stopF": 17
+     },
+     "facing": -180.0,
+     "look": [
+      -0.6,
+      0.9,
+      1.5
+     ],
+     "at": [
+      -5.0,
+      0.0,
+      4.05
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v004": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#004",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": 57
+     },
+     {
+      "kind": "lean",
+      "f": 6,
+      "len": 51
+     },
+     {
+      "kind": "idea",
+      "f": 57,
+      "len": 57
+     }
+    ]
+   },
+   "raw": {
+    "dur": 114,
+    "memeFaces": [
+     {
+      "who": "v004",
+      "face": "wrinkle_tear",
+      "f": 0,
+      "len": 57
+     },
+     {
+      "who": "v004",
+      "face": "derp_bandaid",
+      "f": 57,
+      "len": 57
+     }
+    ],
+    "simSidebar": {
+     "title": "PUMPKIN CHAOS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Pumpkins",
+       "1"
+      ],
+      [
+       "Chaos",
+       "151"
+      ],
+      [
+       "IQ",
+       "-21"
+      ]
+     ],
+     "f": 0,
+     "to": 114
+    },
+    "worldMarks": [
+     {
+      "at": [
+       -5.0,
+       2.55,
+       2.9
+      ],
+      "text": "!",
+      "color": "#ffd84d",
+      "scale": 1.15,
+      "from": 57,
+      "to": 114
+     }
+    ],
+    "tags": [
+     "tight_gag"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -3.939,
+       2.425,
+       0.205
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       4.05
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 56,
+      "pos": [
+       -3.939,
+       2.188,
+       0.205
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.47
+      ],
+      "fov": 43.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 57,
+      "pos": [
+       -5.0,
+       1.099,
+       0.862
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.47
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 66,
+      "pos": [
+       -5.0,
+       1.099,
+       0.862
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.47
+      ],
+      "fov": 34.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 113,
+      "pos": [
+       -5.0,
+       1.099,
+       0.862
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.47
+      ],
+      "fov": 30.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v004",
+      "f": [
+       0,
+       57
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v004"
+   ],
+   "fit": false
+  },
+  "30": {
    "set": "square-dawn",
    "cam": {
     "shot": "medium",
@@ -5232,21 +8880,6 @@
       ],
       "n": 8,
       "cause": "eat_crumbs"
-     },
-     {
-      "f": 52,
-      "at": [
-       -0.163,
-       1.35,
-       2.537
-      ],
-      "colors": [
-       "#e11d48",
-       "#fbbf24",
-       "#d97706"
-      ],
-      "n": 6,
-      "cause": "eat_crumbs"
      }
     ],
     "tags": [
@@ -5257,9 +8890,9 @@
      {
       "f": 0,
       "pos": [
-       -0.46,
+       -0.224,
        1.496,
-       -0.239
+       0.185
       ],
       "look": [
        0.9,
@@ -5272,14 +8905,14 @@
      {
       "f": 33,
       "pos": [
-       -0.46,
+       -0.224,
        1.314,
-       -0.239
+       0.185
       ],
       "look": [
-       0.326,
+       0.562,
        1.008,
-       3.168
+       3.592
       ],
       "fov": 40.5,
       "ease": "cubicOut"
@@ -5287,14 +8920,14 @@
      {
       "f": 34,
       "pos": [
-       0.13,
+       -0.528,
        1.483,
-       0.928
+       1.625
       ],
       "look": [
-       0.326,
+       0.562,
        1.404,
-       3.168
+       3.592
       ],
       "fov": 42.0,
       "ease": "linear",
@@ -5303,29 +8936,29 @@
      {
       "f": 43,
       "pos": [
-       0.13,
+       -0.528,
        1.483,
-       0.928
+       1.625
       ],
       "look": [
-       0.326,
+       0.562,
        1.404,
-       3.168
+       3.592
       ],
       "fov": 34.0,
       "ease": "expoOut"
      },
      {
-      "f": 63,
+      "f": 107,
       "pos": [
-       0.13,
+       -0.528,
        1.483,
-       0.928
+       1.625
       ],
       "look": [
-       0.326,
+       0.562,
        1.404,
-       3.168
+       3.592
       ],
       "fov": 30.5,
       "ease": "linear"
@@ -5348,7 +8981,7 @@
    ],
    "fit": false
   },
-  "18": {
+  "31": {
    "set": "square-dawn",
    "cam": {
     "shot": "two_shot",
@@ -5604,9 +9237,9 @@
      {
       "f": 0,
       "pos": [
-       3.134,
+       2.378,
        1.975,
-       10.061
+       11.953
       ],
       "look": [
        0.775,
@@ -5619,12 +9252,12 @@
      {
       "f": 36,
       "pos": [
-       2.545,
-       2.783,
-       11.469
+       2.378,
+       2.811,
+       11.953
       ],
       "look": [
-       0.955,
+       0.897,
        1.008,
        3.6
       ],
@@ -5632,7 +9265,7 @@
       "ease": "linear"
      },
      {
-      "f": 75,
+      "f": 111,
       "pos": [
        2.545,
        2.274,
@@ -5672,7 +9305,7 @@
    ],
    "fit": false
   },
-  "19": {
+  "32": {
    "set": "square-dawn",
    "cam": {
     "shot": "three_quarter",
@@ -5684,12 +9317,12 @@
       "shot": "three_quarter",
       "subject": "v003",
       "start": 0,
-      "azimuth": -22,
-      "elevation": 8,
+      "azimuth": -34.0,
+      "elevation": 3.0,
       "fov": 48,
       "end": 49,
-      "azimuthTo": -8.0,
-      "elevationTo": 4.0,
+      "azimuthTo": -20.0,
+      "elevationTo": -1.0,
       "fovTo": 43.0,
       "move": "orbit",
       "ease": "inOut",
@@ -5891,9 +9524,9 @@
      {
       "f": 0,
       "pos": [
-       -4.513,
-       1.496,
-       -0.149
+       -1.525,
+       1.192,
+       2.981
       ],
       "look": [
        -5.0,
@@ -5906,14 +9539,14 @@
      {
       "f": 48,
       "pos": [
-       -4.513,
-       1.253,
-       -0.149
+       -1.525,
+       0.947,
+       2.981
       ],
       "look": [
        -5.0,
        1.008,
-       3.318
+       3.469
       ],
       "fov": 43.0,
       "ease": "inOut"
@@ -5923,12 +9556,12 @@
       "pos": [
        -5.0,
        1.099,
-       0.71
+       0.861
       ],
       "look": [
        -5.0,
        1.008,
-       3.318
+       3.469
       ],
       "fov": 44.0,
       "ease": "linear",
@@ -5939,27 +9572,27 @@
       "pos": [
        -5.0,
        1.099,
-       0.71
+       0.861
       ],
       "look": [
        -5.0,
        1.008,
-       3.318
+       3.469
       ],
       "fov": 34.0,
       "ease": "expoOut"
      },
      {
-      "f": 77,
+      "f": 97,
       "pos": [
        -5.0,
        1.099,
-       0.71
+       0.861
       ],
       "look": [
        -5.0,
        1.008,
-       3.318
+       3.469
       ],
       "fov": 30.5,
       "ease": "linear"
@@ -5982,7 +9615,7 @@
    ],
    "fit": false
   },
-  "20": {
+  "33": {
    "set": "square-dawn",
    "cam": {
     "shot": "low_angle",
@@ -6162,9 +9795,9 @@
      {
       "f": 0,
       "pos": [
-       3.185,
+       3.342,
        1.24,
-       4.253
+       -0.784
       ],
       "look": [
        -0.055,
@@ -6177,14 +9810,14 @@
      {
       "f": 32,
       "pos": [
-       1.366,
-       4.239,
-       -0.251
+       3.342,
+       3.789,
+       -0.784
       ],
       "look": [
-       1.989,
+       1.929,
        5.62,
-       0.019
+       0.049
       ],
       "fov": 44.0,
       "ease": "linear"
@@ -6197,9 +9830,9 @@
        -0.251
       ],
       "look": [
-       2.219,
+       2.097,
        5.62,
-       -0.096
+       -0.035
       ],
       "fov": 39.0,
       "ease": "inOut"
@@ -6207,33 +9840,48 @@
      {
       "f": 65,
       "pos": [
-       4.044,
+       3.774,
        1.13,
-       2.676
+       2.811
       ],
       "look": [
-       2.718,
+       2.448,
        4.29,
-       3.34
+       3.475
       ],
       "fov": 48.0,
       "ease": "linear",
       "cut": true
      },
      {
-      "f": 71,
+      "f": 74,
       "pos": [
-       4.044,
+       3.774,
        1.13,
-       2.676
+       2.811
       ],
       "look": [
-       2.718,
+       2.448,
        4.29,
-       3.34
+       3.475
       ],
       "fov": 38.0,
       "ease": "expoOut"
+     },
+     {
+      "f": 97,
+      "pos": [
+       3.774,
+       1.13,
+       2.811
+      ],
+      "look": [
+       2.448,
+       4.29,
+       3.475
+      ],
+      "fov": 34.5,
+      "ease": "linear"
      }
     ]
    },
@@ -6253,7 +9901,7 @@
    ],
    "fit": false
   },
-  "21": {
+  "34": {
    "set": "square-dawn",
    "cam": {
     "shot": "high_angle",
@@ -6471,21 +10119,6 @@
        "#d97706"
       ],
       "n": 8,
-      "cause": "eat_crumbs"
-     },
-     {
-      "f": 48,
-      "at": [
-       1.2,
-       1.35,
-       2.65
-      ],
-      "colors": [
-       "#e11d48",
-       "#fbbf24",
-       "#d97706"
-      ],
-      "n": 6,
       "cause": "eat_crumbs"
      }
     ],
