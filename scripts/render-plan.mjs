@@ -42,6 +42,17 @@ const gl = opt("gl", process.env.REMOTION_GL || "swangle");
 
 const log = (...parts) => console.error(...parts);
 
+// Diagnostics: which staged plan.json files exist on disk right now (golems 404 hunt)
+try {
+  const staged = fs.existsSync(path.join(root, "public", "mc-preview"))
+    ? fs.readdirSync(path.join(root, "public", "mc-preview"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)
+    : [];
+  for (const slug of staged) {
+    const pj = path.join(root, "public", "mc-preview", slug, "short", "plan.json");
+    console.error(`render-plan diag: public/mc-preview/${slug}/short/plan.json exists=${fs.existsSync(pj)}`);
+  }
+} catch (e) { console.error(`render-plan diag failed: ${e}`); }
+
 log(`Bundling to measure ${id}…`);
 const serveUrl = await bundle({ entryPoint: path.join(root, "src", "index.ts"), publicDir: path.join(root, "public") });
 const chromiumOptions = { gl };
@@ -51,7 +62,7 @@ try {
   composition = await selectComposition({ serveUrl, id, puppeteerInstance: browser, browserExecutable: chrome, chromiumOptions });
 } catch (error) {
   log(`No composition "${id}": ${String(error?.message ?? error).split("\n")[0]}`);
-  await browser.close({ silent: true });
+  try { await browser.close({ silent: true }); } catch { /* close errors must not mask the real failure */ }
   process.exit(1);
 }
 await browser.close({ silent: true });
