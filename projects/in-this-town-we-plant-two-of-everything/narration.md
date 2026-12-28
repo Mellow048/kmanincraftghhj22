@@ -38,7 +38,7 @@
 # clip 18-sad wait 1.50
 [18] I closed the book slowly. I shook too.
 # clip 19-tense
-[19] That night, I planted his rows myself. In the dark.
+[19] That night I carried seed to his rows myself. In the dark.
 # clip 20-tense
 [20] The pigs found the seed before I did. Row by row.
 # clip 21-tense

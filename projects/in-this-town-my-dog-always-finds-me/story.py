@@ -147,10 +147,10 @@ FILM = BeatFilm(
         ),
         # 10 — Life under the rule: breakfast and bedtime
         Beat(
-            say="At breakfast he is there. At bedtime he is there too.",
+            say="Morning, noon and night — Biscuit is just there.",
             scene="bakery_interior_day",
             shot="medium",
-            action=walk("dog", dst="right", src="left", to="hero"),
+            action=walk("dog", dst="far_right", src="far_left", to="hero"),
             actors=["hero", "dog"],
             mood="town",
         ),
@@ -238,6 +238,7 @@ FILM = BeatFilm(
             scene="porch_sunset",
             action=react("hero", "crouch_player"),
             actors=["hero"],
+            props=["pumpkin"],
             mood="tense",
         ),
         # 21 — Hide #3 fails the funny way: three steps is just a short walk

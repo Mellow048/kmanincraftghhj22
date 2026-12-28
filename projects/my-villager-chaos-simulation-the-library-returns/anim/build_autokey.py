@@ -175,7 +175,7 @@ def build_autokey(proj_dir: Path) -> None:
         pickup_and_eat(
             "v005", [0.9, 0.0, 4.2], BOOKCASE_LAND,
             item="book", set_name="square-sunset", dur=76,
-            card="At sunrise #005 recovers the last book!",
+            card="At sunrise #005 brings the last book back to the shelf!",
             sidebar=_sb(LCHECK, "SUNRISE", 2, 10, 76), mood="playful",
         ),
         payoff_share(
@@ -248,12 +248,20 @@ def build_autokey(proj_dir: Path) -> None:
     for _si in (2, 17):  # pickup shots 03/18
         for _b in shots[_si].raw.get("bursts") or []:
             _b["colors"] = ["#d9b382", "#a67c52", "#f0e0c0"]
-    # The big book is IN #003's hands when he works the chest: carried in (10), still carried at the
-    # rigged open (12) until the boom. (The steal/chase shots already hold it from f0.)
-    shots[9].raw["held"] = {"v003": [{"f": 0, "item": None}, {"f": 26, "item": "book"}]}
+    # Chest continuity: shot 10 must read as PUTTING the stolen book in, not popping it out.
+    # #003 arrives holding it, it leaves his hands at the chest pop frame (26), and no loose
+    # book item pops back out. At shot 12 the same book is already inside, so #003 holds
+    # nothing — he just opens the rigged chest and the TNT/boom does the damage.
+    shots[9].raw["held"] = {"v003": [{"f": 0, "item": "book"}, {"f": 26, "item": None}]}
+    shots[9].raw["items"] = []
     shots[9].props = list(shots[9].props or []) + [{"id": "held-v003-book", "item": "book", "heldBy": "v003"}]
-    shots[11].raw["held"] = {"v003": [{"f": 0, "item": "book"}, {"f": 32, "item": None}]}
-    shots[11].props = list(shots[11].props or []) + [{"id": "held-v003-book", "item": "book", "heldBy": "v003"}]
+    shots[11].raw.pop("held", None)
+    shots[11].props = [pr for pr in (shots[11].props or []) if pr.get("id") != "held-v003-book"]
+    # Sunrise continuity: #005 already carried the last book through the shot-16 chase, so
+    # shot 18 is him BRINGING it back to the shelf — not a second pickup from the ground.
+    shots[17].raw["held"] = {"v005": [{"f": 0, "item": "book"}]}
+    shots[17].raw["items"] = []
+    shots[17].raw["bursts"] = []
     build_simulation(proj_dir, shots, title="LIBRARY RETURNS")
 
 

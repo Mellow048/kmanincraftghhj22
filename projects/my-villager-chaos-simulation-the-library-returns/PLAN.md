@@ -50,7 +50,6 @@ Decompose every key verb (`run`, `throw`, `handoff`, `hide`, `drop`, `smelt`, `m
 - `shot 12: chest_surprise TNT burst + boom on open (cause: rigged chest explodes)`
 - `shot 15: stomp_tree_drop last-book burst on impact (cause: book lands)`
 - `shot 17: anvil_bonk_drop burst on bonk (cause: karma anvil hits #004)`
-- `shot 18: pickup_and_eat crumb burst on grab (cause: last book recovered)`
 
 ## 6. Worker Queue (Use When Available — Never Stall!)
 First check (0 RPM): `export NIM_WORKER_SLOT=1` then `python3 scripts/nim_worker.py --status`

@@ -20,7 +20,7 @@
 # clip 09-town
 [09] I turned around. Biscuit stood beside the bread.
 # clip 10-town
-[10] At breakfast he is there. At bedtime he is there too.
+[10] Morning, noon and night — Biscuit is just there.
 # clip 11-town
 [11] I only wanted a closer look. One tiny look.
 # clip 12-tense

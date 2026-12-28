@@ -231,7 +231,7 @@ FILM = BeatFilm(
         ),
         # 19 — Night planting begins (alone, in the dark)
         Beat(
-            say="That night, I planted his rows myself. In the dark.",
+            say="That night I carried seed to his rows myself. In the dark.",
             scene="field_night",
             action=walk("hero", dst="far_right", src="far_left"),
             actors=["hero"],
@@ -331,7 +331,7 @@ FILM = BeatFilm(
             scene="porch_sunset",
             action=stare("hero", "grandpa", expr="happy"),
             actors=["hero"],
-            props=["wheat"],
+            props=["wheat", "book"],
             mood="hope",
         ),
         # 31 — Eve of festival: tagging every pair with a name from the book (silence)

@@ -3183,11 +3183,7 @@
     {
      "id": "prop-19-wheat",
      "item": "wheat",
-     "at": [
-      1.5,
-      0.0,
-      2.6
-     ]
+     "heldBy": "hero"
     }
    ],
    "acts": {
@@ -3196,10 +3192,23 @@
       "kind": "expr",
       "f": 4,
       "expr": "sad"
+     },
+     {
+      "kind": "lift",
+      "f": 4,
+      "len": 117
      }
     ]
    },
    "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "wheat"
+      }
+     ]
+    },
     "whip": [
      {
       "f": "mid",
@@ -5205,7 +5214,16 @@
      "id": "prop-30-wheat",
      "item": "wheat",
      "at": [
-      15.5,
+      15.22,
+      1.0,
+      -0.5
+     ]
+    },
+    {
+     "id": "prop-30-book",
+     "item": "book",
+     "at": [
+      15.78,
       1.0,
       -0.5
      ]
