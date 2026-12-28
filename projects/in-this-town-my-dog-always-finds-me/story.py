@@ -297,7 +297,7 @@ FILM = BeatFilm(
         Beat(
             say="Pumpkin. \"I broke it. I hid it all day. I'm sorry, Dad.\"",
             scene="porch_sunset",
-            action=handoff("hero", "dad", "pumpkin", at="pumpkin"),
+            action=handoff("hero", "dad", "pumpkin", at="hid"),
             actors=["hero", "dad"],
             props=["pumpkin"],
             mood="mercy",

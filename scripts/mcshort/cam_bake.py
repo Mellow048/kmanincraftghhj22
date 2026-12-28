@@ -368,8 +368,11 @@ def _solve_pose(
     look_y = pt[1] + (sh * 0.48 if is_pt else (sh * 0.78 if ("closeup" in stype or stype == "ecu_eye") else sh * 0.56))
     look = [round(pt[0], 3), round(look_y, 3), round(pt[2], 3)]
     if g_kind == "sky" and g_pt is not None:
-        # Tilt camera aim upward to reveal what the actor sees in the sky (Earth-2 / birds / clouds)
-        look = [round(pt[0] * 0.55 + g_pt[0] * 0.45, 3), round(max(look_y, pt[1] * 0.35 + g_pt[1] * 0.65), 3), round(pt[2] * 0.55 + g_pt[2] * 0.45, 3)]
+        # Tilt camera aim upward to reveal the sky WITHOUT losing the subject: keep the look
+        # point above the subject's head with xz locked to the subject, instead of chasing the
+        # gaze point meters away, which pushed heads/feet out of frame in the mcq gate.
+        _sky_y = pt[1] + sh * 1.25
+        look = [round(pt[0], 3), round(min(max(look_y, _sky_y), pt[1] + sh * 1.55), 3), round(pt[2], 3)]
         look_y = look[1]
     elif g_kind in ("prop", "low_prop") and g_pt is not None:
         blend_t = 0.45 if g_kind == "prop" else 0.40

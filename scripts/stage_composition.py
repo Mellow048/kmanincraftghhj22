@@ -64,6 +64,18 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
     if bauto.is_file() and (not ak_json.is_file() or bauto.stat().st_mtime > ak_json.stat().st_mtime):
         subprocess.run([sys.executable, str(bauto)], cwd=ROOT, check=True)
 
+    # Bake sightline-checked raw.cam keys. BeatKit/SimKit bake these at authoring time, but a
+    # fresh regeneration via build_autokey.py drops them, silently reverting framing to the
+    # unchecked director solve in mcshort/build.py (mass BEHIND/SEE/OFFSCREEN gate failures).
+    if ak_json.is_file():
+        try:
+            if str(ROOT / "scripts") not in sys.path:
+                sys.path.insert(0, str(ROOT / "scripts"))
+            from mcshort.cam_bake import bake_raw_cams
+            bake_raw_cams(proj)
+        except Exception as e:
+            print(f"stage_composition: raw.cam bake skipped ({e})")
+
     # Drop stale staged direction.json if autokey.json/sets changed so preflight checks fresh geometry only
     stage_root = ROOT / "public" / "mc-preview" / slug
     stale_dir = stage_root / base / "direction.json"

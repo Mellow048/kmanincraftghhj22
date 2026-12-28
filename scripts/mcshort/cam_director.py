@@ -960,6 +960,9 @@ TOP_H = 1.5
 def _default_subject(s_spec: dict, keys: dict):
     if s_spec.get("subject"):
         return s_spec["subject"]
+    _cam_subj = (s_spec.get("cam") or {}).get("subject")
+    if _cam_subj:
+        return _cam_subj
     see = (s_spec.get("compose") or {}).get("see") or []
     for it in see:
         if it.get("id") and it["id"] in keys:
