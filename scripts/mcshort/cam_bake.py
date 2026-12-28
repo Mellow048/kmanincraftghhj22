@@ -294,11 +294,11 @@ def _clear_pt(
 ) -> bool:
     if pos[1] < 0.45:
         return False
-    # Solid voxel check around camera box
-    for dx in (-0.30, 0.0, 0.30):
-        for dy in (-0.25, 0.0, 0.25):
-            for dz in (-0.30, 0.0, 0.30):
-                if (math.floor(pos[0] + dx), math.floor(pos[1] + dy), math.floor(pos[2] + dz)) in solids:
+    # Solid voxel check around camera box: any solid cell intersecting [pos±0.38]^3
+    for _cx in range(math.floor(pos[0] - 0.38), math.floor(pos[0] + 0.38) + 1):
+        for _cy in range(math.floor(pos[1] - 0.38), math.floor(pos[1] + 0.38) + 1):
+            for _cz in range(math.floor(pos[2] - 0.38), math.floor(pos[2] + 0.38) + 1):
+                if (_cx, _cy, _cz) in solids:
                     return False
     # Emissive glare clearance >= 0.85m
     for lx, ly, lz in lights:
@@ -333,6 +333,27 @@ def _clear_pt(
         q = (pos[0] + rx * u, pos[1] + ry * u, pos[2] + rz * u)
         if (math.floor(q[0]), math.floor(q[1]), math.floor(q[2])) in solids:
             return False
+    # Subject head/chest rays (gate BLOCKED points): segment may not cross solids.
+    for aid in subj_ids:
+        if aid not in actor_pts:
+            continue
+        ap, ah = actor_pts[aid]
+        for _fy in (0.9, 0.62):
+            tx, ty, tz = ap[0], ap[1] + ah * _fy, ap[2]
+            _dx, _dy, _dz = tx - pos[0], ty - pos[1], tz - pos[2]
+            _dl = math.sqrt(_dx * _dx + _dy * _dy + _dz * _dz)
+            if _dl < 0.6:
+                continue
+            _st = max(3, int(_dl / 0.4))
+            for i in range(1, _st):
+                u = i / _st
+                if u > 0.92:
+                    break
+                q = (pos[0] + _dx * u, pos[1] + _dy * u, pos[2] + _dz * u)
+                if q[0] == ap[0] and q[2] == ap[2]:
+                    continue
+                if (math.floor(q[0]), math.floor(q[1]), math.floor(q[2])) in solids:
+                    return False
     return True
 
 
@@ -455,61 +476,112 @@ def _solve_pose(
             round(pt[2] + math.cos(elr) * math.cos(th) * dd, 3),
         ]
 
-    best = _cand(az, el, 1.0)
-    if g_kind == "prop" and g_norm is not None and g_pt is not None and az_override is None:
-        # Prefer an over-the-shoulder / 3/4 reverse position in front of the TV/text screen (never forcing actor to face cam)
-        for da in (142.0, -142.0, 128.0, -128.0, 42.0, -42.0, 0.0):
-            cand = _cand(da, max(4.0, min(18.0, el)), 1.08)
-            if _clear_all(cand):
-                best = cand
-                break
-    if not _clear_all(best):
-        found = False
+    # Gate-faithful framing score for a candidate pose (mcq HEAD_CUT/SEE semantics):
+    # subjects must keep head box + neck in frame; other keyed actors must not top-cut
+    # while their box overlaps the frame. Lower is better; (0, 0) is a clean pose.
+    def _frame_score(cpos: list[float], cfov: float) -> tuple[float, float]:
+        _fx, _fy, _fz = look[0] - cpos[0], look[1] - cpos[1], look[2] - cpos[2]
+        _fl = math.sqrt(_fx * _fx + _fy * _fy + _fz * _fz) or 1e-6
+        _fx, _fy, _fz = _fx / _fl, _fy / _fl, _fz / _fl
+        _rx, _rz = -_fz, _fx
+        _rl = math.hypot(_rx, _rz) or 1e-6
+        _rx, _rz = _rx / _rl, _rz / _rl
+        _ux, _uy, _uz = -_rz * _fy, _rz * _fx - _rx * _fz, _rx * _fy
+        _th = math.tan(math.radians(cfov) * 0.5)
+        _tw = _th * aspect
+        _sv = 0.0
+        _ov = 0.0
+        for _ap_map in actor_pts_list:
+            for _aid, (_ap, _ah) in _ap_map.items():
+                def _proj(_py: float):
+                    _dx, _dy, _dz = _ap[0] - cpos[0], _py - cpos[1], _ap[2] - cpos[2]
+                    _z = _dx * _fx + _dy * _fy + _dz * _fz
+                    if _z <= 0.05:
+                        return None
+                    return (
+                        0.5 + (_dx * _rx + _dz * _rz) / _z / _tw / 2,
+                        0.5 - (_dx * _ux + _dy * _uy + _dz * _uz) / _z / _th / 2,
+                        _z,
+                    )
+
+                _hp = _proj(_ap[1] + _ah)
+                _nk = _proj(_ap[1] + _ah - 0.5 * min(1.0, _ah / 1.8))
+                _is_subj = _aid in subj_ids
+                if _hp is None or _nk is None:
+                    if _is_subj:
+                        _sv += 2.0
+                    continue
+                _hwh = 0.32 * min(1.0, _ah / 1.8) / _hp[2] / _tw / 2
+                _top_cut = _hp[1] < 0 or _nk[1] > 1
+                if _is_subj:
+                    if _top_cut:
+                        _sv += 1.0
+                    if _hp[0] - _hwh * 0.8 < 0 or _hp[0] + _hwh * 0.8 > 1:
+                        _sv += 1.0
+                elif _top_cut:
+                    _ft = _proj(_ap[1])
+                    if _ft is not None:
+                        _hwf = 0.32 / _ft[2] / _tw / 2
+                        _bx0, _bx1 = min(_ft[0] - _hwf, _hp[0] - _hwh), max(_ft[0] + _hwf, _hp[0] + _hwh)
+                        _by0, _by1 = _hp[1], _ft[1]
+                        if not (_bx1 < 0 or _bx0 > 1 or _by1 < 0 or _by0 > 1):
+                            _ov += 1.0
+        return (_sv, _ov)
+
+    def _candidates():
+        yield _cand(az, el, 1.0)
+        if g_kind == "prop" and g_norm is not None and g_pt is not None and az_override is None:
+            # Prefer an over-the-shoulder / 3/4 reverse position in front of the TV/text screen (never forcing actor to face cam)
+            for da in (142.0, -142.0, 128.0, -128.0, 42.0, -42.0, 0.0):
+                yield _cand(da, max(4.0, min(18.0, el)), 1.08)
         # Search front/3/4 angles first across elevation & distance so actors never turn their backs to the lens
         for de in (0.0, 10.0, 22.0, 32.0):
             for sc in (1.0, 0.85, 1.18, 1.38):
                 for da in (0.0, 24.0, -24.0, 44.0, -44.0, 62.0, -62.0):
-                    cand = _cand(az + da, min(42.0, el + de), sc)
-                    if _clear_all(cand):
-                        best = cand
-                        found = True
-                        break
-                if found:
-                    break
-            if found:
+                    yield _cand(az + da, min(42.0, el + de), sc)
+        for sc in (1.0, 1.25, 1.6):
+            for da in (90.0, -90.0, 120.0, -120.0, 150.0, -150.0, 180.0):
+                yield _cand(az + da, min(44.0, el + 14.0), sc)
+        # Last-resort wide sweep (full circle, higher, nearer/farther) so a pose is never
+        # returned unchecked inside a block or behind a wall (mcq CAM_SOLID/SEE).
+        for de in (24.0, 38.0, 50.0):
+            for sc in (0.75, 1.5, 2.1):
+                for dai in range(0, 360, 30):
+                    yield _cand(az + float(dai), min(64.0, el + de), sc)
+
+    _primary = _cand(az, el, 1.0)
+    best = _primary
+    _best_score: tuple[float, float] | None = None
+    _seen: set[tuple[float, float, float]] = set()
+    _n_clear = 0
+    _n_try = 0
+    for _cand_pos in _candidates():
+        _key = (round(_cand_pos[0], 2), round(_cand_pos[1], 2), round(_cand_pos[2], 2))
+        if _key in _seen:
+            continue
+        _seen.add(_key)
+        _n_try += 1
+        if _n_try > 260:
+            break
+        if not _clear_all(_cand_pos):
+            continue
+        _n_clear += 1
+        _score = _frame_score(_cand_pos, fov)
+        if _best_score is None or _score < _best_score:
+            _best_score = _score
+            best = _cand_pos
+        if _score == (0.0, 0.0):
+            break
+        if _n_clear >= 18:
+            break
+    if _best_score is None:
+        # Nothing cleared at all: vertical-lift fallback on the primary pose.
+        for lift in (0.6, 1.2, 2.0, 3.0, 4.5, 6.5):
+            cand = list(_primary)
+            cand[1] = round(cand[1] + lift, 3)
+            if _clear_all(cand):
+                best = cand
                 break
-        if not found:
-            for sc in (1.0, 1.25, 1.6):
-                for da in (90.0, -90.0, 120.0, -120.0, 150.0, -150.0, 180.0):
-                    cand = _cand(az + da, min(44.0, el + 14.0), sc)
-                    if _clear_all(cand):
-                        best = cand
-                        found = True
-                        break
-                if found:
-                    break
-        if not found:
-            # Last-resort wide sweep (full circle, higher, nearer/farther) + vertical lift so a
-            # pose is never returned unchecked inside a block or behind a wall (mcq CAM_SOLID/SEE).
-            for de in (24.0, 38.0, 50.0):
-                for sc in (0.75, 1.5, 2.1):
-                    for dai in range(0, 360, 30):
-                        cand = _cand(az + float(dai), min(64.0, el + de), sc)
-                        if _clear_all(cand):
-                            best = cand
-                            found = True
-                            break
-                    if found:
-                        break
-                if found:
-                    break
-        if not found:
-            for lift in (0.6, 1.2, 2.0, 3.0, 4.5, 6.5):
-                cand = list(best)
-                cand[1] = round(cand[1] + lift, 3)
-                if _clear_all(cand):
-                    best = cand
-                    break
     return best, look, round(fov, 2)
 
 
@@ -583,9 +655,9 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                 drift to the frame edge between sparse endpoint keys (gate lerps linearly)."""
                 out = []
                 _span = fb - fa
-                if _span <= 10:
+                if _span <= 6:
                     return out
-                _nseg = (_span + 9) // 10
+                _nseg = (_span + 5) // 6
                 for _i in range(1, _nseg):
                     _fm = fa + round(_span * _i / _nseg)
                     _um = _fm / max(1.0, dur - 1)

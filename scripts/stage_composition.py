@@ -107,8 +107,23 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
                     # Walk-bound actors (expr-only or no acts): a walk whose stopF lands >20f
                     # before the REAL shot end trips ACT_DEAD_TAIL_FREEZE. Slow such walks so
                     # they carry across the cut (path unchanged; bake below re-solves timing).
+                    # Actors with a frame-pinned pickup/handoff this shot keep their authored
+                    # walk timing: preflight measures their position AT the pickup frame, so
+                    # slowing the walk breaks PICKUP_TOO_FAR (their reach act is re-padded
+                    # below, which covers the dead-tail check instead).
+                    _pinned = set()
+                    for _it in ((_sp.get("raw") or {}).get("items") or []):
+                        if isinstance(_it, dict) and isinstance(_it.get("pickup"), dict):
+                            _by = _it["pickup"].get("by")
+                            if isinstance(_by, str):
+                                _pinned.add(_by)
+                    for _act in (_sp.get("actions") or []):
+                        if isinstance(_act, dict) and _act.get("do") in ("handoff", "pickup"):
+                            for _k in ("to", "from", "by", "who"):
+                                if isinstance(_act.get(_k), str):
+                                    _pinned.add(_act[_k])
                     for _wid, _wfs in (_sp.get("figs") or {}).items():
-                        if not isinstance(_wfs, dict):
+                        if not isinstance(_wfs, dict) or _wid in _pinned:
                             continue
                         _wk = _wfs.get("walk")
                         if not isinstance(_wk, dict) or not isinstance(_wk.get("via"), list) or len(_wk["via"]) < 2:
