@@ -613,7 +613,7 @@ def _fit_acts(acts, dur):
             if kind in _HOLD_ACT_KINDS and isinstance(f, (int, float)) and not isinstance(f, bool) and f >= 0:
                 cur_len = last_a.get("len", 12)
                 cur_len = float(cur_len) if isinstance(cur_len, (int, float)) and not isinstance(cur_len, bool) else 12.0
-                want = float(dur) - float(f) - 4.0
+                want = float(dur) - float(f) + 26.0
                 if want > cur_len:
                     last_a["len"] = int(round(want))
         out[who] = new_list

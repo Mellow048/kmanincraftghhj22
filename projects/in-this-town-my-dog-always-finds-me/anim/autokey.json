@@ -113,7 +113,7 @@
      {
       "kind": "point",
       "f": 2,
-      "len": 119
+      "len": 149
      },
      {
       "kind": "expr",
@@ -385,7 +385,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 52
+      "len": 82
      },
      {
       "kind": "expr",
@@ -1107,7 +1107,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 109
+      "len": 139
      },
      {
       "kind": "expr",
@@ -1473,7 +1473,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 119
+      "len": 149
      },
      {
       "kind": "expr",
@@ -1861,7 +1861,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 90
+      "len": 120
      },
      {
       "kind": "expr",
@@ -2122,7 +2122,7 @@
      {
       "kind": "talk",
       "f": 2,
-      "len": 52
+      "len": 82
      },
      {
       "kind": "expr",
@@ -2378,7 +2378,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 100
+      "len": 130
      },
      {
       "kind": "expr",
@@ -2716,7 +2716,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 81
+      "len": 111
      },
      {
       "kind": "expr",
@@ -3030,7 +3030,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 90
+      "len": 120
      },
      {
       "kind": "expr",
@@ -3367,7 +3367,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 90
+      "len": 120
      },
      {
       "kind": "expr",
@@ -4870,7 +4870,7 @@
      {
       "kind": "doubleTake",
       "f": 2,
-      "len": 81
+      "len": 111
      },
      {
       "kind": "expr",
@@ -5114,7 +5114,7 @@
      {
       "kind": "crouch",
       "f": 2,
-      "len": 71
+      "len": 101
      },
      {
       "kind": "expr",
@@ -5392,7 +5392,7 @@
      {
       "kind": "talk",
       "f": 2,
-      "len": 71
+      "len": 101
      },
      {
       "kind": "expr",
@@ -5662,7 +5662,7 @@
      {
       "kind": "doubleTake",
       "f": 2,
-      "len": 90
+      "len": 120
      },
      {
       "kind": "expr",
@@ -5968,7 +5968,7 @@
      {
       "kind": "crouch",
       "f": 2,
-      "len": 109
+      "len": 139
      },
      {
       "kind": "expr",
@@ -6270,7 +6270,7 @@
      {
       "kind": "headDrop",
       "f": 2,
-      "len": 71
+      "len": 101
      },
      {
       "kind": "expr",
@@ -6282,7 +6282,7 @@
      {
       "kind": "lookUp",
       "f": 8,
-      "len": 65
+      "len": 95
      },
      {
       "kind": "expr",
@@ -6548,7 +6548,7 @@
      {
       "kind": "lean",
       "f": 2,
-      "len": 138
+      "len": 168
      },
      {
       "kind": "expr",
@@ -7313,7 +7313,7 @@
      {
       "kind": "lift",
       "f": 4,
-      "len": 107
+      "len": 137
      }
     ],
     "farmer": [
@@ -8339,7 +8339,7 @@
      {
       "kind": "headDrop",
       "f": 2,
-      "len": 62
+      "len": 92
      },
      {
       "kind": "expr",
@@ -8615,7 +8615,7 @@
      {
       "kind": "lift",
       "f": 4,
-      "len": 79
+      "len": 109
      }
     ],
     "hero": [
@@ -8907,7 +8907,7 @@
      {
       "kind": "lift",
       "f": 4,
-      "len": 79
+      "len": 109
      }
     ],
     "hero": [
@@ -9255,7 +9255,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 62
+      "len": 92
      },
      {
       "kind": "expr",
@@ -9564,7 +9564,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 81
+      "len": 111
      },
      {
       "kind": "expr",
@@ -10556,7 +10556,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 90
+      "len": 120
      },
      {
       "kind": "expr",
@@ -10876,7 +10876,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 90
+      "len": 120
      },
      {
       "kind": "expr",
@@ -11191,7 +11191,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 71
+      "len": 101
      },
      {
       "kind": "expr",
@@ -11452,7 +11452,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 71
+      "len": 101
      },
      {
       "kind": "expr",

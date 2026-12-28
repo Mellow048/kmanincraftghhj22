@@ -134,7 +134,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 139
+      "len": 169
      },
      {
       "kind": "expr",
@@ -435,7 +435,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 43
+      "len": 73
      },
      {
       "kind": "expr",
@@ -664,7 +664,7 @@
      {
       "kind": "lift",
       "f": 4,
-      "len": 107
+      "len": 137
      }
     ],
     "grandpa": [
@@ -919,7 +919,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 119
+      "len": 149
      },
      {
       "kind": "expr",
@@ -1297,7 +1297,7 @@
      {
       "kind": "lift",
       "f": 4,
-      "len": 88
+      "len": 118
      }
     ],
     "hero": [
@@ -1620,7 +1620,7 @@
      {
       "kind": "headDrop",
       "f": 2,
-      "len": 100
+      "len": 130
      },
      {
       "kind": "expr",
@@ -1948,7 +1948,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 100
+      "len": 130
      },
      {
       "kind": "expr",
@@ -2230,7 +2230,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 71
+      "len": 101
      },
      {
       "kind": "expr",
@@ -3822,7 +3822,7 @@
      {
       "kind": "lift",
       "f": 4,
-      "len": 137
+      "len": 167
      }
     ]
    },
@@ -4422,7 +4422,7 @@
      {
       "kind": "lift",
       "f": 4,
-      "len": 137
+      "len": 167
      }
     ]
    },
@@ -4732,7 +4732,7 @@
      {
       "kind": "lookUp",
       "f": 2,
-      "len": 100
+      "len": 130
      },
      {
       "kind": "expr",
@@ -5020,7 +5020,7 @@
      {
       "kind": "headDrop",
       "f": 2,
-      "len": 100
+      "len": 130
      },
      {
       "kind": "expr",
@@ -5641,7 +5641,7 @@
      {
       "kind": "lift",
       "f": 4,
-      "len": 117
+      "len": 147
      }
     ]
    },
@@ -6300,7 +6300,7 @@
      {
       "kind": "panicJump",
       "f": 2,
-      "len": 71
+      "len": 101
      },
      {
       "kind": "expr",
@@ -7240,7 +7240,7 @@
      {
       "kind": "doubleTake",
       "f": 9,
-      "len": 83
+      "len": 113
      },
      {
       "kind": "expr",
@@ -7777,7 +7777,7 @@
      {
       "kind": "point",
       "f": 2,
-      "len": 119
+      "len": 149
      },
      {
       "kind": "expr",
@@ -8143,7 +8143,7 @@
      {
       "kind": "doubleTake",
       "f": 9,
-      "len": 121
+      "len": 151
      },
      {
       "kind": "expr",
@@ -8307,7 +8307,7 @@
      {
       "kind": "talk",
       "f": 2,
-      "len": 128
+      "len": 158
      },
      {
       "kind": "expr",
@@ -8684,7 +8684,7 @@
      {
       "kind": "lift",
       "f": 4,
-      "len": 137
+      "len": 167
      }
     ],
     "hero": [
@@ -9054,7 +9054,7 @@
      {
       "kind": "headDrop",
       "f": 2,
-      "len": 109
+      "len": 139
      },
      {
       "kind": "expr",
@@ -9066,7 +9066,7 @@
      {
       "kind": "lookUp",
       "f": 8,
-      "len": 103
+      "len": 133
      },
      {
       "kind": "expr",
@@ -9431,7 +9431,7 @@
      {
       "kind": "lift",
       "f": 4,
-      "len": 117
+      "len": 147
      }
     ]
    },
@@ -10344,7 +10344,7 @@
      {
       "kind": "kneel",
       "f": 2,
-      "len": 119
+      "len": 149
      },
      {
       "kind": "expr",
@@ -10712,7 +10712,7 @@
      {
       "kind": "kneel",
       "f": 2,
-      "len": 128
+      "len": 158
      },
      {
       "kind": "expr",
@@ -11084,7 +11084,7 @@
      {
       "kind": "headDrop",
       "f": 2,
-      "len": 100
+      "len": 130
      },
      {
       "kind": "expr",
@@ -11096,7 +11096,7 @@
      {
       "kind": "lookUp",
       "f": 8,
-      "len": 94
+      "len": 124
      },
      {
       "kind": "expr",
@@ -11414,7 +11414,7 @@
      {
       "kind": "palms",
       "f": 2,
-      "len": 90
+      "len": 120
      },
      {
       "kind": "expr",
@@ -11713,7 +11713,7 @@
      {
       "kind": "lift",
       "f": 4,
-      "len": 117
+      "len": 147
      }
     ],
     "grandpa": [
@@ -12034,7 +12034,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 90
+      "len": 120
      },
      {
       "kind": "expr",
@@ -12355,7 +12355,7 @@
      {
       "kind": "bounce",
       "f": 2,
-      "len": 71
+      "len": 101
      },
      {
       "kind": "expr",
