@@ -1,0 +1,71 @@
+{
+  "film": "in-this-town-we-plant-two-of-everything",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
+      },
+      {
+        "from": "14",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -2
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "01",
+      "to": "41",
+      "bed": "night"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "14",
+      "sfx": "pop"
+    },
+    {
+      "cue": "24",
+      "sfx": "creak"
+    },
+    {
+      "cue": "27",
+      "sfx": "creak"
+    },
+    {
+      "cue": "28",
+      "sfx": "pop"
+    },
+    {
+      "cue": "30",
+      "sfx": "sparkle"
+    },
+    {
+      "cue": "32",
+      "sfx": "drop"
+    },
+    {
+      "cue": "33",
+      "sfx": "pop"
+    },
+    {
+      "cue": "36",
+      "sfx": "cheer"
+    },
+    {
+      "cue": "37",
+      "sfx": "sparkle"
+    },
+    {
+      "cue": "41",
+      "sfx": "pop"
+    }
+  ]
+}

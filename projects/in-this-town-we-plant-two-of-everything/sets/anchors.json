@@ -1,0 +1,69 @@
+{
+  "defaultSet": "field-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "field-day",
+    "02": "field-day",
+    "03": "field-day",
+    "04": "porch-day",
+    "05": "field-day",
+    "06": "field-day",
+    "07": "porch-day",
+    "08": "field-day",
+    "09": "field-day",
+    "10": "field-day",
+    "11": "porch-day",
+    "12": "field-day",
+    "13": "porch-day",
+    "14": "house-interior-day",
+    "15": "house-interior-day",
+    "16": "house-interior-day",
+    "17": "porch-sunset",
+    "18": "porch-sunset",
+    "19": "field-night",
+    "20": "field-night",
+    "21": "field-night",
+    "22": "field-night",
+    "23": "porch-night",
+    "24": "porch-night",
+    "25": "porch-night",
+    "26": "porch-night",
+    "27": "field-dawn",
+    "28": "field-dawn",
+    "29": "field-sunset",
+    "30": "porch-sunset",
+    "31": "field-night",
+    "32": "field-dawn",
+    "33": "field-dawn",
+    "34": "field-dawn",
+    "35": "field-dawn",
+    "36": "field-day",
+    "37": "field-day",
+    "38": "porch-sunset",
+    "39": "field-sunset",
+    "40": "field-sunset",
+    "41": "field-sunset"
+  },
+  "spots": {
+    "hero": [
+      1.0,
+      0.0,
+      4.8
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
