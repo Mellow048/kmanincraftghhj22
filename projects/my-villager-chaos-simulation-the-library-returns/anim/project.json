@@ -1,0 +1,33 @@
+{
+  "slug": "my-villager-chaos-simulation-the-library-returns",
+  "topic": "simulation",
+  "frameworkVersion": 4,
+  "width": 1920,
+  "height": 1080,
+  "stage": "public/mc-preview/my-villager-chaos-simulation-the-library-returns",
+  "voice": "audio/vo.wav",
+  "comp": "MyVillagerChaosSimulationTheLibraryReturns",
+  "comp60": "MyVillagerChaosSimulationTheLibraryReturns-60",
+  "sections": {
+    "1": [
+      "01",
+      "20"
+    ]
+  },
+  "silent": true,
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 16,
+    "shader": "server-shaders",
+    "cameraStyle": "simulation",
+    "captions": {
+      "style": "none",
+      "y": 0.9,
+      "size": 0.0,
+      "letterCase": "keep",
+      "motion": "none"
+    }
+  }
+}

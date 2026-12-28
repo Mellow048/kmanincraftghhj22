@@ -1,0 +1,6062 @@
+{
+ "topic": "simulation",
+ "frameworkVersion": 4,
+ "continuous": true,
+ "maxCuts": 16,
+ "shader": "server-shaders",
+ "cameraStyle": "simulation",
+ "captions": {
+  "style": "none",
+  "y": 0.9,
+  "size": 0.0,
+  "letterCase": "keep",
+  "motion": "none"
+ },
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "v001": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "farmer",
+   "tag": "#001"
+  },
+  "v002": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "librarian",
+   "tag": "#002"
+  },
+  "v003": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "butcher",
+   "tag": "#003"
+  },
+  "v004": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "cleric",
+   "tag": "#004"
+  },
+  "v005": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "blacksmith",
+   "tag": "#005"
+  },
+  "golem": {
+   "mob": "iron_golem",
+   "h": 2.7
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "square-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "v001",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "v001",
+      "start": 0,
+      "azimuth": -18,
+      "elevation": 4,
+      "fov": 50,
+      "end": 28,
+      "azimuthTo": -18.0,
+      "elevationTo": 1.0,
+      "fovTo": 42.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        2.0,
+        3.35,
+        2.2
+       ],
+       "h": 1.1
+      },
+      "start": 28,
+      "azimuth": 8,
+      "elevation": -10,
+      "fov": 44,
+      "end": 56,
+      "azimuthTo": 13.0,
+      "elevationTo": -4.0,
+      "fovTo": 39.0,
+      "move": "pull_back",
+      "ease": "inOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": "v001",
+      "start": 56,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 48.0,
+      "end": "end",
+      "azimuthTo": 5.0,
+      "elevationTo": -1.0,
+      "fovTo": 38.0,
+      "move": "crane",
+      "ease": "expoOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v001": {
+     "walk": {
+      "via": [
+       [
+        -0.1,
+        0.0,
+        4.75
+       ],
+       [
+        1.0,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08,
+      "autoIdle": true,
+      "stopF": 16
+     },
+     "facing": -153.4,
+     "look": [
+      2.0,
+      3.6,
+      2.2
+     ],
+     "at": [
+      -0.1,
+      0.0,
+      4.75
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v001": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#001",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 10,
+      "len": 72
+     }
+    ]
+   },
+   "raw": {
+    "dur": 84,
+    "memeFaces": [
+     {
+      "who": "v001",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 56
+     },
+     {
+      "who": "v001",
+      "face": "melting_derp",
+      "f": 56,
+      "len": 28
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "Library Opens",
+      "subtitle": "#001 has ONE overdue book",
+      "kind": "advancement",
+      "f": 8,
+      "to": 78,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "DAY 1"
+      ],
+      [
+       "Books",
+       "0"
+      ],
+      [
+       "Chaos",
+       "5"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 84
+    },
+    "items": [
+     {
+      "item": "book",
+      "from": [
+       2.0,
+       3.6,
+       2.2
+      ],
+      "land": [
+       2.0,
+       3.6,
+       2.2
+      ],
+      "f": 84,
+      "toss": 1,
+      "dur": 1,
+      "arc": 0.0,
+      "holdBefore": true
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       1.132,
+       1.253,
+       1.472
+      ],
+      "look": [
+       0.845,
+       2.34,
+       3.603
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 28,
+      "pos": [
+       2.359,
+       3.512,
+       4.752
+      ],
+      "look": [
+       2.129,
+       5.463,
+       1.453
+      ],
+      "fov": 44.0,
+      "ease": "linear"
+     },
+     {
+      "f": 56,
+      "pos": [
+       3.353,
+       1.13,
+       2.152
+      ],
+      "look": [
+       1.549,
+       4.29,
+       2.568
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 83,
+      "pos": [
+       -0.337,
+       0.947,
+       0.955
+      ],
+      "look": [
+       1.907,
+       4.29,
+       2.389
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v001",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v001"
+   ],
+   "fit": false
+  },
+  "02": {
+   "set": "square-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "v001",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "low_angle",
+      "subject": "v001",
+      "start": 0,
+      "azimuth": -16,
+      "elevation": -4,
+      "fov": 48,
+      "end": 34,
+      "azimuthTo": -16.0,
+      "elevationTo": -4.0,
+      "fovTo": 40.5,
+      "move": "snap_zoom",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        2.0,
+        1.45,
+        2.8
+       ],
+       "h": 2.4
+      },
+      "start": 34,
+      "azimuth": 10,
+      "elevation": 10,
+      "fov": 48,
+      "end": "end",
+      "azimuthTo": 10.0,
+      "elevationTo": 7.0,
+      "fovTo": 40.5,
+      "move": "whip",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v001": {
+     "walk": {
+      "via": [
+       [
+        2.0,
+        0.0,
+        3.35
+       ],
+       [
+        2.0,
+        0.0,
+        2.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08,
+      "autoIdle": true,
+      "stopF": 14
+     },
+     "facing": -180.0,
+     "look": [
+      2.0,
+      1.2,
+      1.5
+     ],
+     "at": [
+      2.0,
+      0.0,
+      3.35
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v001": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#001",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 10,
+      "len": 12
+     },
+     {
+      "kind": "stomp",
+      "f": 20,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 34,
+      "len": 20
+     },
+     {
+      "kind": "doubleTake",
+      "f": 58,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "dur": 86,
+    "memeFaces": [
+     {
+      "who": "v001",
+      "face": "wojak_grimace",
+      "f": 0,
+      "len": 34
+     },
+     {
+      "who": "v001",
+      "face": "wrinkle_shock",
+      "f": 34,
+      "len": 52
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "DAY 1"
+      ],
+      [
+       "Books",
+       "1"
+      ],
+      [
+       "Chaos",
+       "12"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 86
+    },
+    "items": [
+     {
+      "item": "book",
+      "from": [
+       2.0,
+       3.6,
+       2.2
+      ],
+      "land": [
+       2.0,
+       0.25,
+       2.8
+      ],
+      "f": 34,
+      "toss": 24,
+      "dur": 24,
+      "arc": 0.0,
+      "holdBefore": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 24,
+      "at": [
+       2.0,
+       3.2,
+       2.2
+      ],
+      "colors": [
+       "#5ea832",
+       "#3f7a22",
+       "#8bc34a"
+      ],
+      "n": 12,
+      "cause": "leaf_shake"
+     }
+    ],
+    "shake": [
+     {
+      "f": 24,
+      "amp": 0.28,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "whip": [
+     {
+      "f": 34,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       4.135,
+       0.776,
+       0.805
+      ],
+      "look": [
+       2.0,
+       1.008,
+       3.35
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 9,
+      "pos": [
+       4.135,
+       0.776,
+       0.805
+      ],
+      "look": [
+       2.0,
+       1.008,
+       3.35
+      ],
+      "fov": 40.5,
+      "ease": "expoOut"
+     },
+     {
+      "f": 33,
+      "pos": [
+       4.135,
+       0.776,
+       0.805
+      ],
+      "look": [
+       2.0,
+       1.008,
+       3.35
+      ],
+      "fov": 37.0,
+      "ease": "linear"
+     },
+     {
+      "f": 34,
+      "pos": [
+       2.875,
+       3.682,
+       7.761
+      ],
+      "look": [
+       2.0,
+       4.798,
+       0.833
+      ],
+      "fov": 48.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 43,
+      "pos": [
+       2.882,
+       3.417,
+       7.8
+      ],
+      "look": [
+       2.0,
+       4.798,
+       0.833
+      ],
+      "fov": 40.5,
+      "ease": "expoOut"
+     },
+     {
+      "f": 85,
+      "pos": [
+       2.882,
+       3.417,
+       7.8
+      ],
+      "look": [
+       2.0,
+       4.798,
+       0.833
+      ],
+      "fov": 37.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v001",
+      "f": [
+       0,
+       34
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v001"
+   ],
+   "fit": false
+  },
+  "03": {
+   "set": "square-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "v001",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "v001",
+      "start": 0,
+      "azimuth": -16,
+      "elevation": 8,
+      "fov": 48,
+      "end": 22,
+      "azimuthTo": -16.0,
+      "elevationTo": 5.0,
+      "fovTo": 40.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "v001",
+      "start": 22,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 42.0,
+      "end": "end",
+      "azimuthTo": 5.0,
+      "elevationTo": 2,
+      "fovTo": 34.0,
+      "move": "pull_back",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v001": {
+     "walk": {
+      "via": [
+       [
+        1.0,
+        0.0,
+        4.2
+       ],
+       [
+        1.477,
+        0.0,
+        3.532
+       ]
+      ],
+      "start": 0,
+      "speed": 0.11,
+      "autoIdle": true,
+      "stopF": 8
+     },
+     "facing": -144.5,
+     "look": [
+      2.0,
+      0.25,
+      2.8
+     ],
+     "at": [
+      1.0,
+      0.0,
+      4.2
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-v001-book",
+     "item": "book",
+     "heldBy": "v001"
+    }
+   ],
+   "acts": {
+    "v001": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#001",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 8,
+      "len": 14,
+      "target": [
+       2.0,
+       0.25,
+       2.8
+      ]
+     },
+     {
+      "kind": "lookHands",
+      "f": 18,
+      "len": 18
+     },
+     {
+      "kind": "bounce",
+      "f": 28,
+      "len": 28
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 50,
+      "len": 38
+     }
+    ]
+   },
+   "raw": {
+    "dur": 92,
+    "memeFaces": [
+     {
+      "who": "v001",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 28
+     },
+     {
+      "who": "v001",
+      "face": "manic_kid",
+      "f": 28,
+      "len": 64
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "Got It!",
+      "subtitle": "#001 finally owns the book",
+      "kind": "goal",
+      "f": 48,
+      "to": 88,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "DAY 1"
+      ],
+      [
+       "Books",
+       "1"
+      ],
+      [
+       "Chaos",
+       "15"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 92
+    },
+    "items": [
+     {
+      "item": "book",
+      "from": [
+       2.0,
+       0.25,
+       2.8
+      ],
+      "land": [
+       2.0,
+       0.25,
+       2.8
+      ],
+      "f": 0,
+      "toss": 1,
+      "dur": 1,
+      "arc": 0.0,
+      "pickup": {
+       "f": 14,
+       "by": "v001",
+       "len": 6,
+       "height": 1.0
+      }
+     }
+    ],
+    "held": {
+     "v001": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 19,
+       "item": "book"
+      }
+     ]
+    },
+    "bursts": [
+     {
+      "f": 28,
+      "at": [
+       1.477,
+       1.35,
+       3.782
+      ],
+      "colors": [
+       "#e11d48",
+       "#fbbf24",
+       "#d97706"
+      ],
+      "n": 8,
+      "cause": "eat_crumbs"
+     },
+     {
+      "f": 40,
+      "at": [
+       1.477,
+       1.35,
+       3.782
+      ],
+      "colors": [
+       "#e11d48",
+       "#fbbf24",
+       "#d97706"
+      ],
+      "n": 6,
+      "cause": "eat_crumbs"
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       3.72,
+       1.193,
+       2.036
+      ],
+      "look": [
+       1.4,
+       0.705,
+       3.64
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 22,
+      "pos": [
+       1.564,
+       1.021,
+       1.835
+      ],
+      "look": [
+       1.469,
+       0.942,
+       3.543
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 91,
+      "pos": [
+       3.308,
+       1.021,
+       2.226
+      ],
+      "look": [
+       1.686,
+       0.942,
+       3.239
+      ],
+      "fov": 34.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v001",
+      "f": [
+       0,
+       22
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v001"
+   ],
+   "fit": false
+  },
+  "04": {
+   "set": "square-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "v002",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "v002",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 8,
+      "fov": 48,
+      "end": 42,
+      "azimuthTo": -17.0,
+      "elevationTo": 5.0,
+      "fovTo": 43.0,
+      "move": "crane",
+      "ease": "inOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "gag_snap",
+      "subject": "v002",
+      "start": 42,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 44.0,
+      "end": "end",
+      "azimuthTo": 0.0,
+      "elevationTo": 2,
+      "fovTo": 34.0,
+      "move": "push",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v002": {
+     "walk": {
+      "via": [
+       [
+        -5.0,
+        0.0,
+        4.05
+       ],
+       [
+        -5.0,
+        0.0,
+        2.9
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07,
+      "autoIdle": true,
+      "stopF": 17
+     },
+     "facing": -180.0,
+     "look": [
+      1.8,
+      1.2,
+      3.0
+     ],
+     "at": [
+      -5.0,
+      0.0,
+      4.05
+     ]
+    },
+    "v001": {
+     "at": [
+      1.8,
+      0.0,
+      3.4
+     ],
+     "facing": -180.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-v001-book",
+     "item": "book",
+     "heldBy": "v001"
+    }
+   ],
+   "acts": {
+    "v002": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#002",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": 42
+     },
+     {
+      "kind": "lean",
+      "f": 6,
+      "len": 36
+     },
+     {
+      "kind": "idea",
+      "f": 42,
+      "len": 42
+     }
+    ],
+    "v001": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#001",
+      "len": 999
+     },
+     {
+      "kind": "bounce",
+      "f": 0,
+      "len": 28
+     },
+     {
+      "kind": "lookHands",
+      "f": 28,
+      "len": 52
+     }
+    ]
+   },
+   "raw": {
+    "dur": 84,
+    "memeFaces": [
+     {
+      "who": "v002",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 42
+     },
+     {
+      "who": "v002",
+      "face": "derp_bandaid",
+      "f": 42,
+      "len": 42
+     },
+     {
+      "who": "v001",
+      "face": "manic_kid",
+      "f": 0,
+      "len": 84
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "DAY 1"
+      ],
+      [
+       "Books",
+       "1"
+      ],
+      [
+       "Chaos",
+       "22"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 84
+    },
+    "held": {
+     "v001": [
+      {
+       "f": 0,
+       "item": "book"
+      }
+     ]
+    },
+    "worldMarks": [
+     {
+      "at": [
+       -5.0,
+       2.55,
+       2.9
+      ],
+      "text": "!",
+      "color": "#ffd84d",
+      "scale": 1.15,
+      "from": 42,
+      "to": 84
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan",
+     "exit:v001@0-end"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -3.698,
+       1.496,
+       0.827
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       4.05
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 42,
+      "pos": [
+       -5.0,
+       1.099,
+       0.86
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.468
+      ],
+      "fov": 44.0,
+      "ease": "linear"
+     },
+     {
+      "f": 83,
+      "pos": [
+       -5.0,
+       1.099,
+       0.292
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       2.9
+      ],
+      "fov": 34.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v002",
+      "f": [
+       0,
+       42
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v002"
+   ],
+   "fit": false
+  },
+  "05": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "wide",
+    "subject": "v002",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "v002",
+      "start": 0,
+      "azimuth": -18,
+      "elevation": 4,
+      "fov": 50,
+      "end": 27,
+      "azimuthTo": -18,
+      "elevationTo": 1.0,
+      "fovTo": 42.5,
+      "move": "snap_zoom",
+      "ease": "cubicOut",
+      "size": "wide",
+      "sizeTo": "wide"
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        -2.0,
+        3.35,
+        2.2
+       ],
+       "h": 1.1
+      },
+      "start": 27,
+      "azimuth": 8,
+      "elevation": -10,
+      "fov": 44,
+      "end": 54,
+      "azimuthTo": 8,
+      "elevationTo": -6.0,
+      "fovTo": 39.0,
+      "move": "snap_zoom",
+      "ease": "inOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": "v002",
+      "start": 54,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 48.0,
+      "end": "end",
+      "azimuthTo": 0,
+      "elevationTo": 2,
+      "fovTo": 38.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v002": {
+     "walk": {
+      "via": [
+       [
+        -2.3,
+        0.0,
+        4.95
+       ],
+       [
+        -1.2,
+        0.0,
+        4.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08,
+      "autoIdle": true,
+      "stopF": 16
+     },
+     "facing": -116.6,
+     "look": [
+      -2.0,
+      3.6,
+      2.2
+     ],
+     "at": [
+      -2.3,
+      0.0,
+      4.95
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v002": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#002",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 10,
+      "len": 70
+     }
+    ]
+   },
+   "raw": {
+    "dur": 82,
+    "memeFaces": [
+     {
+      "who": "v002",
+      "face": "derp_bandaid",
+      "f": 0,
+      "len": 54
+     },
+     {
+      "who": "v002",
+      "face": "manic_kid",
+      "f": 54,
+      "len": 28
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "SUNSET"
+      ],
+      [
+       "Books",
+       "1"
+      ],
+      [
+       "Chaos",
+       "28"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 82
+    },
+    "items": [
+     {
+      "item": "golden_apple",
+      "from": [
+       -2.0,
+       3.6,
+       2.2
+      ],
+      "land": [
+       -2.0,
+       3.6,
+       2.2
+      ],
+      "f": 82,
+      "toss": 1,
+      "dur": 1,
+      "arc": 0.0,
+      "holdBefore": true
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.849,
+       1.372,
+       4.171
+      ],
+      "look": [
+       -2.165,
+       2.34,
+       3.713
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 9,
+      "pos": [
+       2.983,
+       1.099,
+       4.108
+      ],
+      "look": [
+       -0.257,
+       4.29,
+       3.927
+      ],
+      "fov": 42.5,
+      "ease": "expoOut"
+     },
+     {
+      "f": 26,
+      "pos": [
+       2.983,
+       1.099,
+       4.108
+      ],
+      "look": [
+       -0.257,
+       4.29,
+       3.927
+      ],
+      "fov": 39.0,
+      "ease": "linear"
+     },
+     {
+      "f": 27,
+      "pos": [
+       -1.641,
+       3.512,
+       4.752
+      ],
+      "look": [
+       -0.159,
+       5.463,
+       2.448
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 36,
+      "pos": [
+       -1.638,
+       3.692,
+       4.777
+      ],
+      "look": [
+       0.006,
+       5.463,
+       2.366
+      ],
+      "fov": 39.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 53,
+      "pos": [
+       -1.638,
+       3.692,
+       4.777
+      ],
+      "look": [
+       0.006,
+       5.463,
+       2.366
+      ],
+      "fov": 35.5,
+      "ease": "linear"
+     },
+     {
+      "f": 54,
+      "pos": [
+       1.57,
+       1.13,
+       3.013
+      ],
+      "look": [
+       0.244,
+       4.29,
+       3.677
+      ],
+      "fov": 48.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 63,
+      "pos": [
+       1.57,
+       1.13,
+       3.013
+      ],
+      "look": [
+       0.244,
+       4.29,
+       3.677
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 81,
+      "pos": [
+       1.57,
+       1.13,
+       3.013
+      ],
+      "look": [
+       0.244,
+       4.29,
+       3.677
+      ],
+      "fov": 34.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v002",
+      "f": [
+       0,
+       27
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v002"
+   ],
+   "fit": false
+  },
+  "06": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "v002",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "low_angle",
+      "subject": "v002",
+      "start": 0,
+      "azimuth": -16,
+      "elevation": -4,
+      "fov": 48,
+      "end": 34,
+      "azimuthTo": -16.0,
+      "elevationTo": -4.0,
+      "fovTo": 40.5,
+      "move": "whip",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        -2.0,
+        1.45,
+        2.8
+       ],
+       "h": 2.4
+      },
+      "start": 34,
+      "azimuth": 10,
+      "elevation": 10,
+      "fov": 48,
+      "end": "end",
+      "azimuthTo": 5.0,
+      "elevationTo": 7.0,
+      "fovTo": 40.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v002": {
+     "walk": {
+      "via": [
+       [
+        -2.0,
+        0.0,
+        3.35
+       ],
+       [
+        -2.0,
+        0.0,
+        2.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08,
+      "autoIdle": true,
+      "stopF": 14
+     },
+     "facing": -180.0,
+     "look": [
+      -2.0,
+      1.2,
+      1.5
+     ],
+     "at": [
+      -2.0,
+      0.0,
+      3.35
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v002": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#002",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 10,
+      "len": 12
+     },
+     {
+      "kind": "stomp",
+      "f": 20,
+      "len": 18
+     },
+     {
+      "kind": "lookUp",
+      "f": 34,
+      "len": 20
+     },
+     {
+      "kind": "doubleTake",
+      "f": 56,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "dur": 84,
+    "memeFaces": [
+     {
+      "who": "v002",
+      "face": "wojak_grimace",
+      "f": 0,
+      "len": 34
+     },
+     {
+      "who": "v002",
+      "face": "wrinkle_shock",
+      "f": 34,
+      "len": 50
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "SUNSET"
+      ],
+      [
+       "Books",
+       "1"
+      ],
+      [
+       "Chaos",
+       "35"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 84
+    },
+    "items": [
+     {
+      "item": "golden_apple",
+      "from": [
+       -2.0,
+       3.6,
+       2.2
+      ],
+      "land": [
+       -2.0,
+       0.25,
+       2.8
+      ],
+      "f": 34,
+      "toss": 22,
+      "dur": 22,
+      "arc": 0.0,
+      "holdBefore": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 24,
+      "at": [
+       -2.0,
+       3.2,
+       2.2
+      ],
+      "colors": [
+       "#5ea832",
+       "#3f7a22",
+       "#8bc34a"
+      ],
+      "n": 12,
+      "cause": "leaf_shake"
+     }
+    ],
+    "shake": [
+     {
+      "f": 24,
+      "amp": 0.28,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.877,
+       0.776,
+       1.689
+      ],
+      "look": [
+       -2.0,
+       1.008,
+       3.35
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 9,
+      "pos": [
+       -1.084,
+       0.776,
+       0.043
+      ],
+      "look": [
+       -2.0,
+       4.29,
+       1.069
+      ],
+      "fov": 40.5,
+      "ease": "expoOut"
+     },
+     {
+      "f": 34,
+      "pos": [
+       -1.125,
+       3.682,
+       7.761
+      ],
+      "look": [
+       -2.0,
+       4.798,
+       0.829
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 83,
+      "pos": [
+       -1.558,
+       3.417,
+       7.857
+      ],
+      "look": [
+       -2.0,
+       4.798,
+       0.829
+      ],
+      "fov": 40.5,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v002",
+      "f": [
+       0,
+       34
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v002"
+   ],
+   "fit": false
+  },
+  "07": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:v003,v002",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:v003,v002",
+      "start": 0,
+      "azimuth": 0,
+      "elevation": 8,
+      "fov": 50,
+      "end": 46,
+      "azimuthTo": 5.0,
+      "elevationTo": 4.0,
+      "fovTo": 45.0,
+      "move": "pull_back",
+      "ease": "inOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "v002",
+      "start": 46,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 46.0,
+      "end": "end",
+      "azimuthTo": 5.0,
+      "elevationTo": -1.0,
+      "fovTo": 36.0,
+      "move": "crane",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v003": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -4.2,
+        0.0,
+        4.0
+       ],
+       "facing": -94.2,
+       "gait": "run"
+      },
+      {
+       "f": 34,
+       "at": [
+        -2.85,
+        0.0,
+        3.9
+       ],
+       "facing": -107.7,
+       "gait": "idle"
+      },
+      {
+       "f": 44,
+       "at": [
+        -2.85,
+        0.0,
+        3.9
+       ],
+       "facing": -84.8,
+       "gait": "idle"
+      },
+      {
+       "f": 90,
+       "at": [
+        3.8,
+        0.0,
+        4.5
+       ],
+       "facing": -84.8,
+       "gait": "run"
+      }
+     ],
+     "look": "v002",
+     "at": [
+      -4.2,
+      0.0,
+      4.0
+     ],
+     "facing": -94.2
+    },
+    "v002": {
+     "at": [
+      -1.6,
+      0.0,
+      3.5
+     ],
+     "facing": 72.3,
+     "look": "v003"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-v002-golden-apple",
+     "item": "golden_apple",
+     "heldBy": "v002"
+    },
+    {
+     "id": "held-v003-golden-apple",
+     "item": "golden_apple",
+     "heldBy": "v003"
+    }
+   ],
+   "acts": {
+    "v003": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#003",
+      "len": 999
+     },
+     {
+      "kind": "crouchRun",
+      "f": 0,
+      "len": 34
+     },
+     {
+      "kind": "reach",
+      "f": 30,
+      "len": 62,
+      "target": [
+       -1.6,
+       1.05,
+       3.5
+      ]
+     }
+    ],
+    "v002": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#002",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 0,
+      "len": 34
+     },
+     {
+      "kind": "doubleTake",
+      "f": 42,
+      "len": 14
+     },
+     {
+      "kind": "panicJump",
+      "f": 54,
+      "len": 38
+     }
+    ]
+   },
+   "raw": {
+    "dur": 96,
+    "memeFaces": [
+     {
+      "who": "v003",
+      "face": "derp_bandaid",
+      "f": 0,
+      "len": 96
+     },
+     {
+      "who": "v002",
+      "face": "dizzy_grin",
+      "f": 0,
+      "len": 42
+     },
+     {
+      "who": "v002",
+      "face": "wrinkle_shock",
+      "f": 42,
+      "len": 54
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "YOINK!",
+      "subtitle": "#003 shelved himself a steal",
+      "kind": "advancement",
+      "f": 38,
+      "to": 90,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "SUNSET"
+      ],
+      [
+       "Books",
+       "1"
+      ],
+      [
+       "Chaos",
+       "46"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 96
+    },
+    "items": [
+     {
+      "item": "golden_apple",
+      "from": [
+       -1.6,
+       1.05,
+       3.5
+      ],
+      "land": [
+       -2.85,
+       1.05,
+       3.9
+      ],
+      "f": 34,
+      "toss": 1,
+      "pickup": {
+       "f": 35,
+       "by": "v003",
+       "len": 4,
+       "height": 1.0
+      }
+     }
+    ],
+    "held": {
+     "v002": [
+      {
+       "f": 0,
+       "item": "golden_apple"
+      },
+      {
+       "f": 34,
+       "item": null
+      }
+     ],
+     "v003": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 38,
+       "item": "golden_apple"
+      }
+     ]
+    },
+    "shake": [
+     {
+      "f": 42,
+      "amp": 0.22,
+      "len": 10
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -0.542,
+       1.974,
+       10.209
+      ],
+      "look": [
+       -2.9,
+       1.008,
+       3.75
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 46,
+      "pos": [
+       -2.666,
+       1.483,
+       5.48
+      ],
+      "look": [
+       -1.6,
+       1.404,
+       3.5
+      ],
+      "fov": 46.0,
+      "ease": "linear"
+     },
+     {
+      "f": 95,
+      "pos": [
+       -3.675,
+       1.365,
+       4.368
+      ],
+      "look": [
+       -1.6,
+       1.404,
+       3.5
+      ],
+      "fov": 36.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v003",
+      "f": [
+       0,
+       46
+      ]
+     },
+     {
+      "id": "v002",
+      "f": [
+       0,
+       46
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v003",
+    "v002"
+   ],
+   "fit": false
+  },
+  "08": {
+   "set": "market-alley",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:v003,v002",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "two:v003,v002",
+      "start": 0,
+      "azimuth": -12,
+      "elevation": 8,
+      "fov": 54,
+      "end": 43,
+      "azimuthTo": -12,
+      "elevationTo": 4.0,
+      "fovTo": 49.0,
+      "move": "snap_zoom",
+      "ease": "inOut",
+      "size": "wide",
+      "sizeTo": "wide"
+     },
+     {
+      "shot": "whip_pan",
+      "subject": "v003",
+      "start": 43,
+      "azimuth": 32,
+      "elevation": 6,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": 32,
+      "elevationTo": 6,
+      "fovTo": 40.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v003": {
+     "walk": {
+      "via": [
+       [
+        -3.5,
+        0.0,
+        3.2
+       ],
+       [
+        4.5,
+        0.0,
+        3.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.16,
+      "autoIdle": true,
+      "stopF": 51
+     },
+     "gait": "run",
+     "at": [
+      -3.5,
+      0.0,
+      3.2
+     ]
+    },
+    "v002": {
+     "walk": {
+      "via": [
+       [
+        -6.0,
+        0.0,
+        3.6
+       ],
+       [
+        2.2,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 4,
+      "speed": 0.15,
+      "autoIdle": true,
+      "stopF": 59
+     },
+     "gait": "run",
+     "look": "v003",
+     "at": [
+      -6.0,
+      0.0,
+      3.6
+     ],
+     "facing": -90.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-v003-golden-apple",
+     "item": "golden_apple",
+     "heldBy": "v003"
+    }
+   ],
+   "acts": {
+    "v003": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#003",
+      "len": 999
+     },
+     {
+      "kind": "panicJump",
+      "f": 4,
+      "len": 20
+     },
+     {
+      "kind": "armsUp",
+      "f": 26,
+      "len": 56
+     }
+    ],
+    "v002": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#002",
+      "len": 999
+     },
+     {
+      "kind": "stomp",
+      "f": 18,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "dur": 86,
+    "memeFaces": [
+     {
+      "who": "v003",
+      "face": "jaw_scream",
+      "f": 0,
+      "len": 86
+     },
+     {
+      "who": "v002",
+      "face": "wrinkle_shock",
+      "f": 0,
+      "len": 86
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "SUNSET"
+      ],
+      [
+       "Books",
+       "1"
+      ],
+      [
+       "Chaos",
+       "54"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 86
+    },
+    "held": {
+     "v003": [
+      {
+       "f": 0,
+       "item": "golden_apple"
+      }
+     ]
+    },
+    "tags": [
+     "tight_gag",
+     "allow_pan",
+     "time_skip"
+    ],
+    "whip": [
+     {
+      "f": 43,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.246,
+       2.235,
+       8.623
+      ],
+      "look": [
+       -4.75,
+       1.008,
+       3.4
+      ],
+      "fov": 54.0,
+      "ease": "linear"
+     },
+     {
+      "f": 9,
+      "pos": [
+       3.133,
+       1.621,
+       8.656
+      ],
+      "look": [
+       -3.892,
+       1.008,
+       3.411
+      ],
+      "fov": 49.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 42,
+      "pos": [
+       3.133,
+       1.621,
+       8.656
+      ],
+      "look": [
+       -3.892,
+       1.008,
+       3.411
+      ],
+      "fov": 45.5,
+      "ease": "linear"
+     },
+     {
+      "f": 43,
+      "pos": [
+       3.63,
+       1.384,
+       1.48
+      ],
+      "look": [
+       0.547,
+       1.008,
+       3.301
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 52,
+      "pos": [
+       3.63,
+       1.384,
+       1.48
+      ],
+      "look": [
+       0.547,
+       1.008,
+       3.301
+      ],
+      "fov": 40.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 85,
+      "pos": [
+       3.63,
+       1.384,
+       1.48
+      ],
+      "look": [
+       0.547,
+       1.008,
+       3.301
+      ],
+      "fov": 36.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v003",
+      "f": [
+       0,
+       43
+      ]
+     },
+     {
+      "id": "v002",
+      "f": [
+       0,
+       43
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v003",
+    "v002"
+   ],
+   "fit": false
+  },
+  "09": {
+   "set": "market-alley",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "v002",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "high_angle",
+      "subject": "v002",
+      "start": 0,
+      "azimuth": -14,
+      "elevation": 24,
+      "fov": 50,
+      "end": 26,
+      "azimuthTo": -9.0,
+      "elevationTo": 21.0,
+      "fovTo": 42.5,
+      "move": "crane",
+      "ease": "cubicOut",
+      "size": "wide",
+      "sizeTo": "wide"
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "v002",
+      "start": 26,
+      "azimuth": 0,
+      "elevation": 4,
+      "fov": 44.0,
+      "end": "end",
+      "azimuthTo": 0.0,
+      "elevationTo": 4,
+      "fovTo": 34.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v002": {
+     "at": [
+      1.0,
+      0.0,
+      3.8
+     ],
+     "facing": 0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v002": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#002",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 0,
+      "len": 34
+     },
+     {
+      "kind": "headDrop",
+      "f": 34,
+      "len": 50
+     }
+    ]
+   },
+   "raw": {
+    "dur": 84,
+    "memeFaces": [
+     {
+      "who": "v002",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 34
+     },
+     {
+      "who": "v002",
+      "face": "dizzy_grin",
+      "f": 34,
+      "len": 50
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "BONK!",
+      "subtitle": "Mind the shelves above",
+      "kind": "goal",
+      "f": 36,
+      "to": 80,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "SUNSET"
+      ],
+      [
+       "Books",
+       "1"
+      ],
+      [
+       "Chaos",
+       "63"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 84
+    },
+    "items": [
+     {
+      "item": "anvil",
+      "from": [
+       1.0,
+       7.5,
+       3.8
+      ],
+      "land": [
+       1.0,
+       1.6,
+       3.8
+      ],
+      "f": 6,
+      "toss": 28,
+      "dur": 28,
+      "arc": 0.0
+     }
+    ],
+    "bursts": [
+     {
+      "f": 34,
+      "at": [
+       1.0,
+       2.0,
+       3.8
+      ],
+      "colors": [
+       "#ffd84d",
+       "#cbd5e1",
+       "#ffffff"
+      ],
+      "n": 14,
+      "cause": "anvil_bonk"
+     }
+    ],
+    "shake": [
+     {
+      "f": 34,
+      "amp": 0.36,
+      "len": 14
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan",
+     "time_skip"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.073,
+       0.55,
+       7.519
+      ],
+      "look": [
+       1.0,
+       4.29,
+       5.825
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 25,
+      "pos": [
+       0.435,
+       2.395,
+       7.368
+      ],
+      "look": [
+       1.0,
+       4.29,
+       5.825
+      ],
+      "fov": 42.5,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 26,
+      "pos": [
+       1.0,
+       1.165,
+       6.045
+      ],
+      "look": [
+       1.0,
+       4.29,
+       5.825
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 35,
+      "pos": [
+       1.0,
+       1.165,
+       6.045
+      ],
+      "look": [
+       1.0,
+       4.29,
+       5.825
+      ],
+      "fov": 34.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 83,
+      "pos": [
+       1.0,
+       1.165,
+       6.045
+      ],
+      "look": [
+       1.0,
+       4.29,
+       5.825
+      ],
+      "fov": 30.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v002",
+      "f": [
+       0,
+       26
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v002"
+   ],
+   "fit": false
+  },
+  "10": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "medium",
+    "subject": "v003",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "v003",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 10,
+      "fov": 48,
+      "end": 28,
+      "azimuthTo": -22.0,
+      "elevationTo": 7.0,
+      "fovTo": 40.5,
+      "move": "whip",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "v003",
+      "start": 28,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 46.0,
+      "end": "end",
+      "azimuthTo": 0.0,
+      "elevationTo": 2,
+      "fovTo": 36.0,
+      "move": "push",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v003": {
+     "walk": {
+      "via": [
+       [
+        3.0,
+        0.0,
+        2.15
+       ],
+       [
+        3.0,
+        0.0,
+        1.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09,
+      "autoIdle": true,
+      "stopF": 13
+     },
+     "facing": -135.0,
+     "look": [
+      4.5,
+      0.85,
+      -0.5
+     ],
+     "at": [
+      3.0,
+      0.0,
+      2.15
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v003": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#003",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 14,
+      "len": 12,
+      "target": [
+       4.5,
+       0.85,
+       -0.5
+      ]
+     },
+     {
+      "kind": "bounce",
+      "f": 32,
+      "len": 52
+     }
+    ]
+   },
+   "raw": {
+    "dur": 88,
+    "memeFaces": [
+     {
+      "who": "v003",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 18
+     },
+     {
+      "who": "v003",
+      "face": "manic_kid",
+      "f": 18,
+      "len": 14
+     },
+     {
+      "who": "v003",
+      "face": "wrinkle_shock",
+      "f": 32,
+      "len": 56
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "SUNSET"
+      ],
+      [
+       "Books",
+       "2"
+      ],
+      [
+       "Chaos",
+       "68"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 88
+    },
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       4.5,
+       0.85,
+       -0.5
+      ],
+      "land": [
+       4.5,
+       1.5,
+       0.1
+      ],
+      "f": 26,
+      "toss": 10,
+      "dur": 10,
+      "arc": 0.35
+     }
+    ],
+    "chests": [
+     {
+      "at": [
+       4,
+       0,
+       -1
+      ],
+      "facing": "south",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        18,
+        1
+       ]
+      ]
+     }
+    ],
+    "shake": [
+     {
+      "f": 32,
+      "amp": 0.16,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       6.182,
+       1.555,
+       0.799
+      ],
+      "look": [
+       3.6,
+       0.945,
+       1.09
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 9,
+      "pos": [
+       6.207,
+       1.373,
+       0.67
+      ],
+      "look": [
+       3.6,
+       0.945,
+       1.019
+      ],
+      "fov": 40.5,
+      "ease": "expoOut"
+     },
+     {
+      "f": 28,
+      "pos": [
+       4.59,
+       1.261,
+       0.19
+      ],
+      "look": [
+       3.6,
+       1.182,
+       0.868
+      ],
+      "fov": 46.0,
+      "ease": "linear"
+     },
+     {
+      "f": 87,
+      "pos": [
+       4.59,
+       1.261,
+       -0.59
+      ],
+      "look": [
+       3.6,
+       1.182,
+       0.4
+      ],
+      "fov": 36.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v003",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v003"
+   ],
+   "fit": false
+  },
+  "11": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "v004",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "v004",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 8,
+      "fov": 48,
+      "end": 41,
+      "azimuthTo": -17.0,
+      "elevationTo": 4.0,
+      "fovTo": 43.0,
+      "move": "pull_back",
+      "ease": "inOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "gag_snap",
+      "subject": "v004",
+      "start": 41,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 44.0,
+      "end": "end",
+      "azimuthTo": 5.0,
+      "elevationTo": -1.0,
+      "fovTo": 34.0,
+      "move": "crane",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v004": {
+     "walk": {
+      "via": [
+       [
+        -5.0,
+        0.0,
+        4.05
+       ],
+       [
+        -5.0,
+        0.0,
+        2.9
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07,
+      "autoIdle": true,
+      "stopF": 17
+     },
+     "facing": -180.0,
+     "look": [
+      3.6,
+      1.2,
+      0.2
+     ],
+     "at": [
+      -5.0,
+      0.0,
+      4.05
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v004": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#004",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": 41
+     },
+     {
+      "kind": "lean",
+      "f": 6,
+      "len": 35
+     },
+     {
+      "kind": "idea",
+      "f": 41,
+      "len": 41
+     }
+    ]
+   },
+   "raw": {
+    "dur": 82,
+    "memeFaces": [
+     {
+      "who": "v004",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 41
+     },
+     {
+      "who": "v004",
+      "face": "manic_kid",
+      "f": 41,
+      "len": 41
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "SUNSET"
+      ],
+      [
+       "Books",
+       "2"
+      ],
+      [
+       "Chaos",
+       "72"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 82
+    },
+    "worldMarks": [
+     {
+      "at": [
+       -5.0,
+       2.55,
+       2.9
+      ],
+      "text": "!",
+      "color": "#ffd84d",
+      "scale": 1.15,
+      "from": 41,
+      "to": 82
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -3.698,
+       1.496,
+       0.827
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       4.05
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 41,
+      "pos": [
+       -5.0,
+       1.099,
+       0.859
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.468
+      ],
+      "fov": 44.0,
+      "ease": "linear"
+     },
+     {
+      "f": 81,
+      "pos": [
+       -4.15,
+       0.962,
+       0.433
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       2.9
+      ],
+      "fov": 34.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v004",
+      "f": [
+       0,
+       41
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v004"
+   ],
+   "fit": false
+  },
+  "12": {
+   "set": "square-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "v003",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "v003",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 10,
+      "fov": 48,
+      "end": 28,
+      "azimuthTo": -22.0,
+      "elevationTo": 7.0,
+      "fovTo": 40.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "v003",
+      "start": 28,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 46.0,
+      "end": "end",
+      "azimuthTo": 5.0,
+      "elevationTo": 2,
+      "fovTo": 36.0,
+      "move": "pull_back",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v003": {
+     "walk": {
+      "via": [
+       [
+        3.0,
+        0.0,
+        2.15
+       ],
+       [
+        3.0,
+        0.0,
+        1.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09,
+      "autoIdle": true,
+      "stopF": 13
+     },
+     "facing": -135.0,
+     "look": [
+      4.5,
+      0.85,
+      -0.5
+     ],
+     "at": [
+      3.0,
+      0.0,
+      2.15
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v003": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#003",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 14,
+      "len": 12,
+      "target": [
+       4.5,
+       0.85,
+       -0.5
+      ]
+     },
+     {
+      "kind": "panicJump",
+      "f": 32,
+      "len": 38
+     }
+    ]
+   },
+   "raw": {
+    "dur": 74,
+    "memeFaces": [
+     {
+      "who": "v003",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 18
+     },
+     {
+      "who": "v003",
+      "face": "derp_bandaid",
+      "f": 18,
+      "len": 14
+     },
+     {
+      "who": "v003",
+      "face": "jaw_scream",
+      "f": 32,
+      "len": 42
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "KABOOM!",
+      "subtitle": "#004 rigged the return chest",
+      "kind": "challenge",
+      "f": 28,
+      "to": 68,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Books",
+       "0"
+      ],
+      [
+       "Chaos",
+       "88"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 74
+    },
+    "items": [
+     {
+      "item": "tnt",
+      "from": [
+       4.5,
+       0.85,
+       -0.5
+      ],
+      "land": [
+       4.5,
+       1.5,
+       0.1
+      ],
+      "f": 26,
+      "toss": 10,
+      "dur": 10,
+      "arc": 0.35
+     }
+    ],
+    "bursts": [
+     {
+      "f": 26,
+      "at": [
+       4.5,
+       0.85,
+       -0.5
+      ],
+      "colors": [
+       "#ffd84d",
+       "#4ade80",
+       "#ffffff"
+      ],
+      "n": 10,
+      "cause": "chest_boom"
+     }
+    ],
+    "booms": [
+     {
+      "f": 32,
+      "at": [
+       4.5,
+       0.85,
+       -0.5
+      ],
+      "fuse": 45,
+      "power": 4.5,
+      "size": 1.1,
+      "smoke": 24,
+      "flash": 2
+     }
+    ],
+    "chests": [
+     {
+      "at": [
+       4,
+       0,
+       -1
+      ],
+      "facing": "south",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        18,
+        1
+       ]
+      ]
+     }
+    ],
+    "shake": [
+     {
+      "f": 32,
+      "amp": 0.34,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       6.182,
+       1.555,
+       0.799
+      ],
+      "look": [
+       3.6,
+       0.945,
+       1.09
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 28,
+      "pos": [
+       4.59,
+       1.261,
+       0.119
+      ],
+      "look": [
+       3.6,
+       1.182,
+       0.825
+      ],
+      "fov": 46.0,
+      "ease": "linear"
+     },
+     {
+      "f": 73,
+      "pos": [
+       4.445,
+       1.261,
+       -0.723
+      ],
+      "look": [
+       3.6,
+       1.182,
+       0.4
+      ],
+      "fov": 36.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v003",
+      "f": [
+       0,
+       28
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v003"
+   ],
+   "fit": false
+  },
+  "13": {
+   "set": "square-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "targets": [
+      "v001",
+      "v002",
+      "v003",
+      "v004"
+     ],
+     "pad": 1.6
+    },
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "targets": [
+        "v001",
+        "v002",
+        "v003",
+        "v004"
+       ],
+       "pad": 1.6
+      },
+      "start": 0,
+      "azimuth": 0,
+      "elevation": 10,
+      "fov": 54,
+      "end": 24,
+      "azimuthTo": 0,
+      "elevationTo": 7.0,
+      "fovTo": 46.5,
+      "move": "snap_zoom",
+      "ease": "cubicOut",
+      "size": "wide",
+      "sizeTo": "wide"
+     },
+     {
+      "shot": "low_angle",
+      "subject": "v001",
+      "start": 24,
+      "azimuth": -10,
+      "elevation": -2,
+      "fov": 46.0,
+      "end": "end",
+      "azimuthTo": -10,
+      "elevationTo": -2,
+      "fovTo": 36.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v001": {
+     "at": [
+      -2.2,
+      0.0,
+      4.2
+     ],
+     "facing": -127.2,
+     "look": [
+      4.0,
+      0.6,
+      -0.5
+     ]
+    },
+    "v002": {
+     "at": [
+      -0.4,
+      0.0,
+      4.8
+     ],
+     "facing": -140.3,
+     "look": [
+      4.0,
+      0.6,
+      -0.5
+     ]
+    },
+    "v003": {
+     "at": [
+      1.5,
+      0.0,
+      4.2
+     ],
+     "facing": -152.0,
+     "look": [
+      4.0,
+      0.6,
+      -0.5
+     ]
+    },
+    "v004": {
+     "at": [
+      3.2,
+      0.0,
+      4.7
+     ],
+     "facing": -171.3,
+     "look": [
+      4.0,
+      0.6,
+      -0.5
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v001": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#001",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 0,
+      "len": 18
+     },
+     {
+      "kind": "panicJump",
+      "f": 18,
+      "len": 44
+     }
+    ],
+    "v002": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#002",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 0,
+      "len": 18
+     },
+     {
+      "kind": "headDrop",
+      "f": 18,
+      "len": 44
+     }
+    ],
+    "v003": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#003",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 0,
+      "len": 18
+     },
+     {
+      "kind": "panicJump",
+      "f": 18,
+      "len": 44
+     }
+    ],
+    "v004": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#004",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 0,
+      "len": 18
+     },
+     {
+      "kind": "headDrop",
+      "f": 18,
+      "len": 44
+     }
+    ]
+   },
+   "raw": {
+    "dur": 66,
+    "memeFaces": [
+     {
+      "who": "v001",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 18
+     },
+     {
+      "who": "v001",
+      "face": "wrinkle_tear",
+      "f": 18,
+      "len": 48
+     },
+     {
+      "who": "v002",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 18
+     },
+     {
+      "who": "v002",
+      "face": "wrinkle_tear",
+      "f": 18,
+      "len": 48
+     },
+     {
+      "who": "v003",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 18
+     },
+     {
+      "who": "v003",
+      "face": "wrinkle_tear",
+      "f": 18,
+      "len": 48
+     },
+     {
+      "who": "v004",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 18
+     },
+     {
+      "who": "v004",
+      "face": "wrinkle_tear",
+      "f": 18,
+      "len": 48
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Books",
+       "0"
+      ],
+      [
+       "Chaos",
+       "92"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 66
+    },
+    "items": [
+     {
+      "item": "book",
+      "from": [
+       4.0,
+       0.6,
+       -0.5
+      ],
+      "land": [
+       4.0,
+       0.6,
+       -0.5
+      ],
+      "f": 0,
+      "toss": 1,
+      "dur": 1,
+      "arc": 0.0
+     }
+    ],
+    "shake": [
+     {
+      "f": 18,
+      "amp": 0.24,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.557,
+       2.812,
+       14.501
+      ],
+      "look": [
+       2.035,
+       4.29,
+       2.575
+      ],
+      "fov": 54.0,
+      "ease": "linear"
+     },
+     {
+      "f": 9,
+      "pos": [
+       2.573,
+       2.111,
+       14.58
+      ],
+      "look": [
+       1.915,
+       0.845,
+       2.485
+      ],
+      "fov": 46.5,
+      "ease": "expoOut"
+     },
+     {
+      "f": 23,
+      "pos": [
+       2.573,
+       2.111,
+       14.58
+      ],
+      "look": [
+       1.915,
+       0.845,
+       2.485
+      ],
+      "fov": 43.0,
+      "ease": "linear"
+     },
+     {
+      "f": 24,
+      "pos": [
+       0.76,
+       0.729,
+       2.679
+      ],
+      "look": [
+       0.28,
+       0.845,
+       2.32
+      ],
+      "fov": 46.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 33,
+      "pos": [
+       0.76,
+       0.729,
+       2.679
+      ],
+      "look": [
+       0.28,
+       0.845,
+       2.32
+      ],
+      "fov": 36.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 65,
+      "pos": [
+       0.76,
+       0.729,
+       2.679
+      ],
+      "look": [
+       0.28,
+       0.845,
+       2.32
+      ],
+      "fov": 32.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v001",
+      "f": [
+       0,
+       24
+      ]
+     },
+     {
+      "id": "v002",
+      "f": [
+       0,
+       24
+      ]
+     },
+     {
+      "id": "v003",
+      "f": [
+       0,
+       24
+      ]
+     },
+     {
+      "id": "v004",
+      "f": [
+       0,
+       24
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v001",
+    "v002",
+    "v003",
+    "v004"
+   ],
+   "fit": false
+  },
+  "14": {
+   "set": "square-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "v005",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "v005",
+      "start": 0,
+      "azimuth": -18,
+      "elevation": 4,
+      "fov": 50,
+      "end": 21,
+      "azimuthTo": -18.0,
+      "elevationTo": 1.0,
+      "fovTo": 42.5,
+      "move": "whip",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        2.0,
+        3.35,
+        2.2
+       ],
+       "h": 1.1
+      },
+      "start": 21,
+      "azimuth": 8,
+      "elevation": -10,
+      "fov": 44,
+      "end": 42,
+      "azimuthTo": 3.0,
+      "elevationTo": -4.0,
+      "fovTo": 39.0,
+      "move": "push",
+      "ease": "inOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": "v005",
+      "start": 42,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 48.0,
+      "end": "end",
+      "azimuthTo": 5.0,
+      "elevationTo": 2,
+      "fovTo": 38.0,
+      "move": "pull_back",
+      "ease": "expoOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v005": {
+     "walk": {
+      "via": [
+       [
+        -0.1,
+        0.0,
+        4.75
+       ],
+       [
+        1.0,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08,
+      "autoIdle": true,
+      "stopF": 16
+     },
+     "facing": -153.4,
+     "look": [
+      2.0,
+      3.6,
+      2.2
+     ],
+     "at": [
+      -0.1,
+      0.0,
+      4.75
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v005": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#005",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 10,
+      "len": 52
+     }
+    ]
+   },
+   "raw": {
+    "dur": 64,
+    "memeFaces": [
+     {
+      "who": "v005",
+      "face": "wrinkle_tear",
+      "f": 0,
+      "len": 42
+     },
+     {
+      "who": "v005",
+      "face": "manic_kid",
+      "f": 42,
+      "len": 22
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Books",
+       "1"
+      ],
+      [
+       "Chaos",
+       "94"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 64
+    },
+    "items": [
+     {
+      "item": "golden_apple",
+      "from": [
+       2.0,
+       3.6,
+       2.2
+      ],
+      "land": [
+       2.0,
+       3.6,
+       2.2
+      ],
+      "f": 64,
+      "toss": 1,
+      "dur": 1,
+      "arc": 0.0,
+      "holdBefore": true
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       1.132,
+       1.253,
+       1.472
+      ],
+      "look": [
+       0.845,
+       2.34,
+       3.603
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 9,
+      "pos": [
+       1.292,
+       1.069,
+       1.386
+      ],
+      "look": [
+       1.058,
+       4.29,
+       2.814
+      ],
+      "fov": 42.5,
+      "ease": "expoOut"
+     },
+     {
+      "f": 21,
+      "pos": [
+       2.359,
+       3.512,
+       4.752
+      ],
+      "look": [
+       2.127,
+       5.463,
+       1.454
+      ],
+      "fov": 44.0,
+      "ease": "linear"
+     },
+     {
+      "f": 42,
+      "pos": [
+       3.344,
+       1.13,
+       2.157
+      ],
+      "look": [
+       1.54,
+       4.29,
+       2.573
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 63,
+      "pos": [
+       -0.337,
+       1.13,
+       0.957
+      ],
+      "look": [
+       1.907,
+       4.29,
+       2.389
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v005",
+      "f": [
+       0,
+       21
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v005"
+   ],
+   "fit": false
+  },
+  "15": {
+   "set": "square-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "v005",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "low_angle",
+      "subject": "v005",
+      "start": 0,
+      "azimuth": -16,
+      "elevation": -4,
+      "fov": 48,
+      "end": 27,
+      "azimuthTo": -11.0,
+      "elevationTo": -6.0,
+      "fovTo": 40.5,
+      "move": "crane",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        2.0,
+        1.45,
+        2.8
+       ],
+       "h": 2.4
+      },
+      "start": 27,
+      "azimuth": 10,
+      "elevation": 10,
+      "fov": 48,
+      "end": "end",
+      "azimuthTo": 5.0,
+      "elevationTo": 7.0,
+      "fovTo": 40.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v005": {
+     "walk": {
+      "via": [
+       [
+        2.0,
+        0.0,
+        3.35
+       ],
+       [
+        2.0,
+        0.0,
+        2.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08,
+      "autoIdle": true,
+      "stopF": 14
+     },
+     "facing": -180.0,
+     "look": [
+      2.0,
+      1.2,
+      1.5
+     ],
+     "at": [
+      2.0,
+      0.0,
+      3.35
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v005": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#005",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 5,
+      "len": 12
+     },
+     {
+      "kind": "stomp",
+      "f": 15,
+      "len": 18
+     },
+     {
+      "kind": "headDrop",
+      "f": 27,
+      "len": 20
+     },
+     {
+      "kind": "doubleTake",
+      "f": 46,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "dur": 68,
+    "memeFaces": [
+     {
+      "who": "v005",
+      "face": "wojak_grimace",
+      "f": 0,
+      "len": 27
+     },
+     {
+      "who": "v005",
+      "face": "wrinkle_shock",
+      "f": 27,
+      "len": 41
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Books",
+       "1"
+      ],
+      [
+       "Chaos",
+       "96"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 68
+    },
+    "items": [
+     {
+      "item": "golden_apple",
+      "from": [
+       2.0,
+       3.6,
+       2.2
+      ],
+      "land": [
+       2.0,
+       0.25,
+       2.8
+      ],
+      "f": 27,
+      "toss": 19,
+      "dur": 19,
+      "arc": 0.0,
+      "holdBefore": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 19,
+      "at": [
+       2.0,
+       3.2,
+       2.2
+      ],
+      "colors": [
+       "#5ea832",
+       "#3f7a22",
+       "#8bc34a"
+      ],
+      "n": 12,
+      "cause": "leaf_shake"
+     }
+    ],
+    "shake": [
+     {
+      "f": 19,
+      "amp": 0.28,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       4.135,
+       0.776,
+       0.805
+      ],
+      "look": [
+       2.0,
+       1.008,
+       3.35
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 27,
+      "pos": [
+       2.875,
+       3.49,
+       7.761
+      ],
+      "look": [
+       2.0,
+       2.602,
+       2.8
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 67,
+      "pos": [
+       2.442,
+       3.225,
+       7.857
+      ],
+      "look": [
+       2.0,
+       2.602,
+       2.8
+      ],
+      "fov": 40.5,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v005",
+      "f": [
+       0,
+       27
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v005"
+   ],
+   "fit": false
+  },
+  "16": {
+   "set": "market-alley",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:v005,golem",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "two:v005,golem",
+      "start": 0,
+      "azimuth": -12,
+      "elevation": 8,
+      "fov": 54,
+      "end": 35,
+      "azimuthTo": -12,
+      "elevationTo": 4.0,
+      "fovTo": 49.0,
+      "move": "snap_zoom",
+      "ease": "inOut",
+      "size": "wide",
+      "sizeTo": "wide"
+     },
+     {
+      "shot": "whip_pan",
+      "subject": "v005",
+      "start": 35,
+      "azimuth": 32,
+      "elevation": 6,
+      "fov": 44,
+      "end": "end",
+      "azimuthTo": 32,
+      "elevationTo": 3.0,
+      "fovTo": 40.0,
+      "move": "snap_zoom",
+      "ease": "expoOut",
+      "size": "full",
+      "sizeTo": "full"
+     }
+    ]
+   },
+   "figs": {
+    "v005": {
+     "walk": {
+      "via": [
+       [
+        -3.2,
+        0.0,
+        3.2
+       ],
+       [
+        4.6,
+        0.0,
+        3.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.16,
+      "autoIdle": true,
+      "stopF": 49
+     },
+     "gait": "run",
+     "at": [
+      -3.2,
+      0.0,
+      3.2
+     ]
+    },
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -5.8,
+        0.0,
+        3.6
+       ],
+       [
+        1.8,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 4,
+      "speed": 0.15,
+      "autoIdle": true,
+      "stopF": 55
+     },
+     "gait": "run",
+     "look": "v005",
+     "at": [
+      -5.8,
+      0.0,
+      3.6
+     ],
+     "facing": -90.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-v005-golden-apple",
+     "item": "golden_apple",
+     "heldBy": "v005"
+    }
+   ],
+   "acts": {
+    "v005": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#005",
+      "len": 999
+     },
+     {
+      "kind": "panicJump",
+      "f": 4,
+      "len": 20
+     },
+     {
+      "kind": "armsUp",
+      "f": 26,
+      "len": 40
+     }
+    ],
+    "golem": [
+     {
+      "kind": "stomp",
+      "f": 18,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "dur": 70,
+    "memeFaces": [
+     {
+      "who": "v005",
+      "face": "jaw_scream",
+      "f": 0,
+      "len": 70
+     },
+     {
+      "who": "golem",
+      "face": "wrinkle_shock",
+      "f": 0,
+      "len": 70
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "RUN!",
+      "subtitle": "The librarian's golem woke up",
+      "kind": "goal",
+      "f": 10,
+      "to": 64,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Books",
+       "1"
+      ],
+      [
+       "Chaos",
+       "99"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 70
+    },
+    "held": {
+     "v005": [
+      {
+       "f": 0,
+       "item": "golden_apple"
+      }
+     ]
+    },
+    "tags": [
+     "tight_gag",
+     "allow_pan",
+     "time_skip"
+    ],
+    "whip": [
+     {
+      "f": 35,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       3.964,
+       2.996,
+       9.719
+      ],
+      "look": [
+       -4.5,
+       1.512,
+       3.4
+      ],
+      "fov": 54.0,
+      "ease": "linear"
+     },
+     {
+      "f": 9,
+      "pos": [
+       1.719,
+       2.258,
+       12.723
+      ],
+      "look": [
+       -3.496,
+       1.512,
+       3.413
+      ],
+      "fov": 49.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 34,
+      "pos": [
+       1.719,
+       2.258,
+       12.723
+      ],
+      "look": [
+       -3.496,
+       1.512,
+       3.413
+      ],
+      "fov": 45.5,
+      "ease": "linear"
+     },
+     {
+      "f": 35,
+      "pos": [
+       3.84,
+       1.384,
+       1.483
+      ],
+      "look": [
+       0.757,
+       1.008,
+       3.301
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 44,
+      "pos": [
+       4.871,
+       1.196,
+       1.501
+      ],
+      "look": [
+       1.774,
+       1.008,
+       3.328
+      ],
+      "fov": 40.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 69,
+      "pos": [
+       4.871,
+       1.196,
+       1.501
+      ],
+      "look": [
+       1.774,
+       1.008,
+       3.328
+      ],
+      "fov": 36.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v005",
+      "f": [
+       0,
+       35
+      ]
+     },
+     {
+      "id": "golem",
+      "f": [
+       0,
+       35
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v005",
+    "golem"
+   ],
+   "fit": false
+  },
+  "17": {
+   "set": "square-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "v004",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "high_angle",
+      "subject": "v004",
+      "start": 0,
+      "azimuth": -14,
+      "elevation": 24,
+      "fov": 50,
+      "end": 18,
+      "azimuthTo": -14.0,
+      "elevationTo": 21.0,
+      "fovTo": 42.5,
+      "move": "snap_zoom",
+      "ease": "cubicOut",
+      "size": "wide",
+      "sizeTo": "wide"
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "v004",
+      "start": 18,
+      "azimuth": 0,
+      "elevation": 4,
+      "fov": 44.0,
+      "end": "end",
+      "azimuthTo": 0.0,
+      "elevationTo": 4,
+      "fovTo": 34.0,
+      "move": "whip",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v004": {
+     "at": [
+      0.8,
+      0.0,
+      3.6
+     ],
+     "facing": 0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "v004": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#004",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 0,
+      "len": 26
+     },
+     {
+      "kind": "headDrop",
+      "f": 26,
+      "len": 38
+     }
+    ]
+   },
+   "raw": {
+    "dur": 64,
+    "memeFaces": [
+     {
+      "who": "v004",
+      "face": "derp_bandaid",
+      "f": 0,
+      "len": 26
+     },
+     {
+      "who": "v004",
+      "face": "dizzy_grin",
+      "f": 26,
+      "len": 38
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "BONK!",
+      "subtitle": "Karma shelved #004",
+      "kind": "challenge",
+      "f": 28,
+      "to": 60,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "NIGHT"
+      ],
+      [
+       "Books",
+       "1"
+      ],
+      [
+       "Chaos",
+       "100"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 64
+    },
+    "items": [
+     {
+      "item": "anvil",
+      "from": [
+       0.8,
+       7.5,
+       3.6
+      ],
+      "land": [
+       0.8,
+       1.6,
+       3.6
+      ],
+      "f": 6,
+      "toss": 20,
+      "dur": 20,
+      "arc": 0.0
+     }
+    ],
+    "bursts": [
+     {
+      "f": 26,
+      "at": [
+       0.8,
+       2.0,
+       3.6
+      ],
+      "colors": [
+       "#ffd84d",
+       "#cbd5e1",
+       "#ffffff"
+      ],
+      "n": 14,
+      "cause": "anvil_bonk"
+     }
+    ],
+    "shake": [
+     {
+      "f": 26,
+      "amp": 0.36,
+      "len": 14
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan"
+    ],
+    "whip": [
+     {
+      "f": 18,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -0.127,
+       0.55,
+       7.319
+      ],
+      "look": [
+       0.8,
+       4.29,
+       5.625
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 9,
+      "pos": [
+       -0.074,
+       2.395,
+       7.106
+      ],
+      "look": [
+       0.8,
+       4.29,
+       5.625
+      ],
+      "fov": 42.5,
+      "ease": "expoOut"
+     },
+     {
+      "f": 17,
+      "pos": [
+       -0.074,
+       2.395,
+       7.106
+      ],
+      "look": [
+       0.8,
+       4.29,
+       5.625
+      ],
+      "fov": 39.0,
+      "ease": "linear"
+     },
+     {
+      "f": 18,
+      "pos": [
+       0.8,
+       1.165,
+       5.845
+      ],
+      "look": [
+       0.8,
+       4.29,
+       5.625
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 27,
+      "pos": [
+       0.8,
+       1.165,
+       5.845
+      ],
+      "look": [
+       0.8,
+       4.29,
+       5.625
+      ],
+      "fov": 34.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 63,
+      "pos": [
+       0.8,
+       1.165,
+       5.845
+      ],
+      "look": [
+       0.8,
+       4.29,
+       5.625
+      ],
+      "fov": 32.0,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v004",
+      "f": [
+       0,
+       18
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v004"
+   ],
+   "fit": false
+  },
+  "18": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "medium",
+    "subject": "v005",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "v005",
+      "start": 0,
+      "azimuth": -16,
+      "elevation": 8,
+      "fov": 48,
+      "end": 22,
+      "azimuthTo": -16.0,
+      "elevationTo": 5.0,
+      "fovTo": 40.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "v005",
+      "start": 22,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 42.0,
+      "end": "end",
+      "azimuthTo": 5.0,
+      "elevationTo": 2,
+      "fovTo": 34.0,
+      "move": "pull_back",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v005": {
+     "walk": {
+      "via": [
+       [
+        0.9,
+        0.0,
+        4.2
+       ],
+       [
+        1.444,
+        0.0,
+        3.508
+       ]
+      ],
+      "start": 0,
+      "speed": 0.11,
+      "autoIdle": true,
+      "stopF": 9
+     },
+     "facing": -141.9,
+     "look": [
+      2.0,
+      0.25,
+      2.8
+     ],
+     "at": [
+      0.9,
+      0.0,
+      4.2
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-v005-golden-apple",
+     "item": "golden_apple",
+     "heldBy": "v005"
+    }
+   ],
+   "acts": {
+    "v005": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#005",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 8,
+      "len": 14,
+      "target": [
+       2.0,
+       0.25,
+       2.8
+      ]
+     },
+     {
+      "kind": "lookHands",
+      "f": 18,
+      "len": 18
+     },
+     {
+      "kind": "bounce",
+      "f": 28,
+      "len": 28
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "dur": 76,
+    "memeFaces": [
+     {
+      "who": "v005",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 28
+     },
+     {
+      "who": "v005",
+      "face": "manic_kid",
+      "f": 28,
+      "len": 48
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "SUNRISE"
+      ],
+      [
+       "Books",
+       "2"
+      ],
+      [
+       "Chaos",
+       "10"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 76
+    },
+    "items": [
+     {
+      "item": "golden_apple",
+      "from": [
+       2.0,
+       0.25,
+       2.8
+      ],
+      "land": [
+       2.0,
+       0.25,
+       2.8
+      ],
+      "f": 0,
+      "toss": 1,
+      "dur": 1,
+      "arc": 0.0,
+      "pickup": {
+       "f": 14,
+       "by": "v005",
+       "len": 6,
+       "height": 1.0
+      }
+     }
+    ],
+    "held": {
+     "v005": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 19,
+       "item": "golden_apple"
+      }
+     ]
+    },
+    "bursts": [
+     {
+      "f": 28,
+      "at": [
+       1.444,
+       1.35,
+       3.758
+      ],
+      "colors": [
+       "#ffd84d",
+       "#f59e0b",
+       "#fef08a"
+      ],
+      "n": 8,
+      "cause": "eat_crumbs"
+     },
+     {
+      "f": 40,
+      "at": [
+       1.444,
+       1.35,
+       3.758
+      ],
+      "colors": [
+       "#ffd84d",
+       "#f59e0b",
+       "#fef08a"
+      ],
+      "n": 6,
+      "cause": "eat_crumbs"
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan",
+     "time_skip"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       3.716,
+       1.193,
+       2.162
+      ],
+      "look": [
+       1.34,
+       0.705,
+       3.64
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 22,
+      "pos": [
+       1.607,
+       1.021,
+       1.816
+      ],
+      "look": [
+       1.436,
+       0.942,
+       3.518
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 75,
+      "pos": [
+       3.332,
+       1.021,
+       2.287
+      ],
+      "look": [
+       1.666,
+       0.942,
+       3.225
+      ],
+      "fov": 34.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v005",
+      "f": [
+       0,
+       22
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v005"
+   ],
+   "fit": false
+  },
+  "19": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:v005,v003",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:v005,v003",
+      "start": 0,
+      "azimuth": 0,
+      "elevation": 8,
+      "fov": 48,
+      "end": 36,
+      "azimuthTo": 5.0,
+      "elevationTo": 5.0,
+      "fovTo": 40.5,
+      "move": "crane",
+      "ease": "cubicOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "wide",
+      "subject": "two:v005,v003",
+      "start": 36,
+      "azimuth": -10,
+      "elevation": 12,
+      "fov": 54,
+      "end": "end",
+      "azimuthTo": -10.0,
+      "elevationTo": 9.0,
+      "fovTo": 46.5,
+      "move": "push",
+      "ease": "cubicOut",
+      "size": "wide",
+      "sizeTo": "wide"
+     }
+    ]
+   },
+   "figs": {
+    "v005": {
+     "walk": {
+      "via": [
+       [
+        -0.55,
+        0.0,
+        3.6
+       ],
+       [
+        0.2,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08,
+      "autoIdle": true,
+      "stopF": 10
+     },
+     "facing": -90.0,
+     "look": "v003",
+     "at": [
+      -0.55,
+      0.0,
+      3.6
+     ]
+    },
+    "v003": {
+     "at": [
+      2.1,
+      0.0,
+      3.6
+     ],
+     "facing": 90.0,
+     "look": "v005"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-v005-book",
+     "item": "book",
+     "heldBy": "v005"
+    },
+    {
+     "id": "held-v003-book",
+     "item": "book",
+     "heldBy": "v003"
+    }
+   ],
+   "acts": {
+    "v005": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#005",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 20,
+      "len": 14,
+      "target": [
+       2.1,
+       1.05,
+       3.6
+      ]
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 42,
+      "len": 32
+     }
+    ],
+    "v003": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#003",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 24,
+      "len": 14,
+      "target": [
+       0.2,
+       1.05,
+       3.6
+      ]
+     },
+     {
+      "kind": "bounce",
+      "f": 38,
+      "len": 36
+     }
+    ]
+   },
+   "raw": {
+    "dur": 78,
+    "memeFaces": [
+     {
+      "who": "v005",
+      "face": "derp_bandaid",
+      "f": 0,
+      "len": 36
+     },
+     {
+      "who": "v005",
+      "face": "manic_kid",
+      "f": 36,
+      "len": 42
+     },
+     {
+      "who": "v003",
+      "face": "wrinkle_tear",
+      "f": 0,
+      "len": 32
+     },
+     {
+      "who": "v003",
+      "face": "manic_kid",
+      "f": 32,
+      "len": 46
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "Challenge Complete!",
+      "subtitle": "The book is finally shelved",
+      "kind": "challenge",
+      "f": 28,
+      "to": 74,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "SUNRISE"
+      ],
+      [
+       "Books",
+       "2"
+      ],
+      [
+       "Chaos",
+       "0"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 78
+    },
+    "items": [
+     {
+      "item": "book",
+      "from": [
+       0.2,
+       1.05,
+       3.6
+      ],
+      "land": [
+       2.1,
+       1.05,
+       3.6
+      ],
+      "f": 24,
+      "toss": 6,
+      "dur": 6,
+      "arc": 0.25,
+      "pickup": {
+       "f": 25,
+       "by": "v003",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
+    "held": {
+     "v005": [
+      {
+       "f": 0,
+       "item": "book"
+      },
+      {
+       "f": 24,
+       "item": null
+      }
+     ],
+     "v003": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 30,
+       "item": "book"
+      }
+     ]
+    },
+    "tags": [
+     "tight_gag",
+     "allow_pan",
+     "time_skip"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       3.134,
+       1.975,
+       10.061
+      ],
+      "look": [
+       0.775,
+       1.008,
+       3.6
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 36,
+      "pos": [
+       2.41,
+       2.786,
+       11.834
+      ],
+      "look": [
+       0.95,
+       1.008,
+       3.6
+      ],
+      "fov": 54.0,
+      "ease": "linear"
+     },
+     {
+      "f": 77,
+      "pos": [
+       2.545,
+       2.274,
+       11.469
+      ],
+      "look": [
+       1.15,
+       1.008,
+       3.6
+      ],
+      "fov": 46.5,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v005",
+      "f": [
+       0,
+       36
+      ]
+     },
+     {
+      "id": "v003",
+      "f": [
+       0,
+       36
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v005",
+    "v003"
+   ],
+   "fit": false
+  },
+  "20": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "v001",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "v001",
+      "start": 0,
+      "azimuth": -22,
+      "elevation": 8,
+      "fov": 48,
+      "end": 36,
+      "azimuthTo": -17.0,
+      "elevationTo": 4.0,
+      "fovTo": 43.0,
+      "move": "pull_back",
+      "ease": "inOut",
+      "size": "full",
+      "sizeTo": "full"
+     },
+     {
+      "shot": "gag_snap",
+      "subject": "v001",
+      "start": 36,
+      "azimuth": 0,
+      "elevation": 2,
+      "fov": 44.0,
+      "end": "end",
+      "azimuthTo": 5.0,
+      "elevationTo": -1.0,
+      "fovTo": 34.0,
+      "move": "crane",
+      "ease": "expoOut",
+      "size": "medium",
+      "sizeTo": "medium"
+     }
+    ]
+   },
+   "figs": {
+    "v001": {
+     "walk": {
+      "via": [
+       [
+        -5.0,
+        0.0,
+        4.05
+       ],
+       [
+        -5.0,
+        0.0,
+        2.9
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07,
+      "autoIdle": true,
+      "stopF": 17
+     },
+     "facing": -180.0,
+     "look": [
+      1.2,
+      1.2,
+      3.6
+     ],
+     "at": [
+      -5.0,
+      0.0,
+      4.05
+     ]
+    },
+    "v005": {
+     "at": [
+      0.8,
+      0.0,
+      3.6
+     ],
+     "facing": -90.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "held-v005-book",
+     "item": "book",
+     "heldBy": "v005"
+    }
+   ],
+   "acts": {
+    "v001": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#001",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": 36
+     },
+     {
+      "kind": "lean",
+      "f": 6,
+      "len": 30
+     },
+     {
+      "kind": "idea",
+      "f": 36,
+      "len": 36
+     }
+    ],
+    "v005": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "#005",
+      "len": 999
+     },
+     {
+      "kind": "bounce",
+      "f": 0,
+      "len": 28
+     },
+     {
+      "kind": "lookHands",
+      "f": 28,
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "dur": 72,
+    "memeFaces": [
+     {
+      "who": "v001",
+      "face": "blank_stare_o",
+      "f": 0,
+      "len": 36
+     },
+     {
+      "who": "v001",
+      "face": "derp_bandaid",
+      "f": 36,
+      "len": 36
+     },
+     {
+      "who": "v005",
+      "face": "manic_kid",
+      "f": 0,
+      "len": 72
+     }
+    ],
+    "simToasts": [
+     {
+      "title": "Again?!",
+      "subtitle": "#001 is plotting another return...",
+      "kind": "advancement",
+      "f": 36,
+      "to": 68,
+      "icon": "emerald"
+     }
+    ],
+    "simSidebar": {
+     "title": "LIBRARY RETURNS",
+     "rows": [
+      [
+       "Phase",
+       "SUNRISE"
+      ],
+      [
+       "Books",
+       "2"
+      ],
+      [
+       "Chaos",
+       "5"
+      ],
+      [
+       "Alive",
+       "5"
+      ]
+     ],
+     "f": 0,
+     "to": 72
+    },
+    "held": {
+     "v005": [
+      {
+       "f": 0,
+       "item": "book"
+      }
+     ]
+    },
+    "worldMarks": [
+     {
+      "at": [
+       -5.0,
+       2.55,
+       2.9
+      ],
+      "text": "!",
+      "color": "#ffd84d",
+      "scale": 1.15,
+      "from": 36,
+      "to": 72
+     }
+    ],
+    "tags": [
+     "tight_gag",
+     "allow_pan",
+     "time_skip"
+    ],
+    "fadeBlack": [
+     [
+      0,
+      0.0
+     ],
+     [
+      50,
+      0.0
+     ],
+     [
+      71,
+      1.0
+     ]
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -3.698,
+       1.496,
+       0.827
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       4.05
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 36,
+      "pos": [
+       -5.0,
+       1.099,
+       0.858
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       3.467
+      ],
+      "fov": 44.0,
+      "ease": "linear"
+     },
+     {
+      "f": 71,
+      "pos": [
+       -4.15,
+       0.962,
+       0.433
+      ],
+      "look": [
+       -5.0,
+       1.008,
+       2.9
+      ],
+      "fov": 34.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "v001",
+      "f": [
+       0,
+       36
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "v001"
+   ],
+   "fit": false
+  }
+ }
+}
