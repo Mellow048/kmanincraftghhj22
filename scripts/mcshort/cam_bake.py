@@ -283,6 +283,366 @@ def _seg_dist_xz(px, pz, ax, az_, bx, bz):
     return math.hypot(wx - _t * vx, wz - _t * vz)
 
 
+_EASE_FN = {
+    "linear": lambda t: t,
+    "inOut": lambda t: 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2,
+    "cubicOut": lambda t: 1 - (1 - t) ** 3,
+    "expoOut": lambda t: 1.0 if t >= 1 else 1 - 2 ** (-10 * t),
+    "expoIn": lambda t: 0.0 if t <= 0 else 2 ** (10 * t - 10),
+    "backOut": lambda t: 1 + 2.9 * (t - 1) ** 3 + 1.9 * (t - 1) ** 2,
+    "sineInOut": lambda t: 0.5 - 0.5 * math.cos(math.pi * t),
+}
+
+
+def _cam_raw_at(keys: list[dict], f: float) -> tuple[list[float], list[float], float]:
+    """Gate-identical raw camera at frame f (mccheck motion.seg: ease of the ARRIVAL key)."""
+    keys = [k for k in keys if isinstance(k.get("f"), (int, float)) and k.get("pos") and k.get("look")]
+    if not keys:
+        return [0.0, 1.0, 6.0], [0.0, 1.0, 0.0], 46.0
+    if f <= keys[0]["f"]:
+        k0 = keys[0]
+        return list(k0["pos"]), list(k0["look"]), float(k0["fov"])
+    for i in range(1, len(keys)):
+        if f < keys[i]["f"]:
+            a, b = keys[i - 1], keys[i]
+            span = max(1, b["f"] - a["f"])
+            raw = max(0.0, min(1.0, (f - a["f"]) / span))
+            kk = _EASE_FN.get(str(b.get("ease") or "inOut"), _EASE_FN["inOut"])(raw)
+            return (
+                [a["pos"][j] + (b["pos"][j] - a["pos"][j]) * kk for j in range(3)],
+                [a["look"][j] + (b["look"][j] - a["look"][j]) * kk for j in range(3)],
+                float(a["fov"]) + (float(b["fov"]) - float(a["fov"])) * kk,
+            )
+    kl = keys[-1]
+    return list(kl["pos"]), list(kl["look"]), float(kl["fov"])
+
+
+def _cam_smooth_at(keys: list[dict], f: int) -> tuple[list[float], list[float], float]:
+    """Gate cam_at: gaussian smoothing sigma=2 (never across cuts) + handheld drift."""
+    keys = [k for k in keys if isinstance(k.get("f"), (int, float)) and k.get("pos") and k.get("look")]
+    if not keys:
+        return [0.0, 1.0, 6.0], [0.0, 1.0, 0.0], 46.0
+    cuts = [k["f"] for k in keys if k.get("cut")]
+
+    def _side(g: int) -> int:
+        for c in cuts:
+            if f < c and g >= c:
+                return c - 1
+            if f >= c and g < c:
+                return c
+        return g
+
+    pos, look, fov, ws = [0.0] * 3, [0.0] * 3, 0.0, 0.0
+    for i in range(-4, 5):
+        w = math.exp(-(i * i) / 8.0)
+        pp, ll, fv = _cam_raw_at(keys, _side(f + i))
+        for j in range(3):
+            pos[j] += pp[j] * w
+            look[j] += ll[j] * w
+        fov += fv * w
+        ws += w
+    pos = [v / ws for v in pos]
+    look = [v / ws for v in look]
+    fov /= ws
+    pos[0] += math.sin(f / 23) * 0.015
+    pos[1] += math.sin(f / 29) * 0.012
+    return pos, look, fov
+
+
+def _pose_bad(pos, look, fov, solids, actor_pts, subj_ids, aspect, tags: list | None = None) -> int:
+    """Count gate FAIL conditions for one evaluated pose (mcq CAM_SOLID/BLOCKED/HEAD_CUT/SEE)."""
+    bad = 0
+    if pos[1] < 0.45:
+        bad += 1
+        if tags is not None:
+            tags.append("low")
+    # CAM_SOLID: inside a solid cell or within ~0.25m of a face (box +-0.30 with margin)
+    _hit = False
+    for _cx in range(math.floor(pos[0] - 0.30), math.floor(pos[0] + 0.30) + 1):
+        for _cy in range(math.floor(pos[1] - 0.30), math.floor(pos[1] + 0.30) + 1):
+            for _cz in range(math.floor(pos[2] - 0.30), math.floor(pos[2] + 0.30) + 1):
+                if (_cx, _cy, _cz) in solids:
+                    _hit = True
+                    break
+            if _hit:
+                break
+        if _hit:
+            break
+    if _hit:
+        bad += 1
+        if tags is not None:
+            tags.append("solid")
+    fx, fy, fz = look[0] - pos[0], look[1] - pos[1], look[2] - pos[2]
+    fl = math.sqrt(fx * fx + fy * fy + fz * fz) or 1e-6
+    fx, fy, fz = fx / fl, fy / fl, fz / fl
+    rx, rz = -fz, fx
+    rl = math.hypot(rx, rz) or 1e-6
+    rx, rz = rx / rl, rz / rl
+    ux, uy, uz = -rz * fy, rz * fx - rx * fz, rx * fy
+    th = math.tan(math.radians(max(5.0, min(120.0, fov))) * 0.5)
+    tw = th * aspect
+
+    def _proj(px: float, py: float, pz: float):
+        dx, dy, dz = px - pos[0], py - pos[1], pz - pos[2]
+        z = dx * fx + dy * fy + dz * fz
+        if z <= 0.05:
+            return None
+        return (0.5 + (dx * rx + dz * rz) / z / tw / 2, 0.5 - (dx * ux + dy * uy + dz * uz) / z / th / 2, z)
+
+    def _los_blocked(tx: float, ty: float, tz: float) -> bool:
+        dx, dy, dz = tx - pos[0], ty - pos[1], tz - pos[2]
+        dl = math.sqrt(dx * dx + dy * dy + dz * dz)
+        if dl < 0.4:
+            return False
+        n = max(3, int(dl / 0.3))
+        for i in range(1, n):
+            u = i / n
+            if u < 0.03 or u > 0.96:
+                continue
+            cell = (math.floor(pos[0] + dx * u), math.floor(pos[1] + dy * u), math.floor(pos[2] + dz * u))
+            if cell in solids:
+                return True
+        return False
+
+    for aid, (ap, ah) in actor_pts.items():
+        # CAM_INSIDE_ACTOR: camera inside the figure's cylinder (gate + preflight raw-key check)
+        if math.hypot(pos[0] - ap[0], pos[2] - ap[2]) < 0.78 and (ap[1] - 0.15) <= pos[1] <= (ap[1] + ah + 0.40):
+            bad += 1
+            if tags is not None:
+                tags.append("inactor:" + str(aid))
+        hp = _proj(ap[0], ap[1] + ah, ap[2])
+        nk = _proj(ap[0], ap[1] + ah - 0.5 * min(1.0, ah / 1.8), ap[2])
+        if aid in subj_ids:
+            if hp is None or nk is None:
+                bad += 2
+                if tags is not None:
+                    tags.append("behind:" + str(aid))
+                continue
+            hwh = 0.32 * min(1.0, ah / 1.8) / hp[2] / tw / 2
+            if hp[1] < 0.002 or nk[1] > 0.998:
+                bad += 1
+                if tags is not None:
+                    tags.append("vcuts:" + str(aid))
+            if hp[0] - hwh * 0.8 < 0.002 or hp[0] + hwh * 0.8 > 0.998:
+                bad += 1
+                if tags is not None:
+                    tags.append("scuts:" + str(aid))
+            # BLOCKED: gate segment to head (0.9h) and chest (0.62h) through solids
+            if _los_blocked(ap[0], ap[1] + ah * 0.9, ap[2]) or _los_blocked(ap[0], ap[1] + ah * 0.62, ap[2]):
+                bad += 1
+                if tags is not None:
+                    tags.append("blocked:" + str(aid))
+            # SEE_BLOCKED: another figure between camera and this subject's head
+            hx, hy, hz = ap[0], ap[1] + ah * 0.9, ap[2]
+            dx, dy, dz = hx - pos[0], hy - pos[1], hz - pos[2]
+            d2 = dx * dx + dy * dy + dz * dz
+            if d2 > 0.36:
+                for oid, (op, oh) in actor_pts.items():
+                    if oid == aid:
+                        continue
+                    t = ((op[0] - pos[0]) * dx + ((op[1] + oh * 0.5) - pos[1]) * dy + (op[2] - pos[2]) * dz) / d2
+                    if 0.12 < t < 0.88:
+                        qx, qy, qz = pos[0] + dx * t, pos[1] + dy * t, pos[2] + dz * t
+                        if math.hypot(qx - op[0], qz - op[2]) < 0.5 and (op[1] - 0.05) <= qy <= (op[1] + oh + 0.25):
+                            bad += 1
+                            if tags is not None:
+                                tags.append("between:" + str(aid))
+                            break
+        else:
+            if hp is None or nk is None:
+                continue
+            if hp[1] < 0 or nk[1] > 1:
+                ft = _proj(ap[0], ap[1], ap[2])
+                if ft is not None:
+                    hwf = 0.32 / ft[2] / tw / 2
+                    hwh = 0.32 * min(1.0, ah / 1.8) / hp[2] / tw / 2
+                    bx0, bx1 = min(ft[0] - hwf, hp[0] - hwh), max(ft[0] + hwf, hp[0] + hwh)
+                    by0, by1 = hp[1], ft[1]
+                    if not (bx1 < 0 or bx0 > 1 or by1 < 0 or by0 > 1):
+                        bad += 1
+                        if tags is not None:
+                            tags.append("xcut:" + str(aid))
+    return bad
+
+
+def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect):
+    """Simulate the mcq gate's smoothed/lerped evaluation; insert re-solved keys at bad frames.
+
+    Candidates are scored on their RAW pose first, then the best few are verified on the
+    SMOOTHED path the gate actually evaluates (gaussian sigma=2 over the key sequence).
+    An insertion is accepted only if it strictly reduces the bad-sample count in its
+    +-6f window, so corridor threading cannot oscillate; if the final sim is worse than
+    the initial one the original keys are returned unchanged.
+    """
+    if not keys or not winfo or dur < 4:
+        return keys
+    _orig_keys = list(keys)
+
+    def _subj_at(f: int):
+        u = f / max(1.0, dur - 1)
+        part = part_ranges[-1][2] if part_ranges else {}
+        for (pf0, pf1, pp) in part_ranges:
+            if pf0 <= f <= pf1:
+                part = pp
+                break
+        return _resolve_subj(part.get("subject", def_subj), figs, winfo, cast_h, u, aspect)[5]
+
+    def _actors_at(f: int):
+        u = f / max(1.0, dur - 1)
+        return {aid: (_eval_u(pts, u), cast_h.get(aid, 1.8)) for aid, pts in winfo.items()}
+
+    def _trial_with(ks, f: int, cand: dict) -> list[dict]:
+        out = []
+        done = False
+        for k in ks:
+            if k.get("f") == f and not done:
+                if k.get("cut"):
+                    cand = dict(cand)
+                    cand["cut"] = True
+                out.append(cand)
+                done = True
+            else:
+                out.append(k)
+        if not done:
+            out.append(cand)
+            out.sort(key=lambda kk: kk["f"] if isinstance(kk.get("f"), (int, float)) else 0)
+        return out
+
+    def _bad_at(ks, f: int) -> int:
+        _pos, _look, _fov = _cam_smooth_at(ks, f)
+        return _pose_bad(_pos, _look, _fov, solids, _actors_at(f), _subj_at(f), aspect)
+
+    def _window_bad(ks, f: int) -> int:
+        tot = 0
+        for wf in range(max(0, f - 6), min(dur, f + 7), 3):
+            tot += 1 if _bad_at(ks, wf) > 0 else 0
+        return tot
+
+    def _total_bad(ks) -> int:
+        tot = 0
+        samples = list(range(0, dur, 3))
+        if samples[-1] != dur - 1:
+            samples.append(dur - 1)
+        for f in samples:
+            if _bad_at(ks, f) > 0:
+                tot += 1
+        return tot
+
+    _cands = []
+    for _dyaw in (0, 12, -12, 25, -25, 40, -40, 60, -60, 85, -85, 115, -115, 150, -150, 180):
+        for _sc in (1.0, 0.82, 1.22, 1.5, 0.65, 1.9, 2.4):
+            for _lift in (0.0, 0.6, 1.4):
+                for _fdv in (0.0, 8.0):
+                    _cands.append((abs(_dyaw) / 60.0 + abs(math.log(_sc)) * 2.0 + _lift * 0.7 + (1.5 if _fdv else 0.0), _dyaw, _sc, _lift, _fdv))
+    _cands.sort()
+
+    _init_bad = _total_bad(keys)
+    if _init_bad == 0:
+        return keys
+
+    for _round in range(8):
+        _samples = list(range(0, dur, 3))
+        if _samples[-1] != dur - 1:
+            _samples.append(dur - 1)
+        _bad = [f for f in _samples if _bad_at(keys, f) > 0]
+        if not _bad:
+            break
+        _clusters = []
+        _cur = [_bad[0]]
+        for f in _bad[1:]:
+            if f - _cur[-1] <= 3:
+                _cur.append(f)
+            else:
+                _clusters.append(_cur)
+                _cur = [f]
+        _clusters.append(_cur)
+        _targets: list[int] = []
+        for _cl in _clusters:
+            _ts = _cl[::2]
+            if _cl[-1] not in _ts:
+                _ts.append(_cl[-1])
+            _targets.extend(_ts)
+        _any_accepted = False
+        for f in _targets[:16]:
+            if _bad_at(keys, f) == 0:
+                continue
+            rp, rl, rfv = _cam_raw_at(keys, f)
+            _sids = _subj_at(f)
+            _acts = _actors_at(f)
+            _win_before = _window_bad(keys, f)
+            # --- collect raw-scored candidate poses (cost order), tier A then look-blend tier B
+            _pool: list[tuple[int, float, dict, int]] = []
+            _clean_found = 0
+            for _cost, _dyaw, _sc, _lift, _fdv in _cands:
+                _dx, _dy, _dz = rp[0] - rl[0], rp[1] - rl[1], rp[2] - rl[2]
+                _th = math.radians(_dyaw)
+                _c, _s = math.cos(_th), math.sin(_th)
+                _np = [rl[0] + (_dx * _c + _dz * _s) * _sc, rl[1] + _dy * _sc + _lift, rl[2] + (-_dx * _s + _dz * _c) * _sc]
+                _b = _pose_bad(_np, rl, rfv + _fdv, solids, _acts, _sids, aspect)
+                _pool.append((_b, _cost, {"f": f, "pos": [round(v, 3) for v in _np], "look": [round(v, 3) for v in rl], "fov": round(rfv + _fdv, 2), "ease": "linear"}, 0))
+                if _b == 0:
+                    _clean_found += 1
+                    if _clean_found >= 6:
+                        break
+
+            def _tier_b_pool():
+                _out = []
+                _heads = [[_acts[a][0][0], _acts[a][0][1] + _acts[a][1] * 0.62, _acts[a][0][2]] for a in _sids if a in _acts]
+                if not _heads:
+                    return _out
+                _hm = [sum(q[j] for q in _heads) / len(_heads) for j in range(3)]
+                for _w in (0.5, 0.8, 1.0):
+                    _nl = [rl[j] + (_hm[j] - rl[j]) * _w for j in range(3)]
+                    for _dyaw2 in (0, 25, -25, 50, -50, 80, -80, 115, -115):
+                        for _sc2 in (1.0, 1.35, 1.7, 0.8):
+                            _dx2, _dy2, _dz2 = rp[0] - _nl[0], rp[1] - _nl[1], rp[2] - _nl[2]
+                            _th2 = math.radians(_dyaw2)
+                            _c2, _s2 = math.cos(_th2), math.sin(_th2)
+                            _np2 = [_nl[0] + (_dx2 * _c2 + _dz2 * _s2) * _sc2, _nl[1] + _dy2 * _sc2, _nl[2] + (-_dx2 * _s2 + _dz2 * _c2) * _sc2]
+                            _b2 = _pose_bad(_np2, _nl, rfv + 8.0, solids, _acts, _sids, aspect)
+                            _out.append((_b2, 5.0 + abs(_dyaw2) / 60.0, {"f": f, "pos": [round(v, 3) for v in _np2], "look": [round(v, 3) for v in _nl], "fov": round(rfv + 8.0, 2), "ease": "linear"}, 1))
+                return _out
+
+            def _verify_pool(_cand_list):
+                _bk = None
+                _bw = 10 ** 9
+                for _rb, _cost2, _cand, _tier in _cand_list:
+                    _trial = _trial_with(keys, f, _cand)
+                    _wa = _window_bad(_trial, f)
+                    if _wa < _bw:
+                        _bw = _wa
+                        _bk = _cand
+                        if _wa == 0:
+                            break
+                return _bk, _bw
+
+            if not _pool:
+                continue
+            _best_key, _best_win = _verify_pool(sorted(_pool, key=lambda t: (t[0], t[1]))[:16])
+            if _best_win >= _win_before:
+                _bk2, _bw2 = _verify_pool(sorted(_tier_b_pool(), key=lambda t: (t[0], t[1]))[:6])
+                if _bw2 < _best_win:
+                    _best_key, _best_win = _bk2, _bw2
+            if _best_key is None or _best_win > _win_before:
+                continue
+            if _best_win == _win_before and _bad_at(_trial_with(keys, f, _best_key), f) > 0:
+                continue
+            keys = _trial_with(keys, f, _best_key)
+            _any_accepted = True
+        keys.sort(key=lambda kk: kk["f"] if isinstance(kk.get("f"), (int, float)) else 0)
+        _dd: list[dict] = []
+        for _k in keys:
+            if _dd and _dd[-1].get("f") == _k.get("f") and not _k.get("cut") and not _dd[-1].get("cut"):
+                _dd[-1] = _k
+            else:
+                _dd.append(_k)
+        keys = _dd
+        if not _any_accepted:
+            break
+    if _total_bad(keys) > _init_bad:
+        return _orig_keys
+    return keys
+
 def _clear_pt(
     pos: list[float],
     look: list[float],
@@ -516,8 +876,12 @@ def _solve_pose(
                 if _is_subj:
                     if _top_cut:
                         _sv += 1.0
+                    elif _hp[1] < 0.05 or _nk[1] > 0.95:
+                        _sv += 0.25
                     if _hp[0] - _hwh * 0.8 < 0 or _hp[0] + _hwh * 0.8 > 1:
                         _sv += 1.0
+                    elif _hp[0] - _hwh * 0.8 < 0.05 or _hp[0] + _hwh * 0.8 > 0.95:
+                        _sv += 0.25
                 elif _top_cut:
                     _ft = _proj(_ap[1])
                     if _ft is not None:
@@ -526,6 +890,12 @@ def _solve_pose(
                         _by0, _by1 = _hp[1], _ft[1]
                         if not (_bx1 < 0 or _bx0 > 1 or _by1 < 0 or _by0 > 1):
                             _ov += 1.0
+                    # Gate subjects include actor-slot companions (two-shots frame both
+                    # figures); extras chained from a previous shot's end queue here too
+                    # and their top-cuts fail the gate. Weight off-subject actors at 1.0
+                    # per head/neck cut plus 0.5 per side cut while overlapping the frame.
+                    else:
+                        _ov += 0.75
         return (_sv, _ov)
 
     def _candidates():
@@ -668,6 +1038,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                     out.append({"f": _fm, "pos": _p, "look": _l, "fov": _fv, "ease": "linear"})
                 return out
             sub_list = cam.get("shots") if isinstance(cam.get("shots"), list) and cam.get("shots") else [cam]
+            part_ranges: list[tuple[int, int, dict]] = []
             shot_idx = sum(ord(ch) for ch in str(sid)) + (int(sid) * 7 if str(sid).isdigit() else 0)
             keys: list[dict] = []
             for pi, part in enumerate(sub_list):
@@ -679,6 +1050,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                 f1 = int(en_r) if isinstance(en_r, (int, float)) else (dur // 2 if en_r == "mid" else (dur - 1 if en_r == "end" else dur - 1))
                 f0 = max(0, min(dur - 2, f0))
                 f1 = max(f0 + 1, min(dur - 1, f1))
+                part_ranges.append((f0, f1, part))
                 mv = str(part.get("move") or "")
                 is_cut = pi > 0 and mv in ("cut", "whip", "snap_zoom", "")
                 explicit_static = (mv == "hold") and bool(part.get("static_cam"))
@@ -835,7 +1207,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                         dedup[-1] = k
                     else:
                         dedup.append(k)
-                raw["cam"] = dedup
+                raw["cam"] = _repair_cam_keys(dedup, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect)
                 baked += 1
 
         for aid, pts in winfo.items():

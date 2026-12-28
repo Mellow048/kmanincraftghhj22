@@ -112,7 +112,7 @@ FILM = BeatFilm(
         Beat(
             say="Forty springs. Two perfect rows. He carried both himself.",
             scene="field_day",
-            action=walk("grandpa", dst="right", src="left"),
+            action=walk("hero", dst="right", src="far_left", to="grandpa"),
             actors=["grandpa", "hero"],
             props=["wheat"],
             mood="town",
