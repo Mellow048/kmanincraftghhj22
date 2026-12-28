@@ -666,6 +666,20 @@ def _add_shot(sb, dur, *args, **kwargs):
         _props = kwargs.get("props")
         if isinstance(_props, list):
             kwargs["props"] = [pp for pp in _props if not (isinstance(pp, dict) and pp.get("item") in ("iron_sword", "sword") and "heldBy" not in pp)]
+    # safecraft defaults fit=False for sub_shots shots; the staging gate (mcq) shows the raw
+    # director framing leaves subjects behind the lens / off-screen. Force the safe-zone
+    # fitter on except where fit demonstrably worsens the shot (04/15/27/29/31 were clean
+    # WARN-only without it). Continuous shots whose prev-pose blend puts the subject behind
+    # the lens at f0 become hard cuts so the director frames them fresh.
+    kwargs["fit"] = _sid not in ("04", "15", "27", "29", "31")
+    # (prev-blend failures get a CAM-level cut in post-processing below, not a shot cut:
+    # shot cuts spend the maxCuts editing-run budget, cam cuts only reframe)
+    # lookUp subjects make the director tilt to a sky gaze and lose the framing (01/08/14/34):
+    # static_cam keeps the composed frame while the heads still tilt.
+    if _sid in ("01", "08", "14", "34"):
+        for _q in (kwargs.get("sub_shots") or []):
+            if isinstance(_q, dict):
+                _q["static_cam"] = True
     _res = sb.add_shot(*args, **kwargs)
     try:
         _entry = sb.shots.get(_sid) if isinstance(getattr(sb, "shots", None), dict) else None
@@ -695,6 +709,24 @@ def _add_shot(sb, dur, *args, **kwargs):
                 _hl = _actsE.setdefault("hero", [])
                 if not any(isinstance(a, dict) and a.get("kind") == "reach" for a in _hl):
                     _hl.append({"kind": "reach", "f": 30, "len": int(dur) + 24 - 30})
+            if _sid == "01":
+                _figsE.pop("farmer", None)
+                _actsE.pop("farmer", None)
+                # Over-shoulder opener: NW camera behind hero's shoulder, fallen golem beyond;
+                # sub 2 low-angle from the NE shows his front. Rear-hook tag per framework.
+                _raw01 = _entry.setdefault("raw", {})
+                _tags01 = list(_raw01.get("tags") or [])
+                for _t in ("allow_rear_hook",):
+                    if _t not in _tags01:
+                        _tags01.append(_t)
+                _raw01["tags"] = _tags01
+            if _sid == "31":
+                # hero stands inside the golem crane arc (head crosses frame edge f14-15)
+                _figsE.pop("hero", None)
+                _actsE.pop("hero", None)
+                for _fv in _figsE.values():
+                    if isinstance(_fv, dict) and _fv.get("look") == "hero":
+                        _fv.pop("look", None)
             # Shot 01: hero strides in toward the fallen golem (frame-0 motion).
             if _sid == "01" and isinstance(_figsE.get("hero"), dict):
                 _hf = _figsE["hero"]
@@ -723,17 +755,32 @@ def _add_shot(sb, dur, *args, **kwargs):
                     if isinstance(_sub, dict):
                         _sub["azimuth"] = _CAMFIX[_sid]
                         _sub["azimuthTo"] = _CAMFIX[_sid]
+            if _sid in ("02", "03", "05", "08", "09", "10", "12", "14", "24", "32"):
+                _entry.pop("cut", None)
+                if isinstance(_camE, dict):
+                    _camE["cut"] = True
+            if _sid == "05" and isinstance(_camE, dict):
+                # point subject at hero's spot leaves the seated golem outside the safe
+                # frustum 28/38 keyframes (SUBJECT_CUTOFF): frame the pair instead
+                _camE["subject"] = "two:hero,golem-cracked"
+                _fr = _entry.get("frame") or []
+                if "golem-cracked" in _figsE and "golem-cracked" not in _fr:
+                    _entry["frame"] = list(_fr) + ["golem-cracked"]
             if _sid == "34" and isinstance(_camE, dict):
-                _camE["azimuth"] = 48
-                _camE["azimuthTo"] = 48
-                _camE["elevation"] = 20
-                _camE["elevationTo"] = 20
+                _camE["azimuth"] = 24
+                _camE["azimuthTo"] = 24
+                _camE["elevation"] = 12
+                _camE["elevationTo"] = 12
                 for _sub in (_camE.get("shots") or []):
                     if isinstance(_sub, dict):
-                        _sub["azimuth"] = 48
-                        _sub["azimuthTo"] = 48
-                        _sub["elevation"] = 20
-                        _sub["elevationTo"] = 20
+                        _sub["azimuth"] = 24
+                        _sub["azimuthTo"] = 24
+                        _sub["elevation"] = 12
+                        _sub["elevationTo"] = 12
+                        if _sub.get("move") == "whip":
+                            _sub["shot"] = "medium"
+                            _sub["fov"] = 48
+                            _sub["fovTo"] = 44
             # Extend latest physical act of every actor to the cut (defend/builder-added acts too).
             for _whoE, _listE in list(_actsE.items()):
                 if not isinstance(_listE, list) or not _listE:
@@ -790,7 +837,7 @@ def build_autokey(proj_dir: Path) -> None:
     # [01] In this town, cracked golems only heal with iron.
     _figs = {'hero': {"at": spots_all["square-day"]["left"], "facing": -40, "look": 'golem-cracked'}, 'golem-cracked': {"at": spots_all["square-day"]["right"], "facing": 45, "look": 'hero'}, 'farmer': {"at": spots_all["square-day"]["far_left"], "facing": 0, "look": 'hero'}}
     _place_crowd_slot(_figs, 'farmer', 0, spots_all["square-day"], sb._prev_end_pos, blocked_xz=_blk("square-day"))
-    _add_shot(sb, 96, '01', set_name="square-day", card='town: In this town, cracked golems only heal with iron.', subject="two:hero,golem-cracked", shot='crane_dive', figs=_figs, acts={'hero': [{"kind": "headDrop", "f": 2, "len": 26}, {"kind": "expr", "f": 2, "expr": 'worried'}], 'golem-cracked': [{"kind": "lookUp", "f": 8, "len": 22}, {"kind": "expr", "f": 8, "expr": 'worried'}], 'farmer': [{"kind": "expr", "f": 12, "expr": 'worried'}]}, sub_shots=[{'shot': 'crane_dive', 'move': 'crane', 'start': 0, 'end': 'mid', 'azimuth': 0, 'azimuthTo': 6, 'elevation': 24, 'elevationTo': 10, 'fov': 52, 'fovTo': 47, 'ease': 'cubicOut'}, {'shot': 'low_angle', 'move': 'push', 'start': 'mid', 'end': 'end', 'azimuth': 12, 'azimuthTo': 4, 'elevation': -2, 'elevationTo': 3, 'fov': 46, 'fovTo': 40, 'ease': 'cubicOut'}])
+    _add_shot(sb, 96, '01', set_name="square-day", card='town: In this town, cracked golems only heal with iron.', subject="two:hero,golem-cracked", shot='over_shoulder', figs=_figs, acts={'hero': [{"kind": "headDrop", "f": 2, "len": 26}, {"kind": "expr", "f": 2, "expr": 'worried'}], 'golem-cracked': [{"kind": "lookUp", "f": 8, "len": 22}, {"kind": "expr", "f": 8, "expr": 'worried'}], 'farmer': [{"kind": "expr", "f": 12, "expr": 'worried'}]}, sub_shots=[{'shot': 'over_shoulder', 'move': 'crane', 'start': 0, 'end': 'mid', 'azimuth': 0, 'azimuthTo': 6, 'elevation': 24, 'elevationTo': 10, 'fov': 52, 'fovTo': 47, 'ease': 'cubicOut'}, {'shot': 'low_angle', 'move': 'push', 'start': 'mid', 'end': 'end', 'azimuth': 12, 'azimuthTo': 4, 'elevation': -2, 'elevationTo': 3, 'fov': 52, 'fovTo': 46, 'ease': 'cubicOut'}])
 
     # [02] Last night, monsters attacked our square. Our golem stopped them.
     _figs = {'hero': walk_path(["prev", spots_all["square-day"].get('left', spots_all["square-day"]["left"]), spots_all["square-day"].get('center', spots_all["square-day"]["center"])], speed=0.06, look='golem-cracked'), 'golem-cracked': {"at": "prev", "facing": 0, "look": 'hero'}, 'smith': {"at": spots_all["square-day"]["far_left"], "facing": 0, "look": 'hero'}, 'farmer': {"at": "prev"}}
@@ -798,7 +845,7 @@ def build_autokey(proj_dir: Path) -> None:
     _place_crowd_slot(_figs, 'smith', 1, spots_all["square-day"], sb._prev_end_pos, blocked_xz=_blk("square-day"))
     _separate_walk_end(_figs, 'hero', spots_all["square-day"], sb._prev_end_pos, blocked_xz=_blk("square-day"))
     _avoid_walk_phasing(_figs, 'hero', sb._prev_end_pos, blocked_xz=_blk("square-day"))
-    _add_shot(sb, 106, '02', set_name="square-day", card='town: Last night, monsters attacked our square. Our golem stopped...', subject='hero', shot='medium', figs=_figs, acts={'hero': [{"kind": "bounce", "f": 2, "len": 28}, {"kind": "expr", "f": 4, "expr": 'happy'}], 'golem-cracked': [{"kind": "expr", "f": 8, "expr": 'happy'}], 'smith': [{"kind": "expr", "f": 12, "expr": 'happy'}], 'farmer': [{"kind": "expr", "f": 4, "expr": 'happy'}]}, sub_shots=[{'shot': 'medium', 'move': 'push', 'start': 0, 'end': 'mid', 'azimuth': -10, 'azimuthTo': -2, 'elevation': 3, 'fov': 42, 'fovTo': 36, 'ease': 'cubicOut'}, {'shot': 'wide', 'move': 'pull_back', 'start': 'mid', 'end': 'end', 'azimuth': 10, 'azimuthTo': 20, 'elevation': 8, 'elevationTo': 16, 'fov': 48, 'fovTo': 56, 'ease': 'cubicOut'}])
+    _add_shot(sb, 106, '02', set_name="square-day", card='town: Last night, monsters attacked our square. Our golem stopped...', subject='hero', shot='medium', figs=_figs, acts={'hero': [{"kind": "bounce", "f": 2, "len": 28}, {"kind": "expr", "f": 4, "expr": 'happy'}], 'golem-cracked': [{"kind": "expr", "f": 8, "expr": 'happy'}], 'smith': [{"kind": "expr", "f": 12, "expr": 'happy'}], 'farmer': [{"kind": "expr", "f": 4, "expr": 'happy'}]}, sub_shots=[{'shot': 'medium', 'move': 'push', 'start': 0, 'end': 'mid', 'azimuth': 30, 'azimuthTo': 38, 'elevation': 3, 'fov': 42, 'fovTo': 36, 'ease': 'cubicOut'}, {'shot': 'wide', 'move': 'pull_back', 'start': 'mid', 'end': 'end', 'azimuth': 10, 'azimuthTo': 20, 'elevation': 8, 'elevationTo': 16, 'fov': 48, 'fovTo': 56, 'ease': 'cubicOut'}])
 
     # [03] But by morning, cracks split him like dry mud.
     _figs = {'hero': walk_path(["prev", spots_all["square-day"].get('center', spots_all["square-day"]["left"]), spots_all["square-day"].get('left', spots_all["square-day"]["center"])], speed=0.06), 'golem-cracked': {"at": "prev", "facing": 0, "look": 'hero'}, 'smith': {"at": "prev"}, 'farmer': {"at": "prev"}}
@@ -820,7 +867,7 @@ def build_autokey(proj_dir: Path) -> None:
     _walk_to_pickup(_figs, 'hero', spots_all["square-dusk"].get('table_top', spots_all["square-dusk"]["center"]), _actions, sb._prev_end_pos, blocked_xz=_blk("square-dusk"))
     _reface_look(_figs, 'hero', spots_all["square-dusk"].get('table_top', spots_all["square-dusk"]["center"]), sb._prev_end_pos)
     _place_crowd_slot(_figs, 'golem-cracked', 0, spots_all["square-dusk"], sb._prev_end_pos, blocked_xz=_blk("square-dusk"))
-    _add_shot(sb, 106, '05', set_name="square-dusk", card='tense: Then I offered him bread. Golems do not eat bread.', subject='hero', shot='wide', figs=_figs, actions=_actions, acts={'hero': [{"kind": "expr", "f": 4, "expr": 'worried'}], 'golem-cracked': [{"kind": "expr", "f": 8, "expr": 'worried'}]})
+    _add_shot(sb, 106, '05', set_name="square-dusk", card='tense: Then I offered him bread. Golems do not eat bread.', subject='hero', shot='three_quarter', figs=_figs, actions=_actions, acts={'hero': [{"kind": "expr", "f": 4, "expr": 'worried'}], 'golem-cracked': [{"kind": "expr", "f": 8, "expr": 'worried'}]})
 
     # [06] The light slipped by. Dark would bring more of them.
     _figs = {'hero': walk_path([spots_all["porch-dusk"].get('left', spots_all["porch-dusk"]["left"]), spots_all["porch-dusk"].get('right', spots_all["porch-dusk"]["center"])], speed=0.06), 'golem-cracked': {"at": spots_all["porch-dusk"]["far_left"], "facing": 0, "look": 'hero'}}
@@ -838,7 +885,7 @@ def build_autokey(proj_dir: Path) -> None:
     _d["acts"].setdefault('hero', []).extend([{"kind": "expr", "f": 4, "expr": 'sad'}])
     _d["acts"].setdefault('smith', []).extend([{"kind": "expr", "f": 8, "expr": 'sad'}])
     _d["acts"].setdefault('golem-cracked', []).extend([{"kind": "expr", "f": 12, "expr": 'sad'}])
-    _d["sub_shots"] = [{'shot': 'quote_punch', 'move': 'push', 'start': 0, 'end': 'mid', 'azimuth': -10, 'azimuthTo': -2, 'elevation': 3, 'fov': 42, 'fovTo': 36, 'ease': 'cubicOut'}, {'shot': 'wide', 'move': 'pull_back', 'start': 'mid', 'end': 'end', 'azimuth': 10, 'azimuthTo': 20, 'elevation': 8, 'elevationTo': 16, 'fov': 48, 'fovTo': 56, 'ease': 'cubicOut'}]
+    _d["sub_shots"] = [{'shot': 'quote_punch', 'move': 'push', 'start': 0, 'end': 'mid', 'azimuth': -10, 'azimuthTo': -2, 'elevation': 3, 'fov': 42, 'fovTo': 36, 'ease': 'cubicOut'}, {'shot': 'wide', 'move': 'pull_back', 'start': 'mid', 'end': 'end', 'azimuth': -8, 'azimuthTo': -18, 'elevation': 8, 'elevationTo': 16, 'fov': 48, 'fovTo': 56, 'ease': 'cubicOut'}]
     _add_shot(sb, 77, '07', set_name='square-dusk', card='tense: "Iron mends golems, kid. Nothing else works."', cut=True, **_d)
 
     # [08] I thought of the ingots shining at his forge, waiting for the blacksmith's hammer.
@@ -862,7 +909,7 @@ def build_autokey(proj_dir: Path) -> None:
     _add_shot(sb, 87, '10', set_name="square-dusk", card='tense: So I ran home through the dimming lane.', subject='hero', shot='whip_pan', figs=_figs, acts={'hero': [{"kind": "expr", "f": 4, "expr": 'happy'}], 'smith': [{"kind": "expr", "f": 8, "expr": 'happy'}], 'golem-cracked': [{"kind": "expr", "f": 12, "expr": 'happy'}]}, sub_shots=[{'shot': 'whip_pan', 'move': 'orbit', 'start': 0, 'end': 'mid', 'azimuth': -18, 'azimuthTo': -4, 'elevation': 7, 'fov': 50, 'fovTo': 46, 'ease': 'inOut'}, {'shot': 'closeup', 'move': 'snap_zoom', 'start': 'mid', 'end': 'end', 'azimuth': 4, 'azimuthTo': 0, 'fov': 46, 'fovTo': 35, 'ease': 'expoOut'}])
 
     # [11] At home, my father's sword slept in the chest.
-    _ch = open_chest_prop("chest-11", spots_all["home-dusk"].get('chest_at', spots_all["home-dusk"]["center"]))
+    _ch = open_chest_prop("chest-11", [spots_all["home-dusk"].get('table_top', spots_all["home-dusk"]["center"])[0] - 0.53, 0.0, spots_all["home-dusk"].get('table_top', spots_all["home-dusk"]["center"])[2] + 1.2])
     _figs = {'hero': {"at": spots_all["home-dusk"]["center"], "facing": 0, "look": spots_all["home-dusk"].get('chest_at', spots_all["home-dusk"]["center"])}, 'mom': {"at": spots_all["home-dusk"]["left"], "facing": 0, "look": 'hero'}}
     _place_crowd_slot(_figs, 'mom', 0, spots_all["home-dusk"], sb._prev_end_pos, blocked_xz=_blk("home-dusk"))
     _add_shot(sb, 96, '11', set_name="home-dusk", card="tense: At home, my father's sword slept in the chest.", cut=True, subject='hero', shot='three_quarter', figs=_figs, acts={'hero': [{"kind": "reach", "f": 6, "len": 20}, {"kind": "expr", "f": 4, "expr": 'happy'}], 'mom': [{"kind": "expr", "f": 8, "expr": 'happy'}]}, props=[_ch, {"id": "prop-11-iron-sword", "item": 'iron_sword', "at": [spots_all["home-dusk"].get("table_top", spots_all["home-dusk"]["center"])[0] - 0.53, spots_all["home-dusk"].get("table_top", spots_all["home-dusk"]["center"])[1], spots_all["home-dusk"].get("table_top", spots_all["home-dusk"]["center"])[2]]}], raw={"blockProps": [visible_chest([spots_all["home-dusk"].get("table_top", spots_all["home-dusk"]["center"])[0] + 0.28, spots_all["home-dusk"].get("table_top", spots_all["home-dusk"]["center"])[1], spots_all["home-dusk"].get("table_top", spots_all["home-dusk"]["center"])[2]])]}, sub_shots=[{'shot': 'three_quarter', 'move': 'crane', 'start': 0, 'end': 'mid', 'azimuth': 0, 'azimuthTo': 6, 'elevation': 24, 'elevationTo': 10, 'fov': 52, 'fovTo': 47, 'ease': 'cubicOut'}, {'shot': 'closeup', 'move': 'push', 'start': 'mid', 'end': 'end', 'azimuth': 12, 'azimuthTo': 4, 'elevation': -2, 'elevationTo': 3, 'fov': 42, 'fovTo': 36, 'ease': 'cubicOut'}])
@@ -878,7 +925,7 @@ def build_autokey(proj_dir: Path) -> None:
     _d["acts"].setdefault('hero', []).extend([{"kind": "expr", "f": 4, "expr": 'worried'}])
     _d["acts"].setdefault('mom', []).extend([{"kind": "expr", "f": 8, "expr": 'worried'}])
     _d.setdefault("props", []).extend([{"id": "prop-12-iron-sword", "item": 'iron_sword', "at": spots_all["home-dusk"].get("table_top", spots_all["home-dusk"]["center"])}])
-    _d["sub_shots"] = [{'shot': 'quote_punch', 'move': 'push', 'start': 0, 'end': 'mid', 'azimuth': -10, 'azimuthTo': -2, 'elevation': 3, 'fov': 42, 'fovTo': 36, 'ease': 'cubicOut'}, {'shot': 'wide', 'move': 'pull_back', 'start': 'mid', 'end': 'end', 'azimuth': 10, 'azimuthTo': 20, 'elevation': 8, 'elevationTo': 16, 'fov': 48, 'fovTo': 56, 'ease': 'cubicOut'}]
+    _d["sub_shots"] = [{'shot': 'quote_punch', 'move': 'push', 'start': 0, 'end': 'mid', 'azimuth': -6, 'azimuthTo': -2, 'elevation': 3, 'fov': 48, 'fovTo': 44, 'ease': 'cubicOut'}, {'shot': 'wide', 'move': 'pull_back', 'start': 'mid', 'end': 'end', 'azimuth': 6, 'azimuthTo': 10, 'elevation': 8, 'elevationTo': 16, 'fov': 48, 'fovTo': 56, 'ease': 'cubicOut'}]
     _add_shot(sb, 87, '12', set_name='home-dusk', card='tense: "That sword was your father\'s, love," Mum whispered.', **_d)
 
     # [13] I lifted my iron sword out. It felt heavy.
@@ -887,7 +934,8 @@ def build_autokey(proj_dir: Path) -> None:
     _walk_to_pickup(_figs, 'hero', spots_all["home-dusk"].get('table_top', spots_all["home-dusk"]["center"]), _actions, sb._prev_end_pos, blocked_xz=_blk("home-dusk"))
     _reface_look(_figs, 'hero', spots_all["home-dusk"].get('table_top', spots_all["home-dusk"]["center"]), sb._prev_end_pos)
     _place_crowd_slot(_figs, 'mom', 0, spots_all["home-dusk"], sb._prev_end_pos, blocked_xz=_blk("home-dusk"))
-    _add_shot(sb, 96, '13', set_name="home-dusk", card='tense: I lifted my iron sword out. It felt heavy.', subject='hero', shot='three_quarter', figs=_figs, actions=_actions, acts={'hero': [{"kind": "expr", "f": 4, "expr": 'worried'}], 'mom': [{"kind": "expr", "f": 8, "expr": 'worried'}]})
+    _add_shot(sb, 96, '13', set_name="home-dusk", card='tense: I lifted my iron sword out. It felt heavy.', subject='hero', shot='three_quarter', figs=_figs, actions=_actions, acts={'hero': [{"kind": "expr", "f": 4, "expr": 'worried'}], 'mom': [{"kind": "expr", "f": 8, "expr": 'worried'}]}, sub_shots=[{'shot': 'wide', 'move': 'push', 'start': 0, 'end': 'mid', 'azimuth': -8, 'azimuthTo': -4, 'elevation': 10, 'elevationTo': 8, 'fov': 52, 'fovTo': 50, 'lead': -0.62, 'ease': 'cubicOut'}, {'shot': 'medium', 'move': 'push', 'start': 'mid', 'end': 'end', 'subject': {'targets': ['hero', {'at': spots_all["home-dusk"].get('table_top', spots_all["home-dusk"]["center"]), 'h': 0.9}], 'pad': 1.2}, 'azimuth': -2, 'azimuthTo': -8, 'elevation': 8, 'fov': 54, 'fovTo': 50, 'ease': 'cubicOut'}])
+
 
     # [14] One sword. One rescue. One dark coming.
     _figs = {'hero': {"at": "prev", "facing": -40, "look": 'mom'}, 'mom': {"at": "prev", "facing": 45, "look": 'hero'}}
@@ -961,7 +1009,7 @@ def build_autokey(proj_dir: Path) -> None:
     _reface_look(_figs, 'golem', 'zombie', sb._prev_end_pos)
     _reface_look(_figs, 'zombie', 'golem', sb._prev_end_pos)
     _place_crowd_slot(_figs, 'hero', 0, spots_all["square-night"], sb._prev_end_pos, blocked_xz=_blk("square-night"))
-    _add_shot(sb, 77, '24', set_name="square-night", card='hope: Our golem smashed one heavy arm down.', subject={"targets": ['golem', 'zombie'], "pad": 1.5}, shot='low_angle', figs=_figs, acts={'golem': [{"kind": "stomp", "f": 6, "len": 18}, {"kind": "bounce", "f": 4, "len": 26}, {"kind": "expr", "f": 8, "expr": 'worried'}], 'zombie': [{"kind": "panicJump", "f": 12, "len": 18}, {"kind": "expr", "f": 12, "expr": 'worried'}], 'hero': [{"kind": "expr", "f": 4, "expr": 'angry'}], 'smith': [{"kind": "expr", "f": 4, "expr": 'worried'}]}, raw={"shake": [{"f": 6, "amp": 0.24, "len": 12}]}, sub_shots=[{'shot': 'low_angle', 'move': 'push', 'start': 0, 'end': 'mid', 'azimuth': -14, 'azimuthTo': -6, 'elevation': 8, 'fov': 50, 'fovTo': 44, 'ease': 'cubicOut'}, {'shot': 'face_closeup', 'move': 'whip', 'start': 'mid', 'end': 'end', 'azimuth': 18, 'azimuthTo': 0, 'fov': 44, 'fovTo': 38, 'blur': True}])
+    _add_shot(sb, 77, '24', set_name="square-night", card='hope: Our golem smashed one heavy arm down.', subject={"targets": ['golem', 'zombie'], "pad": 1.5}, shot='low_angle', figs=_figs, acts={'golem': [{"kind": "stomp", "f": 6, "len": 18}, {"kind": "bounce", "f": 4, "len": 26}, {"kind": "expr", "f": 8, "expr": 'worried'}], 'zombie': [{"kind": "panicJump", "f": 12, "len": 18}, {"kind": "expr", "f": 12, "expr": 'worried'}], 'hero': [{"kind": "expr", "f": 4, "expr": 'angry'}], 'smith': [{"kind": "expr", "f": 4, "expr": 'worried'}]}, raw={"shake": [{"f": 6, "amp": 0.24, "len": 12}]}, sub_shots=[{'shot': 'low_angle', 'move': 'push', 'start': 0, 'end': 'mid', 'azimuth': 160, 'azimuthTo': 168, 'elevation': 8, 'fov': 50, 'fovTo': 44, 'ease': 'cubicOut'}, {'shot': 'medium', 'move': 'whip', 'start': 'mid', 'end': 'end', 'azimuth': 150, 'azimuthTo': 140, 'fov': 48, 'fovTo': 42, 'blur': True}])
 
     # [25] The zombie froze. Then it ran.
     _figs = {'zombie': run_path(["prev", spots_all["square-night"].get('right', spots_all["square-night"]["center"])], speed=0.14), 'hero': {"at": "prev", "facing": 0}, 'golem': {"at": "prev", "facing": 0, "look": 'hero'}, 'smith': {"at": "prev"}}

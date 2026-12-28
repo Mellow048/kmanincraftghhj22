@@ -58,20 +58,13 @@
   "01": {
    "set": "square-day",
    "cam": {
-    "shot": "crane_dive",
+    "shot": "over_shoulder",
     "subject": "two:hero,golem-cracked",
-    "headroom": 0.28,
-    "azimuth": -22.0,
-    "azimuthTo": 18.0,
-    "elevation": 64.0,
-    "elevationTo": 12.0,
-    "fov": 54.0,
-    "fovTo": 44.0,
-    "ease": "cubicOut",
+    "headroom": 0.19,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "crane_dive",
+      "shot": "over_shoulder",
       "move": "crane",
       "start": 0,
       "end": "mid",
@@ -82,8 +75,9 @@
       "fov": 52.0,
       "fovTo": 47.0,
       "ease": "cubicOut",
-      "size": "wide",
-      "sizeTo": "full"
+      "static_cam": true,
+      "size": "full",
+      "sizeTo": "medium"
      },
      {
       "shot": "low_angle",
@@ -94,9 +88,10 @@
       "azimuthTo": 4,
       "elevation": -2,
       "elevationTo": 3,
-      "fov": 46.0,
-      "fovTo": 40.0,
+      "fov": 52.0,
+      "fovTo": 46.0,
       "ease": "cubicOut",
+      "static_cam": true,
       "size": "full",
       "sizeTo": "medium"
      }
@@ -138,15 +133,6 @@
      ],
      "facing": 45,
      "look": "hero"
-    },
-    "farmer": {
-     "at": [
-      -14.0,
-      0.0,
-      4.2
-     ],
-     "facing": 0,
-     "look": "hero"
     }
    },
    "acts": {
@@ -183,13 +169,6 @@
       "f": 8,
       "expr": "worried"
      }
-    ],
-    "farmer": [
-     {
-      "kind": "expr",
-      "f": 12,
-      "expr": "worried"
-     }
     ]
    },
    "compose": {
@@ -214,7 +193,12 @@
     "hero",
     "golem-cracked"
    ],
-   "fit": false
+   "fit": true,
+   "raw": {
+    "tags": [
+     "allow_rear_hook"
+    ]
+   }
   },
   "02": {
    "set": "square-day",
@@ -230,8 +214,8 @@
       "move": "push",
       "start": 0,
       "end": "mid",
-      "azimuth": -10,
-      "azimuthTo": -2,
+      "azimuth": 30,
+      "azimuthTo": 38,
       "elevation": 3,
       "fov": 42.0,
       "fovTo": 36.0,
@@ -254,7 +238,8 @@
       "size": "wide",
       "sizeTo": 0.4689
      }
-    ]
+    ],
+    "cut": true
    },
    "figs": {
     "hero": {
@@ -383,7 +368,7 @@
    "frame": [
     "hero"
    ],
-   "fit": false
+   "fit": true
   },
   "03": {
    "set": "square-day",
@@ -419,7 +404,8 @@
       "fovTo": 38,
       "ease": "inOut"
      }
-    ]
+    ],
+    "cut": true
    },
    "figs": {
     "hero": {
@@ -545,7 +531,7 @@
    "frame": [
     "hero"
    ],
-   "fit": false
+   "fit": true
   },
   "04": {
    "set": "square-dusk",
@@ -671,35 +657,24 @@
      }
     ]
    },
-   "frame": [
-    "hero"
-   ],
    "fit": false
   },
   "05": {
    "set": "square-dusk",
    "cam": {
-    "shot": "wide",
-    "subject": {
-     "at": [
-      1.0,
-      0.0,
-      4.8
-     ],
-     "facing": 0,
-     "h": 2.2,
-     "min_d": 4.2
-    },
-    "headroom": 0.28,
-    "fov": 52.0,
-    "fovTo": 44.0,
+    "shot": "three_quarter",
+    "subject": "two:hero,golem-cracked",
+    "headroom": 0.19,
+    "fov": 46.0,
+    "fovTo": 38.0,
     "azimuth": 0.0,
     "azimuthTo": 14.0,
     "ease": "cubicOut",
     "elevation": 7.0,
     "elevationTo": 3.0,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "cut": true
    },
    "figs": {
     "hero": {
@@ -805,8 +780,8 @@
      }
     ],
     "tags": [
-     "exit:hero@0-18",
-     "exit:golem-cracked@0-18"
+     "exit:golem-cracked@0-end",
+     "exit:hero@0-18"
     ]
    },
    "compose": {
@@ -822,8 +797,10 @@
     "open": false
    },
    "frame": [
-    "hero"
-   ]
+    "hero",
+    "golem-cracked"
+   ],
+   "fit": true
   },
   "06": {
    "set": "porch-dusk",
@@ -939,7 +916,7 @@
    "frame": [
     "hero"
    ],
-   "fit": false
+   "fit": true
   },
   "07": {
    "set": "square-dusk",
@@ -974,8 +951,8 @@
       "move": "pull_back",
       "start": "mid",
       "end": "end",
-      "azimuth": 10,
-      "azimuthTo": 20,
+      "azimuth": -8,
+      "azimuthTo": -18,
       "elevation": 8,
       "elevationTo": 16,
       "fov": 48,
@@ -1085,7 +1062,7 @@
     "smith",
     "hero"
    ],
-   "fit": false
+   "fit": true
   },
   "08": {
    "set": "square-dusk",
@@ -1107,7 +1084,8 @@
       "elevationTo": 8,
       "fov": 50,
       "fovTo": 45,
-      "ease": "cubicOut"
+      "ease": "cubicOut",
+      "static_cam": true
      },
      {
       "shot": "reaction_closeup",
@@ -1119,9 +1097,11 @@
       "elevation": 4,
       "fov": 42,
       "fovTo": 38,
-      "ease": "inOut"
+      "ease": "inOut",
+      "static_cam": true
      }
-    ]
+    ],
+    "cut": true
    },
    "figs": {
     "hero": {
@@ -1225,7 +1205,7 @@
     "hero",
     "smith"
    ],
-   "fit": false
+   "fit": true
   },
   "09": {
    "set": "square-dusk",
@@ -1259,7 +1239,8 @@
       "fovTo": 38,
       "blur": true
      }
-    ]
+    ],
+    "cut": true
    },
    "figs": {
     "smith": {
@@ -1375,7 +1356,7 @@
    "frame": [
     "smith"
    ],
-   "fit": false
+   "fit": true
   },
   "10": {
    "set": "square-dusk",
@@ -1417,7 +1398,8 @@
       "fovTo": 35,
       "ease": "expoOut"
      }
-    ]
+    ],
+    "cut": true
    },
    "figs": {
     "hero": {
@@ -1540,7 +1522,7 @@
    "frame": [
     "hero"
    ],
-   "fit": false
+   "fit": true
   },
   "11": {
    "set": "home-dusk",
@@ -1608,9 +1590,9 @@
      "id": "chest-11",
      "chest": true,
      "at": [
-      16.0,
+      35.47,
       0.0,
-      -4.0
+      -0.3
      ],
      "scale": 1.0,
      "open": [
@@ -1726,7 +1708,7 @@
    "frame": [
     "hero"
    ],
-   "fit": false
+   "fit": true
   },
   "12": {
    "set": "home-dusk",
@@ -1749,11 +1731,11 @@
       "move": "push",
       "start": 0,
       "end": "mid",
-      "azimuth": -10,
+      "azimuth": -6,
       "azimuthTo": -2,
       "elevation": 3,
-      "fov": 42,
-      "fovTo": 36,
+      "fov": 48,
+      "fovTo": 44,
       "ease": "cubicOut",
       "elevationTo": 5.0
      },
@@ -1762,15 +1744,16 @@
       "move": "pull_back",
       "start": "mid",
       "end": "end",
-      "azimuth": 10,
-      "azimuthTo": 20,
+      "azimuth": 6,
+      "azimuthTo": 10,
       "elevation": 8,
       "elevationTo": 16,
       "fov": 48,
       "fovTo": 56,
       "ease": "cubicOut"
      }
-    ]
+    ],
+    "cut": true
    },
    "figs": {
     "mom": {
@@ -1864,7 +1847,7 @@
     "mom",
     "hero"
    ],
-   "fit": false
+   "fit": true
   },
   "13": {
    "set": "home-dusk",
@@ -1872,15 +1855,50 @@
     "shot": "three_quarter",
     "subject": "hero",
     "headroom": 0.19,
-    "fov": 46.0,
-    "fovTo": 38.0,
-    "azimuth": 0.0,
-    "azimuthTo": 14.0,
-    "ease": "cubicOut",
-    "elevation": 7.0,
-    "elevationTo": 3.0,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -8,
+      "azimuthTo": -4,
+      "elevation": 10,
+      "elevationTo": 8,
+      "fov": 52,
+      "fovTo": 50,
+      "lead": -0.62,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "medium",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "subject": {
+       "targets": [
+        "hero",
+        {
+         "at": [
+          36.0,
+          1.0,
+          -1.5
+         ],
+         "h": 0.9
+        }
+       ],
+       "pad": 1.2
+      },
+      "azimuth": -2,
+      "azimuthTo": -8,
+      "elevation": 8,
+      "fov": 54,
+      "fovTo": 50,
+      "ease": "cubicOut"
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -1985,8 +2003,8 @@
      {
       "id": "hero",
       "f": [
-       8,
-       "end"
+       0,
+       "mid"
       ]
      }
     ],
@@ -1994,7 +2012,8 @@
    },
    "frame": [
     "hero"
-   ]
+   ],
+   "fit": true
   },
   "14": {
    "set": "home-dusk",
@@ -2015,7 +2034,8 @@
       "elevation": 8,
       "fov": 50,
       "fovTo": 44,
-      "ease": "cubicOut"
+      "ease": "cubicOut",
+      "static_cam": true
      },
      {
       "shot": "closeup",
@@ -2026,9 +2046,11 @@
       "azimuthTo": 0,
       "fov": 44,
       "fovTo": 38,
-      "blur": true
+      "blur": true,
+      "static_cam": true
      }
-    ]
+    ],
+    "cut": true
    },
    "figs": {
     "hero": {
@@ -2121,7 +2143,7 @@
     "hero",
     "mom"
    ],
-   "fit": false
+   "fit": true
   },
   "15": {
    "set": "square-dusk",
@@ -2271,9 +2293,6 @@
      }
     ]
    },
-   "frame": [
-    "hero"
-   ],
    "fit": false
   },
   "16": {
@@ -2413,7 +2432,7 @@
    "frame": [
     "hero"
    ],
-   "fit": false
+   "fit": true
   },
   "17": {
    "set": "square-dusk",
@@ -2530,7 +2549,7 @@
    "frame": [
     "hero"
    ],
-   "fit": false
+   "fit": true
   },
   "18": {
    "set": "square-dusk",
@@ -2646,7 +2665,7 @@
    "frame": [
     "golem-cracked"
    ],
-   "fit": false
+   "fit": true
   },
   "19": {
    "set": "square-night",
@@ -2745,7 +2764,8 @@
    },
    "frame": [
     "hero"
-   ]
+   ],
+   "fit": true
   },
   "20": {
    "set": "square-night",
@@ -2859,7 +2879,7 @@
    "frame": [
     "golem"
    ],
-   "fit": false,
+   "fit": true,
    "cut": true
   },
   "21": {
@@ -2994,7 +3014,7 @@
    "frame": [
     "mom"
    ],
-   "fit": false
+   "fit": true
   },
   "22": {
    "set": "square-night",
@@ -3121,7 +3141,7 @@
    "frame": [
     "golem"
    ],
-   "fit": false
+   "fit": true
   },
   "23": {
    "set": "square-night",
@@ -3266,7 +3286,7 @@
    "frame": [
     "zombie"
    ],
-   "fit": false
+   "fit": true
   },
   "24": {
    "set": "square-night",
@@ -3288,25 +3308,26 @@
       "move": "push",
       "start": 0,
       "end": "mid",
-      "azimuth": -14,
-      "azimuthTo": -6,
+      "azimuth": 160,
+      "azimuthTo": 168,
       "elevation": 8,
       "fov": 50,
       "fovTo": 44,
       "ease": "cubicOut"
      },
      {
-      "shot": "face_closeup",
+      "shot": "medium",
       "move": "whip",
       "start": "mid",
       "end": "end",
-      "azimuth": 18,
-      "azimuthTo": 0,
-      "fov": 44,
-      "fovTo": 38,
+      "azimuth": 150,
+      "azimuthTo": 140,
+      "fov": 48,
+      "fovTo": 42,
       "blur": true
      }
-    ]
+    ],
+    "cut": true
    },
    "figs": {
     "golem": {
@@ -3434,7 +3455,7 @@
     "golem",
     "zombie"
    ],
-   "fit": false
+   "fit": true
   },
   "25": {
    "set": "square-night",
@@ -3591,7 +3612,7 @@
    "frame": [
     "zombie"
    ],
-   "fit": false
+   "fit": true
   },
   "26": {
    "set": "porch-night",
@@ -3702,7 +3723,7 @@
    "frame": [
     "golem"
    ],
-   "fit": false
+   "fit": true
   },
   "27": {
    "set": "porch-dawn",
@@ -3831,9 +3852,6 @@
      }
     ]
    },
-   "frame": [
-    "smith"
-   ],
    "fit": false
   },
   "28": {
@@ -4033,7 +4051,8 @@
    "frame": [
     "smith",
     "hero"
-   ]
+   ],
+   "fit": true
   },
   "29": {
    "set": "porch-dawn",
@@ -4166,9 +4185,6 @@
      }
     ]
    },
-   "frame": [
-    "hero"
-   ],
    "fit": false
   },
   "30": {
@@ -4320,7 +4336,7 @@
    "frame": [
     "golem"
    ],
-   "fit": false
+   "fit": true
   },
   "31": {
    "set": "square-dawn",
@@ -4386,20 +4402,11 @@
       "stopF": 87
      },
      "facing": -90.0,
-     "look": "hero",
      "at": [
       -1.8,
       0.0,
       4.8
      ]
-    },
-    "hero": {
-     "at": [
-      3.6,
-      0.0,
-      4.8
-     ],
-     "facing": 0
     },
     "farmer": {
      "at": [
@@ -4407,8 +4414,7 @@
       0.0,
       4.6
      ],
-     "facing": 0,
-     "look": "hero"
+     "facing": 0
     }
    },
    "cut": true,
@@ -4422,13 +4428,6 @@
      {
       "kind": "expr",
       "f": 8,
-      "expr": "happy"
-     }
-    ],
-    "hero": [
-     {
-      "kind": "expr",
-      "f": 4,
       "expr": "happy"
      }
     ],
@@ -4461,9 +4460,6 @@
      }
     ]
    },
-   "frame": [
-    "golem"
-   ],
    "fit": false
   },
   "32": {
@@ -4500,7 +4496,8 @@
       "fovTo": 56,
       "ease": "cubicOut"
      }
-    ]
+    ],
+    "cut": true
    },
    "figs": {
     "farmer": {
@@ -4587,7 +4584,7 @@
    "frame": [
     "farmer"
    ],
-   "fit": false
+   "fit": true
   },
   "33": {
    "set": "square-dawn",
@@ -4725,7 +4722,7 @@
    "frame": [
     "smith"
    ],
-   "fit": false
+   "fit": true
   },
   "34": {
    "set": "square-dawn",
@@ -4740,32 +4737,34 @@
       "move": "push",
       "start": 0,
       "end": "mid",
-      "azimuth": 48,
-      "azimuthTo": 48,
-      "elevation": 20,
+      "azimuth": 24,
+      "azimuthTo": 24,
+      "elevation": 12,
       "fov": 50,
       "fovTo": 44,
       "ease": "cubicOut",
-      "elevationTo": 20
+      "static_cam": true,
+      "elevationTo": 12
      },
      {
-      "shot": "closeup",
+      "shot": "medium",
       "move": "whip",
       "start": "mid",
       "end": "end",
-      "azimuth": 48,
-      "azimuthTo": 48,
-      "fov": 44,
-      "fovTo": 38,
+      "azimuth": 24,
+      "azimuthTo": 24,
+      "fov": 48,
+      "fovTo": 44,
       "blur": true,
-      "elevation": 20,
-      "elevationTo": 20
+      "static_cam": true,
+      "elevation": 12,
+      "elevationTo": 12
      }
     ],
-    "azimuth": 48,
-    "azimuthTo": 48,
-    "elevation": 20,
-    "elevationTo": 20
+    "azimuth": 24,
+    "azimuthTo": 24,
+    "elevation": 12,
+    "elevationTo": 12
    },
    "figs": {
     "hero": {
@@ -4854,7 +4853,7 @@
     "hero",
     "golem"
    ],
-   "fit": false
+   "fit": true
   },
   "35": {
    "set": "square-dawn",
@@ -4997,7 +4996,7 @@
    "frame": [
     "hero"
    ],
-   "fit": false
+   "fit": true
   }
  }
 }

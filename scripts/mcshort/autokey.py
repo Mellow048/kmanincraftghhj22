@@ -1103,7 +1103,7 @@ def auto(sid, prefix=None):
     c = s.get("cam") or {}
     defs = SPEC.get("defaults") or {}
     use_sketch = cam_director.is_director_cam(c) or bool(s.get("reveal")) or (SPEC.get("cameraEngine") == "sketch") or (defs.get("cameraEngine") == "sketch")
-    from_prev = (c.get("from") == "prev") or (bool(SPEC.get("continuous")) and not s.get("cut") and "from" not in c and core.prv(sid) in _PREV_CAM)
+    from_prev = (c.get("from") == "prev") or (bool(SPEC.get("continuous")) and not s.get("cut") and not c.get("cut") and "from" not in c and core.prv(sid) in _PREV_CAM)
     keys, heights, mobs = _figs(sid, s, base=base)
     set_mobs = _set_mobs(base)
     cells = _solid(base)
