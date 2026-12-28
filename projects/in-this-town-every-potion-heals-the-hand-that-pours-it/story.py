@@ -69,7 +69,7 @@ FILM = BeatFilm(
         "cart": SceneSpec("cavern_village", sky="sunset", backdrop_seed=9),
     },
     beats=[
-        Beat(say="In this town, potions only heal the hand that pours them.", scene="clinic", shot="three_quarter", action=handoff("hero", "baker", item="potion"), props=["potion"], mood="town"),
+        Beat(say="In this town, potions only heal the hand that pours them, always.", scene="clinic", shot="three_quarter", action=handoff("hero", "baker", item="potion"), props=["potion"], mood="town"),
         Beat(say="Pour one on a friend. But you heal instead.", scene="clinic", shot="two_shot", action=walk("hero", dst="far_left", src="prev", to="baker"), actors=["hero", "baker"], props=["potion"], mood="town"),
         Beat(say="Every single time.", scene="market", shot="low_angle", action=walk("hero", dst="center", src="prev"), actors=["hero"], mood="town"),
         Beat(say="At dawn I brewed three pink bottles.", scene="home", shot="medium", action=pickup("hero", "potion", spot="center"), actors=["hero"], props=["bottle"], mood="town"),

@@ -64,14 +64,35 @@
     "shot": "three_quarter",
     "subject": "two:hero,baker",
     "headroom": 0.19,
-    "fov": 46.0,
-    "fovTo": 38.0,
-    "azimuth": 0.0,
-    "azimuthTo": 14.0,
-    "ease": "cubicOut",
-    "elevation": 7.0,
-    "elevationTo": 3.0,
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "medium",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 46,
+      "fovTo": 40,
+      "ease": "cubicOut"
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -197,8 +218,23 @@
       "f": 0,
       "pos": [
        1.0,
-       1.925,
-       11.584
+       3.512,
+       10.234
+      ],
+      "look": [
+       1.0,
+       1.092,
+       4.8
+      ],
+      "fov": 52.0,
+      "ease": "linear"
+     },
+     {
+      "f": 57,
+      "pos": [
+       2.42,
+       0.853,
+       11.482
       ],
       "look": [
        1.0,
@@ -211,16 +247,16 @@
      {
       "f": 114,
       "pos": [
-       3.036,
-       1.533,
-       12.965
+       1.555,
+       1.509,
+       12.741
       ],
       "look": [
        1.0,
        1.092,
        4.8
       ],
-      "fov": 38.0,
+      "fov": 40.0,
       "ease": "cubicOut"
      }
     ]
@@ -228,17 +264,26 @@
    "compose": {
     "see": [
      {
-      "id": "hero"
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
      },
      {
-      "id": "baker"
+      "id": "baker",
+      "f": [
+       0,
+       "mid"
+      ]
      }
     ]
    },
    "frame": [
     "hero",
     "baker"
-   ]
+   ],
+   "fit": false
   },
   "02": {
    "set": "clinic",

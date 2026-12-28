@@ -2,7 +2,7 @@
 
 ```narration
 # clip 01-town
-[01] In this town, potions only heal the hand that pours them.
+[01] In this town, potions only heal the hand that pours them, always.
 # clip 02-town
 [02] Pour one on a friend. But you heal instead.
 # clip 03-town
