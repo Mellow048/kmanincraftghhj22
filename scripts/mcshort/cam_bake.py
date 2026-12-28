@@ -14,8 +14,71 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
+
+# Mirror of preflight._PROP_NOUNS: item -> narration nouns that make the prop
+# "narrated" for the stage PROP_OFFSCREEN check.
+_PROP_NOUNS: dict[str, tuple[str, ...]] = {
+    "cod": ("fish", "cod", "salmon"), "salmon": ("fish", "salmon", "cod"),
+    "chest": ("chest", "box", "crate"), "stick": ("stick", "branch"),
+    "paper": ("paper", "drawing", "note"), "poppy": ("poppy", "flower"),
+    "book": ("book", "books"), "bread": ("bread", "loaf", "loaves"),
+    "bundle": ("bag", "backpack", "bundle", "satchel"),
+    "wooden_sword": ("sword", "blade"), "iron_sword": ("sword", "blade"),
+    "diamond_sword": ("sword", "blade"), "apple": ("apple", "apples"),
+    "golden_apple": ("apple", "apples"), "torch": ("torch", "torches"),
+    "redstone_torch": ("torch", "torches"), "lantern": ("lantern", "lanterns"),
+    "soul_lantern": ("lantern", "lanterns"), "emerald": ("emerald", "emeralds"),
+    "iron_ingot": ("ingot", "iron"), "wooden_pickaxe": ("pickaxe",),
+    "stone_pickaxe": ("pickaxe",), "iron_pickaxe": ("pickaxe",),
+    "diamond_pickaxe": ("pickaxe",), "netherite_pickaxe": ("pickaxe",),
+    "iron_axe": ("axe",), "diamond_axe": ("axe",), "bucket": ("bucket",),
+    "water_bucket": ("bucket",), "lava_bucket": ("bucket",),
+    "milk_bucket": ("bucket",), "potion": ("potion",),
+    "splash_potion": ("potion",), "shield": ("shield",),
+    "cat": ("cat", "kitten"), "kitten": ("kitten", "cat"),
+    "vase": ("vase",), "flower_pot": ("vase", "pot", "flower"),
+    "letter": ("letter", "note"), "map": ("map",), "clock": ("clock",),
+    "basket": ("basket",), "key": ("key",), "ring": ("ring",),
+    "rope": ("rope", "string"), "bottle": ("bottle",),
+}
+
+
+def _narrated_prop_points(sp: dict, cue: str) -> list[list[float]]:
+    """Ground-prop points the stage preflight requires inside some mid-key frustum
+    (PROP_OFFSCREEN): non-held props / raw items whose noun is narrated this shot."""
+    if not cue:
+        return []
+    _cl = cue.lower()
+    _pts: list[list[float]] = []
+
+    def _narrated(it: str) -> bool:
+        _nouns = _PROP_NOUNS.get(it, (it,) if it else ())
+        return bool(_nouns) and any(re.search(rf"\b{re.escape(n)}\b", _cl) for n in _nouns)
+
+    for _pr in (sp.get("props") or []):
+        if not isinstance(_pr, dict) or _pr.get("heldBy"):
+            continue
+        _it = str(_pr.get("item") or ("chest" if _pr.get("chest") else "")).lower()
+        if not _narrated(_it):
+            continue
+        _pat = _pr.get("at")
+        _pks = _pr.get("keys")
+        if isinstance(_pks, list) and _pks and _is_v3(_pks[len(_pks) // 2].get("at")):
+            _pat = _pks[len(_pks) // 2]["at"]
+        if _is_v3(_pat):
+            _pts.append([float(_pat[0]), float(_pat[1]), float(_pat[2])])
+    for _itd in ((sp.get("raw") or {}).get("items") or []):
+        if not isinstance(_itd, dict):
+            continue
+        if not _narrated(str(_itd.get("item") or "").lower()):
+            continue
+        _iat = _itd.get("land") or _itd.get("from")
+        if _is_v3(_iat):
+            _pts.append([float(_iat[0]), float(_iat[1]), float(_iat[2])])
+    return _pts
 
 EMISSIVE_BLOCKS = frozenset({
     "lantern", "soul_lantern", "glowstone", "sea_lantern",
@@ -568,7 +631,7 @@ def _pose_bad(pos, look, fov, solids, actor_pts, subj_ids, aspect, tags: list | 
     return bad
 
 
-def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect, winfo_alt=None, lights=None, _swept_once: bool = False, shot_tags=None):
+def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect, winfo_alt=None, lights=None, _swept_once: bool = False, shot_tags=None, prop_pts=None):
     """Simulate the mcq gate's smoothed/lerped evaluation; insert re-solved keys at bad frames.
 
     Candidates are scored on their RAW pose first, then the best few are verified on the
@@ -683,7 +746,7 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
     _cands.sort()
 
     _init_bad = _total_bad(keys)
-    if _init_bad == 0:
+    if _init_bad == 0 and not prop_pts:
         return keys
 
     for _round in range(14):
@@ -910,7 +973,7 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
                 _bk["pos"] = [round(v, 3) for v in _best[0]]
                 _bk["fov"] = round(_best[1], 2)
         if not _swept_once:
-            return _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect, winfo_alt, lights, True, shot_tags)
+            return _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect, winfo_alt, lights, True, shot_tags, prop_pts)
     # Escape polish: the main rounds only evaluate the first cheap raw-clean
     # fan candidates (cost-ordered pool breaks early), so frames whose only
     # fixes are expensive fan poses (big yaw/scale) stay stranded. Re-scan the
@@ -991,6 +1054,124 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
                 break
         if not _improved:
             break
+    # Prop-framing phase (stage preflight PROP_OFFSCREEN): every narrated
+    # ground prop must fall inside the frustum of at least one middle-quartile
+    # camera key. Director/repair solve for actors only, so props placed at
+    # fixed set anchors routinely fall out of frame (or behind the lens).
+    # Try fan transforms / look-blends on the closest mid keys; accept only
+    # raw-clean poses that do not increase the whole-shot bad count.
+    if prop_pts:
+        def _frustum(pos, look, fov, pt):
+            fx, fy, fz = look[0] - pos[0], look[1] - pos[1], look[2] - pos[2]
+            fl = math.sqrt(fx * fx + fy * fy + fz * fz)
+            if fl < 1e-6:
+                return True, 1.0, 0.0, 0.0
+            fx, fy, fz = fx / fl, fy / fl, fz / fl
+            rx, rz = -fz, fx
+            rl = math.hypot(rx, rz)
+            rx, ry, rz = (1.0, 0.0, 0.0) if rl < 1e-6 else (rx / rl, 0.0, rz / rl)
+            ux, uy, uz = ry * fz - rz * fy, rz * fx - rx * fz, rx * fy - ry * fx
+            px, py, pz = pt[0] - pos[0], pt[1] - pos[1], pt[2] - pos[2]
+            zc = px * fx + py * fy + pz * fz
+            if zc <= 0.12:
+                return False, zc, 99.0, 99.0
+            xc = px * rx + py * ry + pz * rz
+            yc = px * ux + py * uy + pz * uz
+            _ty = math.tan(math.radians(max(15.0, float(fov))) * 0.5)
+            _tx = _ty * aspect
+            _xr, _yr = (xc / zc) / _tx, (yc / zc) / _ty
+            # Bake margin 1.20 (preflight allows 1.25): keep a cushion so
+            # duration jitter / float noise cannot flip a borderline prop.
+            return (abs(_xr) <= 1.20 and abs(_yr) <= 1.20), zc, _xr, _yr
+
+        for _pt in prop_pts:
+            _cks = [k for k in keys if isinstance(k.get("f"), (int, float)) and k.get("pos") and k.get("look")]
+            if len(_cks) < 4:
+                continue
+            _mid = _cks[len(_cks) // 4: max(len(_cks) // 4 + 1, (3 * len(_cks)) // 4)]
+            if any(_frustum(_k["pos"], _k["look"], float(_k.get("fov") or 46.0), _pt)[0] for _k in _mid):
+                continue
+            _base = _total_bad(keys)
+            _scored = []
+            for _k in _mid:
+                _v, _zc, _xr, _yr = _frustum(_k["pos"], _k["look"], float(_k.get("fov") or 46.0), _pt)
+                _scored.append((max(abs(_xr), abs(_yr)) if _zc > 0.12 else 99.0, _k))
+            _scored.sort(key=lambda t: t[0])
+            _try_keys = [k for _s2, k in _scored[:5]]
+            _midk = _mid[len(_mid) // 2]
+            if _midk not in _try_keys:
+                _try_keys.append(_midk)
+            _fixed = False
+            _checks = 0
+            for _k in _try_keys:
+                if _fixed:
+                    break
+                _f = int(round(_k["f"]))
+                _rp = list(_k["pos"])
+                _rl = list(_k["look"])
+                _rfv = float(_k.get("fov") or 46.0)
+                _cands_p = []
+                for _dyaw in (0, 15, -15, 30, -30, 50, -50, 85, -85, 115, -115, 150, -150, 180):
+                    for _sc2 in (1.0, 1.3, 1.7, 2.2):
+                        for _lift in (0.0, 0.8):
+                            for _fdv in (0.0, 10.0):
+                                _th = math.radians(_dyaw)
+                                _c, _s = math.cos(_th), math.sin(_th)
+                                _dx, _dy, _dz = _rp[0] - _rl[0], _rp[1] - _rl[1], _rp[2] - _rl[2]
+                                _np = [_rl[0] + (_dx * _c + _dz * _s) * _sc2, _rl[1] + _dy * _sc2 + _lift, _rl[2] + (-_dx * _s + _dz * _c) * _sc2]
+                                _cands_p.append((abs(_dyaw) / 60.0 + abs(math.log(_sc2)) * 2.0 + _lift * 0.7 + (1.5 if _fdv else 0.0), _np, list(_rl), _rfv + _fdv, ("fan", _dyaw, _sc2, _lift, _fdv)))
+                for _w in (0.35, 0.55, 0.8, 1.0):
+                    _nl = [_rl[j] + (_pt[j] - _rl[j]) * _w for j in range(3)]
+                    for _sc2 in (1.0, 1.3, 1.7):
+                        for _fdv in (0.0, 10.0):
+                            _np = [_nl[j] + (_rp[j] - _rl[j]) * _sc2 for j in range(3)]
+                            _cands_p.append((3.0 + _w + abs(math.log(_sc2)) * 2.0 + (1.5 if _fdv else 0.0), _np, _nl, _rfv + _fdv, ("blend", _w, _sc2, _fdv)))
+                _cands_p.sort(key=lambda t: t[0])
+                # Comfort first: among raw-clean + visible candidates prefer
+                # props well inside the frustum (normalized <=1.0) over ones
+                # grazing the 1.25 preflight margin.
+                _okc = []
+                for _costp, _np, _nl, _nfv, _how in _cands_p:
+                    _vis, _zc2, _xr2, _yr2 = _frustum(_np, _nl, _nfv, _pt)
+                    if not _vis:
+                        continue
+                    if _pose_bad(_np, _nl, _nfv, solids, _actors_at(_f), _subj_at(_f), aspect, None, _actors_alt_at(_f), lights, _facings_at(_f), _allow_rear_at(_f)) > 0:
+                        continue
+                    _sc3 = max(abs(_xr2), abs(_yr2))
+                    _okc.append((0 if _sc3 <= 1.0 else 1, _sc3, _costp, _np, _nl, _nfv, _how))
+                _okc.sort(key=lambda t: (t[0], t[1], t[2]))
+                for _bkt, _scorep, _costp, _np, _nl, _nfv, _how in _okc:
+                    if _fixed or _checks >= 20:
+                        break
+                    _checks += 1
+                    _cand = {"f": _f, "pos": [round(v, 3) for v in _np], "look": [round(v, 3) for v in _nl], "fov": round(_nfv, 2), "ease": "linear"}
+                    _trial = _trial_with(keys, _f, _cand)
+                    if _total_bad(_trial) <= _base:
+                        keys = _trial
+                        _fixed = True
+                        break
+                    _trial3 = _trial
+                    for _tf in (_f - 2, _f + 2):
+                        if _tf < 0 or _tf >= dur:
+                            continue
+                        _rp3, _rl3, _rfv3 = _cam_raw_at(keys, _tf)
+                        if _how[0] == "fan":
+                            _dyaw, _sc2, _lift, _fdv = _how[1], _how[2], _how[3], _how[4]
+                            _th = math.radians(_dyaw)
+                            _c, _s = math.cos(_th), math.sin(_th)
+                            _dx, _dy, _dz = _rp3[0] - _rl3[0], _rp3[1] - _rl3[1], _rp3[2] - _rl3[2]
+                            _np3 = [_rl3[0] + (_dx * _c + _dz * _s) * _sc2, _rl3[1] + _dy * _sc2 + _lift, _rl3[2] + (-_dx * _s + _dz * _c) * _sc2]
+                            _nl3, _nfv3 = list(_rl3), _rfv3 + _fdv
+                        else:
+                            _w, _sc2, _fdv = _how[1], _how[2], _how[3]
+                            _nl3 = [_rl3[j] + (_pt[j] - _rl3[j]) * _w for j in range(3)]
+                            _np3 = [_nl3[j] + (_rp3[j] - _rl3[j]) * _sc2 for j in range(3)]
+                            _nfv3 = _rfv3 + _fdv
+                        _trial3 = _trial_with(_trial3, _tf, {"f": _tf, "pos": [round(v, 3) for v in _np3], "look": [round(v, 3) for v in _nl3], "fov": round(_nfv3, 2), "ease": "linear"})
+                    if _total_bad(_trial3) <= _base:
+                        keys = _trial3
+                        _fixed = True
+                        break
     keys.sort(key=lambda kk: kk["f"] if isinstance(kk.get("f"), (int, float)) else 0)
     if _total_bad(keys) > _init_bad and not _raw_violating(_orig_keys):
         return _orig_keys
@@ -1356,6 +1537,14 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
             if isinstance(sr, dict) and sr.get("id") is not None:
                 durs[str(sr["id"])] = max(12, int(sr.get("b", 71)) - int(sr.get("a", 0)) + 1)
 
+    _cues: dict[str, str] = {}
+    _nar = proj_dir / "narration.md"
+    if _nar.is_file():
+        for _line in _nar.read_text(encoding="utf-8", errors="replace").splitlines():
+            _m = re.match(r"^\s*\[(\d+[A-Za-z]?)\]\s+(.+)$", _line.strip())
+            if _m:
+                _cues[_m.group(1)] = _m.group(2).strip()
+
     prev_pos: dict[str, list[float]] = {}
     prev_pos_alt: dict[str, list[float]] = {}
     baked = 0
@@ -1582,7 +1771,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                         dedup[-1] = k
                     else:
                         dedup.append(k)
-                raw["cam"] = _repair_cam_keys(dedup, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect, winfo_alt, lights, shot_tags={str(t).lower() for t in (raw.get("tags") or [])})
+                raw["cam"] = _repair_cam_keys(dedup, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect, winfo_alt, lights, shot_tags={str(t).lower() for t in (raw.get("tags") or [])}, prop_pts=_narrated_prop_points(sp, _cues.get(str(sid), "")))
                 baked += 1
 
         for aid, pts in winfo.items():
