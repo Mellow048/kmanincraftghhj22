@@ -34,7 +34,7 @@
 # clip 16-town
 [16] Baker stared at the wet letter.
 # clip 17-town
-[17] Baker took one look. He knew.
+[17] Baker saw the seal. He knew whose it was.
 # clip 18-town
 [18] I handed it over.
 # clip 19-sad

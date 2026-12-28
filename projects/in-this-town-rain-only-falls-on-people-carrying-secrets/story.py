@@ -81,7 +81,7 @@ FILM = BeatFilm(
         Beat(say="I ran under the bakery awning.", scene="porch", shot="high_angle", action=walk("hero", dst="far_right", src="prev", to="baker"), actors=["hero", "baker"], mood="tense"),
         Beat(say="The rain followed. It dripped through the roof.", scene="market", shot="three_quarter", action=walk("hero", dst="far_right", src="prev", to="baker"), actors=["hero", "baker"], props=["letter", "paper"], mood="tense"),
         Beat(say="Baker stared at the wet letter.", scene="market", shot="wide", action=walk("baker", dst="center", src="prev", to="hero"), actors=["hero", "baker"], props=["letter", "paper"], mood="town"),
-        Beat(say="Baker took one look. He knew.", scene="market", shot="medium", action=walk("baker", dst="right", src="prev", to="hero"), actors=["hero", "baker"], mood="town"),
+        Beat(say="Baker saw the seal. He knew whose it was.", scene="market", shot="medium", action=walk("baker", dst="right", src="prev", to="hero"), actors=["hero", "baker"], mood="town"),
         Beat(say="I handed it over.", scene="market", shot="closeup", action=handoff("hero", "baker", item="paper"), actors=["hero", "baker"], props=["letter"], mood="town"),
         Beat(say="In ten seconds Baker was soaked.", scene="porch", shot="medium", action=react("baker", "scared"), mood="sad"),
         Beat(say="He handed it back.", scene="market", shot="closeup", action=handoff("baker", "hero", item="paper"), actors=["hero", "baker"], mood="sad"),
