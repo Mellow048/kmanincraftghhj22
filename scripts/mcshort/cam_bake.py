@@ -126,17 +126,21 @@ def _detect_gaze_target(
         lk = fs.get("look")
         if _is_v3(lk):
             lp = [float(lk[0]), float(lk[1]), float(lk[2])]
-            if lp[1] > ap[1] + ah + 0.9:
+            _gd = math.hypot(lp[0] - ap[0], lp[2] - ap[2])
+            if lp[1] > ap[1] + ah + 0.9 and _gd <= 8.5:
                 return "sky", lp, None
-            if lp[1] < ap[1] + 0.9:
+            if lp[1] < ap[1] + 0.9 and _gd <= 4.0:
                 return "low_prop", lp, None
-            if prop_tag:
+            if prop_tag and _gd <= 8.5:
                 return "prop", lp, None
         elif isinstance(lk, str) and lk in winfo:
             mob_t = str((cast.get(lk) or {}).get("mob") or "")
             if mob_t in ("wolf", "dog", "cat", "pig", "chicken", "fox", "rabbit") or cast_h.get(lk, 1.8) < 1.1:
                 lp = _eval_u(winfo[lk], u)
-                return "low_prop", [lp[0], lp[1] + cast_h.get(lk, 0.85) * 0.5, lp[2]], None
+                # Only blend toward a NEARBY low mob: dragging the look point 40% toward an
+                # animal 10 m away (walk-to-dog beats) swung the subject out of frame.
+                if math.hypot(lp[0] - ap[0], lp[2] - ap[2]) <= 4.0:
+                    return "low_prop", [lp[0], lp[1] + cast_h.get(lk, 0.85) * 0.5, lp[2]], None
     # 5. Active point/reach/tap act pointing at a world target
     for aid in (subj_ids or set(winfo.keys())):
         ap = _eval_u(winfo[aid], u)
@@ -148,11 +152,12 @@ def _detect_gaze_target(
             alen = float(act.get("len") or 24) if isinstance(act.get("len"), (int, float)) else 24.0
             if act.get("kind") in ("point", "reach", "tap", "careTap") and af - 2.0 <= f_now <= af + alen + 4.0:
                 tp = [float(v) for v in act["target"][:3]]
-                if tp[1] > ap[1] + ah + 0.8:
+                _gd5 = math.hypot(tp[0] - ap[0], tp[2] - ap[2])
+                if tp[1] > ap[1] + ah + 0.8 and _gd5 <= 8.5:
                     return "sky", tp, None
-                if tp[1] < ap[1] + 0.9:
+                if tp[1] < ap[1] + 0.9 and _gd5 <= 4.0:
                     return "low_prop", tp, None
-                if prop_tag:
+                if prop_tag and _gd5 <= 8.5:
                     return "prop", tp, None
     return None, None, None
 
@@ -206,7 +211,7 @@ def _load_set_grids(sets_dir: Path, set_id: str, cache: dict[str, tuple[set[tupl
     return solids, lights
 
 
-def _walk_pts(fs: dict, prev_pos: dict[str, list[float]], aid: str) -> list[list[float]]:
+def _walk_pts(fs: dict, prev_pos: dict[str, list[float]], aid: str, dur: int = 72, timed: bool = True) -> list[list[float]]:
     wk = fs.get("walk")
     if isinstance(wk, dict) and isinstance(wk.get("via"), list) and wk["via"]:
         pts = [
@@ -214,6 +219,28 @@ def _walk_pts(fs: dict, prev_pos: dict[str, list[float]], aid: str) -> list[list
             for vp in wk["via"]
         ]
         pts = [p for p in pts if p is not None]
+        _start = wk.get("start")
+        _stop = wk.get("stopF")
+        if timed and len(pts) >= 2 and isinstance(_start, (int, float)) and isinstance(_stop, (int, float)) and _stop > _start:
+            # Honor safecraft walk timing (arrive at stopF, then idle): resample the via path
+            # (by distance) onto a uniform u grid so _eval_u matches the gate's timed keys.
+            # Assuming arrival at shot end made cameras chase ghosts and drifted tails off-frame.
+            _cum = [0.0]
+            for _i in range(1, len(pts)):
+                _cum.append(_cum[-1] + math.dist(pts[_i - 1], pts[_i]))
+            _tot = _cum[-1] or 1e-6
+
+            def _at_frac(_fr: float) -> list[float]:
+                _d = max(0.0, min(1.0, _fr)) * _tot
+                for _i in range(1, len(pts)):
+                    if _d <= _cum[_i] or _i == len(pts) - 1:
+                        _seg = max(1e-6, _cum[_i] - _cum[_i - 1])
+                        _t = (_d - _cum[_i - 1]) / _seg
+                        return [pts[_i - 1][k] + (pts[_i][k] - pts[_i - 1][k]) * _t for k in range(3)]
+                return list(pts[-1])
+
+            _frames = max(1, dur - 1)
+            return [_at_frac((_u * _frames - float(_start)) / max(1.0, float(_stop) - float(_start))) for _u in (i / 32.0 for i in range(33))]
         if pts:
             return pts
     ks = [k for k in (fs.get("keys") or []) if isinstance(k, dict) and _is_v3(k.get("at"))]
@@ -248,6 +275,14 @@ def _yaw_deg(fs: dict, pts: list[list[float]]) -> float:
     return 0.0
 
 
+def _seg_dist_xz(px, pz, ax, az_, bx, bz):
+    vx, vz = bx - ax, bz - az_
+    wx, wz = px - ax, pz - az_
+    _l2 = vx * vx + vz * vz
+    _t = 0.0 if _l2 < 1e-9 else max(0.0, min(1.0, (wx * vx + wz * vz) / _l2))
+    return math.hypot(wx - _t * vx, wz - _t * vz)
+
+
 def _clear_pt(
     pos: list[float],
     look: list[float],
@@ -255,6 +290,7 @@ def _clear_pt(
     lights: set[tuple[int, int, int]],
     actor_pts: dict[str, tuple[list[float], float]],
     subj_ids: set[str],
+    alt_actor_pts: dict[str, tuple[list[float], float]] | None = None,
 ) -> bool:
     if pos[1] < 0.45:
         return False
@@ -272,6 +308,13 @@ def _clear_pt(
     rx, ry, rz = look[0] - pos[0], look[1] - pos[1], look[2] - pos[2]
     rlen2 = rx * rx + ry * ry + rz * rz
     for aid, (ap, ah) in actor_pts.items():
+        if alt_actor_pts and aid in alt_actor_pts:
+            # Dual-model clearance: the gate times walks by stopF while preflight interpolates
+            # linearly over the shot — both positions lie on the same via segment, so require
+            # the camera to clear the whole swept segment between the two models.
+            _ap2, _ah2 = alt_actor_pts[aid]
+            if _seg_dist_xz(pos[0], pos[2], ap[0], ap[2], _ap2[0], _ap2[2]) < 0.72 and (min(ap[1], _ap2[1]) - 0.15) <= pos[1] <= (max(ap[1], _ap2[1]) + ah + 0.40):
+                return False
         if math.hypot(pos[0] - ap[0], pos[2] - ap[2]) < 0.72 and (ap[1] - 0.15) <= pos[1] <= (ap[1] + ah + 0.40):
             return False
         if aid not in subj_ids and rlen2 > 0.25:
@@ -310,7 +353,7 @@ def _resolve_subj(
             pts = [_eval_u(winfo[x], u) for x in ids]
             mid = [sum(q[k] for q in pts) / len(pts) for k in range(3)]
             sh = max(cast_h.get(x, 1.8) for x in ids)
-            span = min(4.8, math.hypot(max(q[0] for q in pts) - min(q[0] for q in pts), max(q[2] for q in pts) - min(q[2] for q in pts)) + 0.6)
+            span = min(20.0, math.hypot(max(q[0] for q in pts) - min(q[0] for q in pts), max(q[2] for q in pts) - min(q[2] for q in pts)) + 0.6)
             fx = sum(math.sin(-math.radians(_yaw_deg(figs[x], winfo[x]))) for x in ids)
             fz = sum(math.cos(-math.radians(_yaw_deg(figs[x], winfo[x]))) for x in ids)
             yaw = max(-0.72, min(0.72, math.atan2(fx, fz))) if math.hypot(fx, fz) > 0.25 else 0.35
@@ -322,7 +365,7 @@ def _resolve_subj(
         if pts:
             mid = [sum(q[k] for q in pts) / len(pts) for k in range(3)]
             sh = max([cast_h.get(x, 1.8) for x in ids] + [1.6])
-            span = min(5.2, math.hypot(max(q[0] for q in pts) - min(q[0] for q in pts), max(q[2] for q in pts) - min(q[2] for q in pts)) + float(subj.get("pad") or 1.0))
+            span = min(20.0, math.hypot(max(q[0] for q in pts) - min(q[0] for q in pts), max(q[2] for q in pts) - min(q[2] for q in pts)) + float(subj.get("pad") or 1.0))
             return mid, sh, span, 0.2, False, set(ids)
     tid = str(subj or "").replace("face:", "").strip()
     if tid in winfo:
@@ -348,6 +391,7 @@ def _solve_pose(
     fov_override: float | None = None,
     check_us: list[float] | None = None,
     gaze_info: tuple[str | None, list[float] | None, tuple[float, float, float] | None] | None = None,
+    winfo_alt: dict | None = None,
 ) -> tuple[list[float], list[float], float]:
     stype = str(part.get("shot") or "medium")
     subj = part.get("subject", def_subj)
@@ -365,6 +409,9 @@ def _solve_pose(
     if span > 0:
         hfov = 2.0 * math.atan(math.tan(math.radians(fov) * 0.5) * aspect)
         dist = max(dist, (span * 0.68) / max(0.08, math.tan(hfov * 0.5)))
+    # Height floor: a tight closeup at SHOT_DIST put heads/feet on the frame edge the moment
+    # the subject moved (mcq HEAD_CUT). Never let the subject fill more than ~66% of height.
+    dist = max(dist, sh / max(0.12, 2.0 * 0.66 * math.tan(math.radians(fov) * 0.5)))
     look_y = pt[1] + (sh * 0.48 if is_pt else (sh * 0.78 if ("closeup" in stype or stype == "ecu_eye") else sh * 0.56))
     look = [round(pt[0], 3), round(look_y, 3), round(pt[2], 3)]
     if g_kind == "sky" and g_pt is not None:
@@ -376,19 +423,27 @@ def _solve_pose(
         look_y = look[1]
     elif g_kind in ("prop", "low_prop") and g_pt is not None:
         blend_t = 0.45 if g_kind == "prop" else 0.40
+        # Cap the gaze drag: the look point may shift toward the gaze target by at most
+        # ~25% of the camera distance (never enough to push the subject off-frame).
+        _gx, _gz = g_pt[0] - pt[0], g_pt[2] - pt[2]
+        _gl = math.hypot(_gx, _gz)
+        _cap = max(0.35, 0.25 * dist)
+        if _gl > 1e-6 and blend_t * _gl > _cap:
+            blend_t = _cap / _gl
         look = [round(pt[0] * (1.0 - blend_t) + g_pt[0] * blend_t, 3), round(look_y * (1.0 - blend_t) + g_pt[1] * blend_t, 3), round(pt[2] * (1.0 - blend_t) + g_pt[2] * blend_t, 3)]
         look_y = look[1]
         if g_kind == "low_prop" and el_override is None:
             el = min(el, 12.0)
     sample_us = check_us if check_us else [u]
     actor_pts_list = [{aid: (_eval_u(pts, su), cast_h.get(aid, 1.8)) for aid, pts in winfo.items()} for su in sample_us]
+    alt_actor_pts_list = [{aid: (_eval_u(pts, su), cast_h.get(aid, 1.8)) for aid, pts in winfo_alt.items()} for su in sample_us] if winfo_alt else [{} for _ in sample_us]
 
     def _clear_all(pos: list[float]) -> bool:
         if g_norm is not None and g_pt is not None:
             # Stay on the readable front side of a TV/news BlockText plane!
             if (pos[0] - g_pt[0]) * g_norm[0] + (pos[2] - g_pt[2]) * g_norm[2] <= 0.25:
                 return False
-        return all(_clear_pt(pos, look, solids, lights, ap_map, subj_ids) for ap_map in actor_pts_list)
+        return all(_clear_pt(pos, look, solids, lights, ap_map, subj_ids, alt_map) for ap_map, alt_map in zip(actor_pts_list, alt_actor_pts_list))
 
     def _cand(az_d: float, el_d: float, sc: float) -> list[float]:
         th = syaw + math.radians(az_d)
@@ -433,6 +488,28 @@ def _solve_pose(
                         break
                 if found:
                     break
+        if not found:
+            # Last-resort wide sweep (full circle, higher, nearer/farther) + vertical lift so a
+            # pose is never returned unchecked inside a block or behind a wall (mcq CAM_SOLID/SEE).
+            for de in (24.0, 38.0, 50.0):
+                for sc in (0.75, 1.5, 2.1):
+                    for dai in range(0, 360, 30):
+                        cand = _cand(az + float(dai), min(64.0, el + de), sc)
+                        if _clear_all(cand):
+                            best = cand
+                            found = True
+                            break
+                    if found:
+                        break
+                if found:
+                    break
+        if not found:
+            for lift in (0.6, 1.2, 2.0, 3.0, 4.5, 6.5):
+                cand = list(best)
+                cand[1] = round(cand[1] + lift, 3)
+                if _clear_all(cand):
+                    best = cand
+                    break
     return best, look, round(fov, 2)
 
 
@@ -463,6 +540,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                 durs[str(sr["id"])] = max(12, int(sr.get("b", 71)) - int(sr.get("a", 0)) + 1)
 
     prev_pos: dict[str, list[float]] = {}
+    prev_pos_alt: dict[str, list[float]] = {}
     baked = 0
     _valid_eases = {"linear", "inOut", "cubicOut", "expoOut", "backOut", "expoIn"}
     _ease_alias = {"sineInOut": "inOut", "easeInOut": "inOut", "in": "inOut", "out": "cubicOut"}
@@ -484,15 +562,39 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
             continue
         raw = sp.setdefault("raw", {})
         figs = sp.get("figs") or {}
-        winfo = {aid: _walk_pts(fs, prev_pos, aid) for aid, fs in figs.items() if isinstance(fs, dict) and not fs.get("hidden")}
-        winfo = {k: v for k, v in winfo.items() if v}
         dur = durs.get(str(sid), int(raw.get("dur") or 72))
+        winfo = {aid: _walk_pts(fs, prev_pos, aid, dur) for aid, fs in figs.items() if isinstance(fs, dict) and not fs.get("hidden")}
+        winfo = {k: v for k, v in winfo.items() if v}
+        # Linear-u model (preflight's interpolation) for dual-model camera clearance.
+        winfo_alt = {aid: _walk_pts(fs, prev_pos_alt, aid, dur, timed=False) for aid, fs in figs.items() if isinstance(fs, dict) and not fs.get("hidden")}
+        winfo_alt = {k: v for k, v in winfo_alt.items() if v}
+
+        def _solve2(part, def_subj_, figs_, winfo_, cast_h_, solids_, lights_, u_, aspect_, az_override=None, el_override=None, fov_override=None, check_us=None, gaze_info=None):
+            return _solve_pose(part, def_subj_, figs_, winfo_, cast_h_, solids_, lights_, u_, aspect_, az_override, el_override, fov_override, check_us, gaze_info, winfo_alt=winfo_alt)
 
         if (force or not raw.get("cam")) and winfo:
             set_id = str(sp.get("set") or "")
             solids, lights = _load_set_grids(sets_dir, set_id, grid_cache) if set_id else (set(), set())
             cam = sp.get("cam") or {}
             def_subj = cam.get("subject")
+
+            def _densify(part, fa, fb, az_a, el_a, fv_a, az_b, el_b, fv_b, gaze):
+                """Intermediate keys every <=10f re-solved at that u, so walking subjects never
+                drift to the frame edge between sparse endpoint keys (gate lerps linearly)."""
+                out = []
+                _span = fb - fa
+                if _span <= 10:
+                    return out
+                _nseg = (_span + 9) // 10
+                for _i in range(1, _nseg):
+                    _fm = fa + round(_span * _i / _nseg)
+                    _um = _fm / max(1.0, dur - 1)
+                    _t = (_fm - fa) / max(1, _span)
+                    _p, _l, _fv = _solve2(part, def_subj, figs, winfo, cast_h, solids, lights, _um, aspect,
+                                              az_a + (az_b - az_a) * _t, el_a + (el_b - el_a) * _t,
+                                              fv_a + (fv_b - fv_a) * _t, check_us=[max(0.0, _um - 10.0 / max(1.0, dur - 1)), _um, min(1.0, _um + 10.0 / max(1.0, dur - 1))], gaze_info=gaze)
+                    out.append({"f": _fm, "pos": _p, "look": _l, "fov": _fv, "ease": "linear"})
+                return out
             sub_list = cam.get("shots") if isinstance(cam.get("shots"), list) and cam.get("shots") else [cam]
             shot_idx = sum(ord(ch) for ch in str(sid)) + (int(sid) * 7 if str(sid).isdigit() else 0)
             keys: list[dict] = []
@@ -523,7 +625,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                 gaze1 = _detect_gaze_target(sp, figs, winfo, cast, cast_h, u1, dur, subj_ids0)
                 g_active = gaze1 if gaze1[0] else gaze0
 
-                def _alive_end(p_start: list[float], l_start: list[float], fv_start: float, arch: int, uf_end: float) -> tuple[list[float], list[float], float, str]:
+                def _alive_end(p_start: list[float], l_start: list[float], fv_start: float, arch: int, uf_end: float) -> tuple[list[float], list[float], float, str, float, float]:
                     """Synthesize a verified living end-pose across 6 rotating camera archetypes (zero dead [p0, p0] holds!)."""
                     side = 1.0 if ((shot_idx + pi) % 2 == 0) else -1.0
                     # Gaze-driven override: sky gaze keeps low angle tilted UP along gaze; prop/TV gaze pushes cleanly onto screen!
@@ -546,27 +648,29 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                         az_e, el_e, fv_e, es = az0 - side * 10.0, min(26.0, el0 + 12.0), max(38.0, fv_start - 3.5), "cubicOut"
                     else:
                         az_e, el_e, fv_e, es = az0 + side * 14.0, min(22.0, el0 + 4.0), max(34.0, fv_start - 7.5), "cubicOut"
-                    p_try, l_try, fv_try = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, uf_end, aspect, az_e, el_e, fv_e, check_us=[uf_end], gaze_info=g_active)
+                    p_try, l_try, fv_try = _solve2(part, def_subj, figs, winfo, cast_h, solids, lights, uf_end, aspect, az_e, el_e, fv_e, check_us=check_us, gaze_info=g_active)
                     if math.dist(p_try, p_start) >= 0.14 or abs(fv_try - fv_start) >= 2.0:
-                        return p_try, l_try, fv_try, es
+                        return p_try, l_try, fv_try, es, az_e, el_e
                     # Optical push/pull fallback along the exact same verified sightline (never clips blocks!)
                     fv_opt = round(max(32.0, fv_start - 7.5) if arch % 2 == 0 else min(62.0, fv_start + 7.5), 2)
-                    return p_start, l_start, fv_opt, "cubicOut"
+                    return p_start, l_start, fv_opt, "cubicOut", az0, el0
 
                 if mv == "snap_zoom":
                     f_snap = min(f1, f0 + 9)
                     u_snap = f_snap / max(1.0, dur - 1)
                     snap_us = [u0, (u0 + u_snap) * 0.5, u_snap, u1]
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=snap_us, gaze_info=gaze0)
+                    p0, l0, fov0 = _solve2(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=snap_us, gaze_info=gaze0)
                     az1 = part.get("azimuthTo")
                     el1 = part.get("elevationTo")
                     fov1 = part.get("fovTo") if isinstance(part.get("fovTo"), (int, float)) else max(32.0, fov0 - 10.0)
+                    az1v = float(az1) if isinstance(az1, (int, float)) else az0
+                    el1v = float(el1) if isinstance(el1, (int, float)) else el0
                     same_axis = (az1 is None or abs(float(az1) - az0) < 1.0) and (el1 is None or abs(float(el1) - el0) < 1.0)
                     if same_axis:
                         # Pure optical punch-in along the exact same verified sightline (never swings 48 deg mid-snap!)
                         p1, l1, fv1 = p0, l0, round(float(fov1), 2)
                     else:
-                        p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u_snap, aspect, az1, el1, fov1, check_us=[u_snap, u1], gaze_info=g_active)
+                        p1, l1, fv1 = _solve2(part, def_subj, figs, winfo, cast_h, solids, lights, u_snap, aspect, az1, el1, fov1, check_us=[u_snap, u1], gaze_info=g_active)
                     # Both direction.ts (`EASE[keys[i].ease]`) and tester.html (`ease[b.ease]`) apply easing on the ARRIVAL key!
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:
@@ -576,6 +680,7 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                     if f1 > f_snap:
                         # Gentle living follow-through instead of a dead freeze after frame 9!
                         fv_tail = round(max(30.0, fv1 - 3.5), 2)
+                        keys.extend(_densify(part, f_snap, f1, az1v, el1v, fv1, az1v, el1v, fv_tail, g_active))
                         keys.append({"f": f1, "pos": p1, "look": l1, "fov": fv_tail, "ease": "linear"})
                 elif mv == "whip":
                     # Crisp whip transition completes inside <=9f with expoOut arrival easing, then continues living push-in!
@@ -584,8 +689,8 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                     az1 = part.get("azimuthTo")
                     el1 = part.get("elevationTo")
                     fov1 = part.get("fovTo")
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, gaze_info=gaze0)
-                    p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u_whip, aspect, az1, el1, fov1, check_us=[u_whip, u1], gaze_info=g_active)
+                    p0, l0, fov0 = _solve2(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=check_us, gaze_info=gaze0)
+                    p1, l1, fv1 = _solve2(part, def_subj, figs, winfo, cast_h, solids, lights, u_whip, aspect, az1, el1, fov1, check_us=[u_whip, u1], gaze_info=g_active)
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:
                         k0["cut"] = True
@@ -593,41 +698,49 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                     keys.append({"f": f_whip, "pos": p1, "look": l1, "fov": fv1, "ease": "expoOut"})
                     if f1 > f_whip:
                         fv_tail = round(max(32.0, fv1 - 3.0), 2)
+                        _azw = float(az1) if isinstance(az1, (int, float)) else az0
+                        _elw = float(el1) if isinstance(el1, (int, float)) else el0
+                        keys.extend(_densify(part, f_whip, f1, _azw, _elw, fv1, _azw, _elw, fv_tail, g_active))
                         keys.append({"f": f1, "pos": p1, "look": l1, "fov": fv_tail, "ease": "linear"})
                 elif explicit_static:
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=check_us, gaze_info=gaze0)
+                    p0, l0, fov0 = _solve2(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=check_us, gaze_info=gaze0)
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:
                         k0["cut"] = True
                     keys.append(k0)
                     if f1 > f0:
+                        keys.extend(_densify(part, f0, f1, az0, el0, fov0, az0, el0, fov0, gaze0))
                         keys.append({"f": f1, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"})
                 elif not has_explicit_end:
                     # Rotate 6 distinct living camera archetypes — NEVER emit dead identical [p0, p0] keys!
                     # (Owner: "remove slow pan repetitiveness = use other camera techniques & make it move!")
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=[u0], gaze_info=gaze0)
+                    p0, l0, fov0 = _solve2(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=check_us, gaze_info=gaze0)
                     arch = (shot_idx + pi * 2) % 6
-                    p1, l1, fv1, ease = _alive_end(p0, l0, fov0, arch, u1)
+                    p1, l1, fv1, ease, az_e, el_e = _alive_end(p0, l0, fov0, arch, u1)
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:
                         k0["cut"] = True
                     keys.append(k0)
                     if f1 > f0:
+                        keys.extend(_densify(part, f0, f1, az0, el0, fov0, az_e, el_e, fv1, g_active))
                         keys.append({"f": f1, "pos": p1, "look": l1, "fov": fv1, "ease": ease})
                 else:
-                    p0, l0, fov0 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, gaze_info=gaze0)
+                    p0, l0, fov0 = _solve2(part, def_subj, figs, winfo, cast_h, solids, lights, u0, aspect, check_us=check_us, gaze_info=gaze0)
                     az1 = part.get("azimuthTo")
                     el1 = part.get("elevationTo")
                     fov1 = part.get("fovTo")
-                    p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u1, aspect, az1, el1, fov1, gaze_info=g_active)
+                    p1, l1, fv1 = _solve2(part, def_subj, figs, winfo, cast_h, solids, lights, u1, aspect, az1, el1, fov1, check_us=check_us, gaze_info=g_active)
                     ease = _norm_ease(part.get("ease"), "cubicOut")
+                    _azb = float(az1) if isinstance(az1, (int, float)) else az0
+                    _elb = float(el1) if isinstance(el1, (int, float)) else el0
                     if math.dist(p1, p0) < 0.08 and abs(fv1 - fov0) < 1.5:
-                        p1, l1, fv1, ease = _alive_end(p0, l0, fov0, (shot_idx + pi) % 6, u1)
+                        p1, l1, fv1, ease, _azb, _elb = _alive_end(p0, l0, fov0, (shot_idx + pi) % 6, u1)
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:
                         k0["cut"] = True
                     keys.append(k0)
                     if f1 > f0:
+                        keys.extend(_densify(part, f0, f1, az0, el0, fov0, _azb, _elb, fv1, g_active))
                         keys.append({"f": f1, "pos": p1, "look": l1, "fov": fv1, "ease": ease})
             if keys:
                 # Deduplicate identical frame entries while preserving cut flags,
@@ -655,6 +768,8 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
 
         for aid, pts in winfo.items():
             prev_pos[aid] = list(pts[-1])
+        for aid, pts in winfo_alt.items():
+            prev_pos_alt[aid] = list(pts[-1])
 
     if baked:
         ak_path.write_text(json.dumps(ak, indent=1) + "\n", encoding="utf-8")

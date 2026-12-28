@@ -138,7 +138,7 @@ FILM = BeatFilm(
         Beat(
             say="Once I tried to lose him in the market crowd.",
             scene="square_day",
-            action=walk("hero", dst="far_right", src="left", to="dog"),
+            action=walk("hero", dst="right", src="left", to="dog"),
             actors=["hero", "dog", "farmer"],
             mood="town",
         ),
@@ -146,7 +146,7 @@ FILM = BeatFilm(
         Beat(
             say="I turned around. Biscuit stood beside the bread.",
             scene="square_day",
-            action=react("hero", "surprised", target="dog"),
+            action=walk("hero", dst="center", src="prev", to="dog"),
             actors=["hero", "dog"],
             props=["bread"],
             mood="town",
