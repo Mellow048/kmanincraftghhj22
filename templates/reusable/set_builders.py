@@ -96,8 +96,10 @@ def build_house_interior(
     """Enclosed wooden house interior (`bed` + `kitchen` dining table & stove) with subfloor protection."""
     x0 = cx - w // 2
     st = Stage(sky=sky, fog_near=18, fog_far=52)
-    st.add_interior_subfloor(x0 - 6, z0 - 6, x0 + w + 8, z0 + d + 8)
+    st.add_interior_subfloor(x0 - 26, z0 - 26, x0 + w + 26, z0 + d + 26)
     spots = st.add_house_interior(cx=cx, z0=z0, w=w, d=d)
+    # Ground the wall-side lantern (vanilla lanterns only mount top/bottom).
+    st.set(cx, 2, z0 - 1, "oak_log")
     # Extra homey accents safely kept clear of walkable lanes & plates
     st.set(x0 + 1, 0, z0 + 3, "bookshelf")
     st.set(x0 + 1, 1, z0 + 3, "potted_poppy")
@@ -108,10 +110,10 @@ def build_house_interior(
 
 def build_cavern_village(
     *,
-    x0: int = -24,
-    x1: int = 24,
-    z0: int = -14,
-    z1: int = 6,
+    x0: int = -34,
+    x1: int = 34,
+    z0: int = -30,
+    z1: int = 30,
     ceil_y: int = 11,
     with_village: bool = True,
     sky: str = "night",
@@ -162,7 +164,7 @@ def build_smp_spawn_plaza(
 ) -> tuple[Stage, dict[str, list[float]]]:
     """Bright Film #4-density SMP spawn crossroads: deep ground, stone plaza, houses, lamps, flowers & 360° tree ring."""
     st = Stage(sky=sky, fog_near=fog_near, fog_far=fog_far)
-    st.set_ground(x0=-56, x1=56, z0=-44, z1=44, path_z=(2, 7), path_block="cobblestone")
+    st.set_ground(x0=-30, x1=30, z0=-24, z1=24, path_z=(2, 7), path_block="cobblestone")
     # Plaza circle paving with mossy accents
     st.fill(-6, -1, 0, 6, -1, 8, "stone_bricks")
     for x in range(-6, 7, 3):

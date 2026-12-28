@@ -2215,7 +2215,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             tgt_id = act.get("target")
             look_part = f', "look": {tgt_id!r}' if tgt_id else ""
             figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0{look_part}}}'
-            al = [f'{{"kind": {akind!r}, "f": 2, "len": 28}}']
+            al = [f'{{"kind": {akind!r}, "f": 2, "len": 52}}']
             if expr:
                 al.append(f'{{"kind": "expr", "f": 4, "expr": {expr!r}}}')
             acts_dict[who] = "[" + ", ".join(al) + "]"

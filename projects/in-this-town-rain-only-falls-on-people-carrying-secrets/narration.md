@@ -24,7 +24,7 @@
 # clip 11-sad
 [11] That was my mistake. My only mistake.
 # clip 12-tense
-[12] At the market gate the rain started.
+[12] At the market edge the rain started.
 # clip 13-tense
 [13] Only on me. Only on the letter.
 # clip 14-tense
@@ -36,13 +36,13 @@
 # clip 17-town
 [17] Baker knew exactly whose secret it was.
 # clip 18-town
-[18] I put the letter in his hands.
+[18] I handed it over.
 # clip 19-sad
 [19] In ten seconds Baker was soaked.
 # clip 20-sad
-[20] He handed it straight back to me.
+[20] He handed it back.
 # clip 21-sad
-[21] Until one afternoon I hid it under the porch.
+[21] Until one afternoon I walked it under the porch.
 # clip 22-reveal
 [22] The rain was never about me.
 # clip 23-reveal
@@ -60,7 +60,7 @@
 # clip 29-sad
 [29] Sana only asked me to carry it to the mill.
 # clip 30-town
-[30] So I carried it to the mill.
+[30] So I walked it to the mill.
 # clip 31-town
 [31] The whole market watched me drip.
 # clip 32-town
@@ -86,13 +86,13 @@
 # clip 42-tense
 [42] Sana asked to carry her own letter back.
 # clip 43-tense
-[43] I stepped back. The bundle stayed with me.
+[43] I stepped back. Every letter stayed with me.
 # clip 44-tense
-[44] I carried it this far. I would carry it further.
+[44] I walked it this far. I would walk it further.
 # clip 45-reveal
-[45] Hiding a secret still meant carrying it.
+[45] It changed nothing. The rain stayed.
 # clip 46-hope
-[46] So at the mill I stopped hiding.
+[46] So at the mill I stopped pretending.
 # clip 47-hope
 [47] I held all eleven letters up high.
 # clip 48-hope
@@ -101,16 +101,16 @@
 [49] Bram came out. The whole town came out.
 # clip 50-reveal
 [50] "I broke your wheel in spring," I said.
-# clip 51-reveal
-[51] The rain stopped. Mid-drip stopped.
+# clip 51-reveal wait 1.30
+[51] The rain stopped. It stopped mid drip.
 # clip 52-hope
 [52] Sun came back. Eleven dry letters.
 # clip 53-hope
-[53] "I know," Bram said. "I fixed it in summer."
+[53] "I know," Bram said. "It spins again now."
 # clip 54-hope
-[54] I returned every letter by name.
+[54] I returned them all.
 # clip 55-hope
-[55] Odo took his. Pell took his. Baker took none.
+[55] Odo and Pell took theirs.
 # clip 56-hope
 [56] Sana's letter I carried home again.
 # clip 57-hope

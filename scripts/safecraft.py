@@ -2266,6 +2266,7 @@ class Stage:
                 self.set(hx + 1, 2, hz + 3, "glass")
                 self.set(hx + 3, 2, hz + 3, "glass")
                 self.set(hx + 2, 2, hz + 4, "lantern")
+                self.set(hx + 2, 3, hz + 4, "oak_log")
                 self.set(hx + 4, 0, hz + 2, "bookshelf")
                 spots[side] = [float(hx + 2.0), 0.0, float(hz + 5.0)]
             # Cozy center lantern path & mossy stepping stones
@@ -3180,8 +3181,9 @@ class ShotBuilder:
                 acts.setdefault(who, []).append({
                     "f": self._shift_f(f, -4), "kind": "reach",
                     "target": [round(src[0], 3), round(src[1], 3), round(src[2], 3)],
-                    "len": int(act.get("len", 10)),
+                    "len": int(act.get("len", 22)),
                 })
+                acts.setdefault(who, []).append({"f": self._shift_f(f, 10), "kind": "lookHands", "len": 60})
                 items.append({
                     "item": vanilla_item, "from": src, "land": src, "f": 0, "toss": 1,
                     "pickup": {"f": f, "by": who, "len": int(act.get("fly_len", 5)), "height": float(act.get("height", 0.95))},
@@ -3207,8 +3209,9 @@ class ShotBuilder:
                 rp = list(act.get("to_pt") or _actor_pos(receiver))
                 g_hand = [round(gp[0], 3), round(gp[1] + 1.05, 3), round(gp[2], 3)]
                 r_hand = [round(rp[0], 3), round(rp[1] + 1.05, 3), round(rp[2], 3)]
-                acts.setdefault(giver, []).append({"f": self._shift_f(f, -5), "kind": "reach", "target": r_hand, "len": 12})
-                acts.setdefault(receiver, []).append({"f": self._shift_f(f, -1), "kind": "reach", "target": g_hand, "len": 10})
+                acts.setdefault(giver, []).append({"f": self._shift_f(f, -5), "kind": "reach", "target": r_hand, "len": 24})
+                acts.setdefault(receiver, []).append({"f": self._shift_f(f, -1), "kind": "reach", "target": g_hand, "len": 20})
+                acts.setdefault(receiver, []).append({"f": self._shift_f(f, 12), "kind": "lookHands", "len": 56})
                 if is_fx:
                     g_seq = held.setdefault(giver, [{"f": 0, "item": item}])
                     g_seq.append({"f": f, "item": None})

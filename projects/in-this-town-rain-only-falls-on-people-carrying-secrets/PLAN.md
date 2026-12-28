@@ -13,7 +13,10 @@
 ## 2. Reference Study Ledger (MANDATORY — verified against real files on disk!)
 - `references/InThisTown/` STORY_BEATS_AND_TWISTS + WRITING_STYLE: rule-first hook, trouble ~35%, idea ~64%, "Now" ≥80%, ≤12-word echo ending — applied and verified by `npm run check:itt` (all PASS).
 - `projects/in-this-town-the-bell-only-rings-for-someone-coming-home/` (complete on disk): output shape mirrored (story.py → sets/narration/sound/anim).
-- Short #1 on this branch (`in-this-town-every-potion-heals-the-hand-that-pours-it`): BeatKit graybox spine pattern (walk/handoff/react), safecraft lessons (no zero-length walks, no talk spam, scene-change every ≤4 beats) applied from the start.
+- Short #1 on this branch (`in-this-town-every-potion-heals-the-hand-that-pours-it`): BeatKit graybox lessons (no zero-length walks, no talk spam, scene-change every ≤4 beats) applied from the start.
+- `topics/in-this-town/reference/how-to-make-a-perfect-short-by-the-owner/source/narration.md` — 36 cues, 495 words (digest-verified vs `reference_gate.py --digest`): borrowed earned-ending discipline — costly act in final third, witness on screen, payoff caused not gifted.
+- `topics/in-this-town/reference/monster-village-part-1/source/narration.md` — 74 cues, 713 words (digest-verified): borrowed escalation density (2.0–2.55s median shots) for the letter-pile sequence; median sentence ≤9 words kept throughout.
+- `topics/in-this-town/reference/how-to-make-a-perfect-short-by-the-owner/HOW-TO-MAKE-A-PERFECT-SHORT-BY-THE-OWNER.md` Part 2.5 (Earned-Ending Standard): flaw → tries → costly act → witness → proportionate payoff, mapped in §1.
 
 ## 3. 6-Point Baseline Scorecard (>= 5/6 or rewrite yourself — MUST match actual files!)
 1. Concrete rule + name in Shot 01: YES — rain/secrets rule, Ivo named in premise.
@@ -25,15 +28,11 @@
 Self-score: 6/6 on script checks; visual strict gates pending autokey patch (see §9).
 
 ## 4. 7-Step Key-Verb Action Plan (Level 3–4 Only — >= 3 shot-linked rows for 12+ cues!)
-| Shot(s) | Verb | Prev state → stimulus → anticipation → motion → contact → consequence |
-|---|---|---|
-| 18–20 | handed back | Baker holds letter → rain soaks him → he thrusts it back → Ivo catches it dripping |
-| 34 | put second letter in arms | Odo extends letter → Ivo's arms rise → contact → rain doubles |
-| 43 | stepped back | Sana reaches → Ivo steps away center → bundle stays with him |
-| 48 | held letters up high | bundle raised at mill gate → Bram + crowd witness |
-| 54 | returned by name | each handoff hero→farmer/cleric → dry letters change hands |
-
-Rain column + dripping letter FX: patched in generated `anim/build_autokey.py` (same known patch point as Short #1) before tester export.
+- handed-back (18-20): letter in hero hands -> baker holds it out -> rain soaks baker -> thrust-back motion -> hands contact -> baker soaked in 10 seconds -> hero carries it again
+- hid-in-chest (24): letter held close -> chest lid ahead -> anticipation pause -> lid opens -> letter placed inside -> lid closes -> rain drips on chest all night
+- stepped-back (43): Sana reaches for letter -> hero steps away center -> bundle held tight -> letters stay in hero arms -> refusal witnessed by market -> hero keeps carrying
+- held-high (47): bundle low and dripping -> mill yard crowd gathers -> arms lift anticipation -> eleven letters raised high -> Bram looks up -> confession lands next beat
+- returned-by-name (54-55): bundle held high -> each owner steps in -> hand-to-hand anticipation -> handoff contact -> letter changes hands dry -> crowd carries own secrets home
 
 ## 5. Burst Allowlist (Consequence Only — MUST match EVERY `raw.bursts` shot in autokey.json!)
 - Allowlist: `none` in BeatKit graybox spine (verified in generated autokey.json at build time).

@@ -11,7 +11,7 @@ ROOT = PROJ.parents[1] if (PROJ.parents[1] / "scripts" / "safecraft.py").exists(
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import Stage
-from prefabs import build_house_interior, build_organic_village, build_town_porch_and_doors
+from prefabs import build_cavern_village, build_house_interior, build_organic_village, build_smp_spawn_plaza, build_town_porch_and_doors
 
 
 def build_sets(proj_dir: Path) -> None:
@@ -27,18 +27,23 @@ def build_sets(proj_dir: Path) -> None:
     base_home = {"center": [34.0, 0.0, -0.5], "left": [32.2, 0.0, -0.5], "right": [35.8, 0.0, -0.5], "far_left": [30.8, 0.0, 0.8], "far_right": [37.0, 0.0, 0.8], "table_top": [36.0, 1.0, -1.5], "chest_at": [32.0, 0.0, -4.0], "bed": [32.0, 0.0, -3.5], "sign_at": [34.0, 2.35, -3.9]}
     base_home.update(sp_home)
     all_spots["home"] = base_home
-    st_mill, sp_mill = build_town_porch_and_doors(sky="day", fog_near=20, fog_far=52)
+    st_mill, sp_mill = build_smp_spawn_plaza(sky="sunset", fog_near=20, fog_far=52)
     Stage.write_variant(sets_dir, "mill", st_mill.build_voxel("mill"), backdrop_seed=31)
-    base_mill = {"center": [2.5, 0.0, 4.8], "left": [-0.5, 0.0, 4.8], "right": [5.5, 0.0, 4.8], "far_left": [-11.5, 0.0, 4.8], "far_right": [11.5, 0.0, 4.8], "door_at": [-5.0, 0.0, -1.0], "door_front": [-4.5, 0.0, 1.4], "porch_rail": [-1.5, 1.02, 1.5], "post_door": [8.0, 0.0, 0.0], "post_front": [8.5, 0.0, 1.8], "table_top": [15.5, 1.0, -0.5], "table_front": [15.5, 0.0, 1.6], "sign_at": [2.5, 2.35, 0.05]}
+    base_mill = {"center": [0.5, 0.0, 4.8], "left": [-2.5, 0.0, 4.8], "right": [3.5, 0.0, 4.8], "far_left": [-10.0, 0.0, 4.5], "far_right": [12.0, 0.0, 4.5], "door_at": [14.0, 0.0, 0.0], "door_front": [14.0, 0.0, 2.2], "table_top": [0.5, 0.0, 2.4], "sign_at": [0.5, 2.35, 0.05]}
     base_mill.update(sp_mill)
     all_spots["mill"] = base_mill
+    st_dusk, sp_dusk = build_cavern_village(sky="sunset", fog_near=20, fog_far=52)
+    Stage.write_variant(sets_dir, "dusk", st_dusk.build_voxel("dusk"), backdrop_seed=44)
+    base_dusk = {"center": [0.0, 0.0, 2.5], "left": [-3.0, 0.0, 2.5], "right": [3.0, 0.0, 2.5], "far_left": [-9.0, 0.0, 2.2], "far_right": [9.0, 0.0, 2.2], "table_top": [0.0, 0.0, 0.2], "sign_at": [0.0, 2.5, -2.0]}
+    base_dusk.update(sp_dusk)
+    all_spots["dusk"] = base_dusk
     st_porch, sp_porch = build_town_porch_and_doors(sky="day", fog_near=20, fog_far=52)
     Stage.write_variant(sets_dir, "porch", st_porch.build_voxel("porch"), backdrop_seed=5)
     base_porch = {"center": [2.5, 0.0, 4.8], "left": [-0.5, 0.0, 4.8], "right": [5.5, 0.0, 4.8], "far_left": [-11.5, 0.0, 4.8], "far_right": [11.5, 0.0, 4.8], "door_at": [-5.0, 0.0, -1.0], "door_front": [-4.5, 0.0, 1.4], "porch_rail": [-1.5, 1.02, 1.5], "post_door": [8.0, 0.0, 0.0], "post_front": [8.5, 0.0, 1.8], "table_top": [15.5, 1.0, -0.5], "table_front": [15.5, 0.0, 1.6], "sign_at": [2.5, 2.35, 0.05]}
     base_porch.update(sp_porch)
     all_spots["porch"] = base_porch
     shot_ids = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47', '48', '49', '50', '51', '52', '53', '54', '55', '56', '57', '58', '59', '60', '61']
-    shot_sets = {'01': 'market', '02': 'market', '03': 'porch', '04': 'market', '05': 'market', '06': 'market', '07': 'home', '08': 'home', '09': 'home', '10': 'porch', '11': 'home', '12': 'market', '13': 'market', '14': 'porch', '15': 'market', '16': 'market', '17': 'market', '18': 'market', '19': 'porch', '20': 'market', '21': 'market', '22': 'market', '23': 'market', '24': 'home', '25': 'home', '26': 'porch', '27': 'porch', '28': 'porch', '29': 'porch', '30': 'market', '31': 'market', '32': 'porch', '33': 'market', '34': 'market', '35': 'market', '36': 'porch', '37': 'market', '38': 'market', '39': 'porch', '40': 'market', '41': 'market', '42': 'market', '43': 'porch', '44': 'market', '45': 'market', '46': 'mill', '47': 'mill', '48': 'mill', '49': 'porch', '50': 'mill', '51': 'mill', '52': 'porch', '53': 'mill', '54': 'mill', '55': 'mill', '56': 'porch', '57': 'mill', '58': 'mill', '59': 'market', '60': 'market', '61': 'market'}
+    shot_sets = {'01': 'market', '02': 'market', '03': 'porch', '04': 'market', '05': 'market', '06': 'market', '07': 'home', '08': 'home', '09': 'home', '10': 'porch', '11': 'home', '12': 'market', '13': 'market', '14': 'porch', '15': 'market', '16': 'market', '17': 'market', '18': 'market', '19': 'porch', '20': 'market', '21': 'market', '22': 'market', '23': 'market', '24': 'home', '25': 'home', '26': 'porch', '27': 'porch', '28': 'porch', '29': 'porch', '30': 'market', '31': 'market', '32': 'porch', '33': 'market', '34': 'market', '35': 'market', '36': 'porch', '37': 'market', '38': 'market', '39': 'porch', '40': 'market', '41': 'market', '42': 'market', '43': 'porch', '44': 'market', '45': 'market', '46': 'mill', '47': 'mill', '48': 'mill', '49': 'dusk', '50': 'mill', '51': 'mill', '52': 'dusk', '53': 'mill', '54': 'mill', '55': 'mill', '56': 'dusk', '57': 'mill', '58': 'mill', '59': 'dusk', '60': 'dusk', '61': 'dusk'}
     Stage.write_anchors(sets_dir, "market", shot_ids, {'hero': all_spots["market"]["center"]}, shot_sets=shot_sets)
     (sets_dir / "spots.json").write_text(json.dumps(all_spots, indent=2) + "\n", encoding="utf-8")
 

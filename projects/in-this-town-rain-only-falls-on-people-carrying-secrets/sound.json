@@ -28,6 +28,14 @@
   ],
   "sfx": [
     {
+      "cue": "04",
+      "sfx": "pop"
+    },
+    {
+      "cue": "13",
+      "sfx": "pop"
+    },
+    {
       "cue": "18",
       "sfx": "pop"
     },
@@ -36,11 +44,43 @@
       "sfx": "pop"
     },
     {
+      "cue": "22",
+      "sfx": "pop"
+    },
+    {
+      "cue": "24",
+      "sfx": "place"
+    },
+    {
+      "cue": "27",
+      "sfx": "pop"
+    },
+    {
+      "cue": "31",
+      "sfx": "pop"
+    },
+    {
       "cue": "34",
       "sfx": "pop"
     },
     {
+      "cue": "37",
+      "sfx": "pop"
+    },
+    {
+      "cue": "38",
+      "sfx": "pop"
+    },
+    {
+      "cue": "48",
+      "sfx": "pop"
+    },
+    {
       "cue": "54",
+      "sfx": "pop"
+    },
+    {
+      "cue": "55",
       "sfx": "pop"
     }
   ]
