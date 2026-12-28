@@ -223,7 +223,14 @@ jobs:
       - name: Stage composition (gated)
         env:
           COMP: ${{ inputs.composition }}
-        run: python3 scripts/stage_composition.py "$COMP"
+        run: |
+          set -o pipefail
+          if ! python3 scripts/stage_composition.py "$COMP" 2>&1 | tee stage.log; then
+            FIRST=$(grep -nE "FAIL|refused|ERROR|Error" stage.log | head -40 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            MSG=$(tail -c 12000 stage.log | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=Stage composition failed::FIRST SIGNAL: ${FIRST}%0A---- tail ----%0A${MSG}"
+            exit 1
+          fi
 
       - name: Verify contract
         env:
@@ -369,7 +376,14 @@ jobs:
       - name: Stage composition (gated)
         env:
           COMP: ${{ inputs.composition }}
-        run: python3 scripts/stage_composition.py "$COMP"
+        run: |
+          set -o pipefail
+          if ! python3 scripts/stage_composition.py "$COMP" 2>&1 | tee stage.log; then
+            FIRST=$(grep -nE "FAIL|refused|ERROR|Error" stage.log | head -40 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            MSG=$(tail -c 12000 stage.log | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=Stage composition failed::FIRST SIGNAL: ${FIRST}%0A---- tail ----%0A${MSG}"
+            exit 1
+          fi
 
       - name: Render chunk ${{ matrix.index }}
         env:
