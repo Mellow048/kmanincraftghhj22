@@ -457,12 +457,12 @@ def _pose_bad(pos, look, fov, solids, actor_pts, subj_ids, aspect, tags: list | 
 
     def _wall_hit() -> bool:
         # Gate WALL: 45 frustum rays, FAIL when >=62% first-hit a solid within 2.0m.
-        # Bake proxy: 15 rays (5x3), >=10 hits within 2.0m at 0.1m sampling.
+        # Bake proxy: 25 rays (5x5), >=16 hits (64%) within 2.0m at 0.1m sampling.
         if not solids:
             return False
         _hits = 0
         for _u in (0.1, 0.3, 0.5, 0.7, 0.9):
-            for _v in (0.25, 0.5, 0.75):
+            for _v in (0.1, 0.3, 0.5, 0.7, 0.9):
                 _dx = fx + rx * (2 * _u - 1) * tw + ux * (1 - 2 * _v) * th
                 _dy = fy + uy * (1 - 2 * _v) * th
                 _dz = fz + rz * (2 * _u - 1) * tw + uz * (1 - 2 * _v) * th
@@ -474,9 +474,9 @@ def _pose_bad(pos, look, fov, solids, actor_pts, subj_ids, aspect, tags: list | 
                         _hits += 1
                         break
                     _t += 0.1
-            if _hits >= 10:
+            if _hits >= 16:
                 return True
-        return _hits >= 10
+        return _hits >= 16
 
     if _wall_hit():
         bad += 1
@@ -581,24 +581,42 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
         return keys
     _orig_keys = [dict(k) for k in keys]
 
+    # Per-frame memoization: every-frame detection re-evaluates the same frames
+    # across rounds, verifications and segment-shift trials.
+    _subj_cache: dict[int, set] = {}
+    _actors_cache: dict[int, dict] = {}
+    _alt_cache: dict[int, dict] = {}
+
     def _subj_at(f: int):
+        if f in _subj_cache:
+            return _subj_cache[f]
         u = f / max(1.0, dur - 1)
         part = part_ranges[-1][2] if part_ranges else {}
         for (pf0, pf1, pp) in part_ranges:
             if pf0 <= f <= pf1:
                 part = pp
                 break
-        return _resolve_subj(part.get("subject", def_subj), figs, winfo, cast_h, u, aspect)[5]
+        _v = _resolve_subj(part.get("subject", def_subj), figs, winfo, cast_h, u, aspect)[5]
+        _subj_cache[f] = _v
+        return _v
 
     def _actors_at(f: int):
-        u = f / max(1.0, dur - 1)
-        return {aid: (_eval_u(pts, u), cast_h.get(aid, 1.8)) for aid, pts in winfo.items()}
+        _v = _actors_cache.get(f)
+        if _v is None:
+            u = f / max(1.0, dur - 1)
+            _v = {aid: (_eval_u(pts, u), cast_h.get(aid, 1.8)) for aid, pts in winfo.items()}
+            _actors_cache[f] = _v
+        return _v
 
     def _actors_alt_at(f: int):
         if not winfo_alt:
             return {}
-        u = f / max(1.0, dur - 1)
-        return {aid: (_eval_u(pts, u), cast_h.get(aid, 1.8)) for aid, pts in winfo_alt.items()}
+        _v = _alt_cache.get(f)
+        if _v is None:
+            u = f / max(1.0, dur - 1)
+            _v = {aid: (_eval_u(pts, u), cast_h.get(aid, 1.8)) for aid, pts in winfo_alt.items()}
+            _alt_cache[f] = _v
+        return _v
 
     def _trial_with(ks, f: int, cand: dict) -> list[dict]:
         out = []
@@ -619,16 +637,23 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
 
     _tags_set = set(shot_tags or ())
 
+    _facings_const = {aid: float(fs["facing"]) for aid, fs in figs.items() if isinstance(fs, dict) and isinstance(fs.get("facing"), (int, float))}
+    _rear_cache: dict[int, bool] = {}
+
     def _facings_at(f: int):
-        return {aid: float(fs["facing"]) for aid, fs in figs.items() if isinstance(fs, dict) and isinstance(fs.get("facing"), (int, float))}
+        return _facings_const
 
     def _allow_rear_at(f: int) -> bool:
+        if f in _rear_cache:
+            return _rear_cache[f]
         part = part_ranges[-1][2] if part_ranges else {}
         for (pf0, pf1, pp) in part_ranges:
             if pf0 <= f <= pf1:
                 part = pp
                 break
-        return _allow_rear(str(part.get("shot") or ""), _tags_set)
+        _v = _allow_rear(str(part.get("shot") or ""), _tags_set)
+        _rear_cache[f] = _v
+        return _v
 
     def _bad_at(ks, f: int) -> int:
         _pos, _look, _fov = _cam_smooth_at(ks, f)
@@ -636,16 +661,15 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
 
     def _window_bad(ks, f: int) -> int:
         tot = 0
-        for wf in range(max(0, f - 6), min(dur, f + 7), 3):
+        for wf in range(max(0, f - 6), min(dur, f + 7)):
             tot += 1 if _bad_at(ks, wf) > 0 else 0
         return tot
 
     def _total_bad(ks) -> int:
+        # Every frame: the gate checks every frame, and 1-2 frame clusters
+        # (whip transitions, close pass-bys) hide between step-3 samples.
         tot = 0
-        samples = list(range(0, dur, 3))
-        if samples[-1] != dur - 1:
-            samples.append(dur - 1)
-        for f in samples:
+        for f in range(dur):
             if _bad_at(ks, f) > 0:
                 tot += 1
         return tot
@@ -653,7 +677,7 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
     _cands = []
     for _dyaw in (0, 12, -12, 25, -25, 40, -40, 60, -60, 85, -85, 115, -115, 150, -150, 180):
         for _sc in (1.0, 0.82, 1.22, 1.5, 0.65, 1.9, 2.4):
-            for _lift in (0.0, 0.6, 1.4):
+            for _lift in (0.0, 0.6, 1.4, 2.8):
                 for _fdv in (0.0, 8.0):
                     _cands.append((abs(_dyaw) / 60.0 + abs(math.log(_sc)) * 2.0 + _lift * 0.7 + (1.5 if _fdv else 0.0), _dyaw, _sc, _lift, _fdv))
     _cands.sort()
@@ -662,11 +686,8 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
     if _init_bad == 0:
         return keys
 
-    for _round in range(8):
-        _samples = list(range(0, dur, 3))
-        if _samples[-1] != dur - 1:
-            _samples.append(dur - 1)
-        _bad = [f for f in _samples if _bad_at(keys, f) > 0]
+    for _round in range(14):
+        _bad = [f for f in range(dur) if _bad_at(keys, f) > 0]
         if not _bad:
             break
         _clusters = []
@@ -685,7 +706,7 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
                 _ts.append(_cl[-1])
             _targets.extend(_ts)
         _any_accepted = False
-        for f in _targets[:16]:
+        for f in _targets[:24]:
             if _bad_at(keys, f) == 0:
                 continue
             rp, rl, rfv = _cam_raw_at(keys, f)
@@ -701,10 +722,10 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
                 _c, _s = math.cos(_th), math.sin(_th)
                 _np = [rl[0] + (_dx * _c + _dz * _s) * _sc, rl[1] + _dy * _sc + _lift, rl[2] + (-_dx * _s + _dz * _c) * _sc]
                 _b = _pose_bad(_np, rl, rfv + _fdv, solids, _acts, _sids, aspect, None, _actors_alt_at(f), lights, _facings_at(f), _allow_rear_at(f))
-                _pool.append((_b, _cost, {"f": f, "pos": [round(v, 3) for v in _np], "look": [round(v, 3) for v in rl], "fov": round(rfv + _fdv, 2), "ease": "linear"}, 0))
+                _pool.append((_b, _cost, {"f": f, "pos": [round(v, 3) for v in _np], "look": [round(v, 3) for v in rl], "fov": round(rfv + _fdv, 2), "ease": "linear"}, 0, (_dyaw, _sc, _lift, _fdv)))
                 if _b == 0:
                     _clean_found += 1
-                    if _clean_found >= 6:
+                    if _clean_found >= 10:
                         break
 
             def _tier_b_pool():
@@ -722,35 +743,120 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
                             _c2, _s2 = math.cos(_th2), math.sin(_th2)
                             _np2 = [_nl[0] + (_dx2 * _c2 + _dz2 * _s2) * _sc2, _nl[1] + _dy2 * _sc2, _nl[2] + (-_dx2 * _s2 + _dz2 * _c2) * _sc2]
                             _b2 = _pose_bad(_np2, _nl, rfv + 8.0, solids, _acts, _sids, aspect, None, _actors_alt_at(f), lights, _facings_at(f), _allow_rear_at(f))
-                            _out.append((_b2, 5.0 + abs(_dyaw2) / 60.0, {"f": f, "pos": [round(v, 3) for v in _np2], "look": [round(v, 3) for v in _nl], "fov": round(rfv + 8.0, 2), "ease": "linear"}, 1))
+                            _out.append((_b2, 5.0 + abs(_dyaw2) / 60.0, {"f": f, "pos": [round(v, 3) for v in _np2], "look": [round(v, 3) for v in _nl], "fov": round(rfv + 8.0, 2), "ease": "linear"}, 1, None))
                 return _out
 
             def _verify_pool(_cand_list):
+                # Rank by (window bad, target-frame bad): among window ties the
+                # candidate that actually cleans the target frame must win, or
+                # acceptance below discards the whole target for a tie-breaker
+                # that merely shifts badness sideways.
                 _bk = None
                 _bw = 10 ** 9
-                for _rb, _cost2, _cand, _tier in _cand_list:
+                _bt = 1
+                for _rb, _cost2, _cand, _tier, *_rest in _cand_list:
                     _trial = _trial_with(keys, f, _cand)
                     _wa = _window_bad(_trial, f)
-                    if _wa < _bw:
-                        _bw = _wa
-                        _bk = _cand
-                        if _wa == 0:
+                    _tb = 1 if _bad_at(_trial, f) > 0 else 0
+                    if (_wa, _tb) < (_bw, _bt):
+                        _bw, _bt, _bk = _wa, _tb, _cand
+                        if _wa == 0 and _tb == 0:
                             break
                 return _bk, _bw
 
             if not _pool:
                 continue
-            _best_key, _best_win = _verify_pool(sorted(_pool, key=lambda t: (t[0], t[1]))[:16])
+            _best_key, _best_win = _verify_pool(sorted(_pool, key=lambda t: (t[0], t[1]))[:20])
             if _best_win >= _win_before:
-                _bk2, _bw2 = _verify_pool(sorted(_tier_b_pool(), key=lambda t: (t[0], t[1]))[:6])
+                _bk2, _bw2 = _verify_pool(sorted(_tier_b_pool(), key=lambda t: (t[0], t[1]))[:10])
                 if _bw2 < _best_win:
                     _best_key, _best_win = _bk2, _bw2
+            if _best_win >= _win_before:
+                # Triple-insertion move: a single key only pulls the gaussian-
+                # smoothed path ~25% toward the candidate, so brief crossings
+                # (a walker on the sightline for 1-2 frames) survive every
+                # single-key trial. Apply the best tier-A fan transform at
+                # f-2/f/f+2 (each about its own raw look) and accept only on a
+                # strict window improvement.
+                _tri_best = None
+                _tri_win = _best_win
+                _tri_tb = 1
+                for _rb, _cost2, _cand0, _tier0, _params in sorted(_pool, key=lambda t: (t[0], t[1]))[:10]:
+                    if not _params:
+                        continue
+                    _dyaw3, _sc3, _lift3, _fdv3 = _params
+                    _th3 = math.radians(_dyaw3)
+                    _c3, _s3 = math.cos(_th3), math.sin(_th3)
+                    _trial3 = keys
+                    for _tf in (f - 2, f, f + 2):
+                        if _tf < 0 or _tf >= dur:
+                            continue
+                        _rp3, _rl3, _rfv3 = _cam_raw_at(keys, _tf)
+                        _dx3, _dy3, _dz3 = _rp3[0] - _rl3[0], _rp3[1] - _rl3[1], _rp3[2] - _rl3[2]
+                        _np3 = [_rl3[0] + (_dx3 * _c3 + _dz3 * _s3) * _sc3, _rl3[1] + _dy3 * _sc3 + _lift3, _rl3[2] + (-_dx3 * _s3 + _dz3 * _c3) * _sc3]
+                        _trial3 = _trial_with(_trial3, _tf, {"f": _tf, "pos": [round(v, 3) for v in _np3], "look": [round(v, 3) for v in _rl3], "fov": round(_rfv3 + _fdv3, 2), "ease": "linear"})
+                    _w3 = _window_bad(_trial3, f)
+                    _tb3 = 1 if _bad_at(_trial3, f) > 0 else 0
+                    if (_w3, _tb3) < (_tri_win, _tri_tb):
+                        _tri_win = _w3
+                        _tri_tb = _tb3
+                        _tri_best = _trial3
+                if _tri_best is not None and (_tri_win < _win_before or (_tri_win == _win_before and _tri_tb == 0)):
+                    keys = _tri_best
+                    _any_accepted = True
+                    continue
             if _best_key is None or _best_win > _win_before:
                 continue
             if _best_win == _win_before and _bad_at(_trial_with(keys, f, _best_key), f) > 0:
                 continue
             keys = _trial_with(keys, f, _best_key)
             _any_accepted = True
+        # Segment-shift move: when single-key insertions cannot beat the smoothing
+        # window (whole corridor grazes a hedge/post), transform every key across
+        # the bad cluster by one consistent rotate/scale/lift about its own look
+        # point and keep the shift only if the extended window strictly improves.
+        for _cl in _clusters:
+            _c0, _c1 = _cl[0], _cl[-1]
+            _win_idx = {i for i, k in enumerate(keys) if isinstance(k.get("f"), (int, float)) and _c0 - 6 <= k["f"] <= _c1 + 6}
+            if not _win_idx:
+                continue
+
+            def _range_bad(ks, _a=_c0, _b=_c1):
+                return sum(1 for _f in range(max(0, _a - 9), min(dur, _b + 10)) if _bad_at(ks, _f) > 0)
+
+            _before = _range_bad(keys)
+            if _before == 0:
+                continue
+            _best_trial = None
+            _best_n = _before
+            for _dyaw in (0, 15, -15, 30, -30, 50, -50, 80, -80, 120, -120, 180):
+                _th = math.radians(_dyaw)
+                _c, _s = math.cos(_th), math.sin(_th)
+                for _sc in (0.7, 0.85, 1.0, 1.25, 1.6):
+                    for _lift in (0.0, 0.8, 1.8):
+                        _trial = []
+                        for _i, _k in enumerate(keys):
+                            if _i in _win_idx and _k.get("pos") and _k.get("look"):
+                                _rl = _k["look"]
+                                _dx, _dy, _dz = _k["pos"][0] - _rl[0], _k["pos"][1] - _rl[1], _k["pos"][2] - _rl[2]
+                                _nk = dict(_k)
+                                _nk["pos"] = [round(_rl[0] + (_dx * _c + _dz * _s) * _sc, 3), round(_rl[1] + _dy * _sc + _lift, 3), round(_rl[2] + (-_dx * _s + _dz * _c) * _sc, 3)]
+                                _trial.append(_nk)
+                            else:
+                                _trial.append(_k)
+                        _n = _range_bad(_trial)
+                        if _n < _best_n:
+                            _best_n = _n
+                            _best_trial = _trial
+                            if _n == 0:
+                                break
+                    if _best_n == 0:
+                        break
+                if _best_n == 0:
+                    break
+            if _best_trial is not None:
+                keys = _best_trial
+                _any_accepted = True
         keys.sort(key=lambda kk: kk["f"] if isinstance(kk.get("f"), (int, float)) else 0)
         _dd: list[dict] = []
         for _k in keys:
@@ -805,6 +911,87 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
                 _bk["fov"] = round(_best[1], 2)
         if not _swept_once:
             return _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, dur, aspect, winfo_alt, lights, True, shot_tags)
+    # Escape polish: the main rounds only evaluate the first cheap raw-clean
+    # fan candidates (cost-ordered pool breaks early), so frames whose only
+    # fixes are expensive fan poses (big yaw/scale) stay stranded. Re-scan the
+    # FULL fan per remaining bad frame; accept only moves that strictly reduce
+    # the bad count over a +-16f window (monotonic, cannot oscillate).
+    def _win16(ks, f):
+        return sum(1 for _f in range(max(0, f - 16), min(dur, f + 17)) if _bad_at(ks, _f) > 0)
+
+    def _win16_lt(ks, f, limit):
+        # Count bads in +-16f window with early exit once the count reaches
+        # `limit` (callers only ask "strictly fewer than before?").
+        _n = 0
+        for _f in range(max(0, f - 16), min(dur, f + 17)):
+            if _bad_at(ks, _f) > 0:
+                _n += 1
+                if _n >= limit:
+                    return _n
+        return _n
+
+    for _esc in range(8):
+        _badf = [f for f in range(dur) if _bad_at(keys, f) > 0]
+        if not _badf:
+            break
+        _improved = False
+        for f in _badf[:10]:
+            rp, rl, rfv = _cam_raw_at(keys, f)
+            _sids = _subj_at(f)
+            _acts = _actors_at(f)
+            _alt = _actors_alt_at(f)
+            _pool_e = []
+            for _cost, _dyaw, _sc, _lift, _fdv in _cands:
+                _dx, _dy, _dz = rp[0] - rl[0], rp[1] - rl[1], rp[2] - rl[2]
+                _th = math.radians(_dyaw)
+                _c, _s = math.cos(_th), math.sin(_th)
+                _np = [rl[0] + (_dx * _c + _dz * _s) * _sc, rl[1] + _dy * _sc + _lift, rl[2] + (-_dx * _s + _dz * _c) * _sc]
+                _b = _pose_bad(_np, rl, rfv + _fdv, solids, _acts, _sids, aspect, None, _alt, lights, _facings_at(f), _allow_rear_at(f))
+                _pool_e.append((_b, _cost, _dyaw, _sc, _lift, _fdv, _np))
+            _pool_e.sort(key=lambda t: (t[0], t[1]))
+            _before = _win16(keys, f)
+            _done = False
+            # Trial EVERY raw-clean fan pose (expensive yaw/scale fixes rank
+            # past any cost-ordered top-N), then the best few raw-imperfect ones.
+            _trial_list = [_t for _t in _pool_e if _t[0] == 0][:240] + [_t for _t in _pool_e if _t[0] > 0][:20]
+            for _b, _cost, _dyaw, _sc, _lift, _fdv, _np in _trial_list:
+                _trial = _trial_with(keys, f, {"f": f, "pos": [round(v, 3) for v in _np], "look": [round(v, 3) for v in rl], "fov": round(rfv + _fdv, 2), "ease": "linear"})
+                if _win16_lt(_trial, f, _before) < _before:
+                    keys = _trial
+                    _done = True
+                    _improved = True
+                    break
+            if not _done:
+                _seen = set()
+                _ntri = 0
+                for _b, _cost, _dyaw, _sc, _lift, _fdv, _np in _pool_e:
+                    _pkey = (_dyaw, _sc, _lift, _fdv)
+                    if _pkey in _seen:
+                        continue
+                    _seen.add(_pkey)
+                    _ntri += 1
+                    if _ntri > 24:
+                        break
+                    _th = math.radians(_dyaw)
+                    _c, _s = math.cos(_th), math.sin(_th)
+                    _trial = keys
+                    for _tf in (f - 2, f, f + 2):
+                        if _tf < 0 or _tf >= dur:
+                            continue
+                        _rp3, _rl3, _rfv3 = _cam_raw_at(keys, _tf)
+                        _dx3, _dy3, _dz3 = _rp3[0] - _rl3[0], _rp3[1] - _rl3[1], _rp3[2] - _rl3[2]
+                        _np3 = [_rl3[0] + (_dx3 * _c + _dz3 * _s) * _sc, _rl3[1] + _dy3 * _sc + _lift, _rl3[2] + (-_dx3 * _s + _dz3 * _c) * _sc]
+                        _trial = _trial_with(_trial, _tf, {"f": _tf, "pos": [round(v, 3) for v in _np3], "look": [round(v, 3) for v in _rl3], "fov": round(_rfv3 + _fdv3, 2), "ease": "linear"})
+                    if _win16_lt(_trial, f, _before) < _before:
+                        keys = _trial
+                        _done = True
+                        _improved = True
+                        break
+            if _done:
+                break
+        if not _improved:
+            break
+    keys.sort(key=lambda kk: kk["f"] if isinstance(kk.get("f"), (int, float)) else 0)
     if _total_bad(keys) > _init_bad and not _raw_violating(_orig_keys):
         return _orig_keys
     return keys
