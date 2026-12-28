@@ -1,0 +1,117 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "villager-chaos-the-runaway-pumpkin",
+  "mix": "projects/villager-chaos-the-runaway-pumpkin/audio/mix.mp3",
+  "seconds": 120.0,
+  "built_from": {
+    "timing.json": "9f19f0d54fc42377380a8cf65dbc9be285dd8014",
+    "sound.json": "106521b8812f534da212632b80d15ad931f75452",
+    "narration.mp3": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+  },
+  "mix_sha1": "5ee1b6e25dd8dc57d4d8a58ea12e554daebc68bf",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "playful",
+      "at": 0.0,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "05",
+      "mood": "tense",
+      "at": 14.13,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "06",
+      "mood": "playful",
+      "at": 17.73,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "11",
+      "mood": "tense",
+      "at": 34.8,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "12",
+      "mood": "tense",
+      "at": 37.87,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "13",
+      "mood": "tense",
+      "at": 40.8,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "16",
+      "mood": "playful",
+      "at": 50.33,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "17",
+      "mood": "tense",
+      "at": 53.33,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "20",
+      "mood": "playful",
+      "at": 66.07,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "26",
+      "mood": "tense",
+      "at": 88.0,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "27",
+      "mood": "playful",
+      "at": 92.13,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "28",
+      "mood": "tense",
+      "at": 95.6,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "30",
+      "mood": "playful",
+      "at": 102.87,
+      "track": "assets/music/up_happy.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 1,
+  "measured": {
+    "silent": true,
+    "lufs": -14.8,
+    "buried": 0,
+    "covered": 0,
+    "events": 106,
+    "truePeakDb": -1.9,
+    "limiterMaxDb": 5.2
+  },
+  "failures": []
+}
