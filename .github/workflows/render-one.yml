@@ -48,6 +48,12 @@ jobs:
         run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
 
       - name: Verify
+        env:
+          # Scope the contract check to this film: a bare check-project run
+          # preflights every legacy project in the repo, so one unrelated
+          # FAIL blocks an otherwise healthy render (same scoping the
+          # chunked-tts workflow uses).
+          CHECK_SCOPE: ${{ inputs.composition }}
         run: npm run typecheck && npm run check
 
       - name: Render
