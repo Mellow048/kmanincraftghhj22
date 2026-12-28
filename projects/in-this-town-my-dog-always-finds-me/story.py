@@ -88,7 +88,7 @@ FILM = BeatFilm(
         Beat(
             say="I fed Biscuit one bone behind the bakery. \"There you go, boy.\" He thinks I'm his person now.",
             scene="bakery_interior_day",
-            shot="over_shoulder",
+            shot="hero",
             action=pickup("hero", "bone"),
             actors=["dog", "hero"],
             props=["bone"],
