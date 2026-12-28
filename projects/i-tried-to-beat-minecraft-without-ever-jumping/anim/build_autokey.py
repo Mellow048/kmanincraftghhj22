@@ -60,7 +60,7 @@ def build_autokey(proj_dir: Path) -> None:
         # --- ACT 1 (DAY): the bet, the dirt, the auto-step discovery ---
         look_up_spot(
             "v001", [1.0, 0.0, 4.2], APPLE_CANOPY_PT,
-            set_name="square-day", dur=88, prop_item="emerald",
+            set_name="square-day", dur=88, prop_item="emerald", opening_shot="low_angle",
             face_spot="manic_kid",
             card="#001 spots the bell emerald high on the tower",
             toast=sim_toast("NO JUMP RUN", "#001 bet the whole village", kind="challenge", f=8, to=80),
@@ -75,7 +75,7 @@ def build_autokey(proj_dir: Path) -> None:
         ),
         pickup_and_eat(
             "v001", [1.0, 0.0, 4.2], APPLE_LAND_PT,
-            item="dirt", set_name="square-day", dur=90,
+            item="dirt", set_name="market-alley", dur=90,
             card="#001 digs up dirt blocks for stair duty",
             toast=sim_toast("Dirt Duty", "#001 grabbed building dirt", kind="goal", f=44, to=86),
             sidebar=_sb("DAY 1", 0, 20, 90),
@@ -83,14 +83,14 @@ def build_autokey(proj_dir: Path) -> None:
         chase_sprint(
             "v001", [-3.5, 0.0, 3.2], [4.5, 0.0, 3.4],
             "v002", [-6.0, 0.0, 3.6], [2.2, 0.0, 3.6],
-            item_held="dirt", set_name="square-day", dur=88,
+            item_held="dirt", set_name="market-alley", dur=88,
             card="#001 sprints the course — auto-steps up without jumping!",
             toast=sim_toast("AUTO-STEP!", "One block high needs no jump", kind="goal", f=12, to=82),
             sidebar=_sb("DAY 1", 1, 32, 88),
         ),
         look_up_spot(
             "v001", [-1.2, 0.0, 4.4], BIG_TREE_LOOT,
-            set_name="square-day", dur=84, prop_item="emerald",
+            set_name="square-day", dur=84, prop_item="emerald", opening_shot="face_closeup",
             face_before="blank_stare_o", face_spot="wrinkle_tear",
             card="#001 hits the TWO-block wall — stuck, no jump allowed",
             sidebar=_sb("DAY 1", 1, 40, 84), mood="sad",
@@ -98,7 +98,7 @@ def build_autokey(proj_dir: Path) -> None:
         # --- ACT 2 (SUNSET): doubt, shortcut, teamwork ---
         group_react(
             {"v001": [-2.2, 0.0, 4.2], "v002": [-0.4, 0.0, 4.8], "v003": [1.5, 0.0, 4.2], "v004": [3.2, 0.0, 4.7]},
-            [4.0, 0.6, -0.5], face="blank_stare_o", item="dirt",
+            [0.5, 1.65, 6.8], face="blank_stare_o", item="dirt",
             set_name="square-sunset", dur=80,
             card="The whole crew stares at the impossible wall",
             sidebar=_sb("SUNSET", 1, 52, 80), mood="sad",
@@ -143,8 +143,8 @@ def build_autokey(proj_dir: Path) -> None:
             sidebar=_sb("NIGHT", 3, 86, 80), mood="tense",
         ),
         look_up_spot(
-            "v001", [1.0, 0.0, 4.2], APPLE_CANOPY_PT,
-            set_name="square-night", dur=78, prop_item="emerald",
+            "v001", [1.7, 0.0, 4.8], [2.6, 3.6, 2.6],
+            set_name="square-night", dur=78, prop_item="emerald", opening_shot="high_angle",
             face_before="wrinkle_tear", face_spot="manic_kid",
             card="#001 places the last dirt step — bell emerald right there",
             sidebar=_sb("NIGHT", 4, 92, 78), mood="tense",
@@ -156,16 +156,16 @@ def build_autokey(proj_dir: Path) -> None:
             toast=sim_toast("NO JUMPS!", "#001 touched the bell", kind="challenge", f=30, to=78),
             sidebar=_sb("NIGHT", 4, 96, 82), mood="playful",
         ),
-        group_react(
-            {"v001": [-2.2, 0.0, 4.2], "v002": [-0.4, 0.0, 4.8], "v003": [1.5, 0.0, 4.2], "v004": [3.2, 0.0, 4.7]},
-            [4.0, 0.6, -0.5], face="manic_kid", item="emerald",
-            set_name="square-night", dur=76,
-            card="Everyone cheers the no-jump champion under the tower",
+        payoff_share(
+            "v001", [0.2, 0.0, 3.6], "v003", [2.1, 0.0, 3.6],
+            item="emerald", set_name="square-night", dur=76,
+            card="The crew cheers — emerald passed hand to hand",
+            toast=sim_toast("ZERO JUMPS!", "The bet is won", kind="goal", f=24, to=72),
             sidebar=_sb("NIGHT", 4, 88, 76), mood="playful",
         ),
         # --- ACT 4 (SUNRISE, tagged skip): payoff + loop ---
         payoff_share(
-            "v001", [0.2, 0.0, 3.6], "v002", [2.1, 0.0, 3.6],
+            "v001", [-0.6, 0.0, 3.2], "v002", [1.4, 0.0, 3.9],
             item="emerald", set_name="square-day", dur=84,
             card="Next morning at sunrise #001 shares the winning emerald — bet settled",
             toast=sim_toast("Challenge Complete!", "Beat it with zero jumps", kind="challenge", f=28, to=80),

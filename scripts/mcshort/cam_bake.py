@@ -503,8 +503,8 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                 f0 = max(0, min(dur - 2, f0))
                 f1 = max(f0 + 1, min(dur - 1, f1))
                 mv = str(part.get("move") or "")
-                is_cut = pi > 0 and mv in ("cut", "whip", "snap_zoom", "")
                 explicit_static = (mv == "hold") and bool(part.get("static_cam"))
+                is_cut = pi > 0 and (mv in ("cut", "whip", "snap_zoom", "") or explicit_static or bool(part.get("lock_pos")))
                 has_explicit_end = any(isinstance(part.get(kk), (int, float)) for kk in ("azimuthTo", "elevationTo", "fovTo"))
                 u0 = f0 / max(1.0, dur - 1)
                 u1 = f1 / max(1.0, dur - 1)
@@ -618,7 +618,14 @@ def bake_raw_cams(proj_dir: Path, *, force: bool = False) -> int:
                     fov1 = part.get("fovTo")
                     p1, l1, fv1 = _solve_pose(part, def_subj, figs, winfo, cast_h, solids, lights, u1, aspect, az1, el1, fov1, gaze_info=g_active)
                     ease = _norm_ease(part.get("ease"), "cubicOut")
-                    if math.dist(p1, p0) < 0.08 and abs(fv1 - fov0) < 1.5:
+                    if part.get("lock_pos"):
+                        # Locked tripod (simulation grammar): position/look held, optical FOV + tilt-look carry the move.
+                        p1, l1, fv1 = list(p0), list(l0), fv1
+                        if mv == "tilt_up":
+                            l1[1] = l0[1] + 0.9
+                        elif mv == "tilt_down":
+                            l1[1] = l0[1] - 0.5
+                    elif math.dist(p1, p0) < 0.08 and abs(fv1 - fov0) < 1.5:
                         p1, l1, fv1, ease = _alive_end(p0, l0, fov0, (shot_idx + pi) % 6, u1)
                     k0 = {"f": f0, "pos": p0, "look": l0, "fov": fov0, "ease": "linear"}
                     if is_cut:

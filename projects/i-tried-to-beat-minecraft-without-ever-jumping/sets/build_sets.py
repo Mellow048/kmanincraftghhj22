@@ -81,7 +81,7 @@ def build_sets(proj_dir: Path) -> None:
 
     # 4. Distinct 2nd base zone: forest market alley (prevents SINGLE_BASE_ZONE / ZONE_CAMP_STREAK)
     alley = Stage(sky="day", fog_near=20, fog_far=52)
-    alley.set_ground(x0=-18, x1=18, z0=-18, z1=18, path_z=(1, 5), path_block="cobblestone")
+    alley.set_ground(x0=-34, x1=34, z0=-34, z1=34, path_z=(1, 5), path_block="cobblestone")
     alley.add_house(-9, -6, w=6, d=5, wall="spruce_planks", roof="oak_planks")
     alley.add_house(3, -6, w=6, d=5, wall="oak_planks", roof="cobblestone")
     alley.set(-1, 0, -2, "anvil")

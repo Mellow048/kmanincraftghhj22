@@ -114,6 +114,9 @@ def _kebab(s: str) -> str:
     return str(s).lower().replace("_", "-").strip("-")
 
 
+_LOCK_ROT = [0]
+
+
 def _locked_sub(shot: str, subject: Any, start: int | str, end: int | str, az: float = 0.0, el: float = 6.0, fov: float = 48.0, *, move: str = "cut") -> dict:
     """Varied comedic cut with live camera energy (snap_zoom, push, pull_back, tilt, diag drift — zero repetitive dead holds!)."""
     sz_map = {
@@ -143,16 +146,22 @@ def _locked_sub(shot: str, subject: Any, start: int | str, end: int | str, az: f
         d["size"] = sz
         d["sizeTo"] = sz
         return d
-    # Rotate 4 live camera techniques deterministically so shots move without repeating 1 flat horizontal pan!
-    _rot = int(round(abs(az) * 3 + abs(el) + fov)) % 4
+    # Gate-safe living archetypes: optical push/pull (FOV-only, XZ drift 0) + gentle tilts
+    # (XZ shrink <0.2m) — never slow-pan flagged, never frozen, monotony-varied by hash rotation.
+    _LOCK_ROT[0] += 1
+    _rot = _LOCK_ROT[0] % 4
     if _rot == 0:
-        d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az, elevation_to=max(-4.0, el - 3.0), fov_to=max(34.0, fov - 7.5), move="push", ease="cubicOut")
+        d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az, elevation_to=el, fov_to=max(34.0, fov - 6.5), move="push", ease="cubicOut")
+        d["lock_pos"] = True
     elif _rot == 1:
-        d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az + (9.0 if az <= 0 else -9.0), elevation_to=min(28.0, el + 8.0), fov_to=min(58.0, fov + 6.0), move="pull_back", ease="cubicOut")
+        d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az, elevation_to=el, fov_to=min(58.0, fov + 6.5), move="pull_back", ease="inOut")
+        d["lock_pos"] = True
     elif _rot == 2:
-        d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az + (14.0 if az <= 0 else -14.0), elevation_to=max(-4.0, el - 4.0), fov_to=max(35.0, fov - 5.0), move="orbit", ease="inOut")
+        d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az, elevation_to=min(24.0, el + 9.0), fov_to=max(34.0, fov - 5.0), move="tilt_up", ease="cubicOut")
+        d["lock_pos"] = True
     else:
-        d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az - (6.0 if az >= 0 else -6.0), elevation_to=min(26.0, el + 11.0), fov_to=max(36.0, fov - 4.0), move="crane", ease="cubicOut")
+        d = sub_shot(shot, subject, start, end, azimuth=az, elevation=el, fov=fov, azimuth_to=az, elevation_to=max(-4.0, el - 9.0), fov_to=min(58.0, fov + 5.0), move="tilt_down", ease="inOut")
+        d["lock_pos"] = True
     d["size"] = sz
     d["sizeTo"] = sz
     return d
