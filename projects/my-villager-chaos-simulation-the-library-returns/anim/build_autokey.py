@@ -24,7 +24,7 @@ from simkit import (
 BOOKCASE_TOP = [2.0, 3.6, 2.2]        # bookcase canopy point (overdue book sits here)
 BOOKCASE_LAND = [2.0, 0.25, 2.8]      # where the stomped book lands
 WOODS_PEEK_TREE = [-6, 0, 2]
-WOODS_PEEK_SPOT = [-5.0, 0.0, 2.9]
+WOODS_PEEK_SPOT = [-4.3, 0.0, 2.9]  # x=-5 body grazed the oak_log at (-6,0,2) (gate CLIP)
 CHEST_POS = [4, 0, -1]
 BIG_BOOKCASE_TOP = [-2.0, 3.6, 2.2]   # tall bookcase loot point (golden book = enchanted book cover)
 BIG_BOOKCASE_LAND = [-2.0, 0.25, 2.8]
@@ -113,7 +113,7 @@ def build_autokey(proj_dir: Path) -> None:
             sidebar=_sb(LCHECK, "SUNSET", 1, 63, 84),
         ),
         chest_surprise(
-            "v003", [3.0, 0.0, 1.0], CHEST_POS,
+            "v003", [3.8, 0.0, 1.0], CHEST_POS,  # x=3.0 creep clipped the bookshelf column at x=2 (gate CLIP)
             loot="book", boom=False, set_name="square-sunset", dur=88,
             card="#003 hides the big book in the chest!",
             sidebar=_sb(LCHECK, "SUNSET", 2, 68, 88),
@@ -127,7 +127,7 @@ def build_autokey(proj_dir: Path) -> None:
         ),
         # --- ACT 3 (NIGHT): TNT, tears, last book, karma ---
         chest_surprise(
-            "v003", [3.0, 0.0, 1.0], CHEST_POS,
+            "v003", [3.8, 0.0, 1.0], CHEST_POS,  # x=3.0 creep clipped the bookshelf column at x=2 (gate CLIP)
             loot="tnt", boom=True, set_name="square-night", dur=74,
             face_open="derp_bandaid", face_after="jaw_scream",
             card="#003 opens the rigged chest — BOOM!",
@@ -216,6 +216,30 @@ def build_autokey(proj_dir: Path) -> None:
             _sub["azimuthTo"] = _az + (5.0 if _mv in ("crane", "pull_back") else (-5.0 if _mv == "push" and _az > 0 else 0.0))
             if _mv == "crane":
                 _sub["elevationTo"] = max(-6.0, float(_sub.get("elevation") or 6.0) - 3.0)
+    # Point-subject subs (bookcase-top / land spots) leave the tagged lead behind
+    # the lens mid-shot (gate BEHIND) and can empty the frame (EMPTY_FRAME):
+    # frame the lead together with the point instead.
+    for _sh in shots:
+        _lead = None
+        for _sub in (_sh.sub_shots or []):
+            _sj = _sub.get("subject")
+            if isinstance(_sj, str) and _sj in (_sh.figs or {}):
+                _lead = _sj
+                break
+        if not _lead:
+            continue
+        for _sub in (_sh.sub_shots or []):
+            _sj = _sub.get("subject")
+            if isinstance(_sj, dict) and isinstance(_sj.get("at"), list):
+                _sub["subject"] = {"targets": [_lead, [float(_sj["at"][0]), float(_sj["at"][1]), float(_sj["at"][2])]], "pad": 1.2}
+    # Shot 13 group wide -> low_angle on v001 crops v002 out of the left edge
+    # (HEAD_CUT): keep v002 inside the sub-2 subject span.
+    if len(shots) > 12 and shots[12].sub_shots and len(shots[12].sub_shots) > 1:
+        shots[12].sub_shots[1]["subject"] = {"targets": ["v001", "v002", "v003", "v004"], "pad": 1.2}
+    # Shot 06 stomps/leaps are choreographed arcs (gate FLOAT otherwise).
+    if len(shots) > 5:
+        shots[5].tags = list(dict.fromkeys(list(shots[5].tags or []) + ["airborne:v002@8-63"]))
+
     # Camera variety: woods_peek_idea always opens three_quarter (shots 04/11/20) and chest_surprise too
     # (10/12) — restage their opening presets so no preset tops the film or streaks.
     shots[10].shot = "low_angle"     # shot 11 woods peek
