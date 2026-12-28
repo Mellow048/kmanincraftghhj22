@@ -57,6 +57,12 @@ try {
 await browser.close({ silent: true });
 
 const frames = composition.durationInFrames;
+if (!Number.isFinite(frames) || frames <= 0) {
+  // NaN duration (e.g. a plan shot with endFrame undefined poisons Math.max in metadata)
+  // would silently produce an empty matrix and a mysteriously dead run — fail loudly instead.
+  console.error(`render-plan: ${id} reported durationInFrames=${composition.durationInFrames} (fps=${composition.fps}, ${composition.width}x${composition.height}) — refusing empty plan; check staged plan.json (mcshort/build.py).`);
+  process.exit(1);
+}
 // THE THREE-MINUTE WALL (the owner, 2026-11-14: "add a strict rule, no over 3 minutes"). A vertical video over 3:00
 // is not a YouTube Short. Such a film is not rendered at all: cut it or split it first.
 if (composition.height > composition.width && frames / composition.fps > 180) {

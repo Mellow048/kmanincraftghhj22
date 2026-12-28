@@ -467,6 +467,14 @@ jobs:
             -c:v copy -c:a aac -b:a 192k -movflags +faststart "out/$COMP.mp4"
           ls -la "out/$COMP.mp4"
 
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: "${{ inputs.composition }}-mp4"
+          path: "out/${{ inputs.composition }}.mp4"
+          retention-days: 30
+          compression-level: 0
+
       - name: Post-render LUMA/SAT/MOTION baseline gate
         env:
           COMP: ${{ inputs.composition }}
@@ -480,13 +488,6 @@ jobs:
           tail -n 40 metrics.log | sed 's/\x1b\[[0-9;]*m//g; s/%/%25/g' | while IFS= read -r line; do echo "::error title=LUMA/SAT/MOTION gate::$line"; done
           true
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: "${{ inputs.composition }}-mp4"
-          path: "out/${{ inputs.composition }}.mp4"
-          retention-days: 30
-          compression-level: 0
 
       - name: Publish release asset
         uses: softprops/action-gh-release@v2
