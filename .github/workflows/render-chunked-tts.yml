@@ -354,7 +354,16 @@ jobs:
         id: plan
         env:
           COMP: ${{ inputs.composition }}
-        run: node scripts/render-plan.mjs "$COMP" --scale 1 --chunk 180 --max 20 2>&1 | tee split.log
+          SLUG: ${{ inputs.slug }}
+        run: |
+          # Self-heal: golems' staged plan.json vanished before split on some runs
+          # (commit-step rebase is the prime suspect) -> metadata 404 -> empty matrix.
+          ls -la "public/mc-preview/$SLUG/short/" 2>&1 | tee split.log || true
+          if [ ! -f "public/mc-preview/$SLUG/short/plan.json" ]; then
+            echo "plan.json missing before split — re-staging $COMP" | tee -a split.log
+            python3 scripts/stage_composition.py "$COMP" 2>&1 | tee -a split.log
+          fi
+          node scripts/render-plan.mjs "$COMP" --scale 1 --chunk 180 --max 20 2>&1 | tee -a split.log
 
       - name: Annotate split failure
         if: failure() && !inputs.audit_only
