@@ -13649,7 +13649,8 @@
        5.378
       ],
       "fov": 41.64,
-      "ease": "linear"
+      "ease": "linear",
+      "cut": true
      },
      {
       "f": 47,

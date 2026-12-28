@@ -1173,6 +1173,31 @@ def _repair_cam_keys(keys, solids, winfo, cast_h, figs, part_ranges, def_subj, d
                         _fixed = True
                         break
     keys.sort(key=lambda kk: kk["f"] if isinstance(kk.get("f"), (int, float)) else 0)
+    # Cut-marking pass: repair insertions can leave a zigzag (far-apart poses
+    # 1-2f apart) whose gaussian blend path grazes a solid corner that
+    # neither endpoint touches — grouped fan transforms cannot fix a missing
+    # cut. Where consecutive keys jump >= 2.5m in XZ with no cut flag, mark
+    # the arrival key as a whip-style cut when that does not increase the
+    # whole-shot bad count (gate cam_at clamps smoothing at cuts, so the
+    # fictional blend path disappears).
+    _cb = _total_bad(keys)
+    if _cb > 0:
+        for _i in range(1, len(keys)):
+            _a, _b = keys[_i - 1], keys[_i]
+            if _b.get("cut") or not (isinstance(_b.get("f"), (int, float)) and _a.get("pos") and _b.get("pos")):
+                continue
+            if math.hypot(_b["pos"][0] - _a["pos"][0], _b["pos"][2] - _a["pos"][2]) < 2.5:
+                continue
+            _nb = dict(_b)
+            _nb["cut"] = True
+            _trial = keys[:_i] + [_nb] + keys[_i + 1:]
+            _tb = _total_bad(_trial)
+            if _tb < _cb:
+                keys = _trial
+                _cb = _tb
+                if _cb == 0:
+                    break
+    keys.sort(key=lambda kk: kk["f"] if isinstance(kk.get("f"), (int, float)) else 0)
     if _total_bad(keys) > _init_bad and not _raw_violating(_orig_keys):
         return _orig_keys
     return keys

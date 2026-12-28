@@ -3494,7 +3494,11 @@ def check_reference_compliance(
                         _dlx = math.hypot(float(_l1c[0]) - float(_l0c[0]), float(_l1c[2]) - float(_l0c[2])) if (_is_v3(_l0c) and _is_v3(_l1c)) else 0.0
                         _dpyc = (float(_p1c[1]) - float(_p0c[1])) if (_is_v3(_p0c) and _is_v3(_p1c)) else 0.0
                         _dpxzc = math.hypot(float(_p1c[0]) - float(_p0c[0]), float(_p1c[2]) - float(_p0c[2])) if (_is_v3(_p0c) and _is_v3(_p1c)) else 0.0
-                        if abs(_dfc) >= 3.0 and _dlc < max(0.9, min(1.2, _dpc * 0.9)):
+                        if abs(_dfc) >= 3.0 and _dpc < 2.5 and _dlc < max(0.9, min(1.2, _dpc * 0.9)):
+                            # Optical push/pull: lens change dominates AND the camera
+                            # itself barely travels. A >=2.5m dolly is a physical move
+                            # (truck/orbit/crane below), not a zoom — classifying a 6.9m
+                            # travel as "push" flooded CAM_MOTION_MONOTONY with pushes.
                             _ck = "push" if _dfc < 0 else "pull"
                         elif abs(_dpyc) >= 1.2 and _dpxzc >= 1.0:
                             _ck = "crane_up" if _dpyc > 0 else "crane_down"
