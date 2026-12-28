@@ -90,8 +90,12 @@ FILM = BeatFilm(
             scene="bakery_interior_day",
             shot="hero",
             action=pickup("hero", "bone"),
-            actors=["dog", "hero"],
+            actors=["hero", "dog"],
             props=["bone"],
+            montage_beats=[
+                {"shot": "hero", "move": "push", "start": 0, "end": "mid", "azimuth": 38, "azimuthTo": 24, "elevation": 10, "fov": 50, "fovTo": 45, "ease": "cubicOut"},
+                {"shot": "closeup", "move": "orbit", "start": "mid", "end": "end", "azimuth": 18, "azimuthTo": 8, "elevation": 6, "fov": 42, "fovTo": 38, "ease": "inOut"},
+            ],
             mood="town",
         ),
         # 04 — Life under the rule: lost emerald found
@@ -291,7 +295,7 @@ FILM = BeatFilm(
         ),
         # 26 — The confession handoff at the porch
         Beat(
-            say="Pumpkin. \"I broke it. Sorry.\"",
+            say="Pumpkin. \"I broke it. I hid it all day. I'm sorry, Dad.\"",
             scene="porch_sunset",
             action=handoff("hero", "dad", "pumpkin", at="pumpkin"),
             actors=["hero", "dad"],
@@ -372,7 +376,7 @@ FILM = BeatFilm(
         Beat(
             say="Biscuit still finds me. I just walk home first.",
             scene="square_dawn",
-            action=walk("dog", dst="right", src="left", to="hero"),
+            action=walk("dog", dst="center", src="left", to="hero"),
             actors=["hero", "dog"],
             mood="hope",
         ),
@@ -381,7 +385,7 @@ FILM = BeatFilm(
             say="Now I don't hide from Dad anymore.",
             scene="square_dawn",
             shot="high_angle",
-            action=walk("hero", dst="right", src="left", to="dog"),
+            action=walk("hero", dst="far_right", src="prev"),
             actors=["hero", "dog"],
             mood="hope",
         ),
@@ -390,7 +394,7 @@ FILM = BeatFilm(
             say="Come on, Biscuit. Walk home with me.",
             scene="square_dawn",
             shot="three_quarter",
-            action=walk("hero", dst="far_right", src="prev", to="dog"),
+            action=walk("hero", dst="far_right", src="prev"),
             actors=["hero", "dog", "sister", "dad"],
             mood="hope",
         ),
