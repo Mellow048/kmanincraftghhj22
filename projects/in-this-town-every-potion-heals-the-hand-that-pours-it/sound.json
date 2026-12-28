@@ -1,0 +1,39 @@
+{
+  "film": "in-this-town-every-potion-heals-the-hand-that-pours-it",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
+      },
+      {
+        "from": "07",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -2
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "01",
+      "to": "63",
+      "bed": "night"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "23",
+      "sfx": "bell"
+    },
+    {
+      "cue": "25",
+      "sfx": "hit"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "defaultSet": "clinic",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "clinic",
+    "02": "clinic",
+    "03": "market",
+    "04": "home",
+    "05": "home",
+    "06": "market",
+    "07": "clinic",
+    "08": "clinic",
+    "09": "market",
+    "10": "clinic",
+    "11": "market",
+    "12": "clinic",
+    "13": "market",
+    "14": "market",
+    "15": "market",
+    "16": "clinic",
+    "17": "clinic",
+    "18": "market",
+    "19": "market",
+    "20": "home",
+    "21": "clinic",
+    "22": "market",
+    "23": "gate",
+    "24": "gate",
+    "25": "cart",
+    "26": "cart",
+    "27": "cart",
+    "28": "gate",
+    "29": "cart",
+    "30": "cart",
+    "31": "cart",
+    "32": "gate",
+    "33": "gate",
+    "34": "gate",
+    "35": "cart",
+    "36": "cart",
+    "37": "cart",
+    "38": "gate",
+    "39": "cart",
+    "40": "gate",
+    "41": "gate",
+    "42": "cart",
+    "43": "cart",
+    "44": "gate",
+    "45": "gate",
+    "46": "cart",
+    "47": "cart",
+    "48": "gate",
+    "49": "cart",
+    "50": "gate",
+    "51": "cart",
+    "52": "cart",
+    "53": "gate",
+    "54": "gate",
+    "55": "gate",
+    "56": "gate",
+    "57": "cart",
+    "58": "cart",
+    "59": "gate",
+    "60": "clinic",
+    "61": "clinic",
+    "62": "clinic",
+    "63": "clinic"
+  },
+  "spots": {
+    "hero": [
+      1.0,
+      0.0,
+      4.8
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

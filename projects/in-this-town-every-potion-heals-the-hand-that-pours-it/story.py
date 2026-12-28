@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""
+In This Town, Every Potion Heals the Hand That Pours It
+BeatKit source (frameworkVersion 4). Build:
+  python3 scripts/beatkit.py build projects/in-this-town-every-potion-heals-the-hand-that-pours-it/story.py
+
+Story law: apprentice healer Nico believes a real healer pours FOR patients. Every pour heals Nico
+(thumb -> knee -> elbow bandages fall healed while patients stay hurt). At the noon raid his sister
+Mina is hurt and cannot pour herself; Master Pell's own try heals Pell's finger. Nico then wedges the
+last bottle on a cart plank, lifts Mina's fingers onto its neck, holds only the plank, and steps back
+empty-handed — she pours, she heals, Pell witnesses and changes the clinic ritual.
+Known BeatKit patch point: `potionThrow` + splash bursts + bottle liquid level are patched in
+anim/build_autokey.py guidance (see PLAN.md §4/§5); BeatKit react/handoff beats are the graybox spine.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from beatkit import (  # noqa: E402
+    Beat,
+    BeatFilm,
+    SceneSpec,
+    defend,
+    handoff,
+    pickup,
+    react,
+    ring_bell,
+    run,
+    stare,
+    talk,
+    walk,
+)
+
+FILM = BeatFilm(
+    title="In This Town, Every Potion Heals the Hand That Pours It",
+    topic="in-this-town",
+    premise="Apprentice healer Nico keeps pouring healing potions on hurt patients, but every pour heals Nico instead — his bandaged thumb, knee and elbow fall off healed while Baker, Odo and his sister Mina stay hurt, until he gives his last bottle to Mina to pour herself.",
+    hook_rule="In this town, every potion heals the hand that pours it.",
+    cost_act="Nico wedges his last spare bottle on a cart plank, lifts Mina's shaking fingers onto its neck, holds only the plank underneath, and steps back empty-handed — spending the bottle meant for the cracked gate golem while Master Pell watches.",
+    witness="Master Pell, whose own bandaged finger heals when he grabs the bottle, and the cracked-arm gate golem both watch Mina pour and heal herself.",
+    payoff="Pell hangs the empty bottle by the clinic door and steps back from patients from now on; every patient now holds their own bottle while Nico only holds the plank underneath.",
+    setup_payoff=[
+        ("Nico's bandaged thumb, knee and elbow each fall off healed while patients stay hurt", "The pattern proves the rule three times before Mina's pour"),
+        ("Mina steadies Nico's bottles from underneath at home, fingers never shaking", "Her fingers tip the bottle herself while Nico only holds the plank"),
+        ("Master Pell nurses one bandaged finger all morning", "His finger heals when he grabs the neck — the witness feels the proof, then steps back"),
+        ("Three pink bottles brewed at dawn, pink level falls with every pour", "The nearly-empty bottle hangs by the clinic door as the new ritual's sign"),
+    ],
+    cast={
+        "hero": "itt_hero",
+        "girl": "itt_girl",
+        "pell": "villager_cleric",
+        "baker": "villager_butcher",
+        "odo": "villager_farmer",
+        "golem": "iron_golem",
+        "creeper": "creeper",
+    },
+    scenes={
+        "clinic": SceneSpec("organic_village", sky="day", backdrop_seed=19),
+        "market": SceneSpec("organic_village", sky="day", backdrop_seed=27),
+        "home": SceneSpec("house_interior", sky="day", backdrop_seed=3),
+        "gate": SceneSpec("town_porch", sky="sunset", backdrop_seed=41),
+        "cart": SceneSpec("town_porch", sky="sunset", backdrop_seed=9),
+    },
+    beats=[
+        Beat(say="In this town, every potion heals the hand that pours it.", scene="clinic", shot="three_quarter", action=react("hero", "point", target="baker"), mood="town"),
+        Beat(say="Pour one on a hurt friend. Your friend stays hurt.", scene="clinic", shot="two_shot", action=walk("hero", dst="right", src="prev", to="baker"), actors=["hero", "baker"], mood="town"),
+        Beat(say="You heal instead.", scene="market", shot="medium", action=walk("hero", dst="center", src="prev"), actors=["hero"], mood="town"),
+        Beat(say="At dawn I brewed three pink bottles.", scene="home", shot="medium", action=react("hero", "present"), actors=["hero"], mood="town"),
+        Beat(say="One for Baker. One for Odo.", scene="home", shot="closeup", action=walk("hero", dst="left", src="prev"), actors=["hero"], mood="town"),
+        Beat(say="And one spare, if raiders came early.", scene="market", shot="medium", action=react("hero", "nod"), actors=["hero"], mood="town"),
+        Beat(say="Hammering the clinic sign, I cut my thumb.", scene="clinic", shot="closeup", action=walk("hero", dst="right", src="prev"), actors=["hero"], mood="sad"),
+        Beat(say="I wrapped it quickly.", scene="clinic", shot="closeup", action=react("hero", "reach", target="baker"), actors=["hero", "baker"], mood="town"),
+        Beat(say="Baker showed me his burned hand.", scene="market", shot="two_shot", action=walk("baker", dst="center", src="left", to="hero"), actors=["baker", "hero"], mood="sad"),
+        Beat(say="It shook too hard to pour himself.", scene="clinic", shot="closeup", action=stare("baker", "hero", expr="worried"), actors=["baker", "hero"], mood="sad"),
+        Beat(say="So I tipped the first bottle for him.", scene="market", shot="two_shot", action=react("hero", "present", target="baker"), actors=["hero", "baker"], mood="town"),
+        Beat(say="Pink sparkles jumped onto my thumb.", scene="clinic", shot="closeup", action=react("hero", "surprised"), actors=["hero"], mood="reveal"),
+        Beat(say="My cut closed. His burn stayed.", scene="market", shot="closeup", action=stare("baker", "hero", expr="sad"), actors=["baker", "hero"], mood="sad"),
+        Beat(say="Odo’s crate scraped my knee.", scene="market", shot="medium", action=react("hero", "sad"), actors=["hero", "odo"], mood="sad"),
+        Beat(say="So I tipped bottle two for him. Sparkles healed my knee, not his thumb.", scene="market", shot="medium", action=react("hero", "present", target="odo"), actors=["hero", "odo"], mood="town"),
+        Beat(say="“Pourer heals. Patient waits.”", scene="clinic", shot="quote_punch", action=react("pell", "point", target="hero"), actors=["pell", "hero"], mood="explain"),
+        Beat(say="Master Pell nodded like it was normal.", scene="clinic", shot="medium", action=walk("pell", dst="right", src="prev", to="hero"), actors=["pell", "hero"], mood="town"),
+        Beat(say="On raid days, the pourer stays strong.", scene="market", shot="medium", action=walk("pell", dst="center", src="prev", to="hero"), actors=["pell", "hero"], mood="town"),
+        Beat(say="The patient just braces and waits. I hated that part.", scene="market", shot="medium", action=stare("hero", "baker", expr="sad"), actors=["hero", "baker"], mood="sad"),
+        Beat(say="At home, Mina steadied my bottles. Her fingers never shook. Not once.", scene="home", shot="closeup", action=walk("girl", dst="right", src="left", to="hero"), actors=["girl", "hero"], mood="hope"),
+        Beat(say="Master Pell nursed one bandaged finger.", scene="clinic", shot="closeup", action=react("pell", "reach"), actors=["pell"], mood="town"),
+        Beat(say="He still poured for everyone else.", scene="market", shot="medium", action=walk("pell", dst="center", src="prev", to="baker"), actors=["pell", "baker"], mood="town"),
+        Beat(say="Until the sunset bell rang at noon.", scene="gate", shot="crane_dive", action=ring_bell("hero"), actors=["hero"], mood="tense"),
+        Beat(say="Raiders rushed the west gate early.", scene="gate", shot="whip_pan", action=run("creeper", dst="right", src="prev"), actors=["creeper", "hero"], mood="tense"),
+        Beat(say="A creeper blew the medicine cart apart.", scene="cart", shot="low_angle", action=defend("golem", ["creeper"]), actors=["golem", "creeper", "girl", "hero"], mood="tense"),
+        Beat(say="Splinters cut Mina’s leg. I dove clear and scraped my elbow.", scene="cart", shot="high_angle", action=react("hero", "surprised"), actors=["hero", "girl"], mood="sad"),
+        Beat(say="Mina sat against the broken cart. She tried to stand. Her leg folded.", scene="cart", shot="high_angle", action=react("girl", "sit", expr="sad"), actors=["girl"], mood="sad"),
+        Beat(say="The golem’s arm cracked shielding the gate.", scene="gate", shot="medium", action=walk("hero", dst="right", src="prev", to="golem"), actors=["hero", "golem"], mood="tense"),
+        Beat(say="Mina gripped my spare bottle in the broken cart.", scene="cart", shot="closeup", action=walk("girl", dst="center", src="prev", to="hero"), actors=["girl", "hero"], mood="sad"),
+        Beat(say="Her shaking fingers spilled pink drops onto the dirt.", scene="cart", shot="medium", action=react("girl", "worried"), actors=["girl"], mood="sad"),
+        Beat(say="“I can’t pour it, Nico.”", scene="cart", shot="quote_punch", action=react("girl", "sad"), actors=["girl", "hero"], mood="sad"),
+        Beat(say="I took it back from her hands.", scene="gate", shot="two_shot", action=react("hero", "reach", target="girl"), actors=["hero", "girl"], mood="sad"),
+        Beat(say="“I will pour it better,” I said.", scene="gate", shot="quote_punch", action=react("hero", "point", target="girl"), actors=["hero", "girl"], mood="tense"),
+        Beat(say="I poured slowly over Mina’s cut.", scene="gate", shot="closeup", action=walk("hero", dst="right", src="prev", to="girl"), actors=["hero", "girl"], mood="tense"),
+        Beat(say="Pink sparkles burst on my elbow bandage. The bandage fell off.", scene="cart", shot="medium", action=react("hero", "surprised"), actors=["hero"], mood="reveal"),
+        Beat(say="Mina stayed down.", scene="cart", shot="closeup", action=stare("hero", "girl", expr="sad"), actors=["hero", "girl"], mood="sad"),
+        Beat(say="That's when I realized it. The rule counted fingers on the bottle.", scene="cart", shot="medium", action=react("hero", "point", target="girl"), actors=["hero", "girl"], mood="reveal", pause=1.3, silence=True),
+        Beat(say="Not hands holding her steady.", scene="gate", shot="medium", action=walk("hero", dst="center", src="prev", to="girl"), actors=["hero", "girl"], mood="hope"),
+        Beat(say="Mina steadies bottles at home every morning. But pain shook her now.", scene="cart", shot="closeup", action=react("girl", "worried"), actors=["girl", "hero"], mood="sad"),
+        Beat(say="She could still tip it herself. If I never touched the neck.", scene="gate", shot="two_shot", action=react("hero", "nod"), actors=["hero", "girl"], mood="hope", pause=0.8, silence=True),
+        Beat(say="Master Pell took hold of the bottle neck anyway.", scene="gate", shot="whip_pan", action=react("pell", "reach", target="hero"), actors=["pell", "hero", "girl"], mood="tense"),
+        Beat(say="His bandaged finger steadied my hand. He tipped it over Mina’s leg.", scene="cart", shot="closeup", action=react("pell", "present", target="girl"), actors=["pell", "girl", "hero"], mood="tense"),
+        Beat(say="Sparkles healed his finger instead. His bandage fell off too.", scene="cart", shot="closeup", action=react("pell", "surprised"), actors=["pell"], mood="reveal"),
+        Beat(say="Mina’s leg still shook.", scene="gate", shot="medium", action=walk("hero", dst="center", src="prev", to="girl"), actors=["hero", "girl"], mood="sad"),
+        Beat(say="Master Pell stared at his healed hand.", scene="gate", shot="closeup", action=stare("pell", "girl"), actors=["pell", "girl"], mood="hope"),
+        Beat(say="Then he stepped back too.", scene="cart", shot="medium", action=walk("pell", dst="left", src="prev"), actors=["pell"], mood="hope"),
+        Beat(say="I wedged the bottle upright on a cart plank.", scene="cart", shot="closeup", action=react("hero", "present", target="girl"), actors=["hero", "girl"], mood="hope"),
+        Beat(say="I lifted Mina’s shaking fingers onto its neck.", scene="gate", shot="closeup", action=walk("hero", dst="right", src="prev", to="girl"), actors=["hero", "girl"], mood="hope"),
+        Beat(say="I held the plank underneath. My hands held wood. Nothing else.", scene="cart", shot="closeup", action=react("hero", "reach", target="girl"), actors=["hero", "girl"], mood="hope"),
+        Beat(say="I stepped back from my own sister. My empty hands stayed open.", scene="gate", shot="two_shot", action=walk("hero", dst="left", src="prev", to="girl"), actors=["hero", "girl"], mood="hope", pause=0.8, silence=True),
+        Beat(say="Mina tipped it herself. Pink sparkles poured over her cut.", scene="cart", shot="closeup", action=react("girl", "present", target="hero"), actors=["girl", "hero"], mood="reveal"),
+        Beat(say="The skin closed, inch by inch. She stood up on both feet.", scene="cart", shot="medium", action=react("girl", "happy"), actors=["girl"], mood="hope"),
+        Beat(say="The bottle was nearly empty.", scene="gate", shot="closeup", action=stare("hero", "girl", expr="sad"), actors=["hero", "girl"], mood="sad"),
+        Beat(say="Then Mina tore her old bandage. She tied it around the golem’s cracked arm.", scene="gate", shot="two_shot", action=react("girl", "reach", target="golem"), actors=["girl", "golem"], mood="hope"),
+        Beat(say="The golem watched us with that sling on.", scene="gate", shot="medium", action=stare("golem", "hero"), actors=["golem", "hero", "girl"], mood="hope"),
+        Beat(say="Master Pell hung the empty bottle by the clinic door.", scene="gate", shot="medium", action=react("pell", "present", target="hero"), actors=["pell", "hero"], mood="hope"),
+        Beat(say="He stepped back from the next patient too.", scene="cart", shot="medium", action=walk("pell", dst="left", src="prev"), actors=["pell", "baker"], mood="hope"),
+        Beat(say="No speeches. No cheering.", scene="cart", shot="medium", action=react("hero", "shrug"), actors=["hero", "girl"], mood="hope"),
+        Beat(say="Just Mina walking home beside me. Her leg carried her all the way.", scene="gate", shot="two_shot", action=walk("girl", dst="right", src="prev", to="hero"), actors=["girl", "hero"], mood="hope"),
+        Beat(say="Next morning, the clinic opened again.", scene="clinic", shot="three_quarter", action=react("hero", "present", target="baker"), actors=["hero", "baker", "pell"], mood="hope"),
+        Beat(say="Now every patient holds their own bottle. I only hold the plank underneath.", scene="clinic", shot="three_quarter", action=react("baker", "present", target="hero"), actors=["baker", "hero", "girl", "pell"], mood="hope"),
+        Beat(say="Master Pell finally steps back too.", scene="clinic", shot="medium", action=walk("pell", dst="left", src="prev"), actors=["pell", "hero"], mood="hope"),
+        Beat(say="In this town, potions heal the hand that pours.", scene="clinic", shot="pull_back", action=react("hero", "present", target="baker"), actors=["hero", "baker", "girl", "pell"], mood="hope", pause=1.6, silence=True),
+    ],
+)
