@@ -630,7 +630,7 @@ _HAND_HELD = {
     "08": [("girl", "cod", 0)], "09": [("girl", "cod", 0)],
     "26": [("hero", "cod", 0)], "27": [("hero", "cod", 0)],
     "28": [("hero", "cod", 0)], "29": [("hero", "cod", 0)],
-    "30": [("hero", "cod", 0)], "34": [("hero", "cod", 0)],
+    "30": [("hero", "cod", 0)], "34": [("hero", "cod", 0)], "31": [("hero", "cod", 0)], "35": [("hero", "cod", 0)],
 }
 
 
@@ -671,6 +671,9 @@ def _add_shot(sb, dur, *args, **kwargs):
                 _held[_actor] = [{"f": _f, "item": _item}] + list(_held[_actor])
         _raw["held"] = _held
         kwargs["raw"] = _raw
+        _props = kwargs.get("props")
+        if isinstance(_props, list):
+            kwargs["props"] = [pp for pp in _props if not (isinstance(pp, dict) and pp.get("item") == "cod" and "heldBy" not in pp)]
     _res = sb.add_shot(*args, **kwargs)
     try:
         _entry = sb.shots.get(_sid) if isinstance(getattr(sb, "shots", None), dict) else None
@@ -682,6 +685,10 @@ def _add_shot(sb, dur, *args, **kwargs):
                             _nf = max(8, int(dur) // 3)
                             _a["f"] = _nf
                             _a["len"] = int(max(12, float(dur) + 24 - _nf - 6))
+            _figs2 = _entry.get("figs") or {}
+            _gmoves = {"01": [6.8, 0.0, 4.6], "02": [6.8, 0.0, 4.6], "08": [2.6, 0.0, 4.4], "09": [2.6, 0.0, 4.4]}
+            if _sid in _gmoves and isinstance(_figs2.get("girl"), dict):
+                _figs2["girl"]["at"] = _gmoves[_sid]
     except Exception:
         pass
     return _res

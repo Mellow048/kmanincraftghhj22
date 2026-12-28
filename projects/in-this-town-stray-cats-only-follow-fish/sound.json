@@ -11,17 +11,28 @@
         "gain": 0
       },
       {
-        "from": "19",
+        "from": "13",
         "mood": "sad",
         "track": "assets/music/in_this_town_sad.m4a",
         "loop": false,
         "gain": -2
+      },
+      {
+        "from": "26",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
       }
     ]
   },
   "beds": [
     {
       "from": "01",
+      "to": "09",
+      "bed": "village"
+    },
+    {
+      "from": "10",
       "to": "35",
       "bed": "night"
     }
