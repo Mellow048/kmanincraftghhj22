@@ -1,0 +1,7108 @@
+{
+ "topic": "in-this-town",
+ "frameworkVersion": 4,
+ "continuous": true,
+ "maxCuts": 3,
+ "shader": "server-shaders",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.6,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat",
+  "autoColor": true
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/itt_kid",
+   "h": 1.35,
+   "scale": 0.75
+  },
+  "dad": {
+   "mob": "player",
+   "skin": "wide/mv_hero",
+   "h": 1.8
+  },
+  "sister": {
+   "mob": "player",
+   "skin": "wide/itt_girl",
+   "h": 1.8
+  },
+  "dog": {
+   "mob": "wolf",
+   "h": 0.85
+  },
+  "farmer": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/farmer"
+   ],
+   "h": 1.95
+  },
+  "librarian": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/librarian"
+   ],
+   "h": 1.95
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "square-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "two:hero,dog",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "medium",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 46,
+      "fovTo": 40,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "dog"
+    },
+    "dog": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "point",
+      "f": 2,
+      "len": 119
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "dog",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "dog"
+   ],
+   "fit": false,
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -0.4,
+       2.376,
+       13.043
+      ],
+      "look": [
+       -0.96,
+       0.624,
+       4.8
+      ],
+      "fov": 52.0,
+      "ease": "linear"
+     },
+     {
+      "f": 43,
+      "pos": [
+       1.612,
+       0.55,
+       14.266
+      ],
+      "look": [
+       -0.96,
+       0.624,
+       4.8
+      ],
+      "fov": 46.0,
+      "ease": "linear"
+     },
+     {
+      "f": 86,
+      "pos": [
+       0.387,
+       1.215,
+       16.05
+      ],
+      "look": [
+       -0.96,
+       0.624,
+       4.8
+      ],
+      "fov": 40.0,
+      "ease": "cubicOut"
+     }
+    ]
+   }
+  },
+  "02": {
+   "set": "square-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "dog",
+    "headroom": 0.28,
+    "fov": 46.0,
+    "fovTo": 41.0,
+    "azimuth": 0.0,
+    "azimuthTo": 2.0,
+    "ease": "cubicOut",
+    "elevation": 22.0,
+    "elevationTo": 5.0,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "dog": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        1.024,
+        0.0,
+        6.55
+       ],
+       [
+        12.5,
+        0.0,
+        4.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 239
+     },
+     "facing": -90.8,
+     "look": "hero",
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    }
+   },
+   "acts": {
+    "dog": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 52
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:dog@0-18",
+     "exit:hero@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.077,
+       1.235,
+       4.774
+      ],
+      "look": [
+       -1.8,
+       0.476,
+       4.8
+      ],
+      "fov": 46.0,
+      "ease": "linear"
+     },
+     {
+      "f": 105,
+      "pos": [
+       14.515,
+       0.652,
+       4.501
+      ],
+      "look": [
+       12.5,
+       0.476,
+       4.6
+      ],
+      "fov": 41.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "dog",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "dog"
+   ]
+  },
+  "03": {
+   "set": "bakery-interior-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "dog",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 8,
+      "azimuthTo": -2,
+      "elevation": -4,
+      "elevationTo": 8,
+      "fov": 50,
+      "fovTo": 45,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "orbit",
+      "start": "mid",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "fov": 42,
+      "fovTo": 38,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "figs": {
+    "dog": {
+     "walk": {
+      "via": [
+       [
+        32.2,
+        0.0,
+        -0.5
+       ],
+       [
+        34.0,
+        0.0,
+        -0.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 30
+     },
+     "facing": -90.0,
+     "look": "hero",
+     "at": [
+      32.2,
+      0.0,
+      -0.5
+     ]
+    },
+    "hero": {
+     "at": [
+      35.8,
+      0.0,
+      -0.5
+     ],
+     "facing": 0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-03-bone",
+     "item": "bone",
+     "at": [
+      36.0,
+      1.0,
+      -1.5
+     ]
+    }
+   ],
+   "acts": {
+    "dog": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 138
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       33.685,
+       0.55,
+       -1.428
+      ],
+      "look": [
+       32.2,
+       0.476,
+       -0.5
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 72,
+      "pos": [
+       34.292,
+       0.748,
+       -0.248
+      ],
+      "look": [
+       33.106,
+       0.663,
+       -0.5
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 143,
+      "pos": [
+       35.139,
+       0.748,
+       -0.085
+      ],
+      "look": [
+       34.0,
+       0.663,
+       -0.5
+      ],
+      "fov": 38.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "dog",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "dog"
+   ],
+   "fit": false
+  },
+  "04": {
+   "set": "square-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "farmer",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "farmer": {
+     "walk": {
+      "via": [
+       [
+        12.5,
+        0.0,
+        4.6
+       ],
+       [
+        1.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 192
+     },
+     "facing": 89.0,
+     "look": "hero",
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ]
+    },
+    "hero": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "dog": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-04-emerald",
+     "item": "emerald",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "farmer": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 109
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       8.831,
+       1.621,
+       3.753
+      ],
+      "look": [
+       12.5,
+       1.092,
+       4.6
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 56,
+      "pos": [
+       2.999,
+       1.621,
+       4.372
+      ],
+      "look": [
+       6.75,
+       1.092,
+       4.7
+      ],
+      "fov": 44.0,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 57,
+      "pos": [
+       4.275,
+       1.796,
+       5.552
+      ],
+      "look": [
+       6.75,
+       1.521,
+       4.7
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 66,
+      "pos": [
+       3.224,
+       1.796,
+       4.761
+      ],
+      "look": [
+       5.842,
+       1.521,
+       4.716
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 114,
+      "pos": [
+       3.224,
+       1.796,
+       4.761
+      ],
+      "look": [
+       5.842,
+       1.521,
+       4.716
+      ],
+      "fov": 35.0,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "farmer",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "farmer"
+   ],
+   "fit": false
+  },
+  "05": {
+   "set": "square-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "librarian",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "orbit",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "fov": 50,
+      "fovTo": 46,
+      "ease": "inOut"
+     },
+     {
+      "shot": "reaction_closeup",
+      "move": "snap_zoom",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": 0,
+      "fov": 46,
+      "fovTo": 35,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "figs": {
+    "librarian": {
+     "walk": {
+      "via": [
+       [
+        12.5,
+        0.0,
+        4.6
+       ],
+       [
+        0.973,
+        0.0,
+        3.05
+       ],
+       [
+        -0.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 47
+     },
+     "facing": 89.1,
+     "look": "dog",
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ]
+    },
+    "dog": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0,
+     "look": "librarian"
+    },
+    "hero": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "librarian"
+    },
+    "farmer": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "prop-05-book",
+     "item": "book",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "librarian": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 119
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 12,
+      "at": [
+       1.0,
+       0.35,
+       5.3
+      ],
+      "colors": [
+       "#7c5536",
+       "#5c3d24",
+       "#8b5a2b"
+      ],
+      "n": 12,
+      "cause": "dig_dirt"
+     }
+    ],
+    "tags": [
+     "exit:librarian@0-18",
+     "exit:dog@0-18",
+     "exit:hero@0-18",
+     "exit:farmer@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       7.135,
+       1.514,
+       2.95
+      ],
+      "look": [
+       1.9,
+       0.825,
+       4.44
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 61,
+      "pos": [
+       -4.632,
+       1.514,
+       2.746
+      ],
+      "look": [
+       -5.016,
+       0.825,
+       3.51
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 62,
+      "pos": [
+       -1.551,
+       1.171,
+       3.266
+      ],
+      "look": [
+       -5.016,
+       1.083,
+       3.51
+      ],
+      "fov": 46.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 71,
+      "pos": [
+       -1.774,
+       1.171,
+       3.344
+      ],
+      "look": [
+       -5.144,
+       1.083,
+       3.662
+      ],
+      "fov": 35.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 124,
+      "pos": [
+       -1.774,
+       1.171,
+       3.344
+      ],
+      "look": [
+       -5.144,
+       1.083,
+       3.662
+      ],
+      "fov": 31.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "librarian",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "librarian"
+   ],
+   "fit": false
+  },
+  "06": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "two:hero,dad",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "reaction_closeup",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      14.4,
+      0.0,
+      1.6
+     ],
+     "facing": 0,
+     "look": "dad"
+    },
+    "dad": {
+     "at": [
+      12.9,
+      0.0,
+      1.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-06-carved-pumpkin",
+     "item": "carved_pumpkin",
+     "at": [
+      15.5,
+      1.0,
+      -0.5
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 90
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "dad",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "dad"
+   ],
+   "fit": false,
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       13.65,
+       3.521,
+       6.355
+      ],
+      "look": [
+       13.65,
+       1.404,
+       1.6
+      ],
+      "fov": 52.0,
+      "ease": "linear"
+     },
+     {
+      "f": 48,
+      "pos": [
+       15.024,
+       1.173,
+       8.065
+      ],
+      "look": [
+       13.65,
+       1.404,
+       1.6
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 95,
+      "pos": [
+       14.194,
+       1.813,
+       9.383
+      ],
+      "look": [
+       13.65,
+       1.404,
+       1.6
+      ],
+      "fov": 36.0,
+      "ease": "cubicOut"
+     }
+    ]
+   }
+  },
+  "07": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "two:dad,hero",
+    "headroom": 0.19,
+    "fov": 41.0,
+    "fovTo": 52.0,
+    "azimuth": 0.0,
+    "azimuthTo": -4.0,
+    "ease": "cubicOut",
+    "elevation": 3.5,
+    "elevationTo": 13.0,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "dad": {
+     "at": [
+      12.9,
+      0.0,
+      1.6
+     ],
+     "facing": -39.8,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      14.4,
+      0.0,
+      1.6
+     ],
+     "facing": 39.8,
+     "look": "dad"
+    }
+   },
+   "props": [
+    {
+     "id": "prop-07-carved-pumpkin",
+     "item": "carved_pumpkin",
+     "at": [
+      15.5,
+      1.0,
+      -0.5
+     ]
+    }
+   ],
+   "acts": {
+    "dad": [
+     {
+      "kind": "talk",
+      "f": 2,
+      "len": 52
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 2,
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:dad@0-18",
+     "exit:hero@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       13.65,
+       1.423,
+       8.377
+      ],
+      "look": [
+       13.65,
+       1.008,
+       1.6
+      ],
+      "fov": 41.0,
+      "ease": "linear"
+     },
+     {
+      "f": 57,
+      "pos": [
+       13.296,
+       2.179,
+       6.659
+      ],
+      "look": [
+       13.65,
+       1.008,
+       1.6
+      ],
+      "fov": 52.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "dad",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "dad",
+    "hero"
+   ]
+  },
+  "08": {
+   "set": "square-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 8,
+      "azimuthTo": -2,
+      "elevation": -4,
+      "elevationTo": 8,
+      "fov": 50,
+      "fovTo": 45,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "orbit",
+      "start": "mid",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "fov": 42,
+      "fovTo": 38,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        -0.376,
+        0.0,
+        6.55
+       ],
+       [
+        12.5,
+        0.0,
+        4.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 239
+     },
+     "facing": -90.8,
+     "look": "dog",
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "dog": {
+     "at": [
+      2.4,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "farmer": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "librarian": {
+     "at": [
+      -0.4,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 100
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ],
+    "librarian": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false,
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.795,
+       0.55,
+       4.398
+      ],
+      "look": [
+       -0.12,
+       0.624,
+       4.8
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 53,
+      "pos": [
+       1.53,
+       0.929,
+       6.885
+      ],
+      "look": [
+       0.808,
+       0.802,
+       5.839
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 105,
+      "pos": [
+       14.312,
+       0.929,
+       4.448
+      ],
+      "look": [
+       8.46,
+       0.802,
+       4.68
+      ],
+      "fov": 38.0,
+      "ease": "inOut"
+     }
+    ]
+   }
+  },
+  "09": {
+   "set": "square-day",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "two:hero,dog",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "reaction_closeup",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 88.9,
+     "look": "dog"
+    },
+    "dog": {
+     "at": [
+      2.4,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "farmer": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ]
+    },
+    "librarian": {
+     "at": [
+      -0.4,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "prop-09-bread",
+     "item": "bread",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "doubleTake",
+      "f": 2,
+      "len": 81
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ],
+    "librarian": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:dog@0-18",
+     "exit:farmer@0-18",
+     "exit:librarian@0-18"
+    ],
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -2.675,
+       2.534,
+       11.723
+      ],
+      "look": [
+       5.43,
+       0.802,
+       4.74
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 42,
+      "pos": [
+       -2.994,
+       2.801,
+       14.354
+      ],
+      "look": [
+       5.43,
+       0.802,
+       4.74
+      ],
+      "fov": 44.0,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 43,
+      "pos": [
+       1.811,
+       2.303,
+       17.823
+      ],
+      "look": [
+       5.43,
+       0.802,
+       4.74
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 52,
+      "pos": [
+       -3.601,
+       2.564,
+       17.3
+      ],
+      "look": [
+       5.43,
+       0.802,
+       4.74
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 86,
+      "pos": [
+       -3.601,
+       2.564,
+       17.3
+      ],
+      "look": [
+       5.43,
+       0.802,
+       4.74
+      ],
+      "fov": 35.0,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "dog",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "dog"
+   ],
+   "fit": false
+  },
+  "10": {
+   "set": "bakery-interior-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "dog",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "orbit",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "fov": 50,
+      "fovTo": 46,
+      "ease": "inOut"
+     },
+     {
+      "shot": "reaction_closeup",
+      "move": "snap_zoom",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": 0,
+      "fov": 46,
+      "fovTo": 35,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "figs": {
+    "dog": {
+     "walk": {
+      "via": [
+       [
+        32.2,
+        0.0,
+        -0.5
+       ],
+       [
+        34.0,
+        0.0,
+        -0.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 30
+     },
+     "facing": -90.0,
+     "look": "hero",
+     "at": [
+      32.2,
+      0.0,
+      -0.5
+     ]
+    },
+    "hero": {
+     "at": [
+      35.8,
+      0.0,
+      -0.5
+     ],
+     "facing": 0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "dog": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 109
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "dog",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "dog"
+   ],
+   "fit": false,
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       34.664,
+       0.794,
+       0.301
+      ],
+      "look": [
+       32.2,
+       0.476,
+       -0.5
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 56,
+      "pos": [
+       35.387,
+       0.794,
+       0.716
+      ],
+      "look": [
+       33.1,
+       0.476,
+       -0.5
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 57,
+      "pos": [
+       33.996,
+       0.704,
+       0.252
+      ],
+      "look": [
+       33.1,
+       0.663,
+       -0.5
+      ],
+      "fov": 46.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 66,
+      "pos": [
+       34.083,
+       0.704,
+       0.312
+      ],
+      "look": [
+       33.242,
+       0.663,
+       -0.5
+      ],
+      "fov": 35.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 114,
+      "pos": [
+       34.083,
+       0.704,
+       0.312
+      ],
+      "look": [
+       33.242,
+       0.663,
+       -0.5
+      ],
+      "fov": 31.5,
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  "11": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        12.9,
+        0.0,
+        1.6
+       ],
+       [
+        18.1,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 87
+     },
+     "facing": -90.0,
+     "at": [
+      12.9,
+      0.0,
+      1.6
+     ]
+    },
+    "dad": {
+     "at": [
+      10.3,
+      0.0,
+      1.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-11-carved-pumpkin",
+     "item": "carved_pumpkin",
+     "at": [
+      15.5,
+      1.0,
+      -0.5
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 90
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:dad@0-end"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       15.305,
+       1.827,
+       1.6
+      ],
+      "look": [
+       12.9,
+       0.756,
+       1.6
+      ],
+      "fov": 52.0,
+      "ease": "linear"
+     },
+     {
+      "f": 48,
+      "pos": [
+       17.309,
+       0.989,
+       1.221
+      ],
+      "look": [
+       15.527,
+       1.053,
+       1.6
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 95,
+      "pos": [
+       19.916,
+       1.148,
+       1.473
+      ],
+      "look": [
+       18.1,
+       1.053,
+       1.6
+      ],
+      "fov": 36.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "12": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "medium",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -10,
+      "azimuthTo": -2,
+      "elevation": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "wide",
+      "move": "pull_back",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": 20,
+      "elevation": 8,
+      "elevationTo": 16,
+      "fov": 48,
+      "fovTo": 56,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        18.1,
+        0.0,
+        1.6
+       ],
+       [
+        12.9,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 87
+     },
+     "look": "dad",
+     "at": [
+      18.1,
+      0.0,
+      1.6
+     ],
+     "facing": 90.0
+    },
+    "dad": {
+     "at": [
+      10.3,
+      0.0,
+      1.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "prop-12-carved-pumpkin",
+     "item": "carved_pumpkin",
+     "at": [
+      15.5,
+      1.0,
+      -0.5
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:dad@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       15.511,
+       0.894,
+       1.143
+      ],
+      "look": [
+       18.1,
+       0.756,
+       1.6
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 48,
+      "pos": [
+       11.655,
+       1.301,
+       2.273
+      ],
+      "look": [
+       15.473,
+       0.756,
+       1.6
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 95,
+      "pos": [
+       9.364,
+       1.835,
+       2.887
+      ],
+      "look": [
+       12.9,
+       0.756,
+       1.6
+      ],
+      "fov": 56.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "13": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": {
+     "targets": [
+      "hero"
+     ],
+     "pad": 1.8
+    },
+    "headroom": 0.19,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut",
+      "elevationTo": 5.0
+     },
+     {
+      "shot": "face_closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "dad": {
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "throw",
+      "f": "@pumpkin",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     },
+     {
+      "f": 0,
+      "kind": "talk",
+      "len": 9999
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "carved_pumpkin",
+      "from": [
+       2.5,
+       1.1,
+       5.1
+      ],
+      "land": [
+       2.7,
+       0.05,
+       5.5
+      ],
+      "f": "@pumpkin",
+      "toss": 1
+     }
+    ],
+    "tags": [
+     "_scene"
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "len": 7,
+      "dir": "h",
+      "amt": 0.9
+     },
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.295,
+       1.545,
+       9.416
+      ],
+      "look": [
+       2.5,
+       0.896,
+       4.8
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 42,
+      "pos": [
+       3.01,
+       1.365,
+       10.141
+      ],
+      "look": [
+       2.5,
+       0.896,
+       4.8
+      ],
+      "fov": 44.0,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 43,
+      "pos": [
+       5.147,
+       1.436,
+       9.487
+      ],
+      "look": [
+       2.5,
+       1.248,
+       4.8
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 52,
+      "pos": [
+       3.755,
+       1.469,
+       10.99
+      ],
+      "look": [
+       2.5,
+       1.248,
+       4.8
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 86,
+      "pos": [
+       3.755,
+       1.469,
+       10.99
+      ],
+      "look": [
+       2.5,
+       1.248,
+       4.8
+      ],
+      "fov": 35.0,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "14": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "fov": 46.0,
+    "fovTo": 41.0,
+    "azimuth": 0.0,
+    "azimuthTo": 2.0,
+    "ease": "cubicOut",
+    "elevation": 22.0,
+    "elevationTo": 5.0,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      14.4,
+      0.0,
+      1.6
+     ],
+     "facing": -152.4,
+     "look": [
+      15.5,
+      1.0,
+      -0.5
+     ]
+    },
+    "dad": {
+     "at": [
+      12.9,
+      0.0,
+      1.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "carved-pumpkin-hero",
+     "item": "carved_pumpkin",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     },
+     {
+      "f": "@pumpkin-4",
+      "kind": "reach",
+      "target": [
+       15.5,
+       1.0,
+       -0.5
+      ],
+      "len": 10
+     },
+     {
+      "f": 0,
+      "kind": "talk",
+      "len": 9999
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "_scene",
+     "exit:dad@0-end"
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "len": 7,
+      "dir": "h",
+      "amt": 0.9
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": "@pumpkin+4",
+       "item": "carved_pumpkin"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "carved_pumpkin",
+      "from": [
+       15.5,
+       1.0,
+       -0.5
+      ],
+      "land": [
+       15.5,
+       1.0,
+       -0.5
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": "@pumpkin",
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       15.125,
+       1.685,
+       0.213
+      ],
+      "look": [
+       14.4,
+       1.053,
+       1.6
+      ],
+      "fov": 46.0,
+      "ease": "linear"
+     },
+     {
+      "f": 95,
+      "pos": [
+       15.68,
+       1.2,
+       0.51
+      ],
+      "look": [
+       14.4,
+       1.053,
+       1.6
+      ],
+      "fov": 41.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "15": {
+   "set": "square-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "hero",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "orbit",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "fov": 50,
+      "fovTo": 46,
+      "ease": "inOut"
+     },
+     {
+      "shot": "reaction_closeup",
+      "move": "snap_zoom",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": 0,
+      "fov": 46,
+      "fovTo": 35,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -14.0,
+        0.0,
+        4.2
+       ],
+       [
+        1.5,
+        0.0,
+        2.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14,
+      "autoIdle": true,
+      "stopF": 112
+     },
+     "facing": -95.9,
+     "gait": "run",
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-15-carved-pumpkin",
+     "item": "carved_pumpkin",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false,
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -10.201,
+       1.233,
+       5.015
+      ],
+      "look": [
+       -14.0,
+       0.756,
+       4.2
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 52,
+      "pos": [
+       -2.681,
+       1.233,
+       1.695
+      ],
+      "look": [
+       -6.176,
+       0.756,
+       3.392
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 53,
+      "pos": [
+       -4.72,
+       1.114,
+       2.414
+      ],
+      "look": [
+       -6.176,
+       1.053,
+       3.392
+      ],
+      "fov": 46.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 62,
+      "pos": [
+       -3.327,
+       1.114,
+       2.381
+      ],
+      "look": [
+       -4.848,
+       1.053,
+       3.255
+      ],
+      "fov": 35.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 105,
+      "pos": [
+       -3.327,
+       1.114,
+       2.381
+      ],
+      "look": [
+       -4.848,
+       1.053,
+       3.255
+      ],
+      "fov": 31.5,
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  "16": {
+   "set": "square-day",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "two:hero,dog",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "reaction_closeup",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ],
+     "facing": 56.3,
+     "look": "dog"
+    },
+    "dog": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "doubleTake",
+      "f": 2,
+      "len": 81
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:dog@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -5.373,
+       3.155,
+       13.461
+      ],
+      "look": [
+       -0.81,
+       0.802,
+       4.14
+      ],
+      "fov": 52.0,
+      "ease": "linear"
+     },
+     {
+      "f": 38,
+      "pos": [
+       -4.147,
+       0.55,
+       17.504
+      ],
+      "look": [
+       -0.81,
+       0.802,
+       4.14
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 76,
+      "pos": [
+       -7.091,
+       1.691,
+       19.18
+      ],
+      "look": [
+       -0.81,
+       0.802,
+       4.14
+      ],
+      "fov": 36.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "dog",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "dog"
+   ],
+   "fit": false
+  },
+  "17": {
+   "set": "bakery-interior-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "hero",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "face_closeup",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -10,
+      "azimuthTo": -2,
+      "elevation": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "wide",
+      "move": "pull_back",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": 20,
+      "elevation": 8,
+      "elevationTo": 16,
+      "fov": 48,
+      "fovTo": 56,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      34.0,
+      0.0,
+      -0.5
+     ],
+     "facing": 0
+    },
+    "dad": {
+     "at": [
+      32.2,
+      0.0,
+      -0.5
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "crouch",
+      "f": 2,
+      "len": 71
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false,
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       33.707,
+       1.141,
+       1.16
+      ],
+      "look": [
+       34.0,
+       1.053,
+       -0.5
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 43,
+      "pos": [
+       34.673,
+       1.301,
+       3.318
+      ],
+      "look": [
+       34.0,
+       0.756,
+       -0.5
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 86,
+      "pos": [
+       35.287,
+       1.835,
+       3.036
+      ],
+      "look": [
+       34.0,
+       0.756,
+       -0.5
+      ],
+      "fov": 56.0,
+      "ease": "cubicOut"
+     }
+    ]
+   }
+  },
+  "18": {
+   "set": "bakery-interior-day",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "two:dad,hero",
+    "headroom": 0.19,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 8,
+      "azimuthTo": -2,
+      "elevation": -4,
+      "elevationTo": 8,
+      "fov": 50,
+      "fovTo": 45,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "face_closeup",
+      "move": "orbit",
+      "start": "mid",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "fov": 42,
+      "fovTo": 38,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "figs": {
+    "dad": {
+     "at": [
+      32.2,
+      0.0,
+      -0.5
+     ],
+     "facing": -45.0,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      34.0,
+      0.0,
+      -0.5
+     ],
+     "facing": 45.0,
+     "look": "dad"
+    },
+    "dog": {
+     "at": [
+      30.8,
+      0.0,
+      0.8
+     ],
+     "facing": -132.9,
+     "look": "dad"
+    }
+   },
+   "acts": {
+    "dad": [
+     {
+      "kind": "talk",
+      "f": 2,
+      "len": 71
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 2,
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:dad@0-18",
+     "exit:hero@0-18",
+     "exit:dog@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       33.964,
+       0.574,
+       5.646
+      ],
+      "look": [
+       33.1,
+       1.008,
+       -0.5
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 34,
+      "pos": [
+       31.532,
+       1.931,
+       6.875
+      ],
+      "look": [
+       33.1,
+       1.404,
+       -0.5
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 67,
+      "pos": [
+       33.686,
+       1.992,
+       7.885
+      ],
+      "look": [
+       33.1,
+       1.404,
+       -0.5
+      ],
+      "fov": 38.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "dad",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "dad",
+    "hero"
+   ],
+   "fit": false
+  },
+  "19": {
+   "set": "bakery-interior-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "two:hero,dog",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "face_closeup",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      34.0,
+      0.0,
+      -0.5
+     ],
+     "facing": 67.9,
+     "look": "dog"
+    },
+    "dog": {
+     "at": [
+      30.8,
+      0.0,
+      0.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "dad": {
+     "at": [
+      32.2,
+      0.0,
+      -0.5
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "doubleTake",
+      "f": 2,
+      "len": 90
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:dog@0-18",
+     "exit:dad@0-18"
+    ],
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       24.672,
+       2.265,
+       7.121
+      ],
+      "look": [
+       31.76,
+       0.802,
+       0.41
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 47,
+      "pos": [
+       24.687,
+       2.49,
+       9.358
+      ],
+      "look": [
+       31.76,
+       0.802,
+       0.41
+      ],
+      "fov": 44.0,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 48,
+      "pos": [
+       29.085,
+       2.07,
+       11.749
+      ],
+      "look": [
+       31.76,
+       0.802,
+       0.41
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 57,
+      "pos": [
+       24.495,
+       2.29,
+       11.892
+      ],
+      "look": [
+       31.76,
+       0.802,
+       0.41
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 95,
+      "pos": [
+       24.495,
+       2.29,
+       11.892
+      ],
+      "look": [
+       31.76,
+       0.802,
+       0.41
+      ],
+      "fov": 35.0,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "dog",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "dog"
+   ],
+   "fit": false
+  },
+  "20": {
+   "set": "porch-sunset",
+   "cam": {
+    "shot": "wide",
+    "subject": "hero",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "orbit",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "fov": 50,
+      "fovTo": 46,
+      "ease": "inOut"
+     },
+     {
+      "shot": "reaction_closeup",
+      "move": "snap_zoom",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": 0,
+      "fov": 46,
+      "fovTo": 35,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "crouch",
+      "f": 2,
+      "len": 109
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false,
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       1.299,
+       1.233,
+       8.496
+      ],
+      "look": [
+       2.5,
+       0.756,
+       4.8
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 56,
+      "pos": [
+       2.229,
+       1.233,
+       8.676
+      ],
+      "look": [
+       2.5,
+       0.756,
+       4.8
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 57,
+      "pos": [
+       2.622,
+       1.114,
+       6.55
+      ],
+      "look": [
+       2.5,
+       1.053,
+       4.8
+      ],
+      "fov": 46.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 66,
+      "pos": [
+       2.5,
+       1.114,
+       6.554
+      ],
+      "look": [
+       2.5,
+       1.053,
+       4.8
+      ],
+      "fov": 35.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 114,
+      "pos": [
+       2.5,
+       1.114,
+       6.554
+      ],
+      "look": [
+       2.5,
+       1.053,
+       4.8
+      ],
+      "fov": 31.5,
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  "21": {
+   "set": "porch-sunset",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "two:hero,dog",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "reaction_closeup",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.5,
+      0.0,
+      4.8
+     ],
+     "facing": 90.0,
+     "look": "dog"
+    },
+    "dog": {
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "panicJump",
+      "f": 2,
+      "len": 71
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:dog@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -4.755,
+       2.657,
+       11.362
+      ],
+      "look": [
+       0.4,
+       0.802,
+       4.8
+      ],
+      "fov": 52.0,
+      "ease": "linear"
+     },
+     {
+      "f": 38,
+      "pos": [
+       -4.537,
+       0.55,
+       14.685
+      ],
+      "look": [
+       0.4,
+       0.802,
+       4.8
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 76,
+      "pos": [
+       -7.097,
+       1.503,
+       15.447
+      ],
+      "look": [
+       0.4,
+       0.802,
+       4.8
+      ],
+      "fov": 36.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "dog",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "dog"
+   ],
+   "fit": false
+  },
+  "22": {
+   "set": "porch-sunset",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,dog",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -10,
+      "azimuthTo": -2,
+      "elevation": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "wide",
+      "move": "pull_back",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": 20,
+      "elevation": 8,
+      "elevationTo": 16,
+      "fov": 48,
+      "fovTo": 56,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.5,
+      0.0,
+      4.8
+     ],
+     "facing": 90.0,
+     "look": "dog"
+    },
+    "dog": {
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "lean",
+      "f": 2,
+      "len": 138
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:dog@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -7.83,
+       1.217,
+       11.886
+      ],
+      "look": [
+       0.4,
+       0.624,
+       4.8
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 72,
+      "pos": [
+       -4.022,
+       1.984,
+       13.075
+      ],
+      "look": [
+       0.4,
+       0.624,
+       4.8
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 143,
+      "pos": [
+       -1.852,
+       2.88,
+       12.133
+      ],
+      "look": [
+       0.4,
+       0.624,
+       4.8
+      ],
+      "fov": 56.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "dog",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "dog"
+   ],
+   "fit": false
+  },
+  "23": {
+   "set": "porch-sunset",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      14.4,
+      0.0,
+      1.6
+     ],
+     "facing": -152.4,
+     "look": [
+      15.5,
+      1.0,
+      -0.5
+     ]
+    },
+    "dad": {
+     "at": [
+      12.9,
+      0.0,
+      1.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "dog": {
+     "at": [
+      18.1,
+      0.0,
+      1.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "carved-pumpkin-hero",
+     "item": "carved_pumpkin",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     },
+     {
+      "f": "@pumpkin-4",
+      "kind": "reach",
+      "target": [
+       15.5,
+       1.0,
+       -0.5
+      ],
+      "len": 10
+     },
+     {
+      "f": 0,
+      "kind": "talk",
+      "len": 9999
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "_scene"
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "len": 7,
+      "dir": "h",
+      "amt": 0.9
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": "@pumpkin+4",
+       "item": "carved_pumpkin"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "carved_pumpkin",
+      "from": [
+       15.5,
+       1.0,
+       -0.5
+      ],
+      "land": [
+       15.5,
+       1.0,
+       -0.5
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": "@pumpkin",
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       13.516,
+       1.057,
+       -0.348
+      ],
+      "look": [
+       14.4,
+       0.756,
+       1.6
+      ],
+      "fov": 45.0,
+      "ease": "linear"
+     },
+     {
+      "f": 114,
+      "pos": [
+       13.443,
+       0.944,
+       -0.327
+      ],
+      "look": [
+       14.4,
+       0.756,
+       1.6
+      ],
+      "fov": 37.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "24": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 47
+     },
+     "facing": -90.0,
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "dog": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "farmer": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "sister": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-24-carved-pumpkin",
+     "item": "carved_pumpkin",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     },
+     {
+      "kind": "lift",
+      "f": 4,
+      "len": 107
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "farmer": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ],
+    "sister": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "carved_pumpkin"
+      }
+     ]
+    },
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.729,
+       1.122,
+       5.431
+      ],
+      "look": [
+       -1.8,
+       0.756,
+       4.8
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 56,
+      "pos": [
+       2.193,
+       1.122,
+       5.072
+      ],
+      "look": [
+       -0.4,
+       0.756,
+       4.8
+      ],
+      "fov": 44.0,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 57,
+      "pos": [
+       1.324,
+       1.244,
+       4.24
+      ],
+      "look": [
+       -0.4,
+       1.053,
+       4.8
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 66,
+      "pos": [
+       1.477,
+       1.244,
+       4.063
+      ],
+      "look": [
+       -0.179,
+       1.053,
+       4.8
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 114,
+      "pos": [
+       1.477,
+       1.244,
+       4.063
+      ],
+      "look": [
+       -0.179,
+       1.053,
+       4.8
+      ],
+      "fov": 35.0,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "25": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "wide",
+    "subject": "farmer",
+    "headroom": 0.28,
+    "fov": 52.0,
+    "fovTo": 44.0,
+    "azimuth": 0.0,
+    "azimuthTo": 14.0,
+    "ease": "cubicOut",
+    "elevation": 7.0,
+    "elevationTo": 3.0,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "farmer": {
+     "walk": {
+      "via": [
+       [
+        -14.0,
+        0.0,
+        4.2
+       ],
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        -0.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 47
+     },
+     "facing": -90.0,
+     "look": "hero",
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ]
+    },
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "farmer"
+    },
+    "dog": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "farmer"
+    },
+    "sister": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "prop-25-carved-pumpkin",
+     "item": "carved_pumpkin",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "farmer": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     },
+     {
+      "f": 0,
+      "kind": "talk",
+      "len": 9999
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ],
+    "sister": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:farmer@0-18",
+     "exit:hero@0-18",
+     "exit:dog@0-18",
+     "exit:sister@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -8.387,
+       1.781,
+       4.2
+      ],
+      "look": [
+       -14.0,
+       1.092,
+       4.2
+      ],
+      "fov": 52.0,
+      "ease": "linear"
+     },
+     {
+      "f": 86,
+      "pos": [
+       3.95,
+       1.388,
+       1.323
+      ],
+      "look": [
+       -0.5,
+       1.092,
+       4.8
+      ],
+      "fov": 44.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "farmer",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "farmer"
+   ]
+  },
+  "26": {
+   "set": "porch-sunset",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,dad",
+    "headroom": 0.28,
+    "fov": 46.0,
+    "fovTo": 41.0,
+    "azimuth": 0.0,
+    "azimuthTo": 2.0,
+    "ease": "cubicOut",
+    "elevation": 22.0,
+    "elevationTo": 5.0,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      0.0,
+      4.8
+     ],
+     "facing": -75,
+     "look": "dad"
+    },
+    "dad": {
+     "at": [
+      3.4,
+      0.0,
+      4.8
+     ],
+     "facing": 75,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "carved-pumpkin-hero",
+     "item": "carved_pumpkin",
+     "heldBy": "hero"
+    },
+    {
+     "id": "carved-pumpkin-dad",
+     "item": "carved_pumpkin",
+     "heldBy": "dad"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     },
+     {
+      "f": "@pumpkin-5",
+      "kind": "reach",
+      "target": [
+       3.4,
+       1.05,
+       4.8
+      ],
+      "len": 12
+     },
+     {
+      "f": 0,
+      "kind": "talk",
+      "len": 9999
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     },
+     {
+      "f": "@pumpkin-1",
+      "kind": "reach",
+      "target": [
+       1.6,
+       1.05,
+       4.8
+      ],
+      "len": 10
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "carved_pumpkin"
+      },
+      {
+       "f": "@pumpkin",
+       "item": null
+      }
+     ],
+     "dad": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": "@pumpkin+5",
+       "item": "carved_pumpkin"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "carved_pumpkin",
+      "from": [
+       1.6,
+       1.05,
+       4.8
+      ],
+      "land": [
+       1.6,
+       1.05,
+       4.8
+      ],
+      "f": "@pumpkin",
+      "toss": 1,
+      "pickup": {
+       "f": "@pumpkin+1",
+       "by": "dad",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.5,
+       3.568,
+       11.137
+      ],
+      "look": [
+       2.5,
+       1.008,
+       4.8
+      ],
+      "fov": 46.0,
+      "ease": "linear"
+     },
+     {
+      "f": 114,
+      "pos": [
+       2.77,
+       1.684,
+       12.526
+      ],
+      "look": [
+       2.5,
+       1.008,
+       4.8
+      ],
+      "fov": 41.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "dad"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "dad"
+   ]
+  },
+  "27": {
+   "set": "porch-sunset",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "two:hero,dad",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "reaction_closeup",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -10,
+      "azimuthTo": -2,
+      "elevation": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "wide",
+      "move": "pull_back",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": 20,
+      "elevation": 8,
+      "elevationTo": 16,
+      "fov": 48,
+      "fovTo": 56,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      0.0,
+      4.8
+     ],
+     "facing": -90.0,
+     "look": "dad"
+    },
+    "dad": {
+     "at": [
+      3.4,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "dog": {
+     "at": [
+      5.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 2,
+      "len": 62
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:dad@0-18",
+     "exit:dog@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       6.416,
+       1.8,
+       11.253
+      ],
+      "look": [
+       2.5,
+       1.404,
+       4.8
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 34,
+      "pos": [
+       8.66,
+       2.118,
+       9.744
+      ],
+      "look": [
+       2.5,
+       1.008,
+       4.8
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 67,
+      "pos": [
+       9.222,
+       3.207,
+       8.487
+      ],
+      "look": [
+       2.5,
+       1.008,
+       4.8
+      ],
+      "fov": 56.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "dad",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "dad"
+   ],
+   "fit": false
+  },
+  "28": {
+   "set": "porch-sunset",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "dad",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 8,
+      "azimuthTo": -2,
+      "elevation": -4,
+      "elevationTo": 8,
+      "fov": 50,
+      "fovTo": 45,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "orbit",
+      "start": "mid",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "fov": 42,
+      "fovTo": 38,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "figs": {
+    "dad": {
+     "at": [
+      3.4,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "hero": {
+     "at": [
+      1.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "dad"
+    },
+    "dog": {
+     "at": [
+      5.5,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "prop-28-carved-pumpkin",
+     "item": "carved_pumpkin",
+     "heldBy": "dad"
+    }
+   ],
+   "acts": {
+    "dad": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     },
+     {
+      "kind": "lift",
+      "f": 4,
+      "len": 79
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "dad": [
+      {
+       "f": 0,
+       "item": "carved_pumpkin"
+      }
+     ]
+    },
+    "tags": [
+     "exit:dad@0-18",
+     "exit:hero@0-18",
+     "exit:dog@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       3.962,
+       0.725,
+       8.801
+      ],
+      "look": [
+       3.4,
+       1.008,
+       4.8
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 38,
+      "pos": [
+       2.896,
+       1.574,
+       7.171
+      ],
+      "look": [
+       3.4,
+       1.404,
+       4.8
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 76,
+      "pos": [
+       3.569,
+       1.574,
+       7.218
+      ],
+      "look": [
+       3.4,
+       1.404,
+       4.8
+      ],
+      "fov": 38.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "dad",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "dad"
+   ],
+   "fit": false
+  },
+  "29": {
+   "set": "porch-sunset",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "two:dad,hero",
+    "headroom": 0.19,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut",
+      "elevationTo": 5.0
+     },
+     {
+      "shot": "face_closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "dad": {
+     "at": [
+      3.4,
+      0.0,
+      4.8
+     ],
+     "facing": 45.0,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      1.6,
+      0.0,
+      4.8
+     ],
+     "facing": -45.0,
+     "look": "dad"
+    },
+    "sister": {
+     "at": [
+      -11.5,
+      0.0,
+      4.8
+     ],
+     "facing": -90.0,
+     "look": "dad"
+    },
+    "dog": {
+     "at": [
+      5.5,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "prop-29-carved-pumpkin",
+     "item": "carved_pumpkin",
+     "heldBy": "dad"
+    }
+   ],
+   "acts": {
+    "dad": [
+     {
+      "kind": "talk",
+      "f": 2,
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     },
+     {
+      "kind": "lift",
+      "f": 4,
+      "len": 79
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 2,
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "sister": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "dad": [
+      {
+       "f": 0,
+       "item": "carved_pumpkin"
+      }
+     ]
+    },
+    "tags": [
+     "exit:dad@0-18",
+     "exit:hero@0-18",
+     "exit:sister@0-18",
+     "exit:dog@0-18"
+    ],
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       1.009,
+       1.874,
+       10.778
+      ],
+      "look": [
+       2.5,
+       1.008,
+       4.8
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 42,
+      "pos": [
+       1.752,
+       1.634,
+       11.915
+      ],
+      "look": [
+       2.5,
+       1.008,
+       4.8
+      ],
+      "fov": 44.0,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 43,
+      "pos": [
+       4.718,
+       1.655,
+       11.625
+      ],
+      "look": [
+       2.5,
+       1.404,
+       4.8
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 52,
+      "pos": [
+       2.5,
+       1.698,
+       13.221
+      ],
+      "look": [
+       2.5,
+       1.404,
+       4.8
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 86,
+      "pos": [
+       2.5,
+       1.698,
+       13.221
+      ],
+      "look": [
+       2.5,
+       1.404,
+       4.8
+      ],
+      "fov": 35.0,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "dad",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "dad",
+    "hero"
+   ],
+   "fit": false
+  },
+  "30": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "wide",
+    "subject": "sister",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "orbit",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "fov": 50,
+      "fovTo": 46,
+      "ease": "inOut"
+     },
+     {
+      "shot": "reaction_closeup",
+      "move": "snap_zoom",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": 0,
+      "fov": 46,
+      "fovTo": 35,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "figs": {
+    "sister": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 47
+     },
+     "facing": -90.0,
+     "look": "hero",
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "hero": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "sister"
+    },
+    "dog": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0,
+     "look": "sister"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "sister": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 62
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     },
+     {
+      "f": 0,
+      "kind": "talk",
+      "len": 9999
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sister",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sister"
+   ],
+   "fit": false,
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       3.128,
+       1.644,
+       6.401
+      ],
+      "look": [
+       -1.8,
+       1.008,
+       4.8
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 33,
+      "pos": [
+       4.49,
+       1.644,
+       3.028
+      ],
+      "look": [
+       -0.379,
+       1.008,
+       4.8
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 34,
+      "pos": [
+       1.954,
+       1.486,
+       4.637
+      ],
+      "look": [
+       -0.379,
+       1.404,
+       4.8
+      ],
+      "fov": 46.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 43,
+      "pos": [
+       2.336,
+       1.486,
+       4.8
+      ],
+      "look": [
+       -0.003,
+       1.404,
+       4.8
+      ],
+      "fov": 35.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 67,
+      "pos": [
+       2.336,
+       1.486,
+       4.8
+      ],
+      "look": [
+       -0.003,
+       1.404,
+       4.8
+      ],
+      "fov": 31.5,
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  "31": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "dog",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "dog": {
+     "walk": {
+      "via": [
+       [
+        -14.0,
+        0.0,
+        4.2
+       ],
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        6.55
+       ],
+       [
+        4.287,
+        0.0,
+        6.41
+       ],
+       [
+        5.1,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 91
+     },
+     "facing": -90.0,
+     "look": "hero",
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ]
+    },
+    "hero": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "dad": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "sister": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "acts": {
+    "dog": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 81
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ],
+    "sister": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:dad@0-end",
+     "exit:sister@0-end",
+     "exit:dog@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -12.397,
+       1.19,
+       4.2
+      ],
+      "look": [
+       -14.0,
+       0.476,
+       4.2
+      ],
+      "fov": 52.0,
+      "ease": "linear"
+     },
+     {
+      "f": 43,
+      "pos": [
+       2.188,
+       0.621,
+       6.298
+      ],
+      "look": [
+       1.0,
+       0.663,
+       6.55
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 86,
+      "pos": [
+       6.31,
+       0.727,
+       4.715
+      ],
+      "look": [
+       5.1,
+       0.663,
+       4.8
+      ],
+      "fov": 36.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "dog",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "dog"
+   ],
+   "fit": false
+  },
+  "32": {
+   "set": "square-sunset",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:dad,hero",
+    "headroom": 0.28,
+    "fov": 46.0,
+    "fovTo": 37.0,
+    "azimuth": 0.0,
+    "azimuthTo": -2.0,
+    "ease": "expoOut",
+    "elevation": 2.5,
+    "elevationTo": -1.5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "dad": {
+     "walk": {
+      "via": [
+       [
+        12.5,
+        0.0,
+        4.6
+       ],
+       [
+        4.217,
+        0.0,
+        6.384
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14,
+      "autoIdle": true,
+      "stopF": 61
+     },
+     "facing": 77.8,
+     "look": "hero",
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ]
+    },
+    "hero": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": -91.3,
+     "look": "dad"
+    },
+    "dog": {
+     "at": [
+      5.1,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "dad"
+    },
+    "sister": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "bread-dad",
+     "item": "bread",
+     "heldBy": "dad"
+    },
+    {
+     "id": "bread-hero",
+     "item": "bread",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     },
+     {
+      "f": 35,
+      "kind": "reach",
+      "target": [
+       3.6,
+       1.05,
+       4.8
+      ],
+      "len": 12
+     },
+     {
+      "f": 0,
+      "kind": "talk",
+      "len": 9999
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     },
+     {
+      "f": 39,
+      "kind": "reach",
+      "target": [
+       4.217,
+       1.05,
+       6.384
+      ],
+      "len": 10
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ],
+    "sister": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "dad": [
+      {
+       "f": 0,
+       "item": "bread"
+      },
+      {
+       "f": 40,
+       "item": null
+      }
+     ],
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 45,
+       "item": "bread"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "bread",
+      "from": [
+       4.217,
+       1.05,
+       6.384
+      ],
+      "land": [
+       4.217,
+       1.05,
+       6.384
+      ],
+      "f": 40,
+      "toss": 1,
+      "pickup": {
+       "f": 41,
+       "by": "hero",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
+    "tags": [
+     "exit:dad@0-18",
+     "exit:hero@0-18",
+     "exit:dog@0-18",
+     "exit:sister@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       12.733,
+       1.604,
+       17.529
+      ],
+      "look": [
+       8.05,
+       1.008,
+       4.7
+      ],
+      "fov": 46.0,
+      "ease": "linear"
+     },
+     {
+      "f": 95,
+      "pos": [
+       6.483,
+       0.79,
+       13.49
+      ],
+      "look": [
+       3.908,
+       1.008,
+       5.592
+      ],
+      "fov": 37.0,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "dad",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "dad",
+    "hero"
+   ]
+  },
+  "33": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 8,
+      "azimuthTo": -2,
+      "elevation": -4,
+      "elevationTo": 8,
+      "fov": 50,
+      "fovTo": 45,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "face_closeup",
+      "move": "orbit",
+      "start": "mid",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "fov": 42,
+      "fovTo": 38,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -11.5,
+        0.0,
+        4.8
+       ],
+       [
+        2.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 234
+     },
+     "facing": -90.0,
+     "look": "dog",
+     "at": [
+      -11.5,
+      0.0,
+      4.8
+     ]
+    },
+    "dog": {
+     "at": [
+      5.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-33-bread",
+     "item": "bread",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     },
+     {
+      "kind": "lift",
+      "f": 4,
+      "len": 24
+     },
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 2,
+      "len": 10
+     },
+     {
+      "f": 0,
+      "kind": "talk",
+      "len": 9999
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "bread"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -9.366,
+       0.55,
+       4.5
+      ],
+      "look": [
+       -4.7,
+       0.624,
+       4.8
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 48,
+      "pos": [
+       -2.78,
+       0.92,
+       5.15
+      ],
+      "look": [
+       -0.456,
+       0.802,
+       4.8
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 95,
+      "pos": [
+       4.179,
+       0.92,
+       4.683
+      ],
+      "look": [
+       3.7,
+       0.802,
+       4.8
+      ],
+      "fov": 38.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "34": {
+   "set": "square-dawn",
+   "cam": {
+    "shot": "medium",
+    "subject": "dad",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "dad": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 47
+     },
+     "facing": -90.0,
+     "look": "hero",
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "hero": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "dad"
+    },
+    "dog": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0,
+     "look": "dad"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "dad": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 90
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       1.573,
+       1.496,
+       5.641
+      ],
+      "look": [
+       -1.8,
+       1.008,
+       4.8
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 47,
+      "pos": [
+       2.92,
+       1.496,
+       3.726
+      ],
+      "look": [
+       -0.385,
+       1.008,
+       4.8
+      ],
+      "fov": 44.0,
+      "ease": "cubicOut"
+     },
+     {
+      "f": 48,
+      "pos": [
+       1.913,
+       1.658,
+       4.053
+      ],
+      "look": [
+       -0.385,
+       1.404,
+       4.8
+      ],
+      "fov": 44.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 57,
+      "pos": [
+       2.297,
+       1.658,
+       4.8
+      ],
+      "look": [
+       -0.12,
+       1.404,
+       4.8
+      ],
+      "fov": 38.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 95,
+      "pos": [
+       2.297,
+       1.658,
+       4.8
+      ],
+      "look": [
+       -0.12,
+       1.404,
+       4.8
+      ],
+      "fov": 35.0,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "dad",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "dad"
+   ],
+   "fit": false
+  },
+  "35": {
+   "set": "square-dawn",
+   "cam": {
+    "shot": "wide",
+    "subject": "dog",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "orbit",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "fov": 50,
+      "fovTo": 46,
+      "ease": "inOut"
+     },
+     {
+      "shot": "reaction_closeup",
+      "move": "snap_zoom",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": 0,
+      "fov": 46,
+      "fovTo": 35,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "figs": {
+    "dog": {
+     "walk": {
+      "via": [
+       [
+        -14.0,
+        0.0,
+        4.2
+       ],
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        6.55
+       ],
+       [
+        4.287,
+        0.0,
+        6.41
+       ],
+       [
+        5.1,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 91
+     },
+     "facing": -90.0,
+     "look": "hero",
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ]
+    },
+    "hero": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "dad": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "acts": {
+    "dog": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 90
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:dog@0-18",
+     "exit:hero@0-18",
+     "exit:dad@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -11.536,
+       0.794,
+       5.001
+      ],
+      "look": [
+       -14.0,
+       0.476,
+       4.2
+      ],
+      "fov": 50.0,
+      "ease": "linear"
+     },
+     {
+      "f": 47,
+      "pos": [
+       3.653,
+       0.794,
+       6.728
+      ],
+      "look": [
+       1.069,
+       0.476,
+       6.547
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     },
+     {
+      "f": 48,
+      "pos": [
+       1.852,
+       0.704,
+       5.678
+      ],
+      "look": [
+       1.069,
+       0.663,
+       6.547
+      ],
+      "fov": 46.0,
+      "ease": "linear",
+      "cut": true
+     },
+     {
+      "f": 57,
+      "pos": [
+       3.484,
+       0.704,
+       6.494
+      ],
+      "look": [
+       2.315,
+       0.663,
+       6.494
+      ],
+      "fov": 35.0,
+      "ease": "expoOut"
+     },
+     {
+      "f": 95,
+      "pos": [
+       3.484,
+       0.704,
+       6.494
+      ],
+      "look": [
+       2.315,
+       0.663,
+       6.494
+      ],
+      "fov": 31.5,
+      "ease": "linear"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "dog",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "dog"
+   ],
+   "fit": false
+  },
+  "36": {
+   "set": "square-dawn",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "medium",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        3.6,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        3.05
+       ],
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        -0.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 47
+     },
+     "facing": 90.0,
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ]
+    },
+    "dog": {
+     "at": [
+      5.1,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "dad": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 71
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:dog@0-18",
+     "exit:dad@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       1.403,
+       1.827,
+       5.778
+      ],
+      "look": [
+       3.6,
+       0.756,
+       4.8
+      ],
+      "fov": 52.0,
+      "ease": "linear"
+     },
+     {
+      "f": 38,
+      "pos": [
+       -2.182,
+       0.989,
+       4.304
+      ],
+      "look": [
+       -0.4,
+       1.053,
+       3.925
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 76,
+      "pos": [
+       -2.316,
+       1.148,
+       4.927
+      ],
+      "look": [
+       -0.5,
+       1.053,
+       4.8
+      ],
+      "fov": 36.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "37": {
+   "set": "square-dawn",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -10,
+      "azimuthTo": -2,
+      "elevation": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "wide",
+      "move": "pull_back",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": 20,
+      "elevation": 8,
+      "elevationTo": 16,
+      "fov": 48,
+      "fovTo": 56,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -0.5,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        6.55
+       ],
+       [
+        3.6,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 91
+     },
+     "look": "dog",
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": -90.0
+    },
+    "dog": {
+     "at": [
+      5.1,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "dad": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "sister": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 71
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "dog": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ],
+    "sister": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "fadeBlack": [
+     [
+      0,
+      0.0
+     ],
+     [
+      "end-14",
+      0.0
+     ],
+     [
+      "end",
+      1.0
+     ]
+    ],
+    "tags": [
+     "exit:dog@0-end",
+     "exit:dad@0-end",
+     "exit:sister@0-end",
+     "exit:hero@0-18"
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.089,
+       0.762,
+       5.257
+      ],
+      "look": [
+       1.74,
+       0.624,
+       4.8
+      ],
+      "fov": 42.0,
+      "ease": "linear"
+     },
+     {
+      "f": 38,
+      "pos": [
+       4.818,
+       1.169,
+       5.877
+      ],
+      "look": [
+       2.64,
+       0.624,
+       5.85
+      ],
+      "fov": 48.0,
+      "ease": "linear"
+     },
+     {
+      "f": 76,
+      "pos": [
+       6.307,
+       1.703,
+       2.186
+      ],
+      "look": [
+       4.2,
+       0.624,
+       4.8
+      ],
+      "fov": 56.0,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  }
+ }
+}

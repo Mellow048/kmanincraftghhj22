@@ -1,0 +1,65 @@
+{
+  "defaultSet": "square-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "square-day",
+    "02": "square-day",
+    "03": "bakery-interior-day",
+    "04": "square-day",
+    "05": "square-day",
+    "06": "porch-day",
+    "07": "porch-day",
+    "08": "square-day",
+    "09": "square-day",
+    "10": "bakery-interior-day",
+    "11": "porch-day",
+    "12": "porch-day",
+    "13": "porch-day",
+    "14": "porch-day",
+    "15": "square-day",
+    "16": "square-day",
+    "17": "bakery-interior-day",
+    "18": "bakery-interior-day",
+    "19": "bakery-interior-day",
+    "20": "porch-sunset",
+    "21": "porch-sunset",
+    "22": "porch-sunset",
+    "23": "porch-sunset",
+    "24": "square-sunset",
+    "25": "square-sunset",
+    "26": "porch-sunset",
+    "27": "porch-sunset",
+    "28": "porch-sunset",
+    "29": "porch-sunset",
+    "30": "square-sunset",
+    "31": "square-sunset",
+    "32": "square-sunset",
+    "33": "porch-night",
+    "34": "square-dawn",
+    "35": "square-dawn",
+    "36": "square-dawn",
+    "37": "square-dawn"
+  },
+  "spots": {
+    "hero": [
+      1.0,
+      0.0,
+      4.8
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
