@@ -1,0 +1,4902 @@
+{
+ "topic": "in-this-town",
+ "frameworkVersion": 4,
+ "continuous": true,
+ "maxCuts": 3,
+ "shader": "server-shaders",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.6,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat",
+  "autoColor": true
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/itt_red",
+   "h": 1.8
+  },
+  "mom": {
+   "mob": "player",
+   "skin": "wide/server_mom",
+   "h": 1.8
+  },
+  "girl": {
+   "mob": "player",
+   "skin": "wide/itt_girl",
+   "h": 1.8
+  },
+  "seller": {
+   "mob": "villager",
+   "overlays": [
+    "type/swamp",
+    "profession/fisherman"
+   ],
+   "h": 1.95
+  },
+  "cat": {
+   "mob": "cat",
+   "variant": "entity/cat/tabby",
+   "h": 0.62
+  },
+  "mina-cat": {
+   "mob": "cat",
+   "variant": "entity/cat/white",
+   "h": 0.62
+  },
+  "zombie": {
+   "mob": "zombie",
+   "h": 1.85
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "lane-day",
+   "cam": {
+    "shot": "crane_dive",
+    "subject": "mina-cat",
+    "headroom": 0.28,
+    "azimuth": -22.0,
+    "azimuthTo": 18.0,
+    "elevation": 64.0,
+    "elevationTo": 12.0,
+    "fov": 54.0,
+    "fovTo": 44.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "crane_dive",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "low_angle",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 46,
+      "fovTo": 40,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "mina-cat": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        3.6,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.059327620303230064,
+      "autoIdle": true,
+      "stopF": 91
+     },
+     "facing": -90.0,
+     "look": "girl",
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "hero": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0
+    },
+    "girl": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "prop-01-cod",
+     "item": "cod",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "mina-cat": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 105
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "girl": [
+      {
+       "f": 0,
+       "item": "cod"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mina-cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "mina-cat"
+   ],
+   "fit": false
+  },
+  "02": {
+   "set": "lane-day",
+   "cam": {
+    "shot": "pull_back",
+    "subject": "seller",
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": -18.0,
+    "elevation": 4.0,
+    "elevationTo": 14.0,
+    "fov": 40.0,
+    "fovTo": 52.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "pull_back",
+      "move": "pull_back",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -10,
+      "azimuthTo": -2,
+      "elevation": 3,
+      "fov": 42,
+      "fovTo": 45,
+      "ease": "cubicOut",
+      "elevationTo": 14.0
+     },
+     {
+      "shot": "wide",
+      "move": "pull_back",
+      "start": "mid",
+      "end": "end",
+      "size": "wide",
+      "sizeTo": "wide",
+      "azimuth": 10,
+      "azimuthTo": 20,
+      "elevation": 8,
+      "elevationTo": 16,
+      "fov": 48,
+      "fovTo": 56,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "cat": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        2.1,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.03963414634146342,
+      "autoIdle": true,
+      "stopF": 98
+     },
+     "facing": -90.0,
+     "look": "seller",
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "seller": {
+     "at": [
+      5.2,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "mina-cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "seller"
+    },
+    "hero": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0,
+     "look": "seller"
+    },
+    "girl": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "prop-02-cod",
+     "item": "cod",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "cat": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 114
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "seller": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "mina-cat": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "seller": [
+      {
+       "f": 0,
+       "item": "cod"
+      }
+     ]
+    },
+    "tags": [
+     "exit:cat@0-18",
+     "exit:seller@0-18",
+     "exit:mina-cat@0-18",
+     "exit:hero@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "seller",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "seller"
+   ],
+   "fit": false
+  },
+  "03": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 8,
+      "azimuthTo": -2,
+      "elevation": -4,
+      "elevationTo": 8,
+      "fov": 50,
+      "fovTo": 45,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "orbit",
+      "start": "mid",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "fov": 42,
+      "fovTo": 38,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -0.5,
+        0.0,
+        4.8
+       ],
+       [
+        5.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 100
+     },
+     "facing": -90.0,
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ]
+    },
+    "cat": {
+     "at": [
+      -11.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 105
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:cat@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "04": {
+   "set": "lane-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "two:hero,cat",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "face_closeup",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 36,
+      "azimuthTo": 48,
+      "elevation": 28,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 48,
+      "azimuthTo": 36,
+      "elevation": 28,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": -40,
+     "look": "cat"
+    },
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 45,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 2,
+      "len": 124
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "worried"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 118
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "cat"
+   ],
+   "fit": false
+  },
+  "05": {
+   "set": "lane-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "hero",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "orbit",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "fov": 50,
+      "fovTo": 46,
+      "ease": "inOut"
+     },
+     {
+      "shot": "reaction_closeup",
+      "move": "snap_zoom",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": 0,
+      "fov": 46,
+      "fovTo": 35,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 105
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:cat@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "06": {
+   "set": "home-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:mom,hero",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      35.8,
+      0.0,
+      -0.5
+     ],
+     "facing": 90.0,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      32.2,
+      0.0,
+      -0.5
+     ],
+     "facing": -90.0,
+     "look": "mom"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-06-cod",
+     "item": "cod",
+     "at": [
+      35.47,
+      1.0,
+      -1.5
+     ]
+    }
+   ],
+   "acts": {
+    "mom": [
+     {
+      "kind": "talk",
+      "f": 2,
+      "len": 124
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 2,
+      "n": 2,
+      "len": 124
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         36.28,
+         1.0,
+         -1.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.88,
+         0.62,
+         0.88
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "entity/chest/normal"
+       },
+       {
+        "size": [
+         0.92,
+         0.2,
+         0.92
+        ],
+        "off": [
+         0.0,
+         0.62,
+         0.0
+        ],
+        "tex": "entity/chest/normal"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "chest"
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "hero"
+   ],
+   "fit": false
+  },
+  "07": {
+   "set": "home-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "mom",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "face_closeup",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -10,
+      "azimuthTo": -2,
+      "elevation": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "wide",
+      "move": "pull_back",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": 20,
+      "elevation": 8,
+      "elevationTo": 16,
+      "fov": 48,
+      "fovTo": 56,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      35.8,
+      0.0,
+      -0.5
+     ],
+     "facing": 0
+    },
+    "hero": {
+     "at": [
+      32.2,
+      0.0,
+      -0.5
+     ],
+     "facing": 0
+    }
+   },
+   "props": [
+    {
+     "id": "prop-07-cod",
+     "item": "cod",
+     "at": [
+      36.0,
+      1.0,
+      -1.5
+     ]
+    }
+   ],
+   "acts": {
+    "mom": [
+     {
+      "kind": "headShake",
+      "f": 2,
+      "len": 95
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     },
+     {
+      "f": 0,
+      "kind": "talk",
+      "len": 9999
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:mom@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "mom"
+   ],
+   "fit": false
+  },
+  "08": {
+   "set": "lane-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "mina-cat",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 8,
+      "azimuthTo": -2,
+      "elevation": -4,
+      "elevationTo": 8,
+      "fov": 50,
+      "fovTo": 45,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "orbit",
+      "start": "mid",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "fov": 42,
+      "fovTo": 38,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "figs": {
+    "mina-cat": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.032,
+      "autoIdle": true,
+      "stopF": 87
+     },
+     "facing": -90.0,
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "girl": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0
+    },
+    "hero": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "girl"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-08-cod",
+     "item": "cod",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "mina-cat": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 114
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "girl": [
+      {
+       "f": 0,
+       "item": "cod"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mina-cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "mina-cat"
+   ],
+   "fit": false
+  },
+  "09": {
+   "set": "lane-day",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "girl",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "reaction_closeup",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "girl": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0
+    },
+    "mina-cat": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "hero": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "girl"
+    }
+   },
+   "props": [
+    {
+     "id": "prop-09-cod",
+     "item": "cod",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "girl": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 114
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "mina-cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "girl": [
+      {
+       "f": 0,
+       "item": "cod"
+      }
+     ]
+    },
+    "tags": [
+     "exit:mina-cat@0-end",
+     "exit:hero@0-end",
+     "exit:girl@0-18"
+    ],
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "girl"
+   ],
+   "fit": false
+  },
+  "10": {
+   "set": "lane-dusk",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:hero,cat",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "orbit",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "fov": 50,
+      "fovTo": 46,
+      "ease": "inOut"
+     },
+     {
+      "shot": "reaction_closeup",
+      "move": "snap_zoom",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": 0,
+      "fov": 46,
+      "fovTo": 35,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": -40,
+     "look": "cat"
+    },
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 45,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 2,
+      "len": 105
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "worried"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 99
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "cat"
+   ],
+   "fit": false
+  },
+  "11": {
+   "set": "lane-dusk",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.032,
+      "autoIdle": true,
+      "stopF": 87
+     },
+     "facing": -90.0,
+     "look": "cat",
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:cat@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "12": {
+   "set": "lane-dusk",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "fov": 46.0,
+    "fovTo": 37.0,
+    "azimuth": 0.0,
+    "azimuthTo": -2.0,
+    "ease": "expoOut",
+    "elevation": 2.5,
+    "elevationTo": -1.5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": -167.2,
+     "look": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    },
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "bread-hero",
+     "item": "bread",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     },
+     {
+      "f": 35,
+      "kind": "reach",
+      "target": [
+       1.5,
+       0.0,
+       2.6
+      ],
+      "len": 89
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": "@bread+4",
+       "item": "bread"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "bread",
+      "from": [
+       1.5,
+       0.0,
+       2.6
+      ],
+      "land": [
+       1.5,
+       0.0,
+       2.6
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": "@bread",
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:cat@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "13": {
+   "set": "porch-dusk",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "cat",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "face_closeup",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 8,
+      "azimuthTo": -2,
+      "elevation": -4,
+      "elevationTo": 8,
+      "fov": 50,
+      "fovTo": 45,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "orbit",
+      "start": "mid",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "fov": 42,
+      "fovTo": 38,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "figs": {
+    "cat": {
+     "at": [
+      14.4,
+      0.0,
+      1.6
+     ],
+     "facing": 0
+    },
+    "hero": {
+     "at": [
+      12.9,
+      0.0,
+      1.6
+     ],
+     "facing": 0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-13-bread",
+     "item": "bread",
+     "at": [
+      15.5,
+      1.0,
+      -0.5
+     ]
+    }
+   ],
+   "acts": {
+    "cat": [
+     {
+      "kind": "headShake",
+      "f": 2,
+      "len": 114
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "cat"
+   ],
+   "fit": false
+  },
+  "14": {
+   "set": "lane-dusk",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": -167.2,
+     "look": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    },
+    "cat": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "poppy-hero",
+     "item": "poppy",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     },
+     {
+      "f": 41,
+      "kind": "reach",
+      "target": [
+       1.5,
+       0.0,
+       2.6
+      ],
+      "len": 102
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": "@poppy+4",
+       "item": "poppy"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "poppy",
+      "from": [
+       1.5,
+       0.0,
+       2.6
+      ],
+      "land": [
+       1.5,
+       0.0,
+       2.6
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": "@poppy",
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "15": {
+   "set": "lane-dusk",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:hero,cat",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "orbit",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "fov": 50,
+      "fovTo": 46,
+      "ease": "inOut"
+     },
+     {
+      "shot": "reaction_closeup",
+      "move": "snap_zoom",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": 0,
+      "fov": 46,
+      "fovTo": 35,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": 57.3,
+     "look": "cat"
+    },
+    "cat": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": -57.3,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "prop-15-bread",
+     "item": "bread",
+     "at": [
+      1.22,
+      0.0,
+      2.6
+     ]
+    },
+    {
+     "id": "prop-15-poppy",
+     "item": "poppy",
+     "at": [
+      1.78,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 2,
+      "len": 95
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "worried"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 89
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:cat@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "cat"
+   ],
+   "fit": false
+  },
+  "16": {
+   "set": "lane-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "zombie",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "low_angle",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "face_closeup",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "zombie": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.032,
+      "autoIdle": true,
+      "stopF": 87
+     },
+     "facing": -90.0,
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "hero": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0
+    },
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "zombie": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:cat@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "zombie"
+   ],
+   "fit": false
+  },
+  "17": {
+   "set": "lane-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "cat",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "face_closeup",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -10,
+      "azimuthTo": -2,
+      "elevation": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "wide",
+      "move": "pull_back",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": 20,
+      "elevation": 8,
+      "elevationTo": 16,
+      "fov": 48,
+      "fovTo": 56,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "hero": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0
+    },
+    "zombie": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "cat": [
+     {
+      "kind": "panicJump",
+      "f": 2,
+      "len": 114
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:cat@0-18",
+     "exit:hero@0-18",
+     "exit:zombie@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "cat"
+   ],
+   "fit": false
+  },
+  "18": {
+   "set": "lane-night",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 8,
+      "azimuthTo": -2,
+      "elevation": -4,
+      "elevationTo": 8,
+      "fov": 50,
+      "fovTo": 45,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "face_closeup",
+      "move": "orbit",
+      "start": "mid",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "fov": 42,
+      "fovTo": 38,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0
+    },
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "zombie": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "panicJump",
+      "f": 2,
+      "len": 114
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     },
+     {
+      "f": 0,
+      "kind": "talk",
+      "len": 9999
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:cat@0-18",
+     "exit:zombie@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "19": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "face_closeup",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "cat": {
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "zombie": {
+     "at": [
+      5.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 2,
+      "len": 105
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:cat@0-end",
+     "exit:zombie@0-end"
+    ],
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "20": {
+   "set": "lane-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "cat",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "orbit",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "fov": 50,
+      "fovTo": 46,
+      "ease": "inOut"
+     },
+     {
+      "shot": "reaction_closeup",
+      "move": "snap_zoom",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": 0,
+      "fov": 46,
+      "fovTo": 35,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.032,
+      "autoIdle": true,
+      "stopF": 87
+     },
+     "facing": -90.0,
+     "look": "cat",
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "cat"
+   ],
+   "fit": false
+  },
+  "21": {
+   "set": "lane-night",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "two:hero,cat",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "reaction_closeup",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": -55.3,
+     "look": "cat"
+    },
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 55.3,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 2,
+      "len": 95
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "worried"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 89
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:cat@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     },
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "cat"
+   ],
+   "fit": false
+  },
+  "22": {
+   "set": "lane-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "medium",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -10,
+      "azimuthTo": -2,
+      "elevation": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "wide",
+      "move": "pull_back",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": 20,
+      "elevation": 8,
+      "elevationTo": 16,
+      "fov": 48,
+      "fovTo": 56,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        1.0,
+        0.0,
+        4.8
+       ],
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        2.1,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04709007486114466,
+      "autoIdle": true,
+      "stopF": 82
+     },
+     "facing": -90.0,
+     "gait": "run",
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ]
+    },
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "zombie": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 95
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:cat@0-18",
+     "exit:zombie@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "23": {
+   "set": "home-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 8,
+      "azimuthTo": -2,
+      "elevation": -4,
+      "elevationTo": 8,
+      "fov": 50,
+      "fovTo": 45,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "orbit",
+      "start": "mid",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "fov": 42,
+      "fovTo": 38,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      34.0,
+      0.0,
+      -0.5
+     ],
+     "facing": 0,
+     "look": [
+      16.0,
+      0.0,
+      -4.0
+     ]
+    },
+    "mom": {
+     "at": [
+      32.2,
+      0.0,
+      -0.5
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "chest-23",
+     "chest": true,
+     "at": [
+      16.0,
+      0.0,
+      -4.0
+     ],
+     "scale": 1.0,
+     "open": [
+      [
+       3,
+       0
+      ],
+      [
+       9,
+       0.85
+      ],
+      [
+       40,
+       0.85
+      ]
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "reach",
+      "f": 6,
+      "len": 91
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         36.0,
+         1.0,
+         -1.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.88,
+         0.62,
+         0.88
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "entity/chest/normal"
+       },
+       {
+        "size": [
+         0.92,
+         0.2,
+         0.92
+        ],
+        "off": [
+         0.0,
+         0.62,
+         0.0
+        ],
+        "tex": "entity/chest/normal"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "chest"
+      ]
+     }
+    ],
+    "tags": [
+     "exit:mom@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "24": {
+   "set": "home-night",
+   "cam": {
+    "shot": "quote_punch",
+    "subject": "mom",
+    "headroom": 0.19,
+    "azimuth": 28.0,
+    "azimuthTo": 10.0,
+    "elevation": 8.0,
+    "elevationTo": 5.0,
+    "fov": 45.0,
+    "fovTo": 37.0,
+    "ease": "expoOut",
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "quote_punch",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut",
+      "elevationTo": 5.0
+     },
+     {
+      "shot": "face_closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      32.2,
+      0.0,
+      -0.5
+     ],
+     "facing": 0
+    },
+    "hero": {
+     "at": [
+      34.0,
+      0.0,
+      -0.5
+     ],
+     "facing": 0
+    }
+   },
+   "acts": {
+    "mom": [
+     {
+      "kind": "doubleTake",
+      "f": 2,
+      "len": 86
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     },
+     {
+      "f": 0,
+      "kind": "talk",
+      "len": 9999
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:mom@0-18",
+     "exit:hero@0-18"
+    ],
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "mom"
+   ],
+   "fit": false
+  },
+  "25": {
+   "set": "home-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      34.0,
+      0.0,
+      -0.5
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "fov": 52.0,
+    "fovTo": 44.0,
+    "azimuth": 0.0,
+    "azimuthTo": 14.0,
+    "ease": "cubicOut",
+    "elevation": 7.0,
+    "elevationTo": 3.0,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      34.0,
+      0.0,
+      -0.5
+     ],
+     "facing": -116.6,
+     "look": [
+      36.0,
+      1.0,
+      -1.5
+     ]
+    },
+    "mom": {
+     "at": [
+      32.2,
+      0.0,
+      -0.5
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "cod-hero",
+     "item": "cod",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     },
+     {
+      "f": 32,
+      "kind": "reach",
+      "target": [
+       36.0,
+       1.0,
+       -1.5
+      ],
+      "len": 82
+     }
+    ],
+    "mom": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": "@fish+4",
+       "item": "cod"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "cod",
+      "from": [
+       36.0,
+       1.0,
+       -1.5
+      ],
+      "land": [
+       36.0,
+       1.0,
+       -1.5
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": "@fish",
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:mom@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "26": {
+   "set": "lane-night",
+   "cam": {
+    "shot": "whip_pan",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": 72.0,
+    "elevation": 4.0,
+    "elevationTo": 4.0,
+    "fov": 48.0,
+    "fovTo": 44.0,
+    "ease": "expoIn",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "whip_pan",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.032,
+      "autoIdle": true,
+      "stopF": 87
+     },
+     "facing": -90.0,
+     "look": "cat",
+     "gait": "run",
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "zombie": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-26-cod",
+     "item": "cod",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 105
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "cod"
+      }
+     ]
+    },
+    "whip": [
+     {
+      "f": 0,
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "27": {
+   "set": "lane-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "cat",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -10,
+      "azimuthTo": -2,
+      "elevation": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "wide",
+      "move": "pull_back",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": 20,
+      "elevation": 8,
+      "elevationTo": 16,
+      "fov": 48,
+      "fovTo": 56,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "cat": {
+     "walk": {
+      "via": [
+       [
+        3.6,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        3.05
+       ],
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        -0.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04676720931117695,
+      "autoIdle": true,
+      "stopF": 98
+     },
+     "facing": 90.0,
+     "look": "hero",
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ]
+    },
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "zombie": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "prop-27-cod",
+     "item": "cod",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "cat": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 114
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "cod"
+      }
+     ]
+    },
+    "tags": [
+     "exit:hero@0-end",
+     "exit:zombie@0-end",
+     "exit:cat@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "cat"
+   ],
+   "fit": false
+  },
+  "28": {
+   "set": "lane-night",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "face_closeup",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 8,
+      "azimuthTo": -2,
+      "elevation": -4,
+      "elevationTo": 8,
+      "fov": 50,
+      "fovTo": 45,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "orbit",
+      "start": "mid",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "fov": 42,
+      "fovTo": 38,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        1.0,
+        0.0,
+        4.8
+       ],
+       [
+        -0.5,
+        0.0,
+        3.05
+       ],
+       [
+        -1.905,
+        0.0,
+        3.756
+       ],
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        -1.905,
+        0.0,
+        5.844
+       ],
+       [
+        -0.5,
+        0.0,
+        6.55
+       ],
+       [
+        3.6,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06,
+      "autoIdle": true,
+      "stopF": 161
+     },
+     "facing": -90.0,
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ]
+    },
+    "cat": {
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 150,
+     "look": "hero"
+    },
+    "zombie": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "prop-28-cod",
+     "item": "cod",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 114
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "cod"
+      }
+     ]
+    },
+    "tags": [
+     "exit:cat@0-end",
+     "exit:zombie@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "29": {
+   "set": "lane-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "cat",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "reaction_closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "cat": {
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "hero": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "zombie": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "prop-29-cod",
+     "item": "cod",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "cat": [
+     {
+      "kind": "panicJump",
+      "f": 2,
+      "len": 114
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "cod"
+      }
+     ]
+    },
+    "tags": [
+     "exit:cat@0-18",
+     "exit:hero@0-18",
+     "exit:zombie@0-18"
+    ],
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "cat"
+   ],
+   "fit": false
+  },
+  "30": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "cat",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "move": "orbit",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "fov": 50,
+      "fovTo": 46,
+      "ease": "inOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "snap_zoom",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": 0,
+      "fov": 46,
+      "fovTo": 35,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "figs": {
+    "cat": {
+     "walk": {
+      "via": [
+       [
+        12.9,
+        0.0,
+        1.6
+       ],
+       [
+        14.4,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.032,
+      "autoIdle": true,
+      "stopF": 46
+     },
+     "facing": -90.0,
+     "look": "hero",
+     "at": [
+      12.9,
+      0.0,
+      1.6
+     ]
+    },
+    "hero": {
+     "at": [
+      18.1,
+      0.0,
+      1.6
+     ],
+     "facing": 0
+    },
+    "mom": {
+     "at": [
+      10.3,
+      0.0,
+      1.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-30-cod",
+     "item": "cod",
+     "at": [
+      15.5,
+      1.0,
+      -0.5
+     ]
+    }
+   ],
+   "acts": {
+    "cat": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 105
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "cod"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "cat"
+   ],
+   "fit": false
+  },
+  "31": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "mom",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "face_closeup",
+      "move": "crane",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 0,
+      "azimuthTo": 6,
+      "elevation": 24,
+      "elevationTo": 10,
+      "fov": 52,
+      "fovTo": 47,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "push",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 4,
+      "elevation": -2,
+      "elevationTo": 3,
+      "fov": 42,
+      "fovTo": 36,
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      10.3,
+      0.0,
+      1.6
+     ],
+     "facing": 0
+    },
+    "hero": {
+     "at": [
+      18.1,
+      0.0,
+      1.6
+     ],
+     "facing": 0
+    },
+    "cat": {
+     "at": [
+      14.4,
+      0.0,
+      1.6
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "prop-31-cod",
+     "item": "cod",
+     "at": [
+      15.5,
+      1.0,
+      -0.5
+     ]
+    }
+   ],
+   "acts": {
+    "mom": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 124
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:cat@0-end",
+     "exit:mom@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "mom"
+   ],
+   "fit": false
+  },
+  "32": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:mom,hero",
+    "headroom": 0.28,
+    "fov": 46.0,
+    "fovTo": 37.0,
+    "azimuth": 0.0,
+    "azimuthTo": -2.0,
+    "ease": "expoOut",
+    "elevation": 2.5,
+    "elevationTo": -1.5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      1.6,
+      0.0,
+      4.8
+     ],
+     "facing": -75,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      4.8
+     ],
+     "facing": 75,
+     "look": "mom"
+    },
+    "cat": {
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "bread-mom",
+     "item": "bread",
+     "heldBy": "mom"
+    },
+    {
+     "id": "bread-hero",
+     "item": "bread",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     },
+     {
+      "f": 9,
+      "kind": "reach",
+      "target": [
+       1.6,
+       1.05,
+       4.8
+      ],
+      "len": 10
+     }
+    ],
+    "mom": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     },
+     {
+      "f": 5,
+      "kind": "reach",
+      "target": [
+       3.4,
+       1.05,
+       4.8
+      ],
+      "len": 12
+     },
+     {
+      "f": 0,
+      "kind": "talk",
+      "len": 9999
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "_scene"
+    ],
+    "whip": [
+     {
+      "f": 0,
+      "len": 7,
+      "dir": "h",
+      "amt": 0.9
+     }
+    ],
+    "held": {
+     "mom": [
+      {
+       "f": 0,
+       "item": "bread"
+      },
+      {
+       "f": 10,
+       "item": null
+      }
+     ],
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 15,
+       "item": "bread"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "bread",
+      "from": [
+       1.6,
+       1.05,
+       4.8
+      ],
+      "land": [
+       1.6,
+       1.05,
+       4.8
+      ],
+      "f": 10,
+      "toss": 1,
+      "pickup": {
+       "f": 11,
+       "by": "hero",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     },
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "hero"
+   ]
+  },
+  "33": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "targets": [
+      "hero"
+     ],
+     "pad": 1.8
+    },
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": 8,
+      "azimuthTo": -2,
+      "elevation": -4,
+      "elevationTo": 8,
+      "fov": 50,
+      "fovTo": 45,
+      "ease": "cubicOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "orbit",
+      "start": "mid",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "fov": 42,
+      "fovTo": 38,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "mom": {
+     "at": [
+      1.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "cat": {
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "throw",
+      "f": 10,
+      "len": 125
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ],
+    "cat": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "cod",
+      "from": [
+       3.4,
+       1.1,
+       5.1
+      ],
+      "land": [
+       3.6,
+       0.05,
+       5.5
+      ],
+      "f": 10,
+      "toss": 1
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:mom@0-18",
+     "exit:cat@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "34": {
+   "set": "lane-dawn",
+   "cam": {
+    "shot": "pull_back",
+    "subject": "cat",
+    "headroom": 0.19,
+    "azimuth": 18.0,
+    "azimuthTo": -18.0,
+    "elevation": 4.0,
+    "elevationTo": 14.0,
+    "fov": 40.0,
+    "fovTo": 52.0,
+    "ease": "cubicOut",
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "pull_back",
+      "move": "push",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 44,
+      "ease": "cubicOut",
+      "elevationTo": 14.0
+     },
+     {
+      "shot": "closeup",
+      "move": "whip",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "blur": true
+     }
+    ]
+   },
+   "figs": {
+    "cat": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        3.6,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.059327620303230064,
+      "autoIdle": true,
+      "stopF": 91
+     },
+     "facing": -90.0,
+     "look": "hero",
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "hero": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0
+    },
+    "girl": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "mina-cat": {
+     "at": [
+      5.2,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-34-cod",
+     "item": "cod",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "cat": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 105
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ],
+    "mina-cat": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "cod"
+      }
+     ]
+    },
+    "whip": [
+     {
+      "f": "mid",
+      "len": 8,
+      "dir": "h",
+      "amt": 1.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "cat"
+   ],
+   "fit": false
+  },
+  "35": {
+   "set": "lane-dawn",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "cat",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "face_closeup",
+      "move": "orbit",
+      "start": 0,
+      "end": "mid",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "fov": 50,
+      "fovTo": 46,
+      "ease": "inOut"
+     },
+     {
+      "shot": "closeup",
+      "move": "snap_zoom",
+      "start": "mid",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": 0,
+      "fov": 46,
+      "fovTo": 35,
+      "ease": "expoOut"
+     }
+    ]
+   },
+   "figs": {
+    "cat": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "hero": {
+     "at": [
+      12.5,
+      0.0,
+      4.6
+     ],
+     "facing": 0
+    },
+    "girl": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ]
+    },
+    "mina-cat": {
+     "at": [
+      5.2,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "prop-35-cod",
+     "item": "cod",
+     "at": [
+      1.5,
+      0.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "cat": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 114
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ],
+    "mina-cat": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "fadeBlack": [
+     [
+      0,
+      0.0
+     ],
+     [
+      "end-14",
+      0.0
+     ],
+     [
+      "end",
+      1.0
+     ]
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:girl@0-end",
+     "exit:mina-cat@0-end",
+     "exit:cat@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "mid"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "cat"
+   ],
+   "fit": false
+  }
+ }
+}

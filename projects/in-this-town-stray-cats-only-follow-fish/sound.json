@@ -1,0 +1,55 @@
+{
+  "film": "in-this-town-stray-cats-only-follow-fish",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
+      },
+      {
+        "from": "19",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -2
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "01",
+      "to": "35",
+      "bed": "night"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "12",
+      "sfx": "pop"
+    },
+    {
+      "cue": "14",
+      "sfx": "pop"
+    },
+    {
+      "cue": "23",
+      "sfx": "place"
+    },
+    {
+      "cue": "25",
+      "sfx": "pop"
+    },
+    {
+      "cue": "32",
+      "sfx": "pop"
+    },
+    {
+      "cue": "33",
+      "sfx": "drop"
+    }
+  ]
+}

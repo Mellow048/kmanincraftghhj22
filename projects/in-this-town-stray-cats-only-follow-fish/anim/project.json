@@ -1,0 +1,35 @@
+{
+  "slug": "in-this-town-stray-cats-only-follow-fish",
+  "topic": "in-this-town",
+  "frameworkVersion": 4,
+  "stage": "public/mc-preview/in-this-town-stray-cats-only-follow-fish",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownStrayCatsOnlyFollowFish",
+  "comp60": "InThisTownStrayCatsOnlyFollowFish-60",
+  "sections": {
+    "1": [
+      "01",
+      "35"
+    ]
+  },
+  "skins": {
+    "hero": "wide/itt_red",
+    "colead": "wide/server_mom"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "server-shaders",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.6,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat",
+      "autoColor": true
+    }
+  }
+}
