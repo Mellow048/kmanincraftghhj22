@@ -242,7 +242,7 @@ FILM = BeatFilm(
         Beat(
             say="The pigs found the seed before I did. Row by row.",
             scene="field_night",
-            action=run("pig", dst="far_right", src="far_left"),
+            action=run("pig", dst="far_left", src="right"),
             actors=["pig", "hero"],
             props=["wheat"],
             mood="tense",
@@ -261,7 +261,7 @@ FILM = BeatFilm(
         Beat(
             say="At dawn Grandpa would see two empty rows. And he would know.",
             scene="field_night",
-            shot="high_angle",
+            shot="hero",
             action=walk("hero", dst="center"),
             actors=["hero"],
             mood="tense",

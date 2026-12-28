@@ -762,7 +762,7 @@ def build_autokey(proj_dir: Path) -> None:
     _add_shot(sb, 125, '19', set_name="field-night", card='tense: That night I carried seed to his rows myself. In the dark.', cut=True, subject='hero', shot='three_quarter', figs=_figs, acts={'hero': [{"kind": "expr", "f": 4, "expr": 'sad'}, {"kind": "lift", "f": 4, "len": 24}]}, props=[{"id": 'prop-19-wheat', "item": 'wheat', "heldBy": 'hero'}], raw={"held": {'hero': [{"f": 0, "item": 'wheat'}]}}, sub_shots=[{'shot': 'three_quarter', 'move': 'push', 'start': 0, 'end': 'mid', 'azimuth': -14, 'azimuthTo': -6, 'elevation': 8, 'fov': 50, 'fovTo': 44, 'ease': 'cubicOut'}, {'shot': 'closeup', 'move': 'whip', 'start': 'mid', 'end': 'end', 'azimuth': 18, 'azimuthTo': 0, 'fov': 44, 'fovTo': 38, 'blur': True}])
 
     # [20] The pigs found the seed before I did. Row by row.
-    _figs = {'pig': run_path([spots_all["field-night"].get('far_left', spots_all["field-night"]["left"]), spots_all["field-night"].get('far_right', spots_all["field-night"]["center"])], speed=0.14), 'hero': {"at": "prev", "facing": 0, "look": 'pig'}}
+    _figs = {'pig': run_path([spots_all["field-night"].get('right', spots_all["field-night"]["left"]), spots_all["field-night"].get('far_left', spots_all["field-night"]["center"])], speed=0.14), 'hero': {"at": "prev", "facing": 0, "look": 'pig'}}
     _separate_walk_start(_figs, 'pig', spots_all["field-night"], sb._prev_end_pos, blocked_xz=_blk("field-night"))
     _place_crowd_slot(_figs, 'hero', 0, spots_all["field-night"], sb._prev_end_pos, blocked_xz=_blk("field-night"))
     _separate_walk_end(_figs, 'pig', spots_all["field-night"], sb._prev_end_pos, blocked_xz=_blk("field-night"))
@@ -779,7 +779,7 @@ def build_autokey(proj_dir: Path) -> None:
     _figs = {'hero': walk_path(["prev", spots_all["field-night"].get('center', spots_all["field-night"]["center"])], speed=0.06), 'pig': {"at": "prev"}}
     _separate_walk_end(_figs, 'hero', spots_all["field-night"], sb._prev_end_pos, blocked_xz=_blk("field-night"))
     _avoid_walk_phasing(_figs, 'hero', sb._prev_end_pos, blocked_xz=_blk("field-night"))
-    _add_shot(sb, 125, '22', set_name="field-night", card='tense: At dawn Grandpa would see two empty rows. And he would know.', subject='hero', shot='high_angle', figs=_figs, acts={'hero': [{"kind": "expr", "f": 4, "expr": 'sad'}], 'pig': [{"kind": "expr", "f": 8, "expr": 'sad'}]}, sub_shots=[{'shot': 'high_angle', 'move': 'push', 'start': 0, 'end': 'mid', 'azimuth': -10, 'azimuthTo': -2, 'elevation': 3, 'fov': 42, 'fovTo': 36, 'ease': 'cubicOut'}, {'shot': 'wide', 'move': 'pull_back', 'start': 'mid', 'end': 'end', 'azimuth': 10, 'azimuthTo': 20, 'elevation': 8, 'elevationTo': 16, 'fov': 48, 'fovTo': 56, 'ease': 'cubicOut'}])
+    _add_shot(sb, 125, '22', set_name="field-night", card='tense: At dawn Grandpa would see two empty rows. And he would know.', subject='hero', shot='hero', figs=_figs, acts={'hero': [{"kind": "expr", "f": 4, "expr": 'sad'}], 'pig': [{"kind": "expr", "f": 8, "expr": 'sad'}]}, sub_shots=[{'shot': 'hero', 'move': 'push', 'start': 0, 'end': 'mid', 'azimuth': -10, 'azimuthTo': -2, 'elevation': 3, 'fov': 42, 'fovTo': 36, 'ease': 'cubicOut'}, {'shot': 'wide', 'move': 'pull_back', 'start': 'mid', 'end': 'end', 'azimuth': 10, 'azimuthTo': 20, 'elevation': 8, 'elevationTo': 16, 'fov': 48, 'fovTo': 56, 'ease': 'cubicOut'}])
 
     # [23] I filled my pockets with seed. One pair of arms could still try.
     _tf = spots_all["porch-night"].get("table_front", spots_all["porch-night"]["center"])
